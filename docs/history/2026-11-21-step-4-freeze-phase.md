@@ -1,8 +1,8 @@
 # 2026-11-21 — Roadmap step 4: freeze phase (#102)
 
 Shipped as two commits by maintainer decision: **4a** (freeze phase, shared
-phase sequence, tombstones) and **4b** (skill-key rename + migration, closes
-#73). This file records 4a; 4b appends its own section.
+phase sequence, tombstones) and **4b** (skill-key rename + migration, which
+closes #73). This file records 4a; 4b appends its own section.
 
 ## In plain terms
 
@@ -121,3 +121,93 @@ changes.
   `docs/history/rules/CLAUDE.md.md`.
 - `docs/GLOSSARY.md`: **tombstone** implemented; the slot-key entry names the freeze.
 - `.claude/rules/invariants-effects.md`: `paths` gains the new modules and tests.
+
+---
+
+# Step 4b: skill-key rename (#73)
+
+## In plain terms
+
+Generated skill keys no longer repeat their type: `basic_basic_attack_3` is
+now `basic_3`, `heavy_heavy_attack` is `heavy`, `intro_intro_skill_<name>` is
+`intro_<name>` and `outro_outro_skill` is `outro`. This matches the convention
+the rest of the roster already used. Saved builds and share codes carry the old
+names over on load. No sim number changes on any reference rotation or meta team.
+
+## [Files Changed]
+
+- `tools/preprocess/skill-rows.mjs` `generateSkillKey`: a name whose first word is the type's own word drops it, plus a following "Attack"/"Skill" (punctuation allowed: "Heavy Attack: Frostfall").
+- `src/core/build-migrations.js`: `SKILL_KEY_RENAMES` (39 strings, 108 keys across 45 resonators) and `migrateSkillKey`. `src/core/build.js` `normalizeBuild` maps `rotation` and `openerRotation` through it.
+- Renamed, token-exact: `data/reference-rotations.json` (34), `data/effect-overrides.json` (13), `data/timing-overrides.json` (1), `src/core/rotation-rules.js` (34), 14 test files, comments in `tools/preprocess.mjs`, `tools/extract/build-skill-join.mjs`, `tools/extract/map-timings.mjs`, `.claude/rules/invariants-damage.md`, `docs/TIMING_MODEL.md`. `tests/target-stacks.test.mjs`: one regex.
+- Extractor outputs re-run from the current slim export (`G:/Software/fmodel/Output/Exports/Client`): `data/skill-join.json`, `data/actionable-times.json`, `data/forte-data.json`, `data/buff-facts.json`.
+- Regenerated: `data/wuwa-data.json`, `data/hit-map.json`, `data/data-version.json`, `data/wuwa-meta.json`.
+- `tests/build-migrations.test.mjs`: parts 4–6. `docs/specs/ROADMAP.md`: step 4 status.
+- Not renamed: `docs/specs/ROADMAP.md` and `docs/history/` (they quote #73 by its old key).
+
+## [Logic Altered]
+
+- The old→new map was derived, not written by hand. Preprocessing ran into a
+  scratch file and every `autoSkillMap` entry was matched across the two by its
+  `damageIds`, `supportIds`, `skillType` and `label`. Every resonator kept its
+  key count, every entry matched, and each old string maps to exactly one new
+  key on every resonator. So one global token map is exact, and the migration
+  needs no resonator id. The generator emits no old key any more, so loading
+  twice changes nothing.
+- **One scope moved, and it is not a rename.** Lucy (1511)'s skill-node
+  `multiplierUp` 2.7 ("[SQL] can be consumed for a 270% increase in this
+  attack's DMG Multiplier") is name-scoped through the garbage name
+  `"in   attack's"`. The binder's loosest match depends on key tokens, so the
+  rename dropped `intro_outdated_hallucination` from its ~20-key list. Her
+  reference rotation measures identical at chain 0 and 6 (23,314.76 and
+  29,497.04), because it never casts that Intro. A user rotation that does
+  cast it after the SQL trigger loses a spurious +270%. The scope itself is
+  wrong (it misses `heavy_multithreading`, the skill the clause means): filed
+  as #123.
+
+## [Verification Method]
+
+- **LOCK A**, checked by applying the token map to HEAD's file and comparing
+  bytes (`generatedAt` blanked): `hit-map.json` identical. `wuwa-data.json`
+  identical except the one Lucy line above. `data-version.json` changed only
+  its content hash.
+- **LOCK B**, the same way: `wuwa-meta.json` identical after the rename
+  (`engineHash` and `generatedAt` blanked). Every number is the same.
+- **Extractors reproduce the renamed files.** `map-timings.mjs`,
+  `extract-forte.mjs` and `extract_buff_facts.py` (against the export) wrote
+  bytes identical to the token-renamed committed files. `build-skill-join.mjs`
+  differs in two inert ways. One row's `keys` sorts differently, because
+  `heavy` now sorts before `heavy_full_charge_heavy_attack`; only
+  `tests/skill-join.test.mjs` reads the file. And `_doc` names
+  `docs/reports/skill-join-report.md`, because the committed file predated
+  that path move. The regenerated outputs are kept.
+- A second `npm run data` on the final inputs is byte-stable.
+- `tests/build-migrations.test.mjs` (79 checks):
+  - no dataset key repeats its type;
+  - every new key exists;
+  - no pre-rename key survives in the dataset, the hit map, the curated files,
+    the extractor outputs or `rotation-rules.js`;
+  - every reference rotation using a renamed key, saved with the old keys,
+    loads to the new rotation and opener and gives the identical sim total at
+    chain 6.
+- Fingerprint pins: unchanged (516 pass). A fingerprint is `stat|condition`,
+  and no skill key enters it.
+- `npm run sweep` 0 failed; `npm run lint` 0 errors (5,963 warnings);
+  `npm run smoke` PASS; `npm test` 95/95 (run last).
+
+## [Residual Risks]
+
+- Lucy's scope (#123): the one non-rename line. It is measured zero on her
+  reference rotation and is a reduction of an inflation elsewhere.
+- A skill key held anywhere this session did not search would stay old: a
+  user's own exported JSON outside `normalizeBuild`, or an external tool. Every
+  in-app load path (`storage.js`, `build-codec.js`) goes through
+  `normalizeBuild`.
+- Saved builds only migrate when they are loaded, so a build never reopened
+  keeps its old keys in localStorage. That is harmless: it migrates on its
+  next load.
+
+## [Updated Docs]
+
+- `docs/specs/ROADMAP.md`: step 4 marked done.
+- `.claude/rules/invariants-damage.md`, `docs/TIMING_MODEL.md`: key names updated in place (a name, not a rule change).
+- Issues filed this session: #121 (Hiyuki Snow Rust slots), #122 (SK stacks not persisted), #123 (Lucy SQL scope).

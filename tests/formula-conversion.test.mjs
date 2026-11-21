@@ -65,11 +65,11 @@ const echoRows = (cid) => Object.values(d.autoSkillMap[cid] ?? {}).filter(def =>
 {
     const sm = d.autoSkillMap['1208'];
     assert('Galbrena BA Stage 1 → heavy (not echo)',
-        sm.basic_basic_attack_1.formulaType === 'heavy' && sm.basic_basic_attack_1.isEchoSkill === false);
+        sm.basic_1.formulaType === 'heavy' && sm.basic_1.isEchoSkill === false);
     assert('Galbrena BA Stage 3 → heavy (not echo)',
-        sm.basic_basic_attack_3.formulaType === 'heavy' && sm.basic_basic_attack_3.isEchoSkill === false);
+        sm.basic_3.formulaType === 'heavy' && sm.basic_3.isEchoSkill === false);
     assert('Galbrena BA Stage 4 → Echo Skill DMG (isEchoSkill, keeps mechanical basic)',
-        sm.basic_basic_attack_4.isEchoSkill === true && sm.basic_basic_attack_4.formulaType === 'basic');
+        sm.basic_4.isEchoSkill === true && sm.basic_4.formulaType === 'basic');
     assert('Galbrena Volley of Death Stage 1 → heavy, NOT echo (old-regex false-positive fixed)',
         sm.heavy_volley_of_death_1.formulaType === 'heavy' && sm.heavy_volley_of_death_1.isEchoSkill === false);
 }

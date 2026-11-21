@@ -97,8 +97,8 @@ assert('basic_4 ("19.95%+19.95%") = 2 × 0.71 = 1.42', close(sm.basic_4.energyGe
     // Mornye (1209): the user's own worked example — Basic Attack Stage 3
     // "20.8%+5.2%*6" = 0.65 + 6×0.17 energy / 2.08 + 6×0.52 Concerto.
     const mo = d.autoSkillMap['1209'];
-    assert('Mornye BA3 (maintainer worked example) energy 1.67', close(mo.basic_basic_attack_3.energyGen, 1.67));
-    assert('Mornye BA3 (maintainer worked example) concerto 5.20', close(mo.basic_basic_attack_3.concertoGen, 5.20));
+    assert('Mornye BA3 (maintainer worked example) energy 1.67', close(mo.basic_3.energyGen, 1.67));
+    assert('Mornye BA3 (maintainer worked example) concerto 5.20', close(mo.basic_3.concertoGen, 5.20));
     // Same-vector, IDENTICAL-value cross-row pair (WFO Stage 2 vs Dodge-WFO,
     // both "13%*4" from two far-apart ID blocks 008/015): each row must get
     // its own entry — clustering, not starvation.

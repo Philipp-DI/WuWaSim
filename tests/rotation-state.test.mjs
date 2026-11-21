@@ -152,9 +152,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         // real extracted animation data now (docs/TIMING_MODEL.md), so a
         // hardcoded count silently rots when a montage measurement changes (this
         // was 60, sized for a fabricated 0.55s basic; the real value is 0.426s).
-        const basicTime = d.autoSkillMap['1109'].basic_basic_attack_1.stepDuration;
+        const basicTime = d.autoSkillMap['1109'].basic_1.stepDuration;
         const fillerCount = Math.ceil(30 / basicTime) + 10;
-        const rot = ['liberation', 'liberation_letting_it_go', ...Array(fillerCount).fill('basic_basic_attack_1')];
+        const rot = ['liberation', 'liberation_letting_it_go', ...Array(fillerCount).fill('basic_1')];
         const sim = simulateRotation({ build: { ...build, rotation: rot }, dataset: d, target: { level: 90, atkLv: 90, resistances: {} } });
         // Match on "Clear As Day" rather than the effect's full intent — the
         // stored condition text is truncated to 120 chars (a documented parser
@@ -179,7 +179,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const phoebe = d.resonators.find(r => r.name === 'Phoebe');
     if (phoebe) {
         const map = d.autoSkillMap[phoebe.id];
-        const rot = ['basic_1', 'forte_heavy_absolution_litany', 'heavy_heavy_attack', 'forte_heavy_utter_confession', 'basic_2'];
+        const rot = ['basic_1', 'forte_heavy_absolution_litany', 'heavy', 'forte_heavy_utter_confession', 'basic_2'];
         const tl = computeStateTimeline(rot, map, stateDefsForResonator(phoebe.id));
         assert('neither status active before either Forte heavy', !stateActive(tl.activeAt[0], 'absolution') && !stateActive(tl.activeAt[0], 'confession'));
         assert('Absolution active after Absolution Litany', stateActive(tl.activeAt[1], 'absolution'));

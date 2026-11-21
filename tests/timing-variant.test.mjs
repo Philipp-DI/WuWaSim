@@ -93,7 +93,7 @@ const durationOf = (rid, rotation, key) => simulateRotation({ build: buildFor(ri
 // Algorithm Compaction is entered by skill_deadlock and exited by any
 // liberation, so the Intro's own timing depends on where it sits.
 {
-    const INTRO = 'intro_intro_skill_outdated_hallucination';
+    const INTRO = 'intro_outdated_hallucination';
     assert('outside Algorithm Compaction the Intro keeps AM_SkillQte (0.7333s)',
         durationOf(1511, [INTRO, 'skill_deadlock'], INTRO) === 0.7333);
     assert('inside Algorithm Compaction it takes AM_Sp_SkillQte (1.0667s)',

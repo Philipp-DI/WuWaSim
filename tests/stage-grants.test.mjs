@@ -110,24 +110,24 @@ const analyze = (rid, rotation) => analyzeRotation(rotation, {
 
 // ── Sigrika: Full Stop resource gate ─────────────────────────────────────────
 {
-    const withResource = analyze(1412, ['forte_heavy_runic_chain_whip', 'liberation', 'basic_basic_attack_2']);
+    const withResource = analyze(1412, ['forte_heavy_runic_chain_whip', 'liberation', 'basic_2']);
     assert('Sigrika: ≥50 Full Stop legalizes Basic Stage 2', withResource.warnings.length === 0);
     assert('Sigrika: resource chip emitted',
         withResource.chips.some(c => c.kind === 'resource'));
 
-    const noResource = analyze(1412, ['liberation', 'basic_basic_attack_2']);
+    const noResource = analyze(1412, ['liberation', 'basic_2']);
     assert('Sigrika: Basic 2 with 0 Full Stop and no granting cast warns',
-        noResource.warnings.some(w => w.skillKey === 'basic_basic_attack_2'));
+        noResource.warnings.some(w => w.skillKey === 'basic_2'));
 
     const spent = analyze(1412, ['forte_heavy_runic_chain_whip',
-        'forte_heavy_forte_circuit_learn_my_true_name', 'basic_basic_attack_2']);
+        'forte_heavy_forte_circuit_learn_my_true_name', 'basic_2']);
     assert('Sigrika: Learn My True Name consumes all Full Stop → Basic 2 warns again',
-        spent.warnings.some(w => w.skillKey === 'basic_basic_attack_2'));
+        spent.warnings.some(w => w.skillKey === 'basic_2'));
 }
 
 // ── Swap-in combo entry (maintainer-verified in-game 2026-07-05) ─────────────
 {
-    const yy3 = analyze(1402, ['basic_3', 'heavy_heavy_attack']);
+    const yy3 = analyze(1402, ['basic_3', 'heavy']);
     assert('Yangyang: rotation starting at Basic 3 is legal (stages 1–2 pre-seen)', yy3.warnings.length === 0);
     assert('Yangyang: swap-in chip emitted', yy3.chips.some(c => c.kind === 'swapIn'));
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-11-21T18:40:49.585Z",
+  "generatedAt": "2026-11-21T19:06:02.384Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -6571,11 +6571,11 @@
               "trigger": {
                 "type": "castMatch",
                 "skillKeys": [
-                  "intro_intro_skill_hellflare_overload",
-                  "basic_basic_attack_1",
-                  "basic_basic_attack_2",
-                  "basic_basic_attack_3",
-                  "basic_basic_attack_4",
+                  "intro_hellflare_overload",
+                  "basic_1",
+                  "basic_2",
+                  "basic_3",
+                  "basic_4",
                   "forte_basic_seraphic_execution_1",
                   "forte_basic_seraphic_execution_2",
                   "forte_basic_seraphic_execution_3",
@@ -6612,17 +6612,17 @@
               },
               "stackSeconds": 5.5,
               "skillKeys": [
-                "basic_basic_attack_1",
-                "basic_basic_attack_2",
-                "basic_basic_attack_3",
-                "basic_basic_attack_4",
+                "basic_1",
+                "basic_2",
+                "basic_3",
+                "basic_4",
                 "basic_dodge_counter_blood_for_blood",
                 "midair_ashfall_barrage_plunging_attack",
                 "midair_ashfall_barrage_sustained_fire",
                 "skill_encroach",
                 "skill_ascent_of_malice",
                 "liberation_hellfire_absolution",
-                "intro_intro_skill_hellflare_overload",
+                "intro_hellflare_overload",
                 "forte_heavy_hellstride",
                 "forte_basic_seraphic_execution_1",
                 "forte_basic_seraphic_execution_2",
@@ -6632,7 +6632,7 @@
                 "forte_heavy_hellsent_barrage_plunging_attack",
                 "forte_heavy_hellsent_barrage_sustained_fire",
                 "forte_heavy_ravage",
-                "outro_outro_skill"
+                "outro"
               ],
               "_resolvedVia": "2026-10-03 (OPEN-ITEMS 2, the \"ICD-gated enemy debuff\"): Oathbound Hunt had trigger AND stackTrigger both 'unknown' and a scope of skillType 'skill' that NO hit of hers can read, so it was dead three times over. The VALUES were already right from the parser (perStack 0.05, maxStacks 4, stackSeconds 5.5) — only the stack SOURCE and the scope were missing. SCOPE: \"Each stack Amplifies the DMG directly dealt by Galbrena's Normal Attack, Resonance Skill, Forte Circuit, Resonance Liberation, Intro Skill, and Outro Skill\" is a MECHANICAL list of inputs, not a list of damage buckets, and the game's own ROW LABELS are what resolve it: the leading category of a label is the move's KIND and a trailing · Forte Circuit is provenance. Read as buckets the clause would be nearly inert — her kit reads only heavy/echo/intro/outro, so four of the six named categories have no hit at all. Read by label it omits exactly ONE category, Heavy Attack, excluding all six Heavy keys (plain Volley of Death AND Forte Flamewing Verdict) and admitting the other 21. That is why the list is written instead of \"all her damage\", and why \"Forte Circuit\" is in it rather than redundant: it is the catch-all for Hellstride and Hellsent Barrage, whose labels lead with Forte Circuit rather than another category. Both Heavy Attacks TRIGGER the stack and do not benefit from it, which is coherent. STACKS: TARGET_STACK_DEFS[1208] 'Fated End' — the ICD is per LISTED SKILL, not per category (maintainer-confirmed: \"each same skill may only apply 1 stack every 5 secs; using different skills in succession builds the stacks much quicker\"). The kit's closing sentence proves it: Encroach and Ravage are both mechanically Resonance Skills reading the Heavy bucket, so \"considered the same type of skill\" says NOTHING under a per-category reading and real work under a per-skill one. WINDOW kept as parsed ('seconds' 5.5, the stack lifetime) and armed by the applying casts: a stack applied by the last listed cast expires exactly when the window does, and a cast whose group is still on ICD opens the window while the count is 0, which pays 0. The count is what gates this effect, exactly as Denia's per-Dark-Core multiplier is gated by arithmetic."
             }
@@ -13218,8 +13218,8 @@
               "trigger": {
                 "type": "castMatch",
                 "skillKeys": [
-                  "intro_intro_skill_answering_form_manifold_unison",
-                  "intro_intro_skill_illumining_form_manifold_unison"
+                  "intro_answering_form_manifold_unison",
+                  "intro_illumining_form_manifold_unison"
                 ]
               },
               "window": {
@@ -13351,8 +13351,8 @@
                 "type": "unknown"
               },
               "skillKeys": [
-                "intro_intro_skill_answering_form_manifold_unison",
-                "intro_intro_skill_illumining_form_manifold_unison"
+                "intro_answering_form_manifold_unison",
+                "intro_illumining_form_manifold_unison"
               ],
               "mode": "unison"
             }
@@ -13983,10 +13983,10 @@
                 "type": "always"
               },
               "skillKeys": [
-                "intro_intro_skill_furled_canopy_flash_rift",
-                "intro_intro_skill_unfurled_canopy_thunder_rending",
-                "intro_intro_skill_furled_canopy_sealed_delusion_unison",
-                "intro_intro_skill_unfurled_canopy_whirling_thunder_unison"
+                "intro_furled_canopy_flash_rift",
+                "intro_unfurled_canopy_thunder_rending",
+                "intro_furled_canopy_sealed_delusion_unison",
+                "intro_unfurled_canopy_whirling_thunder_unison"
               ]
             }
           ]
@@ -16561,7 +16561,7 @@
             "basic_2",
             "basic_3",
             "basic_4",
-            "heavy_heavy_attack",
+            "heavy",
             "basic_aimed_shot",
             "basic_fully_charged_aimed_shot",
             "midair_mid_air_attack_1",
@@ -17953,7 +17953,7 @@
               },
               "durationSeconds": 30,
               "skillKeys": [
-                "heavy_heavy_attack",
+                "heavy",
                 "forte_heavy_thus_spoke_the_blade_inkwash_1",
                 "forte_heavy_thus_spoke_the_blade_inkwash_2",
                 "forte_heavy_thus_spoke_the_blade_inkwash_3",
@@ -19699,7 +19699,7 @@
               },
               "bucketSource": "configdb",
               "skillKeys": [
-                "forte_heavy_heavy_attack_starflower_blooms_damage",
+                "forte_heavy_starflower_blooms_damage",
                 "forte_heavy_mid_air_attack_starflower_blooms_1",
                 "forte_heavy_mid_air_attack_starflower_blooms_2",
                 "forte_heavy_mid_air_attack_starflower_blooms_3"
@@ -20868,7 +20868,7 @@
                 "state": "absolution"
               },
               "skillKeys": [
-                "forte_heavy_heavy_attack_starflash"
+                "forte_heavy_starflash"
               ]
             },
             {
@@ -20891,7 +20891,7 @@
                 "state": "confession"
               },
               "skillKeys": [
-                "forte_heavy_heavy_attack_starflash"
+                "forte_heavy_starflash"
               ]
             }
           ]
@@ -21128,7 +21128,7 @@
           "skillKeys": [
             "forte_heavy_absolution_litany",
             "forte_heavy_utter_confession",
-            "forte_heavy_heavy_attack_starflash"
+            "forte_heavy_starflash"
           ],
           "effects": [
             {
@@ -21514,10 +21514,10 @@
                 "type": "always"
               },
               "skillKeys": [
-                "forte_heavy_heavy_slash_daybreak",
-                "forte_heavy_heavy_slash_dawning",
-                "forte_heavy_heavy_slash_nightfall",
-                "forte_heavy_heavy_slash_lightsmash"
+                "forte_heavy_slash_daybreak",
+                "forte_heavy_slash_dawning",
+                "forte_heavy_slash_nightfall",
+                "forte_heavy_slash_lightsmash"
               ]
             },
             {
@@ -21538,7 +21538,7 @@
                 "type": "persist"
               },
               "skillKeys": [
-                "forte_heavy_heavy_slash_nightfall"
+                "forte_heavy_slash_nightfall"
               ]
             }
           ]
@@ -23886,12 +23886,12 @@
         {
           "desc": "## Basic Attack\nPerform up to 4 consecutive attacks, dealing Spectro DMG.\nHold [Normal Attack] right after [Basic Attack Stage 1] to continuously attack the targets, dealing Spectro DMG. Hold this skill for a certain amount of time to cast [Heavy Attack Stage 1].\nHold [Normal Attack] shortly after [Basic Attack Stage 3] lands to cast [Heavy Attack Stage 2].\n\n## Heavy Attack\nConsume STA to lash out against the enemies with Monowire, dealing Spectro DMG.\nHold [Normal Attack] after [Heavy Attack Stage 1] lands to cast [Heavy Attack Stage 2], dealing Spectro DMG.\n [Normal Attack] shortly after casting [Heavy Attack Stage 1] to cast [Basic Attack Stage 3].\n\n## Mid-air Attack\nConsume STA to perform a Plunging Attack, dealing Spectro DMG.\n [Normal Attack] shortly after casting this skill to cast [Basic Attack Stage 2].\n\n## Dodge Counter\n [Normal Attack] shortly after a successful [Dodge] to attack the target, dealing Spectro DMG.\n [Normal Attack] shortly after casting this skill to cast [Basic Attack Stage 4].\nHold [Normal Attack] shortly after this skill lands to cast [Heavy Attack Stage 2].\n\n## Basic Attack - Thread Shredding\nWhen in [Algorithm Compaction], Lucy's [Basic Attack] is replaced with [Basic Attack - Thread Shredding].\nPerform up to 4 consecutive attacks, dealing Spectro DMG, considered Heavy Attack DMG.\n\n## Heavy Attack - Single Threading\nWhen in [Algorithm Compaction], Lucy's [Heavy Attack] is replaced with [Heavy Attack - Single Threading].\nConsume STA to attack the target, dealing Spectro DMG.\n [Normal Attack] shortly after casting this skill while airborne to cast [Mid-air Attack - Algorithm Compaction].\n [Normal Attack] shortly after casting this skill while on the ground to cast [Basic Attack - Thread Shredding Stage 2].\n\n## Heavy Attack - Dual Threading\nWhen in [Algorithm Compaction] and [Root Access] reaches 100 points, [Heavy Attack - Single Threading] is replaced with [Heavy Attack - Dual Threading].\nConsume STA and all [Root Access] to attack the target, dealing Spectro DMG.\n or hold [Normal Attack] shortly after casting this skill while airborne to cast [Heavy Attack - Multi-threading].\n [Normal Attack] shortly after casting this skill while on the ground to cast [Basic Attack - Thread Shredding Stage 2].\n\n## Heavy Attack - Multi-threading\nConsume STA to attack the target, dealing Spectro DMG and inflicting [Hack - Shifting] on the target. [SQL] can be consumed for a 270% increase in this attack's DMG Multiplier.\n [Normal Attack] shortly after casting this skill to cast [Basic Attack - Thread Shredding Stage 2].\n\n## Mid-air Attack - Algorithm Compaction\nWhen in [Algorithm Compaction], Mid-air Attack is replaced with [Mid-air Attack - Algorithm Compaction].\nConsume STA to perform a Plunging Attack, dealing Spectro DMG.\n [Normal Attack] shortly after casting this skill to cast [Basic Attack - Thread Shredding Stage 2].\n\n## Dodge Counter - Algorithm Compaction\nWhen in [Algorithm Compaction], [Dodge Counter] is replaced with [Dodge Counter - Algorithm Compaction].\n [Normal Attack] shortly after a successful [Dodge] to attack the target, dealing Spectro DMG.\n [Normal Attack] shortly after casting this skill to cast [Basic Attack - Thread Shredding Stage 3].",
           "skillKeys": [
-            "basic_basic_attack_1",
-            "basic_basic_attack_2",
-            "basic_basic_attack_3",
-            "basic_basic_attack_4",
-            "heavy_heavy_attack_1",
-            "heavy_heavy_attack_2",
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4",
+            "heavy_1",
+            "heavy_2",
             "basic_plunging_attack",
             "basic_dodge_counter",
             "midair_algorithm_compaction",
@@ -23919,12 +23919,12 @@
               "trigger": {
                 "type": "castMatch",
                 "skillKeys": [
-                  "basic_basic_attack_1",
-                  "basic_basic_attack_2",
-                  "basic_basic_attack_3",
-                  "basic_basic_attack_4",
-                  "heavy_heavy_attack_1",
-                  "heavy_heavy_attack_2",
+                  "basic_1",
+                  "basic_2",
+                  "basic_3",
+                  "basic_4",
+                  "heavy_1",
+                  "heavy_2",
                   "basic_plunging_attack",
                   "basic_dodge_counter",
                   "midair_algorithm_compaction",
@@ -23942,10 +23942,10 @@
                 "type": "persist"
               },
               "skillKeys": [
-                "basic_basic_attack_1",
-                "basic_basic_attack_2",
-                "basic_basic_attack_3",
-                "basic_basic_attack_4",
+                "basic_1",
+                "basic_2",
+                "basic_3",
+                "basic_4",
                 "basic_plunging_attack",
                 "basic_dodge_counter",
                 "basic_dodge_counter_algorithm_compaction",
@@ -23961,7 +23961,6 @@
                 "liberation_spoofing_program_ping",
                 "liberation_spoofing_program_synapse_burnout",
                 "liberation_spoofing_program_cripple_movement",
-                "intro_intro_skill_outdated_hallucination",
                 "forte_heavy_hack_response_data_crash"
               ]
             }
@@ -216201,7 +216200,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -216929,7 +216928,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -217461,7 +217460,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -218955,7 +218954,7 @@
         "timingSource": "extracted",
         "forteGen": 4200
       },
-      "heavy_heavy_attack_frostfall": {
+      "heavy_frostfall": {
         "label": "Heavy Attack: Heavy Attack — Frostfall",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -219653,7 +219652,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -221565,7 +221564,7 @@
       }
     },
     "1109": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -221591,7 +221590,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -221617,7 +221616,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3_unremarkable": {
+      "basic_3_unremarkable": {
         "label": "Basic Attack: Stage 3 — Unremarkable",
         "skillType": "basic",
         "formulaType": "basic",
@@ -221643,7 +221642,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3_commendable": {
+      "basic_3_commendable": {
         "label": "Basic Attack: Stage 3 — Commendable",
         "skillType": "basic",
         "formulaType": "basic",
@@ -223064,7 +223063,7 @@
         "timingSource": "extracted",
         "forteGen": 5
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -223698,7 +223697,7 @@
         "timingSource": "extracted",
         "forteGen": 25
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -225055,7 +225054,7 @@
       }
     },
     "1205": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -225134,7 +225133,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -225160,7 +225159,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -225186,7 +225185,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -225941,7 +225940,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -227667,7 +227666,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "skill_skill_damage": {
+      "skill_damage": {
         "label": "Resonance Skill: Skill Damage",
         "skillType": "skill",
         "formulaType": "skill",
@@ -228105,7 +228104,7 @@
       }
     },
     "1208": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "heavy",
@@ -228131,7 +228130,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "heavy",
@@ -228157,7 +228156,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "heavy",
@@ -228183,7 +228182,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: Stage 4 · Echo",
         "skillType": "basic",
         "formulaType": "basic",
@@ -228740,7 +228739,7 @@
         "cooldownGroup": "3:Resonance Liberation - Hellfire Absolution Cooldown",
         "source": "nanoka"
       },
-      "intro_intro_skill_hellflare_overload": {
+      "intro_hellflare_overload": {
         "label": "Intro Skill: Intro Skill — Hellflare Overload",
         "skillType": "intro",
         "formulaType": "intro",
@@ -229257,7 +229256,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "outro_outro_skill": {
+      "outro": {
         "label": "Outro Skill: Ashen Pursuit",
         "skillType": "outro",
         "formulaType": "outro",
@@ -229276,7 +229275,7 @@
       }
     },
     "1209": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -229302,7 +229301,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -229328,7 +229327,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -229354,7 +229353,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: Stage 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -229458,7 +229457,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -233155,7 +233154,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -233926,7 +233925,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -234568,7 +234567,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -235596,7 +235595,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -237510,7 +237509,7 @@
         "timingSource": "extracted",
         "forteGen": 249
       },
-      "heavy_heavy_attack_steelclash": {
+      "heavy_steelclash": {
         "label": "Heavy Attack: Heavy Attack — Steelclash",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -240318,7 +240317,7 @@
       }
     },
     "1309": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -240423,7 +240422,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -240449,7 +240448,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -240475,7 +240474,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: Stage 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -242701,7 +242700,7 @@
         "consumesResource": false,
         "source": "nanoka"
       },
-      "intro_intro_skill_answering_form_dmg_in_resonance_mode_electro_flare": {
+      "intro_answering_form_dmg_in_resonance_mode_electro_flare": {
         "label": "Intro Skill: Intro Skill — Answering Form DMG in Resonance Mode — Electro Flare",
         "skillType": "intro",
         "formulaType": "intro",
@@ -242761,7 +242760,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_answering_form_dmg_in_resonance_mode_unison": {
+      "intro_answering_form_dmg_in_resonance_mode_unison": {
         "label": "Intro Skill: Intro Skill — Answering Form DMG in Resonance Mode — Unison",
         "skillType": "intro",
         "formulaType": "intro",
@@ -242821,7 +242820,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_answering_form_manifold_unison": {
+      "intro_answering_form_manifold_unison": {
         "label": "Intro Skill: Intro Skill — Answering Form — Manifold Unison",
         "skillType": "intro",
         "formulaType": "skill",
@@ -242906,7 +242905,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_illumining_form_dmg_in_resonance_mode_electro_flare": {
+      "intro_illumining_form_dmg_in_resonance_mode_electro_flare": {
         "label": "Intro Skill: Intro Skill — Illumining Form DMG in Resonance Mode — Electro Flare",
         "skillType": "intro",
         "formulaType": "intro",
@@ -242964,7 +242963,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_illumining_form_dmg_in_resonance_mode_unison": {
+      "intro_illumining_form_dmg_in_resonance_mode_unison": {
         "label": "Intro Skill: Intro Skill — Illumining Form DMG in Resonance Mode — Unison",
         "skillType": "intro",
         "formulaType": "intro",
@@ -243026,7 +243025,7 @@
         "freezeTime": 0.5,
         "freezeSource": "FemaleXL/XinyuehuShen/CommonAnim/AM_SkillQTE_Ex_Child.uasset"
       },
-      "intro_intro_skill_illumining_form_manifold_unison": {
+      "intro_illumining_form_manifold_unison": {
         "label": "Intro Skill: Intro Skill — Illumining Form — Manifold Unison",
         "skillType": "intro",
         "formulaType": "skill",
@@ -243370,7 +243369,7 @@
       }
     },
     "1312": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -243397,7 +243396,7 @@
         "timingSource": "extracted",
         "forteGen": 120
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -243423,7 +243422,7 @@
         "timingSource": "extracted",
         "forteGen": 160
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -243885,7 +243884,7 @@
         "consumesResource": false,
         "source": "nanoka"
       },
-      "intro_intro_skill_furled_canopy_flash_rift": {
+      "intro_furled_canopy_flash_rift": {
         "label": "Intro Skill: Intro Skill — Furled Canopy — Flash Rift",
         "skillType": "intro",
         "formulaType": "basic",
@@ -243945,7 +243944,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_unfurled_canopy_thunder_rending": {
+      "intro_unfurled_canopy_thunder_rending": {
         "label": "Intro Skill: Intro Skill — Unfurled Canopy — Thunder Rending",
         "skillType": "intro",
         "formulaType": "basic",
@@ -244005,7 +244004,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_furled_canopy_sealed_delusion_unison": {
+      "intro_furled_canopy_sealed_delusion_unison": {
         "label": "Intro Skill: Intro Skill — Furled Canopy — Sealed Delusion (Unison)",
         "skillType": "intro",
         "formulaType": "basic",
@@ -244061,7 +244060,7 @@
         },
         "timingSource": "extracted"
       },
-      "intro_intro_skill_unfurled_canopy_whirling_thunder_unison": {
+      "intro_unfurled_canopy_whirling_thunder_unison": {
         "label": "Intro Skill: Intro Skill — Unfurled Canopy — Whirling Thunder (Unison)",
         "skillType": "intro",
         "formulaType": "basic",
@@ -244380,7 +244379,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -245518,7 +245517,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -246272,7 +246271,7 @@
         "timingSource": "extracted",
         "forteGen": 12
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -247148,7 +247147,7 @@
         "timingSource": "extracted",
         "forteGen": 10
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -247963,7 +247962,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -248674,7 +248673,7 @@
         "chainStage": 3,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "basic",
@@ -249106,7 +249105,7 @@
         },
         "timingSource": "extracted"
       },
-      "forte_basic_basic_attack_1": {
+      "forte_basic_1": {
         "label": "Basic Attack: Stage 1 · Forte Circuit",
         "skillType": "forte_basic",
         "formulaType": "basic",
@@ -249161,7 +249160,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_basic_basic_attack_2": {
+      "forte_basic_2": {
         "label": "Basic Attack: Stage 2 · Forte Circuit",
         "skillType": "forte_basic",
         "formulaType": "basic",
@@ -249187,7 +249186,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_basic_basic_attack_3": {
+      "forte_basic_3": {
         "label": "Basic Attack: Stage 3 · Forte Circuit",
         "skillType": "forte_basic",
         "formulaType": "basic",
@@ -249213,7 +249212,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_basic_basic_attack_4": {
+      "forte_basic_4": {
         "label": "Basic Attack: Stage 4 · Forte Circuit",
         "skillType": "forte_basic",
         "formulaType": "basic",
@@ -249239,7 +249238,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_basic_basic_attack_5": {
+      "forte_basic_5": {
         "label": "Basic Attack: Stage 5 · Forte Circuit",
         "skillType": "forte_basic",
         "formulaType": "basic",
@@ -249318,7 +249317,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_heavy_heavy_attack": {
+      "forte_heavy": {
         "label": "Heavy Attack: Tempest · Forte Circuit",
         "skillType": "forte_heavy",
         "formulaType": "basic",
@@ -251043,7 +251042,7 @@
         "staminaCost": 30,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -251609,7 +251608,7 @@
       }
     },
     "1412": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -251635,7 +251634,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -251661,7 +251660,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -251687,7 +251686,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: Stage 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -251735,7 +251734,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -253352,7 +253351,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -254126,7 +254125,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -254755,7 +254754,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_heavy_heavy_attack_starflower_blooms_damage": {
+      "forte_heavy_starflower_blooms_damage": {
         "label": "Heavy Attack: Starflower Blooms Damage · Forte Circuit",
         "skillType": "forte_heavy",
         "formulaType": "heavy",
@@ -255756,7 +255755,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -256355,7 +256354,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -256952,7 +256951,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "forte_heavy_heavy_attack_starflash": {
+      "forte_heavy_starflash": {
         "label": "Heavy Attack: Starflash · Forte Circuit",
         "skillType": "forte_heavy",
         "formulaType": "heavy",
@@ -257179,7 +257178,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -257794,7 +257793,7 @@
         },
         "timingSource": "extracted"
       },
-      "forte_heavy_heavy_slash_daybreak": {
+      "forte_heavy_slash_daybreak": {
         "label": "Forte Circuit: Heavy Slash — Daybreak",
         "skillType": "forte_heavy",
         "formulaType": "heavy",
@@ -257811,7 +257810,7 @@
         "concertoGen": 0,
         "source": "nanoka"
       },
-      "forte_heavy_heavy_slash_dawning": {
+      "forte_heavy_slash_dawning": {
         "label": "Forte Circuit: Heavy Slash — Dawning",
         "skillType": "forte_heavy",
         "formulaType": "heavy",
@@ -257828,7 +257827,7 @@
         "concertoGen": 0,
         "source": "nanoka"
       },
-      "forte_heavy_heavy_slash_nightfall": {
+      "forte_heavy_slash_nightfall": {
         "label": "Forte Circuit: Heavy Slash — Nightfall",
         "skillType": "forte_heavy",
         "formulaType": "heavy",
@@ -257845,7 +257844,7 @@
         "concertoGen": 0,
         "source": "nanoka"
       },
-      "forte_heavy_heavy_slash_lightsmash": {
+      "forte_heavy_slash_lightsmash": {
         "label": "Forte Circuit: Heavy Slash — Lightsmash",
         "skillType": "forte_heavy",
         "formulaType": "heavy",
@@ -258067,7 +258066,7 @@
         "timingSource": "extracted",
         "forteGen": 20
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -258890,7 +258889,7 @@
       }
     },
     "1509": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -258916,7 +258915,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -258942,7 +258941,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -259924,7 +259923,7 @@
       }
     },
     "1510": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -259951,7 +259950,7 @@
         "timingSource": "extracted",
         "forteGen": 1200
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -259978,7 +259977,7 @@
         "timingSource": "extracted",
         "forteGen": 2225
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -260005,7 +260004,7 @@
         "timingSource": "extracted",
         "forteGen": 2250
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: Stage 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -260027,7 +260026,7 @@
         "timingSource": "extracted",
         "forteGen": 1425
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -260809,7 +260808,7 @@
       }
     },
     "1511": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: Stage 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -260941,7 +260940,7 @@
         "timingSource": "extracted",
         "forteGen": 1600
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: Stage 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -260968,7 +260967,7 @@
         "timingSource": "extracted",
         "forteGen": 1200
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: Stage 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -260995,7 +260994,7 @@
         "timingSource": "extracted",
         "forteGen": 1800
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: Stage 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -261022,7 +261021,7 @@
         "timingSource": "extracted",
         "forteGen": 2600
       },
-      "heavy_heavy_attack_1": {
+      "heavy_1": {
         "label": "Heavy Attack: 1",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -261049,7 +261048,7 @@
         "timingSource": "extracted",
         "forteGen": 1000
       },
-      "heavy_heavy_attack_2": {
+      "heavy_2": {
         "label": "Heavy Attack: 2",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -261904,7 +261903,7 @@
         "consumesResource": false,
         "source": "nanoka"
       },
-      "intro_intro_skill_outdated_hallucination": {
+      "intro_outdated_hallucination": {
         "label": "Intro Skill: Intro Skill — Outdated Hallucination",
         "skillType": "intro",
         "formulaType": "intro",
@@ -262093,7 +262092,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -262143,7 +262142,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack_dmg_reduction": {
+      "heavy_dmg_reduction": {
         "label": "Heavy Attack: DMG Reduction",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -262718,7 +262717,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -263395,7 +263394,7 @@
       }
     },
     "1603": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "label": "Basic Attack: 1",
         "skillType": "basic",
         "formulaType": "basic",
@@ -263422,7 +263421,7 @@
         "timingSource": "extracted",
         "forteGen": -615
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "label": "Basic Attack: 2",
         "skillType": "basic",
         "formulaType": "basic",
@@ -263449,7 +263448,7 @@
         "timingSource": "extracted",
         "forteGen": -914
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "label": "Basic Attack: 3",
         "skillType": "basic",
         "formulaType": "basic",
@@ -263476,7 +263475,7 @@
         "timingSource": "extracted",
         "forteGen": -1494
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "label": "Basic Attack: 4",
         "skillType": "basic",
         "formulaType": "basic",
@@ -263511,7 +263510,7 @@
         "timingSource": "extracted",
         "forteGen": -3600
       },
-      "basic_basic_attack_5": {
+      "basic_5": {
         "label": "Basic Attack: 5",
         "skillType": "basic",
         "formulaType": "basic",
@@ -263538,7 +263537,7 @@
         "timingSource": "extracted",
         "forteGen": -1896
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -264585,7 +264584,7 @@
         "timingSource": "extracted",
         "forteGen": 10
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -265444,7 +265443,7 @@
         "timingSource": "extracted",
         "forteGen": 100
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -266103,7 +266102,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",
@@ -267030,7 +267029,7 @@
         "staminaCost": 0,
         "timingSource": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "label": "Heavy Attack",
         "skillType": "heavy",
         "formulaType": "heavy",

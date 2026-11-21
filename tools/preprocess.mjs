@@ -427,7 +427,7 @@ async function main() {
             if (autoSkillMap[rid][row.key]) {
                 autoSkillMap[rid][row.key].damageIds.push(synId);
                 // P11.5: a key with multiple damageIds is multiple hits under one
-                // cast (e.g. 1301.heavy_heavy_attack) — sum their energy gen the
+                // cast (e.g. 1301.heavy) — sum their energy gen the
                 // same way resolveSkill already sums their damage.
                 autoSkillMap[rid][row.key].energyGen   += row.energyGen ?? 0;
                 autoSkillMap[rid][row.key].concertoGen += row.concertoGen ?? 0;

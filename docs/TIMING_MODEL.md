@@ -33,7 +33,7 @@ and belongs in the rotation as its own explicit step; that is where
 
 **9 keys** roster-wide have damage after their queue point — every one a channel
 or multi-hit burst. Largest first: Lumi `forte_heavy_glare` (0.43 → 7.94 s, 21
-hits), Camellya `basic_basic_attack_4` (0.8 → 2.28 s, 20), Chisa
+hits), Camellya `basic_4` (0.8 → 2.28 s, 20), Chisa
 `skill_serrated_loop_hold`, Zani `basic_breakthrough`, Chixia `skill`, Encore
 `liberation_cosmos_rampage_damage`, Sanhua `forte_heavy_detonate_damage`,
 Aemeath `midair_mech`, Augusta `skill`. Every other step is numerically

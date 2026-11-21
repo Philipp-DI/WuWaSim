@@ -182,6 +182,7 @@ Why this order:
   suppressions becoming tombstones, and the skill-key rename). A migration
   test loads a saved build with the old keys.
 - **Decided in:** [Decide preprocessing: a slot-freeze phase or a full effect compiler](https://github.com/Philipp-DI/WuWaSim/issues/51), [Settle the full step order and each step's proof](https://github.com/Philipp-DI/WuWaSim/issues/85).
+- **Status:** done 2026-11-21 ([history](../history/2026-11-21-step-4-freeze-phase.md)).
 
 ### Step 5: One appliesToWielder verdict
 

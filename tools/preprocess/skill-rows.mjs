@@ -328,6 +328,18 @@ export function generateSkillKey(name, skillType, nodeSkillName) {
         .replace(/\bStage\s+(\d)\b/gi, '$1')
         .trim();
 
+    // The type already names the category, so a name that opens with it (no
+    // dash for the strip above to find: "Basic Attack 3", "Heavy Attack",
+    // "Intro Skill Hellflare Overload", "Heavy Slash Daybreak" under
+    // forte_heavy) drops it rather than repeating it (#73).
+    const typeWord = skillType.split('_').pop();
+    const words = clean.split(/\s+/);
+    if (words[0]?.toLowerCase() === typeWord) {
+        words.shift();
+        if (/^(?:attack|skill)\W*$/i.test(words[0] ?? '')) words.shift();
+        clean = words.join(' ');
+    }
+
     const suffix = (!clean || clean.toLowerCase() === skillType || clean.toLowerCase() === 'skill') ? '' : '_' + clean;
     return (skillType + suffix)
         .toLowerCase()

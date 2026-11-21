@@ -141,7 +141,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     // Measured in game: a Dodge Counter applies a stack right after a Basic.
     const basics = def.groups.find(group => group.name === 'Basic Attack');
     assert('Basic Attack covers all four stages, sharing one cooldown',
-        basics.keys.length === 4 && basics.keys.every(key => /^basic_basic_attack_[1-4]$/.test(key)));
+        basics.keys.length === 4 && basics.keys.every(key => /^basic_[1-4]$/.test(key)));
     assert('Dodge Counter is its OWN group, not folded into Basic Attack',
         !basics.keys.includes('basic_dodge_counter_blood_for_blood'));
     assert('exactly one resonator needs this mechanism today',

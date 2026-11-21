@@ -682,7 +682,7 @@
     "bucket": "amplify",
     "scopeByFamily": {
      "damage": [
-      "intro_intro_skill_answering_form_manifold_unison"
+      "intro_answering_form_manifold_unison"
      ]
     }
    },
@@ -693,7 +693,7 @@
       "liberation_pillars_across_heaven"
      ],
      "damage": [
-      "intro_intro_skill_answering_form_manifold_unison"
+      "intro_answering_form_manifold_unison"
      ]
     }
    },
@@ -1316,9 +1316,9 @@
     "bucket": "additive",
     "scopeByFamily": {
      "critRate": [
-      "basic_basic_attack_3",
-      "basic_basic_attack_5",
-      "heavy_heavy_attack",
+      "basic_3",
+      "basic_5",
+      "heavy",
       "liberation",
       "skill_crimson_blossom"
      ]
@@ -1330,7 +1330,7 @@
    "3": {
     "scopeByFamily": {
      "other": [
-      "basic_basic_attack_4",
+      "basic_4",
       "skill_blazing_waltz",
       "skill_vining_waltz_3"
      ]

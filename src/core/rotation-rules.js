@@ -384,7 +384,7 @@ export const STATE_DEFS = Object.freeze({
     // Multi-threading] is not followed up by one of [Basic/Skill/Intro/Tune
     // Break]" within an unstated window) has no shape in this module — the
     // same category of gap as Cantarella's unmodelled Trance-depletion exit.
-    // This is the prerequisite for her intro_intro_skill_outdated_hallucination
+    // This is the prerequisite for her intro_outdated_hallucination
     // key's needsStateModel entry (AM_SkillQte vs AM_Sp_SkillQte); the timing-
     // variant WIRING itself is not done here — see OPEN-ITEMS 22.
     1511: [
@@ -643,7 +643,7 @@ export const TIMING_VARIANT_RULES = Object.freeze({
         forte_heavy_ha_conjuration: { whenPrevSkillType: 'midair', variantMontage: 'AM_Attack05_Air.uasset' },
     },
     1511: {
-        intro_intro_skill_outdated_hallucination: { whenState: 'Algorithm Compaction', variantMontage: 'AM_Sp_SkillQte.uasset' },
+        intro_outdated_hallucination: { whenState: 'Algorithm Compaction', variantMontage: 'AM_Sp_SkillQte.uasset' },
     },
 });
 
@@ -751,7 +751,7 @@ export const STAGE_GRANTS = Object.freeze({
     // Mid-air Reminiscence → Tracing Forms Stage 2; Dodge Counter
     // Reminiscence → Tracing Forms Stage 3.
     1109: {
-        basic_basic_attack_2: {
+        basic_2: {
             after: ['midair_mid_air_attack', 'skill_compensate', 'skill_spotlight'],
             note: 'Mid-air Attack / Compensate / Spotlight chain into Basic Attack Stage 2.',
         },
@@ -770,7 +770,7 @@ export const STAGE_GRANTS = Object.freeze({
     // time to cast [Basic Attack Stage 2]."
     1207: {
         basic_2: {
-            after: ['basic_dodge_counter', 'basic_starfall', 'skill_skill_damage', 'skill_feral_fang'],
+            after: ['basic_dodge_counter', 'basic_starfall', 'skill_damage', 'skill_feral_fang'],
             note: 'Dodge Counter / Starfall / Shewolf’s Hunt / Feral Fang chain into Basic Attack Stage 2.',
         },
     },
@@ -786,24 +786,24 @@ export const STAGE_GRANTS = Object.freeze({
     // Stage 2 / Flamewing Verdict Stage 2 (Demon Hypostasis); Seraphic 5
     // loops to 3; Flamewing Verdict 1 → Seraphic 2, 2-3 → Seraphic 3.
     1208: {
-        basic_basic_attack_2: {
-            after: ['intro_intro_skill_hellflare_overload', 'basic_basic_attack_4', 'liberation_hellfire_absolution', 'heavy_volley_of_death_1'],
+        basic_2: {
+            after: ['intro_hellflare_overload', 'basic_4', 'liberation_hellfire_absolution', 'heavy_volley_of_death_1'],
             note: 'Intro / Basic 4 loop / Liberation / Volley of Death Stage 1 chain into Basic Attack Stage 2.',
         },
-        basic_basic_attack_3: {
+        basic_3: {
             after: ['heavy_volley_of_death_2', 'heavy_volley_of_death_3', 'midair_ashfall_barrage_plunging_attack'],
             note: 'Volley of Death Stage 2/3 / Plunging Attack chain into Basic Attack Stage 3.',
         },
-        basic_basic_attack_4: {
+        basic_4: {
             after: ['basic_dodge_counter_blood_for_blood'],
             note: 'Dodge Counter (Blood for Blood) chains into Basic Attack Stage 4.',
         },
         heavy_volley_of_death_2: {
-            after: ['intro_intro_skill_hellflare_overload'],
+            after: ['intro_hellflare_overload'],
             note: 'Hold Normal Attack after the Intro casts Volley of Death Stage 2.',
         },
         forte_basic_seraphic_execution_2: {
-            after: ['liberation_hellfire_absolution', 'intro_intro_skill_hellflare_overload', 'forte_heavy_flamewing_verdict_1'],
+            after: ['liberation_hellfire_absolution', 'intro_hellflare_overload', 'forte_heavy_flamewing_verdict_1'],
             note: 'Liberation / Intro / Flamewing Verdict Stage 1 chain into Seraphic Execution Stage 2 (Demon Hypostasis).',
         },
         forte_basic_seraphic_execution_3: {
@@ -811,7 +811,7 @@ export const STAGE_GRANTS = Object.freeze({
             note: 'Seraphic Execution loops 5 → 3; Flamewing Verdict Stage 2/3 chain into Seraphic Stage 3.',
         },
         forte_heavy_flamewing_verdict_2: {
-            after: ['intro_intro_skill_hellflare_overload'],
+            after: ['intro_hellflare_overload'],
             note: 'Hold Normal Attack after the Intro (in Demon Hypostasis) casts Flamewing Verdict Stage 2.',
         },
     },
@@ -819,11 +819,11 @@ export const STAGE_GRANTS = Object.freeze({
     // Mornye — Dodge Counter → Basic 2; Mid-air Attack → Basic 3; Dodge
     // Counter (Wide Field Observation Mode) → WFO Basic Stage 3.
     1209: {
-        basic_basic_attack_2: {
+        basic_2: {
             after: ['basic_dodge_counter'],
             note: 'Dodge Counter chains into Basic Attack Stage 2.',
         },
-        basic_basic_attack_3: {
+        basic_3: {
             after: ['midair_mid_air_attack'],
             note: 'Mid-air Attack chains into Basic Attack Stage 3.',
         },
@@ -885,7 +885,7 @@ export const STAGE_GRANTS = Object.freeze({
     // Steelclash variant — same move).
     1306: {
         basic_2: {
-            after: ['heavy_heavy_attack_steelclash', 'heavy_dodge_counter_heavy_attack_steelclash'],
+            after: ['heavy_steelclash', 'heavy_dodge_counter_heavy_attack_steelclash'],
             note: 'Heavy Attack (Steelclash) chains into Basic Attack Stage 2.',
         },
     },
@@ -924,7 +924,7 @@ export const STAGE_GRANTS = Object.freeze({
     // shortly after landing to cast [Basic Attack Stage 4]."
     1406: {
         basic_3: {
-            after: ['heavy_heavy_attack'],
+            after: ['heavy'],
             note: 'Heavy Attack chains into Basic Attack Stage 3 directly.',
         },
         basic_4: {
@@ -977,7 +977,7 @@ export const STAGE_GRANTS = Object.freeze({
             free: true,
             note: 'While airborne, hold Normal Attack casts Mid-air - Fleurdelys Stage 3 directly.',
         },
-        forte_basic_basic_attack_3: {
+        forte_basic_3: {
             after: ['forte_heavy_mid_air_attack_3', 'forte_heavy_may_tempest_break_the_tides'],
             note: 'Mid-air Fleurdelys Stage 3 / May Tempest Break the Tides chain into Basic - Fleurdelys Stage 3.',
         },
@@ -993,7 +993,7 @@ export const STAGE_GRANTS = Object.freeze({
             note: 'Intro chains into Thus Spoke the Blade: Inkwash Stage 3.',
         },
         forte_heavy_thus_spoke_the_blade_inkwash_4: {
-            after: ['heavy_heavy_attack'],
+            after: ['heavy'],
             note: 'Heavy Attack chains into Thus Spoke the Blade: Inkwash Stage 4.',
         },
     },
@@ -1012,8 +1012,8 @@ export const STAGE_GRANTS = Object.freeze({
     // Sigrika has at least 50 of [Full Stop], her Basic Attack cycle starts
     // from Stage 2." (Full Stop tracked via RESOURCE_DEFS.)
     1412: {
-        basic_basic_attack_2: {
-            after: ['intro', 'heavy_heavy_attack'],
+        basic_2: {
+            after: ['intro', 'heavy'],
             resource: { name: 'Full Stop', atLeast: 50 },
             note: 'Intro / Heavy chain into Basic Stage 2; with ≥50 Full Stop her Basic cycle always starts at Stage 2.',
         },
@@ -1064,7 +1064,7 @@ export const STAGE_GRANTS = Object.freeze({
     1509: {
         basic_spark_collision_lv_2: { free: true, note: 'Spark Collision levels are charge strengths, not combo stages.' },
         basic_spark_collision_lv_3: { free: true, note: 'Spark Collision levels are charge strengths, not combo stages.' },
-        basic_basic_attack_2: {
+        basic_2: {
             after: ['skill_lynae_style_palettes'],
             note: 'Lynae-Style Palettes chains into Basic Attack Stage 2.',
         },
@@ -1079,7 +1079,7 @@ export const STAGE_GRANTS = Object.freeze({
     // named Scythe variants (no trailing digit → invisible to the stage
     // parser), so Stage 4's real predecessors are curated here.
     1510: {
-        basic_basic_attack_3: {
+        basic_3: {
             after: ['basic_ground_dodge_counter'],
             note: 'Dodge Counter chains into Basic Attack Stage 3.',
         },
@@ -1095,20 +1095,20 @@ export const STAGE_GRANTS = Object.freeze({
     // lands to cast [Heavy Attack Stage 2]"); the three Threading heavies and
     // Deadlock chain into Thread Shredding Stage 2.
     1511: {
-        basic_basic_attack_2: {
+        basic_2: {
             after: ['skill_pulse_interference'],
             note: 'Resonance Skill (Pulse Interference) chains into Basic Attack Stage 2.',
         },
-        basic_basic_attack_3: {
-            after: ['heavy_heavy_attack_1'],
+        basic_3: {
+            after: ['heavy_1'],
             note: 'Heavy Attack Stage 1 chains into Basic Attack Stage 3.',
         },
-        basic_basic_attack_4: {
+        basic_4: {
             after: ['basic_dodge_counter'],
             note: 'Dodge Counter chains into Basic Attack Stage 4.',
         },
-        heavy_heavy_attack_2: {
-            after: ['basic_basic_attack_3', 'basic_dodge_counter', 'skill_pulse_interference'],
+        heavy_2: {
+            after: ['basic_3', 'basic_dodge_counter', 'skill_pulse_interference'],
             note: 'Hold after Basic 3 / Dodge Counter / Pulse Interference casts Heavy Attack Stage 2 directly.',
         },
         basic_thread_shredding_2: {
@@ -1152,7 +1152,7 @@ export const STAGE_GRANTS = Object.freeze({
     // Basic 2.
     1608: {
         basic_2: {
-            after: ['heavy_heavy_attack'],
+            after: ['heavy'],
             note: 'Heavy Attack chains into Basic Attack Stage 2.',
         },
         basic_3: {
@@ -1683,9 +1683,9 @@ export const TARGET_STACK_DEFS = Object.freeze({
         stackSeconds: 5.5,
         icdSeconds: 5,
         groups: [
-            { name: 'Intro Skill', keys: ['intro_intro_skill_hellflare_overload'] },
+            { name: 'Intro Skill', keys: ['intro_hellflare_overload'] },
             { name: 'Basic Attack',
-              keys: ['basic_basic_attack_1', 'basic_basic_attack_2', 'basic_basic_attack_3', 'basic_basic_attack_4'] },
+              keys: ['basic_1', 'basic_2', 'basic_3', 'basic_4'] },
             { name: 'Basic Attack - Seraphic Execution',
               keys: ['forte_basic_seraphic_execution_1', 'forte_basic_seraphic_execution_2',
                   'forte_basic_seraphic_execution_3', 'forte_basic_seraphic_execution_4',

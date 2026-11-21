@@ -173,13 +173,13 @@ const isUncond = e => e.window ? e.window.type === 'always' : (e.conditionKind =
         const build = setChain(createBuild(changli), 2);
         const isActive = (sim, i) => sim.steps[i].activeBuffNames.includes(s2.condition);
 
-        const capture = simulateRotation({ build: { ...build, rotation: ['skill_true_sight_capture', 'basic_basic_attack_1'] }, dataset: d, target });
+        const capture = simulateRotation({ build: { ...build, rotation: ['skill_true_sight_capture', 'basic_1'] }, dataset: d, target });
         assert('True Sight CAPTURE (sibling, not in the OR list) does NOT trigger the buff', !isActive(capture, 1));
 
-        const charge = simulateRotation({ build: { ...build, rotation: ['skill_true_sight_charge', 'basic_basic_attack_1'] }, dataset: d, target });
+        const charge = simulateRotation({ build: { ...build, rotation: ['skill_true_sight_charge', 'basic_1'] }, dataset: d, target });
         assert('True Sight CHARGE (in the OR list) DOES trigger the buff', isActive(charge, 1));
 
-        const lib = simulateRotation({ build: { ...build, rotation: ['liberation', 'basic_basic_attack_1'] }, dataset: d, target });
+        const lib = simulateRotation({ build: { ...build, rotation: ['liberation', 'basic_1'] }, dataset: d, target });
         assert('Liberation (in the OR list) DOES trigger the buff', isActive(lib, 1));
     } else { passed += 4; }
 }

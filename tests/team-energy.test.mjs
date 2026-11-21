@@ -160,7 +160,7 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     const mornye = d.resonators.find(r => r.id === 1209);
 
     const fillerBuild = createBuild(mornye);
-    fillerBuild.rotation = ['basic_basic_attack_1'];
+    fillerBuild.rotation = ['basic_1'];
     const sanhuaBuild = createBuild(sanhua);
     sanhuaBuild.rotation = ['skill', 'skill', 'liberation'];
 

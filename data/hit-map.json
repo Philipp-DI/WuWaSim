@@ -21,7 +21,7 @@
    "basic_5": [
     "1102005002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1102010001",
     "1102010001",
     "1102010001",
@@ -76,7 +76,7 @@
    "basic_4": [
     "1103100401"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1103110001"
    ],
    "midair_mid_air_attack": [
@@ -121,7 +121,7 @@
     "1104005101",
     "1104005102"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1104011001"
    ],
    "midair_mid_air_attack": [
@@ -266,7 +266,7 @@
    "basic_4": [
     "1106004001"
    ],
-   "heavy_heavy_attack_frostfall": [
+   "heavy_frostfall": [
     "1106010001",
     "1106010001",
     "1106010001",
@@ -355,7 +355,7 @@
     "110701304",
     "110701305"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "110706001",
     "110706002",
     "110706001",
@@ -539,17 +539,17 @@
    ]
   },
   "1109": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "110900101"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "110900201",
     "110900202"
    ],
-   "basic_basic_attack_3_unremarkable": [
+   "basic_3_unremarkable": [
     "110900302"
    ],
-   "basic_basic_attack_3_commendable": [
+   "basic_3_commendable": [
     "110900301"
    ],
    "midair_mid_air_attack": [
@@ -725,7 +725,7 @@
    "basic_4": [
     "1202004001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1202007001"
    ],
    "heavy_full_charge_heavy_attack": [
@@ -796,7 +796,7 @@
    "basic_woolies_damage": [
     "1203900001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1203100002"
    ],
    "basic_dodge_counter": [
@@ -917,20 +917,20 @@
    ]
   },
   "1205": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1205001000",
     "1205001001"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1205002001",
     "1205002002"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1205003001",
     "1205003002",
     "1205003003"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "1205004001",
     "1205004002",
     "1205004002",
@@ -1014,7 +1014,7 @@
     "1206004002",
     "1206004002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1206101101"
    ],
    "heavy_rhapsodic_riff": [
@@ -1184,7 +1184,7 @@
     "120730101",
     "120730102"
    ],
-   "skill_skill_damage": [
+   "skill_damage": [
     "120760102"
    ],
    "skill_feral_fang": [
@@ -1232,21 +1232,21 @@
    ]
   },
   "1208": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1208001001"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1208002001",
     "1208002002",
     "1208002004"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1208003001",
     "1208003002",
     "1208003003",
     "1208003004"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "1208004005"
    ],
    "basic_dodge_counter_blood_for_blood": [
@@ -1297,7 +1297,7 @@
     "12083020030",
     "12083020030"
    ],
-   "intro_intro_skill_hellflare_overload": [
+   "intro_hellflare_overload": [
     "1208401001"
    ],
    "forte_basic_seraphic_execution_1": [
@@ -1350,12 +1350,12 @@
    ]
   },
   "1209": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "120900101",
     "120900102",
     "120900102"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "120900201",
     "120900202",
     "120900203",
@@ -1363,7 +1363,7 @@
     "120900203",
     "120900203"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "120900301",
     "120900302",
     "120900302",
@@ -1372,7 +1372,7 @@
     "120900302",
     "120900302"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "120900402"
    ],
    "basic_wide_field_observation_mode_1": [
@@ -1395,7 +1395,7 @@
     "120900903",
     "120900903"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "120902401",
     "120902402",
     "120902403"
@@ -1837,7 +1837,7 @@
     "1301004011",
     "1301004012"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1301200901",
     "1301200902",
     "1301200903",
@@ -1936,7 +1936,7 @@
    "basic_4": [
     "1302004001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1302010001",
     "1302010002"
    ],
@@ -2018,7 +2018,7 @@
     "1303005001",
     "1303005002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1303100001"
    ],
    "midair_mid_air_attack": [
@@ -2114,7 +2114,7 @@
     "1304004001",
     "1304004002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1304100001",
     "1304100001",
     "1304100001",
@@ -2315,7 +2315,7 @@
     "1306004002",
     "1306004003"
    ],
-   "heavy_heavy_attack_steelclash": [
+   "heavy_steelclash": [
     "1306050001",
     "1306050001",
     "1306050001"
@@ -2594,14 +2594,14 @@
    ]
   },
   "1309": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1309001010"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1309002010",
     "1309002020"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1309003010",
     "1309003010",
     "1309003010",
@@ -2610,7 +2610,7 @@
     "1309003010",
     "1309003010"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "1309004010",
     "1309004020"
    ],
@@ -2905,14 +2905,14 @@
    "liberation_soaring_pillar": [
     "1311240404"
    ],
-   "intro_intro_skill_answering_form_dmg_in_resonance_mode_electro_flare": [
+   "intro_answering_form_dmg_in_resonance_mode_electro_flare": [
     "1311130101",
     "1311130102",
     "1311130101",
     "1311130102",
     "1311130103"
    ],
-   "intro_intro_skill_answering_form_dmg_in_resonance_mode_unison": [
+   "intro_answering_form_dmg_in_resonance_mode_unison": [
     "1311130201",
     "1311130202",
     "1311130203",
@@ -2920,7 +2920,7 @@
     "1311130204",
     "1311130204"
    ],
-   "intro_intro_skill_answering_form_manifold_unison": [
+   "intro_answering_form_manifold_unison": [
     "1311130301",
     "1311130302",
     "1311130303",
@@ -2928,7 +2928,7 @@
     "1311130304",
     "1311130304"
    ],
-   "intro_intro_skill_illumining_form_dmg_in_resonance_mode_electro_flare": [
+   "intro_illumining_form_dmg_in_resonance_mode_electro_flare": [
     "1311230101",
     "1311230102",
     "1311230102",
@@ -2940,7 +2940,7 @@
     "1311230103",
     "1311230103"
    ],
-   "intro_intro_skill_illumining_form_dmg_in_resonance_mode_unison": [
+   "intro_illumining_form_dmg_in_resonance_mode_unison": [
     "1311230201",
     "1311230201",
     "1311230201",
@@ -2951,7 +2951,7 @@
     "1311230213",
     "1311230213"
    ],
-   "intro_intro_skill_illumining_form_manifold_unison": [
+   "intro_illumining_form_manifold_unison": [
     "1311230301",
     "1311230301",
     "1311230301",
@@ -3009,15 +3009,15 @@
    ]
   },
   "1312": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1312001001"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1312002001",
     "1312002001",
     "1312002002"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1312003001",
     "1312003001",
     "1312003001",
@@ -3098,7 +3098,7 @@
    "liberation_blight_rain_miasmic_thunder": [
     "1312071002"
    ],
-   "intro_intro_skill_furled_canopy_flash_rift": [
+   "intro_furled_canopy_flash_rift": [
     "1312040001",
     "1312040001",
     "1312040002",
@@ -3106,14 +3106,14 @@
     "1312040002",
     "1312040002"
    ],
-   "intro_intro_skill_unfurled_canopy_thunder_rending": [
+   "intro_unfurled_canopy_thunder_rending": [
     "1312040003",
     "1312040004",
     "1312040004",
     "1312040005",
     "1312040006"
    ],
-   "intro_intro_skill_furled_canopy_sealed_delusion_unison": [
+   "intro_furled_canopy_sealed_delusion_unison": [
     "1312040101",
     "1312040101",
     "1312040102",
@@ -3121,7 +3121,7 @@
     "1312040102",
     "1312040102"
    ],
-   "intro_intro_skill_unfurled_canopy_whirling_thunder_unison": [
+   "intro_unfurled_canopy_whirling_thunder_unison": [
     "1312040103",
     "1312040104",
     "1312040104",
@@ -3176,7 +3176,7 @@
     "1402004001",
     "1402004003"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1402200001",
     "1402200001",
     "1402200001"
@@ -3302,7 +3302,7 @@
     "1404005005",
     "1404005006"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1404100001",
     "1404100002",
     "1404100002",
@@ -3392,7 +3392,7 @@
    "basic_4": [
     "1405004001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1405014001"
    ],
    "midair_mid_air_attack": [
@@ -3476,7 +3476,7 @@
     "1406003003",
     "1406003003"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1406204002",
     "1406204002",
     "1406204002"
@@ -3575,7 +3575,7 @@
     "1407004030",
     "1407004040"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1407010010"
    ],
    "basic_aimed_shot": [
@@ -3675,7 +3675,7 @@
     "140900361",
     "140900371"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "140904101",
     "140904101",
     "140904101",
@@ -3706,29 +3706,29 @@
     "140921401",
     "140921402"
    ],
-   "forte_basic_basic_attack_1": [
+   "forte_basic_1": [
     "140920101"
    ],
-   "forte_basic_basic_attack_2": [
+   "forte_basic_2": [
     "140920201",
     "140920202",
     "140920203",
     "140920204"
    ],
-   "forte_basic_basic_attack_3": [
+   "forte_basic_3": [
     "140920301",
     "140920302",
     "140920303",
     "140920304"
    ],
-   "forte_basic_basic_attack_4": [
+   "forte_basic_4": [
     "140920431",
     "140920431",
     "140920431",
     "140920431",
     "140920431"
    ],
-   "forte_basic_basic_attack_5": [
+   "forte_basic_5": [
     "140920531",
     "140920541"
    ],
@@ -3742,7 +3742,7 @@
     "140920601",
     "140920601"
    ],
-   "forte_heavy_heavy_attack": [
+   "forte_heavy": [
     "140921101",
     "140921102"
    ],
@@ -3899,7 +3899,7 @@
    "midair_mid_air_attack": [
     "1411010001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1411100001"
    ],
    "basic_dodge_counter": [
@@ -3972,19 +3972,19 @@
    ]
   },
   "1412": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1412001001"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1412002001",
     "1412002002"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1412003001",
     "1412003002",
     "1412003003"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "1412004001",
     "1412004002",
     "1412004003",
@@ -3996,7 +3996,7 @@
     "1412005011",
     "1412005012"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1412201001",
     "1412201001"
    ],
@@ -4230,7 +4230,7 @@
    "basic_dodge_counter": [
     "1502007003"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1502008001",
     "1502008001",
     "1502008001",
@@ -4287,7 +4287,7 @@
    "basic_5": [
     "1503005002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1503608011"
    ],
    "midair_mid_air_attack_1": [
@@ -4322,7 +4322,7 @@
    "intro": [
     "1503401011"
    ],
-   "forte_heavy_heavy_attack_starflower_blooms_damage": [
+   "forte_heavy_starflower_blooms_damage": [
     "1503608014",
     "1503608015"
    ],
@@ -4432,7 +4432,7 @@
    "basic_4": [
     "1505004001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1505201001"
    ],
    "basic_plunging_attack": [
@@ -4489,7 +4489,7 @@
     "1506003010",
     "1506003010"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1506011010",
     "1506011010",
     "1506011010",
@@ -4552,7 +4552,7 @@
    "forte_heavy_utter_confession": [
     "1506400010"
    ],
-   "forte_heavy_heavy_attack_starflash": [
+   "forte_heavy_starflash": [
     "1506012010",
     "1506012010",
     "1506012010"
@@ -4586,7 +4586,7 @@
     "150710102",
     "150710102"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "150720101",
     "150720102",
     "150720105",
@@ -4663,7 +4663,7 @@
     "1508007004",
     "1508007005"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1508002001",
     "1508002002"
    ],
@@ -4811,15 +4811,15 @@
    ]
   },
   "1509": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1509001001"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1509002001",
     "1509002002",
     "1509002003"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1509003001"
    ],
    "basic_dodge_counter": [
@@ -4962,15 +4962,15 @@
    ]
   },
   "1510": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "151000101",
     "151000102"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "151000201",
     "151000202"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "151000301",
     "151000301",
     "151000301",
@@ -5002,10 +5002,10 @@
     "151000301",
     "151000301"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "151000401"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "151001001"
    ],
    "midair_mid_air_attack_1": [
@@ -5082,7 +5082,7 @@
    ]
   },
   "1511": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "151100101",
     "151100101",
     "151100101",
@@ -5091,17 +5091,17 @@
     "151100101",
     "151100102"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "151100201",
     "151100202",
     "151100202"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "151100301",
     "151100303",
     "151100304"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "151100401",
     "151100402",
     "151100402",
@@ -5109,12 +5109,12 @@
     "151100403",
     "151100404"
    ],
-   "heavy_heavy_attack_1": [
+   "heavy_1": [
     "151102101",
     "151102102",
     "151102103"
    ],
-   "heavy_heavy_attack_2": [
+   "heavy_2": [
     "151102201",
     "151102203",
     "151102202",
@@ -5226,7 +5226,7 @@
    "liberation_old_net_deep_dive_override": [
     "151104201"
    ],
-   "intro_intro_skill_outdated_hallucination": [
+   "intro_outdated_hallucination": [
     "151105201",
     "151105202"
    ],
@@ -5248,7 +5248,7 @@
    "basic_4": [
     "1601004001"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1601011001"
    ],
    "midair_mid_air_attack": [
@@ -5286,7 +5286,7 @@
    "basic_3": [
     "1602001003"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1602100001",
     "1602100001",
     "1602100001"
@@ -5370,19 +5370,19 @@
    ]
   },
   "1603": {
-   "basic_basic_attack_1": [
+   "basic_1": [
     "1603001001"
    ],
-   "basic_basic_attack_2": [
+   "basic_2": [
     "1603002001",
     "1603002002"
    ],
-   "basic_basic_attack_3": [
+   "basic_3": [
     "1603003001",
     "1603003002",
     "1603003003"
    ],
-   "basic_basic_attack_4": [
+   "basic_4": [
     "1603004001",
     "1603004002",
     "1603004003",
@@ -5404,13 +5404,13 @@
     "1603004004",
     "1603004004"
    ],
-   "basic_basic_attack_5": [
+   "basic_5": [
     "1603005000",
     "1603005001",
     "1603005002",
     "1603005005"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1603200003",
     "1603200004",
     "1603200005"
@@ -5515,7 +5515,7 @@
     "1604003006",
     "1604003007"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1604007001"
    ],
    "midair_mid_air_attack": [
@@ -5602,7 +5602,7 @@
     "1606004002",
     "1606004002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1606006001"
    ],
    "midair_mid_air_attack": [
@@ -5655,7 +5655,7 @@
     "1607003001",
     "1607003002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1607100001",
     "1607100002"
    ],
@@ -5766,7 +5766,7 @@
     "1608003002",
     "1608003002"
    ],
-   "heavy_heavy_attack": [
+   "heavy": [
     "1608005001",
     "1608005002"
    ],

@@ -126,7 +126,7 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     // Camellya's Vining Waltz is the case the rule exists for: 20 instants at
     // 0.12s spacing, StateNextAtt open at 0.8s. Tapping through to Stage 5
     // lands 5 of 20 — so 0.8s cannot be the cost of all 20.
-    const spin = d.autoSkillMap['1603'].basic_basic_attack_4;
+    const spin = d.autoSkillMap['1603'].basic_4;
     assert('Camellya\'s 20-hit spin is charged to its last hit, not its queue point',
         close(resolveStepDuration(spin, d), 2.28) && spin.stepDuration === 0.8);
 
@@ -633,7 +633,7 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     assert('a montage reached from rows that disagree on stamina reports null',
         artifact.actionableTimes['1603'].skill_vining_waltz_3.staminaCost === null);
     assert('a montage whose rows agree still reports the cost',
-        artifact.actionableTimes['1603'].heavy_heavy_attack.staminaCost === 25);
+        artifact.actionableTimes['1603'].heavy.staminaCost === 25);
 
     // Switch behaviour is a WINDOW, not a flag.
     const switching = entries.filter(({ entry }) => entry.switchBehavior);
@@ -641,7 +641,7 @@ const target = { level: 90, atkLv: 90, resistances: {} };
         switching.length > 0 && switching.every(({ entry }) =>
             [...(entry.switchBehavior.endsOnSwitch ?? []), ...(entry.switchBehavior.cannotSwitch ?? [])]
                 .every(window => typeof window.from === 'number')));
-    const camellyaSpin = artifact.actionableTimes['1603'].basic_basic_attack_4;
+    const camellyaSpin = artifact.actionableTimes['1603'].basic_4;
     assert('Camellya\'s 20-hit spin ends on switch only from 1.2s, not from its start',
         camellyaSpin.switchBehavior.endsOnSwitch[0].from === 1.2);
 

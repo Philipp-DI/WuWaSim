@@ -118,7 +118,7 @@ const DISTINCT_GRANTS = {
     // Built so that EVERY other gate passes: the stat is one the resolver reads,
     // the category matches the hit exactly, and nothing else would exclude it.
     // Only the recipient may keep it out.
-    const hit = { element: 1, skillType: 'heavy', skillKey: 'heavy_heavy_attack' };
+    const hit = { element: 1, skillType: 'heavy', skillKey: 'heavy' };
     const self = { stat: 'amplify', value: 0.5, element: null, skillType: 'heavy' };
     const incoming = { ...self, recipient: 'incoming' };
 

@@ -52,7 +52,7 @@ assert('fixture resonators found', !!mornyeReso && !!lynaeReso);
 // always lands at mi=1 and gets a real swap-in.
 function teamWith(fillerReso, targetReso, targetRotation) {
     const fillerBuild = createBuild(fillerReso);
-    fillerBuild.rotation = ['basic_basic_attack_1'];
+    fillerBuild.rotation = ['basic_1'];
     const targetBuild = createBuild(targetReso);
     targetBuild.rotation = targetRotation;
 
@@ -66,7 +66,7 @@ function teamWith(fillerReso, targetReso, targetRotation) {
 
 // ── Robust intro-key lookup (Lynae: key isn't literally 'intro') ───────────
 {
-    const { team, resolveBuild } = teamWith(mornyeReso, lynaeReso, ['basic_basic_attack_1']);
+    const { team, resolveBuild } = teamWith(mornyeReso, lynaeReso, ['basic_1']);
     const result = simulateTeamRotation({ team, resolveBuild, dataset: d, target, passCount: 1 });
 
     const lynaeIntro = result.segments.find(s => s.kind === 'intro' && s.resonatorId === LYNAE_ID);
@@ -78,11 +78,11 @@ function teamWith(fillerReso, targetReso, targetRotation) {
 //    auto-cast Intro step (Mornye: her key literally is 'intro') ───────────
 {
     const { team: teamA, resolveBuild: resolveA } =
-        teamWith(lynaeReso, mornyeReso, ['intro', 'basic_basic_attack_1']);
+        teamWith(lynaeReso, mornyeReso, ['intro', 'basic_1']);
     const resultA = simulateTeamRotation({ team: teamA, resolveBuild: resolveA, dataset: d, target, passCount: 1 });
 
     const { team: teamB, resolveBuild: resolveB } =
-        teamWith(lynaeReso, mornyeReso, ['basic_basic_attack_1']);
+        teamWith(lynaeReso, mornyeReso, ['basic_1']);
     const resultB = simulateTeamRotation({ team: teamB, resolveBuild: resolveB, dataset: d, target, passCount: 1 });
 
     const totalA = resultA.memberTotals.find(m => m.resonatorId === MORNYE_ID)?.damage ?? NaN;
@@ -101,7 +101,7 @@ function teamWith(fillerReso, targetReso, targetRotation) {
 // ── Build editor (direct simulateRotation) is unaffected ────────────────────
 {
     const build = createBuild(mornyeReso);
-    build.rotation = ['intro', 'basic_basic_attack_1'];
+    build.rotation = ['intro', 'basic_1'];
     const sim = simulateRotation({ build, dataset: d, target });
     assert('build-editor simulateRotation still honors a manually placed Intro step',
         sim.steps.some(s => s.skillType === 'intro') && sim.totals.stepCount === 2);

@@ -2,7 +2,7 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-10-19T16:05:33.911Z",
+    "generatedAt": "2026-11-21T19:04:30.390Z",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), longest exact-prefix match against that resonator's row ids, then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
       "bulletChain": 947,
@@ -212,7 +212,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.7683,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -899,7 +899,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -1290,7 +1290,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.7333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -2515,7 +2515,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack_frostfall": {
+      "heavy_frostfall": {
         "stepDuration": 0.6667,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -3126,7 +3126,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.9,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -4540,7 +4540,7 @@
       }
     },
     "1109": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.426,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -4568,7 +4568,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.4834,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -4598,7 +4598,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3_unremarkable": {
+      "basic_3_unremarkable": {
         "stepDuration": 1,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -4624,7 +4624,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3_commendable": {
+      "basic_3_commendable": {
         "stepDuration": 1,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -5915,7 +5915,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.3261,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -6652,7 +6652,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.9411,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -7596,7 +7596,7 @@
       }
     },
     "1205": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.3494,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -7627,7 +7627,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.4196,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -7657,7 +7657,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.6,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -7689,7 +7689,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 1,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -8314,7 +8314,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.7551,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -9521,7 +9521,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "skill_skill_damage": {
+      "skill_damage": {
         "stepDuration": 0.9326,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -9953,7 +9953,7 @@
       }
     },
     "1208": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.3013,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -9981,7 +9981,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.6961,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10013,7 +10013,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.7994,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10084,7 +10084,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 0.8995,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10374,7 +10374,7 @@
         "route": "skillRow",
         "provenance": "extracted"
       },
-      "intro_intro_skill_hellflare_overload": {
+      "intro_hellflare_overload": {
         "stepDuration": 0.5347,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10636,7 +10636,7 @@
       }
     },
     "1209": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.35,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10666,7 +10666,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.75,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10698,7 +10698,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.65,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10760,7 +10760,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 1.85,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -10892,7 +10892,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.5,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -14257,7 +14257,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.0396,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -14967,7 +14967,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.1744,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -15458,7 +15458,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.47,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -16108,7 +16108,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.45,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -17800,7 +17800,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack_steelclash": {
+      "heavy_steelclash": {
         "stepDuration": 0.6751,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -19792,7 +19792,7 @@
       }
     },
     "1309": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.3667,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -19820,7 +19820,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.4796,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -19850,7 +19850,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.6667,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -19878,7 +19878,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 0.4353,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -21754,7 +21754,7 @@
         "route": "skillRow",
         "provenance": "extracted"
       },
-      "intro_intro_skill_answering_form_dmg_in_resonance_mode_electro_flare": {
+      "intro_answering_form_dmg_in_resonance_mode_electro_flare": {
         "stepDuration": 0.962,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -21821,7 +21821,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_answering_form_dmg_in_resonance_mode_unison": {
+      "intro_answering_form_dmg_in_resonance_mode_unison": {
         "stepDuration": 0.7333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -21855,7 +21855,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_answering_form_manifold_unison": {
+      "intro_answering_form_manifold_unison": {
         "stepDuration": 0.7333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -21918,7 +21918,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_illumining_form_dmg_in_resonance_mode_electro_flare": {
+      "intro_illumining_form_dmg_in_resonance_mode_electro_flare": {
         "stepDuration": 1.5333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -21986,7 +21986,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_illumining_form_dmg_in_resonance_mode_unison": {
+      "intro_illumining_form_dmg_in_resonance_mode_unison": {
         "stepDuration": 2.5333,
         "stepDurationRule": "nextAtt",
         "freezeTime": 0.5,
@@ -22028,7 +22028,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_illumining_form_manifold_unison": {
+      "intro_illumining_form_manifold_unison": {
         "stepDuration": 2.5333,
         "stepDurationRule": "nextAtt",
         "freezeTime": 0.5,
@@ -22217,7 +22217,7 @@
       }
     },
     "1312": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.3667,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -22245,7 +22245,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.7016,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -22277,7 +22277,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 1.15,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -22655,7 +22655,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_furled_canopy_flash_rift": {
+      "intro_furled_canopy_flash_rift": {
         "stepDuration": 1.6789,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -22695,7 +22695,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_unfurled_canopy_thunder_rending": {
+      "intro_unfurled_canopy_thunder_rending": {
         "stepDuration": 1.3762,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -22741,7 +22741,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_furled_canopy_sealed_delusion_unison": {
+      "intro_furled_canopy_sealed_delusion_unison": {
         "stepDuration": 1.6789,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -22773,7 +22773,7 @@
         "route": "skillRow",
         "provenance": "extracted"
       },
-      "intro_intro_skill_unfurled_canopy_whirling_thunder_unison": {
+      "intro_unfurled_canopy_whirling_thunder_unison": {
         "stepDuration": 1.6789,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -23108,7 +23108,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.4,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -24118,7 +24118,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.6667,
         "stepDurationRule": "sequenceLength",
         "freezeTime": null,
@@ -24948,7 +24948,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.7458,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -25554,7 +25554,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.4584,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -26229,7 +26229,7 @@
         "route": "skillRow",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.6628,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -26710,7 +26710,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -26915,7 +26915,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_basic_basic_attack_1": {
+      "forte_basic_1": {
         "stepDuration": 0.3,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -26946,7 +26946,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_basic_basic_attack_2": {
+      "forte_basic_2": {
         "stepDuration": 0.7625,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -27012,7 +27012,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_basic_basic_attack_3": {
+      "forte_basic_3": {
         "stepDuration": 0.9,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -27049,7 +27049,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_basic_basic_attack_4": {
+      "forte_basic_4": {
         "stepDuration": 0.9,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -27080,7 +27080,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_basic_basic_attack_5": {
+      "forte_basic_5": {
         "stepDuration": 0.7917,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -27176,7 +27176,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_heavy_heavy_attack": {
+      "forte_heavy": {
         "stepDuration": 0.7018,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -28332,7 +28332,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.8333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -28860,7 +28860,7 @@
       }
     },
     "1412": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.3333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -28886,7 +28886,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.6,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -28913,7 +28913,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.7333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -28941,7 +28941,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 1.3,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -28989,7 +28989,7 @@
         "route": "skillRow",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.7019,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -30335,7 +30335,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.5507,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -31421,7 +31421,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.6673,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -31747,7 +31747,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_heavy_heavy_attack_starflower_blooms_damage": {
+      "forte_heavy_starflower_blooms_damage": {
         "stepDuration": 0.5663,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -32796,7 +32796,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.1506,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -33179,7 +33179,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.0086,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -33528,7 +33528,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "forte_heavy_heavy_attack_starflash": {
+      "forte_heavy_starflash": {
         "stepDuration": 0.8265,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -33877,7 +33877,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.0333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -34964,7 +34964,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.6,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -35980,7 +35980,7 @@
       }
     },
     "1509": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.5151,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -36039,7 +36039,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.9329,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -36106,7 +36106,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.7285,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -37081,7 +37081,7 @@
       }
     },
     "1510": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.4667,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -37111,7 +37111,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.8845,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -37176,7 +37176,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.8909,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -37202,7 +37202,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 0.5699,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
@@ -37221,7 +37221,7 @@
         "route": "skillRow",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.9709,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -37956,7 +37956,7 @@
       }
     },
     "1511": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 1.3372,
         "stepDurationRule": "nextAtt",
         "leadInPhaseMontage": "FemaleM/Lucy/CommonAnim/AM_Attack01_Start.uasset",
@@ -37984,7 +37984,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.5333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -38016,7 +38016,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.9333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -38071,7 +38071,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 1.2,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -38105,7 +38105,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack_1": {
+      "heavy_1": {
         "stepDuration": 0.653,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -38137,7 +38137,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack_2": {
+      "heavy_2": {
         "stepDuration": 1.4663,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -38733,7 +38733,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "intro_intro_skill_outdated_hallucination": {
+      "intro_outdated_hallucination": {
         "stepDuration": 0.7333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -38982,7 +38982,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.9612,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -39401,7 +39401,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.6667,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -39967,7 +39967,7 @@
       }
     },
     "1603": {
-      "basic_basic_attack_1": {
+      "basic_1": {
         "stepDuration": 0.3,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -39998,7 +39998,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_2": {
+      "basic_2": {
         "stepDuration": 0.5,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -40031,7 +40031,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_3": {
+      "basic_3": {
         "stepDuration": 0.9,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -40066,7 +40066,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_4": {
+      "basic_4": {
         "stepDuration": 0.8,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -40143,7 +40143,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "basic_basic_attack_5": {
+      "basic_5": {
         "stepDuration": 1.3067,
         "stepDurationRule": "nextAtt",
         "leadInPhaseMontage": "FemaleM/Chun/CommonAnim/AM_Attack05_Start.uasset",
@@ -40208,7 +40208,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 1.32,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -41038,7 +41038,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.6337,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -41976,7 +41976,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.5712,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -42514,7 +42514,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.7906,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -43437,7 +43437,7 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
-      "heavy_heavy_attack": {
+      "heavy": {
         "stepDuration": 0.9366,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,

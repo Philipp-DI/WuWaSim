@@ -156,7 +156,7 @@ function rowKeysByDamageId(rid, sourceRid = rid) {
 // from `timing-data.json` (for Rover, the MALE path, since the dataset's rid is
 // the male-bodied one) while `actionable-times.json` has been substituted onto
 // the female asset. Yesterday's gender fix therefore desynchronised them and
-// silently cost Aero Rover's `heavy_heavy_attack` both of its joined rows
+// silently cost Aero Rover's `heavy` both of its joined rows
 // (`1406009 长按-极限闪避反击`, `1406101 重击`) — a regression that only appeared
 // when the join was rebuilt, because the committed artifact predated it.
 //
@@ -164,7 +164,7 @@ function rowKeysByDamageId(rid, sourceRid = rid) {
 // it restores the match without loosening anything.~~ WRONG, caught by a
 // follow-up audit (2026-09-21): `genderMirroredFrom` is stamped only when
 // `toFemaleRover` performs the male->female SUBSTITUTION itself.
-// `heavy_heavy_attack`'s bullets list the raw female `AM_W_Attack10` before the
+// `heavy`'s bullets list the raw female `AM_W_Attack10` before the
 // male `AM_Attack10`, so `bulletChainEntry` keeps the unstamped female copy and
 // drops the substituted, stamped one; its male-named alias is nowhere in this
 // index. `1406009`/`1406101` (and `1406203`, same cause) therefore STILL

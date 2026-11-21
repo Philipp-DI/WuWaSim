@@ -137,13 +137,13 @@ const rowsOfKey = (resonatorId, key) => {
 // attribution legitimately differs from its key's `formulaType`.
 {
     const calcharo = resonatorNamed('Calcharo');
-    const rows = rowsOfKey(calcharo.id, 'heavy_heavy_attack');
+    const rows = rowsOfKey(calcharo.id, 'heavy');
     const stated = rows.map(row => (row.dmgTypes ?? []).join('+'));
-    assert('Calcharo heavy_heavy_attack gathers 2 rows', rows.length === 2);
+    assert('Calcharo heavy gathers 2 rows', rows.length === 2);
     assert('…tagged differently from each other (heavy and liberation)',
         stated.includes('heavy') && stated.includes('liberation'));
     assert('…while the KEY still reports one formulaType, as its level key must',
-        skillMapFor(calcharo.id).heavy_heavy_attack?.formulaType === 'heavy');
+        skillMapFor(calcharo.id).heavy?.formulaType === 'heavy');
 }
 
 // ── 3. The AMBIGUOUS rows keep the behaviour they had ─────────────────────────
@@ -156,7 +156,7 @@ const rowsOfKey = (resonatorId, key) => {
 // ambiguous if you pool its two rows' hit ids, and neither row is (see 2b).
 {
     const AMBIGUOUS = [
-        ['Carlotta', 'heavy_heavy_attack'],
+        ['Carlotta', 'heavy'],
         ['Aemeath', 'skill_sync_strike_armament_merge'],
         ['Aemeath', 'skill_mech_4'],
         ['Denia', 'heavy_mid_air_heavy_attack_breakdown_form'],
@@ -249,7 +249,7 @@ const rowsOfKey = (resonatorId, key) => {
         ['Sigrika', 'liberation', 'liberation'],
         ['Qiuyuan', 'skill_undaunted_wayfarer', 'skill'],
         ['Phrolova', 'liberation_hecate_2', 'liberation'],
-        ['Galbrena', 'basic_basic_attack_4', 'basic'],
+        ['Galbrena', 'basic_4', 'basic'],
     ]) {
         const mech = responds(who, key, mechanical);
         const echo = responds(who, key, 'echo');

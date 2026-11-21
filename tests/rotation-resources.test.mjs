@@ -759,9 +759,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('and nothing else grants it', Object.keys(base.gains).length === 1);
     // Her echo-ATTRIBUTED basic must not be an income source.
     assert('Basic Attack Stage 4 grants nothing, though its DMG is echo-attributed',
-        base.gains.basic_basic_attack_4 === undefined);
+        base.gains.basic_4 === undefined);
     const stage4 = (dataset.damageTable[String(GALBRENA)] ?? [])
-        .find(row => (dataset.autoSkillMap[String(GALBRENA)].basic_basic_attack_4.damageIds ?? []).includes(row.id));
+        .find(row => (dataset.autoSkillMap[String(GALBRENA)].basic_4.damageIds ?? []).includes(row.id));
     assert('…and that row really is echo-attributed, so the distinction is live',
         JSON.stringify(stage4?.dmgTypes) === JSON.stringify(['echo']));
 

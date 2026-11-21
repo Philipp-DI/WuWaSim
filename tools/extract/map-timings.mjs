@@ -1,6 +1,6 @@
 /**
  * Joins the raw extraction onto the sim's own skillMap keys (basic_1,
- * heavy_heavy_attack, skill, ...) and writes the curated, provenance-tagged
+ * heavy, skill, ...) and writes the curated, provenance-tagged
  * data/actionable-times.json.
  *
  * The join key is data/hit-map.json: preprocess.mjs already records, for every
@@ -23,7 +23,7 @@
  * Route 1 wins because route 2 is systematically COARSER: distinct abilities
  * frequently share one skill row (30.6% of route-2 keys share their row with
  * another key), so route 2 hands them all one merged number — it gave Camellya
- * the same actionable time for heavy_heavy_attack and liberation, and Baizhi
+ * the same actionable time for heavy and liberation, and Baizhi
  * one number for all four basics. Route 1 separates them per animation. Route 2
  * still resolves keys route 1 cannot, so it stays as the fallback.
  *

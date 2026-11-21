@@ -51,7 +51,7 @@
  * rotation array. No localStorage changes required.
  */
 
-import { migrateEffectSlotKey } from './build-migrations.js';
+import { migrateEffectSlotKey, migrateSkillKey } from './build-migrations.js';
 
 export const BUILD_VERSION = 2;
 export const ECHO_SLOTS = 5;
@@ -214,11 +214,12 @@ export function normalizeBuild(input, { dataset, onNotice } = {}) {
     // weapon trimmed from the projection), clear the slot rather than carrying
     // a broken reference, keep the rest of the build, and notify the caller
     // once so the UI can surface a one-line notice.
-    // Rotation: strings only (skill keys reference dataset.skillMap entries).
+    // Rotation: strings only (skill keys reference dataset.skillMap entries),
+    // with keys renamed since the save carried to their current name (#73).
     // rotationMeta is kept index-aligned with the sanitized rotation so the
     // auto-inserted markers never drift onto the wrong step.
     const rotation = Array.isArray(input.rotation)
-        ? input.rotation.filter(step => typeof step === 'string' && step.length > 0)
+        ? input.rotation.filter(step => typeof step === 'string' && step.length > 0).map(migrateSkillKey)
         : [];
     const srcMeta = Array.isArray(input.rotationMeta) ? input.rotationMeta : [];
     const rotationMeta = rotation.map((_, i) =>
@@ -226,7 +227,7 @@ export function normalizeBuild(input, { dataset, onNotice } = {}) {
     // Same sanitation as `rotation`; absent in every build saved before
     // 2026-08-15, which normalizes to the empty "no opener" state.
     const openerRotation = Array.isArray(input.openerRotation)
-        ? input.openerRotation.filter(step => typeof step === 'string' && step.length > 0)
+        ? input.openerRotation.filter(step => typeof step === 'string' && step.length > 0).map(migrateSkillKey)
         : [];
 
     let weapon = null;

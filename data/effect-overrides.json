@@ -216,17 +216,17 @@
       },
       "IH0.0": {
         "skillKeys": [
-          "basic_basic_attack_1",
-          "basic_basic_attack_2",
-          "basic_basic_attack_3",
-          "basic_basic_attack_4",
+          "basic_1",
+          "basic_2",
+          "basic_3",
+          "basic_4",
           "basic_dodge_counter_blood_for_blood",
           "midair_ashfall_barrage_plunging_attack",
           "midair_ashfall_barrage_sustained_fire",
           "skill_encroach",
           "skill_ascent_of_malice",
           "liberation_hellfire_absolution",
-          "intro_intro_skill_hellflare_overload",
+          "intro_hellflare_overload",
           "forte_heavy_hellstride",
           "forte_basic_seraphic_execution_1",
           "forte_basic_seraphic_execution_2",
@@ -236,16 +236,16 @@
           "forte_heavy_hellsent_barrage_plunging_attack",
           "forte_heavy_hellsent_barrage_sustained_fire",
           "forte_heavy_ravage",
-          "outro_outro_skill"
+          "outro"
         ],
         "trigger": {
           "type": "castMatch",
           "skillKeys": [
-            "intro_intro_skill_hellflare_overload",
-            "basic_basic_attack_1",
-            "basic_basic_attack_2",
-            "basic_basic_attack_3",
-            "basic_basic_attack_4",
+            "intro_hellflare_overload",
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4",
             "forte_basic_seraphic_execution_1",
             "forte_basic_seraphic_execution_2",
             "forte_basic_seraphic_execution_3",
@@ -330,8 +330,8 @@
         "trigger": {
           "type": "castMatch",
           "skillKeys": [
-            "intro_intro_skill_answering_form_manifold_unison",
-            "intro_intro_skill_illumining_form_manifold_unison"
+            "intro_answering_form_manifold_unison",
+            "intro_illumining_form_manifold_unison"
           ]
         },
         "window": {

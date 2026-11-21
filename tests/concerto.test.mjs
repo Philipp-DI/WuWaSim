@@ -104,7 +104,7 @@ const mornye = d.resonators.find(r => r.id === 1209);
 // 2-member team fixture: Mornye (slot 0) + Sanhua (slot 1, rotation given).
 function teamOf(sanhuaRotation, opts = {}) {
     const filler = createBuild(mornye);
-    filler.rotation = ['basic_basic_attack_1'];
+    filler.rotation = ['basic_1'];
     const sb = createBuild(sanhua);
     sb.rotation = sanhuaRotation;
     let team = createTeam();
