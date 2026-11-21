@@ -22,7 +22,7 @@
  *     every `S{level}.{index}` after it — Lynae carries a curated override at
  *     `S3.1`, directly after one of these at `S2.1` (CLAUDE.md, "Effect-slot keys
  *     are FROZEN before anything reads them"). The parser stamps
- *     `recipient: 'incoming'` and `resolveChainInherentContext` skips it.
+ *     `recipient: 'incoming'` + `appliesTo: 'incoming'`, and `unlockedEffects` keeps it out of the wielder lane.
  *
  * Lynae S2.1 is a DUPLICATE: its own `outroBuffs` carries it at the same value
  * and 14s, so skipping it loses nothing. Suoming's two are DISTINCT grants with
@@ -33,7 +33,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { resolveChainInherentContext } from '../src/core/buffs.js';
+import { resolveChainInherentContext, unlockedEffects } from '../src/core/buffs.js';
 import { INCOMING_RECIPIENT_RE } from '../tools/preprocess/effects.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -113,38 +113,41 @@ const DISTINCT_GRANTS = {
     }
 }
 
-// ── The consumer ignores them ────────────────────────────────────────────────
+// ── The engine hands them to no wielder consumer ─────────────────────────────
+// The skip lives in `unlockedEffects` (roadmap step 5, #103): every consumer
+// reads the wielder lane by default, not only the per-hit resolver.
 {
     // Built so that EVERY other gate passes: the stat is one the resolver reads,
     // the category matches the hit exactly, and nothing else would exclude it.
     // Only the recipient may keep it out.
     const hit = { element: 1, skillType: 'heavy', skillKey: 'heavy' };
     const self = { stat: 'amplify', value: 0.5, element: null, skillType: 'heavy' };
-    const incoming = { ...self, recipient: 'incoming' };
+    const incoming = { ...self, recipient: 'incoming', appliesTo: 'incoming' };
+    const build = { chain: 1 };
+    const resolveFor = effects => resolveChainInherentContext(
+        unlockedEffects(build, { resonanceChain: [{ level: 1, effects }] }).map(({ effect }) => effect), hit);
 
     assert('a self-recipient amplify DOES apply, so the control is valid',
-        Math.abs(resolveChainInherentContext([self], hit).amplify - 0.5) < 1e-9);
+        Math.abs(resolveFor([self]).amplify - 0.5) < 1e-9);
     assert('the same effect marked for the incoming Resonator applies NOTHING',
-        resolveChainInherentContext([incoming], hit).amplify === 0);
+        resolveFor([incoming]).amplify === 0);
     // It must not leak into any other bucket either.
-    const resolved = resolveChainInherentContext([incoming], hit);
     assert('and contributes to no other bucket',
-        Object.values(resolved).every(value => value === 0));
+        Object.values(resolveFor([incoming])).every(value => value === 0));
     // A sibling in the same list is unaffected — the skip is per effect.
     assert('a sibling self-buff in the same list still applies',
-        Math.abs(resolveChainInherentContext([incoming, self], hit).amplify - 0.5) < 1e-9);
-    // Other recipient values are NOT swallowed: only 'incoming' is special.
+        Math.abs(resolveFor([incoming, self]).amplify - 0.5) < 1e-9);
+    // Other recipient values are NOT swallowed: only the verdict excludes.
     assert("an unrecognised recipient value does not silence an effect",
-        Math.abs(resolveChainInherentContext([{ ...self, recipient: 'self' }], hit).amplify - 0.5) < 1e-9);
+        Math.abs(resolveFor([{ ...self, recipient: 'self' }]).amplify - 0.5) < 1e-9);
 }
 
-// ── Each real one, through the resolver with its own kit's hit ───────────────
+// ── Each real one is outside its own resonator's wielder lane ────────────────
 {
     for (const { resonator, effect } of marked) {
-        const hit = { element: effect.element, skillType: effect.skillType, skillKey: null };
-        const resolved = resolveChainInherentContext([effect], hit);
+        const wielderLane = unlockedEffects({ chain: 6 }, resonator).map(entry => entry.effect);
         assert(`${resonator.id} ${effect.stat} ${effect.value} pays the wielder nothing`,
-            Object.values(resolved).every(value => value === 0));
+            !wielderLane.includes(effect) && effect.appliesTo === 'incoming');
     }
 }
 

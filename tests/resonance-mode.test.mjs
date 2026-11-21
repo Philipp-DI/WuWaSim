@@ -23,7 +23,8 @@ const ls = new Map();
 globalThis.localStorage = { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v), removeItem: k => ls.delete(k) };
 
 const { createBuild, setResonanceMode, normalizeBuild } = await import('../src/core/build.js');
-const { collectActiveEffects, effectsActiveAtStep } = await import('../src/core/buffs.js');
+const { collectActiveEffects, effectsActiveAtStep, unlockedEffects } = await import('../src/core/buffs.js');
+const { afflictionCritMultiplier } = await import('../src/core/enemy-status.js');
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -75,15 +76,23 @@ const MODE_IDS = [1210, 1509, 1211, 1109];
     assert('S6 puts NO ordinary crit stat on her sheet',
         s6.every(e => e.stat !== 'critRate' && e.stat !== 'critDmg'));
 
-    // Resolve via collectActiveEffects (mode-gated-only effects are unconditional
-    // within their mode). Exactly the active mode's copy should appear.
+    // The copies are status grants (`appliesTo: 'status'`), so they reach the
+    // wielder's resolved set in NEITHER mode, and `afflictionCritMultiplier`
+    // reads them from the status lane with its own mode gate (roadmap step 5).
     const bTune = setResonanceMode(createBuild(aemeath), 'tune_rupture');
     const bFus  = setResonanceMode(createBuild(aemeath), 'fusion_burst');
     bTune.chain = 6; bFus.chain = 6;
-    const tuneCrit = collectActiveEffects(bTune, aemeath).filter(e => e.stat === 'afflictionCritRate' && e.mode);
-    const fusCrit  = collectActiveEffects(bFus,  aemeath).filter(e => e.stat === 'afflictionCritRate' && e.mode);
-    assert('exactly one critRate resolves in Tune Rupture', tuneCrit.length === 1 && tuneCrit[0].mode === 'tune_rupture');
-    assert('exactly one critRate resolves in Fusion Burst', fusCrit.length === 1 && fusCrit[0].mode === 'fusion_burst');
+    assert('no affliction crit copy reaches the wielder in either mode',
+        [bTune, bFus].every(build => collectActiveEffects(build, aemeath).every(e => !e.stat?.startsWith('afflictionCrit'))));
+    const statusCrit = build => unlockedEffects(build, aemeath, 'status')
+        .filter(({ effect }) => effect.stat === 'afflictionCritRate' && effect.mode === build.resonanceMode);
+    assert('exactly one critRate copy matches Tune Rupture', statusCrit(bTune).length === 1);
+    assert('exactly one critRate copy matches Fusion Burst', statusCrit(bFus).length === 1);
+    // 1 + 0.8 × (2.75 − 1) in each mode; with no mode, no copy passes the gate.
+    assert('the consumer pays x2.4 in each mode',
+        [bTune, bFus].every(build => Math.abs(afflictionCritMultiplier(build, aemeath) - 2.4) < 1e-9));
+    assert('and nothing with no mode selected',
+        afflictionCritMultiplier({ ...bTune, resonanceMode: null }, aemeath) === 1);
 }
 
 // ── Switching mode flips the resolved set ─────────────────────────────────────

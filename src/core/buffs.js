@@ -302,24 +302,6 @@ export function resolveChainInherentContext(effects, hit) {
     if (!effects?.length) return out;
 
     for (const effect of effects) {
-        // The recipient is someone else. An "the incoming Resonator gains …"
-        // clause belongs to the OUTRO lane — `outroBuffs` carries the grant and
-        // routes it to the member switching IN — so applying it here would pay
-        // the wielder a buff they never receive. Measured: all four roster
-        // clauses of this shape are already in their own `outroBuffs` at the
-        // same value and duration, so this is the second of two paths for one
-        // cast. They are MARKED rather than dropped, to keep every effect-slot
-        // key stable (see effects.mjs), which is why the skip lives here.
-        if (effect.recipient === 'incoming') continue;
-        // The grant is to a negative STATUS's own damage, not to the wielder's.
-        // Its formula is `enemy-status.js`'s — no crit, no gear stat — and
-        // `computeNegativeStatusDamage` takes a status-specific `amplify` that no
-        // caller passes yet. Applying it here instead was INFLATION: measured,
-        // Denia's S6 Fusion Burst clause inflated her whole kit +73.72% at S6 as
-        // an unscoped multiplierUp, and Aemeath's Tune Rupture clause +1.06% at
-        // S2. Skipped until the producer exists; the value is preserved on the
-        // effect as `statusGrant` so wiring it needs no re-derivation.
-        if (effect.statusGrant) continue;
         // A clause that NAMES its skills binds to those keys and nothing else
         // (preprocess/skill-scope.mjs), whatever stat it grants. The category is
         // the fallback for clauses naming no skill — on its own it both stacks
@@ -422,9 +404,16 @@ function isUnconditional(effect) {
  * stable key. Gating is by node unlock only (chain level / inherent active) —
  * NOT by condition. The step-aware resolver decides per-step activeness.
  *
+ * One RECIPIENT lane per call (`effect.appliesTo`, stamped by
+ * tools/preprocess/effects.mjs; absent means the wielder). The default lane is
+ * the wielder's, so a consumer that names none can never pay a buff meant for
+ * the incoming Resonator (the Outro lane's) or for a negative status's own
+ * damage (enemy-status.js's). `afflictionCritMultiplier` asks for 'status'.
+ *
+ * @param {'wielder'|'incoming'|'status'} [appliesTo]  — default 'wielder'
  * @returns {Array<{ effect:object, key:string }>}
  */
-export function unlockedEffects(build, resonator) {
+export function unlockedEffects(build, resonator, appliesTo) {
     const out = [];
     const seqLevel = build?.chain ?? build?.sequenceLevel ?? 0;
 
@@ -477,7 +466,12 @@ export function unlockedEffects(build, resonator) {
         const effs = skillNodes[nodeIndex].effects ?? [];
         for (let i = 0; i < effs.length; i++) if (!effs[i].tombstone) out.push({ effect: effs[i], key: `SK${nodeIndex}.${i}` });
     }
-    return out;
+    return out.filter(({ effect }) => isInLane(effect, appliesTo));
+}
+
+// No `appliesTo` on an effect, or no lane asked for, both mean the wielder.
+function isInLane(effect, appliesTo) {
+    return (effect.appliesTo ?? 'wielder') === (appliesTo ?? 'wielder');
 }
 
 /**

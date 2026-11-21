@@ -43,7 +43,7 @@ import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { statusGrantIn, NEGATIVE_STATUS_NAMES } from '../tools/preprocess/effects.mjs';
 import { NEGATIVE_STATUS_DEFS } from '../src/core/enemy-status.js';
-import { resolveChainInherentContext } from '../src/core/buffs.js';
+import { resolveChainInherentContext, unlockedEffects } from '../src/core/buffs.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -142,19 +142,22 @@ for (const resonator of dataset.resonators) {
             && !effect.statusGrant));
 }
 
-// ── The consumer withholds them from the wielder ────────────────────────────
+// ── The engine withholds them from the wielder ──────────────────────────────
+// The skip lives in `unlockedEffects` (roadmap step 5, #103): the default lane
+// is the wielder's, and `afflictionCritMultiplier` asks for the status lane.
 {
     const hit = { element: 2, skillType: 'skill', skillKey: 'skill_x' };
     const plain = { stat: 'multiplierUp', value: 2, element: null, skillType: null };
+    const granted = { ...plain, statusGrant: 'fusion_burst', appliesTo: 'status' };
+    const build = { chain: 1 };
+    const resolveFor = effects => resolveChainInherentContext(
+        unlockedEffects(build, { resonanceChain: [{ level: 1, effects }] }).map(({ effect }) => effect), hit);
     assert('an unscoped multiplierUp DOES apply, so the control is valid',
-        Math.abs(resolveChainInherentContext([plain], hit).multiplierUp - 2) < 1e-9);
-    assert('marked as a status grant it applies NOTHING',
-        resolveChainInherentContext([{ ...plain, statusGrant: 'fusion_burst' }], hit).multiplierUp === 0);
-    const resolved = resolveChainInherentContext([{ ...plain, statusGrant: 'fusion_burst' }], hit);
-    assert('and reaches no other bucket', Object.values(resolved).every(value => value === 0));
+        Math.abs(resolveFor([plain]).multiplierUp - 2) < 1e-9);
+    assert('marked as a status grant it applies NOTHING', resolveFor([granted]).multiplierUp === 0);
+    assert('and reaches no other bucket', Object.values(resolveFor([granted])).every(value => value === 0));
     assert('a sibling wielder buff in the same list still applies',
-        Math.abs(resolveChainInherentContext([{ ...plain, statusGrant: 'fusion_burst' }, plain], hit)
-            .multiplierUp - 2) < 1e-9);
+        Math.abs(resolveFor([granted, plain]).multiplierUp - 2) < 1e-9);
 }
 
 // ── Denia's clause specifically, since it was the live inflation ────────────

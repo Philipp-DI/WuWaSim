@@ -198,6 +198,27 @@ export const NEGATIVE_STATUS_NAMES = Object.freeze({
 const DEALS_STATUS = /\b(?:deal|deals|dealt|dealing|inflict|inflicts|inflicted|inflicting)\s+(?:\S+\s+){0,2}$/i;
 
 /**
+ * WHO a clause's effects buff, decided once: `appliesTo` names a recipient lane
+ * other than the wielder (absent = the wielder), and `unlockedEffects` serves
+ * each consumer one lane, the wielder's by default.
+ *
+ * Marked, never dropped: removing an effect would change its node's effect
+ * COUNT and re-slot every `S{level}.{index}` after it, which is how a curated
+ * override once silently moved onto a different effect (CLAUDE.md,
+ * "Effect-slot keys are FROZEN"). `statusGrant` keeps WHICH status, so a
+ * future producer can read it: the lane's consumer exists
+ * (`computeNegativeStatusDamage({ amplify })`) and has no producer, and paying
+ * it to the wielder is inflation. An incoming-Resonator clause belongs to the
+ * Outro lane whatever it grants, so it outranks a status grant.
+ */
+function recipientFieldsOf(clause) {
+    const statusGrant = statusGrantIn(clause);
+    const statusFields = statusGrant ? { statusGrant } : {};
+    if (INCOMING_RECIPIENT_RE.test(clause)) return { recipient: 'incoming', ...statusFields, appliesTo: 'incoming' };
+    return statusGrant ? { ...statusFields, appliesTo: 'status' } : {};
+}
+
+/**
  * The negative status whose OWN damage this clause grants to, or null.
  *
  * A clause may mention one status as a trigger and grant to another, so every
@@ -699,21 +720,11 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
         // team-wideness from it downstream silently mis-scoped 5 effects to
         // self-only, including two of Verina's. Decide it HERE, where the whole
         // clause is still in hand, and store the answer.
+        const recipient = recipientFieldsOf(clause);
         const push = (effect) => effects.push({
             ...effect,
             teamWide:        isTeamWideBuff(clause),
-            // Marked, never dropped: removing the effect would change this
-            // node's effect COUNT and re-slot every `S{level}.{index}` after it,
-            // which is how a curated override once silently moved onto a
-            // different effect (CLAUDE.md, "Effect-slot keys are FROZEN").
-            // `resolveChainInherentContext` skips it instead.
-            ...(INCOMING_RECIPIENT_RE.test(clause) ? { recipient: 'incoming' } : {}),
-            // The grant is to a negative STATUS's own damage, which has its own
-            // formula. Recorded so a future producer can read it (the lane's
-            // consumer already exists — `computeNegativeStatusDamage({ amplify })`
-            // — and has no producer); skipped by `resolveChainInherentContext`
-            // meanwhile, because paying it to the wielder is inflation.
-            ...(statusGrantIn(clause) ? { statusGrant: statusGrantIn(clause) } : {}),
+            ...recipient,
             condition:       clause.trim().slice(0, 120),
             conditionKind:   condKind,
             structuralTrigger,

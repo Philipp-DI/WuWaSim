@@ -156,21 +156,28 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         const fillerCount = Math.ceil(30 / basicTime) + 10;
         const rot = ['liberation', 'liberation_letting_it_go', ...Array(fillerCount).fill('basic_1')];
         const sim = simulateRotation({ build: { ...build, rotation: rot }, dataset: d, target: { level: 90, atkLv: 90, resistances: {} } });
-        // Match on "Clear As Day" rather than the effect's full intent — the
-        // stored condition text is truncated to 120 chars (a documented parser
-        // limitation), which cuts off before "Glacio Chafe"/"Amplified" appear.
-        const isActive = (i) => (sim.steps[i]?.activeBuffNames ?? []).some(n => /clear as day/i.test(n));
+        // The STATE the S2.0 effect is bound to, read off the sim's own state
+        // timeline. The effect itself is a grant to Glacio Chafe's own damage
+        // (`appliesTo: 'status'`), so it is in no wielder lane and in no step's
+        // buff labels (roadmap step 5, #103); its timing is the state's.
+        const isActive = (i) => (sim.steps[i]?.states ?? []).includes('clear as day buff');
         // stateBound effects benefit the entering step itself (same convention
         // as Carlotta's Twilight Tango / Jinhsi's Incarnation — unlike castMatch
         // windows, which exclude their own triggering step).
-        assert('Lucilla real sim: S2.0 buff active on the Liberation step itself', isActive(0));
+        assert('Lucilla real sim: Clear As Day active on the Liberation step itself', isActive(0));
         assert('Lucilla real sim: still active through the grace period after Letting It Go', isActive(2));
         assert('Lucilla real sim: eventually expires (30s grace, not persist)', !isActive(sim.steps.length - 1));
 
+        // The mode gate lives on the effect, for the status lane's consumer.
+        const clearAsDay = lucilla.resonanceChain.find(node => node.level === 2).effects[0];
+        assert('Lucilla S2.0 is bound to that state, gated on Glacio Chafe mode, in the status lane',
+            clearAsDay.window?.state === 'clear as day buff' && clearAsDay.mode === 'glacio_chafe'
+            && clearAsDay.appliesTo === 'status');
         const buildEcho = setResonanceMode(setChain(createBuild(lucilla), 2), 'echo');
         const simEcho = simulateRotation({ build: { ...buildEcho, rotation: rot }, dataset: d, target: { level: 90, atkLv: 90, resistances: {} } });
-        assert('Lucilla real sim: inactive entirely in the OTHER Resonance Mode (mode-gated)',
-            !simEcho.steps.some(s => (s.activeBuffNames ?? []).some(n => /clear as day/i.test(n))));
+        const listedAsWielderBuff = run => run.steps.some(step => (step.activeBuffNames ?? []).some(name => /clear as day/i.test(name)));
+        assert('Lucilla real sim: the status grant is listed as a wielder buff in neither mode',
+            !listedAsWielderBuff(sim) && !listedAsWielderBuff(simEcho));
     } else { passed += 4; }
 }
 

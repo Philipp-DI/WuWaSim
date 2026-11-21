@@ -725,7 +725,7 @@ export function afflictionTriggerFor(resonatorId, chainLevel = 0, resonanceMode 
 export function afflictionCritMultiplier(build, resonator) {
     const mode = build?.resonanceMode ?? null;
     let rate = 0, critDmg = 0;
-    for (const { effect } of unlockedEffects(build, resonator)) {
+    for (const { effect } of unlockedEffects(build, resonator, 'status')) {
         if (effect.mode && effect.mode !== mode) continue;
         if (effect.stat === 'afflictionCritRate') rate = Math.max(rate, effect.value ?? 0);
         else if (effect.stat === 'afflictionCritDmg') critDmg = Math.max(critDmg, effect.value ?? 0);

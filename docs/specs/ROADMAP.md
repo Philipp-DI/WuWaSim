@@ -189,14 +189,24 @@ Why this order:
 - **In plain terms:** whether an effect applies to its own wielder is decided
   once, when the data is built, instead of by four markers that two consumers
   ignore.
-- **Goal:** preprocessing computes `appliesToWielder` per effect, replacing
+- **Goal:** ~~preprocessing computes `appliesToWielder` per effect, replacing
   the four runtime skip markers (`buffs.js:313, 322, 447, 455`). All six
   consumers read it, including `teamWideContribution` and
-  `afflictionCritMultiplier`.
+  `afflictionCritMultiplier`.~~ Preprocessing stamps a recipient lane,
+  `appliesTo: 'incoming' | 'status'` (absent = the wielder), replacing the two
+  build-independent skip markers (`recipient`, `statusGrant`) in
+  `resolveChainInherentContext`. `unlockedEffects` serves one lane per call,
+  the wielder's by default, so all six consumers inherit it;
+  `afflictionCritMultiplier` asks for `'status'`, because every
+  `afflictionCrit*` effect is itself a status grant (maintainer, 2026-11-21).
+  The other two markers (`replacedByChain`, `supersededByChain`) depend on the
+  build's sequence level, so no build-time verdict can hold them; they stay in
+  `unlockedEffects`, which every consumer already goes through.
 - **Depends on:** [Step 4: Freeze phase](#step-4-freeze-phase).
 - **Closes:** nothing.
 - **Proof:** zero-diff (no shipped data hits the gap).
 - **Decided in:** [Decide preprocessing: a slot-freeze phase or a full effect compiler](https://github.com/Philipp-DI/WuWaSim/issues/51).
+- **Status:** done 2026-11-21 ([history](../history/2026-11-21-step-5-applies-to.md)).
 
 ### Step 6: Segment seam
 
