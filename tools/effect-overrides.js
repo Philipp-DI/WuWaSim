@@ -1,14 +1,21 @@
 /**
  * Surgical per-effect override application (docs/history/archive/PRE-P12-DATA-QUALITY.md §3).
  *
- * Pure + testable: takes the projected resonators array and an overrides map
- * (`overrides.<resonatorId>.<slotKey>`) and mutates the effects in place —
- * surgical field merge, `suppress` removal, or adding an effect the parser
- * missed. Used by tools/preprocess.mjs after parseEffectsFromDesc; imported by
+ * Pure + testable: takes the frozen effect table (tools/preprocess/effect-freeze.mjs)
+ * and an overrides map (`overrides.<resonatorId>.<slotKey>`) and mutates the
+ * effects in place — surgical field merge or `suppress`. Used by
+ * tools/preprocess.mjs after the freeze; imported by
  * tests/effect-overrides.test.mjs to exercise the mechanism on fixtures.
  *
  * slotKey: 'S<level>.<index>' (chain) or 'IH<node>.<index>' (inherent).
  */
+import { requireFrozenTable } from './preprocess/effect-freeze.mjs';
+
+/**
+ * A suppressed effect's stand-in. It keeps the slot so no later key renumbers,
+ * and carries no stat, so every reader skips it (`effect.tombstone`).
+ */
+export const TOMBSTONE = Object.freeze({ tombstone: true });
 
 /** Resolve a slot key to { effects, index } — the owning effects array + position — or null. */
 export function effectSlot(resonator, key) {
@@ -26,32 +33,33 @@ export function effectSlot(resonator, key) {
 }
 
 /**
- * Apply overrides in place. Returns counts { patched, suppressed, added, bad }.
- * @param {Array<object>} resonators
+ * Apply overrides in place. Returns counts { patched, suppressed, bad }.
+ * A suppressed effect becomes a TOMBSTONE in its slot, never a removal. A key
+ * past the node's last effect is `bad`: adding one would change the count after
+ * the freeze, so a missed effect belongs in the count-changing phase instead.
+ *
+ * @param {import('./preprocess/effect-freeze.mjs').FrozenEffectTable} frozen
  * @param {Object<string, Object<string, object>>} overrides
  */
-export function applyEffectOverrides(resonators, overrides = {}) {
-    const stats = { patched: 0, suppressed: 0, added: 0, bad: 0 };
-    for (const [ridStr, byKey] of Object.entries(overrides)) {
-        const resonator = resonators.find(x => String(x.id) === String(ridStr));
+export function applyEffectOverrides(frozen, overrides = {}) {
+    requireFrozenTable(frozen, 'applyEffectOverrides');
+    const stats = { patched: 0, suppressed: 0, bad: 0 };
+    for (const [resonatorId, byKey] of Object.entries(overrides)) {
+        const resonator = frozen.resonators.find(entry => String(entry.id) === String(resonatorId));
         if (!resonator) { stats.bad++; continue; }
         for (const [key, patch] of Object.entries(byKey)) {
             const slot = effectSlot(resonator, key);
-            if (!slot) { stats.bad++; continue; }
-            const existing = slot.effects[slot.index];
-            if (patch.suppress) {
-                if (existing) { existing.__suppressed = true; stats.suppressed++; }
-                continue;
+            const existing = slot?.effects[slot.index];
+            if (!existing || existing.tombstone) { stats.bad++; continue; }
+            const { suppress, ...fields } = patch;
+            if (suppress) {
+                slot.effects[slot.index] = { ...TOMBSTONE };
+                stats.suppressed++;
+            } else {
+                Object.assign(existing, fields);
+                stats.patched++;
             }
-            const { suppress, ...rest } = patch;
-            if (!existing) { slot.effects[slot.index] = { ...rest }; stats.added++; }   // add a missed effect
-            else { Object.assign(existing, rest); stats.patched++; }             // surgical merge
         }
-    }
-    // Drop suppressed effects (renumbering accepted — slot keys are positional).
-    for (const resonator of resonators) {
-        for (const chainNode of resonator.resonanceChain ?? []) if (chainNode.effects) chainNode.effects = chainNode.effects.filter(effect => !effect.__suppressed);
-        for (const inherent of resonator.inherentSkills ?? []) if (inherent.effects) inherent.effects = inherent.effects.filter(effect => !effect.__suppressed);
     }
     return stats;
 }

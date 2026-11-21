@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { modesForResonator } from '../resonance-modes.js';
 import { applyEffectOverrides } from '../effect-overrides.js';
+import { requireFrozenTable } from './effect-freeze.mjs';
 import { STATUS_KEYS, statusSpaceForm } from '../../src/core/enemy-status.js';
 import { isTeamWideBuff } from '../../src/core/buffs.js';
 import { ELEMENT_NAME_TO_ID } from './constants.mjs';
@@ -1025,7 +1026,10 @@ export function loadModeBranchDescs(resonatorId) {
     return descs;
 }
 
-export function applyResonanceModesAndOverrides(resonators) {
+/** @param {import('./effect-freeze.mjs').FrozenEffectTable} frozen */
+export function applyResonanceModesAndOverrides(frozen) {
+    requireFrozenTable(frozen, 'applyResonanceModesAndOverrides');
+    const { resonators } = frozen;
     // 1. Project mode pairs + tag mode-gated effects.
     for (const resonator of resonators) {
         const modes = modesForResonator(resonator.id);
@@ -1046,9 +1050,9 @@ export function applyResonanceModesAndOverrides(resonators) {
         try { overrides = JSON.parse(readFileSync(ovPath, 'utf8')).overrides ?? {}; }
         catch (error) { process.stderr.write(`  effect-overrides.json parse error: ${error.message}\n`); }
     }
-    const overrideResult = applyEffectOverrides(resonators, overrides);
+    const overrideResult = applyEffectOverrides(frozen, overrides);
     const modeCount = resonators.filter(resonator => resonator.resonanceModes).length;
-    process.stderr.write(`  resonance modes: ${modeCount} resonators; overrides: ${overrideResult.patched} patched, ${overrideResult.suppressed} suppressed, ${overrideResult.added} added${overrideResult.bad ? `, ${overrideResult.bad} BAD` : ''}\n`);
+    process.stderr.write(`  resonance modes: ${modeCount} resonators; overrides: ${overrideResult.patched} patched, ${overrideResult.suppressed} suppressed (tombstoned)${overrideResult.bad ? `, ${overrideResult.bad} BAD` : ''}\n`);
 }
 
 // =============================================================================

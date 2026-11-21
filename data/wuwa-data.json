@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-11-21T11:34:30.641Z",
+  "generatedAt": "2026-11-21T18:40:49.585Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -2665,6 +2665,15 @@
             "30%"
           ],
           "effects": [
+            {
+              "tombstone": true
+            },
+            {
+              "tombstone": true
+            },
+            {
+              "tombstone": true
+            },
             {
               "stat": "amplify",
               "value": 0.3,
@@ -7663,6 +7672,9 @@
               "mode": "tune_rupture"
             },
             {
+              "tombstone": true
+            },
+            {
               "stat": "critDmg",
               "value": 0.3,
               "element": null,
@@ -7681,6 +7693,9 @@
                 "type": "always"
               },
               "mode": "fusion_burst"
+            },
+            {
+              "tombstone": true
             }
           ],
           "replacedByChain": 3
@@ -26788,6 +26803,9 @@
               "window": {
                 "type": "always"
               }
+            },
+            {
+              "tombstone": true
             }
           ]
         },

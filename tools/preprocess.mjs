@@ -32,11 +32,11 @@ import {
     parseMult, generateSkillLabel, mechanicalToFormula,
     FORMULA_RECLASSIFICATIONS, FORMULA_RECLASS_AMBIGUOUS,
 } from './preprocess/skill-rows.mjs';
-import { applyResonanceModesAndOverrides, applyResonatorRoles, parseEffectsFromDesc, extractDurationSeconds } from './preprocess/effects.mjs';
+import { applyResonatorRoles, parseEffectsFromDesc, extractDurationSeconds } from './preprocess/effects.mjs';
 import { buildStatusApplyRules } from './preprocess/status-apply.mjs';
-import { bindSkillScopes } from './preprocess/skill-scope.mjs';
-import { applyBuffFacts, loadBuffFacts } from './preprocess/buff-facts.mjs';
-import { markSupersededInherents } from './preprocess/inherent-replace.mjs';
+import { loadBuffFacts } from './preprocess/buff-facts.mjs';
+import { runEffectPhases } from './preprocess/effect-phases.mjs';
+import { assertSlotsUnchanged } from './preprocess/effect-freeze.mjs';
 import { applyTuneStrain } from './preprocess/tune-strain.mjs';
 import { buildChainExtraHits } from './preprocess/chain-extra-hits.mjs';
 import {
@@ -977,104 +977,20 @@ async function main() {
         return { attributeNames: parsed.attributeNames ?? {}, weapons, sonatas: sonataGrants };
     })();
 
-    // A clause that NAMES its skills binds to those skills, not to their whole
-    // category — without this, sibling clauses stack onto each other and land on
-    // every step of that category. The same pass reads the STATE a clause's
-    // leading "In X," gates it behind, and DROPS the effects it could not scope
-    // at all (see skill-scope.mjs).
-    //
-    // The game's own bucket AND skill scope for each value — see
-    // preprocess/buff-facts.mjs. Runs BEFORE bindSkillScopes on purpose: that
-    // pass DROPS an effect marked `needsScope` that resolved no skills, and the
-    // game's explicit skill-id list is the scope that saves the ones whose kit
-    // names no matcher can reach. Changes no effect COUNT, so it is neutral to
-    // the slot-key invariant below.
-    const buffFacts = loadBuffFacts();
-    const factTally = resonators.reduce((total, resonator) => {
-        const { moved, scoped } = applyBuffFacts(resonator, buffFacts);
-        return { moved: total.moved + moved, scoped: total.scoped + scoped };
-    }, { moved: 0, scoped: 0 });
-    process.stderr.write(`  buff facts: ${factTally.moved} effects rebucketed`
-        + `, ${factTally.scoped} scoped by the game's own skill ids
-`);
-
-    // Runs BEFORE anything keyed on an effect's slot. `S{level}.{index}` is a
-    // critical invariant (CLAUDE.md) — data/effect-overrides.json and a saved
-    // build's `effectStacks` both address effects by it — so a pass that changes
-    // the effect COUNT has to finish before the slot means anything. Ordered
-    // after the overrides, the drop silently moved Luuk Herssen's curated S6.0
-    // patch onto a different effect.
-    const scopeTally = resonators.reduce((total, resonator) => {
-        const { bound, dropped } = bindSkillScopes(resonator, autoSkillMap[String(resonator.id)]);
-        return { bound: total.bound + bound, dropped: total.dropped + dropped };
-    }, { bound: 0, dropped: 0 });
-    process.stderr.write(`  skill scopes: ${scopeTally.bound} effects bound to a named skill`
-        + `${scopeTally.dropped ? `, ${scopeTally.dropped} dropped as unscopable` : ''}\n`);
-
-    // A skill-node `multiplierUp` that bindSkillScopes could not scope is
-    // DROPPED, not shipped. Unscoped, it multiplies every hit the wielder
-    // throws (CLAUDE.md, "An UNSCOPED multiplierUp multiplies the WHOLE kit"),
-    // and this source is new — there is no prior behaviour to preserve, so the
-    // safe default is to apply nothing rather than to inflate silently. The
-    // count is REPORTED so the set is visible and can only shrink; the chain
-    // and inherent sources keep their own existing handling untouched.
-    // A STATE-GATED multiplier stated in a skill node with no named skill
-    // enhances THE NODE IT IS WRITTEN IN. The game writes these as one bulleted
-    // branch per state — Phoebe's Liberation carries
-    //     - [Absolution] Enhancement: Increase DMG Multiplier by 255%.
-    //     - [Confession] Enhancement: Apply 8 of [Spectro Frazzle] to targets hit.
-    // — where "Enhancement" has an elided subject and the node supplies it. The
-    // state gate is what makes this safe to assume: a clause that meant some
-    // OTHER skill would have to name it, and a named subject binds through
-    // bindSkillScopes before this ever runs. Without the scope these were
-    // dropped outright (unscoped, +255% would multiply her whole kit).
-    for (const resonator of resonators) {
-        for (const node of resonator.skillNodeEffects ?? []) {
-            for (const effect of node.effects) {
-                if (effect.stat !== 'multiplierUp') continue;
-                if ((effect.skillKeys?.length ?? 0) > 0 || effect.skillType != null) continue;
-                if (effect.structuralTrigger?.type !== 'inState') continue;
-                effect.skillKeys = node.skillKeys.slice();
-            }
-        }
-    }
-
-    // A multiplier scaled by what a cast CONSUMES is already scoped, by
-    // arithmetic rather than by name: its stack count is the amount that step
-    // spends, which is zero on every cast that spends nothing. Denia's "+150%
-    // per [Dark Core] consumed" is the whole set. Requiring a skill scope on top
-    // would drop the one effect the shape was built to carry.
-    const selfScopedByConsumption = (effect) =>
-        effect.stackTrigger?.type === 'resource' && effect.stackTrigger.consumed === true;
-
-    let unscopedDropped = 0;
-    for (const resonator of resonators) {
-        for (const node of resonator.skillNodeEffects ?? []) {
-            const before = node.effects.length;
-            node.effects = node.effects.filter(effect =>
-                effect.stat !== 'multiplierUp'
-                || (effect.skillKeys?.length ?? 0) > 0
-                || effect.skillType != null
-                || selfScopedByConsumption(effect));
-            unscopedDropped += before - node.effects.length;
-        }
-        if (resonator.skillNodeEffects) {
-            resonator.skillNodeEffects = resonator.skillNodeEffects.filter(node => node.effects.length);
-            if (!resonator.skillNodeEffects.length) delete resonator.skillNodeEffects;
-        }
-    }
+    // Every effect pass, in its one order: the count-changing passes, the slot
+    // freeze, then the passes that read slot keys (modes + overrides,
+    // supersession). The fingerprint replay calls the same function, so the two
+    // cannot drift (CLAUDE.md, "Effect-slot keys are FROZEN before anything
+    // reads them"; preprocess/effect-phases.mjs).
+    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts() });
+    process.stderr.write(`  buff facts: ${effectTally.moved} effects rebucketed, ${effectTally.scoped} scoped by the game's own skill ids\n`);
+    process.stderr.write(`  skill scopes: ${effectTally.bound} effects bound to a named skill`
+        + `${effectTally.dropped ? `, ${effectTally.dropped} dropped as unscopable` : ''}\n`);
     const skillNodeTally = resonators.reduce((sum, resonator) =>
         sum + (resonator.skillNodeEffects ?? []).reduce((count, node) => count + node.effects.length, 0), 0);
     process.stderr.write(`  skill-node effects: ${skillNodeTally} kept`
-        + `${unscopedDropped ? `, ${unscopedDropped} unscoped multiplierUp dropped` : ''}\n`);
-
-    // Resonance Mode tagging + surgical effect overrides (post-pass).
-    applyResonanceModesAndOverrides(resonators);
-
-    // A sequence node can REPLACE an inherent skill; applying both stacks two
-    // readings of one effect (see inherent-replace.mjs).
-    const supersededInherents = resonators.reduce((count, resonator) => count + markSupersededInherents(resonator), 0);
-    process.stderr.write(`  inherent supersessions: ${supersededInherents} (whole inherents replaced + single effects enhanced away)\n`);
+        + `${effectTally.unscopedDropped ? `, ${effectTally.unscopedDropped} unscoped multiplierUp dropped` : ''}\n`);
+    process.stderr.write(`  inherent supersessions: ${effectTally.superseded} (whole inherents replaced + single effects enhanced away)\n`);
 
     // WHICH casts inflict a negative status, read off each kit's own text
     // (OPEN-ITEMS #29). A resonator whose text states no rule is absent here and
@@ -1110,6 +1026,9 @@ async function main() {
     const roleCatalogue = applyResonatorRoles(resonators);
     const roleCount = resonators.filter(resonator => resonator.roles?.length).length;
     process.stderr.write(`  resonator roles: ${roleCount} resonators tagged, ${roleCatalogue.length} distinct roles\n`);
+
+    // No pass after the effect phases may change an effect count either.
+    assertSlotsUnchanged(frozenEffects);
 
     const out = {
         schemaVersion: SCHEMA_VERSION,

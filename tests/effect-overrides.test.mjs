@@ -5,7 +5,7 @@
  *
  * Covers:
  *   - effectSlot resolves S/IH keys; null for bad keys
- *   - applyEffectOverrides: surgical field merge, suppress removal, add-missed
+ *   - applyEffectOverrides: surgical field merge, suppress -> tombstone, frozen-table input
  *   - data integrity: every key in the real data/effect-overrides.json
  *     references a real chain/inherent slot in the dataset
  *   - a corrected effect resolves with the overridden values end-to-end
@@ -15,6 +15,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { effectSlot, applyEffectOverrides } from '../tools/effect-overrides.js';
+import { freezeEffectSlots } from '../tools/preprocess/effect-freeze.mjs';
 
 const ls = new Map();
 globalThis.localStorage = { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v), removeItem: k => ls.delete(k) };
@@ -51,28 +52,36 @@ function fixture() {
     assert('effectSlot null for malformed key', effectSlot(r, 'XYZ') === null);
 }
 
-// ── applyEffectOverrides: merge / suppress / add ──────────────────────────────
+// ── applyEffectOverrides: merge / suppress -> tombstone ───────────────────────
 {
     const rs = fixture();
-    const stats = applyEffectOverrides(rs, { '9001': {
-        'S1.0': { value: 0.5 },                                                            // surgical merge
-        'S1.1': { suppress: true },                                                        // remove
-        'IH0.1': { stat: 'healingBonus', value: 0.4, trigger: { type: 'none' }, window: { type: 'always' } }, // add
+    const stats = applyEffectOverrides(freezeEffectSlots(rs), { '9001': {
+        'S1.0': { suppress: true },                                                        // tombstone
+        'S1.1': { value: 0.5 },                                                            // surgical merge
+        'IH0.1': { stat: 'healingBonus', value: 0.4 },                                     // past the node: bad
     } });
     const chain = rs[0].resonanceChain[0].effects;
     const inh = rs[0].inherentSkills[0].effects;
-    assert('field merge applied', chain.find(e => e.stat === 'critRate')?.value === 0.5);
-    assert('suppress removed the effect', !chain.some(e => e.stat === 'atkRatio'));
-    assert('suppress renumbered (one chain effect left)', chain.length === 1);
-    assert('added effect appears', inh.some(e => e.stat === 'healingBonus' && e.value === 0.4));
-    assert('stats counts correct', stats.patched === 1 && stats.suppressed === 1 && stats.added === 1 && stats.bad === 0);
-    assert('no __suppressed marker leaks', !chain.some(e => e.__suppressed) && !inh.some(e => e.__suppressed));
+    assert('suppress leaves a tombstone in the slot', chain[0]?.tombstone === true && chain[0].stat === undefined);
+    assert('suppress renumbers nothing: S1.1 still addresses atkRatio', effectSlot(rs[0], 'S1.1').effects[1].stat === 'atkRatio');
+    assert('field merge applied', chain[1].value === 0.5);
+    assert('a key past the node is bad, and the node does not grow', inh.length === 1);
+    assert('stats counts correct', stats.patched === 1 && stats.suppressed === 1 && stats.bad === 1);
+    const build = { resonatorId: 9001, chain: 1, inherentSkillsActive: [true, true], resonanceMode: null };
+    assert('a tombstone grants nothing', !collectActiveEffects(build, rs[0]).some(effect => effect.stat === 'critRate'));
+}
+
+// ── applyEffectOverrides accepts only a frozen table ──────────────────────────
+{
+    let threw = null;
+    try { applyEffectOverrides(fixture(), {}); } catch (error) { threw = error.message; }
+    assert('a plain resonator array is refused', /FrozenEffectTable/.test(threw ?? ''));
 }
 
 // ── End-to-end: overridden value resolves through the resolver ────────────────
 {
     const rs = fixture();
-    applyEffectOverrides(rs, { '9001': { 'S1.0': { value: 0.99 } } });
+    applyEffectOverrides(freezeEffectSlots(rs), { '9001': { 'S1.0': { value: 0.99 } } });
     const build = { resonatorId: 9001, chain: 1, inherentSkillsActive: [true, true], resonanceMode: null };
     const active = collectActiveEffects(build, rs[0]);
     assert('overridden value resolves through collectActiveEffects', active.find(e => e.stat === 'critRate')?.value === 0.99);

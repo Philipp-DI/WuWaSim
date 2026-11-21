@@ -431,7 +431,12 @@ export function unlockedEffects(build, resonator) {
     for (const chainNode of resonator?.resonanceChain ?? []) {
         if (chainNode.level > seqLevel) continue;
         const effs = chainNode.effects ?? [];
-        for (let i = 0; i < effs.length; i++) out.push({ effect: effs[i], key: `S${chainNode.level}.${i}` });
+        for (let i = 0; i < effs.length; i++) {
+            // A tombstone holds a suppressed effect's slot so no later key
+            // renumbers (tools/effect-overrides.js); it grants nothing.
+            if (effs[i].tombstone) continue;
+            out.push({ effect: effs[i], key: `S${chainNode.level}.${i}` });
+        }
     }
     const inherentActive = build?.inherentSkillsActive ?? [true, true];
     const ihs = resonator?.inherentSkills ?? [];
@@ -452,7 +457,7 @@ export function unlockedEffects(build, resonator) {
             // Herssen S2 raises Uncaused Diagnosis from 5% to 10% amplify per 10
             // Tune Break Boost, so applying both would pay 15%. The index is the
             // ORIGINAL one — skipping must never renumber a frozen IH key.
-            if ((effs[i].supersededByChain ?? Infinity) <= seqLevel) continue;
+            if (effs[i].tombstone || (effs[i].supersededByChain ?? Infinity) <= seqLevel) continue;
             out.push({ effect: effs[i], key: `IH${nodeIndex}.${i}` });
         }
     }
@@ -470,7 +475,7 @@ export function unlockedEffects(build, resonator) {
     const skillNodes = resonator?.skillNodeEffects ?? [];
     for (let nodeIndex = 0; nodeIndex < skillNodes.length; nodeIndex++) {
         const effs = skillNodes[nodeIndex].effects ?? [];
-        for (let i = 0; i < effs.length; i++) out.push({ effect: effs[i], key: `SK${nodeIndex}.${i}` });
+        for (let i = 0; i < effs.length; i++) if (!effs[i].tombstone) out.push({ effect: effs[i], key: `SK${nodeIndex}.${i}` });
     }
     return out;
 }

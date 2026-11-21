@@ -1,5 +1,5 @@
 /**
- * Effect-slot fingerprints (roadmap step 1, #99).
+ * Effect-slot fingerprints (roadmap step 1, #99; the shared phase sequence, step 4, #102).
  *
  *   node tools/effect-slot-pins.mjs --write   # re-pin after a DELIBERATE slot change
  *
@@ -14,8 +14,9 @@
  * Two pin sets, because the two readers see different moments:
  *   - overrideTargets: what each override key addresses at the moment the
  *     overrides apply. Replayed offline from the committed inputs (nanoka
- *     kit text, buff facts, the dataset's own autoSkillMap), so a parser or
- *     scoping change that shifts a target fails `npm test` without a data regen.
+ *     kit text, buff facts, the dataset's own autoSkillMap) through the same
+ *     `runEffectPhases` that `main()` calls, so a parser, scoping or pass-order
+ *     change that shifts a target fails `npm test` without a data regen.
  *   - persisted: every S / IH / SK slot of the committed dataset, the keys a
  *     saved build's `effectStacks` can hold. Changes only when data is regenerated.
  */
@@ -24,16 +25,15 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { projectNanokaCharacterFull } from './preprocess/resonators.mjs';
-import { applyBuffFacts, loadBuffFacts } from './preprocess/buff-facts.mjs';
-import { bindSkillScopes } from './preprocess/skill-scope.mjs';
-import { applyResonanceModesAndOverrides } from './preprocess/effects.mjs';
-import { markSupersededInherents } from './preprocess/inherent-replace.mjs';
+import { loadBuffFacts } from './preprocess/buff-facts.mjs';
+import { runEffectPhases } from './preprocess/effect-phases.mjs';
 import { effectSlot } from './effect-overrides.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 export const PINS_PATH = resolve(ROOT, 'tests/fixtures/effect-slot-pins.json');
 export const EMPTY_SLOT = 'empty';
+export const TOMBSTONE_SLOT = 'tombstone';
 
 /**
  * The effect's identity: its stat and the clause it was read from. A hash keeps
@@ -41,6 +41,7 @@ export const EMPTY_SLOT = 'empty';
  */
 export function slotFingerprint(effect) {
     if (!effect) return EMPTY_SLOT;
+    if (effect.tombstone) return TOMBSTONE_SLOT;
     const identity = `${effect.stat ?? ''}|${effect.condition ?? ''}`;
     const hash = createHash('sha1').update(identity).digest('hex').slice(0, 10);
     return `${hash} ${effect.stat ?? '?'} · ${String(effect.condition ?? '').slice(0, 48)}`;
@@ -61,54 +62,47 @@ export function persistedSlots(resonator) {
     return slots;
 }
 
-/**
- * Rebuild a resonator's chain and inherent effects as they stand when the
- * overrides apply: the nanoka projection, then the two passes `preprocess.mjs`
- * runs on them before `applyResonanceModesAndOverrides` (buff facts, then skill
- * scopes). This mirrors that ORDER, it does not share it: a reorder inside
- * `main()` shows up only after `npm run data`, through the persisted pins and
- * the replay-agrees-with-the-dataset check in the test.
- *
- * @returns {object|null} a resonator-shaped object, or null when no kit source exists
- */
-export function replayPreOverrideResonator(datasetResonator, autoSkillMap, buffFacts) {
+/** The nanoka projection of one dataset resonator's chain and inherents, or null when no kit source exists. */
+function projectResonator(datasetResonator) {
     const path = resolve(ROOT, `data/extracted-nanoka/characters/${datasetResonator.id}.json`);
     if (!existsSync(path)) return null;
     const projected = projectNanokaCharacterFull(JSON.parse(readFileSync(path, 'utf8')));
-    const resonator = {
+    return {
         id: datasetResonator.id,
         name: datasetResonator.name,
         resonanceChain: projected.resonanceChain?.length ? projected.resonanceChain : undefined,
         inherentSkills: projected.inherentSkills?.length ? projected.inherentSkills : undefined,
     };
-    applyBuffFacts(resonator, buffFacts);
-    bindSkillScopes(resonator, autoSkillMap?.[String(resonator.id)]);
-    return resonator;
-}
-
-/** The replayed pre-override resonators for every dataset resonator with a kit source. */
-export function replayPreOverride(dataset) {
-    const buffFacts = loadBuffFacts();
-    return dataset.resonators
-        .map(resonator => replayPreOverrideResonator(resonator, dataset.autoSkillMap, buffFacts))
-        .filter(Boolean);
 }
 
 /**
- * The replay carried through every later pass that edits chain or inherent
- * effects (modes + overrides, then supersession), in `main()`'s order. Its
- * effects must equal the dataset's field for field; a curated field that a
- * reordered pass overwrites in place (#47: Sigrika's S6 skill lists) breaks that
- * without moving any slot.
+ * Rebuild every dataset resonator's chain and inherent effects from the
+ * committed inputs (nanoka kit text, buff facts, the dataset's own
+ * autoSkillMap) and run them through `runEffectPhases`, the same function
+ * `preprocess.mjs` `main()` calls. `until: 'freeze'` stops where the overrides
+ * read their slots; the default runs to the end, which must equal the dataset.
  */
-export function replayShipped(dataset) {
-    const replayed = replayPreOverride(dataset);
-    applyResonanceModesAndOverrides(replayed);
-    for (const resonator of replayed) markSupersededInherents(resonator);
-    return replayed;
+function replay(dataset, until, buffFacts = loadBuffFacts()) {
+    const resonators = dataset.resonators.map(projectResonator).filter(Boolean);
+    runEffectPhases(resonators, { autoSkillMap: dataset.autoSkillMap, buffFacts }, { until });
+    return resonators;
 }
 
-/** Override key → fingerprint of the effect it addresses (EMPTY_SLOT for an `add`). */
+/** The resonators as the overrides see them: right after the slot freeze. */
+export function replayPreOverride(dataset) {
+    return replay(dataset, 'freeze');
+}
+
+/**
+ * The replay carried through every effect pass. Its effects must equal the
+ * dataset's field for field; a curated field that a reordered pass overwrites
+ * in place (#47: Sigrika's S6 skill lists) breaks that without moving any slot.
+ */
+export function replayShipped(dataset) {
+    return replay(dataset, 'end');
+}
+
+/** Override key → fingerprint of the effect it addresses (EMPTY_SLOT past the node's last effect). */
 export function overrideTargetPins(replayed, overrides) {
     const pins = {};
     for (const [resonatorId, byKey] of Object.entries(overrides)) {

@@ -112,17 +112,17 @@ function formatWindow(window) {
     }
 }
 
-/** Yield { slotKey, effect } for every chain + inherent effect, in stable order. */
+/** Yield { slotKey, effect } for every chain + inherent effect (tombstones skipped), in stable order. */
 export function* iterResonatorEffects(resonator) {
     const chain = [...(resonator.resonanceChain ?? [])].sort((chainA, chainB) => chainA.level - chainB.level);
     for (const chainNode of chain) {
         const effs = chainNode.effects ?? [];
-        for (let i = 0; i < effs.length; i++) yield { slotKey: `S${chainNode.level}.${i}`, effect: effs[i] };
+        for (let i = 0; i < effs.length; i++) if (!effs[i].tombstone) yield { slotKey: `S${chainNode.level}.${i}`, effect: effs[i] };
     }
     const ihs = resonator.inherentSkills ?? [];
     for (let nodeIndex = 0; nodeIndex < ihs.length; nodeIndex++) {
         const effs = ihs[nodeIndex].effects ?? [];
-        for (let i = 0; i < effs.length; i++) yield { slotKey: `IH${nodeIndex}.${i}`, effect: effs[i] };
+        for (let i = 0; i < effs.length; i++) if (!effs[i].tombstone) yield { slotKey: `IH${nodeIndex}.${i}`, effect: effs[i] };
     }
 }
 

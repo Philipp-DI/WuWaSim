@@ -51,6 +51,8 @@
  * rotation array. No localStorage changes required.
  */
 
+import { migrateEffectSlotKey } from './build-migrations.js';
+
 export const BUILD_VERSION = 2;
 export const ECHO_SLOTS = 5;
 
@@ -291,7 +293,7 @@ export function normalizeBuild(input, { dataset, onNotice } = {}) {
         // as `stacksUnknown` and the build editor offers a stepper. Non-numeric
         // and negative entries are dropped, so a hand-edited save cannot inject a
         // negative multiplier.
-        effectStacks: normalizeEffectStacks(input.effectStacks),
+        effectStacks: normalizeEffectStacks(input.effectStacks, input.resonatorId),
         // P13 §1d — a build materialized from a suggested-team recipe, not
         // authored by the user. Hidden from listBuilds() by default (storage.js
         // includeTemplates) so it never clutters My Builds until the user
@@ -305,15 +307,16 @@ export function normalizeBuild(input, { dataset, onNotice } = {}) {
 
 // Keep only well-formed slot keys mapped to non-negative integers. An empty
 // object is the normal state — a stack count is stored only where the user set
-// one, so absence means "let the engine decide", not "zero stacks".
+// one, so absence means "let the engine decide", not "zero stacks". A key that
+// moved in a one-time slot migration is carried to its new slot.
 const EFFECT_SLOT_KEY_RE = /^(?:S\d+|IH\d+)\.\d+$/;
-function normalizeEffectStacks(input) {
+function normalizeEffectStacks(input, resonatorId) {
     const out = {};
     if (!input || typeof input !== 'object') return out;
     for (const [key, raw] of Object.entries(input)) {
         if (!EFFECT_SLOT_KEY_RE.test(key)) continue;
         const count = Number(raw);
-        if (Number.isFinite(count) && count >= 0) out[key] = Math.trunc(count);
+        if (Number.isFinite(count) && count >= 0) out[migrateEffectSlotKey(resonatorId, key)] = Math.trunc(count);
     }
     return out;
 }

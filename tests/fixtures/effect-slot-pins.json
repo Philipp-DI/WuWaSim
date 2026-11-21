@@ -145,7 +145,10 @@
       "S5.0": "25a84e9d39 multiplierUp · The DMG Multipliers of Resonance Skill - Present",
       "S6.0": "a5c0d045f5 critDmg · The Crit. DMG of Foreclaiming: Inward Vision and",
       "S6.1": "9f6dc26614 critDmg · At 2 stacks of Snow Rust, Hiyuki's Crit. DMG is ",
-      "IH0.0": "c9644d99d7 amplify · 3 stacks of Snow Rust: When Hiyuki is the active"
+      "IH0.0": "tombstone",
+      "IH0.1": "tombstone",
+      "IH0.2": "tombstone",
+      "IH0.3": "c9644d99d7 amplify · 3 stacks of Snow Rust: When Hiyuki is the active"
     },
     "1109": {
       "S1.0": "8b4c80b150 critRate · Lucilla's Crit. Rate increases by 20% for 10s wh",
@@ -256,7 +259,9 @@
       "S6.4": "1c9e8a8b69 afflictionCritDmg · When in Resonance Mode - Fusion Burst and in com",
       "IH0.0": "73f1e72f4c amplify · In Instant Response, Heavy Attack - Aemeath and ",
       "IH1.0": "de4db36b03 critDmg · In Resonance Mode - Tune Rupture, when Resonator",
-      "IH1.1": "fc1d83eb9e critDmg · In Resonance Mode - Fusion Burst, when Resonator",
+      "IH1.1": "tombstone",
+      "IH1.2": "fc1d83eb9e critDmg · In Resonance Mode - Fusion Burst, when Resonator",
+      "IH1.3": "tombstone",
       "SK0.0": "bad4d94421 multiplierUp · - In [Resonance Mode - Fusion Burst], the DMG Mu"
     },
     "1211": {
@@ -659,6 +664,7 @@
       "S2.0": "a2d47e40e9 multiplierUp · The DMG Multiplier of Scarlet Coda is increased ",
       "S2.1": "b793958efe multiplierUp · Aftersound now additionally increases the DMG Mu",
       "S3.0": "10433ebbad amplify · Echo Skill DMG is Amplified by 80%.",
+      "S3.1": "tombstone",
       "S4.0": "564af832d7 dmgBonus · Casting Echo Skill grants 20% Attribute DMG Bonu",
       "S6.0": "b29aa138f5 multiplierUp · The DMG Multiplier of Enhanced Attack - Hecate i",
       "S6.1": "f0836c3664 amplify · If Phrolova is not the active Resonator during t",
