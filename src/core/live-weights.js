@@ -17,9 +17,8 @@
  */
 
 import { simulateRotation } from './sim.js';
-import { effectiveSkillMap } from './skill-map.js';
-import { PROP, resolveTotalStats } from './stats.js';
-import { resolveSkill } from './skill.js';
+import { kitView } from './kit-view.js';
+import { PROP } from './stats.js';
 import { rollValueOf, statLabel, NEAR_ZERO } from './stat-priority.js';
 import { DEFAULT_TARGET as SHARED_TARGET } from './target.js';
 
@@ -77,21 +76,16 @@ function rotationMeasure(build, dataset, target) {
     return { measure: 'rotation', value: result?.totals?.damage ?? 0, hits };
 }
 
-// KIT: mean expected damage per hit instance across every curated ability, one
-// cast each — no rotation, no timing, no cooldowns. This is exactly the number
-// the build page's top strip calls OVERALL AVG (see strips.js abilityAverages),
-// so a build with no usable rotation is ranked against the same reading the
-// maintainer already reads off the sticky bar (2026-07-31).
+// KIT: mean expected damage per hit instance across every ability `kitView`
+// prices (solo, cold standalone cast, with the gear's static hit inputs) — no
+// rotation, no timing, no cooldowns. This is exactly the number the build
+// page's top strip calls OVERALL AVG (strips.js abilityAverages reads the same
+// kitView), so a build with no usable rotation is ranked against the reading
+// the maintainer already reads off the sticky bar (2026-07-31).
 function kitMeasure(build, dataset, target) {
-    const skillMap = effectiveSkillMap(dataset, build.resonatorId);
     const hits = [];
-    if (skillMap) {
-        const stats = resolveTotalStats(build, dataset);
-        for (const [key, skillDef] of Object.entries(skillMap)) {
-            if (key.startsWith('_')) continue;
-            const resolved = resolveSkill({ skillDef, build, dataset, stats, target, skillKey: key });
-            if (resolved?.hits) hits.push(...resolved.hits);
-        }
+    for (const { resolved } of kitView({ build, dataset, target }) ?? []) {
+        if (resolved?.hits) hits.push(...resolved.hits);
     }
     const sum = hits.reduce((total, hit) => total + hit.result.expected, 0);
     return { measure: 'kit', value: hits.length > 0 ? sum / hits.length : 0, hits };

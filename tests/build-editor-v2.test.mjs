@@ -441,6 +441,18 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         assert(`${name}: the kit base equals the strip's OVERALL AVG`,
             strip != null && Math.abs(live.base - strip) < 1e-9);
     }
+    // Gear with static hit inputs moves both readings by the same amount (#101):
+    // an amplify weapon, a DEF ignore weapon and a RES shred weapon.
+    for (const [name, weaponName] of [['Hiyuki', 'Frostburn'], ['Yuanwu', "Moongazer's Sigil"], ['Hsin', 'Blooming Jadehaven']]) {
+        const resonator = d.resonators.find((candidate) => candidate.name === name);
+        const weapon = d.weapons.find((candidate) => candidate.name === weaponName);
+        const geared = setWeapon(createBuild(resonator), weapon.id);
+        setApi({ dataset: d, build: geared, sonataOverride: null, dmgTarget });
+        const strip = abilityAverages()?.overall ?? null;
+        const live = liveSubstatValues(geared, d, makeDmgTarget(geared, dmgTarget));
+        assert(`${name} + ${weaponName}: the kit base equals the strip's OVERALL AVG`,
+            live?.measure === 'kit' && strip != null && Math.abs(live.base - strip) <= 1e-6 * strip);
+    }
 }
 
 // ── The stats panel admits when Crit Rate is capped in combat ────────────────

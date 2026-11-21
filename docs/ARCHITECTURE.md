@@ -324,7 +324,7 @@ to team damage** — as it does in-game.
 | `echo-rules.js` | Echo gear legality: cost tiers, main-stat pools, sub-main derivation |
 | `stat-priority.js` | Turn marginal-weight vectors into ranked, per-roll stat priorities |
 | `stat-ranking.js` | Apply the frozen meta weights to the user's actual build |
-| `live-weights.js` | Live per-roll marginal values computed at the user's current stats |
+| `live-weights.js` | Live per-roll marginal values computed at the user's current stats (over the build's rotation, or over `kitView` when the rotation deals no damage) |
 | `substat-allocate.js` | Greedy marginal substat allocator (co-optimization) |
 
 ### `src/data/` — IO boundary

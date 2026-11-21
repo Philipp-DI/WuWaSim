@@ -156,7 +156,11 @@ Why this order:
 - **Closes:** nothing.
 - **Proof:** number change. Substat weights may re-rank, only for builds
   without a damaging rotation whose weapon has amplify or target mods. A
-  before/after ranking for one amplify-weapon build. Size unmeasured.
+  before/after ranking for one amplify-weapon build. ~~Size unmeasured.~~
+  Measured (2026-11-21): Frostburn Hiyuki's kit base 1,586.2 → 2,110.5
+  (+33.1 %); the ranking order is unchanged, Liberation DMG 93.0 → 94.1,
+  Skill DMG 17.7 → 17.0, Basic DMG 13.4 → 12.9.
+- **Status:** done 2026-11-21 ([history](../history/2026-11-21-step-3-kit-measure.md)).
 - **Decided in:** [Decide what core returns so the UI renders per-ability damage and member timing without computing them](https://github.com/Philipp-DI/WuWaSim/issues/59).
 
 ### Step 4: Freeze phase

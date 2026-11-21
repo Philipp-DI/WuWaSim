@@ -13,6 +13,8 @@ import { dirname, resolve } from 'path';
 import { liveSubstatValues, echoUpgradeRanking, substatKeyOf } from '../src/core/live-weights.js';
 import { createBuild, setWeapon, setEcho } from '../src/core/build.js';
 import { PROP } from '../src/core/stats.js';
+import { kitView } from '../src/core/kit-view.js';
+import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -22,6 +24,21 @@ const resoOf = (id) => d.resonators.find(r => r.id === id);
 
 let passed = 0, failed = 0;
 function assert(name, cond) { if (cond) passed++; else { failed++; console.error(`  ✗ FAIL: ${name}`); } }
+const close = (left, right) => Math.abs(left - right) <= 1e-6 * Math.max(1, Math.abs(right));
+
+// The build page's OVERALL AVG (strips.js abilityAverages): mean expected
+// damage per hit over every priced ability of the kit view. An echo-less build
+// gets the same inert cost-0 slot live-weights seeds, so both price one build.
+function kitViewMeanPerHit(build) {
+    const seeded = build.echoes?.some(Boolean) ? build : {
+        ...build,
+        echoes: [{ id: null, cost: 0, level: 0, starLevel: 5, sonataId: null, mainStat: null, subStats: [] },
+            ...(build.echoes ?? []).slice(1)],
+    };
+    const hits = (kitView({ build: seeded, dataset: d, target: DEFAULT_TARGET }) ?? [])
+        .flatMap(ability => ability.resolved?.hits ?? []);
+    return hits.reduce((total, hit) => total + hit.result.expected, 0) / hits.length;
+}
 
 // Build a realistic Carlotta with a "junk" echo in slot 1 (HP%/DEF%/flat ATK).
 function carlottaBuild() {
@@ -95,6 +112,8 @@ function carlottaBuild() {
     const rotationBase = liveSubstatValues(carlottaBuild(), d).base;
     assert('the kit base is a per-hit average, not a rotation total', onKit.base < rotationBase / 10);
     assert('and it is a real number', onKit.base > 0 && Number.isFinite(onKit.base));
+    assert("Carlotta's kit base equals the kit view's mean per hit",
+        close(onKit.base, kitViewMeanPerHit(noRotation)));
 
     // A "flawed" rotation — steps that resolve to nothing — takes the same path,
     // because the test is whether the rotation DEALS DAMAGE, not whether it
@@ -131,6 +150,24 @@ function carlottaBuild() {
         assert(`${name} (no reference rotation) still ranks on its kit`,
             ranked?.measure === 'kit' && ranked.values.some(value => value.gain > 0));
     }
+}
+
+// ── The kit base is priced with the gear's static hit inputs (step 3, #101) ──
+// Weapons with amplify scopes (Frostburn) or target mods (Moongazer's Sigil:
+// DEF ignore; Blooming Jadehaven: RES shred) move the strip's OVERALL AVG, so
+// they must move the kit base by the same amount.
+for (const [resonatorName, weaponName] of [
+    ['Hiyuki', 'Frostburn'],
+    ['Yuanwu', "Moongazer's Sigil"],
+    ['Hsin', 'Blooming Jadehaven'],
+]) {
+    const resonator = d.resonators.find(candidate => candidate.name === resonatorName);
+    const weapon = d.weapons.find(candidate => candidate.name === weaponName);
+    const build = { ...setWeapon(createBuild(resonator), weapon.id), rotation: [], rotationMeta: [] };
+    const onKit = liveSubstatValues(build, d);
+    assert(`${resonatorName} + ${weaponName}: measured on the kit`, onKit?.measure === 'kit');
+    assert(`${resonatorName} + ${weaponName}: kit base equals the kit view's mean per hit`,
+        close(onKit.base, kitViewMeanPerHit(build)));
 }
 
 // ── The 100% Crit Rate cap is REPORTED, never a silent omission ──────────────
