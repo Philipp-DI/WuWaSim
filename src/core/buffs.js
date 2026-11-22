@@ -43,7 +43,7 @@
  *     'healingBonus'  — Healing Bonus (additive)
  *     'energyRegen'   — Energy Regen (additive)
  *
- * Usage: modules that produce buffs (outroBuffs, sonataContribution, etc.)
+ * Usage: modules that produce buffs (sonataContribution, etc.)
  * emit BuffEffect[]. Consumers (team-sim, future weapon-passive layer, future
  * chain-effect layer) receive the same shape regardless of source.
  * The formula and stats engine accept buffs through existing context/stat
@@ -157,37 +157,6 @@ export function makeBuffEffect({ owner, scope, stat, value, payload = {}, label 
     if (!Object.values(BuffStat).includes(stat)) throw new Error(`Invalid BuffStat: ${stat}`);
     if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(`BuffEffect value must be a finite number, got ${value}`);
     return Object.freeze({ owner, scope, stat, value, payload, label });
-}
-
-// =============================================================================
-// Converters — existing buff representations → BuffEffect[]
-// =============================================================================
-
-/**
- * Convert outroBuffs[] (preprocess.mjs format) to BuffEffect[].
- * outroBuffs: [{ scope: { type, elementId?, skillType? }, value, duration }]
- *
- * The resulting effects have owner='outro', scope='incomingResonator'.
- * duration is preserved in the payload for time-gating in team-sim.
- */
-export function outroBuffsToEffects(outroBuffs, label = '') {
-    if (!Array.isArray(outroBuffs)) return [];
-    return outroBuffs.map(buff => {
-        const { scope: bScope, value, duration } = buff;
-        let stat, payload;
-        if (bScope.type === 'element') {
-            stat = bScope.elementId === null ? BuffStat.DMG_BONUS : BuffStat.ELEMENT_BONUS;
-            payload = bScope.elementId !== null ? { elementId: bScope.elementId, duration } : { duration };
-        } else {
-            stat = BuffStat.AMPLIFY;    // skillType-scoped amplify stays in the amplify bucket
-            payload = { skillType: bScope.skillType, duration };
-        }
-        return makeBuffEffect({
-            owner: BuffOwner.OUTRO,
-            scope: BuffScope.INCOMING_RESONATOR,
-            stat, value, payload, label,
-        });
-    });
 }
 
 // =============================================================================

@@ -155,7 +155,10 @@ function inOrder(needle, haystack) {
 // in order, in exactly one title (citations abbreviate and drop backticks).
 const CITATION = /CLAUDE\.md[^"“\n]{0,40}?\\?["“]((?:[^"”\\]|\\(?!["”]))+?)\\?["”]/g;
 {
-    const titleWords = allTitles.map(words);
+    // A PRINCIPLES bullet title is citable too: CLAUDE.md prescribes the marker
+    // `Simplification (CLAUDE.md, "Effects exact, timing within budget")`.
+    const principleTitles = [...read('CLAUDE.md').matchAll(/^- \*\*(.+?)\.\*\*/gm)].map(match => match[1]);
+    const titleWords = [...allTitles, ...principleTitles].map(words);
     const sources = files.filter(file => /^(src|tools|tests)\/.*\.(js|mjs|py)$/.test(file) && file !== SELF);
     let citations = 0;
     for (const file of sources) {

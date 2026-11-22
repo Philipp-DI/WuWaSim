@@ -11,7 +11,6 @@ import {
     RELATED_PROP_ID, nodeRelatedPropId, scalingStatFromFormat, parseHealParam,
     generateSkillKey, generateSkillLabel, linkMetaToSteps, parseMult, paramIdOf, } from './skill-rows.mjs';
 import { parseEffectsFromDesc } from './effects.mjs';
-import { modeKey } from '../resonance-modes.js';
 
 // =============================================================================
 // Resonators
@@ -115,17 +114,6 @@ export function projectNanokaCharacter(id, entry) {
 //
 // The matching primitives are in ./rate-match.mjs (imported above); this
 // module's own call site sums nanoka's `energy`/`element_power` fields.
-
-// "While having Unison Boon, they also gain 25% …" (Suoming): Unison Boon goes
-// "only [to] the Resonators who can trigger Unison Response", so an outro grant
-// whose own SENTENCE names Unison reaches only a recipient carrying the game's
-// Unison role tag. Hypothesis, unverified: that the tag marks exactly the
-// resonators who can trigger Unison Response.
-function outroRecipientRole(text, index) {
-    const start = text.lastIndexOf('.', index) + 1;
-    const end = text.indexOf('.', index);
-    return /\bUnison\b/.test(text.slice(start, end < 0 ? text.length : end)) ? 'unison' : null;
-}
 
 export function projectNanokaCharacterFull(nChar) {
     const id         = nChar.id;
@@ -254,173 +242,6 @@ export function projectNanokaCharacterFull(nChar) {
                 .replace(/\{[A-Za-z][^}]*\}/g, '').replace(/\s+/g, ' ').trim(),
         };
         break;
-    }
-
-    // ── Outro Skill buff grants ───────────────────────────────────────────────
-    // The Outro Skill grants DMG Amplification to the INCOMING resonator
-    // (separate multiplicative bucket from dmgBonus — matches formula.js `amplify`).
-    // We parse every buff grant in the Outro description so team-sim can apply
-    // them to the next member's damage calculation.
-    //
-    // WuWa uses several language patterns for the same mechanic:
-    //   "Y DMG Amplified by X%"      — most common (Sanhua, Zhezhi, ...)
-    //   "X% Y Amplification"         — gains/grants variant (Mortefi, Phrolova, ...)
-    //   "Amplify ... Y by X%"        — Brant/Cantarella variant
-    //
-    // scope.type:
-    //   'element'   → amplify hits whose element matches scope.elementId
-    //                 elementId null = "All DMG" (applies to every hit)
-    //   'skillType' → amplify hits whose formulaType matches scope.skillType
-
-    // These regexes are applied globally to pick up ALL grants in one pass.
-    // `TYPE` is the scope word the game puts in front of "DMG". Written once so
-    // every pattern below reads the same vocabulary.
-    const TYPE = '(?:All|Glacio|Fusion|Electro|Aero|Spectro|Havoc|Basic\\s+Attack|Heavy\\s+Attack'
-        + '|Mid-?air\\s+Attack|Resonance\\s+Skill|Resonance\\s+Liberation|Echo\\s+Skill|Intro\\s+Skill'
-        + '|Coordinated\\s+Attack)';
-    // Pattern A allows a phrase between the scope and the verb, which is how the
-    // game names WHO is buffed: "Glacio DMG dealt by nearby Resonators other than
-    // Hiyuki in the team is Amplified by 20%". Requiring adjacency lost Hiyuki's
-    // and Cartethyia's outros entirely. The gap may not cross a clause boundary
-    // or contain a second "DMG", so it cannot reach across two grants.
-    const OUTRO_GLOBAL_A = new RegExp(
-        TYPE + '[-\\s]DMG(?:(?!\\bDMG\\b)[^.;]){0,80}?\\s+(?:is\\s+|are\\s+)?Amplif\\w+\\s+by\\s+([\\d.]+)%',
-        'gi'
-    );
-    const OUTRO_GLOBAL_B = new RegExp(
-        '([\\d.]+)%\\s+(' + TYPE + '[-\\s](?:DMG\\s+)?Amplif)',
-        'gi'
-    );
-    const OUTRO_GLOBAL_C = new RegExp(
-        'Amplif\\w+.*?((?:All|Glacio|Fusion|Electro|Aero|Spectro|Havoc|Basic\\s+Attack|Heavy\\s+Attack|Resonance\\s+Skill|Resonance\\s+Liberation|Echo\\s+Skill)\\s+DMG)\\s+by\\s+([\\d.]+)%',
-        'gi'
-    );
-
-    // The element words are matched with the "DMG" IMMEDIATELY after them, which
-    // is what keeps a NEGATIVE STATUS out: "Fusion Burst DMG", "Glacio Chafe
-    // DMG" and "Aero Erosion DMG" all open with an element word but name the
-    // status's own damage — a different formula (enemy-status.js), with no crit
-    // and no gear stat. Denia's, Lucilla's and Ciaccona's outros are all of that
-    // kind, and routing one into the wielder's amplify bucket would hand the
-    // whole team a multiplier the game never gave them.
-    const OUTRO_ELEMENT_MAP = [
-        { re: /All[-\s]DMG/i,                  elementId: null },
-        { re: /Glacio\s+DMG/i,                 elementId: 1 },
-        { re: /Fusion\s+DMG/i,                 elementId: 2 },
-        { re: /Electro\s+DMG/i,                elementId: 3 },
-        { re: /Aero\s+DMG/i,                   elementId: 4 },
-        { re: /Spectro\s+DMG/i,                elementId: 5 },
-        { re: /Havoc\s+DMG/i,                  elementId: 6 },
-    ];
-    const OUTRO_SKILL_TYPE_MAP = [
-        { re: /Basic\s+Attack\s+DMG/i,         skillType: 'basic' },
-        { re: /Heavy\s+Attack\s+DMG/i,         skillType: 'heavy' },
-        { re: /Mid-?air\s+Attack\s+DMG/i,      skillType: 'midair' },
-        { re: /Resonance\s+Skill\s+DMG/i,      skillType: 'skill' },
-        { re: /Resonance\s+Liberation\s+DMG/i, skillType: 'liberation' },
-        { re: /Echo\s+Skill\s+DMG/i,           skillType: 'echo' },
-        { re: /Intro\s+Skill\s+DMG/i,          skillType: 'intro' },
-    ];
-
-    function labelToScope(label) {
-        for (const { re, elementId } of OUTRO_ELEMENT_MAP) {
-            if (re.test(label)) return { type: 'element', elementId };
-        }
-        for (const { re, skillType } of OUTRO_SKILL_TYPE_MAP) {
-            if (re.test(label)) return { type: 'skillType', skillType };
-        }
-        return null;
-    }
-
-    // A mode-gated outro is a MENU, not one grant: "When in Resonance Mode -
-    // Fusion Burst, <A>. … When in Resonance Mode - Tune Strain, <B>." Each
-    // branch has its own value AND its own duration, and only one is live for a
-    // given build. Read as one flat text, Denia's outro took the value from the
-    // Tune Strain branch (15%) and the duration from the Fusion Burst one (30s)
-    // and handed the mix to every build regardless of mode.
-    const MODE_BRANCH_RE = /(?:when\s+in\s+|in\s+)?resonance\s+mode\s*[-–:]\s*([A-Za-z][A-Za-z' ]*?)\s*[,:]/gi;
-
-    /** [{ text, mode }] — the leading segment (before any branch) has mode null. */
-    function modeSegments(text) {
-        const marks = [...text.matchAll(MODE_BRANCH_RE)];
-        if (!marks.length) return [{ text, mode: null }];
-        const out = [];
-        if (marks[0].index > 0) out.push({ text: text.slice(0, marks[0].index), mode: null });
-        marks.forEach((mark, i) => {
-            const end = i + 1 < marks.length ? marks[i + 1].index : text.length;
-            out.push({ text: text.slice(mark.index + mark[0].length, end), mode: modeKey(mark[1]) });
-        });
-        return out;
-    }
-
-    const outroBuffs = [];
-    // Grants whose scope the parser read but the sim has no home for (Youhu's
-    // "Coordinated Attack DMG": Coordinated Attacks are off-field actions, not a
-    // formula skill type). Refused with a reason code, never widened to All DMG.
-    const outroBuffRefusals = [];
-    for (const node of Object.values(nChar.skill_trees ?? {})) {
-        const skill = node.skill ?? {};
-        if (skill.type !== 'Outro Skill') continue;
-
-        const raw    = (skill.desc ?? '').replace(/<[^>]+>/g, '');
-        const filled = substituteParams(raw, skill.param ?? [])
-            .replace(/\{[A-Za-z][^}]*\}/g, '').replace(/\s+/g, ' ').trim();
-
-        // Duration: "for Xs" — read per SEGMENT, falling back to the whole
-        // description and then to 14s, the game's standard outro window.
-        const durationIn = (text) => {
-            const match = text.match(/for\s+([\d.]+)s\b/i) ?? filled.match(/for\s+([\d.]+)s\b/i);
-            return match ? parseFloat(match[1]) : 14;
-        };
-
-        // Collect all grants via global regexes (handles "X% A and X% B" on one line)
-        const seen = new Set();  // dedup by scope key (per mode — see key below)
-        function addGrant(label, value, mode, duration, recipientRole = null) {
-            const scope = labelToScope(label.trim());
-            if (!scope) {
-                outroBuffRefusals.push({ label: label.trim(), value: parseFloat(value) / 100, duration,
-                    ...(mode ? { mode } : {}), reason: 'outroScopeUnmapped' });
-                return;
-            }
-            const key = (mode ?? '-') + ':' + scope.type + ':' + (scope.elementId ?? scope.skillType);
-            if (seen.has(key)) return;
-            seen.add(key);
-            outroBuffs.push({ scope, value: parseFloat(value) / 100, duration, ...(mode ? { mode } : {}), ...(recipientRole ? { recipientRole } : {}) });
-        }
-
-        for (const segment of modeSegments(filled)) {
-            const { text, mode } = segment;
-            const duration = durationIn(text);
-            const before = seen.size + outroBuffRefusals.length;
-
-            // Pattern A: "Y DMG … Amplified by X%" — label is the prefix before "Amplif"
-            for (const match of text.matchAll(OUTRO_GLOBAL_A)) {
-                addGrant(match[0].replace(/\s+(?:is\s+|are\s+)?Amplif\w+.*$/i, '').trim(), match[1], mode, duration, outroRecipientRole(text, match.index));
-            }
-
-            // Pattern B: "X% Y Amplification"
-            for (const match of text.matchAll(OUTRO_GLOBAL_B)) {
-                const label = match[2].replace(/\s*Amplif\w*/i, '').replace(/\s*DMG\s*$/i, ' DMG').trim();
-                addGrant(label, match[1], mode, duration, outroRecipientRole(text, match.index));
-            }
-
-            // Pattern C: "Amplify ... Y by X%"
-            for (const match of text.matchAll(OUTRO_GLOBAL_C)) {
-                addGrant(match[1].trim(), match[2], mode, duration, outroRecipientRole(text, match.index));
-            }
-
-            // Pattern D: an UNSCOPED grant — "DMG Amplified by X%" or "15% DMG
-            // Amplification for all Attributes" — which is All DMG. Only when
-            // this segment matched no scoped grant of its own, placed OR refused,
-            // so it can never widen a grant the patterns above read narrowly.
-            if (seen.size + outroBuffRefusals.length === before) {
-                const bare = /\bDMG\s+Amplif\w+\s+by\s+([\d.]+)%/i.exec(text)
-                    ?? /([\d.]+)%\s+DMG\s+Amplif/i.exec(text);
-                if (bare) addGrant('All DMG', bare[1], mode, duration, outroRecipientRole(text, bare.index));
-            }
-        }
-
-        break;  // one Outro Skill node per character
     }
 
     // ── Off-field damage actions ──────────────────────────────────────────────
@@ -1065,8 +886,6 @@ export function projectNanokaCharacterFull(nChar) {
         inherentSkills,
         tuneBreak,        // { name, desc } — the response every resonator can make
         resonanceChain,
-        outroBuffs,       // [{ scope: {type,elementId?|skillType?}, value, duration }]
-        outroBuffRefusals, // [{ label, value, duration, mode?, reason }] — read, no home in the sim
         offFieldActions,  // [{ type, trigger, element, scaling, multiplier, cooldown, duration, note }]
         skillDamage,   // granular, classified, keyed
         skillSupport,  // heal + shield rows, keyed same as skillDamage

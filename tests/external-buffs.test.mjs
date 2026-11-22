@@ -525,7 +525,7 @@ const names = dataset.externalBuffs?.attributeNames ?? {};
     // An empty skill-type list is the dangerous one: everywhere downstream reads
     // "no types" as "no restriction".
     const unknownTag = sonataConditionalGrants([
-        { attribute: 8, value: 0.2, stackLimit: 1, scope: { damageTypes: [7] } }]);
+        { attribute: 8, value: 0.2, stackLimit: 1, scope: { damageTypes: [6] } }]);
     assert('a crit grant scoped to an UNMAPPED damage tag is refused, not widened',
         unknownTag === null);
     const elementScoped = sonataConditionalGrants([

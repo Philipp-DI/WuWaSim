@@ -1,0 +1,361 @@
+"""Extract every resonator's Outro grants from the game's own tables.
+
+The structural join settled in #97, with no tooltip matching anywhere:
+
+    DT_SkillInfo (one per role, keyed by its TABLE)
+      -> the rows tagged 角色.Common.技能通用标识.延奏技能 (the Outro skill tag)
+      -> SkillGA                      the Outro's gameplay ability blueprint
+           -> EX_Int64Const literals passed to a buff-ADD call   (seeds)
+         SkillStartBuff               buff ids the row adds itself (Sigrika)
+      -> db_buff, walked along the edges the client itself follows
+      -> grant leaves (value, scope, duration, policy, gates)
+
+WHY THE ROLE IS KEYED BY ITS TABLE. Calcharo's table keys its Outro rows
+1303701/1303702, which is Yuanwu's prefix; the table's MAJORITY prefix (24 of
+28 rows are 1301…) is his. A row-key prefix rule would hand his Outro to Yuanwu.
+
+WHY ONLY ADD CALLS SEED THE WALK. An Outro GA also passes buff ids to calls that
+REMOVE or test a buff (Hsin's `RemoveBuffById 1311400010`, Suisui's
+`RemoveBuffById 1110001019`). Walking those would credit grants the Outro never
+adds. Each literal is attributed to the nearest preceding named call in the
+ubergraph bytecode; the Blueprint compiler hoists pure calls into temporaries,
+so a literal argument is never separated from its call by another named call.
+
+THE EDGES are the client's own parameter layouts (ExtraEffectAddBuffTrigger.js,
+ExtraExecutionEffect.js): EE2 AddBuffTrigger ids at [2]; EE5 ExecuteBulletOrBuff
+ids at [1] only when GoalType [0] is 0 (1 spawns bullets, 2 REMOVES buffs);
+EE24 AddBuffToAdjacentRoleExecution ids at [2] (default: the buff itself); EE58
+PeriodAddBuffToAdjacentEntity ids at [1]; EE28 ExecuteAddBuffByStackCount every
+param; EE35 AddPassiveSkill through db_PassiveSkill (SkillAction AddBuff);
+plus Premature/RoutineExpirationEffects, OverflowEffects and the Related*BuffId
+rows whose config runs as part of the holder. Any other routing
+effect met on the walk fails the run: an unknown edge is never guessed past.
+
+WHAT IS EMITTED. Facts, not verdicts. A grant carries its raw scope
+(ElementTypes / DamageTypes / DamageSubTypes requirements), its gates (stack
+gates, target tags, receiver and source tags) and the path that reached it.
+`tools/preprocess/outro-buffs.mjs` decides what the sim credits.
+
+    python tools/extract/extract_outro_buffs.py <fmodel-export-root>
+
+Output: data/outro-buffs.json (committed).
+"""
+import json
+import os
+import struct
+import sys
+from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from configdb import ConfigDB                    # noqa: E402
+from ue_asset import load                        # noqa: E402
+from ue_tagged import parse_datatable            # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROLE_DIR = os.path.join('Content', 'Aki', 'Character', 'Role')
+
+OUTRO_SKILL_TAG = '角色.Common.技能通用标识.延奏技能'
+# Kismet opcodes (UE4.26 EExprToken).
+EX_INT64_CONST = 0x35
+NAMED_CALL_OPCODES = (0x1B, 0x45, 0x46)   # Virtual / LocalVirtual / LocalFinal function by FName
+# The two call names that ADD a buff by id. The second is a Blueprint helper
+# ("add a buff to an object by id") that Suisui's GA uses instead.
+BUFF_ADD_CALLS = ('AddBuffFromGA', '通过 ID给对象添加Buff')
+
+AMPLIFY_ON_HIT, AMPLIFY_ON_BE_HIT = 37, 38
+ADD_BUFF_TRIGGER, EXECUTE_BULLET_OR_BUFF, ADD_PASSIVE_SKILL = 2, 5, 35
+ADD_BUFF_TO_ADJACENT, ADD_BUFF_BY_STACK, PERIOD_ADD_TO_ADJACENT = 24, 28, 58
+GOAL_ADD_BUFF = 0
+EXPIRY_EDGES = ('PrematureExpirationEffects', 'RoutineExpirationEffects', 'OverflowEffects')
+# A related row's effect/attribute config runs AS PART OF the holder buff
+# (BuffExtraEffectLibrary.vQo / WCC push the related configs beside the buff's
+# own), so it is reached whenever the holder is.
+RELATED_EDGES = ('RelatedExtraEffectBuffId', 'RelatedAttributeBuffId')
+
+# ExtraEffectRequirements (data/extra-effects.json `requirement`).
+REQUIREMENT_ELEMENT_TYPES = 7
+REQUIREMENT_TARGET_TAGS = 9
+REQUIREMENT_DAMAGE_TYPES = 12
+REQUIREMENT_STACK_GATE = 14          # BuffId#RequireTargetType#MinStack#MaxStack
+REQUIREMENT_DAMAGE_SUB_TYPES = 17    # IncludeType#SubType…
+# The shared Outro buff family, 20022NNxx (#97).
+FAMILY_LOW, FAMILY_HIGH = 2002200000, 2002300000
+
+
+def _ids(text):
+    return [int(part) for part in str(text).split('#') if part.strip().isdigit()]
+
+
+def table_role(rows):
+    return Counter(key[:4] for key in rows).most_common(1)[0][0]
+
+
+def outro_rows(export_root):
+    """role id -> [(table, row id, row)] for every row carrying the Outro tag."""
+    found = {}
+    base = os.path.join(export_root, ROLE_DIR)
+    for dirpath, _dirs, files in os.walk(base):
+        if 'DT_SkillInfo.uasset' not in files:
+            continue
+        stem = os.path.join(dirpath, 'DT_SkillInfo')
+        try:
+            _pkg, _props, _count, rows, _end = parse_datatable(stem + '.uasset', stem + '.uexp')
+        except AssertionError:
+            continue   # story/test tables with no row map; they hold no combat kit
+        table = os.path.relpath(dirpath, base).replace(os.sep, '/')
+        for row_id, row in rows.items():
+            tags = [tag.get('TagName') for tag in row.get('SkillTag', []) if isinstance(tag, dict)]
+            if OUTRO_SKILL_TAG in tags:
+                found.setdefault(int(table_role(rows)), []).append((table, row_id, row))
+    return found
+
+
+def ga_paths(row):
+    return [path for path in (row.get('SkillGA') or {}) if not path.startswith('__')]
+
+
+def ga_literals(export_root, ga_path, buffs):
+    """[(buffId, callName)] for every int64 buff-id literal in the GA ubergraph."""
+    stem = os.path.join(export_root, ga_path.split('.')[0].replace('/Game/', 'Content/', 1))
+    asset = load(stem + '.uasset', stem + '.uexp')
+    code = asset.uexp
+    literals = []
+    for export in asset.exports:
+        if not export['object_name'].startswith('ExecuteUbergraph_'):
+            continue
+        start = export['serial_offset'] - asset.total_header_size
+        end = start + export['serial_size']
+        for offset in range(start, end - 9):
+            if code[offset] != EX_INT64_CONST:
+                continue
+            value = struct.unpack_from('<q', code, offset + 1)[0]
+            if value in buffs:
+                literals.append((value, _call_before(asset, code, start, offset)))
+    return literals
+
+
+def _call_before(asset, code, start, offset):
+    for position in range(offset - 1, start, -1):
+        if code[position] not in NAMED_CALL_OPCODES:
+            continue
+        index, number = struct.unpack_from('<II', code, position + 1)
+        if number == 0 and index < len(asset.names):
+            return asset.names[index]
+    return None
+
+
+class Walker:
+    def __init__(self, buffs, passives, routing):
+        self.buffs = buffs
+        self.passives = passives
+        self.routing = routing
+
+    def children(self, row):
+        """[(childId, edge)] the client adds from this row."""
+        out = [(child, field) for field in EXPIRY_EDGES + RELATED_EDGES
+               for child in (int(x) for x in row.get(field) or [])]
+        effect = row.get('ExtraEffectID')
+        params = row.get('ExtraEffectParameters') or []
+        if effect == ADD_BUFF_TRIGGER and len(params) > 2:
+            out += [(child, 'trigger') for child in _ids(params[2])]
+        elif effect == EXECUTE_BULLET_OR_BUFF:
+            if params and str(params[0]) == str(GOAL_ADD_BUFF):
+                out += [(child, 'execute') for child in _ids(params[1])]
+        elif effect == ADD_BUFF_TO_ADJACENT:
+            targets = _ids(params[2]) if len(params) > 2 else [int(row['Id'])]
+            out += [(child, 'adjacent') for child in targets if child != int(row['Id'])]
+        elif effect == PERIOD_ADD_TO_ADJACENT and len(params) > 1:
+            out += [(child, 'adjacent') for child in _ids(params[1])]
+        elif effect == ADD_BUFF_BY_STACK:
+            out += [(child, 'byStack') for param in params for child in _ids(param)]
+        elif effect == ADD_PASSIVE_SKILL:
+            for passive_id in (pid for param in params for pid in _ids(param)):
+                for passive in self.passives.get(passive_id, []):
+                    if passive.get('SkillAction') == 'AddBuff':
+                        out += [(child, 'passive') for param in passive.get('SkillActionParams') or []
+                                for child in _ids(param)]
+        elif effect in self.routing:
+            raise AssertionError('buff %d routes through ExtraEffect %d, which this walk does not '
+                                 'read' % (int(row['Id']), effect))
+        return [(child, edge) for child, edge in out if child in self.buffs]
+
+    def walk(self, seeds):
+        """{buffId: [(path, edges)]} — EVERY acyclic route from a seed to each
+        row. A gate on one route does not gate the row when another route reaches
+        it ungated (Rebecca's Overlimit stacks are added both through Lucy's
+        tagged branch and through the untagged 0.2 s ticker), so no route is
+        dropped in favour of the first one found."""
+        routes = {}
+        stack = [(seed, [seed], []) for seed in reversed(seeds)]
+        while stack:
+            buff_id, path, edges = stack.pop()
+            routes.setdefault(buff_id, []).append((path, edges))
+            for child, edge in reversed(self.children(self.buffs[buff_id])):
+                if child not in path:
+                    stack.append((child, path + [child], edges + [edge]))
+        return routes
+
+
+def gates_of(row):
+    """The row's firing requirements, each read at its own index (CLAUDE.md,
+    "ExtraEffectReqPara is indexed BY THE REQUIREMENT")."""
+    requirements = row.get('ExtraEffectRequirements') or []
+    paras = row.get('ExtraEffectReqPara') or []
+    scope, gates = {}, []
+    for index, requirement in enumerate(int(r) for r in requirements):
+        para = str(paras[index]) if index < len(paras) else ''
+        if requirement == REQUIREMENT_ELEMENT_TYPES:
+            scope['elementTypes'] = _ids(para)
+        elif requirement == REQUIREMENT_DAMAGE_TYPES:
+            scope['damageTypes'] = _ids(para)
+        elif requirement == REQUIREMENT_DAMAGE_SUB_TYPES:
+            parts = _ids(para)
+            scope['damageSubTypes'] = {'includeType': parts[0], 'subTypes': parts[1:]}
+        elif requirement == REQUIREMENT_STACK_GATE:
+            buff, target, low, high = (_ids(para) + [0, 0, 0, 0])[:4]
+            gates.append({'kind': 'stack', 'buffId': buff, 'targetType': target,
+                          'minStack': low, 'maxStack': high})
+        elif requirement == REQUIREMENT_TARGET_TAGS:
+            gates.append({'kind': 'targetTags', 'tags': para.split('#')[2:]})
+        else:
+            gates.append({'kind': 'requirement', 'type': requirement, 'para': para})
+    return scope, gates
+
+
+def tags_of(rows):
+    """Receiver (Ongoing/Application) and source tags on the leaf and every
+    row above it: a tag gate anywhere on the path gates the grant."""
+    receiver, source = [], []
+    for row in rows:
+        for tag in (row.get('OngoingTagRequirements') or []) + (row.get('ApplicationTagRequirements') or []):
+            if tag not in receiver:
+                receiver.append(tag)
+        for tag in row.get('ApplicationSourceTagRequirements') or []:
+            if tag not in source:
+                source.append(tag)
+    return receiver, source
+
+
+def route_of(path, edges, buffs):
+    route = {'path': path, 'edges': edges}
+    receiver, source = tags_of([buffs[step] for step in path])
+    if receiver:
+        route['receiverTags'] = receiver
+    if source:
+        route['sourceTags'] = source
+    return route
+
+
+def grant_of(row, routes, buffs):
+    effect = row.get('ExtraEffectID')
+    grow = row.get('ExtraEffectParametersGrow1') or []
+    attribute = int(row.get('GameAttributeID') or 0)
+    if effect in (AMPLIFY_ON_HIT, AMPLIFY_ON_BE_HIT) and grow and grow[0]:
+        kind, value = ('amplify' if effect == AMPLIFY_ON_HIT else 'targetAmplify'), grow[0] / 10000.0
+    elif attribute and row.get('ModifierMagnitude'):
+        kind, value = 'attribute', row['ModifierMagnitude'][0] / 10000.0
+    else:
+        return None
+    scope, gates = gates_of(row)
+    duration = (row.get('DurationMagnitude') or [None])[0]
+    grant = {
+        'buffId': int(row['Id']),
+        'kind': kind,
+        'value': round(value, 6),
+        'scope': scope,
+        'durationSeconds': duration if duration and duration > 0 else None,
+        'stackLimit': int(row.get('StackLimitCount') or 1),
+        'formationPolicy': int(row.get('FormationPolicy') or 0),
+    }
+    if attribute:
+        grant['attribute'] = attribute
+    if gates:
+        grant['gates'] = gates
+    # Least-gated route first; the preprocess credits the first one it can honour.
+    grant['routes'] = sorted((route_of(path, edges, buffs) for path, edges in routes),
+                             key=lambda route: (len(route.get('receiverTags', [])) +
+                                                len(route.get('sourceTags', [])), len(route['path'])))
+    return grant
+
+
+def extract(export_root):
+    db = ConfigDB(export_root)
+    buffs = {int(row['Id']): row for row in db.read('db_buff', 'Buff')}
+    passives = {}
+    for passive in db.read('db_PassiveSkill', 'PassiveSkill'):
+        passives.setdefault(int(passive['Id']), []).append(passive)
+    with open(os.path.join(ROOT, 'data', 'extra-effects.json'), encoding='utf-8') as handle:
+        routing = {int(effect) for effect in json.load(handle)['routing']}
+    walker = Walker(buffs, passives, routing)
+
+    resonators = {}
+    for role, rows in sorted(outro_rows(export_root).items()):
+        seeds, skill_rows = [], []
+        for table, row_id, row in rows:
+            entry = {'table': table, 'skillId': int(row_id), 'abilities': [], 'startBuffs': []}
+            for path in ga_paths(row):
+                literals = ga_literals(export_root, path, buffs)
+                added = [value for value, call in literals if call in BUFF_ADD_CALLS]
+                entry['abilities'].append({
+                    'path': path.split('.')[0],
+                    'addedBuffs': list(dict.fromkeys(added)),
+                    'otherBuffLiterals': sorted({value for value, call in literals
+                                                 if call not in BUFF_ADD_CALLS}),
+                })
+                seeds += added
+            start = [int(x) for x in row.get('SkillStartBuff') or [] if int(x) in buffs]
+            entry['startBuffs'] = start
+            seeds += start
+            skill_rows.append(entry)
+        seeds = list(dict.fromkeys(seeds))
+        reached = walker.walk(seeds)
+        grants = [grant for buff_id, routes in reached.items()
+                  if (grant := grant_of(buffs[buff_id], routes, buffs))]
+        resonators[str(role)] = {'skillRows': skill_rows, 'seeds': seeds,
+                                 'reached': sorted(reached), 'grants': grants}
+    return resonators, unreached_family(buffs, resonators)
+
+
+def unreached_family(buffs, resonators):
+    """The 20022NN family rows no Outro reaches, by reason. They are never
+    credited: a whole family no Outro reaches (NN19) has no owner, and an
+    unreached row inside a reached family (NN51's 5102-5106, which carry another
+    resonator's cue) has none the join can prove."""
+    reached = {buff_id for entry in resonators.values() for buff_id in entry['reached']}
+    family = sorted(buff_id for buff_id in buffs if FAMILY_LOW <= buff_id < FAMILY_HIGH)
+    reached_families = {buff_id // 100 for buff_id in reached if FAMILY_LOW <= buff_id < FAMILY_HIGH}
+    out = {'outroFamilyUnreached': [], 'outroRowUnreached': []}
+    for buff_id in family:
+        if buff_id in reached:
+            continue
+        key = 'outroRowUnreached' if buff_id // 100 in reached_families else 'outroFamilyUnreached'
+        out[key].append(buff_id)
+    return out
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    resonators, unreached = extract(sys.argv[1])
+    out = {
+        '_doc': ('Every Outro\'s grants, read from the game by the #97 join: DT_SkillInfo rows '
+                 'tagged as the Outro (role keyed by its table) -> SkillGA -> int64 buff ids '
+                 'passed to a buff-add call, plus SkillStartBuff -> db_buff walked along the '
+                 'client\'s own edges. Facts only: scope is the raw requirement lists, gates '
+                 'and tags are carried as found. tools/preprocess/outro-buffs.mjs decides what '
+                 'the sim credits. Generated by tools/extract/extract_outro_buffs.py; do not '
+                 'hand-edit.'),
+        'resonators': resonators,
+        'unreached': unreached,
+    }
+    destination = os.path.join(ROOT, 'data', 'outro-buffs.json')
+    with open(destination, 'w', encoding='utf-8', newline='\n') as handle:
+        json.dump(out, handle, indent=1, ensure_ascii=False)
+        handle.write('\n')
+    print('roles with an Outro row: %d' % len(resonators))
+    print('roles with a grant: %d' % sum(1 for r in resonators.values() if r['grants']))
+    print('Wrote', destination)
+
+
+if __name__ == '__main__':
+    main()

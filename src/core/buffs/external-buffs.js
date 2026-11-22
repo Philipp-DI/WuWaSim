@@ -200,7 +200,7 @@ function grantValue(grant, sources) {
 // The game's own damage-type tag (`skill.damage[*].type`, and the parameter of
 // an ExtraEffect DamageTypes requirement) → our formulaType.
 const FORMULA_BY_DAMAGE_TYPE = Object.freeze({
-    0: 'basic', 1: 'heavy', 2: 'liberation', 3: 'intro', 4: 'skill', 5: 'echo',
+    0: 'basic', 1: 'heavy', 2: 'liberation', 3: 'intro', 4: 'skill', 5: 'echo', 7: 'outro',
 });
 
 function emptyBuckets() {
@@ -565,7 +565,7 @@ const PER_TYPE_CRIT_BUCKET = Object.freeze({
  * Refusing is the safe answer in both refusal cases, because an unhonoured scope
  * is a grant credited to hits the game does not give it to:
  *   - an ELEMENT scope has no per-type bucket to land in;
- *   - a damage tag we do not map (sonata 9's `damageTypes: [7]`) would filter to
+ *   - a damage tag we do not map (6, 9–12 are unmapped; #116) would filter to
  *     an empty list, and an empty list of skill types reads as "no restriction"
  *     everywhere downstream.
  */

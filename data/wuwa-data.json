@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-11-22T19:13:40.206Z",
+  "generatedAt": "2026-11-22T19:23:51.065Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -961,7 +961,7 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 30
+          "duration": 6
         }
       ],
       "statNodeBonuses": {
@@ -1299,6 +1299,16 @@
               "_resolvedVia": "2026-08-01 state-tracker pass: \"In the Forte Circuit Striding Lion state, during the first 3s after every Resonance Skill Mountain Roamer, the Basic Attack DMG Bonus for Lingyang's next Basic Attack is increased by 100%.\" Two conditions, one expressible window: the 3s-after-cast is the tighter, and Mountain Roamer is a Striding Lion skill so the state is implied by the cast rather than dropped."
             }
           ]
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 22",
+          "kind": "attribute",
+          "value": 0.2,
+          "duration": 30,
+          "reason": "outroAttributeGrant",
+          "buffId": 1104004002
         }
       ],
       "statNodeBonuses": {
@@ -1653,6 +1663,16 @@
           },
           "value": 0.25,
           "duration": 14
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 60",
+          "kind": "attribute",
+          "value": 0.15,
+          "duration": null,
+          "reason": "outroAttributeGrant",
+          "buffId": 1105001031
         }
       ],
       "offFieldActions": [
@@ -2069,10 +2089,12 @@
       ],
       "outroBuffRefusals": [
         {
-          "label": "Coordinated Attack DMG",
+          "label": "amplify (damageSubTypes {\"includeType\":0,\"subTypes\":[0]})",
+          "kind": "amplify",
           "value": 1,
           "duration": 28,
-          "reason": "outroScopeUnmapped"
+          "reason": "outroScopeUnmapped",
+          "buffId": 1106200101
         }
       ],
       "statNodeBonuses": {
@@ -2465,6 +2487,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -3354,8 +3377,7 @@
             "skillType": "echo"
           },
           "value": 0.5,
-          "duration": 14,
-          "mode": "echo"
+          "duration": 14
         }
       ],
       "statNodeBonuses": {
@@ -3832,6 +3854,16 @@
           "duration": 30
         }
       ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 64",
+          "kind": "attribute",
+          "value": -1,
+          "duration": null,
+          "reason": "outroAttributeGrant",
+          "buffId": 1110002010
+        }
+      ],
       "statNodeBonuses": {
         "normal": [
           {
@@ -4192,6 +4224,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -4597,6 +4630,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -5827,6 +5861,14 @@
           },
           "value": 0.2,
           "duration": 14
+        },
+        {
+          "scope": {
+            "type": "skillType",
+            "skillType": "skill"
+          },
+          "value": 0.25,
+          "duration": 14
         }
       ],
       "statNodeBonuses": {
@@ -6900,6 +6942,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "offFieldActions": [
         {
           "type": "outroBurst",
@@ -8157,20 +8200,24 @@
           ]
         }
       ],
+      "outroBuffs": [
+        {
+          "scope": {
+            "type": "element",
+            "elementId": null
+          },
+          "value": 0.1,
+          "duration": 20
+        }
+      ],
       "outroBuffRefusals": [
         {
-          "label": "All- DMG",
-          "value": 0.1,
+          "label": "amplify",
+          "kind": "amplify",
+          "value": 0.2,
           "duration": 20,
-          "mode": "tune_rupture",
-          "reason": "outroScopeUnmapped"
-        },
-        {
-          "label": "All- DMG",
-          "value": 0.1,
-          "duration": 20,
-          "mode": "fusion_burst",
-          "reason": "outroScopeUnmapped"
+          "reason": "outroConditionUnmodelled",
+          "buffId": 2002204003
         }
       ],
       "statNodeBonuses": {
@@ -8742,6 +8789,16 @@
           "value": 0.15,
           "duration": 16,
           "mode": "tune_strain"
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "amplify",
+          "kind": "amplify",
+          "value": 0.4,
+          "duration": 16,
+          "reason": "outroConditionUnmodelled",
+          "buffId": 2002204205
         }
       ],
       "statNodeBonuses": {
@@ -9319,6 +9376,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -9758,6 +9816,16 @@
             "100.00%"
           ],
           "effects": []
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 24",
+          "kind": "attribute",
+          "value": 0.2,
+          "duration": 30,
+          "reason": "outroAttributeGrant",
+          "buffId": 1301600007
         }
       ],
       "offFieldActions": [
@@ -10500,6 +10568,7 @@
           "effects": []
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "offFieldActions": [
         {
           "type": "coordinated",
@@ -10908,6 +10977,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -11323,6 +11393,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -12066,7 +12137,7 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 16
+          "duration": 30
         }
       ],
       "statNodeBonuses": {
@@ -12578,7 +12649,8 @@
             "skillType": "heavy"
           },
           "value": 0.005,
-          "duration": 14
+          "duration": 14,
+          "maxStacks": 70
         }
       ],
       "statNodeBonuses": {
@@ -13031,7 +13103,17 @@
             "elementId": null
           },
           "value": 0.25,
-          "duration": 20
+          "duration": 14
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 64",
+          "kind": "attribute",
+          "value": 0,
+          "duration": null,
+          "reason": "outroAttributeGrant",
+          "buffId": 1309800003
         }
       ],
       "statNodeBonuses": {
@@ -13618,20 +13700,20 @@
         {
           "scope": {
             "type": "element",
-            "elementId": null
-          },
-          "value": 0.2,
-          "duration": 30,
-          "mode": "unison"
-        },
-        {
-          "scope": {
-            "type": "element",
             "elementId": 3
           },
           "value": 0.2,
           "duration": 20,
           "mode": "electro_flare"
+        },
+        {
+          "scope": {
+            "type": "element",
+            "elementId": null
+          },
+          "value": 0.2,
+          "duration": 30,
+          "mode": "unison"
         }
       ],
       "statNodeBonuses": {
@@ -14226,6 +14308,24 @@
           "recipientRole": "unison"
         }
       ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 24",
+          "kind": "attribute",
+          "value": 0.3,
+          "duration": 8,
+          "reason": "outroAttributeGrant",
+          "buffId": 1312010024
+        },
+        {
+          "label": "attribute attribute 9",
+          "kind": "attribute",
+          "value": 0.1,
+          "duration": 30,
+          "reason": "outroAttributeGrant",
+          "buffId": 1312010053
+        }
+      ],
       "statNodeBonuses": {
         "normal": [
           {
@@ -14626,6 +14726,16 @@
               "durationSeconds": 20
             }
           ]
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 60",
+          "kind": "attribute",
+          "value": 0.04,
+          "duration": 5,
+          "reason": "outroAttributeGrant",
+          "buffId": 2002200211
         }
       ],
       "statNodeBonuses": {
@@ -15444,6 +15554,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -16138,6 +16249,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -16446,6 +16558,16 @@
             "10"
           ],
           "effects": []
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "targetAmplify (damageSubTypes {\"includeType\":0,\"subTypes\":[1001]})",
+          "kind": "targetAmplify",
+          "value": 1,
+          "duration": 0.5,
+          "reason": "outroScopeUnmapped",
+          "buffId": 1407000113
         }
       ],
       "statNodeBonuses": {
@@ -16869,6 +16991,16 @@
             "40%"
           ],
           "effects": []
+        }
+      ],
+      "outroBuffs": [
+        {
+          "scope": {
+            "type": "element",
+            "elementId": 4
+          },
+          "value": 0.175,
+          "duration": 20
         }
       ],
       "statNodeBonuses": {
@@ -18358,6 +18490,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -18939,6 +19072,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -19403,6 +19537,7 @@
           "effects": []
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -19727,7 +19862,7 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 6
+          "duration": 30
         }
       ],
       "offFieldActions": [
@@ -20152,6 +20287,24 @@
           "duration": 10
         }
       ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 64",
+          "kind": "attribute",
+          "value": -0.1,
+          "duration": null,
+          "reason": "outroAttributeGrant",
+          "buffId": 15040069
+        },
+        {
+          "label": "attribute attribute 62",
+          "kind": "attribute",
+          "value": -0.1,
+          "duration": null,
+          "reason": "outroAttributeGrant",
+          "buffId": 15040068
+        }
+      ],
       "statNodeBonuses": {
         "normal": [
           {
@@ -20484,6 +20637,16 @@
               "scopeSource": "configdb"
             }
           ]
+        }
+      ],
+      "outroBuffs": [
+        {
+          "scope": {
+            "type": "element",
+            "elementId": null
+          },
+          "value": 0.15,
+          "duration": 30
         }
       ],
       "statNodeBonuses": {
@@ -20982,6 +21145,32 @@
               "durationSeconds": 20
             }
           ]
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 33",
+          "kind": "attribute",
+          "value": -0.1,
+          "duration": 0.5,
+          "reason": "outroAttributeGrant",
+          "buffId": 1506000112
+        },
+        {
+          "label": "targetAmplify (damageSubTypes {\"includeType\":0,\"subTypes\":[1005]})",
+          "kind": "targetAmplify",
+          "value": 1,
+          "duration": 0.5,
+          "reason": "outroScopeUnmapped",
+          "buffId": 1506000113
+        },
+        {
+          "label": "targetAmplify (damageSubTypes {\"includeType\":0,\"subTypes\":[1005]})",
+          "kind": "targetAmplify",
+          "value": 2.2,
+          "duration": 0.5,
+          "reason": "outroScopeUnmapped",
+          "buffId": 1506000114
         }
       ],
       "statNodeBonuses": {
@@ -22046,6 +22235,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -22571,6 +22761,24 @@
           },
           "value": 0.25,
           "duration": 14
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "amplify",
+          "kind": "amplify",
+          "value": 0.25,
+          "duration": 14,
+          "reason": "outroGateUnmapped",
+          "buffId": 2002203813
+        },
+        {
+          "label": "attribute attribute 62",
+          "kind": "attribute",
+          "value": -3.6,
+          "duration": null,
+          "reason": "outroAttributeGrant",
+          "buffId": 15090000200
         }
       ],
       "statNodeBonuses": {
@@ -23156,6 +23364,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -23776,7 +23985,17 @@
             "elementId": null
           },
           "value": 0.2,
-          "duration": 14
+          "duration": 25
+        }
+      ],
+      "outroBuffRefusals": [
+        {
+          "label": "attribute attribute 16",
+          "kind": "attribute",
+          "value": 0.3,
+          "duration": 3,
+          "reason": "outroAttributeGrant",
+          "buffId": 1511910022
         }
       ],
       "statNodeBonuses": {
@@ -25176,6 +25395,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "statNodeBonuses": {
         "normal": [
           {
@@ -25521,6 +25741,7 @@
           ]
         }
       ],
+      "outroBuffReason": "outroGrantsNone",
       "offFieldActions": [
         {
           "type": "turret",
@@ -26399,6 +26620,14 @@
             "elementId": 6
           },
           "value": 0.2,
+          "duration": 14
+        },
+        {
+          "scope": {
+            "type": "skillType",
+            "skillType": "skill"
+          },
+          "value": 0.25,
           "duration": 14
         }
       ],
@@ -27402,7 +27631,7 @@
             "elementId": 6
           },
           "value": 0.2,
-          "duration": 20
+          "duration": null
         }
       ],
       "statNodeBonuses": {

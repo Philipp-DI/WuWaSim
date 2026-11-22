@@ -369,6 +369,7 @@ Why this order:
   the seven own-range Outros (Youhu, Jinhsi, Augusta, Ciaccona, Cartethyia,
   Iuno, Phoebe), which rest on one source.
 - **Decided in:** [Research: what do Intro and Outro skills do in the game data?](https://github.com/Philipp-DI/WuWaSim/issues/65), [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84), [Research: can the 20022NN Outro buff family be joined to resonators by structure?](https://github.com/Philipp-DI/WuWaSim/issues/97).
+- **Status:** done 2026-11-22 ([history](../history/2026-11-22-step-15-outro-buff-extractor.md)).
 
 ### Step 16: Intro and Outro team buffs
 

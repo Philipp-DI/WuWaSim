@@ -55,3 +55,11 @@ before, verbatim, from this file:
 and the same rule in `CLAUDE.md` (PROJECT ORIENTATION), verbatim, removed:
 
     When an engine file changes, keep the `ENGINE_FILES` lists in `tools/optimize.mjs` and `tests/meta-schema.test.mjs` in sync.
+
+## `outroBuffs` left the nanoka kit half
+
+On 2026-11-22 (roadmap step 15, #113) `outroBuffs` stopped being parsed from the
+nanoka Outro text and is read from `data/outro-buffs.json`, a client-export
+extraction. The kit-half list before, verbatim:
+
+    KIT half — `inherentSkills`, `resonanceChain`, `outroBuffs`, `skillTreeBonuses`,

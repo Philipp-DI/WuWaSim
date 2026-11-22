@@ -63,7 +63,7 @@ for (const table of listed) {
 const order = manifest.runOrder.join('\n');
 for (const name of ['extract_external_buffs.py', 'extract_gauge_income.py', 'extract_status_damage.py',
     'extract_status_appliers.py', 'extract_abnormal_damage.py', 'extract_affliction_damage.py',
-    'extract_buff_facts.py', 'extract_extra_effects.py', 'scan_notify_semantics.mjs']) {
+    'extract_buff_facts.py', 'extract_extra_effects.py', 'scan_notify_semantics.mjs', 'extract_outro_buffs.py']) {
     assert(`run order includes ${name}`, order.includes(name));
 }
 

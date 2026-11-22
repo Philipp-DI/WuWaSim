@@ -735,7 +735,12 @@ function beginTurn(sim, pass, memberIndex) {
  */
 function outroBuffsInMode(outroBuffs, resonanceMode, recipient) {
     const live = outroBuffs.filter(buff => (!buff.mode || buff.mode === resonanceMode)
-        && (!buff.recipientRole || (recipient?.roles ?? []).some(role => role.category === buff.recipientRole)));
+        && (!buff.recipientRole || (recipient?.roles ?? []).some(role => role.category === buff.recipientRole)))
+        // Simplification (CLAUDE.md, "Effects exact, timing within budget"): a
+        // stacking grant is credited at its cap from the swap. Rebecca's Overlimit
+        // is 0.5% Heavy per stack, 1 stack every 0.2s up to 70 (35%), so the cap
+        // lands 14s in. Cost: unmeasured.
+        .map(buff => (buff.maxStacks > 1 ? { ...buff, value: buff.value * buff.maxStacks } : buff));
     return live.length ? live : null;
 }
 

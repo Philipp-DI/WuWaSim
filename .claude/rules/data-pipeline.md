@@ -20,6 +20,7 @@ data/effect-overrides.json                ← curated effect triggers/windows (h
 data/forte-data.json                      ← committed Forte extraction (tools/extract-forte.mjs)
 data/buff-facts.json                      ← the game's own bucket per value (extract_buff_facts.py)
 data/extra-effects.json                   ← the game's ExtraEffect enum (extract_extra_effects.py)
+data/outro-buffs.json                     ← every Outro's grants (extract_outro_buffs.py); `outroBuffs` reads it
           ↓ node tools/preprocess.mjs
 data/wuwa-data.json                       ← compiled output used by all sim code
 data/data-version.json                    ← content-hash manifest (cache-buster)
@@ -90,7 +91,7 @@ version bump is cheap.
 
 Adopting a version is gated on MORE than the Arikatsu branch existing. Arikatsu
 supplies the BinData half (stats, damage rows, weapon conf, growth curves); the
-KIT half — `inherentSkills`, `resonanceChain`, `outroBuffs`, `skillTreeBonuses`,
+KIT half — `inherentSkills`, `resonanceChain`, `skillTreeBonuses`,
 `statNodeBonuses`, `specialEnergyCaps`, `tuneBreak`, `roles` — comes from the
 nanoka export in `data/extracted-nanoka/`, and inclusion is driven by Arikatsu's
 `roleinfo` with no completeness filter. A resonator in one and not the other

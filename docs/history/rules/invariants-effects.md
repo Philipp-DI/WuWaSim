@@ -2,6 +2,12 @@
 
 ## "The incoming Resonator gains …" is the OUTRO lane's, and the second copy is MARKED not dropped
 
+### 2026-11-22 — Outro grants read from the game's buff tables (roadmap step 15, #113)
+
+The Outro text regex in `tools/preprocess/resonators.mjs` was replaced by `tools/extract/extract_outro_buffs.py` and `tools/preprocess/outro-buffs.mjs`. The row's Detail before this change, verbatim:
+
+An Outro Skill's grant goes to the member switching IN, and `outroBuffs` carries it. TWO LANES. An Outro node's OWN text is not read into `skillNodeEffects` when `outroBuffs` carries its grants (`tools/preprocess.mjs`): that second, self-targeted copy was live on Hsin (an always-on team Electro amplify, in mode). A chain or inherent clause naming the incoming Resonator is stamped `recipient: 'incoming'` (`INCOMING_RECIPIENT_RE`) and `appliesTo: 'incoming'`, and `unlockedEffects` serves it to no consumer that reads the default wielder lane — all six, team-wide lanes and stack steppers included. **MARKED, NEVER DROPPED** — deleting an effect changes its node's effect COUNT and re-slots every `S{level}.{index}` after it (Lynae's curated `S3.1` sits directly after one at `S2.1`); dropping the Outro NODE renumbers nothing because it was the last skill node on all seven. Three such clauses: Lynae S2.1 is a DUPLICATE of her `outroBuffs`; Suoming S2.1 and IH1.0 are DISTINCT grants with no producer (chain-gated; Unison-gated), so skipping them UNDERSTATES. `tests/incoming-recipient.test.mjs` holds the list. History: `docs/history/rules/invariants-effects.md`
+
 ### 2026-11-21 — The skip moved from `resolveChainInherentContext` to `unlockedEffects` (roadmap step 5, #103)
 
 Only the per-hit resolver honoured the mark, so `teamWideContribution`, `teamWideWindowSpecs` and `underivableStacks` read these clauses as wielder buffs (no marked clause is team-wide, so no number moved; Suoming's two showed a stack stepper that did nothing). The superseded sentence of the row, verbatim:
@@ -21,3 +27,28 @@ An Outro Skill's grant goes to the member switching IN and `outroBuffs` already 
 The mark now names a recipient lane (`appliesTo: 'status'`), the default wielder lane of `unlockedEffects` excludes it, and `afflictionCritMultiplier` reads the `'status'` lane — every `afflictionCrit*` effect carries `statusGrant`, so excluding the mark from every consumer would have zeroed Aemeath's and Hsin's S6 fixed status crit (x2.4 and x2.04 at S6). The superseded clause of the row, verbatim:
 
 `effects.mjs` stamps `statusGrant` (`statusGrantIn`) and `resolveChainInherentContext` skips it;
+
+
+## A mode-gated outro is a MENU, not one grant
+
+### 2026-11-22 — Outro grants read from the game's buff tables (roadmap step 15, #113)
+
+The Outro text regex in `tools/preprocess/resonators.mjs` was replaced by `tools/extract/extract_outro_buffs.py` and `tools/preprocess/outro-buffs.mjs`. The row's Detail before this change, verbatim:
+
+"When in Resonance Mode - A, …. When in Resonance Mode - B, …" is two grants with their own values AND their own durations, of which exactly one is live. Read flat, Denia's outro took the value from one branch and the duration from the other and handed the mix to every build. Branches carry `outroBuffs[*].mode`, filtered at the hand-off against the OUTGOING member's `build.resonanceMode`. A grant can also be gated on the RECIPIENT: one whose own sentence names Unison carries `recipientRole: 'unison'` and reaches only an incoming resonator whose `roles` hold that category (Suoming's "While having Unison Boon, they also gain 25%…"; Unison Boon goes only to Resonators who can trigger Unison Response). Hypothesis, unverified: that the game's Unison role tag marks exactly those resonators
+
+## An element word before "DMG" may name a STATUS
+
+### 2026-11-22 — Outro grants read from the game's buff tables (roadmap step 15, #113)
+
+The Outro text regex in `tools/preprocess/resonators.mjs` was replaced by `tools/extract/extract_outro_buffs.py` and `tools/preprocess/outro-buffs.mjs`. The row's Detail before this change, verbatim:
+
+"Fusion Burst DMG", "Glacio Chafe DMG" and "Aero Erosion DMG" open with an element but mean the negative status's own damage — a separate formula with no crit and no gear stat. The outro scope map matches the element only with "DMG" IMMEDIATELY after it, which is what keeps Denia's, Lucilla's and Ciaccona's outros out of the wielder's amplify bucket
+
+## An unresolved Outro scope is REFUSED, never widened
+
+### 2026-11-22 — Outro grants read from the game's buff tables (roadmap step 15, #113)
+
+The Outro text regex in `tools/preprocess/resonators.mjs` was replaced by `tools/extract/extract_outro_buffs.py` and `tools/preprocess/outro-buffs.mjs`. The row's Detail before this change, verbatim:
+
+The Outro parser's Pattern D reads a bare "DMG Amplified by X%" as All DMG, and it runs only when no scoped pattern MATCHED in the segment — placed or refused. A matched label that maps to no sim scope lands in `outroBuffRefusals` with reason `outroScopeUnmapped` and is paid nowhere. Youhu's "Coordinated Attack DMG Amplified by 100%" fell through to Pattern D as All DMG and doubled every hit of the incoming member (57 meta teams, median 25.2 %, max 45.0 % of team damage; #88). Two refuse today: Youhu (Coordinated Attacks are off-field actions, no formula skill type) and Aemeath (her "All-DMG" label cleans to "All- DMG"; #91, roadmap step 15). A refused grant is still the outro lane's, so the Outro node's text stays out of `skillNodeEffects`

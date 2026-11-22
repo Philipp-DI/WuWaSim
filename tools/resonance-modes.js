@@ -25,6 +25,27 @@ export const RESONANCE_MODES = Object.freeze({
     1311: ['Electro Flare', 'Unison'],
 });
 
+/**
+ * Which Resonance Mode each of the game's two shared mode tags stands for, per
+ * resonator. The tables gate a mode branch on the HOLDER's source tag, one of
+ * `角色.Common.6b6d870a.8b3e624b` (granted by buff 1001009001) and
+ * `…2ad9d3e9` (1001009002); the tag names are hashed in the client, and the
+ * pairing is not one order (Denia's Tune Strain and Hsin's Electro Flare are
+ * both 2ad9d3e9), so it is recorded per resonator. Witness: each mode's Outro
+ * sentence states exactly the value and duration of the row its tag gates
+ * (tests/outro-buffs.test.mjs). Only Outros with a mode-gated GRANT are listed.
+ */
+export const RESONANCE_MODE_TAGS = Object.freeze({
+    1211: {   // Denia: the Fusion Burst branch spawns a bullet, the Tune Strain one grants 15%
+        '角色.Common.6b6d870a.8b3e624b': 'Fusion Burst',
+        '角色.Common.6b6d870a.2ad9d3e9': 'Tune Strain',
+    },
+    1311: {   // Hsin: 20% All DMG for 30s (Unison), 20% Electro DMG for 20s (Electro Flare)
+        '角色.Common.6b6d870a.8b3e624b': 'Unison',
+        '角色.Common.6b6d870a.2ad9d3e9': 'Electro Flare',
+    },
+});
+
 /** Normalize a mode display name to a stable key ("Tune Rupture" → "tune_rupture"). */
 export const modeKey = (name) =>
     String(name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');

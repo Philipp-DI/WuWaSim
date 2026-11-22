@@ -14,14 +14,16 @@
             "extract_status_damage.py",
             "extract_status_appliers.py",
             "extract_affliction_damage.py",
-            "reconcile_effects.py"
+            "reconcile_effects.py",
+            "extract_outro_buffs.py"
           ]
         },
         {
           "path": "Content/Aki/ConfigDB/db_PassiveSkill.db",
           "neededBy": [
             "extract_external_buffs.py",
-            "extract_gauge_income.py"
+            "extract_gauge_income.py",
+            "extract_outro_buffs.py"
           ]
         },
         {
@@ -181,6 +183,7 @@
       "pathPattern": "Content/Aki/Character/Role/<BodyType>/<CharacterDir>/",
       "notes": [
         "DT_SkillInfo lives at <CharacterDir>/Data/DT_SkillInfo.uasset (+ .uexp). Both halves are required -- the readers strip and re-append the extension.",
+        "extract_outro_buffs.py reads EVERY role's DT_SkillInfo plus the Outro gameplay ability each one names (<CharacterDir>/Abilities/**/GA_*.uasset + .uexp, the row's SkillGA path) -- the int64 buff ids live in the GA bytecode. A missing GA fails the run loudly.",
         "Animations live at <CharacterDir>/CommonAnim/*.uasset (+ .uexp).",
         "data/timing-data.json records each covered resonator's own source_table path, so the <BodyType>/<CharacterDir> for an EXISTING resonator can be read straight out of the repo. A brand-new resonator is not in there yet -- find their directory by name under Content/Aki/Character/Role/.",
         "Rover's timings come from the pinned FEMALE build in this project: FemaleM/*Nvzhu over MaleM/*Nanzhu (see .claude/rules/invariant-rover.md). As of now, only the Havoc version ships a separate bullet-id block applying the SAME damage ids."
@@ -191,6 +194,7 @@
     "node tools/preprocess.mjs                       # writes data/hit-map.json, needed by extract-forte and extract_buff_facts",
     "python tools/extract/extract_extra_effects.py <root>",
     "python tools/extract/extract_external_buffs.py <root>",
+    "python tools/extract/extract_outro_buffs.py <root>       # needs the role DT_SkillInfo + Outro GA assets",
     "python tools/extract/extract_gauge_income.py <root> -o data/gauge-income.json",
     "python tools/extract/extract_status_damage.py <root>",
     "python tools/extract/extract_status_appliers.py <root>",

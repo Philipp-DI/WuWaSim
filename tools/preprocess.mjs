@@ -35,6 +35,7 @@ import {
 import { applyResonatorRoles, parseEffectsFromDesc, extractDurationSeconds } from './preprocess/effects.mjs';
 import { buildStatusApplyRules } from './preprocess/status-apply.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
+import { loadOutroBuffs, outroBuffsFor } from './preprocess/outro-buffs.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
 import { assertSlotsUnchanged } from './preprocess/effect-freeze.mjs';
 import { applyTuneStrain } from './preprocess/tune-strain.mjs';
@@ -71,12 +72,12 @@ const SCHEMA_VERSION = 9;
 //
 // Adopting a new version is a DECISION, not a side effect, and it is gated on
 // more than the Arikatsu branch existing: the BinData half arrives from
-// Arikatsu, but the kit half (inherentSkills, resonanceChain, outroBuffs,
+// Arikatsu, but the kit half (inherentSkills, resonanceChain,
 // skillTreeBonuses, statNodeBonuses, specialEnergyCaps, tuneBreak, roles)
 // comes from the nanoka export in `data/extracted-nanoka/`, and a resonator
 // present in one and absent from the other ships as a SHELL — an id, a name and
 // an element with no kit to cast. Bump this only together with the nanoka
-// refresh and the derived tables keyed by id (external-buffs, gauge-income,
+// refresh and the derived tables keyed by id (external-buffs, outro-buffs, gauge-income,
 // status-*, buff-facts, skill-join, hit-map, bullet-timings, forte-data).
 //
 // The pin lives in data/game-version.json, which the version-update install
@@ -111,11 +112,16 @@ function printHelp() {
  * Outro node's grants are the OUTRO lane's when `outroBuffs` carries them
  * (CLAUDE.md, "Team-buff paths are disjoint"); read as skill-node effects too
  * they were a second, self-targeted copy — live on Hsin, inert elsewhere. A
- * REFUSED grant (`outroBuffRefusals`) is still the outro lane's: reading it here
- * would hand the wielder the grant the outro lane refused.
+ * REFUSED amplify grant (`outroBuffRefusals`, kind 'amplify') is still the outro
+ * lane's: reading it here would hand the wielder the grant the outro lane
+ * refused. A refused stat or enemy-side grant is not an amplify the lane could
+ * ever carry, so it does not take the node away from the text (Phoebe's
+ * Absolution multiplier lives there).
  */
 function skillNodeDesc(def, resonator) {
-    if (def?.skillType === 'outro' && (resonator.outroBuffs?.length || resonator.outroBuffRefusals?.length)) return '';
+    const outroLaneOwns = resonator.outroBuffs?.length
+        || resonator.outroBuffRefusals?.some(refusal => refusal.kind === 'amplify');
+    if (def?.skillType === 'outro' && outroLaneOwns) return '';
     return def?.desc ?? '';
 }
 
@@ -363,6 +369,8 @@ async function main() {
     // Combine: nanokaChars (IDs not in Dimbreath) + Dimbreath resonators
     // that have a downloaded nanoka character JSON.
     const charsToProcess = [...nanokaChars.filter(character => character.skillDamage?.length || character.skillSupport?.length)];
+    // Outro grants come from the game's buff tables (data/outro-buffs.json), not the kit text.
+    const outroData = loadOutroBuffs();
     for (const resonator of dimbreathResonators) {
         const path = resolve(CHAR_DIR, `${resonator.id}.json`);
         if (!existsSync(path)) continue;
@@ -375,8 +383,7 @@ async function main() {
             if (proj.inherentSkills?.length) resonator.inherentSkills = proj.inherentSkills;
             if (proj.tuneBreak)              resonator.tuneBreak      = proj.tuneBreak;
             if (proj.resonanceChain?.length) resonator.resonanceChain = proj.resonanceChain;
-            if (proj.outroBuffs?.length)     resonator.outroBuffs     = proj.outroBuffs;
-            if (proj.outroBuffRefusals?.length) resonator.outroBuffRefusals = proj.outroBuffRefusals;
+            Object.assign(resonator, outroBuffsFor(outroData, resonator.id));
             if (proj.offFieldActions?.length) resonator.offFieldActions = proj.offFieldActions;
             if (proj.statNodeBonuses)        resonator.statNodeBonuses = proj.statNodeBonuses;
             if (proj.skillTreeBonuses?.length && !resonator.skillTreeBonuses?.length) {
