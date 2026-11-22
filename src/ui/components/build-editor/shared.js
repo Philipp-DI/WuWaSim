@@ -346,12 +346,9 @@ export const tier = (current, selected, min) => (selected === current ? Math.max
 export const resonatorOf = () =>
   api.dataset.resonators.find((resonator) => resonator.id === api.build.resonatorId) ?? null;
 
-// Damage target for every build-page sim (ROTATION card, Ability Damage
-// Overview card, top HUD strip, stat priority). Enemy level/RES come from api.dmgTarget; the
-// attacker level is the build's own level. The shape (element 0 physical at 0
-// RES, elements 1–6 on the panel's single value) lives in core/target.js, which
-// is also what the optimizer scores against — see that file for why the two
-// must not be written out separately.
+// The build page's one sim target: the enemy panel's level/RES on the shape
+// core/target.js defines (CLAUDE.md, "Every surface measures against ONE
+// enemy"), with the build's own level as the attacker level.
 export function makeDmgTarget(build, dmgTarget) {
   return makeTarget({ level: dmgTarget.level, res: dmgTarget.res, atkLv: build.level });
 }

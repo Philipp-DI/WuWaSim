@@ -190,6 +190,7 @@ import { templateStats, scalingStatFor } from '../tools/optimize/reference-build
 import { rolesOf } from '../tools/optimize/synergy-hints.js';
 import { PROP } from '../src/core/stats.js';
 import { applyPatch } from '../src/data/loader.js';
+import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const readJson = (rel) => JSON.parse(readFileSync(resolve(__dirname, '..', rel), 'utf8'));
@@ -310,11 +311,6 @@ const MEMBERS = [
 ];
 const TUNE_MODES = { [DENIA]: 'tune_strain', [AEMEATH]: 'tune_rupture' };
 
-// core/target.js — the ONE target the app now sims against, team page and
-// offline optimizer alike. Until 2026-08-15 these were two different enemies
-// (the optimizer scored at 0% RES), which is why the build page's suggested-team
-// card and the team page it opens could never agree.
-const TARGET_APP = { level: 90, atkLv: 90, resistances: { 0: 0, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.1, 5: 0.1, 6: 0.1 } };
 // The retired optimizer target, kept as a reachable comparison point.
 const TARGET_ZERO_RES = { level: 90, atkLv: 90, resistances: {} };
 // D7 RULING (2026-08-13) — the reference's OWN stated conditions, and now the
@@ -322,7 +318,7 @@ const TARGET_ZERO_RES = { level: 90, atkLv: 90, resistances: {} };
 // reproduces the reference's Tune Break on this target to −0.001%.
 // Element 0 (physical / no element) is not dealt by any of the three members, so
 // its value is inert here; it carries the same 20% for consistency rather than
-// TARGET_APP's 0%.
+// DEFAULT_TARGET's 0%.
 const TARGET_REFERENCE = { level: 100, atkLv: 90, resistances: { 0: 0.2, 1: 0.2, 2: 0.2, 3: 0.2, 4: 0.2, 5: 0.2, 6: 0.2 } };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -845,7 +841,7 @@ function main() {
     const baseOptions = {
         // D7 RULING: the reference's own conditions are the default. The app and
         // optimizer targets remain reachable as the two disagreeing alternatives.
-        target: has('--app-target') ? TARGET_APP : has('--zero-res') ? TARGET_ZERO_RES : TARGET_REFERENCE,
+        target: has('--app-target') ? DEFAULT_TARGET : has('--zero-res') ? TARGET_ZERO_RES : TARGET_REFERENCE,
         roleMains: has('--role-mains'),
         tuneModes: has('--tune-modes'),
         openers: has('--openers'),
@@ -865,7 +861,7 @@ function main() {
 
     console.log('='.repeat(80));
     console.log('DPS-GAP HARNESS — sim vs. data/benchmark-reference.json');
-    const targetLabel = baseOptions.target === TARGET_APP ? 'lv90 10% res (app team page)'
+    const targetLabel = baseOptions.target === DEFAULT_TARGET ? 'lv90 10% res (app team page)'
         : baseOptions.target === TARGET_ZERO_RES ? 'lv90 0% res (optimizer)'
         : 'lv100 20% res (REFERENCE conditions)';
     console.log(`  target ${targetLabel}` +
@@ -889,7 +885,7 @@ function main() {
     console.log();
     const axes = [
         ['role-aware mains (Healing Bonus for Chisa)     D6', { roleMains: !baseOptions.roleMains }],
-        ['app target instead (lv90, 10% res)             D7', { target: TARGET_APP }],
+        ['app target instead (lv90, 10% res)             D7', { target: DEFAULT_TARGET }],
         ['optimizer target instead (lv90, 0% res)        D7', { target: TARGET_ZERO_RES }],
         ['derived openers ON                             D8', { openers: !baseOptions.openers }],
         ['tune_rupture / tune_strain modes               D9', { tuneModes: !baseOptions.tuneModes }],

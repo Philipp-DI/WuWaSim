@@ -38,6 +38,7 @@ const { formatTipDesc, groupPaletteEntries, computeFixTarget, applyFix, dominant
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
 const referenceRotations = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'));
+const wuwaMeta = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-meta.json'), 'utf8'));
 const resoOf = (id) => d.resonators.find(r => r.id === id);
 const paletteEntries = (id) =>
     Object.entries(effectiveSkillMap(d, id)).filter(([k, def]) => !k.startsWith('_') && def.paletteInclude !== false);
@@ -577,25 +578,41 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 
 // ── #61: the ROTATION card measures against the enemy panel ─────────────────
 // CLAUDE.md, "Every surface measures against ONE enemy": the rotation total
-// must move with api.dmgTarget like the ability cards do. Pins are Hiyuki's
-// fresh build-page build (defaultFreshBuild), measured on 2026-11-22 by a
-// direct core simulateRotation against core/target.js makeTarget.
+// must move with api.dmgTarget like the ability cards do. Pins measured on
+// 2026-11-22 by a direct core simulateRotation against core/target.js
+// makeTarget; the bare-build pins are the issue's own numbers (#61).
 {
-    const meta = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-meta.json'), 'utf8'));
+    const previousApi = api;
     const hiyuki = resoOf(1108);
-    const build = defaultFreshBuild(createBuild(hiyuki), hiyuki, d, meta, referenceRotations);
-    const rotationTotal = (dmgTarget) => {
+    const freshBuild = defaultFreshBuild(createBuild(hiyuki), hiyuki, d, wuwaMeta, referenceRotations);
+    const bareBuild = { ...createBuild(hiyuki), rotation: [...resolveReferenceRotation(wuwaMeta, referenceRotations, 1108)] };
+    const rotationTotal = (build, dmgTarget) => {
         setApi({ dataset: d, build, sonataOverride: null, dmgTarget });
         renderRotation();
         return api.lastSim.totals.damage;
     };
-    const near = (actual, expected) => Math.abs(actual - expected) <= expected * 1e-6;
-    const defaultTotal = rotationTotal({ level: 90, res: 0.1 });
-    const harderTotal = rotationTotal({ level: 100, res: 0.2 });
-    assert(`Hiyuki rotation total at the panel defaults is unchanged (801,740; got ${defaultTotal})`,
-        near(defaultTotal, 801740.327110675));
-    assert(`Hiyuki rotation total follows the enemy panel to Lv 100 / 20% RES (708,517; got ${harderTotal})`,
-        near(harderTotal, 708517.0765133897));
+    const withinOnePpm = (actual, expected) => Math.abs(actual - expected) <= expected * 1e-6;
+
+    const freshDefault = rotationTotal(freshBuild, { level: 90, res: 0.1 });
+    const freshHarder = rotationTotal(freshBuild, { level: 100, res: 0.2 });
+    assert(`Hiyuki fresh build: rotation total at the panel defaults is unchanged (801,740; got ${freshDefault})`,
+        withinOnePpm(freshDefault, 801740.327110675));
+    assert(`Hiyuki fresh build: rotation total follows the panel to Lv 100 / 20% RES (708,517; got ${freshHarder})`,
+        withinOnePpm(freshHarder, 708517.0765133897));
+
+    const bareDefault = rotationTotal(bareBuild, { level: 90, res: 0.1 });
+    const bareHarder = rotationTotal(bareBuild, { level: 100, res: 0.4 });
+    assert(`Hiyuki bare build: rotation total at the panel defaults (32,325; got ${bareDefault})`,
+        withinOnePpm(bareDefault, 32324.659237543532));
+    assert(`Hiyuki bare build: rotation total follows the panel to Lv 100 / 40% RES (21,181; got ${bareHarder})`,
+        withinOnePpm(bareHarder, 21181.05185036877));
+
+    // A build without a level takes the enemy's level as its own (makeTarget's
+    // atkLv fallback); the deleted defaultSimTarget used 90 regardless.
+    const levelless = makeDmgTarget({ ...freshBuild, level: undefined }, { level: 100, res: 0.2 });
+    assert(`a build with no level attacks at the panel's enemy level (100; got ${levelless.atkLv})`, levelless.atkLv === 100);
+
+    setApi(previousApi);
 }
 
 

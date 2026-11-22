@@ -68,7 +68,7 @@ async function topStripCells(page) {
     ])));
 }
 
-// The ROTATION card's total, as shown (e.g. "801.7K").
+// The ROTATION card's total, as shown (e.g. "801,740").
 async function rotationTotal(page) {
     const label = page.getByText('ROTATION DMG', { exact: true }).first();
     return (await label.locator('xpath=following-sibling::span[1]').textContent())?.trim() ?? '';
@@ -76,15 +76,21 @@ async function rotationTotal(page) {
 
 // CLAUDE.md, "Every surface measures against ONE enemy": a harder enemy on the
 // panel must lower the rotation total, not only the ability cards.
+const HARDER_ENEMY = { level: 100, res: 0.2 };
+const HARDER_ENEMY_LABEL = `Lv ${HARDER_ENEMY.level} / ${HARDER_ENEMY.res * 100}% RES`;
+
 async function checkEnemyPanelMovesRotation(page) {
     const before = await rotationTotal(page);
-    await page.locator('[data-act="dmg-enemy-level"]').fill('100');
+    if (!/\d/.test(before)) {
+        fail(`build page: ROTATION DMG shows "${before}"`);
+        return { before, after: before };
+    }
+    await page.locator('[data-act="dmg-enemy-level"]').fill(String(HARDER_ENEMY.level));
     await page.locator('[data-act="dmg-enemy-level"]').dispatchEvent('change');
-    await page.locator('[data-act="dmg-enemy-res"]').fill('0.2');
+    await page.locator('[data-act="dmg-enemy-res"]').fill(String(HARDER_ENEMY.res));
     await page.locator('[data-act="dmg-enemy-res"]').dispatchEvent('change');
     const after = await rotationTotal(page);
-    if (!/\d/.test(before)) fail(`build page: ROTATION DMG shows "${before}"`);
-    else if (after === before) fail(`build page: ROTATION DMG stayed at ${before} after the enemy panel changed to Lv 100 / 20% RES`);
+    if (after === before) fail(`build page: ROTATION DMG stayed at ${before} after the enemy panel changed to ${HARDER_ENEMY_LABEL}`);
     return { before, after };
 }
 
@@ -126,7 +132,7 @@ async function main() {
         watchForErrors(page);
         const build = await checkBuildPage(page, baseUrl);
         console.log(`build page: ${build.abilityRows} ability rows; strip ${JSON.stringify(build.cells)}`);
-        console.log(`build page: ROTATION DMG ${build.rotation.before} -> ${build.rotation.after} at enemy Lv 100 / 20% RES`);
+        console.log(`build page: ROTATION DMG ${build.rotation.before} -> ${build.rotation.after} at enemy ${HARDER_ENEMY_LABEL}`);
         const team = await checkTeamPage(page);
         console.log(`team page: ${team.chip}`);
     } catch (error) {
