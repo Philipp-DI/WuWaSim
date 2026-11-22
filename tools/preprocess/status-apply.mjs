@@ -25,16 +25,29 @@
  *
  * A skill's description section is the whole FAMILY, so a clause reading
  * "Basic Attack Stage 4 inflicts 1 stack" is inherited by stages 1-3 unless it
- * is gated. Two gates do that, and both must pass:
+ * is gated. Three gates do that, and all must pass:
  *
- *   - **stage** — a clause naming "Stage N" only attaches to the key whose own
- *     trailing index is N (Ciaccona, Cartethyia, Suisui each over-applied 3-4x
- *     without this).
+ *   - **heading** — a clause held by several keys attaches only to the keys
+ *     carrying every distinctive word of a heading it sits under (for a
+ *     "P: C" heading the words of C suffice), when at least one holder does.
+ *     Ciaccona's Liberation lead sits before the first heading, so her cast
+ *     key is handed "## Symphonic Poem: Tonic" by partial overlap; the heading
+ *     names the Tonic as the subject (#35).
  *   - **named skill** — a clause naming bracketed skills only attaches to a key
  *     matching one of them, and only when some key in the map matches at all
  *     (Lucilla's "While casting [Spotlight]" sits in the section shared with
  *     Phantom Frame). Names that resolve to nothing — "[Sword of Divinity's
  *     Shadow]" — leave the gate open rather than dropping the clause.
+ *   - **stage** — a clause naming "Stage N" only attaches to the key whose own
+ *     trailing index is N (Ciaccona, Cartethyia, Suisui each over-applied 3-4x
+ *     without this). A stage inside a bracketed name that is not one of the
+ *     clause's resolved subjects names ANOTHER skill, the trigger, and does not
+ *     gate: Luuk's "Casting [Basic Attack Stage 4] … replaces [Resonance Skill]
+ *     with [Aureole of Execution], which … inflicts" (#35).
+ *
+ * A form section "## P: C" also reads its FAMILY section "## P": the family
+ * states what every form does, and the section picker hands each form key
+ * only its own subsection (Luuk's three Aureole of Execution forms, #35).
  *
  * Four rejections keep clauses that are ABOUT a status but do not apply one:
  * negations ("does not inflict [Havoc Bane]" — Yangyang: Xuanling's whole set),
@@ -53,6 +66,42 @@ const splitClauses = (text) => String(text ?? '')
     .split(/\n+|(?<=[.!?])\s+/)
     .map(clause => clause.trim())
     .filter(Boolean);
+
+/** "## Heading" blocks of a description; text before the first heading has a null heading. */
+function sectionsOf(text) {
+    const sections = [];
+    let current = { heading: null, lines: [] };
+    for (const line of String(text ?? '').split('\n')) {
+        const heading = /^## (.+)$/.exec(line);
+        if (heading) {
+            sections.push(current);
+            current = { heading: heading[1].trim(), lines: [] };
+        } else {
+            current.lines.push(line);
+        }
+    }
+    sections.push(current);
+    return sections.map(section => ({ heading: section.heading, body: section.lines.join('\n') }));
+}
+
+/** The family "P" of a form heading "P: C", or null. */
+const familyOf = (heading) => (heading?.includes(':') ? heading.slice(0, heading.indexOf(':')).trim() : null);
+
+/** A key carries a heading when it names the whole heading, or the form C of "P: C". */
+const keyCarriesHeading = (key, heading) => keyMatchesName(key, heading)
+    || (familyOf(heading) != null && keyMatchesName(key, heading.slice(heading.indexOf(':') + 1)));
+
+/**
+ * The sections a key reads: its own (as the shared section picker resolves it)
+ * plus, for a form section "## P: C", the family section "## P".
+ */
+function sectionsForKey(entry, key) {
+    const own = sectionsOf(extractSkillSection(entry.desc ?? '', key, entry.skillType))
+        .filter(section => section.heading || section.body.trim());
+    const family = familyOf(own[0]?.heading);
+    const familySection = family && sectionsOf(entry.desc).find(section => section.heading === family);
+    return familySection ? [...own, familySection] : own;
+}
 
 /** A clause that mentions a status without the caster applying one HERE. */
 const REJECTIONS = [
@@ -152,6 +201,58 @@ export const keyMatchesName = (key, name, options) => {
 };
 
 /**
+ * Every key's clauses, and every heading each clause text sits under.
+ *
+ * Every heading is kept, not the first: Lucilla's "## Clip It" and "## Clip It:
+ * Hard Cut" repeat one clause word for word, and each of her two intros carries
+ * a different one of the two headings.
+ */
+function collectClauses(skillMap, keys) {
+    const clausesByKey = new Map();
+    const headingsByClause = new Map();
+    for (const key of keys) {
+        const clauses = [];
+        for (const section of sectionsForKey(skillMap[key], key)) {
+            for (const clause of splitClauses(section.body)) {
+                clauses.push(clause);
+                if (!section.heading) continue;
+                if (!headingsByClause.has(clause)) headingsByClause.set(clause, new Set());
+                headingsByClause.get(clause).add(section.heading);
+            }
+        }
+        clausesByKey.set(key, clauses);
+    }
+    return { clausesByKey, headingsByClause };
+}
+
+/**
+ * Whether a clause's scope reaches `key`: the heading, named-skill and stage
+ * gates (module docblock). `holders` are the keys whose sections carry it.
+ */
+function clauseReachesKey({ key, clause, holders, headings, statusLabels }) {
+    const carriesHeading = (candidate) => headings.some(heading => keyCarriesHeading(candidate, heading));
+    if (holders.some(carriesHeading) && !carriesHeading(key)) return false;
+
+    // A clause naming itself ("Casting this skill …", "The skill inflicts …")
+    // belongs to its section however many other things it brackets — Suisui's
+    // Awakening Spring sends her into [Drizzle Stance], which is a stance, not
+    // the skill doing the inflicting.
+    let stageText = clause;
+    if (!/\bth(?:is|e)\s+skill\b/i.test(clause)) {
+        const subjects = skillNamesInClause(clause, statusLabels)
+            .filter(name => holders.some(other => keyMatchesName(other, name)));
+        if (subjects.length && !subjects.some(name => keyMatchesName(key, name))) return false;
+        if (subjects.length) {
+            stageText = clause.replace(/\[([^\]]+)\]/g,
+                (bracketed, name) => (subjects.includes(name) ? bracketed : ''));
+        }
+    }
+
+    const stages = stagesInClause(stageText);
+    return !stages.length || stages.includes(stageOfKey(key));
+}
+
+/**
  * Derive the apply rules for one resonator.
  *
  * @param {object} resonator          — projected resonator (id, element)
@@ -170,28 +271,15 @@ export function deriveStatusApplyRules(resonator, skillMap, statuses) {
     // section does not carry this clause is not its subject: Luuk's intro
     // "Hurl out an [Ichor Blade] and inflict [Tune Strain]" names his Forte's
     // blade, and gating on it would drop the intro that throws it.
-    const clausesByKey = new Map(keys.map(key => [key, splitClauses(
-        extractSkillSection(skillMap[key].desc ?? '', key, skillMap[key].skillType))]));
+    const { clausesByKey, headingsByClause } = collectClauses(skillMap, keys);
     const holdersOf = (clause) => keys.filter(key => clausesByKey.get(key).includes(clause));
 
     for (const key of keys) {
         for (const clause of clausesByKey.get(key)) {
             if (!/inflict/i.test(clause)) continue;
             if (REJECTIONS.some(rejection => rejection.test.test(clause))) continue;
-
-            // A clause naming itself ("Casting this skill …", "The skill
-            // inflicts …") belongs to its section however many other things it
-            // brackets — Suisui's Awakening Spring sends her into [Drizzle
-            // Stance], which is a stance, not the skill doing the inflicting.
-            if (!/\bth(?:is|e)\s+skill\b/i.test(clause)) {
-                const holders = holdersOf(clause);
-                const subjects = skillNamesInClause(clause, statusLabels)
-                    .filter(name => holders.some(other => keyMatchesName(other, name)));
-                if (subjects.length && !subjects.some(name => keyMatchesName(key, name))) continue;
-            }
-
-            const stages = stagesInClause(clause);
-            if (stages.length && !stages.includes(stageOfKey(key))) continue;
+            const headings = [...(headingsByClause.get(clause) ?? [])];
+            if (!clauseReachesKey({ key, clause, holders: holdersOf(clause), headings, statusLabels })) continue;
 
             for (const status of statuses) {
                 const stacks = stacksInClause(clause, statusSpaceForm(status));

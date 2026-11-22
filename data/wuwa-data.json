@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-11-21T21:03:10.849Z",
+  "generatedAt": "2026-11-22T19:13:40.206Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -269532,7 +269532,6 @@
         "stacks": 1,
         "icdSeconds": 0,
         "keys": [
-          "liberation_improvised_symphonic_poem_skill",
           "liberation_symphonic_poem_tonic"
         ],
         "derivedFrom": "Green Tonic: Deal Aero DMG to nearby targets and inflict a stack of [Aero Erosion] on targets hit."
@@ -269608,6 +269607,17 @@
           "skill_golden_reflux"
         ],
         "derivedFrom": "Inflict [Tune Strain - Shifting] on the target hit for 25s."
+      },
+      {
+        "status": "tune_strain",
+        "stacks": 1,
+        "icdSeconds": 0,
+        "keys": [
+          "skill_aureole_of_execution_ring",
+          "skill_aureole_of_execution_breach",
+          "skill_aureole_of_execution_glare"
+        ],
+        "derivedFrom": "Casting [Basic Attack Stage 4] or [Mid-air Attack Stage 3] replaces [Resonance Skill] with [Aureole of Execution], which deals Basic Attack DMG and inflicts [Tune Strain - Shifting] on the target hit for 25s."
       },
       {
         "status": "tune_strain",

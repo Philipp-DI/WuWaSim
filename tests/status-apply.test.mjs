@@ -19,8 +19,8 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { statusApplyRules, applicationsFromSteps, STATUS_APPLY_RULES } from '../src/core/enemy-status.js';
-import { assertCountsAgainstGame } from '../tools/preprocess/status-apply.mjs';
+import { statusApplyRules, applicationsFromSteps, STATUS_APPLY_RULES, statusesInflictedBy } from '../src/core/enemy-status.js';
+import { assertCountsAgainstGame, deriveStatusApplyRules } from '../tools/preprocess/status-apply.mjs';
 import { simulateRotation } from '../src/core/sim.js';
 import { createBuild, appendRotationStep } from '../src/core/build.js';
 
@@ -99,6 +99,67 @@ assert('Luuk keeps his intro despite naming the Forte blade it throws',
     luuk.get('intro') === 1);
 assert('...and inflicts on his mid-air chain and Golden Reflux',
     luuk.get('midair_mid_air_attack_1') === 1 && luuk.get('skill_golden_reflux') === 1);
+
+// ── Heading scoping (#35) ───────────────────────────────────────────────────
+// The Liberation desc's lead ("dealing Aero DMG once … entering [Recital]")
+// sits before the first heading, so the cast key is handed the Tonic section by
+// partial overlap. The section's heading names its subject: the Tonic.
+{
+    const greenTonic = (derived['1407'] ?? []).filter(rule => /^Green Tonic:/.test(rule.derivedFrom));
+    assert('Ciaccona has one Green Tonic rule', greenTonic.length === 1);
+    assert('...naming exactly the Tonic, not the Liberation cast',
+        greenTonic[0]?.keys.length === 1 && greenTonic[0].keys[0] === 'liberation_symphonic_poem_tonic');
+    assert('...at 1 stack with no ICD', greenTonic[0]?.stacks === 1 && greenTonic[0].icdSeconds === 0);
+    assert('the Liberation cast inflicts nothing', !ciaccona.has('liberation_improvised_symphonic_poem_skill'));
+}
+
+// "Casting [Basic Attack Stage 4] or [Mid-air Attack Stage 3] replaces [Resonance
+// Skill] with [Aureole of Execution], which … inflicts [Tune Strain - Shifting]"
+// lives in the FAMILY section "## Aureole of Execution"; each form key reads its
+// own "## Aureole of Execution: <Form>", and the stages name the trigger casts.
+{
+    const forms = ['skill_aureole_of_execution_ring', 'skill_aureole_of_execution_breach',
+        'skill_aureole_of_execution_glare'];
+    assert('every Aureole of Execution form inflicts 1 Tune Strain - Shifting',
+        forms.every(key => luuk.get(key) === 1));
+    const aureole = (derived['1510'] ?? []).find(rule => rule.keys.includes(forms[0]));
+    assert('...from the family clause, with no ICD',
+        /replaces \[Resonance Skill\] with \[Aureole of Execution\]/.test(aureole?.derivedFrom ?? '')
+        && aureole.icdSeconds === 0 && aureole.status === 'tune_strain');
+    assert('...and only the three forms take it',
+        aureole?.keys.length === 3 && forms.every(key => aureole.keys.includes(key)));
+    assert('Golden Impale and Ichor Deposit, which share the desc, inflict nothing',
+        !luuk.has('skill_golden_impale') && !luuk.has('skill_ichor_deposit'));
+}
+
+// The three rules on a synthetic kit, so each one is pinned on its own.
+{
+    const resonator = { id: 9999, element: 'aero' };
+    const statuses = new Set(['aero_erosion']);
+    const derive = (skillMap) => deriveStatusApplyRules(resonator, skillMap, statuses);
+    const entry = (desc, skillType = 'liberation') => ({ desc, skillType });
+
+    const tonicDesc = 'Cast once.\n\n## Wind Poem: Tonic\nDeal DMG and inflict a stack of [Aero Erosion].';
+    const headed = derive({ liberation_wind_poem_cast: entry(tonicDesc), liberation_wind_poem_tonic: entry(tonicDesc) });
+    assert('heading gate: a shared section goes to the key that carries its whole heading',
+        headed.length === 1 && headed[0].key === 'liberation_wind_poem_tonic');
+
+    const cutDesc = '## Clip\nAttack, inflicting 1 of [Aero Erosion].\n\n## Clip: Hard Cut\nAttack, inflicting 1 of [Aero Erosion].';
+    const cut = derive({ intro_clip: entry(cutDesc, 'intro'), intro_hard_cut: entry(cutDesc, 'intro') });
+    assert('heading gate: a repeated clause keeps every heading it sits under, and "P: C" accepts C',
+        cut.map(rule => rule.key).sort().join() === 'intro_clip,intro_hard_cut');
+
+    const familyDesc = '## Halo\nCasting [Basic Attack Stage 4] replaces [Resonance Skill] with [Halo], which inflicts [Aero Erosion].\n\n'
+        + '## Halo: Ring\nDeal DMG.\n\n## Halo: Glare\nDeal DMG.';
+    const family = derive({ skill_halo_ring: entry(familyDesc, 'skill'), skill_halo_glare: entry(familyDesc, 'skill') });
+    assert('family inheritance + trigger stages: every form takes its family clause',
+        family.map(rule => rule.key).sort().join() === 'skill_halo_glare,skill_halo_ring');
+
+    const stagedDesc = '## Halo\n[Basic Attack Stage 4] inflicts [Aero Erosion].';
+    const staged = derive({ basic_4: entry(stagedDesc, 'skill'), basic_3: entry(stagedDesc, 'skill') });
+    assert('a stage inside a bracket that IS the subject still gates',
+        staged.length === 1 && staged[0].key === 'basic_4');
+}
 
 // "consume 1 point of [Frostharden Iai] to inflict 3 stacks of [Glacio Chafe]"
 assert('Hiyuki inflicts 3 stacks on her Iai, and only there',
@@ -229,6 +290,30 @@ assert('data/status-appliers.json carries the game\'s per-application counts',
         /applied at 6\.2s/.test(gap.reason) && /ends at 10\.3s/.test(gap.reason));
     assert('a status that deals damage reports no gap',
         !sim.statusDamage.gaps.some(entry => entry.countedDamage > 0));
+}
+
+// ── Applications over the #35 reference rotations ───────────────────────────
+// Ciaccona: intro, basic_4 x2, skill, Downbeat Notes = 5; her Liberation cast
+// was the sixth. Luuk: intro, six Resection stages, two Mid-air Stage 1 and the
+// three Aureole forms = 12.
+{
+    const target = { level: 90, resistances: {} };
+    const applicationsOf = (resonatorId) => {
+        const resonator = dataset.resonators.find(entry => entry.id === resonatorId);
+        const build = { ...createBuild(resonator), level: 90, chain: 0,
+            rotation: referenceRotations[resonatorId].rotation };
+        const sim = simulateRotation({ build, dataset, target });
+        return applicationsFromSteps(sim.steps, statusesInflictedBy(resonator, dataset, null),
+            resonatorId, 90, statusApplyRules(resonatorId, null, dataset, 0));
+    };
+    const ciacconaApplications = applicationsOf(1407);
+    assert('Ciaccona\'s reference rotation applies 5 Aero Erosion',
+        ciacconaApplications.length === 5
+        && ciacconaApplications.every(entry => entry.status === 'aero_erosion'));
+    const luukApplications = applicationsOf(1510);
+    assert('Luuk\'s reference rotation applies 12 Tune Strain - Shifting',
+        luukApplications.length === 12
+        && luukApplications.every(entry => entry.status === 'tune_strain'));
 }
 
 // ── The measured Aemeath rotation (maintainer, 2026-08-03) ──────────────────
