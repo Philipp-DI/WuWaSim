@@ -187,3 +187,41 @@ in the commit message.
 - `docs/history/rules/invariants-damage.md` (new): the previous row,
   verbatim.
 - `docs/specs/ROADMAP.md` §5: the #24 line is struck through and points here.
+
+## Follow-up (2026-11-22, during #78)
+
+**Root cause:** #24 regenerated `data/hit-map.json` but not the output of
+`tools/extract/map-timings.mjs`, which joins timings onto that hit map. The
+committed `data/actionable-times.json` therefore kept the old joins. Main's own
+`map-timings.mjs`, run on main's own inputs at a7da82d, changes 12 keys:
+
+- 1107 `heavy`
+- 1210 `skill_sync_strike_armament_merge`, `skill_mech_4`
+- 1303 `forte_heavy_lightning_infused_heavy_attack` and
+  `forte_heavy_thunderweaver_damage` (the two swap montages)
+- 1308 `skill_it_s_big_boomin_time`, `skill_come_n_get_me`,
+  `intro_yo_it_s_big_boomin_time`, `intro_hey_leadhead_come_n_get_me`
+- 1508 `basic_dodge_counter`
+- 1604 `forte_heavy_umbra_thwackblade_damage`, `forte_heavy_umbra_lifetaker_damage`
+  (variant lists only)
+
+The follow-up commit regenerates `actionable-times.json`, `skill-join.json`,
+`wuwa-data.json`, `data-version.json` and `wuwa-meta.json` with main's code.
+
+**LOCK B against a7da82d:**
+
+| Resonators whose timings change | Teams moved (of 416) | Teams entering | Sequence evals changed | Moved teams without a changed resonator |
+| --- | --- | --- | --- | --- |
+| 1107, 1210, 1303, 1308, 1508 | 29 | 1 | 3 | 0 |
+
+- Largest movers: Buling +1.93 %, Jiyan −1.73 %, Augusta −0.78 %.
+- Aemeath's `forte_heavy_seraphic_duet_overture` timing moves from 2.41 s with a
+  1.08 s freeze to 3 s with a 1.68 s freeze. It shows only once #78's dispatch
+  hop makes that key resolvable; on main's code the key is still unresolved.
+
+**Guard:** `map-timings.mjs` now stamps `_meta.hitMapHash`, a fingerprint of the
+hit map it joined, using `tools/extract/hit-map-hash.mjs`.
+`tests/actionable-times-fresh.test.mjs` fails when the committed `hit-map.json`
+no longer matches it. CI cannot re-run the join itself, because its inputs
+(`timing-data.json`, `bullet-timings.json`) are gitignored. The test was
+watched failing on the stale file.

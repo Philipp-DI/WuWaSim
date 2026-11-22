@@ -2,7 +2,8 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-11-21T19:04:30.390Z",
+    "generatedAt": "2026-11-22T20:00:18.662Z",
+    "hitMapHash": "5123dc85a9a62bc6c254b6485fc72c3e470d5d61bee7a65886c1b7eb217973a3",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), longest exact-prefix match against that resonator's row ids, then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
       "bulletChain": 947,
@@ -3148,9 +3149,10 @@
           0.2435,
           0.2687,
           0.2939,
-          0.3237
+          0.3237,
+          0.6333
         ],
-        "resolvesAt": 0.3237,
+        "resolvesAt": 0.6333,
         "firstDamageAt": 0.2435,
         "staminaCost": 25,
         "interruptLevel": 2,
@@ -3160,23 +3162,9 @@
         "disambiguatedBySkillRow": true,
         "sourceBulletId": "110706001",
         "sourceMontage": "FemaleMS/Kmola/CommonAnim/AM_Attack09.uasset",
-        "montageCandidates": 5,
-        "stepDurationSpread": 0.0702,
+        "montageCandidates": 4,
+        "stepDurationSpread": 0,
         "variants": [
-          {
-            "montage": "FemaleMS/Kmola/CommonAnim/AM_Attack03_Sp.uasset",
-            "stepDuration": 0.8298,
-            "nextAttAt": 0.8298,
-            "nextAttDuration": 1.5,
-            "skillEndAt": 2.3333,
-            "freezeTime": null,
-            "hitTimes": [
-              0.1667,
-              0.6667
-            ],
-            "bulletId": "110700002",
-            "bulletName": "地面切人-2"
-          },
           {
             "montage": "FemaleMS/Kmola/CommonAnim/AM_Attack09.uasset",
             "stepDuration": 0.9,
@@ -11623,59 +11611,35 @@
         "provenance": "extracted"
       },
       "skill_sync_strike_armament_merge": {
-        "stepDuration": 0.9667,
+        "stepDuration": 1.1726,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.9667,
-        "nextAttDuration": 3.0333,
-        "skillEndAt": 1.5061,
+        "nextAttAt": 1.1726,
+        "nextAttDuration": 1.5252,
+        "skillEndAt": 1.3376,
         "idleReturnAt": null,
-        "sequenceLength": 8.166667,
+        "sequenceLength": 9.9,
         "hitTimes": [
-          0.6333
+          0.1,
+          0.7,
+          1
         ],
-        "hitCount": 1,
+        "hitCount": 3,
         "damageAt": [
-          0.6333
+          0.1,
+          0.7,
+          1
         ],
-        "resolvesAt": 0.6333,
-        "firstDamageAt": 0.6333,
+        "resolvesAt": 1,
+        "firstDamageAt": 0.1,
         "staminaCost": 0,
-        "interruptLevel": 2,
-        "disambiguatedBySkillRow": true,
-        "sourceBulletId": "1210200401",
-        "sourceMontage": "FemaleZ2/AimisiGD/CommonAnim/AM_Attack04_GD.uasset",
-        "montageCandidates": 4,
-        "stepDurationSpread": 0.2059,
+        "interruptLevel": 4,
+        "sourceBulletId": "1210210401",
+        "sourceMontage": "FemaleZ2/AimisiGD/CommonAnim/AM_Skill02_GD.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
         "variants": [
-          {
-            "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Attack04_GD.uasset",
-            "stepDuration": 0.9667,
-            "nextAttAt": 0.9667,
-            "nextAttDuration": 3.0333,
-            "skillEndAt": 1.5061,
-            "freezeTime": null,
-            "hitTimes": [
-              0.6333
-            ],
-            "bulletId": "1210200401",
-            "bulletName": "普攻4-1-斩击",
-            "chosen": true
-          },
-          {
-            "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Attack04_GD_Child_Counter.uasset",
-            "stepDuration": 0.9667,
-            "nextAttAt": 0.9667,
-            "nextAttDuration": 3.0333,
-            "skillEndAt": 1.5061,
-            "freezeTime": null,
-            "hitTimes": [
-              0.6333
-            ],
-            "bulletId": "1210200401",
-            "bulletName": "普攻4-1-斩击"
-          },
           {
             "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Skill02_GD.uasset",
             "stepDuration": 1.1726,
@@ -11689,7 +11653,8 @@
               1
             ],
             "bulletId": "1210210401",
-            "bulletName": "机甲-合击1-机甲突刺"
+            "bulletName": "机甲-合击1-机甲突刺",
+            "chosen": true
           },
           {
             "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Skill02_GD_Child_Faker.uasset",
@@ -12006,8 +11971,8 @@
         "disambiguatedBySkillRow": true,
         "sourceBulletId": "1210200401",
         "sourceMontage": "FemaleZ2/AimisiGD/CommonAnim/AM_Attack04_GD.uasset",
-        "montageCandidates": 4,
-        "stepDurationSpread": 0.2059,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
         "variants": [
           {
             "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Attack04_GD.uasset",
@@ -12035,38 +12000,6 @@
             ],
             "bulletId": "1210200401",
             "bulletName": "普攻4-1-斩击"
-          },
-          {
-            "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Skill02_GD.uasset",
-            "stepDuration": 1.1726,
-            "nextAttAt": 1.1726,
-            "nextAttDuration": 1.5252,
-            "skillEndAt": 1.3376,
-            "freezeTime": null,
-            "hitTimes": [
-              0.1,
-              0.7,
-              1
-            ],
-            "bulletId": "1210210402",
-            "bulletName": "机甲-合击1-机甲挥砍"
-          },
-          {
-            "montage": "FemaleZ2/AimisiGD/CommonAnim/AM_Skill02_GD_Child_Faker.uasset",
-            "stepDuration": 1.1726,
-            "nextAttAt": 1.1726,
-            "nextAttDuration": 1.5252,
-            "skillEndAt": 1.3376,
-            "freezeTime": null,
-            "hitTimes": [
-              0.1,
-              0.6683,
-              0.6705,
-              0.7,
-              1
-            ],
-            "bulletId": "1210210402",
-            "bulletName": "机甲-合击1-机甲挥砍"
           }
         ],
         "freezeClass": "minor",
@@ -15821,36 +15754,6 @@
         "provenance": "extracted"
       },
       "forte_heavy_lightning_infused_heavy_attack": {
-        "stepDuration": 0.8675,
-        "stepDurationRule": "nextAtt",
-        "freezeTime": null,
-        "freezeAnimationTime": null,
-        "nextAttAt": 0.8675,
-        "nextAttDuration": 0.7151,
-        "skillEndAt": 1.3,
-        "idleReturnAt": null,
-        "sequenceLength": 6,
-        "hitTimes": [
-          0.21,
-          0.5333,
-          0.75
-        ],
-        "hitCount": 3,
-        "damageAt": [
-          0.21
-        ],
-        "resolvesAt": 0.21,
-        "firstDamageAt": 0.21,
-        "staminaCost": 0,
-        "interruptLevel": 2,
-        "sourceBulletId": "1303100002",
-        "sourceMontage": "MaleXL/Yuanwu/CommonAnim/AM_Attack06.uasset",
-        "montageCandidates": 1,
-        "freezeClass": "minor",
-        "route": "bulletChain",
-        "provenance": "extracted"
-      },
-      "forte_heavy_thunderweaver_damage": {
         "stepDuration": 0.47,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
@@ -15872,43 +15775,41 @@
         "firstDamageAt": 0.3333,
         "staminaCost": 20,
         "interruptLevel": 2,
-        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1303100011",
         "sourceMontage": "MaleXL/Yuanwu/CommonAnim/AM_Attack07.uasset",
-        "montageCandidates": 2,
-        "stepDurationSpread": 0.3975,
-        "variants": [
-          {
-            "montage": "MaleXL/Yuanwu/CommonAnim/AM_Attack07.uasset",
-            "stepDuration": 0.47,
-            "nextAttAt": 0.47,
-            "nextAttDuration": 0.2833,
-            "skillEndAt": 0.6,
-            "freezeTime": null,
-            "hitTimes": [
-              0.3333,
-              0.3333
-            ],
-            "bulletId": "1303100011",
-            "bulletName": "渊武重击-雷属性版",
-            "chosen": true
-          },
-          {
-            "montage": "MaleXL/Yuanwu/CommonAnim/AM_Attack06.uasset",
-            "stepDuration": 0.8675,
-            "nextAttAt": 0.8675,
-            "nextAttDuration": 0.7151,
-            "skillEndAt": 1.3,
-            "freezeTime": null,
-            "hitTimes": [
-              0.21,
-              0.5333,
-              0.75
-            ],
-            "bulletId": "1303100003",
-            "bulletName": "渊武重击充盈版-捶地"
-          }
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_thunderweaver_damage": {
+        "stepDuration": 0.8675,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.8675,
+        "nextAttDuration": 0.7151,
+        "skillEndAt": 1.3,
+        "idleReturnAt": null,
+        "sequenceLength": 6,
+        "hitTimes": [
+          0.21,
+          0.5333,
+          0.75
         ],
+        "hitCount": 3,
+        "damageAt": [
+          0.21,
+          0.5333,
+          0.75
+        ],
+        "resolvesAt": 0.75,
+        "firstDamageAt": 0.21,
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1303100002",
+        "sourceMontage": "MaleXL/Yuanwu/CommonAnim/AM_Attack06.uasset",
+        "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -19239,6 +19140,9 @@
         "hitCount": 8,
         "damageAt": [
           0.5,
+          0.5333,
+          0.5667,
+          0.6,
           0.6333,
           0.6667,
           0.7,
@@ -19250,129 +19154,50 @@
         "interruptLevel": 4,
         "sourceBulletId": "1308121001",
         "sourceMontage": "FemaleMS/Rebecca/CommonAnim/AM_Skill02.uasset",
-        "montageCandidates": 3,
-        "stepDurationSpread": 0.1667,
-        "variants": [
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_Skill02.uasset",
-            "stepDuration": 1.3333,
-            "nextAttAt": 1.3333,
-            "nextAttDuration": 0.6151,
-            "skillEndAt": 1.9233,
-            "freezeTime": null,
-            "hitTimes": [
-              0.5,
-              0.5333,
-              0.5667,
-              0.6,
-              0.6333,
-              0.6667,
-              0.7,
-              1
-            ],
-            "bulletId": "1308121001",
-            "bulletName": "手枪切霰弹小子弹1",
-            "chosen": true
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_Skill01_Start01.uasset",
-            "stepDuration": 1.5,
-            "nextAttAt": 1.5,
-            "nextAttDuration": 0.5667,
-            "skillEndAt": null,
-            "freezeTime": null,
-            "hitTimes": [
-              0.2069,
-              0.6,
-              1.0333,
-              1.0667,
-              1.1,
-              1.1333,
-              1.1667
-            ],
-            "bulletId": "1308021001",
-            "bulletName": "霰弹切手枪横斩"
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_Skill01_Start02.uasset",
-            "stepDuration": 1.5,
-            "nextAttAt": 1.5,
-            "nextAttDuration": 0.7333,
-            "skillEndAt": null,
-            "freezeTime": null,
-            "hitTimes": [
-              0.2069,
-              0.6,
-              1.0333,
-              1.0667,
-              1.1,
-              1.1333,
-              1.1667
-            ],
-            "bulletId": "1308021001",
-            "bulletName": "霰弹切手枪横斩"
-          }
-        ],
+        "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
       },
       "skill_come_n_get_me": {
-        "stepDuration": 1.3333,
+        "stepDuration": 1.5,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3333,
-        "nextAttDuration": 0.6151,
-        "skillEndAt": 1.9233,
-        "idleReturnAt": 8.6667,
-        "sequenceLength": 9.266666,
+        "nextAttAt": 1.5,
+        "nextAttDuration": 0.5667,
+        "skillEndAt": null,
+        "idleReturnAt": null,
+        "sequenceLength": 2.066667,
         "hitTimes": [
-          0.5,
-          0.5333,
-          0.5667,
+          0.2069,
           0.6,
-          0.6333,
-          0.6667,
-          0.7,
-          1
+          1.0333,
+          1.0667,
+          1.1,
+          1.1333,
+          1.1667
         ],
-        "hitCount": 8,
+        "hitCount": 7,
         "damageAt": [
-          0.5333,
-          0.5667,
-          0.6
+          0.2069,
+          0.6,
+          1.0333,
+          1.0667,
+          1.1,
+          1.1333,
+          1.1667
         ],
-        "resolvesAt": 0.6,
-        "firstDamageAt": 0.5333,
+        "resolvesAt": 1.1667,
+        "firstDamageAt": 0.2069,
         "staminaCost": 0,
         "interruptLevel": 4,
-        "sourceBulletId": "1308121002",
-        "sourceMontage": "FemaleMS/Rebecca/CommonAnim/AM_Skill02.uasset",
-        "montageCandidates": 3,
-        "stepDurationSpread": 0.1667,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1308021001",
+        "sourceMontage": "FemaleMS/Rebecca/CommonAnim/AM_Skill01_Start01.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
         "variants": [
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_Skill02.uasset",
-            "stepDuration": 1.3333,
-            "nextAttAt": 1.3333,
-            "nextAttDuration": 0.6151,
-            "skillEndAt": 1.9233,
-            "freezeTime": null,
-            "hitTimes": [
-              0.5,
-              0.5333,
-              0.5667,
-              0.6,
-              0.6333,
-              0.6667,
-              0.7,
-              1
-            ],
-            "bulletId": "1308121002",
-            "bulletName": "手枪切霰弹小子弹2",
-            "chosen": true
-          },
           {
             "montage": "FemaleMS/Rebecca/CommonAnim/AM_Skill01_Start01.uasset",
             "stepDuration": 1.5,
@@ -19389,8 +19214,9 @@
               1.1333,
               1.1667
             ],
-            "bulletId": "1308021002",
-            "bulletName": "霰弹切手枪后喷"
+            "bulletId": "1308021001",
+            "bulletName": "霰弹切手枪横斩",
+            "chosen": true
           },
           {
             "montage": "FemaleMS/Rebecca/CommonAnim/AM_Skill01_Start02.uasset",
@@ -19408,8 +19234,8 @@
               1.1333,
               1.1667
             ],
-            "bulletId": "1308021002",
-            "bulletName": "霰弹切手枪后喷"
+            "bulletId": "1308021001",
+            "bulletName": "霰弹切手枪横斩"
           }
         ],
         "freezeClass": "minor",
@@ -19504,6 +19330,7 @@
           0.8333,
           0.8667,
           0.9,
+          0.9333,
           1.2056
         ],
         "resolvesAt": 1.2056,
@@ -19521,67 +19348,7 @@
         "pinnedByOverride": true,
         "sourceBulletId": "1308511001",
         "sourceMontage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_S.uasset",
-        "montageCandidates": 3,
-        "stepDurationSpread": 0.3754,
-        "variants": [
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start01.uasset",
-            "stepDuration": 1.1579,
-            "nextAttAt": 1.1579,
-            "nextAttDuration": 0.9406,
-            "skillEndAt": null,
-            "freezeTime": null,
-            "hitTimes": [
-              0.4853,
-              0.8856,
-              0.904,
-              0.9224,
-              0.9541,
-              0.9775
-            ],
-            "bulletId": "1308501004",
-            "bulletName": "QTE霰弹切手枪小子弹2"
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start02.uasset",
-            "stepDuration": 1.1579,
-            "nextAttAt": 1.1579,
-            "nextAttDuration": 0.9406,
-            "skillEndAt": null,
-            "freezeTime": null,
-            "hitTimes": [
-              0.4853,
-              0.8856,
-              0.904,
-              0.9224,
-              0.9541,
-              0.9775
-            ],
-            "bulletId": "1308501004",
-            "bulletName": "QTE霰弹切手枪小子弹2"
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_S.uasset",
-            "stepDuration": 1.5333,
-            "nextAttAt": 1.5333,
-            "nextAttDuration": 0.506,
-            "skillEndAt": 2.0197,
-            "freezeTime": null,
-            "hitTimes": [
-              0.7333,
-              0.7667,
-              0.8,
-              0.8333,
-              0.8667,
-              0.9,
-              0.9333,
-              1.2056
-            ],
-            "bulletId": "1308511001",
-            "bulletName": "QTE手枪切霰弹小子弹1",
-            "chosen": true
-          }
-        ],
+        "montageCandidates": 1,
         "needsStateModel": "Huntress/Guts weapon mode — Rebecca switches freely between pistol (Huntress, her starting state) and shotgun (Guts); which intro fires is decided by the mode she swaps in with. RE-SCOPED 2026-10-02: this is NOT a per-key variant question and never was — the mode decides which of her TWO Intro KEYS is cast (an introKeyFor question), while each key's own montage is already settled by its own pinnedMontage below (AM_QTE_S for this one, AM_QTE_M_Start01 for the Guts one). Kept flagged because the key CHOICE is still unmodelled for an auto-injected team Intro, not because the timing is ambiguous",
         "freezeClass": "minor",
         "route": "bulletChain",
@@ -19609,6 +19376,7 @@
         "damageAt": [
           0.4853,
           0.8856,
+          0.904,
           0.9224,
           0.9541,
           0.9775
@@ -19628,8 +19396,8 @@
         "pinnedByOverride": true,
         "sourceBulletId": "1308501002",
         "sourceMontage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start01.uasset",
-        "montageCandidates": 3,
-        "stepDurationSpread": 0.3754,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
         "variants": [
           {
             "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start01.uasset",
@@ -19667,26 +19435,6 @@
             ],
             "bulletId": "1308501002",
             "bulletName": "QTE霰弹切手枪后喷"
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_S.uasset",
-            "stepDuration": 1.5333,
-            "nextAttAt": 1.5333,
-            "nextAttDuration": 0.506,
-            "skillEndAt": 2.0197,
-            "freezeTime": null,
-            "hitTimes": [
-              0.7333,
-              0.7667,
-              0.8,
-              0.8333,
-              0.8667,
-              0.9,
-              0.9333,
-              1.2056
-            ],
-            "bulletId": "1308511007",
-            "bulletName": "QTE手枪切霰弹小子弹7"
           }
         ],
         "needsStateModel": "Huntress/Guts weapon mode — see above",
@@ -35194,64 +34942,17 @@
         ],
         "hitCount": 3,
         "damageAt": [
+          0.183,
           0.3333,
           0.5912
         ],
         "resolvesAt": 0.5912,
-        "firstDamageAt": 0.3333,
+        "firstDamageAt": 0.183,
         "staminaCost": 0,
         "interruptLevel": 8,
-        "disambiguatedBySkillRow": true,
-        "sourceBulletId": "1508011002",
+        "sourceBulletId": "1508011001",
         "sourceMontage": "FemaleM/Qianxia/CommonAnim/AM_Attack02_LimitDodge.uasset",
-        "montageCandidates": 3,
-        "stepDurationSpread": 0.6667,
-        "variants": [
-          {
-            "montage": "FemaleM/Qianxia/CommonAnim/AM_Attack03_End.uasset",
-            "stepDuration": 0.1333,
-            "nextAttAt": 0.1333,
-            "nextAttDuration": 1.0364,
-            "skillEndAt": 0.493,
-            "freezeTime": null,
-            "hitTimes": [
-              0.0185,
-              0.0548
-            ],
-            "bulletId": "1508003013",
-            "bulletName": "千咲普攻3-落地剪-卡肉"
-          },
-          {
-            "montage": "FemaleM/Qianxia/CommonAnim/AM_Attack03_End_20011.uasset",
-            "stepDuration": 0.1333,
-            "nextAttAt": 0.1333,
-            "nextAttDuration": 1.0364,
-            "skillEndAt": 0.493,
-            "freezeTime": null,
-            "hitTimes": [
-              0.0185,
-              0.0548
-            ],
-            "bulletId": "1508003013",
-            "bulletName": "千咲普攻3-落地剪-卡肉"
-          },
-          {
-            "montage": "FemaleM/Qianxia/CommonAnim/AM_Attack02_LimitDodge.uasset",
-            "stepDuration": 0.8,
-            "nextAttAt": 0.8,
-            "nextAttDuration": 1.0834,
-            "skillEndAt": 1.0667,
-            "freezeTime": null,
-            "hitTimes": [
-              0.183,
-              0.3333,
-              0.5912
-            ],
-            "bulletId": "1508011002",
-            "bulletName": "[闪反]千咲普攻2-2",
-            "chosen": true
-          }
-        ],
+        "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -41590,38 +41291,7 @@
         "pinnedByOverride": true,
         "sourceBulletId": "1604007002",
         "sourceMontage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill01_02.uasset",
-        "montageCandidates": 2,
-        "stepDurationSpread": 0.5028,
-        "variants": [
-          {
-            "montage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill01_02.uasset",
-            "stepDuration": 0.6137,
-            "nextAttAt": 0.6137,
-            "nextAttDuration": 0.4487,
-            "skillEndAt": 0.9911,
-            "freezeTime": null,
-            "hitTimes": [
-              0.2031
-            ],
-            "bulletId": "1604007002",
-            "bulletName": "强化重击-第二段",
-            "chosen": true
-          },
-          {
-            "montage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill02.uasset",
-            "stepDuration": 1.1165,
-            "nextAttAt": null,
-            "nextAttDuration": null,
-            "skillEndAt": 1.1165,
-            "freezeTime": null,
-            "hitTimes": [
-              0.1262,
-              0.7195
-            ],
-            "bulletId": "1604004012",
-            "bulletName": "强化技能2-使用"
-          }
-        ],
+        "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "curated"
@@ -41738,38 +41408,7 @@
         "pinnedByOverride": true,
         "sourceBulletId": "1604004011",
         "sourceMontage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill02.uasset",
-        "montageCandidates": 2,
-        "stepDurationSpread": 0.5028,
-        "variants": [
-          {
-            "montage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill01_02.uasset",
-            "stepDuration": 0.6137,
-            "nextAttAt": 0.6137,
-            "nextAttDuration": 0.4487,
-            "skillEndAt": 0.9911,
-            "freezeTime": null,
-            "hitTimes": [
-              0.2031
-            ],
-            "bulletId": "1604007002",
-            "bulletName": "强化重击-第二段"
-          },
-          {
-            "montage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill02.uasset",
-            "stepDuration": 1.1165,
-            "nextAttAt": null,
-            "nextAttDuration": null,
-            "skillEndAt": 1.1165,
-            "freezeTime": null,
-            "hitTimes": [
-              0.1262,
-              0.7195
-            ],
-            "bulletId": "1604004011",
-            "bulletName": "强化技能1-使用",
-            "chosen": true
-          }
-        ],
+        "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "curated"

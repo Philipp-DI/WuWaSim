@@ -37,6 +37,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveSkillId } from './skill-row-id.mjs';
+import { hitMapHash } from './hit-map-hash.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -1031,6 +1032,9 @@ const result = {
             'parse (no FModel JSON export step)',
         assetRoot: 'docs-local/Role (user-provided, gitignored — not redistributed)',
         generatedAt: new Date().toISOString(),
+        // The hit map this join was built from; tests/actionable-times-fresh.test.mjs
+        // fails when the committed hit map no longer matches it.
+        hitMapHash: hitMapHash(hitMap),
         join: 'Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData ' +
             'damage id. route="bulletChain": damage id -> the bullet(s) applying it (bullet table ' +
             '伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires ' +

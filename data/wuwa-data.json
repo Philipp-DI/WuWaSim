@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-11-22T19:42:07.594Z",
+  "generatedAt": "2026-11-22T20:00:33.489Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -219955,11 +219955,11 @@
         "concertoGen": 4.5200000000000005,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
-        "resolvesAt": 0.3237,
+        "resolvesAt": 0.6333,
         "nextAttAt": 0.9,
         "firstDamageAt": 0.2435,
-        "damageCount": 4,
-        "damageBeforeNextAtt": 4,
+        "damageCount": 5,
+        "damageBeforeNextAtt": 5,
         "interruptLevel": 2,
         "staminaCost": 25,
         "chainStage": 2,
@@ -230602,7 +230602,7 @@
           12100002001
         ],
         "supportIds": [],
-        "stepDuration": 0.9667,
+        "stepDuration": 1.1726,
         "desc": "## Form Switch\nAemeath can switch forms between herself and her Mech. The Mech inherits Aemeath's Stats and unlocks new moves.\nAemeath automatically casts [Basic Attack - Stage 1] upon casting [Form Switch].\nWhile in the Mech form, Aemeath casts [Mid-air Attack] automatically upon casting [Form Switch] in mid-air.\n\n## Sync Strike: Armament Merge\n [Resonance Skill] shortly after casting [Basic Attack - Aemeath Stage 2, 3 & 4], [Heavy Attack - Aemeath], or [Dodge Counter - Aemeath] to cast [Sync Strike: Armament Merge], dealing Fusion DMG.\nSwitch into the Mech form after casting this skill. the [Normal Attack] button shortly after to cast [Basic Attack - Mech Stage 2].\n\n## Sync Strike: Call of Dawn\n [Resonance Skill] shortly after casting [Basic Attack - Mech Stage 2, 3 & 4], [Heavy Attack - Mech], or [Dodge Counter - Mech] to cast [Sync Strike: Call of Dawn], dealing Fusion DMG.\nCan be cast in mid-air.\nSwitch into Aemeath after casting this skill. the [Normal Attack] button shortly after to cast [Basic Attack - Aemeath Stage 2].\n\n## Basic Attack - Mech\nPerform up to 4 consecutive attacks, dealing Fusion DMG.\nCan be cast in mid-air close to the ground.\n\n## Heavy Attack - Mech\nHold the [Normal Attack] button to charge by consuming STA, release to cast [Heavy Attack - Mech: Charged I] to attack the target, dealing Fusion DMG.\nHold the [Normal Attack] button longer to cast [Heavy Attack - Mech: Charged II], dealing higher Fusion DMG.\nWhen in [Instant Response], [Heavy Attack - Mech: Charged II] charges more quickly. Casting [Heavy Attack - Aemeath: Charged II], [Heavy Attack - Mech: Charged II], or Resonance Liberation [Heavenfall Edict: Finale] ends [Instant Response].\nThis Skill DMG is considered [Resonance Liberation DMG].\nCan be cast in mid-air close to the ground.\n [Normal Attack] shortly after casting [Heavy Attack - Mech: Charged I] to cast [Basic Attack - Mech Stage 2].\n [Normal Attack] shortly after casting [Heavy Attack - Mech: Charged II] to cast [Basic Attack - Mech Stage 3].\n\n## Mid-air Attack - Mech\nConsume STA to perform Plunging Attack, dealing Fusion DMG.\n the [Normal Attack] button shortly after casting this skill to cast [Basic Attack - Mech Stage 2].\n\n## Dodge Counter - Mech\n the [Normal Attack] button shortly after a successful Dodge to attack the target, dealing Fusion DMG.\n the [Normal Attack] button shortly after casting this skill to cast [Basic Attack - Mech Stage 4].\nCan be cast in mid-air close to the ground",
         "meta": [
           {
@@ -230638,12 +230638,12 @@
         "cooldownGroup": "2:Form Switch Cooldown",
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
-        "resolvesAt": 0.6333,
-        "nextAttAt": 0.9667,
-        "firstDamageAt": 0.6333,
-        "damageCount": 1,
-        "damageBeforeNextAtt": 1,
-        "interruptLevel": 2,
+        "resolvesAt": 1,
+        "nextAttAt": 1.1726,
+        "firstDamageAt": 0.1,
+        "damageCount": 3,
+        "damageBeforeNextAtt": 3,
+        "interruptLevel": 4,
         "staminaCost": 0,
         "timingSource": "extracted",
         "forteGen": 1829
@@ -235608,7 +235608,7 @@
           13030007007
         ],
         "supportIds": [],
-        "stepDuration": 0.8675,
+        "stepDuration": 0.47,
         "desc": "## Rumbling Spark\nWhen \"Readiness\" is full, hold [Resonance Skill] to consume all \"Readiness\" and cast [Rumbling Spark], dealing Electro DMG and entering the [Lightning Infused] state.\n\n## Thunder Uprising\nWhen \"Readiness\" is full, Resonance Skill [Thunder Wedge] will be replaced with [Thunder Uprising], dealing Electro DMG.\n\n## Lightning Infused\nThe character in [Lightning Infused] state has a greatly increased resistance to interruption.\nWhen Yuanwu is in this state:\n-[Basic Attacks]: Hit targets in a larger range, reduce enemy Vibration Strength with increased efficiency.\n-[Heavy Attacks]: Have increased attack speed, reduce enemy Vibration Strength with increased efficiency.\n-[Dodge Counters]: Have increased attack speed, reduce enemy Vibration Strength with increased efficiency.\n-Use [Basic Attack] within 3s after casting a [Heavy Attack] or a successful [Counterattack] to cast [Thunderweaver], dealing Electro DMG, considered as Basic Attack DMG.\n-Does not recover \"Readiness\".\n\n## Readiness\nYuanwu can hold up to 100 \"Readiness\".\nWhen Resonance Skill [Thunder Wedge] is on the field, Yuanwu gains 6 \"Readiness\" every second, even when he is not the active character;\nWhen Resonance Skill [Thunder Wedge] hits a target with a Coordinated Attack, Yuanwu gains 5 \"Readiness\".",
         "meta": [
           {
@@ -235663,13 +235663,13 @@
         "concertoGen": 3.12,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
-        "resolvesAt": 0.21,
-        "nextAttAt": 0.8675,
-        "firstDamageAt": 0.21,
+        "resolvesAt": 0.3333,
+        "nextAttAt": 0.47,
+        "firstDamageAt": 0.3333,
         "damageCount": 1,
         "damageBeforeNextAtt": 1,
         "interruptLevel": 2,
-        "staminaCost": 0,
+        "staminaCost": 20,
         "timingSource": "extracted"
       },
       "forte_heavy_thunderweaver_damage": {
@@ -235682,20 +235682,20 @@
           13030007008
         ],
         "supportIds": [],
-        "stepDuration": 0.47,
+        "stepDuration": 0.8675,
         "desc": "## Rumbling Spark\nWhen \"Readiness\" is full, hold [Resonance Skill] to consume all \"Readiness\" and cast [Rumbling Spark], dealing Electro DMG and entering the [Lightning Infused] state.\n\n## Thunder Uprising\nWhen \"Readiness\" is full, Resonance Skill [Thunder Wedge] will be replaced with [Thunder Uprising], dealing Electro DMG.\n\n## Lightning Infused\nThe character in [Lightning Infused] state has a greatly increased resistance to interruption.\nWhen Yuanwu is in this state:\n-[Basic Attacks]: Hit targets in a larger range, reduce enemy Vibration Strength with increased efficiency.\n-[Heavy Attacks]: Have increased attack speed, reduce enemy Vibration Strength with increased efficiency.\n-[Dodge Counters]: Have increased attack speed, reduce enemy Vibration Strength with increased efficiency.\n-Use [Basic Attack] within 3s after casting a [Heavy Attack] or a successful [Counterattack] to cast [Thunderweaver], dealing Electro DMG, considered as Basic Attack DMG.\n-Does not recover \"Readiness\".\n\n## Readiness\nYuanwu can hold up to 100 \"Readiness\".\nWhen Resonance Skill [Thunder Wedge] is on the field, Yuanwu gains 6 \"Readiness\" every second, even when he is not the active character;\nWhen Resonance Skill [Thunder Wedge] hits a target with a Coordinated Attack, Yuanwu gains 5 \"Readiness\".",
         "meta": [],
         "energyGen": 2.27,
         "concertoGen": 7.28,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
-        "resolvesAt": 0.3333,
-        "nextAttAt": 0.47,
-        "firstDamageAt": 0.3333,
-        "damageCount": 1,
-        "damageBeforeNextAtt": 1,
+        "resolvesAt": 0.75,
+        "nextAttAt": 0.8675,
+        "firstDamageAt": 0.21,
+        "damageCount": 3,
+        "damageBeforeNextAtt": 3,
         "interruptLevel": 2,
-        "staminaCost": 20,
+        "staminaCost": 0,
         "timingSource": "extracted"
       },
       "forte_heavy_lightning_infused_dodge_counter": {
@@ -240115,8 +240115,8 @@
         "resolvesAt": 1,
         "nextAttAt": 1.3333,
         "firstDamageAt": 0.5,
-        "damageCount": 5,
-        "damageBeforeNextAtt": 5,
+        "damageCount": 8,
+        "damageBeforeNextAtt": 8,
         "interruptLevel": 4,
         "staminaCost": 0,
         "timingSource": "extracted",
@@ -240132,7 +240132,7 @@
           13080002002
         ],
         "supportIds": [],
-        "stepDuration": 1.3333,
+        "stepDuration": 1.5,
         "desc": "## Resonance Skill - It's Big Boomin' Time!\n[ Resonance Skill] when in the [Huntress] mode to close the distance and spray lead at enemies, then switch to the [Guts] mode to blast the target, dealing Electro DMG.\n\n## Resonance Skill - Come 'n' Get Me!\n[ Resonance Skill] when in the [Guts] mode to spray lead at the enemy, then use recoil from shooting the ground to close the distance and switch to [Huntress] mode to continue the barrage, dealing Electro DMG.\n[ or hold Normal Attack] when close to the ground shortly after casting this skill to follow up with [Comin' in Hot! - Huntress].",
         "meta": [
           {
@@ -240167,11 +240167,11 @@
         "cooldownGroup": "2:Resonance Skill - Come 'n' Get Me! Cooldown",
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
-        "resolvesAt": 0.6,
-        "nextAttAt": 1.3333,
-        "firstDamageAt": 0.5333,
-        "damageCount": 3,
-        "damageBeforeNextAtt": 3,
+        "resolvesAt": 1.1667,
+        "nextAttAt": 1.5,
+        "firstDamageAt": 0.2069,
+        "damageCount": 7,
+        "damageBeforeNextAtt": 7,
         "interruptLevel": 4,
         "staminaCost": 0,
         "timingSource": "extracted",
@@ -240390,8 +240390,8 @@
         "resolvesAt": 1.2056,
         "nextAttAt": 1.5333,
         "firstDamageAt": 0.7333,
-        "damageCount": 7,
-        "damageBeforeNextAtt": 7,
+        "damageCount": 8,
+        "damageBeforeNextAtt": 8,
         "interruptLevel": 11,
         "staminaCost": 0,
         "switchBehavior": {
@@ -240403,27 +240403,7 @@
           ]
         },
         "timingSource": "curated",
-        "timingProvisional": "state",
-        "variants": [
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start01.uasset",
-            "stepDuration": 1.1579,
-            "resolvesAt": 0.4853,
-            "freezeTime": null
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start02.uasset",
-            "stepDuration": 1.1579,
-            "resolvesAt": 0.4853,
-            "freezeTime": null
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_S.uasset",
-            "stepDuration": 1.5333,
-            "resolvesAt": 0.7333,
-            "freezeTime": null
-          }
-        ]
+        "timingProvisional": "state"
       },
       "intro_hey_leadhead_come_n_get_me": {
         "label": "Intro Skill: Hey, Leadhead, Come 'n' Get Me!",
@@ -240471,8 +240451,8 @@
         "resolvesAt": 0.9775,
         "nextAttAt": 1.1579,
         "firstDamageAt": 0.4853,
-        "damageCount": 5,
-        "damageBeforeNextAtt": 5,
+        "damageCount": 6,
+        "damageBeforeNextAtt": 6,
         "interruptLevel": 11,
         "staminaCost": 0,
         "switchBehavior": {
@@ -240496,12 +240476,6 @@
             "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start02.uasset",
             "stepDuration": 1.1579,
             "resolvesAt": 0.4853,
-            "freezeTime": null
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_S.uasset",
-            "stepDuration": 1.5333,
-            "resolvesAt": 0.7333,
             "freezeTime": null
           }
         ]
@@ -258557,9 +258531,9 @@
         "stepDurationRule": "nextAtt",
         "resolvesAt": 0.5912,
         "nextAttAt": 0.8,
-        "firstDamageAt": 0.3333,
-        "damageCount": 2,
-        "damageBeforeNextAtt": 2,
+        "firstDamageAt": 0.183,
+        "damageCount": 3,
+        "damageBeforeNextAtt": 3,
         "interruptLevel": 8,
         "staminaCost": 0,
         "timingSource": "extracted",
