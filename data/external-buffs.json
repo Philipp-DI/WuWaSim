@@ -1,6 +1,6 @@
 {
  "_doc": "External buff grants read from the game ConfigDB — see tools/extract/extract_external_buffs.py. Values are fractions (0.32 = 32%). `durationSeconds` null = lasts as long as its source. A grant reachable from several trigger paths appears ONCE, keyed by its buff id.",
- "generatedAt": "2026-10-19T15:28:29+00:00",
+ "generatedAt": "2026-11-22T11:21:05+00:00",
  "attributeNames": {
   "0": "Proto_EAttributeType_None",
   "1": "Proto_Lv",
@@ -7386,6 +7386,14 @@
       "attribute": 22,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036109,
       "attributeName": "Proto_DamageChangeElement1"
      },
@@ -7396,6 +7404,14 @@
       "attribute": 23,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036110,
       "attributeName": "Proto_DamageChangeElement2"
      },
@@ -7406,6 +7422,14 @@
       "attribute": 24,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036111,
       "attributeName": "Proto_DamageChangeElement3"
      },
@@ -7416,6 +7440,14 @@
       "attribute": 25,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036112,
       "attributeName": "Proto_DamageChangeElement4"
      },
@@ -7426,6 +7458,14 @@
       "attribute": 26,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036113,
       "attributeName": "Proto_DamageChangeElement5"
      },
@@ -7436,6 +7476,14 @@
       "attribute": 27,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036114,
       "attributeName": "Proto_DamageChangeElement6"
      }
@@ -7458,6 +7506,14 @@
       "attribute": 22,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036209,
       "attributeName": "Proto_DamageChangeElement1"
      },
@@ -7468,6 +7524,14 @@
       "attribute": 23,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036210,
       "attributeName": "Proto_DamageChangeElement2"
      },
@@ -7478,6 +7542,14 @@
       "attribute": 24,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036211,
       "attributeName": "Proto_DamageChangeElement3"
      },
@@ -7488,6 +7560,14 @@
       "attribute": 25,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036212,
       "attributeName": "Proto_DamageChangeElement4"
      },
@@ -7498,6 +7578,14 @@
       "attribute": 26,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036213,
       "attributeName": "Proto_DamageChangeElement5"
      },
@@ -7508,6 +7596,14 @@
       "attribute": 27,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036214,
       "attributeName": "Proto_DamageChangeElement6"
      }
@@ -7530,6 +7626,14 @@
       "attribute": 22,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036309,
       "attributeName": "Proto_DamageChangeElement1"
      },
@@ -7540,6 +7644,14 @@
       "attribute": 23,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036310,
       "attributeName": "Proto_DamageChangeElement2"
      },
@@ -7550,6 +7662,14 @@
       "attribute": 24,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036311,
       "attributeName": "Proto_DamageChangeElement3"
      },
@@ -7560,6 +7680,14 @@
       "attribute": 25,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036312,
       "attributeName": "Proto_DamageChangeElement4"
      },
@@ -7570,6 +7698,14 @@
       "attribute": 26,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036313,
       "attributeName": "Proto_DamageChangeElement5"
      },
@@ -7580,6 +7716,14 @@
       "attribute": 27,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036314,
       "attributeName": "Proto_DamageChangeElement6"
      }
@@ -7602,6 +7746,14 @@
       "attribute": 22,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036409,
       "attributeName": "Proto_DamageChangeElement1"
      },
@@ -7612,6 +7764,14 @@
       "attribute": 23,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036410,
       "attributeName": "Proto_DamageChangeElement2"
      },
@@ -7622,6 +7782,14 @@
       "attribute": 24,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036411,
       "attributeName": "Proto_DamageChangeElement3"
      },
@@ -7632,6 +7800,14 @@
       "attribute": 25,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036412,
       "attributeName": "Proto_DamageChangeElement4"
      },
@@ -7642,6 +7818,14 @@
       "attribute": 26,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036413,
       "attributeName": "Proto_DamageChangeElement5"
      },
@@ -7652,6 +7836,14 @@
       "attribute": 27,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036414,
       "attributeName": "Proto_DamageChangeElement6"
      }
@@ -7674,6 +7866,14 @@
       "attribute": 22,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036509,
       "attributeName": "Proto_DamageChangeElement1"
      },
@@ -7684,6 +7884,14 @@
       "attribute": 23,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036510,
       "attributeName": "Proto_DamageChangeElement2"
      },
@@ -7694,6 +7902,14 @@
       "attribute": 24,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036511,
       "attributeName": "Proto_DamageChangeElement3"
      },
@@ -7704,6 +7920,14 @@
       "attribute": 25,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036512,
       "attributeName": "Proto_DamageChangeElement4"
      },
@@ -7714,6 +7938,14 @@
       "attribute": 26,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036513,
       "attributeName": "Proto_DamageChangeElement5"
      },
@@ -7724,6 +7956,14 @@
       "attribute": 27,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "aero_erosion",
+       "electro_flare",
+       "fusion_burst",
+       "glacio_chafe",
+       "havoc_bane",
+       "spectro_frazzle"
+      ],
       "buffId": 110036514,
       "attributeName": "Proto_DamageChangeElement6"
      }
@@ -9081,6 +9321,10 @@
       "attribute": 7,
       "value": 0.24,
       "teamWide": true,
+      "recipientInflicts": [
+       "fusion_burst",
+       "tune_strain"
+      ],
       "buffId": 110049104,
       "attributeName": "Proto_Atk"
      }
@@ -9103,6 +9347,10 @@
       "attribute": 7,
       "value": 0.3,
       "teamWide": true,
+      "recipientInflicts": [
+       "fusion_burst",
+       "tune_strain"
+      ],
       "buffId": 110049204,
       "attributeName": "Proto_Atk"
      }
@@ -9125,6 +9373,10 @@
       "attribute": 7,
       "value": 0.36,
       "teamWide": true,
+      "recipientInflicts": [
+       "fusion_burst",
+       "tune_strain"
+      ],
       "buffId": 110049304,
       "attributeName": "Proto_Atk"
      }
@@ -9147,6 +9399,10 @@
       "attribute": 7,
       "value": 0.42,
       "teamWide": true,
+      "recipientInflicts": [
+       "fusion_burst",
+       "tune_strain"
+      ],
       "buffId": 110049404,
       "attributeName": "Proto_Atk"
      }
@@ -9169,6 +9425,10 @@
       "attribute": 7,
       "value": 0.48,
       "teamWide": true,
+      "recipientInflicts": [
+       "fusion_burst",
+       "tune_strain"
+      ],
       "buffId": 110049504,
       "attributeName": "Proto_Atk"
      }

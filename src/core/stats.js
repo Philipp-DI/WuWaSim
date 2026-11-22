@@ -32,6 +32,7 @@ import { subMainStatFor } from './echo-rules.js';
 import { weaponPassiveStats } from './buffs/weapon-buffs.js';
 import { weaponConditionalContribution, sonataConditionalContribution, emptyContribution } from './buffs/conditional-buffs.js';
 import { foldExternalGrants } from './buffs/external-buffs.js';
+import { statusesInflictedBy } from './enemy-status.js';
 
 // A fresh object per call: callers accumulate into it with `+=`.
 function emptySkillTypeBuckets() {
@@ -546,7 +547,8 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
     // (the default) for full-uptime expected-DPS accuracy.
     const emptyTeamWideCond = { critRate: 0, critDmg: 0, amplifyByElement: {}, amplifyByType: {}, amplifyAll: 0, defIgnore: 0 };
     const weaponConditional = includeConditionals
-        ? weaponConditionalContribution(weaponDef, rank, wResonator, dataset, enemyStatuses)
+        ? weaponConditionalContribution(weaponDef, rank, wResonator, dataset, enemyStatuses,
+            statusesInflictedBy(wResonator, dataset, build.resonanceMode ?? null))
         : { ...emptyContribution(), teamWide: emptyContribution() };
     // Sonata multi-stage crit/amplify the window path doesn't model (e.g. Wishes'
     // Snowfall +25% Crit Rate). Crit folds in here; amplify applies per-hit (sim).
@@ -605,8 +607,8 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
     const critDmgBySkillType = mergeNumericMaps(sonataConditional.critDmgBySkillType ?? {}, weaponConditional.critDmgBySkillType ?? {});
 
     // The team-recipient half of the weapon/sonata conditional clauses (e.g.
-    // Kumokiri's "at max stacks, when Resonators in the team inflict Negative
-    // Statuses, they gain All-Attribute DMG Bonus") — additive to this
+    // Starfield Calibrator's team Crit DMG; an inflict-gated grant such as
+    // Kumokiri's travels in `inflicterGatedTeamWide` instead) — additive to this
     // resonator's own totals above (self already got it via the weapon/sonata
     // conditional contributions), and
     // exposed here so team-sim.js can distribute it to the REST of the team
@@ -633,6 +635,9 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
         dmgBonusBySkillType,
         dmgBonusAll: teamDmgAll,
         weaponSonataTeamWide,
+        // Team grants that reach only a member who inflicts one of their
+        // statuses (#93); team-sim hands them out per member.
+        inflicterGatedTeamWide: weaponConditional.inflicterGated ?? [],
 
         breakdown: {
             resonatorBase: resonator,

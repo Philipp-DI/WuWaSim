@@ -1294,6 +1294,18 @@ export function statusesInflictedBy(resonator, dataset, resonanceMode = null) {
 }
 
 /**
+ * Does a team grant gated on INFLICTING (`recipientInflicts`, the statuses its
+ * game trigger lists in `TriggerPreset[1]` — tools/extract/extract_external_buffs.py)
+ * reach a member who inflicts `inflicts`? The game hands such a grant to
+ * whoever fired the trigger, so the member must inflict a listed status (#93).
+ * Kumokiri lists the six element statuses only, so a Tune-only inflicter does
+ * not qualify; Forged Dwarf Star lists Fusion Burst and Tune Strain - Shifting.
+ */
+export function inflicterGrantReaches(recipientInflicts, inflicts) {
+    return recipientInflicts.some(key => inflicts?.has(key));
+}
+
+/**
  * One application event = one qualifying cast applying one stack of one status.
  * @typedef {{ t:number, status:string, applicatorId:number, applicatorLevel?:number }} StatusApplication
  */

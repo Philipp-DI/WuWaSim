@@ -99,6 +99,30 @@ SPECIAL_DAMAGE_CHANGE = 95
 TEAM_TRIGGER_FLAG = '1'
 INSTIGATOR_TRIGGERING_ENTITY = 'Attacker'
 
+# WHICH TEAMMATES RECEIVE A TEAM GRANT FIRED BY INFLICTING A STATUS.
+#
+# 'Attacker' makes the firer the recipient, so a team grant behind an INFLICT
+# trigger reaches only the members who inflict one of the statuses the trigger
+# lists — Kumokiri's "when Resonators in the team inflict Negative Statuses,
+# THEY gain …". The trigger's own `Preset` names those statuses: for both
+# trigger types below `TriggerPreset` is ['1', '<status buff ids, #-joined>']
+# (BuffInstigatorTrigger fires when the member applies one of the buffs,
+# BuffAddFailureTrigger when applying one fails, e.g. at its stack cap).
+# Kumokiri also reaches its grant through a DamageTrigger on the statuses' own
+# damage (DamageSubType 1001-1006), which names no buff and is the same
+# inflicter by the game's damage attribution, so it adds nothing to the list.
+# Emitted per grant as `recipientInflicts` (engine status keys).
+INFLICT_TRIGGER_TYPES = ('BuffInstigatorTrigger', 'BuffAddFailureTrigger')
+# The status buffs a trigger may list → the engine's status keys. 1000-series
+# ids are the six element statuses (extract_status_damage.py); 3159/3160 are
+# Tune Rupture - Shifting (震谐偏移) and Tune Strain - Shifting (集谐偏移). An id
+# outside this table stops the extraction rather than being guessed.
+STATUS_KEY_BY_BUFF = {
+    10011000: 'glacio_chafe', 10021000: 'fusion_burst', 10031000: 'electro_flare',
+    10041000: 'aero_erosion', 10051000: 'spectro_frazzle', 10061000: 'havoc_bane',
+    3159: 'tune_rupture', 3160: 'tune_strain',
+}
+
 # `FormationPolicy` is an ENUM, not a flag, and the client branches on each value
 # in a different component. Two of them mean "the whole team gets this":
 #
@@ -239,6 +263,20 @@ def _ids_from(value):
     return out
 
 
+def _inflicted_statuses(preset):
+    """The engine status keys an inflict trigger's Preset lists (see INFLICT_TRIGGER_TYPES)."""
+    keys = set()
+    for token in str(preset[1] if len(preset) > 1 else '').split('#'):
+        if not token.strip():
+            continue
+        buff_id = int(token)
+        if buff_id not in STATUS_KEY_BY_BUFF:
+            raise SystemExit(f'inflict trigger lists unknown status buff {buff_id}; '
+                             'add it to STATUS_KEY_BY_BUFF')
+        keys.add(STATUS_KEY_BY_BUFF[buff_id])
+    return keys
+
+
 class Resolver:
     """Walks a buff id down to the attribute grants it ultimately applies."""
 
@@ -264,6 +302,7 @@ class Resolver:
         seen = set()
         self.recipient_of = {}
         self.trigger_of = {}
+        inflict_gate = {}
         stack = [(buff_id, False) for buff_id in root_ids]
         while stack:
             buff_id, team_wide = stack.pop()
@@ -289,11 +328,18 @@ class Resolver:
                         if passive.get('SkillAction') != 'AddBuff':
                             continue
                         preset = passive.get('TriggerPreset') or []
-                        to_team = team_wide or (
+                        fired_by_teammate = (
                             bool(preset) and str(preset[0]) == TEAM_TRIGGER_FLAG
                             and passive.get('InstigatorType') == INSTIGATOR_TRIGGERING_ENTITY)
+                        to_team = team_wide or fired_by_teammate
+                        inflicts = (_inflicted_statuses(preset)
+                                    if fired_by_teammate
+                                    and passive.get('TriggerType') in INFLICT_TRIGGER_TYPES
+                                    else ())
                         for next_id in _ids_from(passive.get('SkillActionParams') or []):
                             stack.append((next_id, to_team))
+                            if inflicts:
+                                inflict_gate.setdefault(next_id, set()).update(inflicts)
                             # Remember WHAT fires this grant. The text can only
                             # offer the tier's casts, and a tier with two clauses
                             # offers the wrong one — Chromatic Foam's self buff
@@ -318,6 +364,12 @@ class Resolver:
                     stack.append((next_id, team_wide))
                     if recipient:
                         self.recipient_of[next_id] = recipient
+        # Attached after the walk: one grant can hang off several inflict
+        # passives (Kumokiri's apply and apply-failed triggers), and the union
+        # of their lists is complete only once every passive has been read.
+        for (buff_id, team_wide), grant in found.items():
+            if team_wide and buff_id in inflict_gate:
+                grant['recipientInflicts'] = sorted(inflict_gate[buff_id])
         return found
 
     @staticmethod

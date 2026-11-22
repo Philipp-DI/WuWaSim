@@ -21,6 +21,7 @@
 
 import { canSatisfyCondition } from '../triggerability.js';
 import { isTeamWideBuff } from '../buffs.js';
+import { statusesInflictedBy, inflicterGrantReaches } from '../enemy-status.js';
 import { weaponExternalGrants, sonataExternalGrants, foldExternalGrants,
     sonataConditionalGrants } from './external-buffs.js';
 
@@ -228,12 +229,40 @@ function assignBuckets(into, folded) {
     into.critDmgBySkillType = { ...(folded.critDmgBySkillType ?? {}) };
 }
 
-export function weaponConditionalContribution(weaponDef, rank, resonator, dataset, enemyStatuses = null) {
+/**
+ * A team grant gated on inflicting (`recipientInflicts`) reaches only the
+ * members who inflict one of its statuses (#93, enemy-status.js
+ * inflicterGrantReaches). Returns the bundle such grants give one member, each
+ * credited as that member's own grant.
+ */
+export function inflicterGrantBundle(gatedGrants, inflicts) {
+    return foldExternalGrants(reachingGrants(gatedGrants, inflicts));
+}
+
+function reachingGrants(gatedGrants, inflicts) {
+    return (gatedGrants ?? [])
+        .filter(grant => inflicterGrantReaches(grant.recipientInflicts, inflicts))
+        .map(grant => ({ ...grant, teamWide: false }));
+}
+
+/**
+ * `ownInflicts`: the statuses the wielder inflicts (team-sim's memberInflicts
+ * for the same build); null reads them from the kit without a resonance mode.
+ * `inflicterGated` on the result carries the gated team grants for team-sim to
+ * hand to each qualifying teammate.
+ */
+export function weaponConditionalContribution(weaponDef, rank, resonator, dataset, enemyStatuses = null, ownInflicts = null) {
     if (!weaponDef?.effect) return { ...emptyContribution(), teamWide: emptyContribution() };
     const text = substituteParams(weaponDef.effect, weaponDef.effectParams, rank);
 
-    const grants = weaponExternalGrants(dataset, weaponDef.id, rank);
-    const folded = grants?.length ? foldExternalGrants(grants) : null;
+    const grants = weaponExternalGrants(dataset, weaponDef.id, rank) ?? [];
+    const gatedGrants = grants.filter(grant => grant.recipientInflicts);
+    const wielderInflicts = ownInflicts ?? statusesInflictedBy(resonator, dataset);
+    const wielderGrants = [
+        ...grants.filter(grant => !grant.recipientInflicts),
+        ...reachingGrants(gatedGrants, wielderInflicts),
+    ];
+    const folded = grants.length ? foldExternalGrants(wielderGrants) : null;
     const satisfiable = canSatisfyCondition(resonator, dataset, text, enemyStatuses);
 
     // DATA WINS, PER WEAPON, WHEN IT HAS SOMETHING TO SAY.
@@ -250,12 +279,15 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
     // a bucket the wording hides. Exactly one weapon (Lux & Umbra) is read by
     // the text alone, and it falls through to the text automatically because
     // every one of its grants is a scoped amplify that lands in `unplaced`.
-    if (folded && hasPlaceableValue(folded)) {
+    // A gated grant the wielder does not reach still makes this a data weapon:
+    // the text reader would credit its clause unconditionally.
+    if (folded && (hasPlaceableValue(folded) || gatedGrants.length > 0)) {
         const out = { ...emptyContribution(), teamWide: emptyContribution() };
         if (!satisfiable) return out;
         assignBuckets(out, folded);
         assignBuckets(out.teamWide, folded.teamWide);
         out.targetMods = folded.targetMods;
+        out.inflicterGated = gatedGrants;
         return out;
     }
 

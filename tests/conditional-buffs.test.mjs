@@ -81,17 +81,19 @@ const carlotta = resoOf(1107); // does not
 // Kumokiri (Chisa's signature): "at max stacks, when Resonators in the team
 // inflict Negative Statuses, they gain X All-Attribute DMG Bonus" — the
 // RECIPIENT is the team (the pronoun "they" refers back to "Resonators in the
-// team"), not just the wielder. Must show up in BOTH buckets: self (the
-// wielder is themselves a team member) and teamWide (for distribution to
-// teammates via team-sim.js's mergeTeamBundles).
+// team"), not just the wielder. Must show up in BOTH: self (Chisa is a team
+// member who inflicts Havoc Bane) and the inflicter-gated team grants (for
+// team-sim.js to hand to each teammate who inflicts — #93,
+// tests/inflicter-team-grant.test.mjs).
 {
     const chisa = resoOf(1508);
     const kumokiri = weaponByName('Kumokiri');
     const k = weaponConditionalContribution(kumokiri, 1, chisa, d);
     assert('Kumokiri max-stack clause present in self bundle', Object.keys(k.dmgByElement).length > 0);
-    assert('Kumokiri max-stack clause ALSO distributed team-wide', Object.keys(k.teamWide.dmgByElement).length > 0);
-    assert('team-wide value matches the self value (same clause, not double-applied)',
-        Object.values(k.teamWide.dmgByElement)[0] === Object.values(k.dmgByElement)[0]);
+    assert('Kumokiri max-stack clause ALSO handed to the team, gated on inflicting',
+        k.inflicterGated?.length === 6 && Object.keys(k.teamWide.dmgByElement).length === 0);
+    assert('team value matches the self value (same clause, not double-applied)',
+        k.inflicterGated.every(grant => grant.value === Object.values(k.dmgByElement)[0]));
 
     // Contrast: Aemeath's chain effect is a SELF buff merely GATED by a team
     // condition ("when Resonators in the team inflict Fusion Burst, Aemeath's

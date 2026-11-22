@@ -275,12 +275,14 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     // tooltip text — as it also does for Hiyuki and Changli. Three of six anchors
     // converging on the character's real signature weapon is a good sign, and it
     // is exactly why this assertion cannot be pinned to a resonator that happens
-    // to disagree today. Jinhsi still differs (signature Ages of Harvest vs.
-    // Kumokiri), so she is the discriminator.
-    const jinhsi = resoOf(1304);
-    const sugJinhsi = suggestedBuildFor(meta, 1304);
-    assert('signature differs from the suggestion\'s optimized weapon pick (else this whole test proves nothing)',
-        jinhsi.signatureWeaponId !== sugJinhsi.weaponId);
+    // to disagree today. Jinhsi converged too once Kumokiri's team grant got its
+    // recipient gate (#93: she inflicts nothing, so the optimizer now picks Ages
+    // of Harvest). Cantarella still differs (signature Whispers of Sirens vs.
+    // Rime-Draped Sprouts), so she is the discriminator.
+    const cantarella = resoOf(1607);
+    const sugCantarella = suggestedBuildFor(meta, 1607);
+    assert("signature differs from the suggestion's optimized weapon pick (else this whole test proves nothing)",
+        cantarella.signatureWeaponId !== sugCantarella.weaponId);
 
     // Roster-wide coverage: the P13 team pass's memberBuilds (real per-member
     // recipes, real substats) reaches far more of the roster than the P12
