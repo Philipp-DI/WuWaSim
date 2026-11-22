@@ -124,7 +124,10 @@ assert('basic_4 ("19.95%+19.95%") = 2 × 0.71 = 1.42', close(sm.basic_4.energyGe
     // own (higher) rate/energy vector instead of being starved. Same algorithm,
     // richer source data.
     assert('Rebecca Dodge Counter - Huntress recovered (3.13)', close(d.autoSkillMap['1308'].basic_dodge_counter_huntress.energyGen, 3.13));
-    assert('Rover: Havoc Thwackblade recovered (5.24)', close(d.autoSkillMap['1604'].forte_heavy_umbra_thwackblade_damage.energyGen, 5.24));
+    // Re-pinned 5.24 → 1.24 by #24: Thwackblade's 5%×4 hits are its own
+    // 1604007007/08/10/11 (energy 0), not Lifetaker's 1604005010 (energy 100).
+    assert('Rover: Havoc Thwackblade energy 1.24 (63.70% hit 1.24 + 4 hits of 0)', close(d.autoSkillMap['1604'].forte_heavy_umbra_thwackblade_damage.energyGen, 1.24));
+    assert('Rover: Havoc Lifetaker energy 12 (2 × 4 + 4 × 1)', close(d.autoSkillMap['1604'].forte_heavy_umbra_lifetaker_damage.energyGen, 12));
 }
 
 console.log(`\nenergy-per-hit: ${passed} passed, ${failed} failed`);

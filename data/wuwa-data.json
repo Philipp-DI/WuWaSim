@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-11-22T19:23:51.065Z",
+  "generatedAt": "2026-11-22T19:33:03.616Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -89593,7 +89593,10 @@
         "relatedProp": 7,
         "name": "Heavy Attack",
         "energyGen": 2.2600000000000002,
-        "concertoGen": 4.5200000000000005
+        "concertoGen": 4.5200000000000005,
+        "dmgTypes": [
+          "heavy"
+        ]
       },
       {
         "id": 11070001007,
@@ -116312,7 +116315,10 @@
         "relatedProp": 7,
         "name": "Resonance Skill: Sync Strike — Armament Merge",
         "energyGen": 2.4299999999999997,
-        "concertoGen": 4.85
+        "concertoGen": 4.85,
+        "dmgTypes": [
+          "skill"
+        ]
       },
       {
         "id": 12100002002,
@@ -116474,7 +116480,10 @@
         "relatedProp": 7,
         "name": "Basic Attack: Mech Stage 4",
         "energyGen": 2.4299999999999997,
-        "concertoGen": 4.85
+        "concertoGen": 4.85,
+        "dmgTypes": [
+          "basic"
+        ]
       },
       {
         "id": 12100002007,
@@ -127980,7 +127989,7 @@
         "energyGen": 0.97,
         "concertoGen": 3.12,
         "dmgTypes": [
-          "basic"
+          "heavy"
         ]
       },
       {
@@ -128011,7 +128020,10 @@
         "relatedProp": 10,
         "name": "Forte Circuit: Thunderweaver Damage",
         "energyGen": 2.27,
-        "concertoGen": 7.28
+        "concertoGen": 7.28,
+        "dmgTypes": [
+          "basic"
+        ]
       },
       {
         "id": 13030007009,
@@ -139107,7 +139119,7 @@
         "element": 3,
         "relatedProp": 7,
         "name": "Intro Skill: Yo, It's Big Boomin' Time!",
-        "energyGen": 10.5,
+        "energyGen": 10,
         "concertoGen": 10,
         "dmgTypes": [
           "intro"
@@ -139140,7 +139152,7 @@
         "element": 3,
         "relatedProp": 7,
         "name": "Intro Skill: Hey, Leadhead, Come 'n' Get Me!",
-        "energyGen": 9.5,
+        "energyGen": 10,
         "concertoGen": 10,
         "dmgTypes": [
           "intro"
@@ -203858,8 +203870,11 @@
         "element": 6,
         "relatedProp": 7,
         "name": "Forte Circuit: Umbra — Thwackblade Damage",
-        "energyGen": 5.24,
-        "concertoGen": 2.12
+        "energyGen": 1.24,
+        "concertoGen": 2.12,
+        "dmgTypes": [
+          "heavy"
+        ]
       },
       {
         "id": 16040007009,
@@ -203954,8 +203969,11 @@
         "element": 6,
         "relatedProp": 7,
         "name": "Forte Circuit: Umbra — Lifetaker Damage",
-        "energyGen": 8,
-        "concertoGen": 15
+        "energyGen": 12,
+        "concertoGen": 15,
+        "dmgTypes": [
+          "skill"
+        ]
       }
     ],
     "1606": [
@@ -230628,7 +230646,7 @@
         "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "forteGen": 1979
+        "forteGen": 1829
       },
       "skill_sync_strike_call_of_dawn": {
         "label": "Resonance Skill: Sync Strike — Call of Dawn",
@@ -230740,7 +230758,7 @@
       "skill_mech_4": {
         "label": "Basic Attack: Mech Stage 4",
         "skillType": "skill",
-        "formulaType": "skill",
+        "formulaType": "basic",
         "isEchoSkill": false,
         "paletteInclude": true,
         "damageIds": [
@@ -230762,7 +230780,7 @@
         "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "forteGen": 2178
+        "forteGen": 2328
       },
       "heavy_mech_charged_i": {
         "label": "Heavy Attack: Mech Charged I",
@@ -235583,7 +235601,7 @@
       "forte_heavy_lightning_infused_heavy_attack": {
         "label": "Forte Circuit: Lightning Infused Heavy Attack",
         "skillType": "forte_heavy",
-        "formulaType": "basic",
+        "formulaType": "heavy",
         "isEchoSkill": false,
         "paletteInclude": true,
         "damageIds": [
@@ -235657,7 +235675,7 @@
       "forte_heavy_thunderweaver_damage": {
         "label": "Forte Circuit: Thunderweaver Damage",
         "skillType": "forte_heavy",
-        "formulaType": "heavy",
+        "formulaType": "basic",
         "isEchoSkill": false,
         "paletteInclude": true,
         "damageIds": [
@@ -240365,7 +240383,7 @@
             ]
           }
         ],
-        "energyGen": 10.5,
+        "energyGen": 10,
         "concertoGen": 10,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
@@ -240446,7 +240464,7 @@
             ]
           }
         ],
-        "energyGen": 9.5,
+        "energyGen": 10,
         "concertoGen": 10,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
@@ -265412,7 +265430,7 @@
         "stepDuration": 0.6137,
         "desc": "## Devastation\nWhen \"Umbra\" is full, hold [Basic Attack] to cast [Devastation] to attack the target, dealing Havoc DMG, considered as Heavy Attack DMG.\n\n## Dark Surge\nAfter casting [Devastation], Rover enters the [Dark Surge] state. In this state:\n-[Basic Attack] is replaced with [Enhanced Basic Attack], which performs up to 5 consecutive attacks, dealing Havoc DMG.\n-[Heavy Attack] is replaced with [Enhanced Heavy Attack];\n-Use [Basic Attack] after casting [Enhanced Heavy Attack] to cast Heavy Attack [Thwackblade] to attack the target, dealing Havoc DMG, considered as Heavy Attack DMG.\n-Use [Basic Attack] after casting Heavy Attack [Thwackblade] to cast [Enhanced Basic Attack 3] to attack the target, dealing Havoc DMG;\n-Resonance Skill [Wingblade] is replaced with Resonance Skill [Lifetaker], transforming sounds into blades to attack the target, dealing Havoc DMG.\n\n## Umbra\nRover can hold up to 100 points of Umbra.\nNormal Attack [Tuneslayer] recovers Umbra on hit.\nResonance Skill [Wingblade] recovers Umbra when cast.\nResonance Skill [Lifetaker] recovers Umbra when cast.\nIntro Skill [Instant of Annihilation] recovers Umbra when cast.",
         "meta": [],
-        "energyGen": 5.24,
+        "energyGen": 1.24,
         "concertoGen": 2.12,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
@@ -265504,7 +265522,7 @@
       "forte_heavy_umbra_lifetaker_damage": {
         "label": "Forte Circuit: Umbra — Lifetaker Damage",
         "skillType": "forte_heavy",
-        "formulaType": "heavy",
+        "formulaType": "skill",
         "isEchoSkill": false,
         "paletteInclude": true,
         "damageIds": [
@@ -265561,7 +265579,7 @@
             ]
           }
         ],
-        "energyGen": 8,
+        "energyGen": 12,
         "concertoGen": 15,
         "cooldown": 12,
         "cooldownGroup": "7:Umbra: Lifetaker Cooldown",

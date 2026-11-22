@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.7",
-  "generatedAt": "2026-11-22T19:24:01.818Z",
-  "engineHash": "0496d35674470afe80c1087019aa48f5ecdb2eaa59bcae3cf6b9b09308e1013d",
+  "generatedAt": "2026-11-22T19:33:13.692Z",
+  "engineHash": "c7ac9ff9e5fed18ff0d4bbcde8ee27ca773eb557f7b9ccadb2a663097d87bdb5",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -16850,7 +16850,7 @@
             1207,
             1210
           ],
-          "score": 0.871,
+          "score": 0.874,
           "roles": [
             [
               "healer",
@@ -16884,27 +16884,27 @@
               "recommended": 1.182
             }
           },
-          "teamDamage": 1694350,
+          "teamDamage": 1701193,
           "teamTime": 25.18,
-          "teamDps": 67283,
+          "teamDps": 67555,
           "passes": [
             {
               "pass": 1,
-              "damage": 1666284,
+              "damage": 1673127,
               "time": 24.78,
-              "dps": 67235
+              "dps": 67511
             },
             {
               "pass": 2,
-              "damage": 1707804,
+              "damage": 1714646,
               "time": 25.38,
-              "dps": 67283
+              "dps": 67553
             },
             {
               "pass": 3,
-              "damage": 1708962,
+              "damage": 1715804,
               "time": 25.38,
-              "dps": 67329
+              "dps": 67598
             }
           ],
           "perMember": [
@@ -16920,8 +16920,8 @@
             },
             {
               "id": 1210,
-              "damage": 1182490,
-              "dps": 46957
+              "damage": 1189333,
+              "dps": 47229
             }
           ],
           "opener": {
@@ -17419,7 +17419,7 @@
             1207,
             1210
           ],
-          "score": 0.934,
+          "score": 0.938,
           "roles": [
             [
               "healer",
@@ -17453,27 +17453,27 @@
               "recommended": 1.322
             }
           },
-          "teamDamage": 1573403,
+          "teamDamage": 1580087,
           "teamTime": 23.2,
-          "teamDps": 67826,
+          "teamDps": 68114,
           "passes": [
             {
               "pass": 1,
-              "damage": 1552172,
+              "damage": 1558856,
               "time": 22.4,
-              "dps": 69301
+              "dps": 69599
             },
             {
               "pass": 2,
-              "damage": 1582861,
+              "damage": 1589545,
               "time": 23.6,
-              "dps": 67077
+              "dps": 67360
             },
             {
               "pass": 3,
-              "damage": 1585177,
+              "damage": 1591861,
               "time": 23.6,
-              "dps": 67175
+              "dps": 67459
             }
           ],
           "perMember": [
@@ -17489,8 +17489,8 @@
             },
             {
               "id": 1210,
-              "damage": 1248827,
-              "dps": 53834
+              "damage": 1255511,
+              "dps": 54122
             }
           ],
           "opener": {
@@ -17514,7 +17514,7 @@
             1207,
             1210
           ],
-          "score": 0.926,
+          "score": 0.93,
           "roles": [
             [
               "healer",
@@ -17548,27 +17548,27 @@
               "recommended": 1.182
             }
           },
-          "teamDamage": 1694350,
+          "teamDamage": 1701193,
           "teamTime": 25.18,
-          "teamDps": 67283,
+          "teamDps": 67555,
           "passes": [
             {
               "pass": 1,
-              "damage": 1666284,
+              "damage": 1673127,
               "time": 24.78,
-              "dps": 67235
+              "dps": 67511
             },
             {
               "pass": 2,
-              "damage": 1707804,
+              "damage": 1714646,
               "time": 25.38,
-              "dps": 67283
+              "dps": 67553
             },
             {
               "pass": 3,
-              "damage": 1708962,
+              "damage": 1715804,
               "time": 25.38,
-              "dps": 67329
+              "dps": 67598
             }
           ],
           "perMember": [
@@ -17584,8 +17584,8 @@
             },
             {
               "id": 1210,
-              "damage": 1182490,
-              "dps": 46957
+              "damage": 1189333,
+              "dps": 47229
             }
           ],
           "opener": {
@@ -17888,7 +17888,7 @@
             1607,
             1210
           ],
-          "score": 0.846,
+          "score": 0.843,
           "roles": [
             [
               "buffer"
@@ -17921,27 +17921,27 @@
               "recommended": 1.211
             }
           },
-          "teamDamage": 1721451,
+          "teamDamage": 1715292,
           "teamTime": 28.02,
-          "teamDps": 61430,
+          "teamDps": 61211,
           "passes": [
             {
               "pass": 1,
-              "damage": 1687728,
+              "damage": 1681569,
               "time": 27.24,
-              "dps": 61958
+              "dps": 61732
             },
             {
               "pass": 2,
-              "damage": 1737733,
+              "damage": 1731575,
               "time": 28.41,
-              "dps": 61157
+              "dps": 60940
             },
             {
               "pass": 3,
-              "damage": 1738891,
+              "damage": 1732733,
               "time": 28.41,
-              "dps": 61198
+              "dps": 60981
             }
           ],
           "perMember": [
@@ -17957,8 +17957,8 @@
             },
             {
               "id": 1210,
-              "damage": 918614,
-              "dps": 32781
+              "damage": 912456,
+              "dps": 32561
             }
           ],
           "opener": {
@@ -24942,8 +24942,8 @@
           "modes": {},
           "erOverride": {
             "1306": {
-              "minViable": 1.32,
-              "recommended": 1.32
+              "minViable": 1.323,
+              "recommended": 1.323
             },
             "1307": {
               "minViable": 1.25,
@@ -24951,8 +24951,8 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.315,
-              "recommended": 1.315
+              "minViable": 1.322,
+              "recommended": 1.322
             }
           },
           "teamDamage": 1777939,
@@ -24998,11 +24998,11 @@
           "opener": {
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.32
+              "requiredEr": 1.324
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.316
+              "requiredEr": 1.323
             }
           }
         },
@@ -25132,12 +25132,12 @@
               "provisional": true
             },
             "1306": {
-              "minViable": 1.217,
-              "recommended": 1.217
+              "minViable": 1.22,
+              "recommended": 1.22
             },
             "1308": {
-              "minViable": 1.213,
-              "recommended": 1.213
+              "minViable": 1.219,
+              "recommended": 1.219
             }
           },
           "teamDamage": 1677248,
@@ -25183,15 +25183,15 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.831
+              "requiredEr": 1.836
             },
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.217
+              "requiredEr": 1.22
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.213
+              "requiredEr": 1.219
             }
           }
         },
@@ -25222,16 +25222,16 @@
           "modes": {},
           "erOverride": {
             "1306": {
-              "minViable": 1.163,
-              "recommended": 1.163
+              "minViable": 1.166,
+              "recommended": 1.166
             },
             "1308": {
-              "minViable": 1.159,
-              "recommended": 1.159
+              "minViable": 1.165,
+              "recommended": 1.165
             },
             "1410": {
-              "minViable": 1.19,
-              "recommended": 1.19
+              "minViable": 1.192,
+              "recommended": 1.192
             }
           },
           "teamDamage": 1918738,
@@ -25277,15 +25277,15 @@
           "opener": {
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.163
+              "requiredEr": 1.166
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.16
+              "requiredEr": 1.165
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.19
+              "requiredEr": 1.193
             }
           }
         },
@@ -25510,16 +25510,17 @@
           "modes": {},
           "erOverride": {
             "1206": {
-              "minViable": 1.797,
-              "recommended": 1.797
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
             },
             "1306": {
-              "minViable": 1.206,
-              "recommended": 1.206
+              "minViable": 1.209,
+              "recommended": 1.209
             },
             "1308": {
-              "minViable": 1.202,
-              "recommended": 1.202
+              "minViable": 1.208,
+              "recommended": 1.208
             }
           },
           "teamDamage": 1730767,
@@ -25565,15 +25566,15 @@
           "opener": {
             "1206": {
               "shortfalls": 2,
-              "requiredEr": 1.797
+              "requiredEr": 1.802
             },
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.206
+              "requiredEr": 1.209
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.203
+              "requiredEr": 1.208
             }
           }
         },
@@ -25708,12 +25709,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.288,
-              "recommended": 1.288
+              "minViable": 1.294,
+              "recommended": 1.294
             },
             "1511": {
-              "minViable": 1.377,
-              "recommended": 1.377
+              "minViable": 1.381,
+              "recommended": 1.381
             }
           },
           "teamDamage": 2255423,
@@ -25759,15 +25760,15 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.954
+              "requiredEr": 1.959
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.288
+              "requiredEr": 1.295
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.378
+              "requiredEr": 1.382
             }
           }
         },
@@ -25803,12 +25804,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.404,
-              "recommended": 1.404
+              "minViable": 1.412,
+              "recommended": 1.412
             },
             "1511": {
-              "minViable": 1.511,
-              "recommended": 1.511
+              "minViable": 1.516,
+              "recommended": 1.516
             }
           },
           "teamDamage": 2151900,
@@ -25854,11 +25855,11 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.404
+              "requiredEr": 1.412
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.512
+              "requiredEr": 1.516
             }
           }
         },
@@ -25894,12 +25895,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.276,
-              "recommended": 1.276
+              "minViable": 1.282,
+              "recommended": 1.282
             },
             "1511": {
-              "minViable": 1.364,
-              "recommended": 1.364
+              "minViable": 1.367,
+              "recommended": 1.367
             }
           },
           "teamDamage": 2165404,
@@ -25945,15 +25946,15 @@
           "opener": {
             "1206": {
               "shortfalls": 2,
-              "requiredEr": 1.915
+              "requiredEr": 1.92
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.276
+              "requiredEr": 1.283
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.364
+              "requiredEr": 1.368
             }
           }
         },
@@ -25992,12 +25993,12 @@
               "provisional": true
             },
             "1306": {
-              "minViable": 1.217,
-              "recommended": 1.217
+              "minViable": 1.22,
+              "recommended": 1.22
             },
             "1308": {
-              "minViable": 1.213,
-              "recommended": 1.213
+              "minViable": 1.219,
+              "recommended": 1.219
             }
           },
           "teamDamage": 1677248,
@@ -26043,15 +26044,15 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.831
+              "requiredEr": 1.836
             },
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.217
+              "requiredEr": 1.22
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.213
+              "requiredEr": 1.219
             }
           }
         },
@@ -26087,12 +26088,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.439,
-              "recommended": 1.439
+              "minViable": 1.448,
+              "recommended": 1.448
             },
             "1511": {
-              "minViable": 1.552,
-              "recommended": 1.552
+              "minViable": 1.557,
+              "recommended": 1.557
             }
           },
           "teamDamage": 1949864,
@@ -26138,15 +26139,15 @@
           "opener": {
             "1110": {
               "shortfalls": 2,
-              "requiredEr": 2.532
+              "requiredEr": 2.541
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.44
+              "requiredEr": 1.448
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.553
+              "requiredEr": 1.558
             }
           }
         },
@@ -26177,16 +26178,16 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.228,
-              "recommended": 1.228
+              "minViable": 1.234,
+              "recommended": 1.234
             },
             "1410": {
-              "minViable": 1.262,
-              "recommended": 1.262
+              "minViable": 1.265,
+              "recommended": 1.265
             },
             "1511": {
-              "minViable": 1.309,
-              "recommended": 1.309
+              "minViable": 1.312,
+              "recommended": 1.312
             }
           },
           "teamDamage": 2240636,
@@ -26232,15 +26233,15 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.228
+              "requiredEr": 1.234
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.262
+              "requiredEr": 1.265
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.309
+              "requiredEr": 1.313
             }
           }
         },
@@ -26271,16 +26272,16 @@
           "modes": {},
           "erOverride": {
             "1306": {
-              "minViable": 1.163,
-              "recommended": 1.163
+              "minViable": 1.166,
+              "recommended": 1.166
             },
             "1308": {
-              "minViable": 1.159,
-              "recommended": 1.159
+              "minViable": 1.165,
+              "recommended": 1.165
             },
             "1410": {
-              "minViable": 1.19,
-              "recommended": 1.19
+              "minViable": 1.192,
+              "recommended": 1.192
             }
           },
           "teamDamage": 1918738,
@@ -26326,15 +26327,15 @@
           "opener": {
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.163
+              "requiredEr": 1.166
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.16
+              "requiredEr": 1.165
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.19
+              "requiredEr": 1.193
             }
           }
         },
@@ -26364,16 +26365,16 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.126,
-              "recommended": 1.126
+              "minViable": 1.131,
+              "recommended": 1.131
             },
             "1410": {
-              "minViable": 1.155,
-              "recommended": 1.155
+              "minViable": 1.157,
+              "recommended": 1.157
             },
             "1610": {
-              "minViable": 1.098,
-              "recommended": 1.098
+              "minViable": 1.1,
+              "recommended": 1.1
             }
           },
           "teamDamage": 2121598,
@@ -26419,15 +26420,15 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.127
+              "requiredEr": 1.132
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.155
+              "requiredEr": 1.158
             },
             "1610": {
               "shortfalls": 2,
-              "requiredEr": 1.098
+              "requiredEr": 1.101
             }
           }
         }
@@ -28144,8 +28145,8 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.143,
-              "recommended": 1.143
+              "minViable": 1.148,
+              "recommended": 1.148
             },
             "1404": {
               "minViable": 1.25,
@@ -28153,8 +28154,8 @@
               "provisional": true
             },
             "1410": {
-              "minViable": 1.172,
-              "recommended": 1.172
+              "minViable": 1.175,
+              "recommended": 1.175
             }
           },
           "teamDamage": 1640915,
@@ -28200,7 +28201,7 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.143
+              "requiredEr": 1.148
             },
             "1404": {
               "shortfalls": 8,
@@ -28208,7 +28209,7 @@
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.172
+              "requiredEr": 1.175
             }
           }
         },
@@ -28243,8 +28244,8 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.294,
-              "recommended": 1.294
+              "minViable": 1.3,
+              "recommended": 1.3
             },
             "1404": {
               "minViable": 1.25,
@@ -28295,7 +28296,7 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.294
+              "requiredEr": 1.301
             },
             "1404": {
               "shortfalls": 8,
@@ -28521,12 +28522,12 @@
           "modes": {},
           "erOverride": {
             "1206": {
-              "minViable": 1.768,
-              "recommended": 1.768
+              "minViable": 1.772,
+              "recommended": 1.772
             },
             "1308": {
-              "minViable": 1.184,
-              "recommended": 1.184
+              "minViable": 1.19,
+              "recommended": 1.19
             },
             "1404": {
               "minViable": 1.25,
@@ -28577,11 +28578,11 @@
           "opener": {
             "1206": {
               "shortfalls": 2,
-              "requiredEr": 1.768
+              "requiredEr": 1.773
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.185
+              "requiredEr": 1.19
             },
             "1404": {
               "shortfalls": 8,
@@ -28623,8 +28624,8 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.194,
-              "recommended": 1.194
+              "minViable": 1.2,
+              "recommended": 1.2
             },
             "1404": {
               "minViable": 1.25,
@@ -28675,11 +28676,11 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.801
+              "requiredEr": 1.806
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.195
+              "requiredEr": 1.201
             },
             "1404": {
               "shortfalls": 8,
@@ -31664,16 +31665,16 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.228,
-              "recommended": 1.228
+              "minViable": 1.234,
+              "recommended": 1.234
             },
             "1410": {
-              "minViable": 1.262,
-              "recommended": 1.262
+              "minViable": 1.265,
+              "recommended": 1.265
             },
             "1511": {
-              "minViable": 1.309,
-              "recommended": 1.309
+              "minViable": 1.312,
+              "recommended": 1.312
             }
           },
           "teamDamage": 2240636,
@@ -31719,15 +31720,15 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.228
+              "requiredEr": 1.234
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.262
+              "requiredEr": 1.265
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.309
+              "requiredEr": 1.313
             }
           }
         },
@@ -31758,16 +31759,16 @@
           "modes": {},
           "erOverride": {
             "1306": {
-              "minViable": 1.163,
-              "recommended": 1.163
+              "minViable": 1.166,
+              "recommended": 1.166
             },
             "1308": {
-              "minViable": 1.159,
-              "recommended": 1.159
+              "minViable": 1.165,
+              "recommended": 1.165
             },
             "1410": {
-              "minViable": 1.19,
-              "recommended": 1.19
+              "minViable": 1.192,
+              "recommended": 1.192
             }
           },
           "teamDamage": 1918738,
@@ -31813,15 +31814,15 @@
           "opener": {
             "1306": {
               "shortfalls": 2,
-              "requiredEr": 1.163
+              "requiredEr": 1.166
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.16
+              "requiredEr": 1.165
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.19
+              "requiredEr": 1.193
             }
           }
         },
@@ -31851,16 +31852,16 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.126,
-              "recommended": 1.126
+              "minViable": 1.131,
+              "recommended": 1.131
             },
             "1410": {
-              "minViable": 1.155,
-              "recommended": 1.155
+              "minViable": 1.157,
+              "recommended": 1.157
             },
             "1610": {
-              "minViable": 1.098,
-              "recommended": 1.098
+              "minViable": 1.1,
+              "recommended": 1.1
             }
           },
           "teamDamage": 2121598,
@@ -31906,15 +31907,15 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.127
+              "requiredEr": 1.132
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.155
+              "requiredEr": 1.158
             },
             "1610": {
               "shortfalls": 2,
-              "requiredEr": 1.098
+              "requiredEr": 1.101
             }
           }
         },
@@ -32314,8 +32315,8 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.143,
-              "recommended": 1.143
+              "minViable": 1.148,
+              "recommended": 1.148
             },
             "1404": {
               "minViable": 1.25,
@@ -32323,8 +32324,8 @@
               "provisional": true
             },
             "1410": {
-              "minViable": 1.172,
-              "recommended": 1.172
+              "minViable": 1.175,
+              "recommended": 1.175
             }
           },
           "teamDamage": 1640915,
@@ -32370,7 +32371,7 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.143
+              "requiredEr": 1.148
             },
             "1404": {
               "shortfalls": 8,
@@ -32378,7 +32379,7 @@
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.172
+              "requiredEr": 1.175
             }
           }
         }
@@ -39266,12 +39267,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.288,
-              "recommended": 1.288
+              "minViable": 1.294,
+              "recommended": 1.294
             },
             "1511": {
-              "minViable": 1.377,
-              "recommended": 1.377
+              "minViable": 1.381,
+              "recommended": 1.381
             }
           },
           "teamDamage": 2255423,
@@ -39317,15 +39318,15 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.954
+              "requiredEr": 1.959
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.288
+              "requiredEr": 1.295
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.378
+              "requiredEr": 1.382
             }
           }
         },
@@ -39458,12 +39459,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.404,
-              "recommended": 1.404
+              "minViable": 1.412,
+              "recommended": 1.412
             },
             "1511": {
-              "minViable": 1.511,
-              "recommended": 1.511
+              "minViable": 1.516,
+              "recommended": 1.516
             }
           },
           "teamDamage": 2151900,
@@ -39509,11 +39510,11 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.404
+              "requiredEr": 1.412
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.512
+              "requiredEr": 1.516
             }
           }
         },
@@ -39743,12 +39744,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.276,
-              "recommended": 1.276
+              "minViable": 1.282,
+              "recommended": 1.282
             },
             "1511": {
-              "minViable": 1.364,
-              "recommended": 1.364
+              "minViable": 1.367,
+              "recommended": 1.367
             }
           },
           "teamDamage": 2165404,
@@ -39794,15 +39795,15 @@
           "opener": {
             "1206": {
               "shortfalls": 2,
-              "requiredEr": 1.915
+              "requiredEr": 1.92
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.276
+              "requiredEr": 1.283
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.364
+              "requiredEr": 1.368
             }
           }
         },
@@ -39928,12 +39929,12 @@
               "provisional": true
             },
             "1308": {
-              "minViable": 1.439,
-              "recommended": 1.439
+              "minViable": 1.448,
+              "recommended": 1.448
             },
             "1511": {
-              "minViable": 1.552,
-              "recommended": 1.552
+              "minViable": 1.557,
+              "recommended": 1.557
             }
           },
           "teamDamage": 1949864,
@@ -39979,15 +39980,15 @@
           "opener": {
             "1110": {
               "shortfalls": 2,
-              "requiredEr": 2.532
+              "requiredEr": 2.541
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.44
+              "requiredEr": 1.448
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.553
+              "requiredEr": 1.558
             }
           }
         }
@@ -42227,39 +42228,39 @@
           "modes": {},
           "erOverride": {
             "1604": {
-              "minViable": 1.255,
-              "recommended": 1.255
+              "minViable": 1.206,
+              "recommended": 1.206
             },
             "1606": {
-              "minViable": 1.226,
-              "recommended": 1.226
+              "minViable": 1.202,
+              "recommended": 1.202
             },
             "1607": {
-              "minViable": 1.252,
-              "recommended": 1.252
+              "minViable": 1.227,
+              "recommended": 1.227
             }
           },
-          "teamDamage": 1433520,
+          "teamDamage": 1442729,
           "teamTime": 26.65,
-          "teamDps": 53784,
+          "teamDps": 54130,
           "passes": [
             {
               "pass": 1,
-              "damage": 1366556,
+              "damage": 1375765,
               "time": 25.99,
-              "dps": 52587
+              "dps": 52942
             },
             {
               "pass": 2,
-              "damage": 1467002,
+              "damage": 1476211,
               "time": 26.99,
-              "dps": 54361
+              "dps": 54702
             },
             {
               "pass": 3,
-              "damage": 1467002,
+              "damage": 1476211,
               "time": 26.99,
-              "dps": 54361
+              "dps": 54702
             }
           ],
           "perMember": [
@@ -42275,22 +42276,22 @@
             },
             {
               "id": 1604,
-              "damage": 504416,
-              "dps": 18925
+              "damage": 513626,
+              "dps": 19271
             }
           ],
           "opener": {
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.255
+              "requiredEr": 1.207
             },
             "1606": {
               "shortfalls": 2,
-              "requiredEr": 1.227
+              "requiredEr": 1.203
             },
             "1607": {
               "shortfalls": 2,
-              "requiredEr": 1.252
+              "requiredEr": 1.228
             }
           }
         },
@@ -42300,7 +42301,7 @@
             1509,
             1604
           ],
-          "score": 0.949,
+          "score": 0.942,
           "roles": [
             [
               "healer",
@@ -42322,16 +42323,16 @@
           "modes": {},
           "erOverride": {
             "1509": {
-              "minViable": 1.311,
-              "recommended": 1.311
+              "minViable": 1.284,
+              "recommended": 1.284
             },
             "1604": {
-              "minViable": 1.298,
-              "recommended": 1.298
+              "minViable": 1.246,
+              "recommended": 1.246
             },
             "1607": {
-              "minViable": 1.295,
-              "recommended": 1.295
+              "minViable": 1.268,
+              "recommended": 1.268
             }
           },
           "teamDamage": 1249974,
@@ -42377,15 +42378,15 @@
           "opener": {
             "1509": {
               "shortfalls": 2,
-              "requiredEr": 1.311
+              "requiredEr": 1.284
             },
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.298
+              "requiredEr": 1.246
             },
             "1607": {
               "shortfalls": 2,
-              "requiredEr": 1.295
+              "requiredEr": 1.269
             }
           }
         },
@@ -42395,7 +42396,7 @@
             1606,
             1604
           ],
-          "score": 0.922,
+          "score": 0.917,
           "roles": [
             [
               "healer",
@@ -42414,16 +42415,16 @@
           "modes": {},
           "erOverride": {
             "1410": {
-              "minViable": 1.24,
-              "recommended": 1.24
+              "minViable": 1.216,
+              "recommended": 1.216
             },
             "1604": {
-              "minViable": 1.249,
-              "recommended": 1.249
+              "minViable": 1.201,
+              "recommended": 1.201
             },
             "1606": {
-              "minViable": 1.22,
-              "recommended": 1.22
+              "minViable": 1.197,
+              "recommended": 1.197
             }
           },
           "teamDamage": 1302511,
@@ -42469,15 +42470,15 @@
           "opener": {
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.24
+              "requiredEr": 1.216
             },
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.249
+              "requiredEr": 1.201
             },
             "1606": {
               "shortfalls": 2,
-              "requiredEr": 1.221
+              "requiredEr": 1.197
             }
           }
         },
@@ -42487,7 +42488,7 @@
             1606,
             1604
           ],
-          "score": 0.906,
+          "score": 0.9,
           "roles": [
             [
               "healer",
@@ -42511,12 +42512,12 @@
               "provisional": true
             },
             "1604": {
-              "minViable": 1.431,
-              "recommended": 1.431
+              "minViable": 1.369,
+              "recommended": 1.369
             },
             "1606": {
-              "minViable": 1.394,
-              "recommended": 1.394
+              "minViable": 1.364,
+              "recommended": 1.364
             }
           },
           "teamDamage": 1127612,
@@ -42562,11 +42563,11 @@
           "opener": {
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.432
+              "requiredEr": 1.369
             },
             "1606": {
               "shortfalls": 2,
-              "requiredEr": 1.395
+              "requiredEr": 1.364
             }
           }
         },
@@ -42576,7 +42577,7 @@
             1209,
             1604
           ],
-          "score": 0.879,
+          "score": 0.873,
           "roles": [
             [
               "buffer"
@@ -42603,12 +42604,12 @@
               "provisional": true
             },
             "1604": {
-              "minViable": 1.311,
-              "recommended": 1.311
+              "minViable": 1.258,
+              "recommended": 1.258
             },
             "1606": {
-              "minViable": 1.279,
-              "recommended": 1.279
+              "minViable": 1.254,
+              "recommended": 1.254
             }
           },
           "teamDamage": 1061360,
@@ -42654,15 +42655,15 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.916
+              "requiredEr": 1.875
             },
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.311
+              "requiredEr": 1.258
             },
             "1606": {
               "shortfalls": 2,
-              "requiredEr": 1.28
+              "requiredEr": 1.254
             }
           }
         },
@@ -42672,7 +42673,7 @@
             1607,
             1604
           ],
-          "score": 0.863,
+          "score": 0.864,
           "roles": [
             [
               "healer",
@@ -42697,35 +42698,35 @@
               "provisional": true
             },
             "1604": {
-              "minViable": 1.466,
-              "recommended": 1.466
+              "minViable": 1.401,
+              "recommended": 1.401
             },
             "1607": {
-              "minViable": 1.463,
-              "recommended": 1.463
+              "minViable": 1.429,
+              "recommended": 1.429
             }
           },
-          "teamDamage": 1230628,
+          "teamDamage": 1240090,
           "teamTime": 26.5,
-          "teamDps": 46437,
+          "teamDps": 46794,
           "passes": [
             {
               "pass": 1,
-              "damage": 1115005,
+              "damage": 1124468,
               "time": 25.61,
-              "dps": 43542
+              "dps": 43911
             },
             {
               "pass": 2,
-              "damage": 1286081,
+              "damage": 1295543,
               "time": 26.95,
-              "dps": 47725
+              "dps": 48076
             },
             {
               "pass": 3,
-              "damage": 1290798,
+              "damage": 1300260,
               "time": 26.95,
-              "dps": 47900
+              "dps": 48251
             }
           ],
           "perMember": [
@@ -42741,18 +42742,18 @@
             },
             {
               "id": 1604,
-              "damage": 552448,
-              "dps": 20846
+              "damage": 561910,
+              "dps": 21203
             }
           ],
           "opener": {
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.467
+              "requiredEr": 1.401
             },
             "1607": {
               "shortfalls": 2,
-              "requiredEr": 1.463
+              "requiredEr": 1.43
             }
           }
         },
@@ -42762,7 +42763,7 @@
             1606,
             1604
           ],
-          "score": 0.858,
+          "score": 0.852,
           "roles": [
             [
               "healer"
@@ -42780,16 +42781,16 @@
           "modes": {},
           "erOverride": {
             "1508": {
-              "minViable": 1.642,
-              "recommended": 1.642
+              "minViable": 1.6,
+              "recommended": 1.6
             },
             "1604": {
-              "minViable": 1.424,
-              "recommended": 1.424
+              "minViable": 1.362,
+              "recommended": 1.362
             },
             "1606": {
-              "minViable": 1.388,
-              "recommended": 1.388
+              "minViable": 1.357,
+              "recommended": 1.357
             }
           },
           "teamDamage": 1170756,
@@ -42835,31 +42836,31 @@
           "opener": {
             "1508": {
               "shortfalls": 2,
-              "requiredEr": 1.643
+              "requiredEr": 1.6
             },
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.425
+              "requiredEr": 1.363
             },
             "1606": {
               "shortfalls": 2,
-              "requiredEr": 1.388
+              "requiredEr": 1.358
             }
           }
         },
         {
           "members": [
-            1206,
-            1606,
+            1207,
+            1607,
             1604
           ],
-          "score": 0.855,
+          "score": 0.851,
           "roles": [
             [
-              "healer",
               "buffer"
             ],
             [
+              "healer",
               "buffer"
             ],
             [
@@ -42868,75 +42869,74 @@
           ],
           "curated": false,
           "archetype": null,
-          "reason": "Roccia's Havoc DMG Amplification boosts Rover: Havoc",
+          "reason": "Cantarella's Havoc DMG Amplification boosts Rover: Havoc",
           "modes": {},
           "erOverride": {
-            "1206": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
+            "1207": {
+              "minViable": 1.267,
+              "recommended": 1.267
             },
             "1604": {
-              "minViable": 1.298,
-              "recommended": 1.298
+              "minViable": 1.238,
+              "recommended": 1.238
             },
-            "1606": {
-              "minViable": 1.268,
-              "recommended": 1.268
+            "1607": {
+              "minViable": 1.26,
+              "recommended": 1.26
             }
           },
-          "teamDamage": 1092927,
-          "teamTime": 23.75,
-          "teamDps": 46009,
+          "teamDamage": 1272445,
+          "teamTime": 27.63,
+          "teamDps": 46055,
           "passes": [
             {
               "pass": 1,
-              "damage": 1047731,
-              "time": 23.36,
-              "dps": 44861
+              "damage": 1212648,
+              "time": 26.85,
+              "dps": 45171
             },
             {
               "pass": 2,
-              "damage": 1115525,
-              "time": 23.95,
-              "dps": 46568
+              "damage": 1302343,
+              "time": 28.02,
+              "dps": 46479
             },
             {
               "pass": 3,
-              "damage": 1115525,
-              "time": 23.95,
-              "dps": 46568
+              "damage": 1302343,
+              "time": 28.02,
+              "dps": 46479
             }
           ],
           "perMember": [
             {
-              "id": 1206,
-              "damage": 234526,
-              "dps": 9873
+              "id": 1207,
+              "damage": 215698,
+              "dps": 7807
             },
             {
-              "id": 1606,
-              "damage": 282639,
-              "dps": 11898
+              "id": 1607,
+              "damage": 584807,
+              "dps": 21167
             },
             {
               "id": 1604,
-              "damage": 602872,
-              "dps": 25379
+              "damage": 497730,
+              "dps": 18015
             }
           ],
           "opener": {
-            "1206": {
+            "1207": {
               "shortfalls": 2,
-              "requiredEr": 1.879
+              "requiredEr": 1.267
             },
             "1604": {
               "shortfalls": 2,
-              "requiredEr": 1.299
+              "requiredEr": 1.238
             },
-            "1606": {
+            "1607": {
               "shortfalls": 2,
-              "requiredEr": 1.268
+              "requiredEr": 1.26
             }
           }
         }
@@ -44264,16 +44264,16 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.131,
-              "recommended": 1.131
+              "minViable": 1.136,
+              "recommended": 1.136
             },
             "1607": {
-              "minViable": 1.165,
-              "recommended": 1.165
+              "minViable": 1.168,
+              "recommended": 1.168
             },
             "1610": {
-              "minViable": 1.102,
-              "recommended": 1.102
+              "minViable": 1.105,
+              "recommended": 1.105
             }
           },
           "teamDamage": 1923963,
@@ -44319,15 +44319,15 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.132
+              "requiredEr": 1.137
             },
             "1607": {
               "shortfalls": 2,
-              "requiredEr": 1.166
+              "requiredEr": 1.168
             },
             "1610": {
               "shortfalls": 2,
-              "requiredEr": 1.103
+              "requiredEr": 1.105
             }
           }
         },
@@ -45359,16 +45359,16 @@
           "modes": {},
           "erOverride": {
             "1308": {
-              "minViable": 1.126,
-              "recommended": 1.126
+              "minViable": 1.131,
+              "recommended": 1.131
             },
             "1410": {
-              "minViable": 1.155,
-              "recommended": 1.155
+              "minViable": 1.157,
+              "recommended": 1.157
             },
             "1610": {
-              "minViable": 1.098,
-              "recommended": 1.098
+              "minViable": 1.1,
+              "recommended": 1.1
             }
           },
           "teamDamage": 2121598,
@@ -45414,15 +45414,15 @@
           "opener": {
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.127
+              "requiredEr": 1.132
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.155
+              "requiredEr": 1.158
             },
             "1610": {
               "shortfalls": 2,
-              "requiredEr": 1.098
+              "requiredEr": 1.101
             }
           }
         },
@@ -45547,16 +45547,16 @@
           "modes": {},
           "erOverride": {
             "1209": {
-              "minViable": 1.772,
-              "recommended": 1.772
+              "minViable": 1.776,
+              "recommended": 1.776
             },
             "1308": {
-              "minViable": 1.176,
-              "recommended": 1.176
+              "minViable": 1.182,
+              "recommended": 1.182
             },
             "1610": {
-              "minViable": 1.145,
-              "recommended": 1.145
+              "minViable": 1.148,
+              "recommended": 1.148
             }
           },
           "teamDamage": 1843572,
@@ -45602,15 +45602,15 @@
           "opener": {
             "1209": {
               "shortfalls": 2,
-              "requiredEr": 1.772
+              "requiredEr": 1.777
             },
             "1308": {
               "shortfalls": 2,
-              "requiredEr": 1.177
+              "requiredEr": 1.182
             },
             "1610": {
               "shortfalls": 2,
-              "requiredEr": 1.146
+              "requiredEr": 1.149
             }
           }
         },
@@ -47055,7 +47055,7 @@
             1207,
             1210
           ],
-          "score": 0.934
+          "score": 0.938
         },
         {
           "anchor": 1210,
@@ -47693,7 +47693,7 @@
             1207,
             1210
           ],
-          "score": 0.926
+          "score": 0.93
         },
         {
           "anchor": 1208,
@@ -47921,15 +47921,6 @@
           "score": 0.801
         },
         {
-          "anchor": 1604,
-          "members": [
-            1206,
-            1606,
-            1604
-          ],
-          "score": 0.855
-        },
-        {
           "anchor": 1606,
           "members": [
             1206,
@@ -47992,7 +47983,7 @@
             1207,
             1210
           ],
-          "score": 0.871
+          "score": 0.874
         },
         {
           "anchor": 1208,
@@ -48011,6 +48002,15 @@
             1108
           ],
           "score": 0.881
+        },
+        {
+          "anchor": 1604,
+          "members": [
+            1207,
+            1607,
+            1604
+          ],
+          "score": 0.851
         }
       ],
       "1209": [
@@ -48615,7 +48615,7 @@
             1209,
             1604
           ],
-          "score": 0.879
+          "score": 0.873
         },
         {
           "anchor": 1606,
@@ -48734,7 +48734,7 @@
             1207,
             1210
           ],
-          "score": 0.871
+          "score": 0.874
         },
         {
           "anchor": 1207,
@@ -48752,7 +48752,7 @@
             1207,
             1210
           ],
-          "score": 0.934
+          "score": 0.938
         },
         {
           "anchor": 1207,
@@ -48761,7 +48761,7 @@
             1207,
             1210
           ],
-          "score": 0.926
+          "score": 0.93
         },
         {
           "anchor": 1207,
@@ -48797,7 +48797,7 @@
             1607,
             1210
           ],
-          "score": 0.846
+          "score": 0.843
         },
         {
           "anchor": 1207,
@@ -49763,7 +49763,7 @@
             1606,
             1604
           ],
-          "score": 0.906
+          "score": 0.9
         },
         {
           "anchor": 1604,
@@ -49772,7 +49772,7 @@
             1607,
             1604
           ],
-          "score": 0.863
+          "score": 0.864
         },
         {
           "anchor": 1606,
@@ -50702,7 +50702,7 @@
             1606,
             1604
           ],
-          "score": 0.922
+          "score": 0.917
         },
         {
           "anchor": 1606,
@@ -51553,7 +51553,7 @@
             1606,
             1604
           ],
-          "score": 0.858
+          "score": 0.852
         },
         {
           "anchor": 1606,
@@ -52023,7 +52023,7 @@
             1509,
             1604
           ],
-          "score": 0.949
+          "score": 0.942
         }
       ],
       "1510": [
@@ -52611,7 +52611,7 @@
             1606,
             1604
           ],
-          "score": 0.922
+          "score": 0.917
         },
         {
           "anchor": 1604,
@@ -52620,7 +52620,7 @@
             1606,
             1604
           ],
-          "score": 0.906
+          "score": 0.9
         },
         {
           "anchor": 1604,
@@ -52629,7 +52629,7 @@
             1209,
             1604
           ],
-          "score": 0.879
+          "score": 0.873
         },
         {
           "anchor": 1604,
@@ -52638,16 +52638,7 @@
             1606,
             1604
           ],
-          "score": 0.858
-        },
-        {
-          "anchor": 1604,
-          "members": [
-            1206,
-            1606,
-            1604
-          ],
-          "score": 0.855
+          "score": 0.852
         },
         {
           "anchor": 1607,
@@ -52838,7 +52829,7 @@
             1607,
             1210
           ],
-          "score": 0.846
+          "score": 0.843
         },
         {
           "anchor": 1211,
@@ -53036,7 +53027,7 @@
             1509,
             1604
           ],
-          "score": 0.949
+          "score": 0.942
         },
         {
           "anchor": 1604,
@@ -53045,7 +53036,16 @@
             1607,
             1604
           ],
-          "score": 0.863
+          "score": 0.864
+        },
+        {
+          "anchor": 1604,
+          "members": [
+            1207,
+            1607,
+            1604
+          ],
+          "score": 0.851
         },
         {
           "anchor": 1606,
@@ -85172,57 +85172,57 @@
         1604
       ],
       "baseline": {
-        "teamDamage": 1433520,
-        "ownDamage": 504416
+        "teamDamage": 1442729,
+        "ownDamage": 513626
       },
       "nodes": [
         {
           "chain": 1,
-          "teamDamage": 1441936,
-          "ownDamage": 512832,
-          "teamGain": 0.0059,
-          "ownGain": 0.0167
+          "teamDamage": 1459854,
+          "ownDamage": 530750,
+          "teamGain": 0.0119,
+          "ownGain": 0.0333
         },
         {
           "chain": 2,
-          "teamDamage": 1441936,
-          "ownDamage": 512832,
-          "teamGain": 0.0059,
-          "ownGain": 0.0167
+          "teamDamage": 1459854,
+          "ownDamage": 530750,
+          "teamGain": 0.0119,
+          "ownGain": 0.0333
         },
         {
           "chain": 3,
-          "teamDamage": 1441936,
-          "ownDamage": 512832,
-          "teamGain": 0.0059,
-          "ownGain": 0.0167
+          "teamDamage": 1459854,
+          "ownDamage": 530750,
+          "teamGain": 0.0119,
+          "ownGain": 0.0333
         },
         {
           "chain": 4,
-          "teamDamage": 1441936,
-          "ownDamage": 512832,
-          "teamGain": 0.0059,
-          "ownGain": 0.0167
+          "teamDamage": 1459854,
+          "ownDamage": 530750,
+          "teamGain": 0.0119,
+          "ownGain": 0.0333
         },
         {
           "chain": 5,
-          "teamDamage": 1441936,
-          "ownDamage": 512832,
-          "teamGain": 0.0059,
-          "ownGain": 0.0167
+          "teamDamage": 1459854,
+          "ownDamage": 530750,
+          "teamGain": 0.0119,
+          "ownGain": 0.0333
         },
         {
           "chain": 6,
-          "teamDamage": 1528028,
-          "ownDamage": 601414,
-          "teamGain": 0.0659,
-          "ownGain": 0.1923
+          "teamDamage": 1549475,
+          "ownDamage": 622861,
+          "teamGain": 0.074,
+          "ownGain": 0.2127
         }
       ],
-      "fullChain": 0.1923,
+      "fullChain": 0.2127,
       "bestNode": {
         "chain": 6,
-        "step": 0.1756
+        "step": 0.1794
       }
     },
     "1606": {

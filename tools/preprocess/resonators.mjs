@@ -1,7 +1,7 @@
 // tools/preprocess/resonators.mjs — resonator projection — thin Dimbreath rows + the full nanoka kit projection.
 // Split from the monolithic preprocess.mjs (Simplification Plan S4.1);
 // bodies moved verbatim — LOCK A (byte-identical wuwa-data.json) verifies.
-import { matchRowHits } from '../rate-match.mjs';
+import { matchNodeRows } from '../rate-match.mjs';
 import { ELEMENT_COLORS, ELEMENT_NAME_TO_ID, WEAPON_TYPES } from './constants.mjs';
 import { iconUrlFor } from './download.mjs';
 import { formatSkillDesc, substituteParams } from './text.mjs';
@@ -73,7 +73,7 @@ export function projectNanokaCharacter(id, entry) {
 // (Resonance) + Concerto extraction, replacing the level-1-rate keyed lookup
 // of P13-fix/P13-fix-2 (kept in git history; see the findings doc). The
 // matching primitives (parseHitTerms/rowTermVectors/termEntryMatches/
-// isShadowEntry/pickHitCluster/matchRowHits) now live in the neutral
+// isShadowEntry/candidateClusters/matchRowHits/matchNodeRows) now live in the neutral
 // ./rate-match.mjs (extracted 2026-07-16 so tools/extract-forte.mjs can reuse
 // the SAME rigorous algorithm — it was using a much naiver matcher that
 // couldn't handle multi-hit rows, see docs/history/archive/forte-modeling-investigation.md).
@@ -92,7 +92,10 @@ export function projectNanokaCharacter(id, entry) {
 // (b) same-vector entries of DIFFERENT rows are far apart (diff ≥ 100). So
 // candidates cluster by ID gap, and rows consume clusters in sk.level order —
 // the same top-to-bottom reconciliation a manual read of the raw table
-// produces (maintainer-verified on Mornye/Lucilla worked examples).
+// produces (maintainer-verified on Mornye/Lucilla worked examples). Two
+// refinements (#24): a row picks its terms' clusters together, spanning the
+// fewest ID blocks, and single-term rows match after multi-term rows
+// (see matchRowHits / matchNodeRows).
 //
 // Verified cases this handles (docs/history/archive/energy-signal-findings.md, P13-fix-3):
 // - Scalar rows (STA Cost "25", Cooldown "16", Concerto Regen "10", flat
@@ -507,12 +510,14 @@ export function projectNanokaCharacterFull(nChar) {
         // reverse-engineered per-term accounting rule from the raw key
         // structure — docs/history/archive/energy-signal-findings.md "CONFIRMED" section).
         const nodeHitEntries = Object.entries(skill.damage ?? {}).map(([entId, instance]) => ({ id: entId, idNum: BigInt(entId), e: instance }));
-        const nodeConsumed = new Set();
+        const rowParams = Object.values(levels).map(paramV => paramV.param?.[0] ?? []);
+        const rowHitMatches = matchNodeRows(rowParams, nodeHitEntries,
+            { energy: (instance) => (instance.energy ?? 0) / 100, concerto: (instance) => (instance.element_power ?? 0) / 100 });
 
         // Format the skill description once per node for the damage panel.
         const nodeDesc = formatSkillDesc(skill.desc ?? '', skill.param ?? []);
 
-        for (const [paramK, paramV] of Object.entries(levels)) {
+        for (const [rowIndex, [paramK, paramV]] of Object.entries(levels).entries()) {
             const rowName = paramV.name ?? '';
             const mults   = paramV.param?.[0] ?? [];
             if (!mults.length) continue;
@@ -532,10 +537,7 @@ export function projectNanokaCharacterFull(nChar) {
             // when `format` is present and wins for relatedPropId.
             // P13-fix-3: full rate-VECTOR matching + ID-adjacency clustering
             // over EVERY term of the multiplier string (see matchRowHits).
-            const { energy: rowEnergyGen, concerto: rowConcertoGen, hitTypes: rowHitTypes, hitIds: rowHitIds } = matchRowHits(
-                mults, nodeHitEntries, nodeConsumed,
-                { energy: (instance) => (instance.energy ?? 0) / 100, concerto: (instance) => (instance.element_power ?? 0) / 100 },
-            );
+            const { energy: rowEnergyGen, concerto: rowConcertoGen, hitTypes: rowHitTypes, hitIds: rowHitIds } = rowHitMatches[rowIndex];
             const firstMult = String(mults[0] ?? '').split('+')[0].split('*')[0].replace('%', '').trim();
             const firstVal  = parseFloat(firstMult);
 

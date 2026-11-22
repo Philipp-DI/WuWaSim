@@ -93,12 +93,12 @@ export function isShadowEntry(entry, entries, identityOf) {
     return false;
 }
 
-// Group same-vector candidates into ID-adjacency clusters; return the first
-// (lowest-ID) cluster whose head is not a 2×-shadow (falling back to the
-// first cluster when all are shadows).
+// Group same-vector candidates into ID-adjacency clusters, lowest ID first.
+// Clusters whose head is a 2×-shadow go last-resort: they are dropped unless
+// every cluster is a shadow.
 const HIT_CLUSTER_GAP = 10n;
-export function pickHitCluster(matches, allEntries, identityOf) {
-    const sorted = [...matches].sort((entryA, entryB) => (entryA.idNum < entryB.idNum ? -1 : entryA.idNum > entryB.idNum ? 1 : 0));
+export function candidateClusters(matches, allEntries, identityOf) {
+    const sorted = [...matches].sort((entryA, entryB) => compareIds(entryA.idNum, entryB.idNum));
     const clusters = [];
     let cluster = [sorted[0]];
     for (let i = 1; i < sorted.length; i++) {
@@ -106,16 +106,34 @@ export function pickHitCluster(matches, allEntries, identityOf) {
         else { clusters.push(cluster); cluster = [sorted[i]]; }
     }
     clusters.push(cluster);
-    if (clusters.length === 1) return clusters[0];
+    if (clusters.length === 1) return clusters;
     const nonShadow = clusters.filter(cluster => !isShadowEntry(cluster[0], allEntries, identityOf));
-    return (nonShadow.length ? nonShadow : clusters)[0];
+    return nonShadow.length ? nonShadow : clusters;
+}
+
+const compareIds = (idA, idB) => (idA < idB ? -1 : idA > idB ? 1 : 0);
+
+// How many ID blocks (runs with gaps ≤ HIT_CLUSTER_GAP) a set of hits spans.
+function idBlockCount(idNums) {
+    const sorted = [...idNums].sort(compareIds);
+    let blocks = sorted.length ? 1 : 0;
+    for (let i = 1; i < sorted.length; i++) if (sorted[i] - sorted[i - 1] > HIT_CLUSTER_GAP) blocks++;
+    return blocks;
 }
 
 /**
  * Per-row {[fieldKey]: sum, hitTypes, hitIds} — consumes matched entries from
- * the shared `consumed` set (rows should be processed in a stable order, e.g.
- * sk.level order). `mults` is the row's FULL per-level raw-string array
+ * the shared `consumed` set (rows should be processed in a stable order, see
+ * matchNodeRows). `mults` is the row's FULL per-level raw-string array
  * (`paramV.param[0]`), not an already-collapsed numeric total.
+ *
+ * A row's hits are ID-adjacent across its terms, not only within one term
+ * (#24: Rover: Havoc Thwackblade 1604007002 + 1604007007…, never Lifetaker's
+ * same-rate 1604005010). So when a term's vector has several candidate
+ * clusters, the row takes the combination of clusters that spans the fewest
+ * ID blocks; a tie keeps the lowest-ID clusters. Block count, not raw ID
+ * distance: three Brant Flip rows share one far-away finisher, and distance
+ * to it would pick the wrong Flip head.
  *
  * `hitIds` lists the raw entry ID of every counted hit, aligned with
  * `hitTypes` (repeated-last-entry hits repeat that entry's ID — mirroring the
@@ -132,34 +150,79 @@ export function pickHitCluster(matches, allEntries, identityOf) {
  * @param {(e:object)=>*} [typeOf] - optional per-instance type-tag reader (defaults to `e.type`)
  */
 export function matchRowHits(mults, nodeEntries, consumed, fields, identityFields = ['energy', 'element_power'], typeOf = (entry) => entry.type) {
+    const identityOf = (entry) => identityFields.map(field => entry[field] ?? 0);
+    const terms = percentTerms(mults);
+
+    // A term's options: one per candidate cluster. When every matching entry
+    // is already taken, the row re-reads taken ones instead (rows may share
+    // an instance, e.g. Denia's basic vs mid-air Breakdown rows).
+    const termOptions = (term, taken) => {
+        let matches = nodeEntries.filter(entry => !taken.has(entry.id) && termEntryMatches(term, entry.e.rate_lv));
+        let reused = false;
+        if (!matches.length) {
+            matches = nodeEntries.filter(entry => taken.has(entry.id) && termEntryMatches(term, entry.e.rate_lv));
+            reused = true;
+        }
+        if (!matches.length) return [null];
+        return candidateClusters(matches, nodeEntries, identityOf)
+            .map(cluster => ({ hits: term.hits, reused, entries: cluster.slice(0, Math.min(term.hits, cluster.length)) }));
+    };
+
+    // Depth-first over every term's options, in lowest-ID-first order, so the
+    // first combination found with the fewest blocks is the tie-break winner.
+    let best = null;
+    const search = (termIndex, taken, picks) => {
+        if (termIndex === terms.length) {
+            const blocks = idBlockCount(picks.flatMap(pick => (pick ? pick.entries.map(entry => entry.idNum) : [])));
+            if (!best || blocks < best.blocks) best = { blocks, picks };
+            return;
+        }
+        for (const option of termOptions(terms[termIndex], taken)) {
+            const nextTaken = option && !option.reused ? new Set([...taken, ...option.entries.map(entry => entry.id)]) : taken;
+            search(termIndex + 1, nextTaken, [...picks, option]);
+        }
+    };
+    search(0, consumed, []);
+
     const totals = {};
     for (const k of Object.keys(fields)) totals[k] = 0;
     const hitTypes = [];
     const hitIds = [];
-    const identityOf = (entry) => identityFields.map(field => entry[field] ?? 0);
-    const vectors = rowTermVectors(mults) ?? [];
-    for (const term of vectors) {
-        if (!term || !term.pct) continue;
-        let matches = nodeEntries.filter(entry => !consumed.has(entry.id) && termEntryMatches(term, entry.e.rate_lv));
-        let reused = false;
-        if (!matches.length) {
-            matches = nodeEntries.filter(entry => consumed.has(entry.id) && termEntryMatches(term, entry.e.rate_lv));
-            reused = true;
-        }
-        if (!matches.length) continue;
-        const cluster = pickHitCluster(matches, nodeEntries, identityOf);
-        const take = Math.min(term.hits, cluster.length);
-        for (let hitIndex = 0; hitIndex < take; hitIndex++) {
-            if (!reused) consumed.add(cluster[hitIndex].id);
-            for (const [k, fieldFn] of Object.entries(fields)) totals[k] += fieldFn(cluster[hitIndex].e);
-            hitTypes.push(typeOf(cluster[hitIndex].e));
-            hitIds.push(cluster[hitIndex].id);
-        }
-        for (let hitIndex = take; hitIndex < term.hits; hitIndex++) {
-            for (const [k, fieldFn] of Object.entries(fields)) totals[k] += fieldFn(cluster[take - 1].e);
-            hitTypes.push(typeOf(cluster[take - 1].e));
-            hitIds.push(cluster[take - 1].id);
+    for (const pick of best?.picks ?? []) {
+        if (!pick) continue;
+        for (let hitIndex = 0; hitIndex < pick.hits; hitIndex++) {
+            // A term with fewer entries than hits repeats its last entry.
+            const entry = pick.entries[Math.min(hitIndex, pick.entries.length - 1)];
+            if (!pick.reused) consumed.add(entry.id);
+            for (const [k, fieldFn] of Object.entries(fields)) totals[k] += fieldFn(entry.e);
+            hitTypes.push(typeOf(entry.e));
+            hitIds.push(entry.id);
         }
     }
     return { ...totals, hitTypes, hitIds };
+}
+
+// The row's percentage terms (scalar rows like "STA Cost 25" have none).
+const percentTerms = (mults) => (rowTermVectors(mults) ?? []).filter(term => term && term.pct);
+
+/**
+ * matchRowHits over every row of one skill node, sharing one `consumed` set.
+ * Returns the results aligned with `rowMults`.
+ *
+ * Rows with two or more terms match first, then single-term rows, each group
+ * in display order. A single-term row carries no ID evidence of its own: its
+ * lowest-ID pick can be the head of a later row's run (#24: Yuanwu's
+ * Lightning Infused Heavy took Thunderweaver's 1303100002, leaving it the
+ * heavy-tagged 1303100011).
+ *
+ * @param {Array<Array<string>>} rowMults - each row's full per-level multiplier strings
+ */
+export function matchNodeRows(rowMults, nodeEntries, fields, identityFields, typeOf) {
+    const consumed = new Set();
+    const isSingleTerm = (mults) => percentTerms(mults).length <= 1;
+    const order = rowMults.map((mults, index) => index)
+        .sort((indexA, indexB) => isSingleTerm(rowMults[indexA]) - isSingleTerm(rowMults[indexB]) || indexA - indexB);
+    const results = [];
+    for (const index of order) results[index] = matchRowHits(rowMults[index], nodeEntries, consumed, fields, identityFields, typeOf);
+    return results;
 }

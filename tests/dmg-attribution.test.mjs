@@ -17,9 +17,9 @@
  *     Resonance Mode picks one. Never both: the client's
  *     `GetAttackTypeDamageBonus` is a switch with a single return, so no hit
  *     ever reads two attack-type buckets.
- *  4. An unreadable attribution FALLS BACK rather than guessing. The 7 rows with
- *     more than one distinct non-echo type keep the behaviour they had; changing
- *     them is a separate correction and must not ride along with this one.
+ *  4. An unreadable attribution FALLS BACK rather than guessing. The one row with
+ *     more than one distinct non-echo type (Denia's) states nothing; the six
+ *     others the log once held were matcher swaps (#24) and now state one type.
  *  5. The kit lane, not just the gear lane. An "Echo Skill DMG Bonus" clause on a
  *     resonator's own node has to reach that resonator's own echo rows —
  *     Qiuyuan's whole node paid him nothing before.
@@ -151,19 +151,14 @@ const rowsOfKey = (resonatorId, key) => {
 // >1 distinct non-echo type. preprocess logs them and applies nothing; stating
 // their set here would start applying two buckets at once, which is a different
 // correction and would arrive disguised as this one.
-// The list is preprocess's own report ("Ambiguous rows … kept mechanical: 7").
+// The list is preprocess's own report ("Ambiguous rows … kept mechanical: 1").
 // It is per ROW, which is not the same as per key: Calcharo's Heavy Attack looks
 // ambiguous if you pool its two rows' hit ids, and neither row is (see 2b).
+// Six more rows were on that report until #24: matchRowHits handed them another
+// row's same-rate instance. Matched to their own instances, each states one type
+// (tests/row-hit-ownership.test.mjs pins the instances).
 {
-    const AMBIGUOUS = [
-        ['Carlotta', 'heavy'],
-        ['Aemeath', 'skill_sync_strike_armament_merge'],
-        ['Aemeath', 'skill_mech_4'],
-        ['Denia', 'heavy_mid_air_heavy_attack_breakdown_form'],
-        ['Yuanwu', 'forte_heavy_thunderweaver_damage'],
-        ['Rover: Havoc', 'forte_heavy_umbra_thwackblade_damage'],
-        ['Rover: Havoc', 'forte_heavy_umbra_lifetaker_damage'],
-    ];
+    const AMBIGUOUS = [['Denia', 'heavy_mid_air_heavy_attack_breakdown_form']];
     let fellBack = 0, found = 0;
     for (const [name, key] of AMBIGUOUS) {
         const resonator = resonatorNamed(name);
@@ -171,8 +166,22 @@ const rowsOfKey = (resonatorId, key) => {
         if (rows.length) found++;
         if (rows.some(row => !row.dmgTypes)) fellBack++;
     }
-    assert(`all 7 ambiguous keys still resolve (found ${found})`, found === AMBIGUOUS.length);
-    assert(`…and every one keeps a row that states nothing (${fellBack}/7)`, fellBack === AMBIGUOUS.length);
+    assert(`the ambiguous key still resolves (found ${found})`, found === AMBIGUOUS.length);
+    assert(`…and keeps a row that states nothing (${fellBack}/1)`, fellBack === AMBIGUOUS.length);
+
+    const FORMERLY_AMBIGUOUS = [
+        ['Carlotta', 'heavy', 'heavy'],
+        ['Aemeath', 'skill_sync_strike_armament_merge', 'skill'],
+        ['Aemeath', 'skill_mech_4', 'basic'],
+        ['Yuanwu', 'forte_heavy_thunderweaver_damage', 'basic'],
+        ['Rover: Havoc', 'forte_heavy_umbra_thwackblade_damage', 'heavy'],
+        ['Rover: Havoc', 'forte_heavy_umbra_lifetaker_damage', 'skill'],
+    ];
+    for (const [name, key, dmgType] of FORMERLY_AMBIGUOUS) {
+        const rows = rowsOfKey(resonatorNamed(name)?.id, key);
+        assert(`${name} ${key}: its own instances state ${dmgType}`,
+            rows.length === 1 && rows[0].dmgTypes?.join(',') === dmgType);
+    }
 }
 
 // ── 3b. A VARIANT row gets its own id (OPEN-ITEMS 2g) ────────────────────────
