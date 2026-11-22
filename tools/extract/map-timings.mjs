@@ -38,6 +38,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveSkillId } from './skill-row-id.mjs';
 import { hitMapHash } from './hit-map-hash.mjs';
+import { dispatchTargetsById, withDispatchTargets } from './damage-dispatch.mjs';
+import { genreCategoryOf } from './skill-genre.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -46,6 +48,14 @@ const timingData = JSON.parse(readFileSync(resolve(DATA_DIR, 'timing-data.json')
 const bulletTimings = JSON.parse(readFileSync(resolve(DATA_DIR, 'bullet-timings.json'), 'utf8'));
 const hitMap = JSON.parse(readFileSync(resolve(DATA_DIR, 'hit-map.json'), 'utf8')).map;
 const dataset = JSON.parse(readFileSync(resolve(DATA_DIR, 'wuwa-data.json'), 'utf8'));
+// The bullet chain's last hop, closed over the damage table's ExecDamage
+// dispatch (damage-dispatch.mjs, #78). Applied here rather than in
+// scan_bullet_timings.py: that output is gitignored and only regenerates from
+// the full Role asset export, and its other readers (chain-extra-hits in
+// preprocess, extract_buff_facts.py) would change numbers this step does not
+// cover. Moving it there is a separate, number-changing step.
+const bulletDamageIds = withDispatchTargets(bulletTimings.bulletDamageIds,
+    dispatchTargetsById(JSON.parse(readFileSync(resolve(DATA_DIR, 'bindata/damage.json'), 'utf8'))));
 
 // Mirrors sim.js TUNE_BREAK_STEP_KEY. Kept as a literal so this extraction tool
 // stays free of engine imports, exactly as cooldowns.js keeps ECHO_KEY.
@@ -117,7 +127,7 @@ const damageIdsByMontage = (() => {
     for (const [bulletId, sources] of Object.entries(bulletTimings.bulletTimings)) {
         for (const source of sources) {
             if (!byMontage.has(source.montage)) byMontage.set(source.montage, new Set());
-            for (const id of bulletTimings.bulletDamageIds[bulletId] ?? []) byMontage.get(source.montage).add(id);
+            for (const id of bulletDamageIds[bulletId] ?? []) byMontage.get(source.montage).add(id);
         }
     }
     return byMontage;
@@ -148,7 +158,7 @@ for (const sources of Object.values(bulletTimings.bulletTimings)) {
 
 // damage id -> the bullets that apply it (reverse of bulletDamageIds).
 const bulletsByDamageId = new Map();
-for (const [bulletId, damageIds] of Object.entries(bulletTimings.bulletDamageIds)) {
+for (const [bulletId, damageIds] of Object.entries(bulletDamageIds)) {
     for (const damageId of damageIds) {
         if (!bulletsByDamageId.has(damageId)) bulletsByDamageId.set(damageId, []);
         bulletsByDamageId.get(damageId).push(bulletId);
@@ -798,6 +808,7 @@ function rowEntry(row, rowId, rawRid, rid, skillKey) {
         sourceResonatorId: rawRid !== rid ? rawRid : undefined,
         sourceSkillId: rowId,
         sourceSkillName: row.skill_name ?? null,
+        sourceSkillGenre: genreCategoryOf(row.genre),
         freezeClass: freezeClassFor(rid, skillKey),
         route: 'skillRow',
         provenance: 'extracted',
@@ -876,7 +887,11 @@ for (const [rid, skillMap] of Object.entries(hitMap)) {
     for (const [skillKey, hitIds] of Object.entries(skillMap)) {
         totalKeys++;
         cov.total++;
-        const entry = bulletChainEntry(hitIds, rid, skillKey) ?? skillRowEntry(hitIds, rid, skillKey);
+        // A curated refusal: the key's damage has no animation of its own, so
+        // every candidate would be a guess (data/timing-overrides.json).
+        const refused = overrides.noOwnAnimation?.[rid]?.[skillKey];
+        const entry = refused ? null
+            : bulletChainEntry(hitIds, rid, skillKey) ?? skillRowEntry(hitIds, rid, skillKey);
         if (entry) {
             out[skillKey] = entry;
             resolvedKeys++;
@@ -993,6 +1008,8 @@ for (const [rid, cov] of Object.entries(coverage).sort((entryA, entryB) => Numbe
     gapLines.push('', `${cov.resolved}/${cov.total} resolved`, '');
     for (const key of cov.unresolved) {
         gapLines.push(`- \`${key}\``);
+        const refusal = overrides.noOwnAnimation?.[rid]?.[key];
+        if (refusal) gapLines.push(`    - refused (timing-overrides.json noOwnAnimation): ${refusal}`);
         for (const damageId of [...new Set(hitMap[rid][key])]) {
             gapLines.push(`    - \`${damageId}\` — ${diagnose(damageId)}`);
         }

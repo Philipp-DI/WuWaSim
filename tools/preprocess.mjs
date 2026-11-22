@@ -738,9 +738,13 @@ async function main() {
                 }
                 const step = autoSkillMap[rid]?.[key];
                 if (!step) { measuredMissing++; continue; }
-                if (!(entry.stepDuration > 0)) continue;
-                step.stepDuration = entry.stepDuration;
-                step.stepDurationRule = entry.stepDurationRule;
+                // A measured 0 s step (the next skill can be queued at once)
+                // lasts until the key's damage has landed (maintainer, #78);
+                // with no landing time either, the per-type estimate stays.
+                const measuredStep = entry.stepDuration > 0 ? entry.stepDuration : entry.resolvesAt;
+                if (!(measuredStep > 0)) continue;
+                step.stepDuration = measuredStep;
+                step.stepDurationRule = entry.stepDuration > 0 ? entry.stepDurationRule : 'resolvesAt';
                 // When this key's damage finishes landing. The engine takes
                 // max(stepDuration, resolvesAt) because a key credits its FULL
                 // kit multiplier every time it appears: advancing only to the

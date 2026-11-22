@@ -163,7 +163,7 @@ Regenerating needs the raw export. `data/actionable-times.json` is **committed**
 
 Keyed on `hit-map.json` (per `autoSkillMap` key, the game's own BinData damage ids). Two routes:
 
-**Bullet chain (primary, 883 keys)** — follows the link the game stores, exact string identity at every hop:
+**Bullet chain (primary, ~~883~~ 1,078 keys at #78)** — follows the link the game stores, exact string identity at every hop:
 
 ```text
 animation notify --子弹数据名 / bulletRowName / BulletIds / 子弹id数组--> bullet id
@@ -172,7 +172,9 @@ bullet row       --伤害ID / 多伤害ID (transitively via 子子弹设置.召�
 
 Bullet ids are **not** damage ids (they coincide often enough that a naive scan looks complete). Carrier bullets deal nothing and spawn the one that does, so damage ids are the transitive closure over child configs. `AnimSequence` carries notifies exactly like `AnimMontage` — detect by export class, never by an `AM_*` filename. Non-combat modes (`Rogue`/`Rouge`/photo/event) are excluded; they reuse bullet ids with different tuning.
 
-**DT_SkillInfo row (fallback, 141 keys)** — recovers a row by prefix match. Coarse: 30.6% of its keys share a row with another key, so distinct abilities get one merged number. Its one genuine advantage is as a **disambiguator, never a timing** — when the row names exactly one candidate montage, that candidate wins (114 entries, 26 values corrected).
+**Dispatch is the chain's last hop (#78).** A damage row whose `Condition` runs `(ExecDamage <id>)` applies that id instead of itself, from the same bullet (`BaseDamageComponent.ExecuteBulletDamage` → `ExpressionTreeModel.ExecDamage`, which re-enters with the same `BulletEntityId`). 562 rows dispatch, usually by an attacker tag (a chain node, a form). `tools/extract/damage-dispatch.mjs` closes each bullet's damage ids over these edges, in `map-timings.mjs` only (the gitignored scanner output also feeds chain-extra-hits and buff-facts, a separate number change). Without the hop Qiuyuan's Liberation (bullet `1411300001` → `14112300010` → `1411230001`) had no animation and the skill-row prefix matched his hold-Skill landing row by coincidence. A key whose damage is a proc riding many animations is refused rather than timed off one of them (`timing-overrides.json` `noOwnAnimation`; Thunder Bane, 19 montages). A measured 0 s step (next skill queueable at once) lasts until the key's damage has landed (`stepDurationRule: 'resolvesAt'` in `wuwa-data.json`, maintainer 2026-11-22).
+
+**DT_SkillInfo row (fallback, ~~141~~ 56 keys at #78)** — recovers a row by prefix match. Coarse: 30.6% of its keys share a row with another key, so distinct abilities get one merged number. Its one genuine advantage is as a **disambiguator, never a timing** — when the row names exactly one candidate montage, that candidate wins (114 entries, 26 values corrected).
 
 **Choosing between candidates.** One damage id is often fired by several animations, and taking the earliest was wrong in all three situations behind that: sequential phases (an `X_Start` with no cancel window and no skill end can't be where the action completes — its length is *added* to the chosen `X_End`), mutually-exclusive state variants (ground/air, `_LimitDodge`, `_8M`), and one damage id genuinely shared by different actions. Every multi-candidate key keeps its full `variants` array (215 keys).
 

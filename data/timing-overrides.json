@@ -1,5 +1,5 @@
 {
-  "_doc": "Curated, hand-editable timing decisions applied by tools/extract/map-timings.mjs. Hand-edit this file; never edit data/actionable-times.json (generated). Two independent sections. `pinnedMontage` forces which candidate animation a skillMap key resolves to, for cases where several animations legitimately fire the same damage id and no automatic signal separates them — the value must be an exact montage path from data/bullet-timings.json, and a path that matches no candidate is reported as an error rather than ignored. `needsStateModel` marks keys whose correct timing depends on a character state the sim does not model yet; the extracted value is kept as provisional and the alternatives are preserved in the entry's `variants` array, so the state model can select between them later without re-deriving anything.",
+  "_doc": "Curated, hand-editable timing decisions applied by tools/extract/map-timings.mjs. Hand-edit this file; never edit data/actionable-times.json (generated). Three independent sections. `pinnedMontage` forces which candidate animation a skillMap key resolves to, for cases where several animations legitimately fire the same damage id and no automatic signal separates them — the value must be an exact montage path from data/bullet-timings.json, and a path that matches no candidate is reported as an error rather than ignored. `needsStateModel` marks keys whose correct timing depends on a character state the sim does not model yet; the extracted value is kept as provisional and the alternatives are preserved in the entry's `variants` array, so the state model can select between them later without re-deriving anything. `noOwnAnimation` refuses a key outright: its damage is a proc that rides other animations (the game fires it from many unrelated montages), so no candidate describes the key and any pick would be a guess. A refused key is left out of actionable-times.json, falls back to the per-type estimate, and is listed with this reason in docs/reports/timing-gaps-report.md.",
   "_decidedBy": "maintainer walkthrough, 2026-07-29 — see docs/TIMING_MODEL.md 'Choosing between candidate animations'",
   "pinnedMontage": {
     "1105": {
@@ -60,6 +60,11 @@
       "forte_heavy_1": "Beyond Imagination / Imagination gauge — _End_02_LV1 (0.500s, 1.9s cancel window) is the chaining/relaunch authoring, _End_LV1 (0.833s, 0.224s window) the grounded termination",
       "forte_heavy_2": "Beyond Imagination / Imagination gauge — see forte_heavy_1",
       "forte_heavy_3": "Beyond Imagination / Imagination gauge — see forte_heavy_1"
+    }
+  },
+  "noOwnAnimation": {
+    "1309": {
+      "forte_heavy_thunder_bane": "Thunder Bane triggers 'each time [Thrum of All Sounds] hits' (kit text). Its damage 13091110500 is the untagged branch of dispatcher 1309111050 (bullet 【伤害】雷主-强化E派生落雷), a child bullet summoned by 37 parent bullets across 19 Thrum montages on 16 DT_SkillInfo rows (bullet-timings.json bulletChildren). The skillRow prefix match (1309111 短按强化E, AM_Skill02_Ground, 2.0333s) fires none of it, so neither route has an animation of its own to time (#78)."
     }
   }
 }

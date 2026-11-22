@@ -181,10 +181,13 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     // THE ORDERING. Her Liberation freezes gameTime, so its own gameEnd equals
     // its gameStart — the one shape where a time-only test lets a cast credit
     // the stack it inflicted itself. It read 4 before the index rule; 3 after.
+    // Compared to 1e-9 s: gameEnd is endTime minus the running freeze sum, so a
+    // fully frozen step can land one float ulp off its gameStart (#78 gave her
+    // Liberation its measured 3.2577 s, which does).
     const liberationAt = rotation.indexOf('liberation_hellfire_absolution');
     assert('her Liberation is in the rotation and freezes the clock',
         liberationAt > 0
-        && out.steps[liberationAt].gameEndTime === out.steps[liberationAt].gameStartTime);
+        && Math.abs(out.steps[liberationAt].gameEndTime - out.steps[liberationAt].gameStartTime) < 1e-9);
     const beforeLiberation = levels[liberationAt - 1];
     assert('the Liberation does not credit the stack it inflicts itself',
         levels[liberationAt] <= Math.max(beforeLiberation, levels[liberationAt - 1]));

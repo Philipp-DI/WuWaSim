@@ -54,6 +54,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveSkillId } from './skill-row-id.mjs';
+import { GENRE_CATEGORY, genreCategoryOf } from './skill-genre.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -73,28 +74,8 @@ const actionableTimes = load('actionable-times.json').actionableTimes;
 const dataset = load('wuwa-data.json');
 const gaugeIncome = load('gauge-income.json').resonators;
 
-/**
- * DT_SkillInfo's own SkillGenre enum, decoded from the row names it labels
- * (0 基础普攻 basic, 3 大招 ultimate, 4 QTE, 13 延奏技能 outro, 14 破弱 Tune Break).
- *
- * NOT the damage-type tag skill.damage[*].type uses, which is
- * {0 basic, 1 heavy, 2 liberation, 3 intro, 4 skill, 5 echo}. The two agree on
- * 0 and 1 and diverge from 2 on, so reading one as the other silently swaps
- * skill and liberation.
- */
-const GENRE_CATEGORY = {
-    0: 'basic', 1: 'heavy', 2: 'skill', 3: 'liberation', 4: 'intro',
-    5: 'dodgeCounter', 6: 'dodge', 7: 'perfectDodge', 8: 'passive',
-    9: 'transform', 10: 'sprint', 11: 'airDodge', 12: 'stance',
-    13: 'outro', 14: 'tuneBreak',
-};
 /** The genre buckets whose mapping onto a mechanical skillType is clean enough to force. */
 const SINGLETON_GENRES = { intro: 'intro', liberation: 'liberation' };
-
-function genreCategoryOf(genre) {
-    const ordinal = String(genre ?? '').match(/(\d+)$/);
-    return ordinal ? GENRE_CATEGORY[Number(ordinal[1])] ?? null : null;
-}
 
 /** "/Game/.../FemaleM/Qianxia/CommonAnim/AM_Burst01.AM_Burst01" and
  *  "FemaleM/Qianxia/CommonAnim/AM_Burst01.uasset" name the same animation. */
