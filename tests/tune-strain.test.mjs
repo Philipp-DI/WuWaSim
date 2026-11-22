@@ -246,7 +246,7 @@ const member = (id, chain = 0, mode = null, rotation = []) =>
 // ── Team: cap, stacks and payout all reported ─────────────────────────────
 {
     const ids = [DENIA, LUUK, LYNAE];
-    const build = (withBreak, chain) => {
+    const build = (withBreak, chain, passCount = 1) => {
         let team = createTeam();
         const builds = new Map();
         ids.forEach((id, index) => {
@@ -261,10 +261,11 @@ const member = (id, chain = 0, mode = null, rotation = []) =>
             team = setTeamSlot(team, index, memberBuild.id);
         });
         return simulateTeamRotation({ team, resolveBuild: (id) => builds.get(id) ?? null,
-            dataset: d, target: { level: 90, atkLv: 90, resistances: {} }, passCount: 1 });
+            dataset: d, target: { level: 90, atkLv: 90, resistances: {} }, passCount });
     };
     const withoutBreak = build(false, 6);
     const withBreak = build(true, 6);
+    const threePasses = { withoutBreak: build(false, 6, 3), withBreak: build(true, 6, 3) };
 
     assert('the team reports the cap its responders create', withBreak.tuneStrain.cap === 3);
     assert('...and the stacks one Tune Break lands at S6', withBreak.tuneStrain.stacks === 2);
@@ -280,6 +281,27 @@ const member = (id, chain = 0, mode = null, rotation = []) =>
     assert('...and Luuk gains most, carrying the flat branch too',
         withBreak.tuneStrain.members.find(entry => entry.resonatorId === LUUK).amplify
         > withBreak.tuneStrain.members.find(entry => entry.resonatorId === DENIA).amplify);
+
+    // Intro and Outro are hits like any other: they carry the TEAM's amplify
+    // (roadmap step 9, #107). Measured in #44 on this fixture at S6, 3 passes:
+    // Luuk's Intro 692 → 1019 (+47 %), his Outro 2482.5 → 3833 (+54 %). The
+    // Intro rises less than 0.544 because it shares the amplify bucket with
+    // the amplify it already had.
+    const luukAmplify = threePasses.withBreak.tuneStrain.members
+        .find(entry => entry.resonatorId === LUUK).amplify;
+    assert(`Luuk's team amplify at S6 is 0.544 (got ${luukAmplify})`, Math.abs(luukAmplify - 0.544) < 1e-9);
+    const luukSegments = (result, kind) =>
+        result.segments.filter(segment => segment.resonatorId === LUUK && segment.kind === kind);
+    for (const [kind, expectedRise] of [['intro', 1019 / 692], ['outro', 3833 / 2482.5]]) {
+        const before = luukSegments(threePasses.withoutBreak, kind);
+        const after = luukSegments(threePasses.withBreak, kind);
+        assert(`Luuk casts his ${kind} in every pass (${after.length})`, after.length === 3 && before.length === 3);
+        assert(`Luuk's ${kind} takes the team's value, not a solo re-derivation`,
+            after.every(segment => segment.simResult && segment.simResult.tuneStrain === null));
+        const rises = after.map((segment, index) => segment.damage / before[index].damage);
+        assert(`Luuk's ${kind} rises ${((expectedRise - 1) * 100).toFixed(0)} % ± 1 % (got ${rises.map(rise => rise.toFixed(4))})`,
+            rises.every(rise => Math.abs(rise / expectedRise - 1) < 0.01));
+    }
 }
 
 console.log(`\ntune-strain: ${passed} passed, ${failed} failed`);

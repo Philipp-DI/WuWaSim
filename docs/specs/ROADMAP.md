@@ -270,8 +270,10 @@ Why this order:
 - **Depends on:** [Step 6: Segment seam](#step-6-segment-seam).
 - **Closes:** nothing.
 - **Proof:** number change. Named example: Luuk Herssen's Outro +54 % at S6.
-  Team-DPS size unmeasured.
+  ~~Team-DPS size unmeasured.~~ Team DPS +0.87 % on the Denia / Luuk Herssen /
+  Lynae S6 fixture with one Tune Break; no meta team moves.
 - **Decided in:** [Verify: do the four team segment kinds get different team inputs?](https://github.com/Philipp-DI/WuWaSim/issues/44), [Decide the segment seam: read-only context, or continuation in and out](https://github.com/Philipp-DI/WuWaSim/issues/50).
+- **Status:** done 2026-11-22 ([history](../history/2026-11-22-step-9-intro-outro-tune-strain.md)).
 
 ### Step 10: Intro and Outro get the teammates' DEF target
 

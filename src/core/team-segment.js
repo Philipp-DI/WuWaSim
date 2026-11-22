@@ -11,8 +11,9 @@
 //
 // Which inputs and which carry a kind reads is stated in the two tables below.
 // They reproduce today's behaviour, gaps included, on purpose: Intro and Outro
-// miss Tune Strain, the teammates' DEF target and the team buffs. Roadmap steps
-// 9, 10 and 16 close those gaps one row at a time, each as its own number change.
+// miss the teammates' DEF target and the team buffs. Roadmap steps 10 and 16
+// close those gaps one row at a time, each as its own number change; step 9
+// (#107) gave both the team's Tune Strain.
 import { simulateRotation } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
 
@@ -39,10 +40,10 @@ export const SEGMENT_REASON = Object.freeze({
 
 /** The team-context fields each segment kind passes to `simulateRotation`. */
 export const TEAM_INPUTS_READ = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'externalBuffWindows'],
+    [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.OFF_FIELD]: ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
-    [SEGMENT_KIND.OUTRO]: ['target', 'externalBuffWindows'],
+    [SEGMENT_KIND.OUTRO]: ['target', 'externalBuffWindows', 'tuneStrainAmplify'],
 });
 
 /** The carry fields each kind reads in, and writes back when it produced a result. */

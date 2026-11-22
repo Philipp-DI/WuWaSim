@@ -753,6 +753,7 @@ function runIntroSegment(sim, turn) {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
         target: sim.target, amplifyContext: turn.amplifyContext,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
+        tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
     sim.memberCarry[memberIndex] = carry;
     const introTime = introResult?.totals.time ?? OUTRO_CAST_TIME;
@@ -896,11 +897,7 @@ function runRotationSegment(sim, turn) {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
         target: memberTarget, amplifyContext: turn.amplifyContext, enemyStatuses, teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
-        // The Tune Strain chain is a TEAM fact — the stack cap is the sum of the
-        // responders present and the Boost points are pooled — so it is resolved
-        // once for the roster and handed to each member, never re-derived from
-        // one build in isolation.
-        tuneStrainAmplify: sim.tuneStrain.perMember.get(build.resonatorId)?.amplify ?? 0,
+        tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
@@ -1169,7 +1166,7 @@ function simulateOffFieldActions(sim, offMemberIndex, contrib, memberTarget, rot
                 enemyStatuses: sim.memberInflicts[offMemberIndex],
                 teamBuffs: sim.externalTeamBuffs(offMemberIndex),
                 externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, windowStart),
-                tuneStrainAmplify: sim.tuneStrain.perMember.get(build.resonatorId)?.amplify ?? 0,
+                tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
             }, sim.memberCarry[offMemberIndex]);
         damage += result.totals.skillDamage;
 
@@ -1232,6 +1229,7 @@ function recordOutroSwap(sim, turn) {
             dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
             target: sim.target,
             externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
+            tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
         }, sim.memberCarry[memberIndex]);
         const outroDmg = outroResult?.totals.skillDamage ?? 0;
         const offsetOutroSteps = (outroResult?.steps ?? []).map(step => ({
@@ -1272,6 +1270,16 @@ function recordOutroSwap(sim, turn) {
 
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
+
+/**
+ * This member's Tune Strain amplify, for every segment it plays. The chain is a
+ * TEAM fact — the stack cap is the sum of the responders present and the Boost
+ * points are pooled — so it is resolved once for the roster and handed to each
+ * member, never re-derived from one build in isolation.
+ */
+function teamTuneStrainAmplify(sim, resonatorId) {
+    return sim.tuneStrain.perMember.get(resonatorId)?.amplify ?? 0;
+}
 
 /**
  * Team-TIME, stack-aware buff windows per member (2026-07-14) — the data the

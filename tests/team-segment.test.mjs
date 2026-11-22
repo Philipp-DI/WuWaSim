@@ -6,9 +6,9 @@
  *
  * Pins three things:
  *   1. What each segment kind reads. The tables reproduce today's gaps on
- *      purpose (Intro and Outro get no Tune Strain, no teammates' DEF target,
- *      no team buffs); steps 9, 10 and 16 change one row each, as recorded
- *      number changes, and must update this test when they do.
+ *      purpose (Intro and Outro get no teammates' DEF target, no team buffs);
+ *      steps 10 and 16 change one row each, as recorded number changes, and
+ *      must update this test when they do. Step 9 (#107) gave both Tune Strain.
  *   2. A segment that produces nothing says why, and leaves the carry alone.
  *   3. The carry: read on the segment clock, returned on the team clock.
  * And the status-damage split: team-sim prices a segment by
@@ -40,10 +40,10 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 {
     assert('the rotation reads every team input', same(TEAM_INPUTS_READ.rotation,
         ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('the Intro misses Tune Strain, statuses and team buffs (steps 9, 16)',
-        same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'externalBuffWindows']));
-    assert('the Outro misses those and the outro amplify too (steps 9, 16)',
-        same(TEAM_INPUTS_READ.outro, ['target', 'externalBuffWindows']));
+    assert('the Intro reads Tune Strain, misses statuses and team buffs (step 16)',
+        same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'externalBuffWindows', 'tuneStrainAmplify']));
+    assert('the Outro reads Tune Strain, misses those and the outro amplify too (step 16)',
+        same(TEAM_INPUTS_READ.outro, ['target', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('off-field reads all but the incoming amplify',
         same(TEAM_INPUTS_READ.offField, ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('carry: rotation reads and writes all three', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks'])
@@ -58,11 +58,22 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     const carlotta = buildOf(1107);
     const plain = runSegment(SEGMENT_KIND.OUTRO, { build: carlotta }, context(), emptyCarry());
     const withAmplify = runSegment(SEGMENT_KIND.OUTRO, { build: carlotta },
-        context({ tuneStrainAmplify: 5, amplifyContext: [{ scope: { type: 'element', elementId: null }, value: 5 }] }),
+        context({ amplifyContext: [{ scope: { type: 'element', elementId: null }, value: 5 }] }),
         emptyCarry());
     assert(`Carlotta's Outro deals damage (${plain.result?.totals.skillDamage})`, plain.result?.totals.skillDamage > 0);
     assert('an unread input does not reach the Outro',
         withAmplify.result?.totals.skillDamage === plain.result?.totals.skillDamage);
+    // A read input does: the team's Tune Strain amplify enters the Outro's
+    // All-DMG amplify bucket, which holds nothing else on the Outro.
+    const withTuneStrain = runSegment(SEGMENT_KIND.OUTRO, { build: carlotta },
+        context({ tuneStrainAmplify: 0.5 }), emptyCarry());
+    const outroRise = withTuneStrain.result?.totals.skillDamage / plain.result?.totals.skillDamage;
+    assert(`the team's Tune Strain reaches the Outro (×${outroRise})`, Math.abs(outroRise - 1.5) < 1e-9);
+    const introPlain = runSegment(SEGMENT_KIND.INTRO, { build: carlotta }, context(), emptyCarry());
+    const introWithTuneStrain = runSegment(SEGMENT_KIND.INTRO, { build: carlotta },
+        context({ tuneStrainAmplify: 0.5 }), emptyCarry());
+    assert("the team's Tune Strain reaches the Intro",
+        introWithTuneStrain.result?.totals.skillDamage > introPlain.result?.totals.skillDamage);
 }
 
 // ── 2. Reason codes ──────────────────────────────────────────────────────────
