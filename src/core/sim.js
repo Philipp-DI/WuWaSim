@@ -549,7 +549,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const skillMap = effectiveSkillMap(dataset, build?.resonatorId) ?? {};
 
     const steps = [];
-    let cumulative = 0;
     let cursor = 0;
     let totalCrit = 0;
     let totalNonCrit = 0;
@@ -689,7 +688,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 resonator, level: build.level ?? 90, target });
             const node = resonator?.tuneBreak ?? {};
             const stepDuration = tuneBreakStepTimeOf(resonator);
-            cumulative += damage;
             totalNonCrit += damage;
             totalCrit += damage;      // it cannot crit — both branches are the one value
             totalHits += 1;
@@ -705,7 +703,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 freezeTime: stepTimes.freeze[i],
                 timingSource: node.timingSource ?? 'estimated',
                 stepDamage: damage, stepCrit: damage, stepNonCrit: damage, hitCount: 1,
-                cumulativeDamage: cumulative,
                 // The animation is uninterruptible and un-swappable for its whole
                 // length: interrupt level 11 (a Basic is 2), a general-invincibility
                 // tag, and a `cannotSwitch` window — all measured.
@@ -759,7 +756,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                     skillType: 'echo', stepDuration, startTime: cursor, endTime: cursor + stepDuration,
                     freezeTime: 0, timingSource: 'estimated',
                     stepDamage: 0, stepCrit: 0, stepNonCrit: 0, hitCount: 0,
-                    cumulativeDamage: cumulative, resolved: null, missing: !slot0, states: stepStates,
+                    resolved: null, missing: !slot0, states: stepStates,
                 });
                 // No echo equipped / no active skill → no cast, no energy.
                 // (Equipped echoes DO generate energy — see the resolved
@@ -770,7 +767,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             }
 
             const stepDamage = resolved.totalExpected ?? 0;
-            cumulative += stepDamage;
             totalCrit += resolved.totalCrit ?? 0;
             totalNonCrit += resolved.totalNonCrit ?? 0;
             totalHits += resolved.hits.length ?? 0;
@@ -785,7 +781,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 stepCrit: resolved.totalCrit ?? 0,
                 stepNonCrit: resolved.totalNonCrit ?? 0,
                 hitCount: resolved.hits.length ?? 0,
-                cumulativeDamage: cumulative,
                 echoDesc: fillEchoDesc(echoDef?.activeSkill),
                 resolved, missing: false, states: stepStates,
             });
@@ -817,7 +812,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 stepDuration: 0, startTime: cursor, endTime: cursor,
                 freezeTime: 0, timingSource: 'estimated',
                 stepDamage: 0, stepCrit: 0, stepNonCrit: 0, hitCount: 0,
-                cumulativeDamage: cumulative,
                 resolved: null, missing: true, states: stepStates,
             });
             energyTrace.push({ stepIndex: i, energyBefore: energyCursor, energyAfter: energyCursor, liberationCastable: null, rawGen: 0, rawConcertoGen: 0, isLiberation: false });
@@ -861,7 +855,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         const finalHeal   = effectiveSupport ? effectiveSupport.filter(row => row.rowType === 'heal')  .reduce((total, row) => total + row.value, 0) : stepHeal;
         const finalShield = effectiveSupport ? effectiveSupport.filter(row => row.rowType === 'shield').reduce((total, row) => total + row.value, 0) : stepShield;
 
-        cumulative   += stepDamage;
         totalCrit    += stepCrit;
         totalNonCrit += stepNonCrit;
         totalHits    += hitCount;
@@ -881,7 +874,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             stepHeal:   finalHeal,
             stepShield: finalShield,
             supportOutput: effectiveSupport,
-            cumulativeDamage: cumulative,
             resolved,
             missing: false,
             states: stepStates,
@@ -980,11 +972,15 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // ATK feeds linearly into the pre-crit damage).
     applyBuffsToSteps(steps, buffWindows);
 
-    // Recompute totals from the (possibly buffed) per-step values.
-    cumulative = 0; totalCrit = 0; totalNonCrit = 0;
+    // Totals and each step's running total come from the FINAL (possibly
+    // buffed) per-step values, so the running total after the last step is
+    // the rotation's skill damage.
+    let cumulative = 0;
+    totalCrit = 0; totalNonCrit = 0;
     let totalHeal = 0, totalShield = 0;
     for (const step of steps) {
         cumulative += step.stepDamage;
+        step.cumulativeDamage = cumulative;
         totalCrit += step.stepCrit;
         totalNonCrit += step.stepNonCrit;
         totalHeal += step.stepHeal ?? 0;

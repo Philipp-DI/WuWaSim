@@ -445,7 +445,7 @@ and lands between steps. Placements are from
 **Before a step** (the step waits on the fix):
 
 - ~~Before [Step 7](#step-7-rotation-breakdown-and-team-clock-stamps): [Build page: rotation total ignores the enemy panel (hard-coded defaultSimTarget)](https://github.com/Philipp-DI/WuWaSim/issues/61) — UI number change.~~ Done 2026-11-22 (`docs/history/2026-11-22-build-rotation-enemy-target.md`).
-- Before [Step 7](#step-7-rotation-breakdown-and-team-clock-stamps): [Build page: "Running total" ignores conditional windows (stale cumulativeDamage)](https://github.com/Philipp-DI/WuWaSim/issues/87) — UI number change.
+- ~~Before [Step 7](#step-7-rotation-breakdown-and-team-clock-stamps): [Build page: "Running total" ignores conditional windows (stale cumulativeDamage)](https://github.com/Philipp-DI/WuWaSim/issues/87) — UI number change.~~ Done 2026-11-22 (`docs/history/2026-11-22-running-total.md`).
 - Before [Step 8](#step-8-one-enemy-timeline): [Status-apply rules: Ciaccona over-applies Green Tonic, Luuk Herssen misses Aureole](https://github.com/Philipp-DI/WuWaSim/issues/35) — number change.
 - Before [Step 11](#step-11-attacker-hit-stop-extractor): [Qiuyuan's Liberation timing is joined to a Resonance Skill row (hypothesis)](https://github.com/Philipp-DI/WuWaSim/issues/78) — verify first; number change.
 - Before [Step 12](#step-12-per-hit-resolver-every-hit-at-step-start): [Kumokiri's team grant has no recipient gate (non-inflicting teammates +~10 %)](https://github.com/Philipp-DI/WuWaSim/issues/93) — number change (rule: refused, never widened).
