@@ -28,9 +28,9 @@ import { echoUpgradeRanking, liveSubstatValues } from '../src/core/live-weights.
 import { abilityAverages } from '../src/ui/components/build-editor/strips.js';
 import { makeDmgTarget, damageFamily, TYPE_LABEL, STEP_TYPE } from '../src/ui/components/build-editor/shared.js';
 import { renderStats } from '../src/ui/components/build-editor/stats-panel.js';
-import { renderStackStepper } from '../src/ui/components/build-editor/rotation.js';
+import { renderRotation, renderStackStepper } from '../src/ui/components/build-editor/rotation.js';
 import { missingForLivePanel } from '../src/ui/components/build-editor/stat-priority.js';
-import { setApi } from '../src/ui/components/build-editor/state.js';
+import { api, setApi } from '../src/ui/components/build-editor/state.js';
 import { setWeapon } from '../src/core/build.js';
 import { PROP } from '../src/core/stats.js';
 const { formatTipDesc, groupPaletteEntries, computeFixTarget, applyFix, dominantSonataId, statPriorityPanelHtml, applySuggestion, isEmptyBuild, defaultFreshBuild } = __test__;
@@ -573,6 +573,29 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         assert('Iuno\'s two Forte node types sum into one slice, losing nothing',
             Math.abs((byFamily.get('forte') ?? 0) - raw) < 1e-6 && raw > 0);
     }
+}
+
+// ── #61: the ROTATION card measures against the enemy panel ─────────────────
+// CLAUDE.md, "Every surface measures against ONE enemy": the rotation total
+// must move with api.dmgTarget like the ability cards do. Pins are Hiyuki's
+// fresh build-page build (defaultFreshBuild), measured on 2026-11-22 by a
+// direct core simulateRotation against core/target.js makeTarget.
+{
+    const meta = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-meta.json'), 'utf8'));
+    const hiyuki = resoOf(1108);
+    const build = defaultFreshBuild(createBuild(hiyuki), hiyuki, d, meta, referenceRotations);
+    const rotationTotal = (dmgTarget) => {
+        setApi({ dataset: d, build, sonataOverride: null, dmgTarget });
+        renderRotation();
+        return api.lastSim.totals.damage;
+    };
+    const near = (actual, expected) => Math.abs(actual - expected) <= expected * 1e-6;
+    const defaultTotal = rotationTotal({ level: 90, res: 0.1 });
+    const harderTotal = rotationTotal({ level: 100, res: 0.2 });
+    assert(`Hiyuki rotation total at the panel defaults is unchanged (801,740; got ${defaultTotal})`,
+        near(defaultTotal, 801740.327110675));
+    assert(`Hiyuki rotation total follows the enemy panel to Lv 100 / 20% RES (708,517; got ${harderTotal})`,
+        near(harderTotal, 708517.0765133897));
 }
 
 

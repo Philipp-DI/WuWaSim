@@ -2,11 +2,10 @@
 // Split from the monolithic build-editor-v2.js (Simplification Plan S4.2).
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, TUNE_BREAK_CAST_TIME, resolveStepDuration, simulateRotation } from "../../../core/sim.js";
 import { effectiveSkillMap } from "../../../core/skill-map.js";
-import { ELEM, GOLD, TYPE_LABEL, damageFamily, echoActiveSkillDesc, echoDefOf, formatNumber, fmtDps, fmtTime, referenceRotationFor, resonatorOf, simBuild, skillDescFor, stepTypeInfo, titleCase } from "./shared.js";
+import { ELEM, GOLD, TYPE_LABEL, damageFamily, echoActiveSkillDesc, echoDefOf, formatNumber, fmtDps, fmtTime, makeDmgTarget, referenceRotationFor, resonatorOf, simBuild, skillDescFor, stepTypeInfo, titleCase } from "./shared.js";
 import { analyzeRotation, parseStage } from "../../../core/rotation-graph.js";
 import { api } from "./state.js";
 import { appendRotationStep, moveRotationStep } from "../../../core/build.js";
-import { defaultSimTarget } from "./bind.js";
 import { esc } from "../../dom.js";
 import { extractSkillSection, formatTimingFacts } from "../../tip-format.js";
 import { fmtPctTrim, renderTrackBoard, stackBandsFromSamples } from "../buff-bar.js";
@@ -1003,7 +1002,7 @@ export function renderRotation() {
   const sim = simulateRotation({
     build: simBuild(), // reflect the sonata quick-switch preview
     dataset: api.dataset,
-    target: defaultSimTarget(api.build),
+    target: makeDmgTarget(api.build, api.dmgTarget),
   });
   api.lastSim = sim;
   // Grant-aware analysis: warnings for genuinely un-gated steps, chips naming

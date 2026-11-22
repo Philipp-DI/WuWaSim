@@ -530,17 +530,6 @@ export function bind() {
   });
 }
 
-// Same fixed target the classic editor's "Optimize echoes" button uses
-// (Phase 5/6 scope: lv90 enemy, flat 10% RES) — kept identical so results
-// are comparable between the classic and v2 pages.
-export function defaultSimTarget(build) {
-  return {
-    level: 90,
-    atkLv: build.level ?? 90,
-    resistances: { 0: 0, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.1, 5: 0.1, 6: 0.1 },
-  };
-}
-
 // Opens the v2 echo picker (docs/design_handoff_wuwa_sim/echo picker). Maps the
 // dataset's echoes into the picker's presentation-only item shape and keeps the
 // existing selection contract (fresh echo at lv25, first sonata, empty stats).

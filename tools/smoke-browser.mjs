@@ -9,7 +9,8 @@
  * Serves the repo root on a free local port, opens the build page of a fresh
  * build (`#new/<id>`), then the team page through the build page's own
  * "OPEN IN TEAM SIM" button. Fails on any console error, uncaught page error,
- * failed request, or a page that renders without its numbers. Screenshots go
+ * failed request, a page that renders without its numbers, or a ROTATION DMG
+ * total that does not move when the enemy panel changes. Screenshots go
  * to the OS temp directory (path printed at the end).
  *
  * Needs the Playwright Chromium build once: `npx playwright install chromium`.
@@ -67,6 +68,26 @@ async function topStripCells(page) {
     ])));
 }
 
+// The ROTATION card's total, as shown (e.g. "801.7K").
+async function rotationTotal(page) {
+    const label = page.getByText('ROTATION DMG', { exact: true }).first();
+    return (await label.locator('xpath=following-sibling::span[1]').textContent())?.trim() ?? '';
+}
+
+// CLAUDE.md, "Every surface measures against ONE enemy": a harder enemy on the
+// panel must lower the rotation total, not only the ability cards.
+async function checkEnemyPanelMovesRotation(page) {
+    const before = await rotationTotal(page);
+    await page.locator('[data-act="dmg-enemy-level"]').fill('100');
+    await page.locator('[data-act="dmg-enemy-level"]').dispatchEvent('change');
+    await page.locator('[data-act="dmg-enemy-res"]').fill('0.2');
+    await page.locator('[data-act="dmg-enemy-res"]').dispatchEvent('change');
+    const after = await rotationTotal(page);
+    if (!/\d/.test(before)) fail(`build page: ROTATION DMG shows "${before}"`);
+    else if (after === before) fail(`build page: ROTATION DMG stayed at ${before} after the enemy panel changed to Lv 100 / 20% RES`);
+    return { before, after };
+}
+
 async function checkBuildPage(page, baseUrl) {
     await page.goto(`${baseUrl}/#new/${RESONATOR_ID}`);
     await page.getByText('ABILITY DAMAGE OVERVIEW').first().waitFor({ timeout: TIMEOUT_MS });
@@ -78,7 +99,8 @@ async function checkBuildPage(page, baseUrl) {
     const abilityRows = await page.locator('[data-act="toggle-dmg-row"]').count();
     if (abilityRows === 0) fail('build page: the Ability Damage Overview has no damage rows');
     await page.screenshot({ path: join(SHOT_DIR, 'build-page.png'), fullPage: true });
-    return { cells, abilityRows };
+    const rotation = await checkEnemyPanelMovesRotation(page);
+    return { cells, abilityRows, rotation };
 }
 
 async function checkTeamPage(page) {
@@ -104,6 +126,7 @@ async function main() {
         watchForErrors(page);
         const build = await checkBuildPage(page, baseUrl);
         console.log(`build page: ${build.abilityRows} ability rows; strip ${JSON.stringify(build.cells)}`);
+        console.log(`build page: ROTATION DMG ${build.rotation.before} -> ${build.rotation.after} at enemy Lv 100 / 20% RES`);
         const team = await checkTeamPage(page);
         console.log(`team page: ${team.chip}`);
     } catch (error) {
