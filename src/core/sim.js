@@ -465,6 +465,66 @@ function computeStepTimes(rotation, skillMap, dataset, timingMode = 'toa', liber
     return { start, end, gameStart, gameEnd, freeze };
 }
 
+// Liberation cost comes from the legacy RoleInfo-sourced baseStats table —
+// `null` when unknown for this resonator (a data gap), never fabricated.
+function liberationCostOf(resonatorId, dataset) {
+    return dataset?.baseStats?.[String(resonatorId)]?.energyMax ?? null;
+}
+
+/**
+ * The inputs every walk over one build's rotation shares: the rotation as the
+ * game plays it, its step clock, its state timeline and its gauge levels.
+ *
+ * simulateRotation reads its walk from here, and so does the rotation checker
+ * (rotation-check.js). The two therefore hold the same gauge level at every
+ * step by construction: same chain-resolved definitions, same start levels,
+ * same step times and live states for a gauge that fills on a clock.
+ *
+ * @param {object} args
+ * @param {object} args.build
+ * @param {object} args.dataset
+ * @param {string[]} [args.rotation] — the steps to walk; build.rotation by default
+ * @param {'toa'|'open'} [args.timingMode]
+ * @param {Map<string, number>|null} [args.carryInResources] — gauge levels held already
+ * @param {Map<string, number>|null} [args.carryInResourceTicks] — tick clock run already
+ */
+export function rotationWalkSetup({ build, dataset, rotation: authored = build?.rotation, timingMode, carryInResources, carryInResourceTicks }) {
+    const resonatorId = build?.resonatorId;
+    const chainLevel = build?.chain ?? 0;
+    // A step can name a skill the build's chain level has not created — Lupa's
+    // reference rotation casts her S6-only "Dance With the Wolf: Climax", which
+    // inflated an S0 run of it by 8.13%. Substitute rather than drop: the player
+    // presses the same input and the game decides which move comes out.
+    const { rotation, substitutions: chainLockedSubstitutions } =
+        resolveChainLockedRotation(Array.isArray(authored) ? authored : [], resonatorId, chainLevel);
+    const skillMap = effectiveSkillMap(dataset, resonatorId) ?? {};
+    const resonator = dataset?.resonators?.find(entry => entry.id === resonatorId) ?? null;
+    const liberationCost = liberationCostOf(resonatorId, dataset);
+    const echoStepDuration = resolveEchoStepTime(build, dataset);
+    const stepTimes = computeStepTimes(rotation, skillMap, dataset, timingMode, liberationCost, echoStepDuration, resonator);
+    const stateDefs = stateDefsForResonator(resonatorId);
+    const stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes);
+    // Curated non-energy gauges (Changli's Enflamement, Sigrika's Full Stop).
+    const resourceDefs = resourceDefsForResonator(resonatorId, dataset, chainLevel);
+    // `carryInResources` is what these gauges already held — a member's turn is
+    // simulated as several rotations (team-sim runs the auto-injected Intro as
+    // its own segment) and a gauge does not reset between them.
+    // A gauge can also fill on a CLOCK (Denia's inherent restores Dark Core and
+    // Void Particle every 12s). The walk needs the same two things the state
+    // walk needed — per-step gameTime, and which states are live — plus how far
+    // this member's ticker already ran in earlier segments of the fight.
+    const resourceContext = {
+        stepTimes,
+        activeStates: stateTimeline.activeAt,
+        tickPhases: carryInResourceTicks,
+    };
+    return {
+        rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
+        echoStepDuration, stepTimes, stateDefs, stateTimeline, resourceDefs, resourceContext,
+        resourceLevels: computeResourceTimeline(rotation, resourceDefs, carryInResources, resourceContext),
+    };
+}
+
 /**
  * Walk the build's rotation and produce a step-by-step damage breakdown.
  *
@@ -517,13 +577,12 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const externalTargetContext = gearInputs.targetMods;
     const wResonator = dataset?.resonators?.find(resonator => resonator.id === build?.resonatorId);
 
-    // A step can name a skill the build's chain level has not created — Lupa's
-    // reference rotation casts her S6-only "Dance With the Wolf: Climax", which
-    // inflated an S0 run of it by 8.13%. Substitute rather than drop: the player
-    // presses the same input and the game decides which move comes out.
-    const { rotation, substitutions: chainLockedSubstitutions } =
-        resolveChainLockedRotation(Array.isArray(build?.rotation) ? build.rotation : [],
-            build?.resonatorId, build?.chain ?? 0);
+    // The rotation as the game plays it, its clock, its states and its gauges:
+    // the rotation checker reads the same object (rotation-check.js).
+    const {
+        rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
+        echoStepDuration, stepTimes, stateDefs, stateTimeline, resourceDefs, resourceContext, resourceLevels,
+    } = rotationWalkSetup({ build, dataset, timingMode, carryInResources, carryInResourceTicks });
 
     // ── Tune Strain chain (src/core/tune-break.js) ───────────────────────────
     // A Tune Break on a target carrying Tune Strain - Shifting makes it
@@ -546,7 +605,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // enters the same All-DMG amplify bucket an Outro uses.
         effectiveAmplify.push({ scope: { type: 'element', elementId: null }, value: tuneStrain });
     }
-    const skillMap = effectiveSkillMap(dataset, build?.resonatorId) ?? {};
 
     const steps = [];
     let cursor = 0;
@@ -559,11 +617,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // Purely informational: tracks whether the rotation, as authored, had
     // enough energy for each Liberation cast. Never gates stepDamage — see
     // docs/history/archive/P12-PREREQ-ENERGY-CHECK.md §3b. Starting energy is 0 (documented
-    // cold-start convention). Liberation cost comes from the legacy
-    // RoleInfo-sourced baseStats table (already in the dataset, unrelated to
-    // the nanoka skill pipeline) — `null` when unknown for this resonator
-    // (e.g. a data gap), never fabricated as castable/not-castable.
-    const liberationCost = dataset?.baseStats?.[String(build?.resonatorId)]?.energyMax ?? null;
+    // cold-start convention). `liberationCost` comes from rotationWalkSetup.
     let energyCursor = 0;
     const energyTrace = [];
 
@@ -572,34 +626,13 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // build and team sims. Precompute the state timeline (for stateBound windows)
     // and the unlocked effect pool, then track trigger fires AS WE WALK so each
     // step sees only buffs granted by EARLIER casts (a cast never buffs its own
-    // step — the documented approximation).
-    const resonator = dataset?.resonators?.find(resonator => resonator.id === build?.resonatorId) ?? null;
-    const stateDefs = stateDefsForResonator(build?.resonatorId);
-    const echoStepDuration = resolveEchoStepTime(build, dataset);
-    const stepTimes = computeStepTimes(rotation, skillMap, dataset, timingMode, liberationCost, echoStepDuration, resonator);
-    const stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes);
+    // step — the documented approximation). The state timeline comes from
+    // rotationWalkSetup.
     const unlocked = unlockedEffects(build, resonator);
     // User-supplied stack counts for effects whose count the rotation cannot
     // describe (enemy-status counts, team-composition counters, uncurated
     // gauges). Constant across the rotation, so it is resolved once.
     const manualStacks = manualStacksFrom(build);
-    // Curated non-energy gauges (Changli's Enflamement, Sigrika's Full Stop).
-    // Same timeline rotation-graph.js validates against, so a gauge-scaled buff
-    // and a gauge-gated rotation warning can never disagree about the level.
-    const resourceDefs = resourceDefsForResonator(build?.resonatorId, dataset, build?.chain ?? 0);
-    // `carryInResources` is what these gauges already held — a member's turn is
-    // simulated as several rotations (team-sim runs the auto-injected Intro as
-    // its own segment) and a gauge does not reset between them.
-    // A gauge can also fill on a CLOCK (Denia's inherent restores Dark Core and
-    // Void Particle every 12s). The walk needs the same two things the state
-    // walk above needed — per-step gameTime, and which states are live — plus
-    // how far this member's ticker already ran in earlier segments of the fight.
-    const resourceContext = {
-        stepTimes,
-        activeStates: stateTimeline.activeAt,
-        tickPhases: carryInResourceTicks,
-    };
-    const resourceLevels = computeResourceTimeline(rotation, resourceDefs, carryInResources, resourceContext);
     // What each step SPENDS, for a "for each [X] consumed" multiplier. Separate
     // from the level series because the two answer different questions on the
     // same step — see computeResourceConsumption.
@@ -1070,6 +1103,8 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // timeline already shows the substituted skill's own name, and a caller
         // that wants to say WHY needs the pair.
         chainLockedSubstitutions,
+        // The gauge level entering each step, as the effects above read it.
+        resourceLevels,
         resourceEndLevels: computeResourceEndLevels(rotation, resourceDefs, carryInResources, resourceContext),
         // The tick clock's counterpart: a gauge tick belongs to the FIGHT, so
         // without carrying this every segment re-fires the opening tick.

@@ -41,7 +41,6 @@
  */
 
 import { computeStateTimeline, stateActive } from './rotation-state.js';
-import { computeResourceTimeline } from './rotation-resources.js';
 
 // Mirrors sim.js TUNE_BREAK_STEP_KEY, kept as a literal for the same reason
 // cooldowns.js keeps ECHO_KEY: sim.js is downstream of this module and a
@@ -205,7 +204,8 @@ export function prerequisitesSatisfied(graph, nodeId) {
  * @param {object|null}   [opts.skillMap]     — autoSkillMap[id]
  * @param {object}        [opts.grants]       — stageGrantsForResonator(id)
  * @param {object|null}   [opts.swapInEntry]  — swapInEntryForResonator(id)
- * @param {Array<object>} [opts.resourceDefs] — resourceDefsForResonator(id)
+ * @param {Map<string, number[]>} [opts.resources] — gauge level entering each
+ *        step, from rotationWalkSetup (sim.js) so it is the sim's own walk
  * @param {Array<object>} [opts.stateDefs]    — stateDefsForResonator(id)
  * @returns {{
  *   warnings: Array<{ index, skillKey, gate, note, requires }>,
@@ -217,7 +217,7 @@ export function analyzeRotation(rotation, opts = {}) {
         return { warnings: [], chips: [] };
     }
     const { rules = [], skillMap = null, grants = {}, swapInEntry = null,
-        resourceDefs = [], stateDefs = [] } = opts;
+        resources = new Map(), stateDefs = [] } = opts;
 
     const warnings = [];
     const chips = [];
@@ -261,7 +261,6 @@ export function analyzeRotation(rotation, opts = {}) {
     const initialStates = new Set(
         stateDefs.filter(def => def.initiallyActive === true).map(def => def.name.toLowerCase()),
     );
-    const resources = computeResourceTimeline(rotation, resourceDefs);
 
     // ── Intra-skill stage ordering (P11 + grants) ─────────────────────────────
     const stage = stageOrderingWarnings(rotation, skillMap, {

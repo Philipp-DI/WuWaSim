@@ -33,11 +33,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { createBuild, setChain, setEcho, setWeapon } from '../../src/core/build.js';
-import {
-    rulesForResonator, stageGrantsForResonator, swapInEntryForResonator,
-    resourceDefsForResonator, stateDefsForResonator,
-} from '../../src/core/rotation-rules.js';
-import { analyzeRotation } from '../../src/core/rotation-graph.js';
+import { checkRotation } from '../../src/core/rotation-check.js';
 import { effectiveSkillMap } from '../../src/core/skill-map.js';
 import { PROP, resolveTotalStats } from '../../src/core/stats.js';
 import { isTeamRecipientClause } from '../../src/core/buffs/conditional-buffs.js';
@@ -343,7 +339,7 @@ export function synthesizeReferenceRotation(resonator, dataset) {
     const curated = curatedRotationFor(resonator.id);
     if (curated) {
         const skillMap = effectiveSkillMap(dataset, resonator.id);
-        const warnings = rotationWarnings(curated, resonator.id, skillMap, dataset);
+        const warnings = rotationWarnings(curated, resonator, skillMap, dataset);
         if (warnings.length) {
             throw new Error(`Curated rotation for ${resonator.name} (${resonator.id}) has ${warnings.length} validateRotation warning(s): ` +
                 warnings.map(warning => `${warning.skillKey} [${warning.gate}]`).join(', '));
@@ -365,13 +361,13 @@ export function synthesizeReferenceRotation(resonator, dataset) {
     const basics = keys.filter(k => typeOf(k).startsWith('basic') && damages(k)).sort();
 
     const candidate = [intro, skill, forte, lib, ...basics.slice(0, 3)].filter(Boolean);
-    return pruneToValid(candidate, resonator.id, map, dataset);
+    return pruneToValid(candidate, resonator, map, dataset);
 }
 
 // Grant-aware validation (rotation-rules.js STAGE_GRANTS/SWAP_IN_ENTRY/
-// RESOURCE_DEFS/state timeline) — matches build-editor-v2.js's own
-// analyzeRotation call so the anchor/curation gate and the live UI's
-// rotation warnings agree on what's legal. The OLD grant-blind
+// RESOURCE_DEFS/state timeline) — the same checkRotation the build editor
+// calls, so the anchor/curation gate and the live UI's rotation warnings
+// agree on what's legal. The OLD grant-blind
 // validateRotation() wrapper used here through 2026-07-13 silently
 // mismatched: it only ever ran against the P12 six (none of whose curated
 // rotations rely on a grant), so a real curated entry that DOES rely on one
@@ -379,25 +375,27 @@ export function synthesizeReferenceRotation(resonator, dataset) {
 // STAGE_GRANTS[1211]) threw a false "invalid curation" the moment anything
 // else (the team-context gear search, 2026-07-13) exercised this path for
 // her — a real, if latent, bug this fix closes at the root.
-function rotationWarnings(rotation, resonatorId, skillMap, dataset) {
-    return analyzeRotation(rotation, {
-        rules: rulesForResonator(resonatorId),
-        skillMap,
-        grants: stageGrantsForResonator(resonatorId),
-        swapInEntry: swapInEntryForResonator(resonatorId),
-        resourceDefs: resourceDefsForResonator(resonatorId, dataset),
-        stateDefs: stateDefsForResonator(resonatorId),
-    }).warnings;
+//
+// One reference rotation serves every sequence level the optimizer sims
+// (referenceBuild's 0..6), so it must be legal at each: the warnings of the
+// first level that has any, on that level's own gauge walk.
+function rotationWarnings(rotation, resonator, skillMap, dataset) {
+    for (let sequenceLevel = 0; sequenceLevel <= 6; sequenceLevel++) {
+        const build = setChain(createBuild(resonator), sequenceLevel);
+        const { warnings } = checkRotation({ build, dataset, rotation, skillMap });
+        if (warnings.length) return warnings;
+    }
+    return [];
 }
 
 // Remove the steps that trigger prerequisite / stage-ordering warnings, one at a
 // time (highest index first so earlier indices stay stable), until the rotation
 // validates cleanly. A dropped gated step just yields a simpler-but-valid anchor
 // — acceptable: the anchor must be valid and fixed, not maximal.
-function pruneToValid(rotation, resonatorId, skillMap, dataset) {
+function pruneToValid(rotation, resonator, skillMap, dataset) {
     let rot = rotation.slice();
     for (let guard = 0; guard < rotation.length + 1; guard++) {
-        const warnings = rotationWarnings(rot, resonatorId, skillMap, dataset);
+        const warnings = rotationWarnings(rot, resonator, skillMap, dataset);
         if (warnings.length === 0) return rot;
         const dropIndex = Math.max(...warnings.map(warning => warning.index));
         rot = rot.filter((_, i) => i !== dropIndex);

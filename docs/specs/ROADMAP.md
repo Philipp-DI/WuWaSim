@@ -395,6 +395,7 @@ Why this order:
 - **Depends on:** nothing.
 - **Closes:** nothing.
 - **Proof:** zero-diff.
+- **Status:** done 2026-11-22 ([history](../history/2026-11-22-step-17-shared-gauge-walk.md)).
 - **Decided in:** [Verify: do the rotation validators disagree with the sim?](https://github.com/Philipp-DI/WuWaSim/issues/45), [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84).
 
 ### Step 18: Gauge definitions for all resonators

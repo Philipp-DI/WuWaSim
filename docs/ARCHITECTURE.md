@@ -314,6 +314,7 @@ to team damage** — as it does in-game.
 | `enemy-status.js` | Shared enemy negative-status timeline + who can inflict what |
 | `off-field.js` | Benched-member damage (coordinated/turret/outro-burst), state-gated |
 | `rotation-graph.js` | Sim-time rotation graph; grant-aware validation (`analyzeRotation`) |
+| `rotation-check.js` | The rotation checker every surface calls (`checkRotation`): `analyzeRotation` on the sim's own gauge walk (`sim.js rotationWalkSetup`) |
 | `rotation-rules.js` | Curated per-character tables: prerequisites, states, grants, resources |
 | `rotation-state.js` | Per-step character-state timeline (enter/exit/consume semantics) |
 | `rotation-triggers.js` | Auto-inserted forced follow-up steps |

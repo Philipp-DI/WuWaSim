@@ -181,11 +181,7 @@ import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY } from '../src/core/sim.js';
 import { effectiveSkillMap } from '../src/core/skill-map.js';
 import { computeTuneBreakDamage } from '../src/core/enemy-status.js';
-import { analyzeRotation } from '../src/core/rotation-graph.js';
-import {
-    rulesForResonator, stageGrantsForResonator, swapInEntryForResonator,
-    resourceDefsForResonator, stateDefsForResonator,
-} from '../src/core/rotation-rules.js';
+import { checkRotation } from '../src/core/rotation-check.js';
 import { templateStats, scalingStatFor } from '../tools/optimize/reference-build.js';
 import { rolesOf } from '../tools/optimize/synergy-hints.js';
 import { PROP } from '../src/core/stats.js';
@@ -442,17 +438,11 @@ function autoIntroKey(dataset, resonatorId) {
 
 // Grant-aware validation, same call shape the build editor and the P12 anchor
 // gate use — so a translation that is illegal in the UI is illegal here too.
-function rotationWarnings(dataset, resonatorId, authored) {
-    const introKey = autoIntroKey(dataset, resonatorId);
+function rotationWarnings(dataset, member, authored, options) {
+    const introKey = autoIntroKey(dataset, member.id);
     const rotation = introKey ? [introKey, ...authored] : authored.slice();
-    return analyzeRotation(rotation, {
-        rules: rulesForResonator(resonatorId),
-        skillMap: effectiveSkillMap(dataset, resonatorId),
-        grants: stageGrantsForResonator(resonatorId),
-        swapInEntry: swapInEntryForResonator(resonatorId),
-        resourceDefs: resourceDefsForResonator(resonatorId, dataset),
-        stateDefs: stateDefsForResonator(resonatorId),
-    }).warnings;
+    const build = memberBuild(dataset, member, authored, options);
+    return checkRotation({ build, dataset, rotation }).warnings;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -593,7 +583,7 @@ const fmtRatio = (value) => Number.isFinite(value) ? `${value.toFixed(3)}x` : ' 
 // build editor applies? Warnings are advisory — the sim never reads stage grants
 // — so this reports rather than blocks, but a break here means the translation
 // describes a sequence the UI would flag.
-function sayValidation(say, dataset) {
+function sayValidation(say, dataset, options) {
     say('ROTATION VALIDATION (analyzeRotation — same gate as the build editor)');
     const rotationSets = [
         ['pass 1',        { [CHISA]: CHISA_PASS1,  [DENIA]: DENIA_ROTATION, [AEMEATH]: AEMEATH_ROTATION }],
@@ -601,7 +591,7 @@ function sayValidation(say, dataset) {
     ];
     for (const [label, set] of rotationSets) {
         for (const member of MEMBERS) {
-            const warnings = rotationWarnings(dataset, member.id, set[member.id]);
+            const warnings = rotationWarnings(dataset, member, set[member.id], options);
             say(`  ${label.padEnd(14)} ${member.name.padEnd(8)} ${warnings.length === 0
                 ? 'clean'
                 : warnings.map(warning => `${warning.skillKey} [${warning.gate}]`).join(', ')}`);
@@ -791,7 +781,7 @@ function report(dataset, benchmark, options) {
     const referenceTotals = benchmark.totals;
     const referenceByName = new Map(MEMBERS.map(member => [member.name, member.id]));
 
-    sayValidation(say, dataset);
+    sayValidation(say, dataset, options);
 
     const steady = { [CHISA]: CHISA_STEADY, [DENIA]: DENIA_ROTATION, [AEMEATH]: AEMEATH_ROTATION };
     const runA = runTeam(dataset, steady, 3, options);

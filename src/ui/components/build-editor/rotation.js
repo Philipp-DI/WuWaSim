@@ -3,7 +3,8 @@
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, TUNE_BREAK_CAST_TIME, resolveStepDuration, simulateRotation } from "../../../core/sim.js";
 import { effectiveSkillMap } from "../../../core/skill-map.js";
 import { ELEM, GOLD, TYPE_LABEL, damageFamily, echoActiveSkillDesc, echoDefOf, formatNumber, fmtDps, fmtTime, makeDmgTarget, referenceRotationFor, resonatorOf, simBuild, skillDescFor, stepTypeInfo, titleCase } from "./shared.js";
-import { analyzeRotation, parseStage } from "../../../core/rotation-graph.js";
+import { parseStage } from "../../../core/rotation-graph.js";
+import { checkRotation } from "../../../core/rotation-check.js";
 import { api } from "./state.js";
 import { appendRotationStep, moveRotationStep } from "../../../core/build.js";
 import { esc } from "../../dom.js";
@@ -11,7 +12,7 @@ import { extractSkillSection, formatTimingFacts } from "../../tip-format.js";
 import { fmtPctTrim, renderTrackBoard, stackBandsFromSamples } from "../buff-bar.js";
 import { listRotationPresets } from "../../../data/storage.js";
 import { proposeTriggeredInsert } from "../../../core/rotation-triggers.js";
-import { resourceDefsForResonator, rulesForResonator, stageGrantsForResonator, stateDefsForResonator, swapInEntryForResonator } from "../../../core/rotation-rules.js";
+import { resourceDefsForResonator, stateDefsForResonator } from "../../../core/rotation-rules.js";
 import { underivableStacks } from "../../../core/buffs.js";
 import { NEGATIVE_STATUS_DEFS, statusSpaceForm } from "../../../core/enemy-status.js";
 
@@ -1007,19 +1008,13 @@ export function renderRotation() {
   api.lastSim = sim;
   // Grant-aware analysis: warnings for genuinely un-gated steps, chips naming
   // WHY a satisfied gate is legal (curated grants / states / resources /
-  // swap-in entry — rotation-rules.js).
-  const rid = api.build.resonatorId;
-  const { warnings, chips: grantChips } = analyzeRotation(
-    api.build.rotation ?? [],
-    {
-      rules: rulesForResonator(rid),
-      skillMap,
-      grants: stageGrantsForResonator(rid),
-      swapInEntry: swapInEntryForResonator(rid),
-      resourceDefs: resourceDefsForResonator(rid, api.dataset, api.build.chain ?? 0),
-      stateDefs: stateDefsForResonator(rid),
-    },
-  );
+  // swap-in entry — rotation-rules.js), on the gauge levels the sim above held.
+  const { warnings, chips: grantChips } = checkRotation({
+    build: simBuild(),
+    dataset: api.dataset,
+    rotation: api.build.rotation ?? [],
+    skillMap,
+  });
   api.lastWarnings = warnings;
   const grantChipByIndex = new Map(grantChips.map((chip) => [chip.index, chip]));
 

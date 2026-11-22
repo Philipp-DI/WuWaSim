@@ -48,9 +48,7 @@ import { hideTooltip, bindTooltipHover } from '../tooltip.js';
 import { renderEnergyChart, bindEnergyChartHover } from './energy-chart.js';
 import { DEFAULT_TARGET } from '../../core/target.js';
 import { teamMemberBuildFor } from '../../data/meta-loader.js';
-import { analyzeRotation } from '../../core/rotation-graph.js';
-import { resourceDefsForResonator, rulesForResonator, stageGrantsForResonator,
-    stateDefsForResonator, swapInEntryForResonator } from '../../core/rotation-rules.js';
+import { checkRotation } from '../../core/rotation-check.js';
 
 let api = null;
 
@@ -1003,17 +1001,12 @@ function renderStepBar(step, maxDmg, skillMap, clock, energy = null) {
  * `steps` is the member's rendered step list, so what gets validated is what the
  * sim ran, not a reconstruction of it that could drift from it.
  */
-function firstPassWarnings(resonatorId, steps, skillMap) {
+function firstPassWarnings(build, steps, skillMap) {
     const firstPass = steps.filter(step => (step.pass ?? 0) === 0 && step.segmentKind !== 'outro');
     const sequence = firstPass.map(step => step.skillKey).filter(Boolean);
     if (!sequence.length) return [];
-    return analyzeRotation(sequence, {
-        rules: rulesForResonator(resonatorId),
-        skillMap,
-        grants: stageGrantsForResonator(resonatorId),
-        swapInEntry: swapInEntryForResonator(resonatorId),
-        resourceDefs: resourceDefsForResonator(resonatorId, api.dataset),
-        stateDefs: stateDefsForResonator(resonatorId),
+    return checkRotation({
+        build, dataset: api.dataset, rotation: sequence, skillMap, timingMode: api.timingMode,
     }).warnings;
 }
 
@@ -1242,7 +1235,7 @@ function renderMemberColumn(slot) {
         ${header}
         ${renderStepGroups(slotIndex, allSteps, skillMap, clock, {
         statusDamage: total?.statusDmg ?? 0,
-        warnings: firstPassWarnings(build.resonatorId, allSteps, skillMap),
+        warnings: firstPassWarnings(build, allSteps, skillMap),
         energy: energyContextFor(build.resonatorId),
     })}
         ${totalsRow}

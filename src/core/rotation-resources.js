@@ -7,10 +7,10 @@
  * either as a GATE ("if Changli carries 4 stacks") or as a SCALE ("each stack of
  * Enflamement increases Fusion DMG Bonus by 5%").
  *
- * This module owns the arithmetic for the level itself. It was previously a
- * private copy inside rotation-graph.js used only for rotation legality; the sim
- * now reads the same timeline so a gauge-scaled buff and a gauge-gated warning
- * can never disagree about the level at a given step.
+ * This module owns the arithmetic for the level itself. The sim and the rotation
+ * checker both take their levels from one call, sim.js rotationWalkSetup, so a
+ * gauge-scaled buff and a gauge-gated warning cannot disagree about the level
+ * at a given step.
  *
  * Income arrives two ways. A CAST grant is a constant attached to a skill key.
  * A TICK is a clock: ~~real-time ticks are out of scope, so a kit whose gauge
@@ -109,10 +109,9 @@ function tickFiringsBy(elapsedSeconds, period) {
  * every step of one walk — and because the two questions ("what time is it at
  * step i?" and "what has fired since?") only make sense together.
  *
- * A caller with no timing info (rotation-graph's legality check) gets an inert
- * clock rather than a guessed schedule: the gauge then behaves exactly as it
- * did before ticks existed, which is the honest degradation for a question
- * about legality rather than damage.
+ * A caller with no timing info gets an inert clock rather than a guessed
+ * schedule: the gauge then behaves exactly as it did before ticks existed.
+ * The sim and the rotation checker always pass the clock (rotationWalkSetup).
  */
 function gaugeClock(def, cap, name, context) {
     const stepStarts = context?.stepTimes?.gameStart ?? context?.stepTimes?.start ?? null;

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { analyzeRotation, validateRotation } from '../src/core/rotation-graph.js';
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY } from '../src/core/sim.js';
+import { computeResourceTimeline } from '../src/core/rotation-resources.js';
 import {
     STAGE_GRANTS, SWAP_IN_ENTRY, RESOURCE_DEFS, STATE_DEFS,
     rulesForResonator, stageGrantsForResonator, swapInEntryForResonator,
@@ -29,7 +30,7 @@ const analyze = (rid, rotation) => analyzeRotation(rotation, {
     skillMap: d.autoSkillMap[String(rid)],
     grants: stageGrantsForResonator(rid),
     swapInEntry: swapInEntryForResonator(rid),
-    resourceDefs: resourceDefsForResonator(rid),
+    resources: computeResourceTimeline(rotation, resourceDefsForResonator(rid)),
     stateDefs: stateDefsForResonator(rid),
 });
 
