@@ -1478,22 +1478,14 @@ export function applicationsFromSteps(steps, inflicted, applicatorId, applicator
 }
 
 /**
- * Every negative-status damage instance ONE rotation produces, against its own
- * enemy — the single-member counterpart of team-sim's accrual.
+ * Every negative-status damage instance ONE rotation produces, on an enemy
+ * timeline of its own (a roster of one), plus what the build page reports
+ * about it: gaps and stack lanes. Pricing is `resolveEnemyStatusDamage`'s.
  *
  * Until 2026-08-01 this lane existed only inside `team-sim.js`, so the build
  * page showed none of it: a solo Aemeath's Fusion Burst — the larger half of her
  * output — was simply absent from her own page, and her DPS was understated by
  * however much of her kit routes through a status rather than a hit.
- *
- * The three damage shapes a status can have, all of them resolved here:
- *   1. `damageOnStack` — one instance per application, at the stack count the
- *      application itself reaches (Glacio Chafe).
- *   2. `damageOnTick` / `damageOnMax` — needs the FINISHED timeline, since a
- *      tick has to know how long the status survived and a burst needs the cap
- *      in force (Aero Erosion, Spectro Frazzle, Electro Flare, Fusion Burst).
- *   3. Kit-TRIGGERED afflictions — a cast consuming a mark for one big instance
- *      at that kit's own multiplier (Aemeath's Seraphic Duet).
  *
  * `gaps` carries the statuses that DO deal damage but have no confirmed
  * multiplier yet, so an absent number stays visible instead of reading as zero.
@@ -1524,27 +1516,10 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target }) {
         ...capRaiseWindowsFromSteps(steps, resonatorId, chain),
         ...capRaiseWindowsFromInflicts(applications, [{ resonatorId, chain }], gates),
     ];
-    const timeline = buildEnemyStatusTimeline(applications, capRaises);
-    const endTime = steps[steps.length - 1].endTime ?? 0;
-    const instances = [];
-
-    for (const application of applications) {
-        if (!NEGATIVE_STATUS_DEFS[application.status]?.damageOnStack) continue;
-        const stacks = timeline.statusStacksAt(application.status, application.t);
-        const damage = computeNegativeStatusDamage({
-            status: application.status, stacks, atkLv: level, target, dataset });
-        if (damage > 0) {
-            instances.push({ status: application.status, t: application.t, stacks, damage,
-                kind: 'stack', applicatorId: resonatorId });
-        }
-    }
-    instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv) =>
-        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset }), dataset,
-        statusBurstRules(resonatorId, build?.resonanceMode ?? null)));
-    instances.push(...resolveAfflictionTriggers(timeline, steps, build, dataset,
-        (status, multiplier, atkLv) => computeAfflictionDamage({ status, multiplier, atkLv, target, dataset }))
-        .map(instance => ({ ...instance, kind: 'affliction' })));
-
+    const { timeline, instances } = resolveEnemyStatusDamage({
+        applications, capRaises, roster: [{ build: { ...build, resonatorId }, steps }], target, dataset,
+        endTime: steps[steps.length - 1].endTime ?? 0,
+    });
     instances.sort((left, right) => left.t - right.t);
 
     // A gap is per-STATUS, but a status can be partly counted: Aemeath's Fusion
@@ -1662,6 +1637,72 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target }) {
         gaps,
         stackTimelines,
     };
+}
+
+/**
+ * The ONE place negative-status damage is priced (roadmap step 8, #106;
+ * decided in #63): every instance an enemy timeline produces, against one
+ * target. A solo build calls it with a roster of one; team-sim calls it once,
+ * when the team run ends, with the whole roster.
+ *
+ * The three damage shapes a status can have:
+ *   1. `damageOnStack` — one instance per application, at the stack count the
+ *      application reaches (Glacio Chafe).
+ *   2. `damageOnTick` / `damageOnMax` — read off the finished timeline: a tick
+ *      needs how long the status survived, a burst the cap in force. Burst
+ *      thresholds come from every roster member's kit, because one member
+ *      lowering the detonation point lowers it on the shared enemy.
+ *   3. Kit-triggered afflictions — a member's cast consuming a mark, at that
+ *      kit's own multiplier (Aemeath's Seraphic Duet).
+ *
+ * An application carrying `stackPricing: { target, capRaiseCount }` prices its
+ * stack hit the way team-sim always has: against the target of the segment
+ * that applied it, and at the stack count the timeline held when it was
+ * appended (the applications before it and the first `capRaiseCount` cap
+ * raises). Without it, the stack hit reads the finished timeline and the plain
+ * target, as the solo lane always has. Ticks and afflictions read the plain
+ * target in both. Kept on purpose so this step changes no number (#106).
+ *
+ * @param {object} args
+ * @param {StatusApplication[]} args.applications — in the order they were recorded
+ * @param {Array<object>} args.capRaises — in the order they were recorded
+ * @param {Array<{build: object, steps: Array}>} args.roster — each member's build and steps
+ * @param {object} args.target
+ * @param {object} args.dataset
+ * @param {number} args.endTime — where ticks stop
+ * @returns {{ timeline: object, instances: Array<object> }} instances unsorted:
+ *          stack hits in application order, then ticks and bursts, then afflictions
+ */
+export function resolveEnemyStatusDamage({ applications, capRaises, roster, target, dataset, endTime }) {
+    const timeline = buildEnemyStatusTimeline(applications, capRaises);
+    const instances = [];
+
+    applications.forEach((application, index) => {
+        if (!NEGATIVE_STATUS_DEFS[application.status]?.damageOnStack) return;
+        const pricing = application.stackPricing;
+        const stacksFrom = pricing
+            ? buildEnemyStatusTimeline(applications.slice(0, index + 1), capRaises.slice(0, pricing.capRaiseCount))
+            : timeline;
+        const stacks = stacksFrom.statusStacksAt(application.status, application.t);
+        const damage = computeNegativeStatusDamage({ status: application.status, stacks,
+            atkLv: application.applicatorLevel, target: pricing?.target ?? target, dataset });
+        if (damage > 0) {
+            instances.push({ status: application.status, t: application.t, stacks, damage,
+                kind: 'stack', applicatorId: application.applicatorId });
+        }
+    });
+
+    const burstRules = roster.flatMap(({ build }) =>
+        statusBurstRules(build.resonatorId, build.resonanceMode ?? null) ?? []);
+    instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv) =>
+        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset }), dataset, burstRules));
+
+    for (const { build, steps } of roster) {
+        instances.push(...resolveAfflictionTriggers(timeline, steps, build, dataset,
+            (status, multiplier, atkLv) => computeAfflictionDamage({ status, multiplier, atkLv, target, dataset }))
+            .map(instance => ({ ...instance, kind: 'affliction' })));
+    }
+    return { timeline, instances };
 }
 
 /**

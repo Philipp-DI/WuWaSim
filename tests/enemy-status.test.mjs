@@ -22,6 +22,8 @@ import { stateDefsForResonator } from '../src/core/rotation-rules.js';
 import { computeStateTimeline, stateActive } from '../src/core/rotation-state.js';
 import { resolveChainInherentContext } from '../src/core/buffs.js';
 import { simulateRotation } from '../src/core/sim.js';
+import { createBuild } from '../src/core/build.js';
+import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -1123,6 +1125,24 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('the status lane is NOT emptied by the mark being spent — the kit says '
         + '"without removing its stacks"',
         burst.stacksByStepIndex[sim.steps[sim.steps.length - 1].index] > 0);
+}
+
+// ── One enemy timeline: solo status damage is unchanged (roadmap step 8, #106) ─
+// The pinned totals were measured before solo and team moved onto one pricing
+// function (`resolveEnemyStatusDamage`). A data update that moves a status
+// total changes this fixture on purpose; a refactor never does.
+{
+    const pinned = JSON.parse(readFileSync(resolve(__dirname, 'fixtures/status-damage-reference.json'), 'utf8'));
+    const referenceRotations = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'));
+    assert('the fixture pins every reference rotation',
+        Object.keys(pinned).length === Object.keys(referenceRotations).filter(id => resoOf(Number(id))).length);
+    for (const [resonatorId, expected] of Object.entries(pinned)) {
+        const resonator = resoOf(Number(resonatorId));
+        const rotation = referenceRotations[resonatorId].rotation.slice();
+        const total = simulateRotation({ build: { ...createBuild(resonator), rotation },
+            dataset: d, target: DEFAULT_TARGET }).statusDamage.total;
+        assert(`${resonator.name} reference statusDamage.total is ${expected} (got ${total})`, total === expected);
+    }
 }
 
 console.log(`\nenemy-status: ${passed} passed, ${failed} failed`);

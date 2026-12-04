@@ -258,7 +258,9 @@ segments receive (path 7 above).
 
 - **Enemy status timeline** (`enemy-status.js`) — negative statuses live on
   the enemy and are shared: any member's application satisfies another
-  member's "target has Havoc Bane" gate.
+  member's "target has Havoc Bane" gate. Segments price no status damage;
+  team-sim prices the whole timeline once when the run ends
+  (`resolveEnemyStatusDamage`, which a solo build calls with a roster of one).
 - **Team buff timeline** — §4's lane 3: windows accrued as segments simulate,
   delivered to later overlapping segments.
 - **Cooldown ledger** (`cooldowns.js`) — re-annotated in team time so a CD

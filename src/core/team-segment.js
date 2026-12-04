@@ -153,6 +153,8 @@ export function runSegment(segmentKind, member, teamContext, carry) {
             ? member.build
             : { ...member.build, rotation: cast.rotation },
         dataset, timingMode,
+        // The team owns the one enemy timeline: a segment prices no status damage.
+        sharedEnemy: true,
         ...carryInParams(segmentKind, carry, startTime),
     };
     for (const input of TEAM_INPUTS_READ[segmentKind]) params[SIM_PARAM_OF_INPUT[input]] = teamContext[input];

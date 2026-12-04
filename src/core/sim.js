@@ -526,6 +526,21 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
 }
 
 /**
+ * The rotation's negative-status lane. A status runs on its own formula and
+ * fires off the enemy timeline, not on any one step, so it is its own block
+ * rather than folded into stepDamage, which must stay the sum of that cast's
+ * hits. Solo, the rotation builds its own enemy timeline and the total counts
+ * it. Inside a team (`sharedEnemy`) the team owns the one enemy timeline and
+ * prices it once when the run ends, so a segment prices none (CLAUDE.md,
+ * "Status damage is priced once, on one enemy timeline").
+ */
+function statusLaneOf({ sharedEnemy, steps, build, resonator, dataset, target }, skillDamage) {
+    if (sharedEnemy) return { statusDamage: null, statusTotal: null, totalDamage: skillDamage };
+    const statusDamage = soloStatusDamage({ steps, build, resonator, dataset, target });
+    return { statusDamage, statusTotal: statusDamage.total, totalDamage: skillDamage + statusDamage.total };
+}
+
+/**
  * Walk the build's rotation and produce a step-by-step damage breakdown.
  *
  * @param {object} args
@@ -547,8 +562,10 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
  *       resolved,                 // full ResolvedSkill from skill.js
  *       missing,                  // true if the skill key isn't in skillMap
  *     }],
+ *     statusDamage,               // solo enemy timeline's lane; null when sharedEnemy
  *     totals: {
- *       damage, crit, nonCrit,
+ *       damage, crit, nonCrit,     // damage = skillDamage + statusDamage
+ *       skillDamage, statusDamage, // statusDamage null when sharedEnemy
  *       time,                     // sum of actionable-at times in seconds
  *       dps,                      // damage / time (0 when time is 0)
  *       hits,                     // total damage instances across all steps
@@ -565,7 +582,7 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
  *     }],
  *   }
  */
-export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, tuneStrainAmplify = null }) {
+export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, tuneStrainAmplify = null, sharedEnemy }) {
     const stats = resolveTotalStats(build, dataset, enemyStatuses, teamBuffs);
 
     // Gear's per-hit amplify and target modifiers (static-hit-inputs.js): the
@@ -1061,14 +1078,8 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const gameTime = time - totalFreeze;
     const dpsTime = timingMode === 'toa' ? gameTime : time;
 
-    // Negative-status damage (2026-08-01). A status runs on its own formula and
-    // fires off the rotation's own clock, not on any one step — so it is its own
-    // block rather than folded into stepDamage, which must stay the sum of that
-    // cast's hits for the hit breakdown to add up. It IS real damage the rotation
-    // dealt, so it counts toward the total and therefore DPS; before this it was
-    // computed only by the team sim and the build page silently omitted it.
-    const statusDamage = soloStatusDamage({ steps, build, resonator, dataset, target });
-    const totalDamage = cumulative + statusDamage.total;
+    const { statusDamage, statusTotal, totalDamage } = statusLaneOf(
+        { sharedEnemy, steps, build, resonator, dataset, target }, cumulative);
 
     return {
         steps,
@@ -1112,7 +1123,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         totals: {
             damage: totalDamage,
             skillDamage: cumulative,
-            statusDamage: statusDamage.total,
+            statusDamage: statusTotal,
             crit: totalCrit,
             nonCrit: totalNonCrit,
             heal: totalHeal,

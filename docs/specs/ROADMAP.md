@@ -263,6 +263,7 @@ Why this order:
   solo side passes a test that `statusDamage.total` is unchanged across every
   resonator's reference rotation.
 - **Decided in:** [Decide one enemy for solo and team](https://github.com/Philipp-DI/WuWaSim/issues/63).
+- **Status:** done 2026-12-04 ([history](../history/2026-12-04-step-8-one-enemy-timeline.md)).
 
 ### Step 9: Intro and Outro get Tune Strain
 

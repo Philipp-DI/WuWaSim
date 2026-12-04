@@ -79,9 +79,8 @@ import { computeOffFieldContribution, offFieldActionIsSimulable } from './off-fi
 import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
-import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, statusBurstRules, buildEnemyStatusTimeline, distinctApplicators, computeNegativeStatusDamage, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
-    resolveStatusOverTimeDamage, statusDamageGaps, resolveAfflictionTriggers,
-    computeAfflictionDamage, NEGATIVE_STATUS_DEFS,
+import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnemyStatusTimeline, distinctApplicators, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
+    statusDamageGaps, resolveEnemyStatusDamage, NEGATIVE_STATUS_DEFS,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
 import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle } from './buffs/conditional-buffs.js';
@@ -318,18 +317,21 @@ export function simulateTeamRotation({
     }
     const { segments, memberAcc, concertoSwaps, openerAdjustments } = sim;
 
-    // ── 2b. Status damage that is not one-per-application ────────────────────
-    // Periodic ticks and burst-on-max need the FINISHED timeline: a tick has to
-    // know how long the status survived, a burst has to know the cap in force.
-    // Resolved here, once, and attributed to whoever last applied the status.
-    const finalTimeline = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises);
-    // Burst thresholds belong to whoever is IN the team: one member's kit lowers
-    // the detonation point on the shared enemy for everyone.
-    const teamBurstRules = sim.occupied.flatMap(slot =>
-        statusBurstRules(slot.build.resonatorId, slot.build.resonanceMode ?? null) ?? []);
-    const overTime = resolveStatusOverTimeDamage(finalTimeline, sim.cursor, (status, stacks, atkLv) =>
-        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset }), dataset, teamBurstRules);
-    for (const instance of overTime) {
+    // Per-member step arrays: the display reads them, and a kit-triggered
+    // affliction fires on a specific CAST, so the pricing below reads them too.
+    const { memberSteps, memberBuffWindows } = collectMemberSteps(segments);
+
+    // ── 2b. Status damage, priced once on the team's one enemy timeline ──────
+    // Segments priced none (`sharedEnemy`); every application and cap raise
+    // they produced is on the timeline now, so ticks know how long a status
+    // survived and bursts know the cap in force. Each instance is credited to
+    // whoever applied it; an affliction to the member whose cast consumed it.
+    const enemy = resolveEnemyStatusDamage({
+        applications: sim.statusApplications, capRaises: sim.statusCapRaises,
+        roster: sim.occupied.map(slot => ({ build: slot.build, steps: memberSteps.get(slot.build.resonatorId) ?? [] })),
+        target, dataset, endTime: sim.cursor,
+    });
+    for (const instance of enemy.instances) {
         const index = sim.occupied.findIndex(slot => slot.build.resonatorId === instance.applicatorId);
         if (index < 0) continue;
         sim.memberAcc[index].statusDmg += instance.damage;
@@ -337,26 +339,7 @@ export function simulateTeamRotation({
     }
     // Statuses that DO deal damage but have no confirmed multiplier yet —
     // reported rather than silently contributing nothing (Aemeath's whole kit).
-    const statusGaps = statusDamageGaps(finalTimeline, dataset);
-
-    // Per-member step arrays are needed here (not just for display): a
-    // kit-triggered affliction fires on a specific CAST, so the accrual below
-    // reads them before the totals are summed.
-    const { memberSteps, memberBuffWindows } = collectMemberSteps(segments);
-
-    // Kit-TRIGGERED affliction damage: a member consuming a mark on the target
-    // to fire one big instance, at that kit's OWN multiplier (Aemeath's Seraphic
-    // Duet consuming Fusion Trail). Resolved here for the same reason as the
-    // ticks — the mark's stack count needs the finished application timeline.
-    for (let index = 0; index < sim.occupied.length; index++) {
-        const memberBuild = sim.occupied[index].build;
-        const steps = memberSteps.get(memberBuild.resonatorId) ?? [];
-        for (const instance of resolveAfflictionTriggers(finalTimeline, steps, memberBuild, dataset,
-            (status, multiplier, atkLv) => computeAfflictionDamage({ status, multiplier, atkLv, target, dataset }))) {
-            sim.memberAcc[index].statusDmg += instance.damage;
-            sim.memberAcc[index].damage    += instance.damage;
-        }
-    }
+    const statusGaps = statusDamageGaps(enemy.timeline, dataset);
 
     // ── 3. Aggregate totals ───────────────────────────────────────────────────
     const totalDamage   = memberAcc.reduce((sum, member) => sum + member.damage, 0);
@@ -915,12 +898,8 @@ function runRotationSegment(sim, turn) {
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
     const rotTime = simResult.totals.time;
-    // SKILL damage only. simulateRotation resolves negative-status damage against
-    // an enemy of its OWN (2026-08-01, so the build page stops omitting it), but
-    // in a team there is ONE enemy: statuses stack across members, a raise armed
-    // by one member caps another's stack, and the damage is attributed to whoever
-    // last applied it. accrueStatusDamage below owns that shared timeline, so
-    // taking totals.damage here would count this member's status damage twice.
+    // A segment prices no status damage (`sharedEnemy`): the team's enemy
+    // timeline does, once, when the run ends.
     const rotDmg  = simResult.totals.skillDamage;
     sim.concertoGauge[memberIndex] = Math.min(CONCERTO_MAX, sim.concertoGauge[memberIndex] + concertoGainOf(simResult));
 
@@ -946,7 +925,7 @@ function runRotationSegment(sim, turn) {
     sim.statusCapRaises.push(...capRaiseWindowsFromSteps(
         offsetSteps, build.resonatorId, build.chain ?? 0));
 
-    accrueStatusDamage(sim, offsetSteps, memberIndex, memberTarget);
+    appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget);
 
     const segment = {
         slotIndex:     turn.slot.slotIndex,
@@ -987,14 +966,16 @@ function runRotationSegment(sim, turn) {
 }
 
 /**
- * Sub-stage: accrue this member's per-cast status applications onto the
- * shared enemy timeline (L1) so subsequent members see them persist. For
- * statuses with their own DMG-on-stack mechanic (Glacio Chafe — L4), each
- * application is its own damage instance scaled to the stack count it
- * produces, credited to whichever resonator applied that stack
- * (docs/NEGATIVE-STATUS-REFERENCE.md §4's "applicator" rule).
+ * Sub-stage: append this member's per-cast status applications, and the cap
+ * raises they and its casts arm, to the team's one enemy timeline (L1), so
+ * later members see them persist. Nothing is priced here: team-sim prices the
+ * whole timeline once, when the run ends (`resolveEnemyStatusDamage`).
+ *
+ * A stack hit (Glacio Chafe) keeps how it has always been priced in a team: at
+ * the stack count the timeline holds as it is appended, against this
+ * segment's target (`stackPricing`, kept on purpose by #106).
  */
-function accrueStatusDamage(sim, offsetSteps, memberIndex, memberTarget) {
+function appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget) {
     const build = sim.occupied[memberIndex].build;
     const own = applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
         build.level ?? 90, statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset,
@@ -1014,19 +995,9 @@ function accrueStatusDamage(sim, offsetSteps, memberIndex, memberTarget) {
         sim.occupied.map(slot => ({ resonatorId: slot.build.resonatorId, chain: slot.build.chain ?? 0 })),
         sim.raiseGates));
 
+    const capRaiseCount = sim.statusCapRaises.length;
     for (const application of own) {
-        sim.statusApplications.push(application);
-        if (!NEGATIVE_STATUS_DEFS[application.status]?.damageOnStack) continue;
-        const stackCount = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises)
-            .statusStacksAt(application.status, application.t);
-        const nsDmg = computeNegativeStatusDamage({ status: application.status, stacks: stackCount, atkLv: application.applicatorLevel, target: memberTarget, dataset: sim.dataset });
-        if (nsDmg > 0) {
-            const applicatorIdx = sim.occupied.findIndex(slot => slot.build.resonatorId === application.applicatorId);
-            if (applicatorIdx >= 0) {
-                sim.memberAcc[applicatorIdx].statusDmg += nsDmg;
-                sim.memberAcc[applicatorIdx].damage    += nsDmg;
-            }
-        }
+        sim.statusApplications.push({ ...application, stackPricing: { target: memberTarget, capRaiseCount } });
     }
 }
 
@@ -1129,7 +1100,7 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
             // a damaging instance from its owner, so it builds Fusion Burst the
             // same way her on-field casts do — which is most of why the lane
             // matters (more stacks → more detonations), not the tick damage.
-            if (offFieldSteps.length) accrueStatusDamage(sim, offFieldSteps, offMemberIndex, memberTarget);
+            if (offFieldSteps.length) appendToEnemyTimeline(sim, offFieldSteps, offMemberIndex, memberTarget);
         }
     }
 }

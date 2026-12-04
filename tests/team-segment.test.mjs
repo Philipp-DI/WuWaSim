@@ -11,10 +11,9 @@
  *      must update this test when they do. Step 9 (#107) gave both Tune Strain.
  *   2. A segment that produces nothing says why, and leaves the carry alone.
  *   3. The carry: read on the segment clock, returned on the team clock.
- * And the status-damage split: team-sim prices a segment by
- * `totals.skillDamage`, never `totals.damage`, because a team has ONE enemy and
- * its own shared timeline owns status damage (CLAUDE.md, "Status damage: solo
- * builds its OWN enemy, teams SHARE one").
+ * And the status-damage split: inside a team context a segment prices no
+ * status damage; the team's one enemy timeline does (CLAUDE.md, "Status damage
+ * is priced once, on one enemy timeline").
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -107,13 +106,20 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         && offField.carry.resources === rotation.carry.resources);
 }
 
-// ── 4. team-sim prices segments by skillDamage only ──────────────────────────
+// ── 4. Inside a team context, a segment prices no status damage ──────────────
+// The team owns the one enemy timeline and prices status damage once, when the
+// run ends (roadmap step 8, #106). Cartethyia's solo reference rotation deals
+// status damage, so her segments are where a priced lane would show.
 {
-    const source = readFileSync(resolve(__dirname, '../src/core/team-sim.js'), 'utf8')
-        .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-    const reads = source.match(/totals\??\.(?:damage|statusDamage)\b/g) ?? [];
-    assert(`team-sim reads no segment's totals.damage or totals.statusDamage (found ${reads.length})`, reads.length === 0);
-    assert('team-sim reads totals.skillDamage', /totals\??\.skillDamage\b/.test(source));
+    const cartethyia = buildOf(1409);
+    const segments = [SEGMENT_KIND.INTRO, SEGMENT_KIND.ROTATION, SEGMENT_KIND.OFF_FIELD, SEGMENT_KIND.OUTRO]
+        .map(kind => [kind, runSegment(kind, { build: cartethyia }, context(), emptyCarry()).result])
+        .filter(([, result]) => result);
+    assert(`every segment kind that produced a result was checked (${segments.length})`, segments.length >= 2);
+    for (const [kind, result] of segments) {
+        assert(`${kind}: no status damage priced`, result.statusDamage === null && result.totals.statusDamage === null);
+        assert(`${kind}: damage is skill damage`, result.totals.damage === result.totals.skillDamage);
+    }
 }
 
 console.log(`team-segment: ${passed} passed, ${failed} failed`);
