@@ -34,6 +34,7 @@ import { html, raw, render, on, esc } from '../dom.js';
 import * as modal from './modal-picker.js';
 import { openWeaponPicker as openWeaponPickerModal } from './weapon-picker.js';
 import { simulateTeamRotation } from '../../core/team-sim.js';
+import { abilityBreakdown } from '../../core/ability-breakdown.js';
 import { applySonataOverride, normalizeSonataOverride } from '../../core/sonata-override.js';
 import { openSonataQuickswitch, closeSonataQuickswitch } from './sonata-quickswitch.js';
 import { resolveTeamSlots, setTeamSlot, setTeamName, swapTeamSlots, TEAM_SLOTS } from '../../core/team.js';
@@ -338,7 +339,8 @@ function paint() {
     hideTooltip();
     closeSonataQuickswitch();
     api.result = runSim();
-    api.segBySlot = api.result && !api.result.empty ? segmentsBySlot(api.result.segments) : new Map();
+    api.breakdown = api.result && !api.result.empty ? abilityBreakdown(api.result) : null;
+    api.segBySlot = api.breakdown ? segmentsBySlot(api.breakdown.segments) : new Map();
     render(api.root, renderPage());
 }
 
@@ -440,66 +442,12 @@ function renderTitleRow() {
 }
 
 /**
- * The clock the whole page is currently drawn on.
- *
- * Under GAME TIME a Resonance Liberation's freeze is removed, so the axis, the
- * segment bars, the buff strips, every step timestamp and every per-member
- * figure compress by exactly the amount the DPS denominator does. They have to
- * move together: a toggle that shortened the DPS divisor while the timeline
- * stayed the same length would make the page contradict itself.
- *
- * A step's freeze is credited at its END, matching sim.js's deriveGameTimes, so
- * this mapping agrees with the engine at every step boundary. Display only —
- * nothing here feeds a simulation.
+ * Is the page drawn on GAME TIME? Every time on the page is the engine's own
+ * stamp (`core/ability-breakdown.js`), already on the selected clock because
+ * the timing mode is a sim input; this only picks the labels.
  */
-function displayClock() {
-    const result = api.result;
-    return clockFor(api.segBySlot, (result && !result.empty) ? result.totals : null,
-        api.timingMode === 'toa');
-}
-
-// Every clock-stopping window in the team rotation, in team time, plus each
-// slot's own total. A step's freeze counts at its END (deriveGameTimes).
-function collectFreezePoints(segBySlot) {
-    const points = [];                    // { at, freeze } -> { at, removed }
-    const freezeBySlot = new Map();
-    for (const [slotIndex, split] of segBySlot) {
-        for (const segment of split.segs ?? []) {
-            for (const step of segment.steps ?? []) {
-                if (!(step.freezeTime > 0)) continue;
-                points.push({ at: step.endTime, freeze: step.freezeTime });
-                freezeBySlot.set(slotIndex, (freezeBySlot.get(slotIndex) ?? 0) + step.freezeTime);
-            }
-        }
-    }
-    points.sort((left, right) => left.at - right.at);
-    let running = 0;
-    for (const point of points) { running += point.freeze; point.removed = running; }
-    return { points, freezeBySlot };
-}
-
-// The pure half, so the mapping can be tested without a mounted page.
-function clockFor(segBySlot, totals, isGame) {
-    const { points, freezeBySlot } = collectFreezePoints(segBySlot);
-
-    const map = (seconds) => {
-        if (!isGame) return seconds;
-        let removed = 0;
-        for (const point of points) {
-            if (point.at > seconds) break;
-            removed = point.removed;
-        }
-        return Math.max(0, seconds - removed);
-    };
-    return {
-        isGame,
-        map,
-        suffix: isGame ? 'g' : 's',
-        span: (isGame ? totals?.gameTime : totals?.time) ?? 0,
-        // A member's own on-field seconds on this clock, for their DPS divisor.
-        memberSeconds: (slotIndex, realSeconds) =>
-            isGame ? Math.max(0, realSeconds - (freezeBySlot.get(slotIndex) ?? 0)) : realSeconds,
-    };
+function isGameClock() {
+    return api.timingMode === 'toa';
 }
 
 /**
@@ -653,22 +601,17 @@ function buffStripsFor(windows, { sourceName = null } = {}) {
     return strips;
 }
 
-// Re-time buff strips onto the displayed clock. Only start/end move; the
-// stack bands inside a strip are stored as fractions OF that strip, so they
-// stay correct without touching them.
-function onClock(strips, clock) {
-    if (!clock.isGame) return strips;
-    return strips.map(strip => ({ ...strip, start: clock.map(strip.start), end: clock.map(strip.end) }));
-}
-
 function renderTimelineCard() {
     const r = api.result;
     const occupied = resolveTeamSlots(api.team, api.resolveBuild).filter(s => s.build);
     const hasData = r && !r.empty && r.totals.time > 0;
     // The axis is drawn on the SELECTED clock, so switching the toggle visibly
-    // compresses or expands the timeline by the frozen seconds.
-    const clock = displayClock();
-    const totalTime = hasData ? clock.span : 0;
+    // compresses or expands the timeline by the frozen seconds. It spans the
+    // latest core stamp: under the per-member freeze model (#62 open) a later
+    // member keeps their teammates' frozen seconds and can run past the team's
+    // game time.
+    const isGame = isGameClock();
+    const totalTime = hasData ? api.breakdown.span : 0;
 
     let body;
     if (!occupied.length) {
@@ -690,21 +633,20 @@ function renderTimelineCard() {
             const resonator = resonatorOf(slot.build);
             const el = elemOf(resonator?.element);
             const segs = (api.segBySlot.get(slot.slotIndex)?.segs ?? []).map(segment => {
-                const from = clock.map(segment.startTime), until = clock.map(segment.endTime);
+                const from = segment.gameStartTime, until = segment.gameEndTime;
                 const left = (from / totalTime * 100).toFixed(2);
                 const width = Math.max(0.4, (until - from) / totalTime * 100).toFixed(2);
-                const realNote = clock.isGame && (segment.endTime - until) > 0.05
+                const realNote = isGame && (segment.endTime - until) > 0.05
                     ? ` (real ${segment.startTime.toFixed(1)}–${segment.endTime.toFixed(1)}s)` : '';
                 const title = `${resonator?.name ?? '?'} · ${segment.kind} · ${from.toFixed(1)}–${until.toFixed(1)}s${realNote}${segment.damage > 0 ? ' · ' + fmtDmg(segment.damage) : ''}`;
                 return `<div style="position:absolute;top:0;height:100%;left:${left}%;width:${width}%;background:${segColor(segment.kind, el.c)};border-radius:3px;" title="${esc(title)}"></div>`;
             }).join('');
-            const allWins = r.memberStackedBuffWindows?.get(slot.build.resonatorId) ?? [];
-            // Strips share the segment axis, so they take the same mapping —
-            // otherwise a buff would drift off the cast that granted it the
-            // moment the clock is switched. Stack bands are strip-RELATIVE
-            // (startFrac/widthFrac), so they ride along untouched.
-            teamWideStrips.push(...onClock(buffStripsFor(allWins.filter(w => w.teamWide), { sourceName: resonator?.name }), clock));
-            const buffStrips = onClock(buffStripsFor(allWins.filter(w => !w.teamWide)), clock);
+            // Core re-times each window onto its wielder's clock, the same one
+            // the segment bars use, so a buff stays on the cast that granted it
+            // when the clock is switched.
+            const allWins = api.breakdown.buffWindows.get(slot.build.resonatorId) ?? [];
+            teamWideStrips.push(...buffStripsFor(allWins.filter(w => w.teamWide), { sourceName: resonator?.name }));
+            const buffStrips = buffStripsFor(allWins.filter(w => !w.teamWide));
             const buffLane = buffStrips.length
                 ? `<div style="display:flex;align-items:flex-start;gap:10px;margin-top:3px;">
                      <div style="width:62px;flex:none;"></div>
@@ -839,6 +781,13 @@ function renderEmptySlotCard(slotIndex) {
       </div>`;
 }
 
+// One member's on-field game seconds and DPS from core (ability-breakdown.js);
+// zeros before the team has run.
+function memberFigures(slotIndex) {
+    const member = api.breakdown?.members.find(candidate => candidate.slotIndex === slotIndex);
+    return member ?? { gameSeconds: 0, dps: 0 };
+}
+
 /**
  * When this cast happens, on the clock the page is drawn on.
  *
@@ -847,17 +796,16 @@ function renderEmptySlotCard(slotIndex) {
  * the tooltip names both, so the frozen seconds are stated rather than merely
  * subtracted.
  */
-function stepTimeParts(step, clock) {
-    if (!clock) return { startsAt: null, line: '' };
-    const startsAt = clock.map(step.startTime ?? 0);
-    const shiftedBy = clock.isGame ? (step.startTime ?? 0) - startsAt : 0;
+function stepTimeParts(step, isGame) {
+    const startsAt = step.gameStartTime;
+    const shiftedBy = step.startTime - startsAt;
     const realNote = shiftedBy > 0.005
         ? ` · ${(step.startTime).toFixed(2)}s real (${shiftedBy.toFixed(2)}s frozen before it)` : '';
     const freezeNote = step.freezeTime > 0
         ? ` · freezes the clock for ${step.freezeTime.toFixed(2)}s` : '';
     return {
-        startsAt,
-        line: `At ${startsAt.toFixed(2)}s ${clock.isGame ? 'game time' : 'real time'}${realNote}${freezeNote}`,
+        chip: `${startsAt.toFixed(1)}${isGame ? 'g' : 's'}`,
+        line: `At ${startsAt.toFixed(2)}s ${isGame ? 'game time' : 'real time'}${realNote}${freezeNote}`,
     };
 }
 
@@ -942,7 +890,7 @@ function energyContextFor(resonatorId) {
     return { er: member.er ?? 1, liberationCost: member.liberationCost ?? null, gaugeAt };
 }
 
-function renderStepBar(step, maxDmg, skillMap, clock, energy = null) {
+function renderStepBar(step, maxDmg, skillMap, isGame, energy = null) {
     const c = DMG_COLOR[step.damageCategory] ?? 'var(--faint)';
     const h = Math.max(18, Math.round((step.stepDamage ?? 0) / maxDmg * 68));
     // ~~Buffs were appended to the stat line.~~ They are a list, often a long
@@ -950,8 +898,7 @@ function renderStepBar(step, maxDmg, skillMap, clock, energy = null) {
     // buried both. Own line, own label.
     const buffLine = (step.activeBuffNames ?? []).length
         ? `Buffs: ${(step.activeBuffNames).join(', ')}` : '';
-    const time = stepTimeParts(step, clock);
-    const startsAt = time.startsAt;
+    const time = stepTimeParts(step, isGame);
     const timeLine = time.line;
     const energyParts = stepEnergyParts(step, energy);
     const statLine = `${DMG_BADGE[step.damageCategory] ?? '??'} · ${fmtDmg(step.stepDamage ?? 0)}`
@@ -970,8 +917,7 @@ function renderStepBar(step, maxDmg, skillMap, clock, energy = null) {
     const skillDesc = step.echoDesc ?? (skillDef ? extractSkillSection(skillDef.desc, step.skillKey, skillDef.skillType) : '');
     const tipDesc = [statLine, buffLine, energyParts.line, timeLine, cdLine, skillDesc]
         .filter(Boolean).join('\n\n');
-    const timeChip = startsAt == null ? ''
-        : `<span style="flex:none;font-family:var(--font-display);font-size:8.5px;color:var(--faint);min-width:30px;text-align:right;">${startsAt.toFixed(1)}${clock.suffix}</span>`;
+    const timeChip = `<span style="flex:none;font-family:var(--font-display);font-size:8.5px;color:var(--faint);min-width:30px;text-align:right;">${time.chip}</span>`;
     return `
       <div style="height:${h}px;background:color-mix(in srgb, ${c} 10%, transparent);border-left:3px solid ${c};border-radius:5px;display:flex;align-items:center;padding:0 8px 0 10px;gap:6px;" data-tip-title="${esc(step.label)}" data-tip-desc="${esc(tipDesc)}">
         ${timeChip}
@@ -1033,7 +979,7 @@ function passDivider(pass) {
 // the sequence — but it IS in the member's total, and leaving it out made the
 // rows visibly fail to add up (on the benchmark comp it was 65% of Denia's
 // total). It gets its own line rather than being folded into a step.
-function renderStepGroups(slotIndex, steps, skillMap, clock,
+function renderStepGroups(slotIndex, steps, skillMap, isGame,
     { statusDamage = 0, warnings = [], energy = null } = {}) {
     const maxDmg = Math.max(1, ...steps.map(s => s.stepDamage ?? 0));
     const grpHdr = 'display:flex;align-items:center;gap:6px;padding:9px 15px 7px;border-top:1px solid var(--bd);';
@@ -1076,7 +1022,7 @@ function renderStepGroups(slotIndex, steps, skillMap, clock,
     let lastPass = null;
     for (const step of steps) {
         if (multiPass && step.pass !== lastPass) { rows.push(passDivider(step.pass ?? 0)); lastPass = step.pass; }
-        rows.push(renderStepBar(step, maxDmg, skillMap, clock, energy));
+        rows.push(renderStepBar(step, maxDmg, skillMap, isGame, energy));
     }
     if (statusDamage > 0) {
         const tip = 'Damage from negative statuses (Fusion Burst, Glacio Chafe, …) this member inflicted. '
@@ -1109,11 +1055,9 @@ function renderMemberColumn(slot) {
         ? api.result.memberTotals.find(m => m.slotIndex === slotIndex) ?? null : null;
     const teamDmg = (api.result && !api.result.empty) ? api.result.totals.damage : 0;
     const sharePct = total && teamDmg > 0 ? (total.damage / teamDmg * 100) : null;
-    // Same clock as the timeline above, so a member's DPS and their step
-    // timestamps agree with the axis they are read against.
-    const clock = displayClock();
-    const onFieldSeconds = total ? clock.memberSeconds(slotIndex, total.time) : 0;
-    const dps = onFieldSeconds > 0 ? total.damage / onFieldSeconds : 0;
+    // Core's per-member figures, on the same clock as the timeline above.
+    const isGame = isGameClock();
+    const { gameSeconds: onFieldSeconds, dps } = memberFigures(slotIndex);
 
     // Header pieces ----------------------------------------------------------
     // Hovering the icon reveals switch/remove (same affordance as the echo
@@ -1218,9 +1162,9 @@ function renderMemberColumn(slot) {
       <div style="border-top:1px solid var(--bd);background:var(--node);padding:11px 15px 13px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
         <div><div style="text-align: left;font-family:var(--font-display);font-size:7.5px;letter-spacing:1px;color:var(--faint);margin-bottom:2px;">TOTAL DMG</div>
           <div style="text-align: left;font-family:var(--font-display);font-weight:700;font-size:14px;color:${el.c};">${esc(total ? fmtDmg(total.damage) : '—')}</div></div>
-        <div data-tip-title="On-field DPS (${clock.isGame ? 'game time' : 'real time'})"
-             data-tip-desc="${esc(total ? `${fmtDmg(total.damage)} over ${onFieldSeconds.toFixed(2)}s on field${clock.isGame && total.time - onFieldSeconds > 0.005 ? ` — ${total.time.toFixed(2)}s real, ${(total.time - onFieldSeconds).toFixed(2)}s of it frozen by a Liberation` : ''}` : 'No damage yet.')}"
-             style="cursor:default;"><div style="text-align: center;font-family:var(--font-display);font-size:7.5px;letter-spacing:1px;color:var(--faint);margin-bottom:2px;">DPS · ${clock.isGame ? 'GAME' : 'REAL'}</div>
+        <div data-tip-title="On-field DPS (${isGame ? 'game time' : 'real time'})"
+             data-tip-desc="${esc(total ? `${fmtDmg(total.damage)} over ${onFieldSeconds.toFixed(2)}s on field${isGame && total.time - onFieldSeconds > 0.005 ? ` — ${total.time.toFixed(2)}s real, ${(total.time - onFieldSeconds).toFixed(2)}s of it frozen by a Liberation` : ''}` : 'No damage yet.')}"
+             style="cursor:default;"><div style="text-align: center;font-family:var(--font-display);font-size:7.5px;letter-spacing:1px;color:var(--faint);margin-bottom:2px;">DPS · ${isGame ? 'GAME' : 'REAL'}</div>
           <div style="text-align: center;font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--txt);">${esc(total ? fmtDps(dps) : '—')}</div></div>
         <div><div style="text-align: right;font-family:var(--font-display);font-size:7.5px;letter-spacing:1px;color:var(--faint);margin-bottom:2px;">HEAL</div>
           <div style="text-align: right;font-family:var(--font-display);font-weight:700;font-size:14px;color:${healStyle};">${esc(total && total.heal > 0 ? fmtDmg(total.heal) : '—')}</div></div>
@@ -1233,7 +1177,7 @@ function renderMemberColumn(slot) {
       <div class="bv2-dnd-card" draggable="true" data-dnd-slot="${slotIndex}" style="position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px -16px rgba(var(--shadow-rgb),.5);transition:border-color .12s,box-shadow .12s;">
         <span style="position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,${el.c},transparent);z-index:1;"></span>
         ${header}
-        ${renderStepGroups(slotIndex, allSteps, skillMap, clock, {
+        ${renderStepGroups(slotIndex, allSteps, skillMap, isGame, {
         statusDamage: total?.statusDmg ?? 0,
         warnings: firstPassWarnings(build, allSteps, skillMap),
         energy: energyContextFor(build.resonatorId),
@@ -1575,6 +1519,7 @@ export function mount(root, config) {
         timingMode: 'toa',
         expandedGroups: {},
         result: null,
+        breakdown: null,
         segBySlot: new Map(),
         // Transient sonata quick-switch previews, keyed by build.id → override
         // map (origSonataId → newSonataId). Persistent while on the page (try
@@ -1598,7 +1543,7 @@ export function mount(root, config) {
 
 // Pure helpers for tests (no DOM / no module state).
 export const __test__ = {
-    fmtDmg, fmtDps, fmtDur, donutGradient, donutTitle, segmentsBySlot, clockFor, differsFromRecipe,
+    fmtDmg, fmtDps, fmtDur, donutGradient, donutTitle, segmentsBySlot, differsFromRecipe,
     stepEnergyParts, energyKeyFor,
     buffStripsFor, segColor, sonataTooltipDesc, ELEM, DMG_COLOR, DMG_BADGE,
     ICON_SIZE, DONUT_SIZE, BADGE_ICON_SIZE,

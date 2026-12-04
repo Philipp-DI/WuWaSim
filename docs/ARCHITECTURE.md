@@ -302,6 +302,7 @@ to team damage** — as it does in-game.
 | `stats.js` | `resolveTotalStats` — Build + dataset → TotalStats with per-source breakdown |
 | `sim.js` | Solo rotation walk: steps, timing/cast-time resolution, energy trace, totals |
 | `team-sim.js` | Team sequencing: segments, shared timelines, cross-member buffs, gauges |
+| `ability-breakdown.js` | Rotation breakdown: team-page timeline stamps and per-member DPS, pure over a team result |
 | `build.js` | Build schema, normalization, skill keys |
 | `team.js` | Team model (3 slots, names, slot ops) |
 | `buffs.js` | Unified BuffEffect model; chain/inherent trigger×window evaluation; team-wide partition — **its header carries the buff-path manifest (the three disjoint lanes)** |

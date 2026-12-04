@@ -18,9 +18,11 @@ import { mount, __test__ } from '../src/ui/components/team-editor-v2.js';
 import { createBuild } from '../src/core/build.js';
 import { createTeam, setTeamSlot, swapTeamSlots } from '../src/core/team.js';
 import { effectiveSkillMap } from '../src/core/skill-map.js';
+import { simulateTeamRotation } from '../src/core/team-sim.js';
+import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const {
-    fmtDmg, fmtDps, fmtDur, donutGradient, donutTitle, segmentsBySlot, clockFor, differsFromRecipe,
+    fmtDmg, fmtDps, fmtDur, donutGradient, donutTitle, segmentsBySlot, differsFromRecipe,
     stepEnergyParts, energyKeyFor,
     buffStripsFor, segColor, sonataTooltipDesc, ELEM, DMG_COLOR, DMG_BADGE,
     ICON_SIZE, DONUT_SIZE, BADGE_ICON_SIZE,
@@ -257,51 +259,6 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         energyKeyFor({ t: 1.56670001, label: 'A' }) === energyKeyFor({ startTime: 1.5667, label: 'A' }));
 }
 
-// ── clockFor — real team time → the clock the page is drawn on ──────────────
-// Under GAME TIME a Liberation's freeze is removed from the axis. A step's
-// freeze is credited at its END, matching sim.js's deriveGameTimes, so the two
-// agree at every step boundary.
-{
-    // Slot 0 casts a 3s Liberation ending at t=5 that freezes 2s of it.
-    const segBySlot = new Map([
-        [0, { segs: [{ steps: [
-            { startTime: 0, endTime: 2, freezeTime: 0 },
-            { startTime: 2, endTime: 5, freezeTime: 2 },
-            { startTime: 5, endTime: 7, freezeTime: 0 },
-        ] }] }],
-        [1, { segs: [{ steps: [{ startTime: 7, endTime: 10, freezeTime: 0 }] }] }],
-    ]);
-    const totals = { time: 10, gameTime: 8 };
-
-    const real = clockFor(segBySlot, totals, false);
-    assert('REAL TIME is the identity mapping', real.map(0) === 0 && real.map(5) === 5 && real.map(10) === 10);
-    assert('REAL TIME spans the wall clock', real.span === 10);
-    assert('REAL TIME leaves a member\'s on-field seconds alone', real.memberSeconds(0, 7) === 7);
-
-    const game = clockFor(segBySlot, totals, true);
-    assert('GAME TIME spans the freeze-excluded clock', game.span === 8);
-    assert('before the freeze, both clocks agree', game.map(0) === 0 && game.map(2) === 2);
-    assert('the freeze is credited at the step END, matching deriveGameTimes',
-        game.map(5) === 3);
-    assert('everything after it shifts by the full frozen amount',
-        game.map(7) === 5 && game.map(10) === 8);
-    assert('the mapping never runs backwards',
-        [0, 1, 2, 3, 5, 6, 7, 9, 10].every((sec, i, all) => i === 0 || game.map(sec) >= game.map(all[i - 1])));
-    assert('it never returns a negative time', game.map(-1) === 0);
-    assert('a member\'s on-field seconds lose only THEIR OWN freeze',
-        game.memberSeconds(0, 7) === 5 && game.memberSeconds(1, 3) === 3);
-
-    // With nothing frozen the two clocks must be indistinguishable.
-    const calm = new Map([[0, { segs: [{ steps: [{ startTime: 0, endTime: 4, freezeTime: 0 }] }] }]]);
-    const calmGame = clockFor(calm, { time: 4, gameTime: 4 }, true);
-    assert('no freeze anywhere → game time is the identity',
-        calmGame.map(0) === 0 && calmGame.map(4) === 4 && calmGame.span === 4);
-
-    // Defensive: an unrun page has no totals at all.
-    const empty = clockFor(new Map(), null, true);
-    assert('no result yet → zero span, still mappable', empty.span === 0 && empty.map(3) === 3);
-}
-
 // ── buffStripsFor (2026-07-14 — merged buff timeline, stack-aware) ──────────
 // Replaces the old memberTimeSpan/buffFracs/elementColorFromName trio (a
 // per-member-LOCAL-fraction, name-text-sniffing buff bar) now that
@@ -521,8 +478,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('the member DPS tile follows', lastHTML.includes('DPS · REAL'));
     assert('step timestamps switch to the real-time suffix', /\d+\.\d+s<\/span>/.test(lastHTML));
     // This fixture's rotation is three basics, so nothing freezes and the two
-    // clocks coincide — the layout MUST be identical. The moving case is
-    // covered against clockFor below, where a freeze can be arranged.
+    // clocks coincide — the layout MUST be identical. The moving case is the
+    // named example at the end of this file.
     assert('with nothing frozen, the two clocks lay out identically',
         axisOf(lastHTML) === gameAxis);
     fire('click', clockEv);
@@ -619,6 +576,48 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     } catch (e) { emptyThrew = true; console.error('    empty mount threw:', e.message); }
     assert('empty team renders without throwing', !emptyThrew);
     assert('empty team shows add-resonator placeholders', lastHTML.includes('ADD RESONATOR'));
+}
+
+// ── Named example (#58, #105): the page draws the ENGINE's clock ────────────
+// Hiyuki / Sanhua / Baizhi. The page used to subtract every member's freeze
+// from everyone (Sanhua's skill at 13.39s game time); core now stamps the
+// engine's per-member clock (25.89s), and the page only prints it.
+{
+    const references = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'));
+    const builds = [1108, 1102, 1103].map(id => {
+        const rotation = references[String(id)].rotation;
+        return { ...createBuild(d.resonators.find(resonator => resonator.id === id)), rotation, rotationMeta: rotation.map(() => ({})) };
+    });
+    let team = createTeam();
+    builds.forEach((member, slot) => { team = setTeamSlot(team, slot, member.id); });
+    const resolveBuild = (id) => builds.find(member => member.id === id) ?? null;
+
+    let lastHTML = '';
+    const stub = () => ({
+        innerHTML: '', style: {}, dataset: {},
+        classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+        appendChild() {}, addEventListener() {}, focus() {}, select() {},
+        querySelector() { return stub(); }, querySelectorAll() { return []; }, contains() { return true; },
+    });
+    const hostNode = stub();
+    Object.defineProperty(hostNode, 'innerHTML', { get() { return lastHTML; }, set(value) { lastHTML = value; } });
+    mount(hostNode, {
+        dataset: d, team, resolveBuild,
+        listBuilds: () => builds, listTeams: () => [team],
+        saveTeam: (saved) => saved, saveBuild: (saved) => saved,
+        createBuildForResonator: (resonator) => createBuild(resonator),
+        onChangeTeam: () => {}, onLoadTeam: () => {},
+    });
+
+    // The page's own run: 3 team cycles, opener report on, ToA clock.
+    const result = simulateTeamRotation({ team, resolveBuild, dataset: d, target: DEFAULT_TARGET,
+        passCount: 3, deriveOpeners: true, timingMode: 'toa' });
+    const sanhuaSkill = result.segments.find(segment => segment.resonatorId === 1102 && segment.kind === 'rotation')
+        .steps.find(step => step.skillKey === 'skill');
+    const frozenBefore = sanhuaSkill.startTime - sanhuaSkill.gameStartTime;
+    assert('Sanhua\'s skill is stamped at the engine\'s per-member game time',
+        lastHTML.includes(`At ${sanhuaSkill.gameStartTime.toFixed(2)}s game time · ${sanhuaSkill.startTime.toFixed(2)}s real (${frozenBefore.toFixed(2)}s frozen before it)`));
+    assert('…which skips only her own freeze, not Hiyuki\'s', frozenBefore < 2);
 }
 
 console.log(`\nteam-editor-v2: ${passed} passed, ${failed} failed`);

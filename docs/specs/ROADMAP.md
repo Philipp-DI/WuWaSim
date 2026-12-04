@@ -239,6 +239,9 @@ Why this order:
 - **Proof:** UI number change; `simulateRotation`'s output stays
   byte-identical (LOCK A / LOCK B zero-diff). Named example: Sanhua's skill
   moves from 13.29 s to 25.79 s on the team page. Team totals are unaffected.
+  Measured: 13.39 s to 25.89 s; #24's data change had already moved both by
+  0.10 s, and the 12.50 s shift is as stated.
+- **Status:** done 2026-12-04 ([history](../history/2026-12-04-step-7-rotation-breakdown.md)).
 - **Decided in:** [Verify: build-page enemy panel, team-page per-step clock, and the freezeTime comment](https://github.com/Philipp-DI/WuWaSim/issues/58), [Decide what core returns so the UI renders per-ability damage and member timing without computing them](https://github.com/Philipp-DI/WuWaSim/issues/59).
 
 ### Step 8: One enemy timeline
