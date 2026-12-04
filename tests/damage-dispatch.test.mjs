@@ -74,8 +74,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 {
     const autoSkillMap = load('wuwa-data.json').autoSkillMap;
     const discordance = autoSkillMap['1508'].forte_heavy_sawring_blitz_2_discordance;
-    assert('Chisa Discordance (0 s step) takes its landing time 0.1333 s',
-        discordance.stepDuration === 0.1333 && discordance.stepDurationRule === 'resolvesAt');
+    // World time since #109: landing 0.1333 s in the montage + 0.1553 s hit-stop.
+    assert('Chisa Discordance (0 s step) takes its landing time 0.2887 s',
+        discordance.stepDuration === 0.2887 && discordance.stepDurationRule === 'resolvesAt');
     const huntress = autoSkillMap['1308'].heavy_huntress;
     assert('Rebecca heavy_huntress (0 s step) takes its landing time 0.5336 s',
         huntress.stepDuration === 0.5336 && huntress.stepDurationRule === 'resolvesAt');

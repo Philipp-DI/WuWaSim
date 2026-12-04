@@ -40,6 +40,7 @@ import { resolveSkillId } from './skill-row-id.mjs';
 import { hitMapHash } from './hit-map-hash.mjs';
 import { dispatchTargetsById, withDispatchTargets } from './damage-dispatch.mjs';
 import { genreCategoryOf } from './skill-genre.mjs';
+import { mapStepToWorldTime } from './hit-stop.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -168,6 +169,102 @@ for (const [bulletId, damageIds] of Object.entries(bulletDamageIds)) {
 // montage rel path -> per-animation facts (gameplay tags). Absent on an older
 // artifact, so every read must tolerate an empty index.
 const montageMeta = bulletTimings.montageMeta ?? {};
+
+// -- attacker hit-stop (#109, tools/extract/hit-stop.mjs) --------------------
+// Required, not optional: an artifact scanned before #109 would silently map
+// every step to zero hit-stop.
+if (!bulletTimings.bulletHitSchedules || !bulletTimings.hitStopCurves) {
+    throw new Error('data/bullet-timings.json predates #109 (no bulletHitSchedules / hitStopCurves): '
+        + 're-run tools/extract/scan_bullet_timings.py');
+}
+// montage rel path -> every bullet its notifies fire, in montage time.
+const firesByMontage = new Map();
+for (const [bulletId, sources] of Object.entries(bulletTimings.bulletTimings)) {
+    for (const source of sources) {
+        if (!firesByMontage.has(source.montage)) firesByMontage.set(source.montage, []);
+        firesByMontage.get(source.montage).push({ bulletId, at: source.fire_time_s });
+    }
+}
+
+const round4 = value => +value.toFixed(4);
+
+/**
+ * One montage's montage-time -> world-time mapping, run to `endAt` (the step's
+ * end in montage time). Every bullet the montage fires counts, damaging or not
+ * (#76 item 4).
+ */
+function hitStopMapping(montage, endAt) {
+    return mapStepToWorldTime({
+        fires: firesByMontage.get(montage) ?? [],
+        endAt,
+        freezeWindows: montageMeta[montage]?.freeze_windows ?? [],
+        schedules: bulletTimings.bulletHitSchedules,
+        curves: bulletTimings.hitStopCurves,
+    });
+}
+
+/**
+ * The step's timings moved from montage time into world time by ONE mapping
+ * (#76 item 2), so they always agree. The step end is max(stepDuration,
+ * resolvesAt) as the sim reads it. A lead-in phase is played before the chosen
+ * montage and carries none of its bullets, so it is added back unchanged.
+ * `montageTimes` keeps the three inputs the sim reads, for provenance.
+ *
+ * Hit-stop still running at the step end is added to the step (#76 item 3)
+ * when the step ends on its marker. When it ends on its last hit, neither
+ * field can carry it: stepDuration is the marker and resolvesAt the last
+ * damage instant. Simplification (CLAUDE.md, "Effects exact, timing within
+ * budget"): that spill is not charged, and is recorded as
+ * hitStopSpillUncharged (maintainer, 2026-12-04). Cost: 0.28 s over 8 keys
+ * roster-wide, 0.08 s on the reference rotations (one step).
+ */
+function withHitStop(fields, montage) {
+    const leadInLength = fields.leadInPhaseLength ?? 0;
+    const montageStep = fields.stepDuration - leadInLength;
+    const endAt = Math.max(montageStep, fields.resolvesAt ?? 0);
+    const mapping = hitStopMapping(montage, endAt);
+    if (mapping.hitStopSeconds === null) {
+        return { ...fields, hitStopSeconds: null, hitStopReason: mapping.reason };
+    }
+    const toWorld = time => (time == null ? time : round4(mapping.toWorld(time)));
+    const endsOnMarker = montageStep >= endAt;
+    const uncharged = endsOnMarker ? 0 : mapping.spillSeconds;
+    return {
+        ...fields,
+        stepDuration: round4((endsOnMarker ? endAt + mapping.hitStopSeconds : mapping.toWorld(montageStep)) + leadInLength),
+        nextAttAt: toWorld(fields.nextAttAt),
+        skillEndAt: toWorld(fields.skillEndAt),
+        hitTimes: fields.hitTimes?.map(toWorld) ?? null,
+        damageAt: fields.damageAt?.map(toWorld) ?? null,
+        resolvesAt: toWorld(fields.resolvesAt),
+        firstDamageAt: toWorld(fields.firstDamageAt),
+        hitStopSeconds: round4(mapping.hitStopSeconds - uncharged),
+        hitStopSpillUncharged: uncharged > 0 ? uncharged : undefined,
+        hitStopCurveFallback: mapping.curveFallback,
+        montageTimes: { stepDuration: fields.stepDuration, nextAttAt: fields.nextAttAt, resolvesAt: fields.resolvesAt },
+    };
+}
+
+/** A variant mapped by its own montage's hit-stop, like the chosen candidate. */
+function variantWithHitStop(variant) {
+    const endAt = variant.stepDuration;
+    if (endAt == null) return { ...variant, hitStopSeconds: null, hitStopReason: 'noHitTimes' };
+    const mapping = hitStopMapping(variant.montage, endAt);
+    if (mapping.hitStopSeconds === null) return { ...variant, hitStopSeconds: null, hitStopReason: mapping.reason };
+    const toWorld = time => (time == null ? time : round4(mapping.toWorld(time)));
+    return {
+        ...variant,
+        stepDuration: round4(endAt + mapping.hitStopSeconds),
+        nextAttAt: toWorld(variant.nextAttAt),
+        skillEndAt: toWorld(variant.skillEndAt),
+        hitTimes: variant.hitTimes?.map(toWorld) ?? null,
+        hitStopSeconds: mapping.hitStopSeconds,
+    };
+}
+
+// Entries with no montage of their own to map (the DT_SkillInfo row route and
+// Tune Break): timing unchanged, and the reason says so (#76 item 5).
+const NO_MONTAGE = Object.freeze({ hitStopSeconds: null, hitStopReason: 'noMontage' });
 
 // "<rawRid>|<assetName>" -> the DT_SkillInfo rows that reference that montage.
 // Stamina and interrupt level are row properties, not animation properties, and
@@ -611,7 +708,7 @@ function variantsOf(distinct, chosen) {
         bulletId: source.bulletId,
         bulletName: bulletTimings.bulletNames[source.bulletId] ?? null,
         chosen: source.montage === chosen.montage ? true : undefined,
-    }));
+    })).map(variantWithHitStop);
 }
 
 /**
@@ -671,8 +768,7 @@ function bulletChainEntry(hitIds, rid, skillKey) {
     const { rows } = rowsForKey(rawRidOf(hitIds, rid), hitIds, chosen.montage);
 
     return {
-        ...leadInFields(timing, leadIn),
-        ...timingFields(timing, chosen, damageAt),
+        ...withHitStop({ ...leadInFields(timing, leadIn), ...timingFields(timing, chosen, damageAt) }, chosen.montage),
         ...abilityFields(rows, chosen.montage),
         ...selectionFields({ chosen, distinct, times, hasTerminal, bySkillRow, byPin, byHold }),
         tapHoldRole: isHold ? 'hold' : undefined,
@@ -810,6 +906,7 @@ function rowEntry(row, rowId, rawRid, rid, skillKey) {
         sourceSkillName: row.skill_name ?? null,
         sourceSkillGenre: genreCategoryOf(row.genre),
         freezeClass: freezeClassFor(rid, skillKey),
+        ...NO_MONTAGE,
         route: 'skillRow',
         provenance: 'extracted',
     };
@@ -1091,7 +1188,20 @@ const result = {
             'losing damage. hitTimes is montage-WIDE and wrong for this: it filters by notify class, ' +
             'so it collects other keys\' bullets and non-damaging probes while missing bullets fired ' +
             'via SkillBehavior / StateBulletDuration / 子弹id数组.',
-        sequenceLengthNote: 'sequenceLength is the montage\'s full authored length, generally NOT the ' +
+        hitStopNote: 'WORLD time, not montage time (#109, decided in #76). When a bullet with an attacker ' +
+            'hit-stop (攻击顿帧) hits, the attacker\'s whole animation slows (#74), so stepDuration, ' +
+            'nextAttAt, skillEndAt, hitTimes, damageAt, firstDamageAt and resolvesAt are each the ' +
+            'montage instant moved by one mapping (tools/extract/hit-stop.mjs), and hitStopSeconds is ' +
+            'what the step gained, including hit-stop still running at its end when the step ends on ' +
+            'its marker; on a step that ends on its last hit that spill is not charged and is ' +
+            'recorded as hitStopSpillUncharged. montageTimes keeps ' +
+            'the unmapped stepDuration / nextAttAt / resolvesAt. idleReturnAt and sequenceLength stay ' +
+            'in montage time. Freeze windows suspend hit-stop; buffs and cooldowns are not touched ' +
+            '(#75). hitStopSeconds null = timing unchanged, hitStopReason says why: noMontage (route ' +
+            'skillRow or Tune Break), noHitTimes (a hit-stop bullet hits every frame or never stops), ' +
+            'childBulletUntimed (a hit-stop child spawned by a trigger with no time). ' +
+            'hitStopCurveFallback: a curve did not decode, so its flat value was used.',
+        sequenceLengthNote:'sequenceLength is the montage\'s full authored length, generally NOT the ' +
             'skill\'s effective duration -- WuWa follows every action with an idle-return tail (the ' +
             'TsAnimNotifyFightStand notify marks where it starts) when nothing cancels it, so the gap ' +
             'between skillEndAt/stepDuration and sequenceLength is that return-to-idle animation, not ' +

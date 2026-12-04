@@ -307,17 +307,26 @@ Why this order:
   `stepDuration`, `nextAttAt`, each hit time and `resolvesAt` by one mapping.
   Freeze windows cancel hit-stop; buffs and cooldowns stay in world time.
   Hit-stop that runs past the step end goes onto that step (a recorded
-  simplification). An uncomputable step keeps its timing, with
-  `hitStopSeconds: null` and a reason code (`noMontage`, `echoSummon`,
-  `noHitTimes`, `childBulletUntimed`).
+  simplification), except on a step that ends on its last hit, where no
+  field can carry it: there it is recorded as `hitStopSpillUncharged`
+  (maintainer, 2026-12-04; 0.08 s on the reference rotations). An
+  uncomputable step keeps its timing, with `hitStopSeconds: null` and a
+  reason code (`noMontage`, `echoSummon`, `noHitTimes`, `childBulletUntimed`).
+  `echoSummon` is never emitted: echo steps have no entry to carry it.
 - **Depends on:** nothing.
 - **Closes:** nothing.
-- **Proof:** number change, DPS about −5.6 %; `engineHash` unchanged (data
-  only). Tests: no step gets shorter; the reference-rotation total is
-  34.7 s ± 15 %; Cartethyia's Liberation adds 0 s; Xuanling's
-  `forte_heavy_azure_sword_stance` adds about 0.54 s; every `null` carries a
-  reason code.
+- **Proof:** number change, DPS ~~about −5.6 %~~ median −7.31 % over 331
+  meta teams (all fall, −2.0 % to −16.8 %): team DPS divides by game time,
+  which excludes freezes, so the same seconds are 8.1 % of unfrozen time;
+  ~~`engineHash` unchanged (data only)~~ `engineHash` moves, because
+  `data/wuwa-data.json` is an engine data file. Tests: no step gets shorter;
+  the reference-rotation ~~total is 34.7 s ± 15 %~~ hit-stop is 5.6 % ± 15 %
+  of mapped step time (5.93 %; the total, 41.8 s, moves with how many steps
+  map: 572 now against the census's 514); Cartethyia's Liberation adds 0 s;
+  Xuanling's `forte_heavy_azure_sword_stance` adds about 0.54 s; every `null`
+  carries a reason code. Rebased by the maintainer, 2026-12-04.
 - **Decided in:** [Research: does attacker hit-stop delay later bullet spawns?](https://github.com/Philipp-DI/WuWaSim/issues/74), [Research: during attacker hit-stop, do buff timers slow, and which skills cancel it?](https://github.com/Philipp-DI/WuWaSim/issues/75), [Decide how the sim models attacker hit-stop](https://github.com/Philipp-DI/WuWaSim/issues/76), [Decide the fidelity priority: every effect and condition computed correctly, ahead of second-exact timing](https://github.com/Philipp-DI/WuWaSim/issues/79).
+- **Status:** done 2026-12-04 ([history](../history/2026-12-04-step-11-attacker-hit-stop.md)).
 
 ### Step 12: Per-hit resolver, every hit at step start
 

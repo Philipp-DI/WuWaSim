@@ -114,6 +114,112 @@ CHILD_BULLET_FIELDS = ('召唤子弹ID',)
 # words whether the thing is a player swing or a turret/field tick.
 BULLET_NAME_FIELD = '子弹名称'
 
+# --- attacker hit-stop (#109) ---------------------------------------------
+# What a hit does to the ATTACKER's own clock, and when the hits land. Read
+# for every row that can matter to that clock: a row with an attacker
+# hit-stop, or with children (a carrier can spawn one that has it).
+#   基础设置.碰撞判定延迟 / 作用间隔 / 每个单位总作用次数 / 总作用次数限制 /
+#   持续时间 / 碰撞判定时长 -- the hit schedule (#72: hit k at
+#   max(delay,0) + k x interval, cut by the counts, the duration and the
+#   collision window).
+#   时间膨胀.攻击顿帧 {时长, 值, 优先级, 变化曲线} -- the attacker hit-stop
+#   (CharacterHitComponent.iwr -> SetTimeScale, #74).
+#   时间膨胀.攻击顿帧忽略攻击者 -- the hit-stop goes on the bullet instead (#74).
+#   时间膨胀.是否跟随攻击者顿帧 -- the bullet's own clock runs at the attacker's
+#   scale (#72 §2b).
+#   子子弹设置[] {召唤子弹ID, 召唤子弹延迟, 召唤子弹数量, 召唤子弹间隔, 召唤触发}
+#   -- BulletDataChild; 召唤触发 is EBulletChildrenType, its ordinal is the
+#   number the client compares (BulletActionChild / BulletActionSummonBullet /
+#   BulletActionDestroyBullet).
+HIT_STOP_CURVE_CLASS = 'CurveFloat'
+
+
+def enum_ordinal(value):
+    """'EBulletChildrenType::NewEnumerator4' -> 4; None when not that shape."""
+    text = str(value or '')
+    tail = text.rsplit('NewEnumerator', 1)
+    return int(tail[1]) if len(tail) == 2 and tail[1].isdigit() else None
+
+
+def curve_path(asset, objref):
+    """An import objref -> the curve asset's /Game/... package path, or None."""
+    if not objref or objref >= 0:
+        return None
+    entry = asset.imports[-objref - 1]
+    if entry['class_name'] != HIT_STOP_CURVE_CLASS or entry['outer'] >= 0:
+        return None
+    return asset.imports[-entry['outer'] - 1]['object_name']
+
+
+def hit_schedule_of(row, asset):
+    """The bullet row's hit schedule and attacker hit-stop, or None if neither
+    the row nor any child it spawns can touch the attacker's clock."""
+    base = row.get('基础设置') or {}
+    dilation = row.get('时间膨胀') or {}
+    attack = dilation.get('攻击顿帧') or {}
+    children = [{
+        'bulletId': str(child.get('召唤子弹ID')),
+        'delay': child.get('召唤子弹延迟'),
+        'count': child.get('召唤子弹数量'),
+        'interval': child.get('召唤子弹间隔'),
+        'trigger': enum_ordinal(child.get('召唤触发')),
+    } for child in (row.get('子子弹设置') or [])
+        if isinstance(child, dict) and child.get('召唤子弹ID')]
+    duration = attack.get('时间膨胀时长') or 0
+    if duration <= 0 and not children:
+        return None
+    curve_ref = (attack.get('时间膨胀变化曲线') or {}).get('__objref') or 0
+    return {
+        'delay': base.get('碰撞判定延迟'),
+        'interval': base.get('作用间隔'),
+        'hitsPerVictim': base.get('每个单位总作用次数'),
+        'hitsMax': base.get('总作用次数限制'),
+        'duration': base.get('持续时间'),
+        'collisionDuration': base.get('碰撞判定时长'),
+        # 共享父子弹次数 (CountByParent): the hit-count check reads the PARENT's
+        # count (BulletHitCountUtil.CheckHitCountTotal), which decides whether
+        # a trigger-3 child can spawn.
+        'countsWithParent': bool(base.get('共享父子弹次数')),
+        'followsAttackerHitStop': bool(dilation.get('是否跟随攻击者顿帧')),
+        'attackerHitStop': None if duration <= 0 else {
+            'duration': duration,
+            'value': attack.get('时间膨胀值'),
+            'priority': attack.get('优先级'),
+            'curve': curve_path(asset, curve_ref),
+            # A curve reference that is not a CurveFloat import cannot be
+            # evaluated; flagged so the mapper falls back and says so.
+            'curveUnresolved': bool(curve_ref) and curve_path(asset, curve_ref) is None,
+            'ignoresAttacker': bool(dilation.get('攻击顿帧忽略攻击者')),
+        },
+        'children': children,
+    }
+
+
+def content_root_of(root):
+    """The export's Content directory, which /Game/ paths are relative to."""
+    parts = os.path.abspath(root).replace('\\', '/').split('/')
+    if 'Content' not in parts:
+        return None
+    return '/'.join(parts[:len(parts) - parts[::-1].index('Content')])
+
+
+def decode_curve(content_root, game_path):
+    """/Game/... CurveFloat -> {'keys': [...]} or {'error': ...}."""
+    if not content_root:
+        return {'error': 'no Content root above the scan root'}
+    stem = content_root + '/' + game_path[len('/Game/'):]
+    if not (os.path.exists(stem + '.uasset') and os.path.exists(stem + '.uexp')):
+        return {'error': 'curve asset not in the export'}
+    try:
+        asset = load(stem + '.uasset', stem + '.uexp')
+        props, _, _ = asset.read_export(0)
+    except Exception as ex:
+        return {'error': str(ex)[:140]}
+    keys = (props.get('FloatCurve') or {}).get('Keys')
+    if not isinstance(keys, list) or not keys:
+        return {'error': f'no decodable FloatCurve.Keys ({keys!r})'[:140]}
+    return {'keys': keys}
+
 
 def norm(name):
     return (name or '').removesuffix('_C')
@@ -231,6 +337,7 @@ def scan(root, verbose=True):
     direct_damage = defaultdict(set)  # bullet id -> {damage id it applies itself}
     children = defaultdict(set)       # bullet id -> {child bullet id it summons}
     names = {}                        # bullet id -> designer label
+    schedules = {}                    # bullet id -> hit schedule + attacker hit-stop
     unknown_fields = set()            # tripwire: bullet-ish field names not read
     errors = []
     scanned = candidates = montage_count = table_count = 0
@@ -249,6 +356,7 @@ def scan(root, verbose=True):
                 table_count += 1
                 try:
                     _pkg, _obj, _n, rows, _end = parse_datatable(full, uexp)
+                    imports = load(full)
                 except Exception as ex:
                     errors.append({'file': rel, 'phase': 'bullet-table',
                                    'error': str(ex)[:140]})
@@ -267,6 +375,9 @@ def scan(root, verbose=True):
                         direct_damage[str(bullet_id)] |= damage_ids
                     if child_ids:
                         children[str(bullet_id)] |= child_ids
+                    schedule = hit_schedule_of(row, imports)
+                    if schedule:
+                        schedules.setdefault(str(bullet_id), schedule)
                 continue
 
             scanned += 1
@@ -292,8 +403,12 @@ def scan(root, verbose=True):
             # Stored once per montage rather than repeated on every source
             # record -- gameplay_tags on ~2,200 montages x their bullet fires
             # would multiply the artifact several times over for no new data.
-            if derived['gameplay_tags']:
-                montage_meta[rel] = {'gameplay_tags': derived['gameplay_tags']}
+            # freeze_windows: when the montage's TimeStop notifies run, which
+            # is when the caster's hit-stop is suspended (#75, #76).
+            meta = {field: derived[field] for field in ('gameplay_tags', 'freeze_windows')
+                    if derived.get(field)}
+            if meta:
+                montage_meta[rel] = meta
             for bullet_id, fire_time in fires:
                 montages[bullet_id].append({
                     'montage': rel,
@@ -322,6 +437,12 @@ def scan(root, verbose=True):
                       file=sys.stderr)
 
     bullets = close_over_children(direct_damage, children)
+    content_root = content_root_of(root)
+    curves = {}
+    for schedule in schedules.values():
+        path = (schedule['attackerHitStop'] or {}).get('curve')
+        if path and path not in curves:
+            curves[path] = decode_curve(content_root, path)
     damage_ids = set()
     for ids in bullets.values():
         damage_ids |= ids
@@ -344,6 +465,9 @@ def scan(root, verbose=True):
             'bullets_with_children': len(children),
             'distinct_damage_ids': len(damage_ids),
             'montages_with_gameplay_tags': len(montage_meta),
+            'bullets_with_hit_schedule': len(schedules),
+            'hit_stop_curves': len(curves),
+            'hit_stop_curves_undecoded': sorted(p for p, c in curves.items() if 'error' in c),
             'chain': 'montage notify (子弹数据名 | bulletRowName) -> bullet id -> bullet row '
                      '伤害ID/多伤害ID, transitively through 子子弹设置.召唤子弹ID -> damage id',
             'bulletIdFields': list(BULLET_ID_FIELDS),
@@ -365,6 +489,13 @@ def scan(root, verbose=True):
         # switch out"), which is a WINDOW with its own start and duration, not a
         # property of the whole montage.
         'montageMeta': dict(sorted(montage_meta.items())),
+        # bullet id -> its hit schedule, attacker hit-stop and child spawns,
+        # for every row that can slow the attacker's montage (#109). Read by
+        # tools/extract/hit-stop.mjs.
+        'bulletHitSchedules': dict(sorted(schedules.items())),
+        # /Game/... CurveFloat path -> its decoded keys (FRichCurveKey), or the
+        # reason it could not be decoded.
+        'hitStopCurves': dict(sorted(curves.items())),
     }
 
 

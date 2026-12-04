@@ -128,7 +128,8 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     // lands 5 of 20 — so 0.8s cannot be the cost of all 20.
     const spin = d.autoSkillMap['1603'].basic_4;
     assert('Camellya\'s 20-hit spin is charged to its last hit, not its queue point',
-        close(resolveStepDuration(spin, d), 2.28) && spin.stepDuration === 0.8);
+        // World time since #109: queue 0.8 → 0.86 s, last hit 2.28 → 2.42 s.
+        close(resolveStepDuration(spin, d), 2.42) && spin.stepDuration === 0.86);
 
     // Roster-wide: exactly the channels move, and every one of them moves UP.
     let extended = 0, shortened = 0;

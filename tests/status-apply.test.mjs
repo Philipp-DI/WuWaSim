@@ -286,8 +286,10 @@ assert('data/status-appliers.json carries the game\'s per-application counts',
     const gap = sim.statusDamage.gaps.find(entry => entry.status === 'electro_flare');
     assert('...and the zero damage it deals carries a measured reason, not silence',
         !!gap && /ticks every 5s/.test(gap.reason) && /before the first tick/.test(gap.reason));
+    // World time since #109: attacker hit-stop moved both instants later
+    // (applied 6.2 → 7.3 s, ends 10.3 → 11.3 s).
     assert('...naming both instants the reader needs to check it',
-        /applied at 6\.2s/.test(gap.reason) && /ends at 10\.3s/.test(gap.reason));
+        /applied at 7\.3s/.test(gap.reason) && /ends at 11\.3s/.test(gap.reason));
     assert('a status that deals damage reports no gap',
         !sim.statusDamage.gaps.some(entry => entry.countedDamage > 0));
 }

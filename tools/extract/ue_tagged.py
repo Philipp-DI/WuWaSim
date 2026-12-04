@@ -52,6 +52,31 @@ NATIVE_STRUCTS = {
 }
 
 
+RICH_CURVE_KEY_SIZE = 27
+
+
+def read_rich_curve_keys(b, p, count, end):
+    """FRichCurveKey has its own serializer (no property tags): three uint8
+    modes, then six float32s. 27 bytes each, so a CurveFloat's whole Keys array
+    must fill its tag exactly -- anything else is refused, not guessed."""
+    if p + count * RICH_CURVE_KEY_SIZE != end:
+        return {'__array': 'RichCurveKey', '__badsize': end - p}
+    keys = []
+    for i in range(count):
+        q = p + i * RICH_CURVE_KEY_SIZE
+        interp, tangent_mode, weight_mode = b[q], b[q + 1], b[q + 2]
+        time, value, arrive, arrive_weight, leave, leave_weight = struct.unpack_from('<6f', b, q + 3)
+        keys.append({'interpMode': interp, 'tangentMode': tangent_mode,
+                     'tangentWeightMode': weight_mode, 'time': time, 'value': value,
+                     'arriveTangent': arrive, 'arriveTangentWeight': arrive_weight,
+                     'leaveTangent': leave, 'leaveTangentWeight': leave_weight})
+    return keys
+
+
+# Array element structs UE serialises natively, by struct name.
+NATIVE_ARRAY_STRUCTS = {'RichCurveKey': read_rich_curve_keys}
+
+
 class TaggedReader:
     def __init__(self, pkg: Package, buf: bytes):
         self.pkg = pkg
@@ -124,6 +149,8 @@ class TaggedReader:
                 s_name, q = self.fname(q)     # struct name
                 q += 16                       # struct guid
                 q += 1                        # has-guid byte
+                if s_name in NATIVE_ARRAY_STRUCTS:
+                    return NATIVE_ARRAY_STRUCTS[s_name](b, q, count, end)
                 if depth >= self.max_depth:
                     return {'__array': s_name, '__count': count}
                 out = []

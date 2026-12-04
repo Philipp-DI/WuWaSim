@@ -78,29 +78,32 @@ const durationOf = (rid, rotation, key) => simulateRotation({ build: buildFor(ri
 
 // ── Zhezhi (1105): rotation-order selection, both directions ────────────────
 // AM_Attack05_Air 0.5667s entered from mid-air; AM_Attack05 1.1799s grounded.
+// World time since #109: each authoring gains 0.065 s of hit-stop.
 {
     const CONJ = 'forte_heavy_ha_conjuration';
-    assert('airborne predecessor selects the 0.5667s authoring',
-        durationOf(1105, ['midair_mid_air_attack', CONJ], CONJ) === 0.5667);
-    assert('a grounded predecessor keeps the 1.1799s default',
-        durationOf(1105, ['basic_1', CONJ], CONJ) === 1.1799);
+    assert('airborne predecessor selects the 0.6317s authoring',
+        durationOf(1105, ['midair_mid_air_attack', CONJ], CONJ) === 0.6317);
+    assert('a grounded predecessor keeps the 1.2449s default',
+        durationOf(1105, ['basic_1', CONJ], CONJ) === 1.2449);
     // i === 0 has no predecessor: a whenPrevSkillType rule must not fire.
     assert('as the opening step it keeps the default',
-        durationOf(1105, [CONJ], CONJ) === 1.1799);
+        durationOf(1105, [CONJ], CONJ) === 1.2449);
 }
 
 // ── Lucy (1511): state selection, both directions ───────────────────────────
 // Algorithm Compaction is entered by skill_deadlock and exited by any
-// liberation, so the Intro's own timing depends on where it sits.
+// liberation, so the Intro's own timing depends on where it sits. World time
+// since #109: AM_SkillQte 0.7333 s and AM_Sp_SkillQte 1.0667 s each gain
+// 0.0413 s of hit-stop.
 {
     const INTRO = 'intro_outdated_hallucination';
-    assert('outside Algorithm Compaction the Intro keeps AM_SkillQte (0.7333s)',
-        durationOf(1511, [INTRO, 'skill_deadlock'], INTRO) === 0.7333);
-    assert('inside Algorithm Compaction it takes AM_Sp_SkillQte (1.0667s)',
-        durationOf(1511, ['skill_deadlock', INTRO], INTRO) === 1.0667);
+    assert('outside Algorithm Compaction the Intro keeps AM_SkillQte (0.7746s)',
+        durationOf(1511, [INTRO, 'skill_deadlock'], INTRO) === 0.7746);
+    assert('inside Algorithm Compaction it takes AM_Sp_SkillQte (1.108s)',
+        durationOf(1511, ['skill_deadlock', INTRO], INTRO) === 1.108);
     // The state's own exit must put the Intro back on the base authoring.
     assert('after a Liberation ends Compaction the Intro is base again',
-        durationOf(1511, ['skill_deadlock', 'liberation_netrunner_override', INTRO], INTRO) === 0.7333);
+        durationOf(1511, ['skill_deadlock', 'liberation_netrunner_override', INTRO], INTRO) === 0.7746);
 
     // The pre-pass and the full timeline must agree — that is the whole point
     // of the exit-mode guard. Compare the state the no-times call reports
