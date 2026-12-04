@@ -28,7 +28,7 @@ function assert(name, cond) {
     if (cond) { console.log(`  ok   ${name}`); } else { console.log(`  FAIL ${name}`); failed++; }
 }
 
-const CHISA = 1508, DENIA = 1211, AEMEATH = 1210;
+const CHISA = 1508, DENIA = 1211, AEMEATH = 1210, XUANLING = 1610, SUISUI = 1110;
 const TEAM = [{ resonatorId: CHISA, chain: 0 }, { resonatorId: DENIA, chain: 0 }, { resonatorId: AEMEATH, chain: 0 }];
 
 // The benchmark team, built the way tools/benchmark-gap.mjs builds it.
@@ -43,6 +43,15 @@ const ROTATIONS = {
         'skill_mech_2', 'skill_mech_3', 'skill_mech_4', '__tunebreak__',
         'forte_heavy_seraphic_duet_encore', 'basic_aemeath_2', 'basic_aemeath_3', 'basic_aemeath_4',
         'forte_heavy_seraphic_duet_overture', 'heavy_mech_charged_ii', 'liberation_heavenfall_edict_finale'],
+    // Reference rotations (data/reference-rotations.json), auto-cast Intro dropped.
+    [XUANLING]: ['__echo__', 'basic_azure_sword_stance_1', 'basic_azure_sword_stance_2',
+        'basic_azure_sword_stance_3', 'basic_azure_sword_stance_4', 'forte_heavy_sword_stance_flow_feather',
+        'forte_heavy_feather_sword_stance', 'forte_heavy_feather_sword_stance_feather_fall',
+        'forte_basic_havoc_in_bloom_1', 'forte_basic_havoc_in_bloom_2', 'forte_basic_havoc_in_bloom_3',
+        'liberation_hush_of_a_thousand_voices', 'forte_heavy_sword_stance_flow_azure',
+        'liberation_shadow_of_xuanling', 'forte_heavy_azure_sword_stance'],
+    [SUISUI]: ['skill_zephyr_stance', 'basic_zephyr_stance_1', 'basic_zephyr_stancestage_2',
+        'basic_zephyr_stance_3', 'basic_zephyr_stance_4', '__echo__', 'liberation_healing_per_plume_step'],
 };
 
 function memberBuild(resonatorId, weaponId, sonataId, mode) {
@@ -204,6 +213,45 @@ function memberBuild(resonatorId, weaponId, sonataId, mode) {
     const trace = result.memberEnergy?.get(DENIA)?.trace ?? [];
     assert('no off-field cast is credited to the energy trace',
         !trace.some(event => event.label && /erosion/i.test(event.label)));
+
+    // Roadmap step 10 (#108): Intro and Outro hits read the same DEF target as
+    // the rotation, sampled at their own segment start.
+    const hitsOf = (segment) => (segment.steps ?? []).flatMap(step => step.resolved?.hits ?? []);
+    const defIgnoreOf = (segment) => hitsOf(segment).map(hit => hit.result.breakdown.defIgnore);
+    const chisaIntros = result.segments.filter(segment => segment.kind === 'intro' && segment.resonatorId === CHISA);
+    assert("Chisa's own Intro hits ignore 18% DEF (her permanent Thread of Bane)",
+        chisaIntros.length > 0 && chisaIntros.every(segment =>
+            defIgnoreOf(segment).length > 0 && defIgnoreOf(segment).every(value => value === 0.18)));
+    // Denia swaps in on Chisa's Outro, inside its 20s gate, and inflicts Fusion Burst.
+    const deniaIntros = result.segments.filter(segment => segment.kind === 'intro' && segment.resonatorId === DENIA);
+    assert("Denia's Intro, on Chisa's Outro, ignores 18% DEF",
+        deniaIntros.length > 0 && deniaIntros.every(segment =>
+            defIgnoreOf(segment).length > 0 && defIgnoreOf(segment).every(value => value === 0.18)));
+}
+
+// ── Roadmap step 10 (#108): Havoc Bane DEF shred reaches Intro and Outro ─────
+// Xuanling inflicts Havoc Bane all through her rotation, so at her swap-out the
+// enemy holds the base cap of 3 stacks (2% each). Her Outro and the Intro that
+// follows it are cast at that instant.
+{
+    const builds = new Map([
+        [XUANLING, memberBuild(XUANLING, 21020066, 6, null)],
+        [SUISUI, memberBuild(SUISUI, 21050086, 30, null)],
+    ]);
+    const result = simulateTeamRotation({
+        team: { slots: [XUANLING, SUISUI] }, resolveBuild: (id) => builds.get(id) ?? null, dataset,
+        target: { level: 90, atkLv: 90, resistances: {} }, passCount: 2, timingMode: 'toa',
+    });
+    const shredOf = (segment) => (segment.steps ?? [])
+        .flatMap(step => step.resolved?.hits ?? []).map(hit => hit.result.breakdown.defShred);
+    const xuanlingOutros = result.segments.filter(segment => segment.kind === 'outro' && segment.resonatorId === XUANLING);
+    assert("Xuanling's Outro hits see her 3 Havoc Bane stacks (6% DEF shred)",
+        xuanlingOutros.length > 0 && xuanlingOutros.every(segment =>
+            shredOf(segment).length > 0 && shredOf(segment).every(value => Math.abs(value - 0.06) < 1e-12)));
+    const suisuiIntros = result.segments.filter(segment => segment.kind === 'intro' && segment.resonatorId === SUISUI);
+    assert("Suisui's Intro on that swap sees the same 6% DEF shred",
+        suisuiIntros.length > 0 && suisuiIntros.every(segment =>
+            shredOf(segment).length > 0 && shredOf(segment).every(value => Math.abs(value - 0.06) < 1e-12)));
 }
 
 // ── Aemeath's Between the Stars: the tier supplies stacks 2..N ONLY ──────────

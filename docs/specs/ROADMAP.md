@@ -284,12 +284,16 @@ Why this order:
 - **In plain terms:** Intro and Outro hits see the DEF shred and DEF ignore
   the teammates have put on the enemy.
 - **Goal:** the Intro and Outro segments read the team's DEF-shred /
-  DEF-ignore target. Status damage changes too, so it lands in the one enemy
-  function.
+  DEF-ignore target. ~~Status damage changes too, so it lands in the one enemy
+  function.~~ Status damage does not change: Intro and Outro steps put
+  nothing on the enemy timeline.
 - **Depends on:** [Step 8: One enemy timeline](#step-8-one-enemy-timeline).
 - **Closes:** nothing.
-- **Proof:** number change. Size unmeasured.
+- **Proof:** number change. ~~Size unmeasured.~~ 63 of 348 meta teams rise
+  (those with Chisa or a Havoc Bane inflicter), none falls; the largest is
+  Chisa / Phoebe / Zani, +0.575 % team DPS.
 - **Decided in:** [Verify: do the four team segment kinds get different team inputs?](https://github.com/Philipp-DI/WuWaSim/issues/44), [Decide the segment seam: read-only context, or continuation in and out](https://github.com/Philipp-DI/WuWaSim/issues/50), [Decide one enemy for solo and team](https://github.com/Philipp-DI/WuWaSim/issues/63).
+- **Status:** done 2026-12-04 ([history](../history/2026-12-04-step-10-intro-outro-def-target.md)).
 
 ### Step 11: Attacker hit-stop extractor
 

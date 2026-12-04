@@ -6,9 +6,10 @@
  *
  * Pins three things:
  *   1. What each segment kind reads. The tables reproduce today's gaps on
- *      purpose (Intro and Outro get no teammates' DEF target, no team buffs);
- *      steps 10 and 16 change one row each, as recorded number changes, and
- *      must update this test when they do. Step 9 (#107) gave both Tune Strain.
+ *      purpose (Intro and Outro get no team buffs); step 16 changes those rows
+ *      as a recorded number change and must update this test when it does.
+ *      Step 9 (#107) gave both Tune Strain; step 10 (#108) changed the value
+ *      team-sim passes as `target`, not a row (tests/thread-of-bane.test.mjs).
  *   2. A segment that produces nothing says why, and leaves the carry alone.
  *   3. The carry: read on the segment clock, returned on the team clock.
  * And the status-damage split: inside a team context a segment prices no

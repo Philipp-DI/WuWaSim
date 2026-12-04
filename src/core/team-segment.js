@@ -11,9 +11,10 @@
 //
 // Which inputs and which carry a kind reads is stated in the two tables below.
 // They reproduce today's behaviour, gaps included, on purpose: Intro and Outro
-// miss the teammates' DEF target and the team buffs. Roadmap steps 10 and 16
-// close those gaps one row at a time, each as its own number change; step 9
-// (#107) gave both the team's Tune Strain.
+// miss the team buffs, which roadmap step 16 closes as its own number change.
+// Step 9 (#107) gave both the team's Tune Strain; step 10 (#108) the team's DEF
+// target, which team-sim builds per member (`memberTargetAt`) and passes as
+// `target`.
 import { simulateRotation } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
 

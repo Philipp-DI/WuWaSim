@@ -747,7 +747,7 @@ function runIntroSegment(sim, turn) {
     // cast that spends it. A refused intro returns the carry unchanged.
     const { result: introResult, carry, reason } = runSegment(SEGMENT_KIND.INTRO, { build }, {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
-        target: sim.target, amplifyContext: turn.amplifyContext,
+        target: memberTargetAt(sim, memberIndex, sim.cursor), amplifyContext: turn.amplifyContext,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
@@ -845,29 +845,7 @@ function runRotationSegment(sim, turn) {
         build.resonatorId, build.resonanceMode ?? null, countDistinct, build.chain ?? 0);
     const teamBuffs = mergeTeamBundles([sim.externalTeamBuffs(memberIndex), prevIncoming, ownTier]);
 
-    // Havoc Bane DEF shred (L4): a teammate's Havoc Bane lowers enemy DEF for
-    // everyone — fold the active stacks into target.defShred.
-    // statusStacksAt already clamps to the cap in force at this instant — which
-    // a teammate's raise may have lifted above the base (enemy-status.js
-    // STATUS_CAP_RAISES) — so clamping again to the BASE here would undo it.
-    const havocStacks = enemyTl.statusStacksAt('havoc_bane', sim.cursor);
-    // Thread-of-Bane DEF IGNORE (L4b): a SEPARATE multiplicative factor from
-    // defShred — the formula is (1−defShred)(1−defIgnore) — earned by THIS
-    // member's own inflicts inside the granting kit's Outro gate. Sampled at
-    // segment start, the same point-sample convention the Havoc Bane shred above
-    // already uses; a window opening mid-segment is therefore credited from the
-    // NEXT segment on, never retroactively.
-    const memberDefIgnore = defIgnoreForMemberAt(
-        sim.defIgnoreGates,
-        sim.occupied.map(slot => ({ resonatorId: slot.build.resonatorId, chain: slot.build.chain ?? 0 })),
-        sim.memberInflicts[memberIndex],
-        sim.cursor,
-        build.resonatorId);
-    const memberTarget = (havocStacks > 0 || memberDefIgnore > 0)
-        ? { ...sim.target,
-            ...(havocStacks > 0 ? { defShred: havocStacks * HAVOC_BANE_PER_STACK } : {}),
-            ...(memberDefIgnore > 0 ? { defIgnore: (sim.target.defIgnore ?? 0) + memberDefIgnore } : {}) }
-        : sim.target;
+    const memberTarget = memberTargetAt(sim, memberIndex, sim.cursor, enemyTl);
 
     // Derived opener (2026-07-12): pad or gate this pass's consuming
     // Liberations against the member's LIVE gauge — see opener.js.
@@ -963,6 +941,39 @@ function runRotationSegment(sim, turn) {
         if (trigger) sim.firedTriggers[memberIndex].add(trigger);
     }
     return { rotTime, memberTarget };
+}
+
+/**
+ * The target a member's segment starting at `time` is priced against: the plain
+ * target plus the DEF the team has taken off the enemy by then. Every segment
+ * kind a member plays (Intro, rotation, Outro) reads it; the off-field lane
+ * shares the on-field member's.
+ *
+ * Havoc Bane DEF shred (L4): a teammate's Havoc Bane lowers enemy DEF for
+ * everyone. statusStacksAt already clamps to the cap in force at this instant,
+ * which a teammate's raise may have lifted above the base (enemy-status.js
+ * STATUS_CAP_RAISES), so clamping again to the BASE here would undo it.
+ *
+ * Thread-of-Bane DEF IGNORE (L4b): a SEPARATE multiplicative factor from
+ * defShred (the formula is (1-defShred)(1-defIgnore)), earned by THIS member's
+ * own inflicts inside the granting kit's Outro gate. Both are point-sampled at
+ * segment start: a window opening mid-segment is credited from the NEXT segment
+ * on, never retroactively.
+ */
+function memberTargetAt(sim, memberIndex, time,
+    enemyTl = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises)) {
+    const build = sim.occupied[memberIndex].build;
+    const havocStacks = enemyTl.statusStacksAt('havoc_bane', time);
+    const memberDefIgnore = defIgnoreForMemberAt(
+        sim.defIgnoreGates,
+        sim.occupied.map(slot => ({ resonatorId: slot.build.resonatorId, chain: slot.build.chain ?? 0 })),
+        sim.memberInflicts[memberIndex],
+        time,
+        build.resonatorId);
+    if (havocStacks <= 0 && memberDefIgnore <= 0) return sim.target;
+    return { ...sim.target,
+        ...(havocStacks > 0 ? { defShred: havocStacks * HAVOC_BANE_PER_STACK } : {}),
+        ...(memberDefIgnore > 0 ? { defIgnore: (sim.target.defIgnore ?? 0) + memberDefIgnore } : {}) };
 }
 
 /**
@@ -1211,7 +1222,7 @@ function recordOutroSwap(sim, turn) {
         // scored a hard-coded 0 for every swap in every team.
         const { result: outroResult, reason } = runSegment(SEGMENT_KIND.OUTRO, { build }, {
             dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
-            target: sim.target,
+            target: memberTargetAt(sim, memberIndex, sim.cursor),
             externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
             tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
         }, sim.memberCarry[memberIndex]);
