@@ -2,6 +2,19 @@
 
 Superseded text of rules in the root `CLAUDE.md`. See `README.md` in this folder.
 
+## 2026-12-04 rewrite (190 lines / 14.9 KB → ≤ 100 lines / 8 KB)
+
+The whole file was rewritten with the maintainer (`docs/history/2026-12-04-claude-md-trim.md`).
+The previous text, verbatim: `git show a8c348b:CLAUDE.md`. Cut: the persona, the generic
+architecture bullets, the cognitive workflow and tools sections, the layout orientation, the
+rules-file table and the hook mechanics. Moved: "Honesty over results", "be concise" and the
+summary format to the maintainer's global `~/.claude/CLAUDE.md`; naming, DRY and "Complete
+migrations" to `.claude/rules/code-style.md`; "Effect-slot keys are FROZEN before anything
+reads them" to `.claude/rules/invariants-effects.md`. Changed: tests run up front only when a
+baseline is needed (the Stop hook runs them after); subagents only for data lookups and the
+Verified protocol; history files only for sessions that changed something, ~25 lines;
+commit messages drop the Files changed / Files NOT touched sections.
+
 ## Effect-slot keys are FROZEN before anything reads them
 
 Superseded 2026-11-21 by roadmap step 4 (#102, `docs/history/2026-11-21-step-4-freeze-phase.md`):
