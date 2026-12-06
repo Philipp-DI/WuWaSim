@@ -533,6 +533,36 @@ function timelineWindowsFor(timeline, resonatorId, segStart) {
  * segments the wielder's own rotation sim never sees, so cast events — not
  * simResult.effectWindows — are the honest source.
  */
+/**
+ * Merge per-fire windows [f, f+seconds] into union intervals: a re-trigger
+ * refreshes the duration. A stacking spec (maxStacks > 1) also gains a stack
+ * per fire inside the interval, up to its cap, and starts again from 1 once the
+ * interval lapses. Each interval carries its constant-stack `samples`.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a
+ * re-trigger refreshes EVERY stack's duration, where the game may let each
+ * stack expire on its own. Cost: unmeasured.
+ */
+function mergeFireWindows(fires, seconds, maxStacks) {
+    const intervals = [];
+    for (const fireTime of [...fires].sort((timeA, timeB) => timeA - timeB)) {
+        const last = intervals[intervals.length - 1];
+        if (!last || fireTime > last.end + 1e-6) {
+            intervals.push({ start: fireTime, end: fireTime + seconds,
+                samples: [{ start: fireTime, end: fireTime + seconds, stacks: 1 }] });
+            continue;
+        }
+        last.end = fireTime + seconds;
+        const current = last.samples.at(-1);
+        if (current.stacks < maxStacks) {
+            current.end = fireTime;
+            last.samples.push({ start: fireTime, end: last.end, stacks: current.stacks + 1 });
+        }
+        last.samples.at(-1).end = last.end;
+    }
+    return intervals;
+}
+
 function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memberName) {
     for (const spec of windowSpecs) {
         // Trigger fire END times inside this segment (team time). Outro
@@ -546,22 +576,17 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                     : phraseTypesForStep(step.skillType).includes(spec.triggerSkillType),
               ).map(step => step.endTime);
         if (!fires.length) continue;
-        // Merge per-fire windows [f, f+seconds] into union intervals
-        // (re-trigger refreshes the duration, never stacks).
-        const intervals = [];
-        for (const fireTime of fires.sort((timeA, timeB) => timeA - timeB)) {
-            const last = intervals[intervals.length - 1];
-            if (last && fireTime <= last.end + 1e-6) last.end = fireTime + spec.seconds;
-            else intervals.push({ start: fireTime, end: fireTime + spec.seconds });
-        }
+        const maxStacks = spec.maxStacks ?? 1;
+        const intervals = mergeFireWindows(fires, spec.seconds, maxStacks);
+        const samples = intervals.flatMap(interval => interval.samples);
         const dispName = shortBuffLabel(spec);
         // Intro/outro-triggered → the wielder can never natively self-apply
         // (the trigger fires outside their rotation sim) → the timeline is
         // their own only credit path too (see timelineWindowsFor).
         const selfApplicable = spec.triggerSkillType === 'intro' || spec.triggerSkillType === 'outro';
-        for (const interval of intervals) {
+        for (const sample of samples) {
             timeline.runs.push({
-                start: interval.start, end: interval.end, stacks: 1,
+                start: sample.start, end: sample.end, stacks: sample.stacks,
                 bonusPct: spec.bonusPct, bonusKind: spec.bonusKind,
                 element: spec.element, dmgType: spec.dmgType,
                 label: `${dispName} · ${memberName}`, sonataName: spec.label,
@@ -572,8 +597,8 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         list.push({
             name: dispName, sonataName: `KIT · ${spec.label}`, trigger: spec.triggerSkillType ?? 'cast',
             bonusPct: spec.bonusPct, bonusKind: spec.bonusKind, element: spec.element, dmgType: spec.dmgType,
-            maxStacks: 1, start: intervals[0].start, end: intervals[intervals.length - 1].end,
-            samples: intervals.map(interval => ({ start: interval.start, end: interval.end, stacks: 1 })),
+            maxStacks, start: intervals[0].start, end: intervals[intervals.length - 1].end,
+            samples,
             teamWide: true, raw: spec.raw,
         });
         timeline.memberStackedBuffWindows.set(segment.resonatorId, list);

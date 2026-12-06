@@ -195,8 +195,12 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const mortefi = effectAt(1204, 'inherentSkills', 1, 0);
     assert('Mortefi\'s clause is read and bound to his Marcato',
         mortefi?.stat === 'dmgBonus' && JSON.stringify(mortefi.skillKeys) === '["liberation_marcato_damage"]');
-    assert('…and is not stackable, because a hit count is not modelled',
-        !mortefi?.stackable);
+    // ~~…and is not stackable~~ Since #20 the one-breath "1.5%, … stacking up
+    // to 50 times" reads as stackable, and the hit count still has no source:
+    // the stack trigger is unknown, so it resolves to ONE stack and the build
+    // editor offers a stepper. Never the 50.
+    assert('…and its hit-count stack source stays unknown (one stack, never the cap)',
+        mortefi?.stackable === true && mortefi.stackTrigger?.type === 'unknown' && mortefi.maxStacks === 50);
 
     // THE GUARD: Jingran must NOT have gained a cap of 50 from his per-stack
     // ceiling. This is the regression the narrowed derivation exists for.

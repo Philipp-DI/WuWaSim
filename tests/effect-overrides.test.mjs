@@ -40,6 +40,9 @@ function fixture() {
         inherentSkills: [{ effects: [
             { stat: 'critDmg', value: 0.3, trigger: { type: 'none' }, window: { type: 'always' } },
         ] }],
+        skillNodeEffects: [{ desc: '', skillKeys: ['skill_x'], effects: [
+            { stat: 'amplify', value: 0.04, trigger: { type: 'none' }, window: { type: 'always' } },
+        ] }],
     }];
 }
 
@@ -48,6 +51,8 @@ function fixture() {
     const r = fixture()[0];
     assert('effectSlot resolves chain key', effectSlot(r, 'S1.1')?.effects[1]?.stat === 'atkRatio');
     assert('effectSlot resolves inherent key', effectSlot(r, 'IH0.0')?.effects[0]?.stat === 'critDmg');
+    assert('effectSlot resolves skill-node key', effectSlot(r, 'SK0.0')?.effects[0]?.stat === 'amplify');
+    assert('effectSlot null for missing skill node', effectSlot(r, 'SK3.0') === null);
     assert('effectSlot null for missing chain level', effectSlot(r, 'S5.0') === null);
     assert('effectSlot null for malformed key', effectSlot(r, 'XYZ') === null);
 }
@@ -69,6 +74,14 @@ function fixture() {
     assert('stats counts correct', stats.patched === 1 && stats.suppressed === 1 && stats.bad === 1);
     const build = { resonatorId: 9001, chain: 1, inherentSkillsActive: [true, true], resonanceMode: null };
     assert('a tombstone grants nothing', !collectActiveEffects(build, rs[0]).some(effect => effect.stat === 'critRate'));
+}
+
+// ── a skill-node (SK) slot is addressable by an override ─────────────────────
+{
+    const rs = fixture();
+    const stats = applyEffectOverrides(freezeEffectSlots(rs), { '9001': { 'SK0.0': { value: 0.08 } } });
+    assert('an SK override patches the skill-node effect',
+        stats.patched === 1 && stats.bad === 0 && rs[0].skillNodeEffects[0].effects[0].value === 0.08);
 }
 
 // ── applyEffectOverrides accepts only a frozen table ──────────────────────────
@@ -96,12 +109,7 @@ function fixture() {
         if (!r) { bad++; continue; }
         for (const key of Object.keys(byKey)) {
             checked++;
-            // Node must exist; index may add a new slot, so only the node is required.
-            const m = /^S(\d+)\.\d+$/.exec(key) || /^IH(\d+)\.\d+$/.exec(key);
-            const nodeExists = key.startsWith('S')
-                ? (r.resonanceChain ?? []).some(c => c.level === Number(m[1]))
-                : !!(r.inherentSkills ?? [])[Number(m[1])];
-            if (!m || !nodeExists) { bad++; console.error(`   bad override key: ${idStr}/${key}`); }
+            if (!effectSlot(r, key)) { bad++; console.error(`   bad override key: ${idStr}/${key}`); }
         }
     }
     assert(`all ${checked} real override keys reference a real slot`, bad === 0);

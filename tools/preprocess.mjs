@@ -40,6 +40,7 @@ import { runEffectPhases } from './preprocess/effect-phases.mjs';
 import { assertSlotsUnchanged } from './preprocess/effect-freeze.mjs';
 import { applyTuneStrain } from './preprocess/tune-strain.mjs';
 import { buildChainExtraHits } from './preprocess/chain-extra-hits.mjs';
+import { RESOURCE_DEFS } from '../src/core/rotation-rules.js';
 import {
     isPlayable, projectResonator, projectNanokaCharacter, projectNanokaCharacterFull,
 } from './preprocess/resonators.mjs';
@@ -139,6 +140,30 @@ function skillNodeDesc(def, resonator) {
  * DISAGREED, not that the cost is zero — see unanimousField in map-timings.mjs.
  */
 /** A resonator's measured Tune Break timing onto its own node; true when stamped. */
+/**
+ * The window of a skill-node effect re-anchored onto its own node's casts.
+ *
+ * A value scaled by what a cast CONSUMES belongs to that cast and to no other,
+ * so its window is 'thisCast'. 'persist' would be wrong in both directions
+ * there: its castMatch check reads strictly EARLIER steps, so the effect would
+ * be dark on the very cast it is for unless some sibling key happened to fire
+ * first, and live on every step after it.
+ *
+ * A HELD count of a CURATED gauge needs no window either: it is zero until the
+ * gauge is granted and again once it is spent (Luuk Herssen's Endnotes
+ * clause), and `nodeSeconds` is the first duration anywhere in the node, which
+ * for him is an unrelated 25s Tune Strain. An uncurated gauge is excluded:
+ * scaleEffect credits it an assumed 1 stack, which a persist window would hold
+ * on for the whole rotation.
+ */
+function skillNodeWindow(stackTrigger, nodeSeconds, resonatorId) {
+    if (stackTrigger?.consumed === true) return { type: 'thisCast' };
+    const curated = (RESOURCE_DEFS[resonatorId] ?? []).some(gauge =>
+        gauge.name.toLowerCase() === String(stackTrigger?.resource).toLowerCase());
+    if (stackTrigger?.type === 'resource' && curated) return { type: 'persist' };
+    return nodeSeconds != null ? { type: 'seconds', seconds: nodeSeconds } : { type: 'persist' };
+}
+
 function stampTuneBreakTiming(resonator, entry) {
     if (!resonator?.tuneBreak || !(entry.stepDuration > 0)) return false;
     Object.assign(resonator.tuneBreak, {
@@ -647,19 +672,7 @@ async function main() {
                     // Distinct from the effect's own top-level `skillKeys`,
                     // which bindSkillScopes fills in with what it APPLIES TO.
                     trigger: { type: 'castMatch', skillKeys: keys.slice() },
-                    // A value scaled by what a cast CONSUMES belongs to that cast
-                    // and to no other, so its window is 'thisCast'. 'persist'
-                    // would be wrong in both directions here: its castMatch check
-                    // reads strictly EARLIER steps, so the effect would be dark on
-                    // the very cast it is for unless some sibling key happened to
-                    // fire first, and live on every step after it. The stack count
-                    // is already zero away from the consuming cast, so this is
-                    // about being right rather than about safety.
-                    window: effect.stackTrigger?.consumed === true
-                        ? { type: 'thisCast' }
-                        : nodeSeconds != null
-                            ? { type: 'seconds', seconds: nodeSeconds }
-                            : { type: 'persist' },
+                    window: skillNodeWindow(effect.stackTrigger, nodeSeconds, resonator.id),
                     // It is no longer unconditional: it needs its own cast.
                     defaultActive: false,
                     defaultAssume: false,

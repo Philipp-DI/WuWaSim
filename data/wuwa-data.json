@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-06T09:27:42.149Z",
+  "generatedAt": "2026-12-06T10:33:02.149Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -628,7 +628,14 @@
                 "type": "seconds",
                 "seconds": 20
               },
-              "durationSeconds": 20
+              "durationSeconds": 20,
+              "stackable": true,
+              "perStack": 0.1,
+              "maxStacks": 2,
+              "stackTrigger": {
+                "type": "unknown"
+              },
+              "stackSeconds": 20
             }
           ]
         }
@@ -1614,7 +1621,15 @@
                 "type": "seconds",
                 "seconds": 27
               },
-              "durationSeconds": 27
+              "durationSeconds": 27,
+              "stackable": true,
+              "perStack": 0.15,
+              "maxStacks": 3,
+              "stackTrigger": {
+                "type": "castMatch",
+                "skillType": "skill"
+              },
+              "stackSeconds": 27
             }
           ]
         },
@@ -4084,7 +4099,15 @@
                 "type": "seconds",
                 "seconds": 10
               },
-              "durationSeconds": 10
+              "durationSeconds": 10,
+              "stackable": true,
+              "perStack": 0.01,
+              "maxStacks": 30,
+              "stackTrigger": {
+                "type": "castMatch",
+                "skillType": "skill"
+              },
+              "stackSeconds": 10
             }
           ]
         }
@@ -4483,6 +4506,7 @@
                 "type": "castMatch",
                 "skillType": "basic"
               },
+              "stackSeconds": 6,
               "_resolvedVia": "2026-07-05 Tier-1 override batch: 'When Basic Attack hits a target, Encore's Fusion DMG Bonus is increased by 3%, stacking up to 4 time(s) for 6s.' — clean castMatch(basic) with a resolvable stack trigger (same event stacks and refreshes)."
             }
           ]
@@ -4848,6 +4872,12 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "stackable": true,
+              "perStack": 0.015,
+              "maxStacks": 50,
+              "stackTrigger": {
+                "type": "unknown"
               },
               "skillKeys": [
                 "liberation_marcato_damage"
@@ -5700,7 +5730,16 @@
                 "type": "seconds",
                 "seconds": 5
               },
-              "durationSeconds": 5
+              "durationSeconds": 5,
+              "stackable": true,
+              "perStack": 0.2,
+              "maxStacks": 3,
+              "stackTrigger": {
+                "type": "castMatch",
+                "skillType": "intro",
+                "phrase": null
+              },
+              "stackSeconds": 5
             }
           ]
         },
@@ -6154,7 +6193,15 @@
                 "type": "seconds",
                 "seconds": 30
               },
-              "durationSeconds": 30
+              "durationSeconds": 30,
+              "stackable": true,
+              "perStack": 0.2,
+              "maxStacks": 2,
+              "stackTrigger": {
+                "type": "castMatch",
+                "skillType": "heavy"
+              },
+              "stackSeconds": 30
             }
           ]
         },
@@ -7882,6 +7929,14 @@
                 "type": "always"
               },
               "durationSeconds": 1,
+              "stackable": true,
+              "perStack": 0.2,
+              "maxStacks": 5,
+              "stackTrigger": {
+                "type": "stateEnter",
+                "state": "resonance mode - tune rupture"
+              },
+              "stackSeconds": 1,
               "mode": "tune_rupture"
             }
           ]
@@ -12388,7 +12443,15 @@
                 "type": "seconds",
                 "seconds": 12
               },
-              "durationSeconds": 12
+              "durationSeconds": 12,
+              "stackable": true,
+              "perStack": 0.1,
+              "maxStacks": 2,
+              "stackTrigger": {
+                "type": "castMatch",
+                "skillType": "heavy"
+              },
+              "stackSeconds": 12
             }
           ]
         },
@@ -13339,6 +13402,13 @@
               },
               "window": {
                 "type": "always"
+              },
+              "stackable": true,
+              "perStack": 0.25,
+              "maxStacks": 2,
+              "stackTrigger": {
+                "type": "stateEnter",
+                "state": "resonance mode - electro flare"
               },
               "mode": "electro_flare"
             },
@@ -15510,7 +15580,14 @@
                 "type": "seconds",
                 "seconds": 8
               },
-              "durationSeconds": 8
+              "durationSeconds": 8,
+              "stackable": true,
+              "perStack": 0.03,
+              "maxStacks": 15,
+              "stackTrigger": {
+                "type": "unknown"
+              },
+              "stackSeconds": 8
             }
           ]
         },
@@ -17587,7 +17664,15 @@
                 "type": "seconds",
                 "seconds": 10
               },
-              "durationSeconds": 10
+              "durationSeconds": 10,
+              "stackable": true,
+              "perStack": 0.04,
+              "maxStacks": 10,
+              "stackTrigger": {
+                "type": "resource",
+                "resource": "Blessing of the Wan Light"
+              },
+              "stackSeconds": 10
             }
           ]
         }
@@ -23516,8 +23601,14 @@
                 ]
               },
               "window": {
-                "type": "seconds",
-                "seconds": 25
+                "type": "persist"
+              },
+              "stackable": true,
+              "perStack": 0.25,
+              "maxStacks": 3,
+              "stackTrigger": {
+                "type": "resource",
+                "resource": "Endnotes on the Endgame"
               }
             }
           ]
@@ -24787,7 +24878,14 @@
                 "type": "seconds",
                 "seconds": 6
               },
-              "durationSeconds": 6
+              "durationSeconds": 6,
+              "stackable": true,
+              "perStack": 0.05,
+              "maxStacks": 6,
+              "stackTrigger": {
+                "type": "unknown"
+              },
+              "stackSeconds": 6
             }
           ]
         },
@@ -26423,7 +26521,14 @@
                 "type": "seconds",
                 "seconds": 10
               },
-              "durationSeconds": 10
+              "durationSeconds": 10,
+              "stackable": true,
+              "perStack": 0.06,
+              "maxStacks": 2,
+              "stackTrigger": {
+                "type": "unknown"
+              },
+              "stackSeconds": 10
             }
           ]
         }

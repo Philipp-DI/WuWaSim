@@ -200,6 +200,26 @@ function build(id, sonataId, rot = null, chain = 0) {
     assert('Baizhi S6 (pickup-triggered) honestly stays in the flat bundle', Math.abs((baizhi.dmgByElement[1] ?? 0) - 0.12) < 1e-9);
 }
 
+// ── a STACKING team window counts its own trigger's fires (#20): Lupa S2 ─────
+// "Performing … Heavy Attack - Wolf's Claw … gives 20% Fusion DMG Bonus to all
+// Resonators in the team for 30s, stacking up to 2 times." Each qualifying cast
+// is one stack; the team window must pay 20% per stack up to 40%, and never 0.
+{
+    const lupaR = resonatorOf(1207);
+    const spec = teamWideWindowSpecs(build(1207, 1, null, 2), lupaR).find(entry => entry.bonusKind === 'element');
+    assert('Lupa S2 is a window spec paying 20% per stack', !!spec && Math.abs(spec.bonusPct - 0.2) < 1e-9);
+    assert('Lupa S2 spec carries its stack cap', spec?.maxStacks === 2);
+
+    const lupa = build(1207, 1, ['heavy_wolf_s_claw', 'heavy_wolf_s_claw', 'heavy_wolf_s_claw'], 2);
+    const carl = build(1107, 1, meta.characters['1107'].referenceRotation);
+    const blds = { 1207: lupa, 1107: carl };
+    const r = simulateTeamRotation({ team: { slots: [1207, 1107] }, resolveBuild: (id) => blds[id], dataset: d, target: TARGET });
+    const window = (r.memberStackedBuffWindows.get(1207) ?? []).find(w => w.teamWide && /Fusion/.test(w.name));
+    const peak = Math.max(0, ...(window?.samples ?? []).map(sample => sample.stacks));
+    assert('three qualifying casts stack the team window to its cap of 2, not past it', peak === 2 && window.maxStacks === 2);
+    assert('the window opens at 1 stack, not at the cap', window?.samples?.[0]?.stacks === 1);
+}
+
 // ── incoming-resonator transfer DISPLAY (2026-07-15): Wishes' Outro transfer ──
 // The Outro→Intro handoff bundle (e.g. "+25% Glacio DMG to the incoming
 // Resonator") is applied flat to the receiving member's rotation — the display

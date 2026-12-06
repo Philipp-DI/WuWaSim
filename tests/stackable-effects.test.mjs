@@ -137,7 +137,11 @@ const mk = (effect) => [{ effect, key: 'x' }];
     let found = null;
     for (const r of d.resonators) {
         for (const ch of r.resonanceChain ?? []) {
-            const e = (ch.effects ?? []).find(x => x.stackable && x.window?.type === 'always');
+            // The wielder's own lane: a status or incoming-lane grant (Aemeath
+            // S2.2, the Tune Rupture DMG's own multiplier) never reaches
+            // collectActiveEffects, by design.
+            const e = (ch.effects ?? []).find(x => x.stackable && x.window?.type === 'always'
+                && (x.appliesTo ?? 'wielder') === 'wielder');
             if (e) { found = { r, ch, e }; break; }
         }
         if (found) break;
@@ -180,6 +184,11 @@ const mk = (effect) => [{ effect, key: 'x' }];
     assert('normalizeBuild drops a negative stored count', dirty.effectStacks['S3.1'] === undefined);
     assert('normalizeBuild coerces a numeric string', dirty.effectStacks['IH0.0'] === 2);
     assert('normalizeBuild drops a malformed slot key', dirty.effectStacks['bad key'] === undefined);
+
+    // A skill-node effect (SK) is stackable too; its stepper must be able to store a count.
+    assert('setEffectStacks accepts an SK slot key', setEffectStacks(build, 'SK0.0', 3).effectStacks['SK0.0'] === 3);
+    assert('normalizeBuild keeps an SK slot key',
+        normalizeBuild({ ...build, effectStacks: { 'SK1.2': 4 } }, { dataset: d }).effectStacks['SK1.2'] === 4);
 }
 
 // ── underivableStacks: the rows the build editor's stepper renders ──────────

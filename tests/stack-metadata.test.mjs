@@ -104,6 +104,50 @@ for (const resonator of dataset.resonators) {
     assert('parse: per-stack VALUE still comes from the value clause', stacked?.perStack === 0.15);
 }
 
+// ── A value and its cap in one breath: "N%, stacking up to M times" (#20) ────
+// No "each stack" / "per stack" wording, yet the value IS per stack. Read flat,
+// these understated by up to their cap.
+{
+    const [cantarella] = parseEffectsFromDesc('Casting Echo Skill gives 6% Havoc DMG Bonus for 10s, stacking up to 2 times.');
+    assert('one-breath: stackable', cantarella?.stackable === true);
+    assert('one-breath: perStack is the stated value', cantarella?.perStack === 0.06);
+    assert('one-breath: cap is the stated count', cantarella?.maxStacks === 2);
+    assert('one-breath: the clause duration is the stack lifetime', cantarella?.stackSeconds === 10);
+
+    const [encore] = parseEffectsFromDesc("When Basic Attack hits a target, Encore's Fusion DMG Bonus is increased by 3%, stacking up to 4 time(s) for 6s.");
+    assert('one-breath: "time(s)" reads as the cap', encore?.stackable === true && encore.maxStacks === 4);
+
+    // A clause that GRANTS a named stack is not a value clause, and stays the
+    // granting clause descStackGain reads (Youhu above still resolves 'skill').
+    const granting = parseEffectsFromDesc('Jinhsi gains one stack of Herald of Revival, stacking up to 4 times and lasting for 6s.');
+    assert('one-breath: a stack-granting clause emits no effect of its own', granting.length === 0);
+}
+
+// ── A section HEADING names the gauge its clause stacks on (#20) ─────────────
+// Luuk Herssen's Forte: the value clause never names its gauge; the heading
+// above it does, and another section of the same text says what grants it.
+{
+    const luukDesc = '## Aureole of Execution\n'
+        + 'Casting any form of [Aureole of Execution] grants 1 of [Endnotes on the Endgame] and switches [Aureole of Execution] to the next form in sequence.\n\n'
+        + '## Endnotes on the Endgame\n'
+        + "Increase the DMG Multiplier of Resonance Liberation [Rewritten in Winter's Margins] by 25%, stacking up to 3 times. "
+        + "Casting [Rewritten in Winter's Margins] or switching to another Resonator removes all stacks.";
+    const [endnotes] = parseEffectsFromDesc(luukDesc);
+    assert('heading: the clause is stackable', endnotes?.stackable === true && endnotes.perStack === 0.25 && endnotes.maxStacks === 3);
+    assert('heading: the stack source is the gauge the heading names',
+        endnotes?.stackTrigger?.type === 'resource' && endnotes.stackTrigger.resource === 'Endnotes on the Endgame');
+    assert('heading: a held gauge, not a consumed one', endnotes?.stackTrigger?.consumed !== true);
+
+    // Refusal: a heading nothing in the text grants is a section title, not a gauge.
+    const [untitled] = parseEffectsFromDesc('## Endnotes on the Endgame\n'
+        + "Increase the DMG Multiplier of Resonance Liberation [Rewritten in Winter's Margins] by 25%, stacking up to 3 times.");
+    assert('heading: an ungranted heading binds no resource', untitled?.stackable === true && untitled.stackTrigger?.type !== 'resource');
+
+    // Refusal: the heading binds only its OWN section's clauses.
+    const [elsewhere] = parseEffectsFromDesc(luukDesc.replace('## Endnotes on the Endgame\n', '## Endnotes on the Endgame\nNo value here.\n\n## Other\n'));
+    assert('heading: a clause under another heading is not bound to it', elsewhere?.stackTrigger?.type !== 'resource');
+}
+
 // ── Live dataset: the roster-wide outcome ────────────────────────────────────
 {
     // ~~17 since 2026-08-07~~ 18 since 2026-09-02: the buff-coverage pass reads
@@ -125,12 +169,17 @@ for (const resonator of dataset.resonators) {
     // not shapes COND_STACK_RE reads — so S1.0 shipped as a FLAT, unscoped 2% Crit
     // DMG and S6.1 as a flat amplify. Both now read the curated Afterflame gauge,
     // one HELD and one CONSUMED, which is why both carry a real cap of 40.
-    // 27 since 3.7: Hsin S1.0 and S3.1, Suoming S2.1 and IH1.0. All four are "a
+    // ~~27 since 3.7~~: Hsin S1.0 and S3.1, Suoming S2.1 and IH1.0. All four are "a
     // base plus an additional N% for each stack of Unison Boon", and Unison Boon
     // is not tracked, so all four carry stackTrigger 'unknown' and resolve to ONE
     // stack, which is the base value with no Boon at all — the underivable-stack
     // rule again, understating.
-    assert('the dataset still holds exactly 27 stackable effects', stackables.size === 27);
+    // 39 since #20 (2026-12-06): the one-breath shape ("N%, stacking up to M
+    // times") — Sanhua S6.0, Zhezhi S3.0, Chixia IH1.0, Mortefi IH1.0, Brant
+    // S1.0, Lupa S2.0, Aemeath S2.2, Rebecca IH0.0, Hsin IH0.1, Jiyan S5.1,
+    // Danjin S1.0, Cantarella IH1.0. Each counts its own trigger or is
+    // stacksUnknown at 1; no solo reference rotation moved.
+    assert('the dataset still holds exactly 39 stackable effects', stackables.size === 39);
 
     // Each entry below was hand-checked against the kit text in wuwa-data.json.
     const expected = {
@@ -175,6 +224,18 @@ for (const resonator of dataset.resonators) {
     const withTrigger = [...stackables.values()].filter(x => x.effect.stackTrigger?.type === 'castMatch').length;
     assert(`at least 13 stackable effects carry a real cap (got ${withCap})`, withCap >= 13);
     assert(`at least 3 stackable effects carry a resolvable trigger (got ${withTrigger})`, withTrigger >= 3);
+
+    // #20: Luuk Herssen's Forte "Endnotes on the Endgame" clause (SK0.0) counts
+    // the gauge its section heading names. The count self-scopes (the
+    // Liberation spends it all), so the window is persist, never the 25s Tune
+    // Strain duration another section of the node states.
+    const luukEndnotes = dataset.resonators.find(r => r.id === 1510)?.skillNodeEffects?.[0]?.effects
+        ?.find(effect => /stacking up to 3 times/.test(effect.condition ?? ''));
+    assert('live: Luuk SK Endnotes clause is 25% per stack to 3',
+        luukEndnotes?.stackable === true && luukEndnotes.perStack === 0.25 && luukEndnotes.maxStacks === 3);
+    assert('live: Luuk SK Endnotes clause counts the Endnotes gauge',
+        luukEndnotes?.stackTrigger?.type === 'resource' && luukEndnotes.stackTrigger.resource === 'Endnotes on the Endgame');
+    assert('live: Luuk SK Endnotes clause window is persist', luukEndnotes?.window?.type === 'persist');
 
     // No stackable effect may carry a cap of 0 or a negative/absent per-stack
     // value — either would silently zero a buff.

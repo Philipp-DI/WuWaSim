@@ -138,6 +138,13 @@ export function ceilingStacks(clause, perUnit) {
 }
 
 // Captures N in "stacking up to N time(s)" or "up to N stacks".
+// A per-stack value and its cap stated in ONE breath, with no "each stack" /
+// "per stack" wording: "gives 6% Havoc DMG Bonus for 10s, stacking up to 2
+// times". The value IS per stack. A clause that GRANTS a named stack ("gains one
+// stack of X, stacking up to 4 times") says the same words about the stack, not
+// about a value, and is excluded where this is read (STACK_GAIN_RE).
+export const STACKING_CAP_RE     = /\bstack(?:ing|able)\s+up\s+to\s+\d+\s+time/i;
+
 export const MAX_STACKS_RE       = /(?:stacking\s+)?up\s+to\s+(\d+)\s+(?:time[s]?|stack[s]?)/i;
 
 // Captures N in "The max stack of [Crown of Wills] is increased to N" — a chain
@@ -365,6 +372,32 @@ export function descStackGain(clauses) {
     for (const [phrase, type] of SKILL_PHRASE_TO_TYPE) if (phrase.test(clause)) types.add(type);
     if (types.size !== 1) return null;
     return { skillType: [...types][0], seconds: extractDurationSeconds(clause) };
+}
+
+/**
+ * The gauge a clause's stack count reads, as a `resource` stackTrigger, or null.
+ *
+ * Three shapes, tightest first. "For each [X] consumed" counts what the cast
+ * SPENDS. "Every point of [X]" counts what is HELD. A one-breath "…by 25%,
+ * stacking up to 3 times" names no gauge at all: Luuk Herssen's Forte states it
+ * under the heading "## Endnotes on the Endgame", and another section says
+ * "grants 1 of [Endnotes on the Endgame]". The heading is the gauge only when
+ * the same text GRANTS it by that bracketed name; otherwise it is a section title.
+ */
+function namedGaugeStack(clause, desc, heading, oneBreath) {
+    const consumed = clause.match(PER_RESOURCE_CONSUMED_RE);
+    if (consumed) return { type: 'resource', resource: consumed[1].trim(), consumed: true };
+    const held = clause.match(PER_RESOURCE_HELD_RE);
+    if (held) return { type: 'resource', resource: held[1].trim() };
+    if (oneBreath && grantsNamedGauge(desc, heading)) return { type: 'resource', resource: heading };
+    return null;
+}
+
+/** True when `desc` grants a count of the bracketed gauge `name` ("grants 1 of [X]", "gain 2 stacks of [X]"). */
+function grantsNamedGauge(desc, name) {
+    if (!name) return false;
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(String.raw`\b(?:grants?|gains?|obtains?)\s+(?:\d+|a|one)\s+(?:stacks?\s+)?of\s+\[` + escaped + String.raw`\]`, 'i').test(desc);
 }
 
 // Default "assume active" value for the build page, by condition kind.
@@ -668,8 +701,13 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
     // wins; these only fill in what the value clause never carried.
     const descCap  = descStackCap(clauses);
     const descGain = descStackGain(clauses);
+    // The `## Heading` a skill node's section opens with (splitClauses keeps it
+    // as its own clause). Chain and inherent descriptions have none.
+    let heading = null;
 
     for (const clause of clauses) {
+        const headingMatch = clause.match(/^##\s+(.+)$/);
+        if (headingMatch) { heading = headingMatch[1].trim(); continue; }
         const elem      = detectElement(clause);
         const skillType = detectSkillType(clause);
         const condKind  = classifyCondition(clause);
@@ -682,11 +720,9 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
         //   defaultAssume   — build-page "assume active" default (unconditional always true)
         // Detect per-stack patterns (P10-3): emit stackable metadata so the UI
         // can show a stepper instead of a checkbox and the resolver can scale.
-        const perResource = clause.match(PER_RESOURCE_CONSUMED_RE);
-        // Only when the clause is not already the CONSUMED shape: "for each [X]
-        // consumed" wins, because what a cast spends is the tighter statement.
-        const perResourceHeld = perResource ? null : clause.match(PER_RESOURCE_HELD_RE);
-        const isPerStack = COND_STACK_RE.test(clause) || perResource != null || perResourceHeld != null;
+        const oneBreath = STACKING_CAP_RE.test(clause) && !STACK_GAIN_RE.test(clause);
+        const gaugeStack = namedGaugeStack(clause, desc, heading, oneBreath);
+        const isPerStack = COND_STACK_RE.test(clause) || oneBreath || gaugeStack != null;
         const maxStacksMatch = isPerStack ? clause.match(MAX_STACKS_RE) : null;
 
         // Unified trigger × window (P11 §A) — additive alongside the legacy fields.
@@ -702,13 +738,9 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
         // and the clause states which one. Nothing else can answer it — the
         // effect's own castMatch trigger would count casts, not cores.
         const stackTrigger = !isPerStack ? undefined
-            : perResource
-                ? { type: 'resource', resource: perResource[1].trim(), consumed: true }
-                : perResourceHeld
-                    ? { type: 'resource', resource: perResourceHeld[1].trim() }
-                    : ownStackTrigger ?? (descGain
-                    ? { type: 'castMatch', skillType: descGain.skillType, phrase: null }
-                    : { type: 'unknown' });
+            : gaugeStack ?? ownStackTrigger ?? (descGain
+                ? { type: 'castMatch', skillType: descGain.skillType, phrase: null }
+                : { type: 'unknown' });
         // How long ONE stack lives, so the sim can decay a stack count instead
         // of treating every past cast as still standing. Stated on whichever
         // clause carries it — the granting one ("lasting for 7s") or the value
@@ -756,7 +788,7 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
                 // When the counted thing is the gauge the clause itself names,
                 // the two quantities are the same one and the division holds.
                 maxStacks: maxStacksMatch ? parseInt(maxStacksMatch[1], 10)
-                    : descCap ?? ((perResource || perResourceHeld)
+                    : descCap ?? (gaugeStack
                         ? ceilingStacks(clause, effect.value) : null),
                 stackTrigger,
                 ...(stackSeconds != null ? { stackSeconds } : {}),

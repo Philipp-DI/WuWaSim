@@ -85,10 +85,10 @@ const ALLOW = new Map(Object.entries({
         + 'Resonance Liberation - Clear As Day, Lucilla grants the following enhancements…". '
         + "CLAUDE.md's own \"leading TRIGGER is not the SCOPE\" invariant; the grant itself states "
         + 'no category, and her kit reads no liberation bucket under either mode.',
-    '1412.SN0.2': 'Sigrika: the same grant restated in her Forte text ("[Innate Gift?] … 30% DMG '
-        + "Amplification\"), same 'forte'-from-a-name cause and same Innate Gift? blocker — and it "
-        + 'lives in skillNodeEffects, which effect-overrides.json CANNOT address (the slot '
-        + 'namespaces are only S<level>.<index> and IH<node>.<index>).',
+    '1412.SK0.2': 'Sigrika: the same grant restated in her Forte text ("[Innate Gift?] … 30% DMG '
+        + "Amplification\"), same 'forte'-from-a-name cause and same Innate Gift? blocker. Its "
+        + 'skillNodeEffects slot is addressable by effect-overrides.json since #20, so curating it '
+        + 'the way her S6.1 was is no longer blocked by structure; the Innate Gift? gauge still is.',
 }));
 
 // ── The six attribution tags come from the GAME, and 'forte' is not one ──────
@@ -149,8 +149,7 @@ for (const resonator of dataset.resonators) {
     const lanes = [
         [resonator.resonanceChain, (ni, ei) => `S${ni + 1}.${ei}`],
         [resonator.inherentSkills, (ni, ei) => `IH${ni}.${ei}`],
-        // NOT an addressable override slot — named for reporting only.
-        [resonator.skillNodeEffects, (ni, ei) => `SN${ni}.${ei}`],
+        [resonator.skillNodeEffects, (ni, ei) => `SK${ni}.${ei}`],
     ];
     for (const [nodes, slotOf] of lanes) {
         (nodes ?? []).forEach((node, ni) => (node.effects ?? []).forEach((effect, ei) => {
@@ -201,10 +200,9 @@ for (const resonator of dataset.resonators) {
     // (bound to Sweet Dream's own nine keys + the Budding Mode gate) and Taoqi's
     // S5.0 (bound to the three Timed Counters stages that ARE Power Shift).
     // The two that remain are Sigrika's, blocked behind the Innate Gift? gauge.
-    // The last one is Sigrika's SN0.2, and it is stuck for a STRUCTURAL reason
-    // rather than an unresolved one: her S6.1 states the same grant and was
-    // scoped from the description on 2026-10-04, but SN0.2 lives in
-    // skillNodeEffects, which effect-overrides.json cannot address at all.
+    // The last one is Sigrika's SK0.2: her S6.1 states the same grant and was
+    // scoped from the description on 2026-10-04; SK0.2 has been addressable by
+    // effect-overrides.json since #20 and waits on the same Innate Gift? gauge.
     assert(`'forte' accounts for 1 dead scope, lifted from a skill NAME`, forteDead === 1);
 }
 

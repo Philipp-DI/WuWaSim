@@ -288,7 +288,7 @@ export function normalizeBuild(input, { dataset, onNotice } = {}) {
         openerRotation,
         statOverrides: input.statOverrides && typeof input.statOverrides === 'object'
             ? { ...input.statOverrides } : {},
-        // User-supplied stack counts, keyed `S{level}.{index}` / `IH{node}.{index}`
+        // User-supplied stack counts, keyed `S{level}.{index}` / `IH{node}.{index}` / `SK{node}.{index}`
         // (the CLAUDE.md effect-slot key format). Only for effects whose stack
         // count the rotation cannot describe — buffs.js scaleEffect reports those
         // as `stacksUnknown` and the build editor offers a stepper. Non-numeric
@@ -310,7 +310,7 @@ export function normalizeBuild(input, { dataset, onNotice } = {}) {
 // object is the normal state — a stack count is stored only where the user set
 // one, so absence means "let the engine decide", not "zero stacks". A key that
 // moved in a one-time slot migration is carried to its new slot.
-const EFFECT_SLOT_KEY_RE = /^(?:S\d+|IH\d+)\.\d+$/;
+const EFFECT_SLOT_KEY_RE = /^(?:S\d+|IH\d+|SK\d+)\.\d+$/;
 function normalizeEffectStacks(input, resonatorId) {
     const out = {};
     if (!input || typeof input !== 'object') return out;
@@ -382,7 +382,7 @@ export function setInherentSkill(build, index, active) {
  * setting 0, which asserts the effect genuinely has no stacks.
  *
  * @param {object} build
- * @param {string} key   `S{level}.{index}` or `IH{node}.{index}`
+ * @param {string} key   `S{level}.{index}`, `IH{node}.{index}` or `SK{node}.{index}`
  * @param {number|null} count
  */
 export function setEffectStacks(build, key, count) {

@@ -833,12 +833,13 @@ export function teamWideWindowSpecs(build, resonator) {
         if (effect.mode && effect.mode !== mode) continue;
         if (!isWindowableTeamEffect(effect)) continue;
         const scaled = scaleEffect(effect, ctx, key);
-        const value = scaled.value ?? 0;
+        const { value, maxStacks } = windowSpecStacking(effect, scaled);
         if (!(value > 0)) continue;
         const kind = TEAM_EFFECT_BONUS_KIND[scaled.stat];
         specs.push({
             key,
-            label: key.startsWith('IH') ? `Inherent ${key.split('.')[0]}` : `Chain ${key.split('.')[0]}`,
+            maxStacks,
+            label: slotLabel(key),
             bonusPct: value,
             bonusKind: kind === 'dmgType' ? 'unknown' : kind,
             element: kind === 'element' ? scaled.element : null,
@@ -850,6 +851,26 @@ export function teamWideWindowSpecs(build, resonator) {
         });
     }
     return specs;
+}
+
+/**
+ * A team window's per-window value and stack cap. A stack per fire of the
+ * effect's OWN trigger (Lupa S2: each qualifying cast is one stack) is counted
+ * by team-sim over the fires inside each window, so the spec carries the
+ * per-stack value and the cap; the rotation-less ctx would count 0 here.
+ */
+function windowSpecStacking(effect, scaled) {
+    const stacksPerFire = scaled.stacksSource === 'derived'
+        && effect.stackTrigger?.skillType === effect.trigger?.skillType;
+    return stacksPerFire
+        ? { value: effect.perStack, maxStacks: effect.maxStacks ?? 1 }
+        : { value: scaled.value ?? 0, maxStacks: 1 };
+}
+
+/** "Chain S2" / "Inherent IH0" / "Skill node SK0" for an effect-slot key. */
+function slotLabel(key) {
+    const kind = key.startsWith('IH') ? 'Inherent' : key.startsWith('SK') ? 'Skill node' : 'Chain';
+    return `${kind} ${key.split('.')[0]}`;
 }
 
 // NOTE (2026-07-15): the former sonataTeamWideContribution (flat-full-value

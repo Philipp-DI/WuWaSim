@@ -26,7 +26,7 @@ Cross-cutting only; area invariants live in `.claude/rules/` (below). Code cites
 
 | Invariant | Detail |
 | --- | --- |
-| Effect-slot key format | `S{level}.{index}` for chain effects, `IH{node}.{index}` for inherent effects. Used by `effect-overrides.json`, `build.effectStacks`, and every effect-keyed UI strip |
+| Effect-slot key format | `S{level}.{index}` for chain effects, `IH{node}.{index}` for inherent effects, `SK{node}.{index}` for skill-node effects. Used by `effect-overrides.json`, `build.effectStacks`, and every effect-keyed UI strip. History: `docs/history/rules/CLAUDE.md.md` |
 | `multiplierUp` matches NODE skillType | e.g. a `forte_heavy` node uses `'heavy'` for multiplierUp matching |
 | DMG bonus matches FORMULA type | `dmgBonusBySkillType` keys match the `skillType` field in formula.js skill objects (fed `formulaType`, NOT the node skillType) |
 | Stat nodes authoritative source | Per-node `skillTreeBonuses` (col/tier) is authoritative; `dataset.skillTree` aggregated table is fallback only |

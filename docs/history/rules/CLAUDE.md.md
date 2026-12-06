@@ -15,6 +15,14 @@ baseline is needed (the Stop hook runs them after); subagents only for data look
 Verified protocol; history files only for sessions that changed something, ~25 lines;
 commit messages drop the Files changed / Files NOT touched sections.
 
+## Effect-slot key format
+
+Superseded 2026-12-06 by #20 (`docs/history/2026-12-06-stacking-clauses-sk-slots.md`):
+roadmap step 4 had already added and frozen the `SK{node}.{index}` namespace,
+but `effect-overrides.json` and `build.effectStacks` could not address it. Verbatim:
+
+> | Effect-slot key format | `S{level}.{index}` for chain effects, `IH{node}.{index}` for inherent effects. Used by `effect-overrides.json`, `build.effectStacks`, and every effect-keyed UI strip |
+
 ## Effect-slot keys are FROZEN before anything reads them
 
 Superseded 2026-11-21 by roadmap step 4 (#102, `docs/history/2026-11-21-step-4-freeze-phase.md`):

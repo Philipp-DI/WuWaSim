@@ -7,7 +7,9 @@
  * tools/preprocess.mjs after the freeze; imported by
  * tests/effect-overrides.test.mjs to exercise the mechanism on fixtures.
  *
- * slotKey: 'S<level>.<index>' (chain) or 'IH<node>.<index>' (inherent).
+ * slotKey: 'S<level>.<index>' (chain), 'IH<node>.<index>' (inherent) or
+ * 'SK<node>.<index>' (skill node: an effect stated inside a Skill / Forte /
+ * Liberation node).
  */
 import { requireFrozenTable } from './preprocess/effect-freeze.mjs';
 
@@ -27,6 +29,11 @@ export function effectSlot(resonator, key) {
     match = /^IH(\d+)\.(\d+)$/.exec(key);
     if (match) {
         const node = (resonator.inherentSkills ?? [])[Number(match[1])];
+        return node ? { effects: (node.effects ??= []), index: Number(match[2]) } : null;
+    }
+    match = /^SK(\d+)\.(\d+)$/.exec(key);
+    if (match) {
+        const node = (resonator.skillNodeEffects ?? [])[Number(match[1])];
         return node ? { effects: (node.effects ??= []), index: Number(match[2]) } : null;
     }
     return null;
