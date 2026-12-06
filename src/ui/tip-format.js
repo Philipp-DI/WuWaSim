@@ -102,6 +102,18 @@ function timingLines(def) {
 }
 
 /**
+ * The words for a sim step's hit-timing reason code (#111): a step with no
+ * extracted per-hit times has its buffs judged at the cast's start.
+ *
+ * @param {object} step  a sim step
+ * @returns {string} '' when the step's hits are timed one by one
+ */
+export function formatHitTiming(step) {
+    if (step?.hitTimingReason !== 'noPerHitTime') return '';
+    return 'Timing per step · buffs are judged at the cast\'s start (no per-hit times for this ability)';
+}
+
+/**
  * @param {object} def  a skill-map entry (or a sim step — same field names)
  * @returns {string} plain text, newline-separated; '' when nothing is measured
  */

@@ -235,8 +235,16 @@ scope (named skill keys, element, attribution, node type) and its time window
 against the hit. The stat buckets (`formula.js`), chain/inherent effects
 (`buffs.js resolveChainInherentContext` and the `seconds` window gate),
 amplify scopes and gear target modifiers (`skill.js`), and buff windows
-(`buff-windows.js applyBuffsToSteps`, `windowStacksAtStep`) all call it. Every
-hit still sits at its step start (ROADMAP step 12).
+(`buff-windows.js applyBuffsToSteps`, `windowStacksAtStep`) all call it. ~~Every
+hit still sits at its step start (ROADMAP step 12).~~ Each hit is judged when it
+lands (ROADMAP step 13): a key's `hitTimes` (`tools/preprocess/hit-times.mjs`,
+from `perHitTimes` in `actionable-times.json`) become `instances` on its
+resolved row (`skill.js`), each with its offset from the step start and its
+share of the row. `applyBuffsToSteps` judges every window at
+`step.startTime + offset` (`windowStacksOnHit`), and `sim.js effectsAtHitFor`
+re-tests the `seconds` gate at each hit's game time. A key without times is
+judged at its step start, and its step says so (`hitTimingReason:
+'noPerHitTime'`).
 
 If you are adding a buff source: pick the ONE path that matches its shape.
 Never let a buff flow through two paths — that is the double-count bug class

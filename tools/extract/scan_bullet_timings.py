@@ -152,8 +152,15 @@ def curve_path(asset, objref):
 
 
 def hit_schedule_of(row, asset):
-    """The bullet row's hit schedule and attacker hit-stop, or None if neither
-    the row nor any child it spawns can touch the attacker's clock."""
+    """The bullet row's hit schedule and attacker hit-stop, or None if the row
+    deals no damage and neither it nor any child it spawns can touch the
+    attacker's clock.
+
+    A damaging row is kept for its hit times (#111). Its damage ids are kept in
+    the client's order: when 多伤害ID (MultiDamageId) is set, hit k applies
+    entry k and the bullet stops hitting past the end of the list; otherwise
+    every hit applies 伤害ID (BulletCollisionSystem.js, the MultiDamageId
+    branch of the hit loop)."""
     base = row.get('基础设置') or {}
     dilation = row.get('时间膨胀') or {}
     attack = dilation.get('攻击顿帧') or {}
@@ -165,8 +172,12 @@ def hit_schedule_of(row, asset):
         'trigger': enum_ordinal(child.get('召唤触发')),
     } for child in (row.get('子子弹设置') or [])
         if isinstance(child, dict) and child.get('召唤子弹ID')]
+    damage_id = base.get('伤害ID')
+    damage_id = str(damage_id) if isinstance(damage_id, int) and damage_id else None
+    multi_damage_ids = [str(value) for value in (base.get('多伤害ID') or [])
+                        if isinstance(value, int) and value]
     duration = attack.get('时间膨胀时长') or 0
-    if duration <= 0 and not children:
+    if duration <= 0 and not children and not damage_id and not multi_damage_ids:
         return None
     curve_ref = (attack.get('时间膨胀变化曲线') or {}).get('__objref') or 0
     return {
@@ -192,6 +203,8 @@ def hit_schedule_of(row, asset):
             'ignoresAttacker': bool(dilation.get('攻击顿帧忽略攻击者')),
         },
         'children': children,
+        'damageId': damage_id,
+        'multiDamageIds': multi_damage_ids,
     }
 
 

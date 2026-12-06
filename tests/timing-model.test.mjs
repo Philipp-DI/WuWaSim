@@ -18,11 +18,14 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { simulateRotation, resolveFreezeTime, resolveFreezeSchedule, resolveTimingSource, deriveGameTimes,
+import { simulateRotation, resolveFreezeTime, resolveFreezeSchedule, resolveTimingSource, deriveGameTimes, effectsAtHitFor,
     resolveStepDuration } from '../src/core/sim.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { annotateStepCooldowns } from '../src/core/cooldowns.js';
 import { stackTimeline } from '../src/core/buffs/buff-timeline.js';
+import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
+import { effectsActiveAtStepDetailed } from '../src/core/buffs.js';
+import { hitTimesFor } from '../tools/preprocess/hit-times.mjs';
 import { createBuild, setEcho } from '../src/core/build.js';
 import { createTeam, setTeamSlot } from '../src/core/team.js';
 
@@ -383,6 +386,14 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     const simJ3 = simulateRotation({ build: bj3, dataset: d, target });
     assert('the FIRST step of a shared source pays it, whichever key that is',
         close(simJ3.steps[0].freezeTime, solar.freezeTime) && simJ3.steps[1].freezeTime === 0);
+
+    // Per-hit times (#111): the step whose animation's freeze is paid on another
+    // step has no freeze to place its hits in, though they land inside it in
+    // the game, so it is timed per step (maintainer, 2026-12-06). The step that
+    // pays the freeze keeps its hit times.
+    assert('the paying step keeps its per-hit times', simJ.steps[0].resolved.hits[0].instances?.length > 0);
+    assert('the step whose shared freeze was paid elsewhere is timed per step',
+        stella.hitTimes?.length > 0 && simJ.steps[1].hitTimingReason === 'noPerHitTime');
 }
 
 // ── simulateRotation: Liberation freeze end-to-end ───────────────────────────
@@ -665,6 +676,108 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     });
     assert('every loop key that reaches the dataset is flagged as per-iteration',
         loopKeys.length > 0 && unflagged.length === 0);
+}
+
+// ── Per-hit times (#111): a buff is judged when each hit lands ──────────────
+// hitTimesFor turns the extractor's per-hit instants into the dataset's
+// { at, share } list; a share is the instance's own rate over the row's.
+{
+    const flat = value => Array(20).fill(value);
+    const timed = hitTimesFor({
+        entry: { perHitTimes: [{ damageId: 'a', at: 0.1 }, { damageId: 'b', at: 0.4 }, { damageId: 'a', at: 0.2 }] },
+        rowCount: 1, hitIds: ['a', 'a', 'b'], hitRates: [flat(100), flat(100), flat(200)],
+    });
+    assert('hits are listed in time order with each instance\'s rate share',
+        JSON.stringify(timed.hitTimes) === JSON.stringify([{ at: 0.1, share: 0.25 }, { at: 0.2, share: 0.25 }, { at: 0.4, share: 0.5 }]));
+    const levelled = hitTimesFor({
+        entry: { perHitTimes: [{ damageId: 'a', at: 0 }, { damageId: 'b', at: 0.1 }] },
+        rowCount: 1, hitIds: ['a', 'b'], hitRates: [flat(100), flat(100).map((value, level) => value + level)],
+    });
+    assert('a share that changes with skill level is refused', levelled.hitTimes === undefined
+        && levelled.hitTimeReason === 'sharesVaryByLevel');
+    const twoRows = hitTimesFor({ entry: { perHitTimes: [{ damageId: 'a', at: 0 }] }, rowCount: 2, hitIds: ['a'], hitRates: [flat(1)] });
+    assert('a key of two damage rows is refused', twoRows.hitTimeReason === 'multipleRows');
+    const refused = hitTimesFor({ entry: { perHitTimes: null, perHitTimeReason: 'lateHit' }, rowCount: 1, hitIds: ['a'], hitRates: [flat(1)] });
+    assert('the extractor\'s reason passes through', refused.hitTimeReason === 'lateHit');
+}
+
+// A window that ends mid-step pays only the hits before its end, and one that
+// starts mid-step only the hits after (#46: Mortefi's Flaming Woolies, 8 equal
+// hits, ±4.76 % on a +10 % amplify window).
+{
+    const hitResult = { expected: 800, crit: 1600, nonCrit: 400 };
+    const instances = Array.from({ length: 8 }, (unused, index) => ({
+        offset: 0.5 + 0.1 * index, share: 0.125, expected: 100, crit: 200, nonCrit: 50,
+    }));
+    const makeStep = () => ({
+        index: 0, startTime: 1, endTime: 3, stepDamage: 800, stepCrit: 1600, stepNonCrit: 400,
+        resolved: { hits: [{ id: 1, skill: { element: 2, dmgType: 'skill' }, result: { ...hitResult }, instances }] },
+    });
+    const amplify = (start, end) => ({ name: 'test', bonusKind: 'amplify', bonusPct: 0.1, start, end, stacks: 1 });
+    const ending = [makeStep()];
+    applyBuffsToSteps(ending, [amplify(0, 1.9)]);   // hits at 1.5..1.8 inside, 1.9..2.2 outside
+    assert(`a window ending mid-step pays 4 of 8 hits (${ending[0].stepDamage})`, close(ending[0].stepDamage, 800 + 4 * 100 * 0.1));
+    const starting = [makeStep()];
+    applyBuffsToSteps(starting, [amplify(1.9, 10)]);
+    assert(`a window starting mid-step pays the 4 later hits (${starting[0].stepDamage})`, close(starting[0].stepDamage, 800 + 4 * 100 * 0.1));
+    const whole = [makeStep()];
+    applyBuffsToSteps(whole, [amplify(0, 10)]);
+    assert('a window covering the step pays every hit', close(whole[0].stepDamage, 880));
+    // A freeze holds every buff timer (a Liberation's whole animation): a hit
+    // inside it sees the window as at the step start. Xuanling's Liberation
+    // lost a teammate's 6 % this way until the freeze was honoured.
+    const frozen = [{ ...makeStep(), stepDuration: 2, gameStartTime: 1, gameEndTime: 1 }];
+    applyBuffsToSteps(frozen, [amplify(0, 1.9)]);
+    assert(`a hit inside the step's freeze keeps a window that runs out in real time (${frozen[0].stepDamage})`,
+        close(frozen[0].stepDamage, 880));
+}
+
+// A 'seconds' effect that runs out mid-step stops paying the later hits; a
+// freeze holds the game clock, so hits inside it see the step start (#111).
+{
+    const effect = { stat: 'critRate', value: 0.15, trigger: { type: 'castMatch', skillType: 'basic' }, window: { type: 'seconds', seconds: 10 } };
+    const unlocked = [{ effect, key: 'S1.0' }];
+    const context = { startTime: 9.5, activeStates: new Set(), firedTypes: new Set(['basic']), lastFireEndByType: new Map([['basic', 0]]),
+        fireCountByType: new Map([['basic', 1]]) };
+    const detailed = effectsActiveAtStepDetailed(unlocked, context);
+    assert('a live seconds effect records when it runs out', detailed[0]?.activeUntil === 10);
+    const def = { hitTimes: [{ at: 0.2, share: 0.5 }, { at: 0.6, share: 0.5 }] };
+    const atHit = effectsAtHitFor(def, detailed, context.startTime, 0);
+    assert('a hit before the effect runs out sees the step\'s effects',
+        atHit(0.2).length === 1 && atHit(0.2)[0] === detailed[0].effect);
+    assert('a hit after it runs out sees none', atHit(0.6).length === 0);
+    const frozen = effectsAtHitFor(def, detailed, context.startTime, 1);
+    assert('a hit inside the step\'s freeze sees the step start', frozen(0.6).length === 1);
+    assert('no seconds effect live: no per-hit resolution', effectsAtHitFor(def, [], context.startTime, 0) === null);
+}
+
+// The dataset carries the times, and a key without them says why.
+{
+    const sanhua = d.autoSkillMap['1102'].basic_3;
+    assert('Sanhua basic 3 lands 4 equal hits 0.1 s apart (#64\'s prediction)',
+        JSON.stringify(sanhua.hitTimes?.map(hit => hit.at)) === JSON.stringify([0.299, 0.399, 0.499, 0.599])
+        && sanhua.hitTimes.every(hit => close(hit.share, 0.25)));
+    assert('Changli\'s Liberation hit lands 2.72 s into the step',
+        d.autoSkillMap['1205'].liberation.hitTimes?.length === 1 && close(d.autoSkillMap['1205'].liberation.hitTimes[0].at, 2.721, 1e-3));
+    let unexplained = 0;
+    for (const skills of Object.values(d.autoSkillMap)) {
+        for (const def of Object.values(skills)) {
+            if (def.damageIds?.length && !def.hitTimes && !def.hitTimeReason) unexplained++;
+        }
+    }
+    assert('every damaging key carries hit times or a reason', unexplained === 0);
+}
+
+// A step without per-hit times is timed per step and says so (noPerHitTime).
+{
+    const build = createBuild(d.resonators.find(resonator => resonator.id === 1102));
+    build.rotation = ['basic_3', 'forte_heavy_detonate_damage'];
+    const [timedStep, perStep] = simulateRotation({ build, dataset: d, target }).steps;
+    assert('a timed step carries its hit instances', timedStep.resolved.hits[0].instances?.length === 4
+        && timedStep.hitTimingReason === undefined);
+    assert('the dataset refuses Sanhua\'s Detonate (its bullet follows the attacker\'s hit-stop)',
+        d.autoSkillMap['1102'].forte_heavy_detonate_damage.hitTimeReason === 'slowedBullet');
+    assert('an untimed step carries noPerHitTime', perStep.hitTimingReason === 'noPerHitTime');
 }
 
 console.log(`timing-model: ${passed} passed, ${failed} failed`);

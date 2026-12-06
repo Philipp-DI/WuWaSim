@@ -8,7 +8,7 @@ import { checkRotation } from "../../../core/rotation-check.js";
 import { api } from "./state.js";
 import { appendRotationStep, moveRotationStep } from "../../../core/build.js";
 import { esc } from "../../dom.js";
-import { extractSkillSection, formatTimingFacts } from "../../tip-format.js";
+import { extractSkillSection, formatTimingFacts, formatHitTiming } from "../../tip-format.js";
 import { fmtPctTrim, renderTrackBoard, stackBandsFromSamples } from "../buff-bar.js";
 import { listRotationPresets } from "../../../data/storage.js";
 import { proposeTriggeredInsert } from "../../../core/rotation-triggers.js";
@@ -267,6 +267,7 @@ export function renderRotationSequence(sim, grantChipByIndex = new Map()) {
             + (step.freezeTime > 0 ? ` · Freezes the clock for ${fmtTime(step.freezeTime)}` : ""),
           formatTimingFacts(skillMap?.[step.skillKey] ?? step),
           timingNote(step.timingSource, step.timingProvisional),
+          formatHitTiming(step),
           // Tune Break cannot crit — the tune-bar formula has no crit term —
           // so printing equal crit/non-crit branches reads as a coincidence
           // rather than as the mechanic.

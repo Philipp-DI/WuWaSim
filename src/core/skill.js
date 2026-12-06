@@ -70,6 +70,51 @@ function amplifyModifierScope(scope) {
     return null;
 }
 
+/**
+ * The game hits of the key's timed row (#111): each with its offset from the
+ * step start, its share of the row, and its share of the damage, priced under
+ * the effects live when it lands. `resultFor(effects)` resolves the whole row.
+ */
+function timedInstances(hitTimes, effects, effectsAtHit, resultFor) {
+    const resultByEffects = new Map([[effects, resultFor(effects)]]);
+    return hitTimes.map(({ at, share }) => {
+        const atHit = effectsAtHit?.(at) ?? effects;
+        if (!resultByEffects.has(atHit)) resultByEffects.set(atHit, resultFor(atHit));
+        const result = resultByEffects.get(atHit);
+        return { offset: at, share, expected: result.expected * share, crit: result.crit * share,
+                 nonCrit: result.nonCrit * share, split: atHit !== effects };
+    });
+}
+
+/** A row whose hits saw different effects: its damage is the sum of theirs. */
+function summedResult(result, instances) {
+    const sum = field => instances.reduce((total, instance) => total + instance[field], 0);
+    const expected = sum('expected');
+    return { ...result, damage: expected, expected, crit: sum('crit'), nonCrit: sum('nonCrit'), splitByHitTime: true };
+}
+
+/**
+ * resolveSkill, with the key's own row split into its timed game hits
+ * (#111). Per-hit times belong to that row (a chain-added row has none). With
+ * `effectsAtHit` (offset -> effects, sim.js effectsAtHitFor) a hit that lands
+ * after a 'seconds' effect ran out is priced without it.
+ */
+export function resolveTimedSkill(args) {
+    const resolved = resolveSkill(args);
+    const { skillDef, activeEffects, effectsAtHit = null } = args;
+    const hitTimes = skillDef?.damageIds?.length === 1 ? skillDef.hitTimes : null;
+    const timedHit = resolved?.hits[0];
+    if (!hitTimes || timedHit?.id !== skillDef.damageIds[0]) return resolved;
+    const resultFor = effects => (effects === activeEffects ? timedHit.result
+        : resolveSkill({ ...args, activeEffects: effects }).hits[0].result);
+    const instances = timedInstances(hitTimes, activeEffects, effectsAtHit, resultFor);
+    const result = instances.some(instance => instance.split) ? summedResult(timedHit.result, instances) : timedHit.result;
+    const hits = [{ ...timedHit, result, instances }, ...resolved.hits.slice(1)];
+    const total = field => hits.reduce((sum, hit) => sum + hit.result[field], 0);
+    return result === timedHit.result ? { ...resolved, hits }
+        : { ...resolved, hits, totalExpected: total('expected'), totalCrit: total('crit'), totalNonCrit: total('nonCrit') };
+}
+
 export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null }) {
     if (!skillDef || !build || !dataset || !stats || !target) return null;
 

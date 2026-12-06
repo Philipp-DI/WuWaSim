@@ -537,7 +537,7 @@ export function projectNanokaCharacterFull(nChar) {
             // when `format` is present and wins for relatedPropId.
             // P13-fix-3: full rate-VECTOR matching + ID-adjacency clustering
             // over EVERY term of the multiplier string (see matchRowHits).
-            const { energy: rowEnergyGen, concerto: rowConcertoGen, hitTypes: rowHitTypes, hitIds: rowHitIds } = rowHitMatches[rowIndex];
+            const { energy: rowEnergyGen, concerto: rowConcertoGen, hitTypes: rowHitTypes, hitIds: rowHitIds, hitRates: rowHitRates } = rowHitMatches[rowIndex];
             const firstMult = String(mults[0] ?? '').split('+')[0].split('*')[0].replace('%', '').trim();
             const firstVal  = parseFloat(firstMult);
 
@@ -596,7 +596,7 @@ export function projectNanokaCharacterFull(nChar) {
                     // BinData damage IDs) — the join key for external BinData
                     // overlays (data/hit-map.json; see the write in main()).
                     // NOT copied onto autoSkillMap entries (runtime never needs it).
-                    hitIds:        rowHitIds,
+                    hitIds:        rowHitIds, hitRates: rowHitRates,   // aligned (rate-match.mjs)
                 });
             } else if (cls === 'heal' || cls === 'shield') {
                 // Support rows: heal or shield values.

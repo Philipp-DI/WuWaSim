@@ -51,6 +51,7 @@ import {
     projectEchoMainStats, projectEchoSubStats, extractEchoMainSlotBuffs,
 } from './preprocess/echoes.mjs';
 import { projectSonata, projectNanokaSonatas } from './preprocess/sonatas.mjs';
+import { stampHitTimes } from './preprocess/hit-times.mjs';
 
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -137,6 +138,27 @@ function skillNodeDesc(def, resonator) {
  * A null staminaCost / interruptLevel means the rows describing this animation
  * DISAGREED, not that the cost is zero — see unanimousField in map-timings.mjs.
  */
+/** A resonator's measured Tune Break timing onto its own node; true when stamped. */
+function stampTuneBreakTiming(resonator, entry) {
+    if (!resonator?.tuneBreak || !(entry.stepDuration > 0)) return false;
+    Object.assign(resonator.tuneBreak, {
+        stepDuration: entry.stepDuration,
+        stepDurationRule: entry.stepDurationRule,
+        // Measured TimeStopRequest: the Tune Break animation
+        // stops the combat clock for its whole length, which
+        // is why it is stamped rather than left to
+        // resolveFreezeTime's cinematic gate (that reads a
+        // skillType this step does not have).
+        freezeTime: entry.freezeTime ?? 0,
+        hitCount: entry.hitCount ?? null,
+        interruptLevel: entry.interruptLevel ?? null,
+        sourceSkillId: entry.sourceSkillId ?? null,
+        sourceSkillName: entry.sourceSkillName ?? null,
+        timingSource: entry.provenance === 'curated' ? 'curated' : 'extracted',
+    });
+    return true;
+}
+
 function stampAbilityFacts(step, entry, key) {
     if (entry.nextAttAt != null) step.nextAttAt = entry.nextAttAt;
     if (entry.firstDamageAt != null) step.firstDamageAt = entry.firstDamageAt;
@@ -715,25 +737,7 @@ async function main() {
                 // than by hit id — map-timings.mjs, route 'breakWeakness'). Its
                 // measurement lands on the resonator's own node instead.
                 if (key === '__tunebreak__') {
-                    const resonator = resonators.find(entry_ => String(entry_.id) === rid);
-                    if (resonator?.tuneBreak && entry.stepDuration > 0) {
-                        Object.assign(resonator.tuneBreak, {
-                            stepDuration: entry.stepDuration,
-                            stepDurationRule: entry.stepDurationRule,
-                            // Measured TimeStopRequest: the Tune Break animation
-                            // stops the combat clock for its whole length, which
-                            // is why it is stamped rather than left to
-                            // resolveFreezeTime's cinematic gate (that reads a
-                            // skillType this step does not have).
-                            freezeTime: entry.freezeTime ?? 0,
-                            hitCount: entry.hitCount ?? null,
-                            interruptLevel: entry.interruptLevel ?? null,
-                            sourceSkillId: entry.sourceSkillId ?? null,
-                            sourceSkillName: entry.sourceSkillName ?? null,
-                            timingSource: entry.provenance === 'curated' ? 'curated' : 'extracted',
-                        });
-                        tuneBreakTimed++;
-                    }
+                    if (stampTuneBreakTiming(resonators.find(entry_ => String(entry_.id) === rid), entry)) tuneBreakTimed++;
                     continue;
                 }
                 const step = autoSkillMap[rid]?.[key];
@@ -799,6 +803,7 @@ async function main() {
             + 'every step keeps its fabricated per-type stepDuration\n');
     }
 
+    stampHitTimes(autoSkillMap, charsToProcess, measuredPath);
     const nanokaSkillCount = Object.values(autoSkillMap)
         .reduce((count, map) => count + Object.keys(map).length, 0);
     process.stderr.write(`  autoSkillMap: ${nanokaSkillCount} steps across ${Object.keys(autoSkillMap).length} chars\n`);

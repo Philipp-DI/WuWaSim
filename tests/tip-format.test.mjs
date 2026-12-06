@@ -10,7 +10,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { formatTipDesc, extractSkillSection, formatTimingFacts } from '../src/ui/tip-format.js';
+import { formatTipDesc, extractSkillSection, formatTimingFacts, formatHitTiming } from '../src/ui/tip-format.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -216,6 +216,15 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         warned > 0 && warned < 25);
     assert('no step claims "keeps resolving" without a resolved animation behind it',
         unearnedDefault === 0);
+}
+
+// ── formatHitTiming ──────────────────────────────────────────────────────────
+// A step whose hits have no extracted times is judged at its start; the core's
+// reason code is worded, never left silent (#111).
+{
+    assert('noPerHitTime is worded as "timing per step"',
+        formatHitTiming({ hitTimingReason: 'noPerHitTime' }).startsWith('Timing per step'));
+    assert('a step timed per hit shows nothing', formatHitTiming({}) === '' && formatHitTiming(null) === '');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

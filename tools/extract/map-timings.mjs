@@ -40,7 +40,7 @@ import { resolveSkillId } from './skill-row-id.mjs';
 import { hitMapHash } from './hit-map-hash.mjs';
 import { dispatchTargetsById, withDispatchTargets } from './damage-dispatch.mjs';
 import { genreCategoryOf } from './skill-genre.mjs';
-import { mapStepToWorldTime } from './hit-stop.mjs';
+import { mapStepToWorldTime, recordDamageHits } from './hit-stop.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -245,6 +245,75 @@ function withHitStop(fields, montage) {
     };
 }
 
+// -- per-hit times (#111, decided in #66, formula confirmed in #72) -----------
+const PER_HIT_TIME_REASONS = Object.freeze([
+    'noMontage', 'noHitTimes', 'childBulletUntimed', 'slowedBullet', 'hitCountMismatch', 'lateHit',
+]);
+// #66 item 3: a hit this long after the key's last spawn is refused, not timed.
+const LATE_HIT_SECONDS = 1;
+
+/**
+ * When each of this key's damage instances lands, in world seconds from the
+ * step start (lead-in phase included), on the same clock as withHitStop.
+ * Refused, with a reason, when (#66 item 3, #72 item 3):
+ *   slowedBullet      a damaging bullet's clock follows the attacker's hit-stop;
+ *   hitCountMismatch  the hits recorded for the key's damage ids are not the
+ *                     hit-map's instances, id for id (the tooltip's ×N is the
+ *                     count authority);
+ *   lateHit           a hit lands later than resolvesAt + 1 s;
+ *   noHitTimes / childBulletUntimed  the clock cannot time a bullet.
+ * The engine times a refused key per step (reason noPerHitTime).
+ */
+function perHitFields(hitIds, montage, mapped, fields) {
+    const refuse = reason => ({ perHitTimes: null, perHitTimeReason: reason });
+    const leadInLength = fields.leadInPhaseLength ?? 0;
+    const latestHit = (mapped.resolvesAt ?? mapped.stepDuration - leadInLength) + LATE_HIT_SECONDS + 1e-6;
+    const recorded = recordKeyHits(hitIds, montage, Math.max(fields.stepDuration - leadInLength, fields.resolvesAt ?? 0), latestHit);
+    if (!recorded.hits) return refuse(recorded.reason);
+    const { hits } = recorded;
+    if (hits.some(hit => hit.slowed)) return refuse('slowedBullet');
+    if (recorded.unfinished || hits.some(hit => hit.at > latestHit)) return refuse('lateHit');
+    const timed = list => list.map(hit => ({ damageId: hit.damageId, at: round4(hit.at + leadInLength) }));
+    if (sameMultiset(hitIds, hits.map(hit => hit.damageId))) return { perHitTimes: timed(hits) };
+    // Gated twin bullets ("no target" / "has target", one of which fires) and a
+    // child spawned by two triggers at once land the same id at the same
+    // instant; collapsed only when that makes the hits the hit-map's instances
+    // exactly (maintainer, 2026-12-06).
+    const collapsed = withoutSimultaneousRepeats(hits);
+    if (sameMultiset(hitIds, collapsed.map(hit => hit.damageId))) {
+        return { perHitTimes: timed(collapsed), perHitTimesCollapsed: true };
+    }
+    return refuse('hitCountMismatch');
+}
+
+function withoutSimultaneousRepeats(hits) {
+    const seen = new Set();
+    return hits.filter(hit => {
+        const instant = `${hit.damageId}@${hit.at.toFixed(4)}`;
+        if (seen.has(instant)) return false;
+        seen.add(instant);
+        return true;
+    });
+}
+
+/** The key's damaging hits in this montage, on the step-11 clock, up to `untilWorld`. */
+function recordKeyHits(hitIds, montage, endAt, untilWorld) {
+    return recordDamageHits({
+        fires: firesByMontage.get(montage) ?? [],
+        endAt,
+        freezeWindows: montageMeta[montage]?.freeze_windows ?? [],
+        schedules: bulletTimings.bulletHitSchedules,
+        curves: bulletTimings.hitStopCurves,
+        damageIds: hitIds,
+        untilWorld,
+    });
+}
+
+function sameMultiset(left, right) {
+    const sorted = list => [...list].sort().join(',');
+    return sorted(left) === sorted(right);
+}
+
 /** A variant mapped by its own montage's hit-stop, like the chosen candidate. */
 function variantWithHitStop(variant) {
     const endAt = variant.stepDuration;
@@ -264,7 +333,7 @@ function variantWithHitStop(variant) {
 
 // Entries with no montage of their own to map (the DT_SkillInfo row route and
 // Tune Break): timing unchanged, and the reason says so (#76 item 5).
-const NO_MONTAGE = Object.freeze({ hitStopSeconds: null, hitStopReason: 'noMontage' });
+const NO_MONTAGE = Object.freeze({ hitStopSeconds: null, hitStopReason: 'noMontage', perHitTimes: null, perHitTimeReason: 'noMontage' });
 
 // "<rawRid>|<assetName>" -> the DT_SkillInfo rows that reference that montage.
 // Stamina and interrupt level are row properties, not animation properties, and
@@ -766,9 +835,12 @@ function bulletChainEntry(hitIds, rid, skillKey) {
     const leadIn = leadInPhase(chosen, all);
     const damageAt = damageInstants(candidates, chosen);
     const { rows } = rowsForKey(rawRidOf(hitIds, rid), hitIds, chosen.montage);
+    const montageFields = { ...leadInFields(timing, leadIn), ...timingFields(timing, chosen, damageAt) };
+    const mapped = withHitStop(montageFields, chosen.montage);
 
     return {
-        ...withHitStop({ ...leadInFields(timing, leadIn), ...timingFields(timing, chosen, damageAt) }, chosen.montage),
+        ...mapped,
+        ...perHitFields(hitIds, chosen.montage, mapped, montageFields),
         ...abilityFields(rows, chosen.montage),
         ...selectionFields({ chosen, distinct, times, hasTerminal, bySkillRow, byPin, byHold }),
         tapHoldRole: isHold ? 'hold' : undefined,
@@ -1201,6 +1273,13 @@ const result = {
             'skillRow or Tune Break), noHitTimes (a hit-stop bullet hits every frame or never stops), ' +
             'childBulletUntimed (a hit-stop child spawned by a trigger with no time). ' +
             'hitStopCurveFallback: a curve did not decode, so its flat value was used.',
+        perHitTimeNote: 'perHitTimes: when each of this key\'s damage instances lands (#111, decided in ' +
+            '#66): [{ damageId, at }], at in WORLD seconds from the step start, lead-in phase included, ' +
+            'on the same clock as hitStopNote. A bullet hits at spawn + max(CollisionActiveDelay, 0) + ' +
+            'k × Interval on its own clock (#72, code-confirmed), cut by its hit counts, MultiDamageId ' +
+            'list, collision window and lifetime; child bullets spawn by their trigger. A hit after the ' +
+            'step end keeps its time. null = timed per step, perHitTimeReason says why: ' +
+            PER_HIT_TIME_REASONS.join(', ') + ' (see perHitFields).',
         sequenceLengthNote:'sequenceLength is the montage\'s full authored length, generally NOT the ' +
             'skill\'s effective duration -- WuWa follows every action with an idle-return tail (the ' +
             'TsAnimNotifyFightStand notify marks where it starts) when nothing cancels it, so the gap ' +

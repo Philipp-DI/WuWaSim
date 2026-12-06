@@ -349,15 +349,21 @@ Why this order:
   moment the combo starts. The times come from the game's own bullet data.
 - **Goal:** a build-time extractor writes per-hit times
   (`spawn + max(CollisionActiveDelay, 0) + i × Interval`, in world time from
-  step 11) for the 397 of 719 multi-hit skills that have them. The other 322,
+  step 11) for the ~~397~~ 357 of 719 multi-hit skills that have them (plus
+  312 single-hit skills; maintainer, 2026-12-06: #72's slowed-bullet refusals
+  and the child-bullet simulation explain the gap). The other ~~322~~ 362,
   and any skill the extractor rejects, keep per-step timing with the reason
   code `noPerHitTime`, and the UI shows "timing per step". Late hits keep
   their real time; step length is unchanged.
 - **Depends on:** [Step 11: Attacker hit-stop extractor](#step-11-attacker-hit-stop-extractor), [Step 12: Per-hit resolver, every hit at step start](#step-12-per-hit-resolver-every-hit-at-step-start).
 - **Closes:** nothing.
-- **Proof:** number change. One step moved −4.8 % to +10 % in the
-  measurement; the team-DPS size is unmeasured.
+- **Proof:** number change. One step moved −4.8 % to ~~+10 %~~ +4.8 % in the
+  measurement; the team-DPS size is unmeasured. Measured: Encore's (not
+  Mortefi's) Flaming Woolies ±4.76 %; Changli's Liberation 0 %, because its
+  hit lands inside its own freeze, where no buff runs out (maintainer,
+  2026-12-06). Team DPS: 61 of 344 meta teams fall, none rise, at most −1.88 %.
 - **Decided in:** [Research: where do per-hit timings come from?](https://github.com/Philipp-DI/WuWaSim/issues/64), [Decide the per-hit modifier resolver](https://github.com/Philipp-DI/WuWaSim/issues/66), [Research: does IntervalScale or hit-stop change the bullet tick schedule?](https://github.com/Philipp-DI/WuWaSim/issues/72).
+- **Status:** done 2026-12-06 ([history](../history/2026-12-06-step-13-per-hit-times.md)).
 
 ### Step 14: DMG% window adds into the bucket
 

@@ -197,10 +197,36 @@ function windowLane(window) {
     return { sum: 'flat', scope: null };
 }
 
+// The moment a window judges a hit `offset` seconds into its step. A freeze
+// holds every buff timer, so only the step's unfrozen time before the hit
+// counts. Simplification (CLAUDE.md, "Effects exact, timing within budget"):
+// the step's freeze is placed at its start (sim.js effectsAtHitFor reads the
+// same rule). Cost: unmeasured.
+export function hitWindowTime(step, offset) {
+    const frozen = step.stepDuration != null && step.gameEndTime != null && step.gameStartTime != null
+        ? Math.max(0, step.stepDuration - (step.gameEndTime - step.gameStartTime)) : 0;
+    return step.startTime + Math.max(0, offset - frozen);
+}
+
+// The multiplier the live windows give one hit at one moment.
+function windowMultiplier(live, step, hitOnStep) {
+    const sums = { flat: 0, element: 0, dmgType: 0, amplify: 0 };
+    for (const { window, sum, scope, bonus } of live) {
+        const stacks = windowStacksOnHit(window, step, hitOnStep.time);
+        if (stacks > 0 && isActiveOnHit({ scope }, hitOnStep)) sums[sum] += bonus * stacks;
+    }
+    let multiplier = 1 + sums.flat;
+    multiplier += sums.element;
+    multiplier += sums.dmgType;
+    multiplier *= 1 + sums.amplify;
+    return multiplier;
+}
+
 // Scale each step's damage by any conditional buffs active during it.
-// Mutates the steps array in place. A window is on for a step when it covers
-// the step's start (windowStacksAtStep); which of the step's hits it reaches
-// is isActiveOnHit's answer. Bonuses within one kind add (WuWa's additive DMG
+// Mutates the steps array in place. Each hit is judged when it lands:
+// `hit.instances` holds the row's game hits with their offset from the step
+// start and their share of its damage (#111); a row without them is timed
+// per step, at the step start. Bonuses within one kind add (WuWa's additive DMG
 // bonus model); amplify is its own multiplicative layer per hit, matching how
 // amplify composes in the per-hit formula path.
 export function applyBuffsToSteps(steps, buffWindows) {
@@ -208,39 +234,38 @@ export function applyBuffsToSteps(steps, buffWindows) {
 
     for (const step of steps) {
         if (!step.resolved || step.stepDamage <= 0) continue;
+        const lastOffset = Math.max(0, ...step.resolved.hits.flatMap(hit => (hit.instances ?? []).map(instance => instance.offset)));
 
         const live = [];
         for (const window of buffWindows) {
             if (window.bonusPct <= 0) continue;
-            // Active stack count at this step (ramp/decay/cap for stacking buffs,
-            // flat for always-on). 0 → not active here.
-            const stacks = windowStacksAtStep(window, step);
-            if (stacks <= 0) continue;
-            live.push({ ...windowLane(window), bonus: window.bonusPct * stacks });
+            // A window that covers none of the step's hit times is skipped here.
+            if (!windowReachesStep(window, step, lastOffset)) continue;
+            live.push({ window, ...windowLane(window), bonus: window.bonusPct });
         }
         if (!live.length) continue;
 
         let newExpected = 0, newCrit = 0, newNonCrit = 0;
         let anyApplied = false;
         for (const hit of step.resolved.hits) {
-            const hitOnStep = {
-                element: hit.skill?.element ?? null,
-                dmgType: hit.skill?.dmgType ?? hit.skill?.skillType,
-                time: step.startTime,
-            };
-            const sums = { flat: 0, element: 0, dmgType: 0, amplify: 0 };
-            for (const { sum, scope, bonus } of live) {
-                if (isActiveOnHit({ scope }, hitOnStep)) sums[sum] += bonus;
+            const element = hit.skill?.element ?? null;
+            const dmgType = hit.skill?.dmgType ?? hit.skill?.skillType;
+            const multipliers = (hit.instances ?? [{ offset: 0 }]).map(instance =>
+                windowMultiplier(live, step, { element, dmgType, time: hitWindowTime(step, instance.offset) }));
+            if (multipliers.some(multiplier => multiplier !== 1)) anyApplied = true;
+            // Every hit of the row under one multiplier: the row's own total,
+            // with no rounding from summing its parts.
+            if (multipliers.every(multiplier => multiplier === multipliers[0])) {
+                newExpected += hit.result.expected * multipliers[0];
+                newCrit += hit.result.crit * multipliers[0];
+                newNonCrit += hit.result.nonCrit * multipliers[0];
+                continue;
             }
-            let multiplier = 1 + sums.flat;
-            multiplier += sums.element;
-            multiplier += sums.dmgType;
-            multiplier *= 1 + sums.amplify;
-            if (multiplier !== 1) anyApplied = true;
-
-            newExpected += hit.result.expected * multiplier;
-            newCrit += hit.result.crit * multiplier;
-            newNonCrit += hit.result.nonCrit * multiplier;
+            hit.instances.forEach((instance, index) => {
+                newExpected += instance.expected * multipliers[index];
+                newCrit += instance.crit * multipliers[index];
+                newNonCrit += instance.nonCrit * multipliers[index];
+            });
         }
 
         if (!anyApplied) continue;   // no window reached any of this step's hits
@@ -412,6 +437,25 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
 export function windowStacksAtStep(window, step) {
     if (window.stacksByStepIndex) return window.stacksByStepIndex[step.index] ?? 0;
     return isActiveOnHit({ window }, { time: step.startTime }) ? (window.stacks ?? 1) : 0;
+}
+
+// Active stack count of a window for one hit of a step, landing at `time`
+// (#111). A flat window is judged at the hit's own time. A stack-ramped window
+// keeps its per-step count, built from casts, and is cut off at its end
+// (maintainer, 2026-12-06).
+export function windowStacksOnHit(window, step, time) {
+    if (window.stacksByStepIndex) {
+        const stacks = window.stacksByStepIndex[step.index] ?? 0;
+        return stacks > 0 && isActiveOnHit({ window: { start: -Infinity, end: window.end } }, { time }) ? stacks : 0;
+    }
+    return isActiveOnHit({ window }, { time }) ? (window.stacks ?? 1) : 0;
+}
+
+// Can the window pay any hit of this step (from its start to its last hit)?
+function windowReachesStep(window, step, lastOffset) {
+    if (window.stacksByStepIndex) return windowStacksOnHit(window, step, step.startTime) > 0;
+    return isActiveOnHit({ window: { start: window.start, end: Infinity } }, { time: hitWindowTime(step, lastOffset) })
+        && isActiveOnHit({ window: { start: -Infinity, end: window.end } }, { time: step.startTime });
 }
 
 // One decimal place ONLY when the value isn't already a whole percent — a

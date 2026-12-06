@@ -136,7 +136,7 @@ function idBlockCount(idNums) {
  * to it would pick the wrong Flip head.
  *
  * `hitIds` lists the raw entry ID of every counted hit, aligned with
- * `hitTypes` (repeated-last-entry hits repeat that entry's ID — mirroring the
+ * `hitTypes` and `hitRates` (each hit's per-level rate vector, #111) (repeated-last-entry hits repeat that entry's ID — mirroring the
  * value accumulation exactly). Since nanoka's entry IDs ARE the game's own
  * BinData damage IDs (verified 2650/2650 roster-wide, 2026-07-16), these IDs
  * are a direct join key into any external BinData table (e.g. Arikatsu
@@ -188,6 +188,7 @@ export function matchRowHits(mults, nodeEntries, consumed, fields, identityField
     for (const k of Object.keys(fields)) totals[k] = 0;
     const hitTypes = [];
     const hitIds = [];
+    const hitRates = [];
     for (const pick of best?.picks ?? []) {
         if (!pick) continue;
         for (let hitIndex = 0; hitIndex < pick.hits; hitIndex++) {
@@ -197,9 +198,10 @@ export function matchRowHits(mults, nodeEntries, consumed, fields, identityField
             for (const [k, fieldFn] of Object.entries(fields)) totals[k] += fieldFn(entry.e);
             hitTypes.push(typeOf(entry.e));
             hitIds.push(entry.id);
+            hitRates.push(entry.e.rate_lv);
         }
     }
-    return { ...totals, hitTypes, hitIds };
+    return { ...totals, hitTypes, hitIds, hitRates };
 }
 
 // The row's percentage terms (scalar rows like "STA Cost 25" have none).

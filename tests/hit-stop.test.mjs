@@ -10,7 +10,7 @@
  * is the step's proof, read off the committed data/actionable-times.json.
  */
 import { readFileSync } from 'node:fs';
-import { evaluateCurve, meanCurveDepth, mapStepToWorldTime, HIT_STOP_REASONS } from '../tools/extract/hit-stop.mjs';
+import { evaluateCurve, meanCurveDepth, mapStepToWorldTime, recordDamageHits, HIT_STOP_REASONS } from '../tools/extract/hit-stop.mjs';
 
 let passed = 0, failed = 0;
 function assert(name, cond) { if (cond) passed++; else { failed++; console.error(`  ✗ FAIL: ${name}`); } }
@@ -168,6 +168,65 @@ const oneHitBullet = (attackerHitStop, extra = {}) => ({
     const schedules = { b1: oneHitBullet(hitStop(0.3, 0, { ignoresAttacker: true })) };
     const result = mapStepToWorldTime({ fires: [{ bulletId: 'b1', at: 0.1 }], endAt: 1.0, schedules, curves: {} });
     assert('a hit-stop that ignores the attacker costs nothing', near(result.hitStopSeconds, 0, 1e-3));
+}
+
+// -- per-hit times (#111): the same clock, recording every damaging hit ----------
+const damaging = (damageId, extra = {}) => oneHitBullet(null, { damageId, multiDamageIds: [], ...extra });
+const hitsOf = result => result.hits.map(hit => `${hit.damageId}@${hit.at.toFixed(3)}`).join(' ');
+
+// Sanhua basic 3 (#64): one bullet, 4 hits 0.1 s apart, the first at the spawn.
+{
+    const schedules = { b1: damaging('d', { interval: 0.1, hitsPerVictim: 4 }) };
+    const result = recordDamageHits({ fires: [{ bulletId: 'b1', at: 0.3 }], endAt: 1.0, schedules, curves: {} });
+    assert(`hit k lands at spawn + k × interval (${hitsOf(result)})`, hitsOf(result) === 'd@0.300 d@0.400 d@0.500 d@0.600');
+}
+// The collision delay moves the first hit, and the rest follow it (#72 §1).
+{
+    const schedules = { b1: damaging('d', { delay: 0.2, interval: 0.1, hitsPerVictim: 2 }) };
+    const result = recordDamageHits({ fires: [{ bulletId: 'b1', at: 0.3 }], endAt: 1.0, schedules, curves: {} });
+    assert(`a collision delay shifts every hit (${hitsOf(result)})`, hitsOf(result) === 'd@0.500 d@0.600');
+}
+// MultiDamageId: hit k applies entry k, and the bullet stops past the list.
+{
+    const schedules = { b1: damaging('d', { interval: 0.1, hitsPerVictim: 4, multiDamageIds: ['a', 'b'] }) };
+    const result = recordDamageHits({ fires: [{ bulletId: 'b1', at: 0 }], endAt: 1.0, schedules, curves: {} });
+    assert(`MultiDamageId names each hit and caps the count (${hitsOf(result)})`, hitsOf(result) === 'a@0.000 b@0.100');
+}
+// A hit after the step end keeps its real time (#66 item 5).
+{
+    const schedules = { b1: damaging('d', { interval: 0.4, hitsPerVictim: 3 }) };
+    const result = recordDamageHits({ fires: [{ bulletId: 'b1', at: 0.2 }], endAt: 0.5, schedules, curves: {} });
+    assert(`a late hit is recorded at its own time (${hitsOf(result)})`, hitsOf(result) === 'd@0.200 d@0.600 d@1.000');
+}
+// Hit-stop from an earlier hit delays a later spawn into world time (#74).
+{
+    const schedules = { stop: oneHitBullet(hitStop(0.3, 0)), b2: damaging('d') };
+    const fires = [{ bulletId: 'stop', at: 0.1 }, { bulletId: 'b2', at: 0.5 }];
+    const result = recordDamageHits({ fires, endAt: 1.0, schedules, curves: {} });
+    assert(`a spawn after a hit-stop lands later in world time (${hitsOf(result)})`, hitsOf(result) === 'd@0.800');
+}
+// A carrier that deals nothing spawns the damaging bullet when it hits.
+{
+    const schedules = {
+        carrier: oneHitBullet(null, { children: [{ bulletId: 'kid', delay: 0, count: 1, interval: -1, trigger: 1 }] }),
+        kid: damaging('d', { delay: 0.05 }),
+    };
+    const result = recordDamageHits({ fires: [{ bulletId: 'carrier', at: 0.2 }], endAt: 1.0, schedules, curves: {} });
+    assert(`an on-hit child's damage is recorded (${hitsOf(result)})`, hitsOf(result) === 'd@0.250');
+}
+// A bullet whose clock the attacker's hit-stop slows is marked (#72 item 3).
+{
+    const schedules = { b1: damaging('d', { followsAttackerHitStop: true }) };
+    const result = recordDamageHits({ fires: [{ bulletId: 'b1', at: 0 }], endAt: 1.0, schedules, curves: {} });
+    assert('a bullet following the attacker\'s hit-stop is marked slowed', result.hits[0]?.slowed === true);
+}
+// Damage-only schedules leave the hit-stop mapping alone.
+{
+    const base = { stop: oneHitBullet(hitStop(0.3, 0)) };
+    const fires = [{ bulletId: 'stop', at: 0.1 }, { bulletId: 'b2', at: 0.5 }];
+    const without = mapStepToWorldTime({ fires, endAt: 1.0, schedules: base, curves: {} });
+    const withDamage = mapStepToWorldTime({ fires, endAt: 1.0, schedules: { ...base, b2: damaging('d', { interval: 0.1, hitsPerVictim: 3 }) }, curves: {} });
+    assert('a damaging bullet without hit-stop does not change the mapping', without.hitStopSeconds === withDamage.hitStopSeconds);
 }
 
 // -- the proof, on the committed data -------------------------------------------

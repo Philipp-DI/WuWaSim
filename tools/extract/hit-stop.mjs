@@ -141,7 +141,10 @@ export function meanCurveDepth(keys, samples = 4000) {
  */
 function hitTimesOf(schedule) {
     const cap = count => (count > 0 ? count : Infinity);
-    const allowed = Math.min(cap(schedule.hitsPerVictim), cap(schedule.hitsMax));
+    // With MultiDamageId set, a hit past the end of the list does not land
+    // (BulletCollisionSystem.js, `if (E.length <= m) continue`).
+    const listed = schedule.multiDamageIds?.length ? schedule.multiDamageIds.length : Infinity;
+    const allowed = Math.min(cap(schedule.hitsPerVictim), cap(schedule.hitsMax), listed);
     const start = Math.max(schedule.delay ?? 0, 0);
     if (!(schedule.interval > 0)) return allowed === 1 ? livingHits(schedule, [start]) : null;
     const lastOffset = Math.min(allowed - 1,
@@ -158,14 +161,17 @@ function livingHits(schedule, times) {
     return schedule.duration > 0 ? times.filter(time => time < schedule.duration) : times;
 }
 
-/** Every bullet reachable from `bulletId` (itself included) through child spawns. */
-function subtreeHasHitStop(bulletId, schedules, seen = new Set()) {
+const hasAttackerHitStop = schedule => Boolean(schedule.attackerHitStop && !schedule.attackerHitStop.ignoresAttacker);
+const damageIdsOf = schedule => [schedule.damageId, ...(schedule.multiDamageIds ?? [])].filter(Boolean);
+
+/** Does any bullet reachable from `bulletId` (itself included) satisfy `test`? */
+function subtreeHas(bulletId, schedules, test, seen = new Set()) {
     if (seen.has(bulletId)) return false;
     seen.add(bulletId);
     const schedule = schedules[bulletId];
     if (!schedule) return false;
-    if (schedule.attackerHitStop && !schedule.attackerHitStop.ignoresAttacker) return true;
-    return schedule.children.some(child => subtreeHasHitStop(child.bulletId, schedules, seen));
+    if (test(schedule)) return true;
+    return schedule.children.some(child => subtreeHas(child.bulletId, schedules, test, seen));
 }
 
 class Unmappable extends Error {
@@ -203,15 +209,47 @@ export function mapStepToWorldTime({ fires, endAt, freezeWindows = [], schedules
 }
 
 /**
+ * Every damaging hit of one step, in world time from the montage start (#111).
+ *
+ * The same clock as mapStepToWorldTime, so hit-stop, freezes and child spawns
+ * move the hits exactly as they move the step. A hit lands at
+ * spawn + max(CollisionActiveDelay, 0) + k × Interval on its bullet's clock
+ * (#72: code-confirmed, not a hypothesis). Bullets keep hitting after the
+ * montage reaches `endAt` (a late hit keeps its real time, #66 item 5), up to
+ * `untilWorld`. `slowed` marks a bullet whose clock the attacker's hit-stop
+ * reaches (是否跟随攻击者顿帧 / 攻击顿帧忽略攻击者): #72 item 3 times those per
+ * step rather than model the stretch, so the caller refuses them.
+ *
+ * @returns {{hits: {at: number, damageId: string, bulletId: string, slowed: boolean}[]}
+ *          | {hits: null, reason: string}}
+ */
+export function recordDamageHits({ fires, endAt, freezeWindows = [], schedules, curves, damageIds = null, untilWorld = endAt + MAX_EXTRA_SECONDS }) {
+    try {
+        const recordIds = damageIds ? new Set(damageIds) : 'all';
+        const clock = new AttackerClock({ freezeWindows, schedules, curves, recordIds });
+        clock.run(fires, endAt, untilWorld);
+        const hits = clock.damageHits.sort((left, right) => left.at - right.at);
+        // Hits still due past `untilWorld` were not recorded: say so, never drop them.
+        return clock.hitsPending() ? { hits, unfinished: true } : { hits };
+    } catch (error) {
+        if (error instanceof Unmappable) return { hits: null, reason: error.reason };
+        throw error;
+    }
+}
+
+/**
  * The attacker's montage clock against world time, advanced in fixed ticks.
  * Live bullets keep their own clock (world time, or the attacker's scale for a
  * 是否跟随攻击者顿帧 row) and a queue of events in that clock.
  */
 class AttackerClock {
-    constructor({ freezeWindows, schedules, curves }) {
+    constructor({ freezeWindows, schedules, curves, recordIds = null }) {
         this.freezeWindows = freezeWindows;
         this.schedules = schedules;
         this.curves = curves;
+        // Recording (#111): the damage ids to record, 'all', or null (not recording).
+        this.recordIds = recordIds;
+        this.damageHits = [];    // recording only: { at, damageId, bulletId, slowed }
         this.entries = [];       // attacker hit-stops pushed so far, world time
         this.bullets = [];       // { followsAttacker, clock, events: [{ at, run }] }
         this.spawned = 0;
@@ -247,24 +285,42 @@ class AttackerClock {
         const schedule = this.schedules[bulletId];
         if (!schedule) return;
         if (++this.spawned > MAX_BULLETS) throw new Unmappable('childBulletUntimed');
-        const events = [...this.hitEvents(schedule), ...this.childEvents(schedule, parent)];
+        const events = [...this.hitEvents(schedule, bulletId), ...this.childEvents(schedule, parent)];
         events.sort((left, right) => left.at - right.at);
-        this.bullets.push({ followsAttacker: schedule.followsAttackerHitStop, clock: 0, events });
+        // A recorded bullet, or one that can still spawn one, keeps the recording run going.
+        const recording = this.recordIds !== null
+            && subtreeHas(bulletId, this.schedules, candidate => this.records(candidate));
+        this.bullets.push({ followsAttacker: schedule.followsAttackerHitStop, clock: 0, events, recording });
     }
 
+    /** Recording only: does this bullet deal one of the damage ids being recorded? */
+    records(schedule) {
+        if (this.recordIds === null) return false;
+        const ids = damageIdsOf(schedule);
+        return this.recordIds === 'all' ? ids.length > 0 : ids.some(id => this.recordIds.has(id));
+    }
+
+    /** A bullet worth spawning: it can touch the attacker's clock, or (recording) deal recorded damage. */
     matters(child) {
-        return subtreeHasHitStop(child.bulletId, this.schedules);
+        return subtreeHas(child.bulletId, this.schedules,
+            schedule => hasAttackerHitStop(schedule) || this.records(schedule));
     }
 
-    /** Each hit pushes the attacker hit-stop and spawns the on-hit children. */
-    hitEvents(schedule) {
+    /** Each hit pushes the attacker hit-stop, spawns the on-hit children and (recording) is recorded. */
+    hitEvents(schedule, bulletId) {
         const hitStop = schedule.attackerHitStop?.ignoresAttacker ? null : schedule.attackerHitStop;
         const onHit = schedule.children.filter(child => child.trigger === TRIGGER_ON_HIT && this.matters(child));
-        if (!hitStop && !onHit.length) return [];
+        const recorded = this.records(schedule);
+        if (!hitStop && !onHit.length && !recorded) return [];
         const hits = hitTimesOf(schedule);
         if (!hits) throw new Unmappable('noHitTimes');
+        const slowed = Boolean(schedule.followsAttackerHitStop || schedule.attackerHitStop?.ignoresAttacker);
         const spawnedPerChild = new Map();
-        return hits.map(hitAt => ({ at: hitAt, run: () => {
+        return hits.map((hitAt, hitIndex) => ({ at: hitAt, run: () => {
+            if (recorded) {
+                const damageId = schedule.multiDamageIds?.length ? schedule.multiDamageIds[hitIndex] : schedule.damageId;
+                this.damageHits.push({ at: this.world, damageId, bulletId, slowed });
+            }
             if (hitStop) this.entries.push({ ...hitStop, start: this.world, end: this.world + hitStop.duration });
             for (const child of onHit) {
                 const count = spawnedPerChild.get(child) ?? 0;
@@ -315,7 +371,12 @@ class AttackerClock {
     }
 
     // -- the run ----------------------------------------------------------
-    run(fires, endAt) {
+    /** Recording only: a bullet that leads to recorded damage still has an event to run. */
+    hitsPending() {
+        return this.bullets.some(bullet => bullet.recording && bullet.events.length);
+    }
+
+    run(fires, endAt, untilWorld = null) {
         const pendingFires = fires
             .map(fire => ({ ...fire, at: Math.max(fire.at, 0) }))
             .filter(fire => fire.at <= endAt + 1e-9)
@@ -323,7 +384,8 @@ class AttackerClock {
         const montageSamples = [0], worldSamples = [0];
         for (let tick = 1; ; tick++) {
             this.runDueEvents(pendingFires);
-            if (this.montage >= endAt - 1e-9) break;
+            if (this.montage >= endAt - 1e-9
+                && (untilWorld === null || !this.hitsPending() || this.world >= untilWorld)) break;
             if (this.world > endAt + MAX_EXTRA_SECONDS) throw new Unmappable('childBulletUntimed');
             const scale = this.inFreeze() ? 1 : this.hitStopScale();
             this.world = tick * TICK_SECONDS;

@@ -21,10 +21,11 @@
 
 import { resolveTotalStats } from './stats.js';
 import { annotateStepCooldowns } from './cooldowns.js';
-import { resolveSkill, resolveEchoSkill, resolveSupport } from './skill.js';
+import { resolveTimedSkill, resolveEchoSkill, resolveSupport } from './skill.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
 import { unlockedEffects, effectsActiveAtStepDetailed, manualStacksFrom } from './buffs.js';
+import { isActiveOnHit } from './hit-modifier.js';
 import { computeTargetStackTimeline } from './target-stacks.js';
 import { computeResourceConsumption, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline } from './rotation-resources.js';
 
@@ -465,6 +466,59 @@ function computeStepTimes(rotation, skillMap, dataset, timingMode = 'toa', liber
     return { start, end, gameStart, gameEnd, freeze };
 }
 
+/**
+ * The chain/inherent effects live when a hit lands `offset` seconds into the
+ * step (#111), or null when the step-start answer holds for every hit. Only a
+ * 'seconds' window depends on the time, and inside a step it can only run out
+ * (its trigger fired on an earlier step), so the answer is needed only when
+ * one is live at the step start. Returns `stepEffects` itself while nothing
+ * has changed, so resolveTimedSkill prices those hits once.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): the
+ * step's freeze is placed at its start, so a hit's game time is
+ * gameStart + max(0, offset − freeze) (buff-windows.js hitWindowTime reads
+ * the same rule). Cost: unmeasured.
+ *
+ * @param {Array<{effect, key, activeUntil?}>} stepDetailed  effectsActiveAtStepDetailed at the step start
+ */
+export function effectsAtHitFor(skillDef, stepDetailed, gameStart, freezeTime) {
+    if (!skillDef?.hitTimes || !stepDetailed.some(entry => entry.activeUntil != null)) return null;
+    const stepEffects = stepDetailed.map(({ effect }) => effect);
+    const byKeys = new Map();
+    return offset => {
+        const time = gameStart + Math.max(0, offset - (freezeTime ?? 0));
+        const live = stepDetailed.filter(entry => entry.activeUntil == null
+            || isActiveOnHit({ window: { start: -Infinity, end: entry.activeUntil } }, { time }));
+        if (live.length === stepDetailed.length) return stepEffects;
+        const keys = live.map(({ key }) => key).join('|');
+        if (!byKeys.has(keys)) byKeys.set(keys, live.map(({ effect }) => effect));
+        return byKeys.get(keys);
+    };
+}
+
+/**
+ * resolveTimedSkill's per-hit arguments for one step (#111); `freezeTime`
+ * counts only where the clock honours it. Timed per step instead:
+ *   - a timing variant: another animation than the one the hit times were
+ *     measured on;
+ *   - a step whose animation's freeze was paid on another step
+ *     (resolveFreezeSchedule: one animation freezes once). Its hits land inside
+ *     that freeze in the game, where no buff runs out, but the step has no
+ *     freeze to place them in (Jinhsi's Stella Glamor after Solar Flare; data
+ *     plus maintainer observation, 2026-12-06).
+ */
+function hitTimingArgs(skillDef, timingVariant, stepDetailed, gameStart, freezeTime, timingMode) {
+    const freezePaidElsewhere = skillDef.freezeTime > 0 && !(freezeTime > 0);
+    const timedDef = (timingVariant || freezePaidElsewhere) && skillDef.hitTimes ? { ...skillDef, hitTimes: undefined } : skillDef;
+    const frozen = timingMode === 'toa' ? freezeTime : 0;
+    return { skillDef: timedDef, effectsAtHit: effectsAtHitFor(timedDef, stepDetailed, gameStart, frozen) };
+}
+
+/** A damaging step whose hits carry no times is timed per step, and says so (#111). */
+function hitTimingReasonOf(step) {
+    return step.resolved?.hits.length && !step.resolved.hits.some(hit => hit.instances) ? 'noPerHitTime' : undefined;
+}
+
 // Liberation cost comes from the legacy RoleInfo-sourced baseStats table —
 // `null` when unknown for this resonator (a data gap), never fabricated.
 function liberationCostOf(resonatorId, dataset) {
@@ -882,9 +936,9 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // step and the computeStepTimes pre-pass agree (resolveFreezeSchedule).
         const freezeTime = stepTimes.freeze[i];
         const timingSource = resolveTimingSource(skillDef, dataset);
-        const resolved = resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext: effectiveAmplify,
-                                        activeEffects: stepActiveEffects, skillKey,
-                                        targetContext: externalTargetContext });
+        const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: effectiveAmplify,
+                                        activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext,
+                                        ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepTimes.gameStart[i], freezeTime, timingMode) });
 
         const stepDamage  = resolved?.totalExpected ?? 0;
         const stepCrit    = resolved?.totalCrit     ?? 0;
@@ -987,7 +1041,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const time = cursor;
 
     // §3a — attach the display damage category to every step.
-    for (const step of steps) step.damageCategory = dmgCategoryFor(step.skillType);
+    for (const step of steps) Object.assign(step, { damageCategory: dmgCategoryFor(step.skillType), hitTimingReason: hitTimingReasonOf(step) });
 
     // Two-clock model (docs/TIMING_MODEL.md): stamp step.gameStartTime/
     // gameEndTime NOW, before buff windows + cooldowns are computed, so sonata

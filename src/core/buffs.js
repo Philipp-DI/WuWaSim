@@ -412,7 +412,12 @@ export function effectsActiveAtStep(unlocked, ctx) {
 export function effectsActiveAtStepDetailed(unlocked, ctx) {
     const active = [];
     for (const { effect, key } of unlocked) {
-        if (isEffectOnAtStep(effect, ctx)) active.push({ effect: scaleEffect(effect, ctx, key), key });
+        if (!isEffectOnAtStep(effect, ctx)) continue;
+        const entry = { effect: scaleEffect(effect, ctx, key), key };
+        // A 'seconds' window's end, so a later hit of the step can be judged
+        // without re-resolving the step (sim.js effectsAtHitFor, #111).
+        if (effect.window?.type === 'seconds') entry.activeUntil = mostRecentFireEnd(effect.trigger, ctx) + effect.window.seconds;
+        active.push(entry);
     }
     return active;
 }
