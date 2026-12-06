@@ -23,6 +23,11 @@
  *  5. The kit lane, not just the gear lane. An "Echo Skill DMG Bonus" clause on a
  *     resonator's own node has to reach that resonator's own echo rows —
  *     Qiuyuan's whole node paid him nothing before.
+ *  6. Every lane asks ONE resolver (hit-modifier.js isActiveOnHit, ROADMAP
+ *     step 12). The window lane had no direct attribution test (#46), and the
+ *     resolver's window edges are what per-hit times (step 13) will lean on:
+ *     a window covers its start and not its end, whichever side float noise
+ *     falls.
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -30,6 +35,8 @@ import { dirname, resolve } from 'path';
 import { attributionOf } from '../src/core/dmg-attribution.js';
 import { resolveChainInherentContext } from '../src/core/buffs.js';
 import { targetModApplies } from '../src/core/buffs/external-buffs.js';
+import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
+import { isActiveOnHit } from '../src/core/hit-modifier.js';
 import { resolveSkill } from '../src/core/skill.js';
 import { resolveTotalStats } from '../src/core/stats.js';
 import { createBuild } from '../src/core/build.js';
@@ -303,7 +310,7 @@ const rowsOfKey = (resonatorId, key) => {
 //
 // Five places used to compare one formulaType. The gear bucket above is one;
 // these are the chain/inherent/node lane and the per-hit target lane. The
-// window lane (buff-windows.js) calls the same two helpers section 1 pins.
+// window lane is section 6.
 {
     const echoClause = [{ stat: 'skillTypeBonus', skillType: 'echo', value: 0.30 }];
     const onEcho = resolveChainInherentContext(echoClause, { element: 2, skillType: 'echo', skillKey: 'x' });
@@ -333,6 +340,37 @@ const rowsOfKey = (resonatorId, key) => {
         targetModApplies(echoScoped, 'liberation', 2) === false);
     assert('an unscoped target mod still applies to everything',
         targetModApplies({ scope: null, defIgnore: 0.1 }, 'basic', 2) === true);
+}
+
+// ── 6. One resolver ──────────────────────────────────────────────────────────
+{
+    const window = { start: 2, end: 5 };
+    assert('a window covers a hit at its start, even a hair early',
+        isActiveOnHit({ window }, { time: 2 }) && isActiveOnHit({ window }, { time: 2 - 1e-9 }));
+    assert('…and not a hit at its end, even a hair early',
+        !isActiveOnHit({ window }, { time: 5 }) && !isActiveOnHit({ window }, { time: 5 - 1e-9 }));
+    assert('…and does cover a hit just inside its end', isActiveOnHit({ window }, { time: 4.99 }));
+
+    // A clause that names its skills is scoped by the names alone, even when
+    // the category read off the same clause contradicts the hit (Aemeath's
+    // Heavy Attacks are Liberation-attributed).
+    const named = { scope: { skillKeys: ['heavy_a'], dmgType: 'heavy' } };
+    assert('named skill keys ARE the scope',
+        isActiveOnHit(named, { skillKey: 'heavy_a', dmgType: 'liberation' })
+        && !isActiveOnHit(named, { skillKey: 'heavy_b', dmgType: 'heavy' }));
+
+    // The window lane reads the hit's ATTRIBUTION: an "Echo Skill DMG" window
+    // reaches an all-echo row whose mechanical type is Heavy, and not a Heavy one.
+    const stepWith = skill => ({
+        index: 0, startTime: 3, endTime: 4, stepDamage: 100,
+        resolved: { hits: [{ skill, result: { expected: 100, crit: 200, nonCrit: 50 } }] },
+    });
+    const echoWindow = { bonusKind: 'skillType', dmgType: 'echo', bonusPct: 0.35, start: 0, end: 10 };
+    const allEcho = stepWith({ element: 2, skillType: 'heavy', dmgType: 'echo' });
+    const heavy = stepWith({ element: 2, skillType: 'heavy', dmgType: 'heavy' });
+    applyBuffsToSteps([allEcho, heavy], [echoWindow]);
+    assert('an Echo Skill DMG window reaches an all-echo hit', Math.abs(allEcho.stepDamage - 135) < 1e-9);
+    assert('…and not a Heavy-attributed hit', heavy.stepDamage === 100);
 }
 
 console.log(`dmg-attribution: ${passed} passed, ${failed} failed`);

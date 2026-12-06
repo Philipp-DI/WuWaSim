@@ -229,6 +229,15 @@ for three of these sources, and the three lanes are deliberately disjoint:
    so a 30s buff cast at t=50s covers exactly the teammates playing inside
    50–80s and nothing else.
 
+**Which hits a buff reaches** is one question, asked by every path above:
+`core/hit-modifier.js isActiveOnHit(modifier, hit)` checks the modifier's
+scope (named skill keys, element, attribution, node type) and its time window
+against the hit. The stat buckets (`formula.js`), chain/inherent effects
+(`buffs.js resolveChainInherentContext` and the `seconds` window gate),
+amplify scopes and gear target modifiers (`skill.js`), and buff windows
+(`buff-windows.js applyBuffsToSteps`, `windowStacksAtStep`) all call it. Every
+hit still sits at its step start (ROADMAP step 12).
+
 If you are adding a buff source: pick the ONE path that matches its shape.
 Never let a buff flow through two paths — that is the double-count bug class
 this table exists to prevent.
@@ -301,6 +310,7 @@ to team damage** — as it does in-game.
 | `types.js` | Central JSDoc typedefs (Build, TotalStats, SimResult, …) — type-only, no runtime code |
 | `formula.js` | The WuWa damage equation + heal/shield formula; returns full breakdown trees |
 | `skill.js` | Resolve one skill cast: damage rows × level multiplier × effects → formula calls |
+| `hit-modifier.js` | `isActiveOnHit`: does a modifier (scope + window) apply to this hit; every buff lane asks it |
 | `stats.js` | `resolveTotalStats` — Build + dataset → TotalStats with per-source breakdown |
 | `sim.js` | Solo rotation walk: steps, timing/cast-time resolution, energy trace, totals |
 | `team-sim.js` | Team sequencing: segments, shared timelines, cross-member buffs, gauges |
@@ -435,6 +445,7 @@ durations are unparsed; the opener filler weaves no real combos. Open work lives
 | `gameTime` / `realTime` | `deriveGameTimes(steps, timingMode = 'toa')` (`sim.js`) |
 | team cycle, marginal | `passCount` (rename tracked in issue #13); team totals from `memberTotals` |
 | cross-segment carry | `sim.memberCarry` (`{ fires, resources, resourceTicks }`), passed through `runSegment` (`team-segment.js`, `CARRY_READ` / `CARRY_WRITTEN`); ~~`sim.memberFires` / `sim.memberResources`~~ |
+| hit modifier | `core/hit-modifier.js isActiveOnHit` |
 | team context | the read-only inputs `runSegment` takes; `TEAM_INPUTS_READ` states which each segment kind reads |
 | Tune Break response, Tune Break Boost | `resonator.tuneBreak`; `src/core/tune-break.js` |
 | outro mode branch | `outroBuffs[*].mode` |

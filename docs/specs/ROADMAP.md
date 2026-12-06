@@ -332,7 +332,7 @@ Why this order:
 
 - **In plain terms:** one function decides whether a buff applies to a hit,
   replacing about five matchers that agree today but could drift.
-- **Goal:** `isActiveOnHit(modifier, hit, teamContext)` answers scope (skill
+- **Goal:** ~~`isActiveOnHit(modifier, hit, teamContext)`~~ `isActiveOnHit(modifier, hit)` answers scope (skill
   type, attribution, element, target) and time (the window covers
   `hit.time`). The five live matchers and both time gates call it; the dead
   `resolveBuffContext` (`buffs.js:212`) is deleted. In this step every hit
@@ -341,6 +341,7 @@ Why this order:
 - **Closes:** nothing.
 - **Proof:** zero-diff.
 - **Decided in:** [Verify: is per-hit buff scoping split across the buff lanes?](https://github.com/Philipp-DI/WuWaSim/issues/46), [Decide the per-hit modifier resolver](https://github.com/Philipp-DI/WuWaSim/issues/66).
+- **Status:** done 2026-12-06 ([history](../history/2026-12-06-step-12-per-hit-resolver.md)). The signature is `isActiveOnHit(modifier, hit)`: `teamContext` is added by the first step that needs team state (maintainer, 2026-12-06).
 
 ### Step 13: Per-hit times fed in
 

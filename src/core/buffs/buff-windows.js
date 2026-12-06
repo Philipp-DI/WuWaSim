@@ -15,6 +15,7 @@ import { parseSonataBuffs, isIncomingResonatorBuff } from './sonata-buffs.js';
 import { sonataExternalGrants } from './external-buffs.js';
 import { stackTimeline, groupStackingBuffs } from './buff-timeline.js';
 import { canSatisfyCondition } from '../triggerability.js';
+import { isActiveOnHit } from '../hit-modifier.js';
 
 /**
  * Derive contiguous buff windows from per-step `activeBuffNames` (P11 §3c).
@@ -181,78 +182,60 @@ export function mkStateWindow(name, def, startStep, endStep, closerIdx, rotation
              endReason, consumedBy, enteredBy };
 }
 
+// Which sum a window adds into, and the part of a hit it is scoped to.
+// Element and DMG-type windows each pay only the hits they name: one sum per
+// hit, never one sum per step tested against a last-wins element (CLAUDE.md,
+// "An element WINDOW pays its own element, and nothing else" — Verina S4's
+// +15% Spectro silenced Hiyuki's own +30% Glacio window, -39% on the carry).
+// A DMG-type window matches the hit's ATTRIBUTION, not its formulaType: an
+// "Echo Skill DMG" window reaches an all-echo row (dmg-attribution.js).
+// ATK and unknown kinds apply to the whole step.
+function windowLane(window) {
+    if (window.bonusKind === 'element' && window.element) return { sum: 'element', scope: { element: window.element } };
+    if (window.bonusKind === 'amplify') return { sum: 'amplify', scope: null };
+    if (window.dmgType) return { sum: 'dmgType', scope: { dmgType: window.dmgType } };
+    return { sum: 'flat', scope: null };
+}
+
 // Scale each step's damage by any conditional buffs active during it.
-// Mutates the steps array in place. A step is affected when its startTime
-// is within a window. Element buffs apply only to hits whose element matches
-// the buff's element; atk / unknown buffs apply to the whole step.
+// Mutates the steps array in place. A window is on for a step when it covers
+// the step's start (windowStacksAtStep); which of the step's hits it reaches
+// is isActiveOnHit's answer. Bonuses within one kind add (WuWa's additive DMG
+// bonus model); amplify is its own multiplicative layer per hit, matching how
+// amplify composes in the per-hit formula path.
 export function applyBuffsToSteps(steps, buffWindows) {
     if (!buffWindows.length) return;
 
     for (const step of steps) {
         if (!step.resolved || step.stepDamage <= 0) continue;
 
-        // Sum applicable bonus fractions by kind for this step's time.
-        // Different sonatas stack additively within the same kind (matches
-        // WuWa's additive DMG bonus model).
-        // Per ELEMENT, exactly as dmgTypeBonus below is per DMG type. ~~One
-        // accumulator plus a last-wins elementId~~ summed bonuses from
-        // DIFFERENT elements into one number and then tested the hit against
-        // whichever window happened to come last, which is wrong in both
-        // directions: a hit matching the last element received every other
-        // element's bonus too, and a hit matching an EARLIER one received
-        // nothing at all. Measured: Verina S4 grants her team +15% Spectro, and
-        // that alone cost Hiyuki — who is Glacio — her own +30% Glacio window,
-        // -39% on her damage and -33% on the team.
-        let elementBonusByElement = null;
-        let flatBonus = 0;   // atk / generic — applies to whole step
-        let amplify = 0;     // DMG amplification (echo team auras) — its own
-                             // MULTIPLICATIVE layer per hit, matching how
-                             // amplify composes in the per-hit formula path.
-        let dmgTypeBonus = null;   // per-DMG-TYPE bonus ("+25% Basic Attack DMG")
-                                   // — matched against each HIT's formula
-                                   // skillType (the DMG-bonus bucket invariant),
-                                   // NOT applied whole-step (2026-07-15 fix; a
-                                   // dmgType window used to fall into flatBonus
-                                   // and over-credit non-matching hits).
-
+        const live = [];
         for (const window of buffWindows) {
             if (window.bonusPct <= 0) continue;
             // Active stack count at this step (ramp/decay/cap for stacking buffs,
             // flat for always-on). 0 → not active here.
-            const stk = windowStacksAtStep(window, step);
-            if (stk <= 0) continue;
-
-            if (window.bonusKind === 'element' && window.element) {
-                (elementBonusByElement ??= {})[window.element] =
-                    (elementBonusByElement[window.element] ?? 0) + window.bonusPct * stk;
-            } else if (window.bonusKind === 'amplify') {
-                amplify += window.bonusPct * stk;
-            } else if (window.dmgType) {
-                (dmgTypeBonus ??= {})[window.dmgType] = (dmgTypeBonus[window.dmgType] ?? 0) + window.bonusPct * stk;
-            } else {
-                // atk / unknown → whole-step multiplier
-                flatBonus += window.bonusPct * stk;
-            }
+            const stacks = windowStacksAtStep(window, step);
+            if (stacks <= 0) continue;
+            live.push({ ...windowLane(window), bonus: window.bonusPct * stacks });
         }
+        if (!live.length) continue;
 
-        if (!elementBonusByElement && flatBonus === 0 && amplify === 0 && !dmgTypeBonus) continue;
-
-        // Rescale each hit. element bonus only multiplies matching-element hits.
         let newExpected = 0, newCrit = 0, newNonCrit = 0;
         let anyApplied = false;
         for (const hit of step.resolved.hits) {
-            const hitElement = hit.skill?.element ?? null;
-            let multiplier = 1 + flatBonus;
-            // Only this hit's OWN element pays it — a Spectro window must not
-            // reach a Glacio hit, nor silence one.
-            if (elementBonusByElement) multiplier += elementBonusByElement[hitElement] ?? 0;
-            // The hit's ATTRIBUTION, not its formulaType — an "Echo Skill DMG"
-            // window reaches an all-echo row, and an all-echo row does not read
-            // its mechanical bucket (dmg-attribution.js).
-            if (dmgTypeBonus) {
-                multiplier += dmgTypeBonus[hit.skill?.dmgType ?? hit.skill?.skillType] ?? 0;
+            const hitOnStep = {
+                element: hit.skill?.element ?? null,
+                dmgType: hit.skill?.dmgType ?? hit.skill?.skillType,
+                time: step.startTime,
+            };
+            const sums = { flat: 0, element: 0, dmgType: 0, amplify: 0 };
+            for (const { sum, scope, bonus } of live) {
+                if (isActiveOnHit({ scope }, hitOnStep)) sums[sum] += bonus;
             }
-            multiplier *= 1 + amplify;
+            let multiplier = 1 + sums.flat;
+            multiplier += sums.element;
+            multiplier += sums.dmgType;
+            multiplier *= 1 + sums.amplify;
             if (multiplier !== 1) anyApplied = true;
 
             newExpected += hit.result.expected * multiplier;
@@ -260,7 +243,7 @@ export function applyBuffsToSteps(steps, buffWindows) {
             newNonCrit += hit.result.nonCrit * multiplier;
         }
 
-        if (!anyApplied) continue;   // element-guard zeroed everything out
+        if (!anyApplied) continue;   // no window reached any of this step's hits
 
         step.stepDamage = newExpected;
         step.stepCrit = newCrit;
@@ -428,8 +411,7 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
 // one source of truth for "how many stacks at step N", never re-derived.
 export function windowStacksAtStep(window, step) {
     if (window.stacksByStepIndex) return window.stacksByStepIndex[step.index] ?? 0;
-    if (step.startTime + 1e-6 < window.start || step.startTime >= window.end) return 0;
-    return window.stacks ?? 1;
+    return isActiveOnHit({ window }, { time: step.startTime }) ? (window.stacks ?? 1) : 0;
 }
 
 // One decimal place ONLY when the value isn't already a whole percent — a

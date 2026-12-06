@@ -28,6 +28,21 @@
  *   - Prydwen calculator + wutheringwaves.gg cross-checks
  */
 
+import { isActiveOnHit } from './hit-modifier.js';
+
+// A stat bucket keyed by element or by DMG type is a set of scoped modifiers,
+// one per key; isActiveOnHit says which of them this hit reads.
+const scopeOfElementKey = key => ({ element: Number(key) });
+const scopeOfDmgTypeKey = key => ({ dmgType: key });
+
+function bucketOnHit(bucket, scopeOfKey, hit) {
+    let total = 0;
+    for (const [key, value] of Object.entries(bucket ?? {})) {
+        if (isActiveOnHit({ scope: scopeOfKey(key) }, hit)) total += value;
+    }
+    return total;
+}
+
 /**
  * Compute damage for a single skill cast.
  *
@@ -84,13 +99,14 @@ export function computeDamage({ stats, skill, target, context = {} }) {
     const baseDmg = (scale * (skill.multiplier ?? 0) + flat) * (1 + flatBonus);
 
     // --- 3. DMG bonus bucket (additive within the bucket) ----------------
-    const elementId = skill.element ?? 0;
-    const elementDmg = stats.dmgBonusByElement?.[elementId] ?? 0;
     // The hit's ATTRIBUTION — exactly one bucket, because the client reads
     // exactly one (dmg-attribution.js). For an all-echo hit that is 'echo' and
     // NOT the mechanical `skillType` it keeps for its level table.
+    const elementId = skill.element ?? 0;
     const dmgType = skill.dmgType ?? skill.skillType;
-    const typeDmg = stats.dmgBonusBySkillType?.[dmgType] ?? 0;
+    const hit = { element: elementId, dmgType };
+    const elementDmg = bucketOnHit(stats.dmgBonusByElement, scopeOfElementKey, hit);
+    const typeDmg = bucketOnHit(stats.dmgBonusBySkillType, scopeOfDmgTypeKey, hit);
     // dmgBonusAll: a team-wide ALL-ATTRIBUTE bonus, scoped to no element and no
     // skill type, so it lands in the same additive bucket every hit reads.
     const dmgBonus = elementDmg + typeDmg + (stats.dmgBonusAll ?? 0) + (context.dmgBonus ?? 0);
@@ -111,8 +127,8 @@ export function computeDamage({ stats, skill, target, context = {} }) {
     // 20% Crit Rate rows are Heavy-only and Echo-only, and the tooltip states
     // neither scope — so folding them into `stats.critRate` credited them to
     // every hit the wielder landed.
-    const typeCritRate = stats.critRateBySkillType?.[dmgType] ?? 0;
-    const typeCritDmg = stats.critDmgBySkillType?.[dmgType] ?? 0;
+    const typeCritRate = bucketOnHit(stats.critRateBySkillType, scopeOfDmgTypeKey, hit);
+    const typeCritDmg = bucketOnHit(stats.critDmgBySkillType, scopeOfDmgTypeKey, hit);
     const rawCritRate = (stats.critRate ?? 0) + typeCritRate + (context.critRateBonus ?? 0);
     const critRate = Math.max(0, Math.min(1, rawCritRate));
     const critDmg = (stats.critDmg ?? 1.5) + typeCritDmg + (context.critDmgBonus ?? 0);

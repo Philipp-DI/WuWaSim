@@ -26,6 +26,7 @@
 import { computeDamage, computeSupport } from './formula.js';
 import { collectActiveEffects, resolveChainInherentContext } from './buffs.js';
 import { targetModApplies } from './buffs/external-buffs.js';
+import { isActiveOnHit } from './hit-modifier.js';
 import { attributionOf } from './dmg-attribution.js';
 
 /**
@@ -59,6 +60,15 @@ const SCALING_BY_PROP = {
     10: 'def',  // DEF
     7: 'atk',   // ATK (explicit; default also)
 };
+
+// An amplify scope ({type:'element', elementId} | {type:'skillType', skillType},
+// static-hit-inputs.js amplifyScopesOf) as an isActiveOnHit scope; an unknown
+// type reaches no hit.
+function amplifyModifierScope(scope) {
+    if (scope.type === 'element') return { element: scope.elementId };
+    if (scope.type === 'skillType') return { dmgType: scope.skillType };
+    return null;
+}
 
 export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null }) {
     if (!skillDef || !build || !dataset || !stats || !target) return null;
@@ -135,17 +145,15 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
             element: row.element,
         };
 
-        // Compute amplify from Outro buffs if present.
-        // Each buff scope is checked against this hit's element and formulaType.
-        // "All DMG" (elementId: null) matches every hit.
+        // Amplify from Outro, gear and team scopes, each checked against this
+        // hit's element and attribution. "All DMG" (elementId: null) matches
+        // every hit.
+        const hitScope = { element: row.element, dmgType };
         let amplify = ctxFormula.amplify ?? 0;
         if (amplifyContext?.length) {
             for (const { scope, value } of amplifyContext) {
-                if (scope.type === 'element') {
-                    if (scope.elementId === null || scope.elementId === row.element) amplify += value;
-                } else if (scope.type === 'skillType') {
-                    if (scope.skillType === dmgType) amplify += value;
-                }
+                const modifierScope = amplifyModifierScope(scope);
+                if (modifierScope && isActiveOnHit({ scope: modifierScope }, hitScope)) amplify += value;
             }
         }
 

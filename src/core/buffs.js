@@ -47,7 +47,8 @@
  * emit BuffEffect[]. Consumers (team-sim, future weapon-passive layer, future
  * chain-effect layer) receive the same shape regardless of source.
  * The formula and stats engine accept buffs through existing context/stat
- * parameters — resolveBuffContext() converts BuffEffect[] to formula context.
+ * parameters; whether a modifier applies to a given hit is answered by
+ * hit-modifier.js isActiveOnHit.
  *
  * ═══════════════════════════════════════════════════════════════════════════
  * THE BUFF-PATH MANIFEST (S5 — mirrors docs/ARCHITECTURE.md §4)
@@ -89,6 +90,7 @@
  *   the receiving member's segment only.
  */
 
+import { isActiveOnHit } from './hit-modifier.js';
 import { stateActive } from './rotation-state.js';
 import { resourceConsumedAt, resourceLevelAt } from './rotation-resources.js';
 import { targetStackAt } from './target-stacks.js';
@@ -160,59 +162,6 @@ export function makeBuffEffect({ owner, scope, stat, value, payload = {}, label 
 }
 
 // =============================================================================
-// Resolver — BuffEffect[] + hit info → formula context additions
-// =============================================================================
-
-/**
- * Given a list of BuffEffect objects and the hit being evaluated, return
- * the additive contributions to formula.js context fields.
- *
- * This is called per-hit in resolveSkill when buffEffects are present,
- * supplementing (not replacing) the existing amplifyContext path.
- *
- * Only effects with stat in {AMPLIFY, DEEPEN, ELEMENT_BONUS, SKILL_TYPE_BONUS,
- * DMG_BONUS} affect per-hit computation — the stat buffs (atkRatio etc.) are
- * already folded into resolveTotalStats and don't need per-hit resolution.
- *
- * @param {BuffEffect[]} effects
- * @param {{ element: number, skillType: string }} hit
- * @returns {{ amplify: number, deepen: number, dmgBonus: number }}
- */
-export function resolveBuffContext(effects, hit) {
-    let amplify = 0;
-    let deepen = 0;
-    let dmgBonus = 0;
-
-    for (const eff of effects) {
-        switch (eff.stat) {
-            case BuffStat.AMPLIFY:
-                // If payload has a skillType, only apply to matching hits
-                if (!eff.payload.skillType || eff.payload.skillType === hit.skillType) {
-                    amplify += eff.value;
-                }
-                break;
-            case BuffStat.DEEPEN:
-                deepen += eff.value;
-                break;
-            case BuffStat.ELEMENT_BONUS:
-                if (eff.payload.elementId === hit.element) dmgBonus += eff.value;
-                break;
-            case BuffStat.DMG_BONUS:
-                dmgBonus += eff.value;
-                break;
-            case BuffStat.SKILL_TYPE_BONUS:
-                if (eff.payload.skillType === hit.skillType) dmgBonus += eff.value;
-                break;
-            // Stat buffs (ATK%, CR, CD, etc.) are handled at the stats layer, not here
-            default:
-                break;
-        }
-    }
-
-    return { amplify, deepen, dmgBonus };
-}
-
-// =============================================================================
 // Resonance Chain & Inherent Skill effects
 // =============================================================================
 //
@@ -241,23 +190,46 @@ export function resolveBuffContext(effects, hit) {
  *   healingBonus:number, multiplierUp:number
  * }}
  */
-/**
- * Does a clause's stated skill type match a NODE's type?
- *
- * "Forte" is PROVENANCE, not a damage type — a `forte_heavy` node is a Heavy
- * Attack reached through the Forte Circuit, and a kit clause that says "Heavy
- * Attack" means exactly that node. Strict equality dropped the effect entirely:
- * Changli's S5 +50% and Yangyang: Xuanling's S6 +40% both name a Heavy Attack
- * whose only keys are `forte_heavy` nodes, so both were worth nothing.
- *
- * Only `multiplierUp` reads this, and only ever against the NODE context
- * (skill.js takes `ctxNode.multiplierUp`). The DMG-bonus buckets match the
- * FORMULA type, which is never a `forte_*` value.
- */
-export function nodeTypeMatches(effectSkillType, nodeSkillType) {
-    if (effectSkillType === nodeSkillType) return true;
-    return effectSkillType === String(nodeSkillType ?? '').replace(/^forte_/, '');
+// Which part of a clause's scope its stat honours. A clause that NAMES its
+// skills binds to those keys and nothing else (preprocess/skill-scope.mjs),
+// whatever stat it grants. The category is the fallback for clauses naming no
+// skill — on its own it both stacks sibling clauses onto each other and sprays
+// them across the whole category (Aemeath S2 gave +200% to four Mech steps and
+// nothing to the two Seraphic Duets it names; her S1 gave +300% Crit. DMG to
+// every hit she lands rather than to the two Heavy Attacks it names).
+// Once the NAMES have matched they ARE the scope — the category read off the
+// same clause is the weaker restatement of it, and can contradict it outright:
+// Aemeath's Heavy Attacks are "considered Resonance Liberation DMG", so a
+// clause naming them parses `skillType: 'heavy'` while their hits carry
+// 'liberation', and both gates together match nothing.
+// A stat not listed below honours no category: only the names scope it.
+function chainEffectScope(effect) {
+    if (Array.isArray(effect.skillKeys)) return { skillKeys: effect.skillKeys };
+    switch (effect.stat) {
+        // A shred names the element whose RESISTANCE it removes, so it only
+        // helps hits of that element — the same gate elementBonus uses.
+        case 'elementBonus':
+        case 'resReduce':
+            return { element: effect.element };
+        case 'skillTypeBonus':
+            return { dmgType: effect.skillType };
+        case 'amplify':
+            return { element: effect.element, dmgType: effect.skillType };
+        case 'multiplierUp':
+            return { nodeType: effect.skillType };
+        default:
+            return null;
+    }
 }
+
+// The context bucket each stat adds into.
+const CHAIN_EFFECT_BUCKET = Object.freeze({
+    dmgBonus: 'dmgBonus', elementBonus: 'dmgBonus', skillTypeBonus: 'dmgBonus',
+    defIgnore: 'defIgnore', resReduce: 'resReduce',
+    amplify: 'amplify', deepen: 'deepen',
+    critRate: 'critRateBonus', critDmg: 'critDmgBonus',
+    atkRatio: 'atkRatio', healingBonus: 'healingBonus', multiplierUp: 'multiplierUp',
+});
 
 export function resolveChainInherentContext(effects, hit) {
     const out = {
@@ -270,70 +242,15 @@ export function resolveChainInherentContext(effects, hit) {
     };
     if (!effects?.length) return out;
 
+    // `hit.skillType` is the caller's chosen lens (skill.js passes the
+    // attribution for the formula buckets and the node type for multiplierUp),
+    // so it stands for both readings here.
+    const lensHit = { element: hit.element, dmgType: hit.skillType, nodeType: hit.skillType, skillKey: hit.skillKey };
     for (const effect of effects) {
-        // A clause that NAMES its skills binds to those keys and nothing else
-        // (preprocess/skill-scope.mjs), whatever stat it grants. The category is
-        // the fallback for clauses naming no skill — on its own it both stacks
-        // sibling clauses onto each other and sprays them across the whole
-        // category (Aemeath S2 gave +200% to four Mech steps and nothing to the
-        // two Seraphic Duets it names; her S1 gave +300% Crit. DMG to every hit
-        // she lands rather than to the two Heavy Attacks it names).
-        // Once the NAMES have matched they ARE the scope — the category read off
-        // the same clause is the weaker restatement of it, and can contradict it
-        // outright: Aemeath's Heavy Attacks are "considered Resonance Liberation
-        // DMG", so a clause naming them parses `skillType: 'heavy'` while their
-        // hits carry 'liberation', and both gates together match nothing.
-        const named = Array.isArray(effect.skillKeys);
-        if (named && !(hit.skillKey != null && effect.skillKeys.includes(hit.skillKey))) continue;
-        switch (effect.stat) {
-            case 'dmgBonus':
-                out.dmgBonus += effect.value;
-                break;
-            case 'elementBonus':
-                if (named || effect.element == null || effect.element === hit.element) out.dmgBonus += effect.value;
-                break;
-            case 'defIgnore':
-                out.defIgnore += effect.value;
-                break;
-            case 'resReduce':
-                // A shred names the element whose RESISTANCE it removes, so it
-                // only helps hits of that element — the same gate elementBonus
-                // uses, and for the same reason.
-                if (named || effect.element == null || effect.element === hit.element) out.resReduce += effect.value;
-                break;
-            case 'skillTypeBonus':
-                if (named || effect.skillType == null || effect.skillType === hit.skillType) out.dmgBonus += effect.value;
-                break;
-            case 'amplify':
-                // Element/skillType-scoped amplify only applies to matching hits
-                if (named || ((effect.element == null || effect.element === hit.element) &&
-                    (effect.skillType == null || effect.skillType === hit.skillType))) {
-                    out.amplify += effect.value;
-                }
-                break;
-            case 'deepen':
-                out.deepen += effect.value;
-                break;
-            case 'critRate':
-                out.critRateBonus += effect.value;
-                break;
-            case 'critDmg':
-                out.critDmgBonus += effect.value;
-                break;
-            case 'atkRatio':
-                out.atkRatio += effect.value;
-                break;
-            case 'healingBonus':
-                out.healingBonus += effect.value;
-                break;
-            case 'multiplierUp':
-                if (named || effect.skillType == null || nodeTypeMatches(effect.skillType, hit.skillType)) {
-                    out.multiplierUp += effect.value;
-                }
-                break;
-            default:
-                break;
-        }
+        const bucket = CHAIN_EFFECT_BUCKET[effect.stat];
+        if (!bucket) continue;
+        if (!isActiveOnHit({ scope: chainEffectScope(effect) }, lensHit)) continue;
+        out[bucket] += effect.value;
     }
     return out;
 }
@@ -573,7 +490,8 @@ function isEffectOnAtStep(effect, ctx) {
         case 'seconds': {
             if (trig.type !== 'castMatch' || (trig.skillKeys == null && trig.skillType == null)) return false;
             const lastEnd = mostRecentFireEnd(trig, ctx);
-            return lastEnd != null && ctx.startTime + 1e-9 < lastEnd + win.seconds;
+            if (lastEnd == null) return false;
+            return isActiveOnHit({ window: { start: lastEnd, end: lastEnd + win.seconds } }, { time: ctx.startTime });
         }
         case 'untilConsumed': {
             // ON from the trigger's most recent fire until a CONSUMING cast

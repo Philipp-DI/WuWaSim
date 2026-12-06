@@ -117,6 +117,7 @@ const REGISTRY = [
       why: 'Slot indices into the game\'s CalculationPolicy array.' },
     { file: 'src/core/buffs/external-buffs.js', name: 'DERIVED_SOURCE', values: [11, 141, 142], status: 'technical',
       why: 'The game\'s attribute ids for the derived-magnitude sources.' },
+    { file: 'src/core/hit-modifier.js', name: 'TIME_EPSILON', values: [0.000001], status: 'technical', why: 'Float tolerance at a window boundary; the 1e-6 windowStacksAtStep used before step 12.' },
     { file: 'src/core/buffs/external-buffs.js', name: 'ELEMENT_DMG_BASE', values: [21], status: 'technical', why: 'Attribute-id base for per-element DMG bonus.' },
     { file: 'src/core/buffs/external-buffs.js', name: 'ELEMENT_RES_BASE', values: [28], status: 'technical', why: 'Attribute-id base for per-element resistance.' },
     { file: 'src/core/buffs/external-buffs.js', name: 'ELEMENT_RES_IGNORE_BASE', values: [100], status: 'technical', why: 'Attribute-id base for per-element RES ignore.' },

@@ -20,6 +20,8 @@
 // 21..27 the element DMG bonuses, 35 HealChange. tests/external-buffs.test.mjs
 // pins that so the two can never drift apart silently.
 
+import { isActiveOnHit } from '../hit-modifier.js';
+
 // Element DMG bonus: attribute 21 + elementId (22 = Glacio … 27 = Havoc), the
 // same offset CLAUDE.md fixes for echo main stats.
 const ELEMENT_DMG_BASE = 21;
@@ -413,12 +415,8 @@ export function foldExternalGrants(grants, into = emptyExternal(), sources = {})
  * scope reaches such a row, and a `[2]` scope no longer does.
  */
 export function targetModApplies(mod, dmgType, elementId) {
-    if (mod.elementId != null && Number(elementId) !== mod.elementId) return false;
-    const scope = mod.scope;
-    if (!scope) return true;
-    if (scope.skillTypes?.length && !scope.skillTypes.includes(dmgType)) return false;
-    if (scope.elementIds?.length && !scope.elementIds.includes(Number(elementId))) return false;
-    return true;
+    const scope = { element: mod.elementId, elementIds: mod.scope?.elementIds, dmgTypes: mod.scope?.skillTypes };
+    return isActiveOnHit({ scope }, { element: Number(elementId), dmgType });
 }
 
 /**

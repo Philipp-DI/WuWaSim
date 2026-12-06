@@ -21,7 +21,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { nodeTypeMatches } from '../src/core/buffs.js';
+import { nodeTypeMatches } from '../src/core/hit-modifier.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
