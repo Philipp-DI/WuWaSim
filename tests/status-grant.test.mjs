@@ -13,7 +13,7 @@
  * as an UNSCOPED `multiplierUp` of 2.0 with `window: always`, applying to her
  * ENTIRE kit — **85,304 -> 49,104 on her own reference rotation in Fusion Burst
  * mode, a ×1.737 inflation**. Aemeath's Tune Rupture clause was +1.05% at S2.
- * Denia has no `AFFLICTION_TRIGGERS` entry at all, so the +200% had nowhere
+ * Denia had no `AFFLICTION_TRIGGERS` entry then, so the +200% had nowhere
  * legitimate to live and leaked onto everything she throws.
  *
  * THE DISCRIMINATOR IS AN INVARIANT THE PROJECT ALREADY HAS. A status named
@@ -32,16 +32,17 @@
  * the wielder; paying it to the wielder was inflation. Where it goes differs per
  * clause. Lucilla's amplifies Glacio Chafe DMG AS A WHOLE, not only her own
  * instances (maintainer, 2026-10-03), and is ROUTED: `statusAmplifyWindows`
- * puts it on the SHARED enemy timeline (#22). Denia's and Aemeath's are
- * DMG-MULTIPLIER increases on an affliction and belong in `AFFLICTION_TRIGGERS`
- * / `computeAfflictionDamage({ multiplier })`; until then they understate,
- * which is the safe direction.
+ * puts it on the SHARED enemy timeline (#22). Denia's is a DMG-MULTIPLIER
+ * increase on the Fusion Burst her Erosion Field triggers, read by her
+ * `AFFLICTION_TRIGGERS` entry (table 1211702602 = 1 + 200%, #21). Aemeath's S2
+ * ramp raises her Seraphic Duet's extra Tune Rupture DMG instances and is read
+ * by `cast-extra-hits.js` (#21).
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { statusGrantIn, NEGATIVE_STATUS_NAMES } from '../tools/preprocess/effects.mjs';
-import { NEGATIVE_STATUS_DEFS } from '../src/core/enemy-status.js';
+import { NEGATIVE_STATUS_DEFS, afflictionTriggerFor } from '../src/core/enemy-status.js';
 import { resolveChainInherentContext, unlockedEffects } from '../src/core/buffs.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -170,8 +171,12 @@ for (const resonator of dataset.resonators) {
     // holds it back now, so a future change that drops the mark must also scope it.
     assert('it is still unscoped, so the mark is the only thing holding it',
         !burst.skillKeys?.length && burst.skillType == null);
-    assert('it has no AFFLICTION_TRIGGERS home yet, which is why it is withheld',
-        burst.statusGrant === 'fusion_burst');
+    // Its home is the S6 kit trigger, whose table carries the same 200% as
+    // 1 + 2.0 (#21).
+    const trigger = afflictionTriggerFor(1211, 6, 'fusion_burst');
+    const table = dataset.afflictionDamage.multipliers.find(row => row.buffId === trigger?.buffId)?.byStacks;
+    assert('its AFFLICTION_TRIGGERS home prices the same +200%',
+        trigger?.status === 'fusion_burst' && Math.abs(table?.['1'] - (1 + burst.value)) < 1e-9);
 }
 
 console.log(`\nstatus-grant: ${passed} passed, ${failed} failed`);

@@ -24,6 +24,8 @@ import { computeStateTimeline, stateActive } from '../src/core/rotation-state.js
 import { resolveChainInherentContext } from '../src/core/buffs.js';
 import { simulateRotation } from '../src/core/sim.js';
 import { createBuild } from '../src/core/build.js';
+import { resolveSkill } from '../src/core/skill.js';
+import { resolveTotalStats } from '../src/core/stats.js';
 import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -791,6 +793,109 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         Math.abs(perMultiplier(atS6[0]) / perMultiplier(atS5[0]) - 2.4) < 1e-9);
     assert('...and says so on the instance', Math.abs(atS6[0].critMultiplier - 2.4) < 1e-9);
     assert('S5 reports a non-critting lane', atS5[0].critMultiplier === 1);
+}
+
+// ── Aemeath S6: the same fixed crit on her Tune Rupture DMG hits (#21) ───────
+// Tune Rupture DMG (game type 12) never crits on her own stats; at S6 in
+// Resonance Mode - Tune Rupture it crits at exactly 80% / 275%, and the rest of
+// her kit keeps her ordinary crit (maintainer, 2026-12-06).
+{
+    const aemeath = d.resonators.find(entry => entry.id === 1210);
+    const target = { level: 90, resistances: {} };
+    const critFactor = (key, chain, resonanceMode) => {
+        const build = { ...createBuild(aemeath), chain, resonanceMode };
+        const stats = resolveTotalStats(build, d);
+        const skillDef = d.autoSkillMap['1210'][key];
+        const hit = resolveSkill({ skillDef, build, dataset: d, stats, target, skillKey: key }).hits[0].result;
+        return hit.expected / hit.nonCrit;
+    };
+    const starburst = 'forte_heavy_tune_rupture_response_starburst';
+    assert('S6 Tune Rupture mode: her Tune Rupture DMG crits at the fixed 80% / 275%',
+        Math.abs(critFactor(starburst, 6, 'tune_rupture') - 2.4) < 1e-9);
+    assert('S5: it does not crit at all', critFactor(starburst, 5, 'tune_rupture') === 1);
+    assert('S6 in Fusion Burst mode: the Tune Rupture copy is not live', critFactor(starburst, 6, 'fusion_burst') === 1);
+    const ownCrit = critFactor('liberation_heavenfall_edict_finale', 6, 'tune_rupture');
+    assert('her other hits keep her own crit, not the fixed one',
+        ownCrit > 1 && Math.abs(ownCrit - 2.4) > 1e-6);
+}
+
+// ── Aemeath: Seraphic Duet's extra Tune Rupture DMG instances (#21) ─────────
+// "When in [Resonance Mode - Tune Rupture], Resonance Skill [Seraphic Duet] …
+// additionally deals 5 instances of [Tune Rupture DMG]"; in Stardust the
+// game swaps the 5-hit bullet for a 10-hit one (spawn tags, maintainer
+// 2026-12-06: 10 total). Each Rupturous Trail stack consumed raises their DMG
+// Multiplier 4% (buff 1210072021), and S2 adds 20% per earlier instance of the
+// same cast, up to 5 (buff 1210062003). The two multiply (maintainer,
+// 2026-12-06). Trail's only modelled source is S6's +10 on the cast itself.
+{
+    const aemeath = d.resonators.find(entry => entry.id === 1210);
+    const target = { level: 90, resistances: {} };
+    const bonusRow = d.damageTable['1210'].find(row => row.id === 12100007004);
+    const base = bonusRow.mults[9];
+    const extrasOf = (chain, resonanceMode, states = []) => {
+        const build = { ...createBuild(aemeath), chain, resonanceMode };
+        const stats = resolveTotalStats(build, d);
+        const key = 'forte_heavy_seraphic_duet_encore';
+        const resolved = resolveSkill({ skillDef: d.autoSkillMap['1210'][key], build, dataset: d, stats, target,
+            skillKey: key, states: new Set(states) });
+        return resolved.hits.filter(hit => hit.id === 12100007004);
+    };
+    const multipliers = hits => hits.map(hit => hit.skill.multiplier / base);
+    const near = (got, want) => got.length === want.length && got.every((value, i) => Math.abs(value - want[i]) < 1e-9);
+
+    const atS0 = extrasOf(0, 'tune_rupture');
+    assert('Tune Rupture mode: each Seraphic Duet adds 5 instances', atS0.length === 5);
+    assert("…at the row's own multiplier, attributed to Tune Rupture DMG",
+        near(multipliers(atS0), [1, 1, 1, 1, 1]) && atS0.every(hit => hit.skill.dmgType === 'tune_rupture'));
+    assert('…and they do not crit below S6', atS0.every(hit => hit.result.expected === hit.result.nonCrit));
+    assert('Fusion Burst mode adds none', extrasOf(0, 'fusion_burst').length === 0);
+    assert('in Stardust Resonance the cast deals 10 instead', extrasOf(0, 'tune_rupture', ['Stardust Resonance']).length === 10);
+    assert("S2 ramps 20% per earlier instance (the Duet's own +100% does not reach them)",
+        near(multipliers(extrasOf(2, 'tune_rupture')), [1, 1.2, 1.4, 1.6, 1.8]));
+    assert('S6 also consumes its own 10 Trail stacks: x1.4, multiplied with the ramp, which caps at 5 stacks',
+        near(multipliers(extrasOf(6, 'tune_rupture', ['Stardust Resonance'])),
+            [1, 1.2, 1.4, 1.6, 1.8, 2, 2, 2, 2, 2].map(ramp => ramp * 1.4)));
+}
+
+// ── Denia S6: Erosion Field triggers Fusion Burst, once per Final Act (#21) ─
+// "after Erosion Field deals damage, trigger Fusion Burst on the target based
+// on its max limit. The Fusion Burst DMG triggered gains a 200% DMG Multiplier
+// increase … The effect can be triggered on the same target up to 1 [time].
+// When the target is damaged by Resonance Liberation Final Act: Breakdown
+// Form, the effect's trigger count is reset … once every 2s." The field hit
+// applies buff 1211702602 (table 1#30000 = 1 + 200%) and a marker that blocks
+// it; Final Act's own hit, 1.6316s into its cast, removes the marker. Both
+// need Fusion Burst on the target. Priced as the status's value at the
+// target's cap × 3.0 (maintainer, 2026-12-06).
+{
+    assert('Denia S6 in Fusion Burst mode has a kit trigger', afflictionTriggerFor(1211, 6, 'fusion_burst')?.buffId === 1211702602);
+    assert('…not at S5', afflictionTriggerFor(1211, 5, 'fusion_burst') === null);
+    assert('…not in Tune Strain mode', afflictionTriggerFor(1211, 6, 'tune_strain') === null);
+
+    const target = { level: 90, resistances: {} };
+    const damageOf = (status, multiplier, atkLv) =>
+        computeAfflictionDamage({ status, multiplier, atkLv, target, dataset: d });
+    const build = { resonatorId: 1211, chain: 6, level: 90, resonanceMode: 'fusion_burst' };
+    const timeline = buildEnemyStatusTimeline(Array.from({ length: 10 }, (_, i) => (
+        { status: 'fusion_burst', t: i * 0.1, applicatorId: 1211, applicatorLevel: 90 })));
+    const field = 'forte_heavy_erosion_field_dmg_per_tick';
+    const finalAct = 'liberation_final_act_breakdown_form';
+    const steps = [
+        { skillKey: finalAct, startTime: 1, endTime: 3.9 },
+        { skillKey: field, startTime: 3.61, endTime: 3.61 },
+        { skillKey: field, startTime: 7.61, endTime: 7.61 },
+        { skillKey: finalAct, startTime: 20, endTime: 22.9 },
+        { skillKey: field, startTime: 20, endTime: 20 },          // the recast's extra hit
+        { skillKey: field, startTime: 22.61, endTime: 22.61 },
+    ];
+    const fired = resolveAfflictionTriggers(timeline, steps, build, d, damageOf);
+    assert('one burst per Final Act, on the first field hit after its own hit re-arms it',
+        fired.map(instance => instance.t).join() === '3.61,22.61');
+    assert('…priced at the status value at the target\'s cap × 3.0',
+        Math.abs(fired[0]?.multiplier - stackMvTable('fusion_burst', d)[10] * 3) < 1e-9);
+    assert('no Fusion Burst on the target: nothing fires',
+        resolveAfflictionTriggers(buildEnemyStatusTimeline([]), steps, build, d, damageOf).length === 0);
+    assert('S5 fires nothing', resolveAfflictionTriggers(timeline, steps, { ...build, chain: 5 }, d, damageOf).length === 0);
 }
 
 // ── Stardust is a BUDGET of two casts, not just a 30s timer ──────────────────

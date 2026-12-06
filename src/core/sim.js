@@ -938,7 +938,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         const freezeTime = stepTimes.freeze[i];
         const timingSource = resolveTimingSource(skillDef, dataset);
         const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: effectiveAmplify,
-                                        activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext,
+                                        activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext, states: stepStates,
                                         ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepTimes.gameStart[i], freezeTime, timingMode) });
 
         const stepDamage  = resolved?.totalExpected ?? 0;

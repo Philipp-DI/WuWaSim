@@ -196,3 +196,47 @@ export function computeOffFieldContribution({
         actions: results,
     };
 }
+
+// =============================================================================
+// Fields: hits timed from the cast that spawns them (#21)
+// =============================================================================
+
+/**
+ * Every hit a FIELD summon lands, in team time. A field is spawned by a named
+ * cast and hits on its own clock, on-field or off, until it expires or a recast
+ * replaces it — unlike a turret, it is not spread across teammates' windows.
+ *
+ * Denia's Erosion Field is the one case (data/patch.json `fieldSummons`,
+ * bullets 1211990001 / 1211990002): spawned `spawnDelay` into Final Act:
+ * Breakdown Form, it hits `firstHit` after spawning and every `interval` after
+ * that, `count` times; S4 shortens the interval (`byChain`). The recast's
+ * montage destroys the live field at its first frame with "spawn child
+ * bullets" set (TsAnimNotifyDestroySpecBullet), which fires ONE extra hit then.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): the
+ * field's clock is team (wall) time, so a teammate's Liberation freeze does not
+ * pause it, and the spawn offset is the montage's own time. Cost: unmeasured.
+ *
+ * @param {Array<{skillKey: string, startTime: number}>} steps — the owner's casts, team time
+ * @param {object} field — a `fieldSummons` entry
+ * @param {number} chainLevel
+ * @returns {Array<{time: number, recast: boolean}>} sorted by time
+ */
+export function fieldHitTimes(steps, field, chainLevel = 0) {
+    const levels = Object.keys(field.byChain ?? {}).map(Number).filter(level => level <= chainLevel);
+    const shape = { ...field, ...(levels.length ? field.byChain[Math.max(...levels)] : {}) };
+    const spawns = steps.filter(step => step.skillKey === field.spawnKey)
+        .map(step => step.startTime).sort((left, right) => left - right);
+    const hits = [];
+    spawns.forEach((castAt, index) => {
+        const spawn = castAt + shape.spawnDelay;
+        const nextCast = spawns[index + 1] ?? Infinity;
+        for (let hit = 0; hit < shape.count; hit++) {
+            const time = spawn + shape.firstHit + shape.interval * hit;
+            if (time > spawn + shape.duration || time >= nextCast) break;
+            hits.push({ time, recast: false });
+        }
+        if (nextCast < spawn + shape.duration) hits.push({ time: nextCast, recast: true });
+    });
+    return hits;
+}

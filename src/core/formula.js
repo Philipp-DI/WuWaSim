@@ -78,6 +78,7 @@ function bucketOnHit(bucket, scopeOfKey, hit) {
  *     amplify:  0,                 // separate amplify bucket (e.g. Concerto)
  *     deepen:   0,                 // deepen bucket (e.g. some sonatas)
  *     critRateBonus: 0, critDmgBonus: 0,
+ *     fixedCrit: { rate, dmg },    // replaces the crit term (Tune Rupture DMG)
  *     scalingFlat: 0, scalingRatio: 0,   // adds/multiplies the scaling stat
  *   }
  */
@@ -127,11 +128,17 @@ export function computeDamage({ stats, skill, target, context = {} }) {
     // 20% Crit Rate rows are Heavy-only and Echo-only, and the tooltip states
     // neither scope — so folding them into `stats.critRate` credited them to
     // every hit the wielder landed.
+    //
+    // Tune Rupture DMG never crits on the wielder's stats; a kit may grant it a
+    // FIXED crit (Aemeath S6: 80% / 275%), which then stands alone
+    // (maintainer, 2026-12-06).
     const typeCritRate = bucketOnHit(stats.critRateBySkillType, scopeOfDmgTypeKey, hit);
     const typeCritDmg = bucketOnHit(stats.critDmgBySkillType, scopeOfDmgTypeKey, hit);
-    const rawCritRate = (stats.critRate ?? 0) + typeCritRate + (context.critRateBonus ?? 0);
+    const { rate: rawCritRate, dmg: critDmg } = critOf(context, dmgType, {
+        rate: (stats.critRate ?? 0) + typeCritRate + (context.critRateBonus ?? 0),
+        dmg: (stats.critDmg ?? 1.5) + typeCritDmg + (context.critDmgBonus ?? 0),
+    });
     const critRate = Math.max(0, Math.min(1, rawCritRate));
-    const critDmg = (stats.critDmg ?? 1.5) + typeCritDmg + (context.critDmgBonus ?? 0);
     const critMultExpected = 1 + critRate * (critDmg - 1);
     const critMultRolled = critDmg;        // crit hit
     const critMultMissed = 1;              // non-crit hit
@@ -178,6 +185,13 @@ export function computeDamage({ stats, skill, target, context = {} }) {
             dmgReduction, reductionMult,
         },
     };
+}
+
+// The crit a hit rolls: a kit's fixed values replace the wielder's, Tune
+// Rupture DMG has none at all, anything else keeps its ordinary crit.
+function critOf(context, dmgType, ordinary) {
+    if (context.fixedCrit) return context.fixedCrit;
+    return dmgType === 'tune_rupture' ? { rate: 0, dmg: 1 } : ordinary;
 }
 
 // --- Resistance multiplier — piecewise per consensus formula -----------

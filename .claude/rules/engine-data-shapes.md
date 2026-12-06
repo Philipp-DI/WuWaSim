@@ -15,6 +15,10 @@ paths:
   duration: number|null /* null = whole window */, note: string,
   requiresState?: string /* e.g. 'maestro' */ }
 
+// FieldSummon (patch.json resonator.fieldSummons; src/core/off-field.js fieldHitTimes)
+{ name, spawnKey /* cast that spawns it */, skillKey /* each hit's row */,
+  spawnDelay, duration, firstHit, interval, count, byChain: { [level]: { interval, count } } }
+
 // BuffEffect (src/core/buffs.js) — always use makeBuffEffect() factory
 { owner: 'resonator'|'weapon'|'echo'|'echoSet'|'outro'|'team',
   scope: 'self'|'active'|'teamWide'|'incomingResonator',

@@ -39,20 +39,18 @@
     },
     {
       "id": 1211,
-      "_comment": "Denia: Erosion Field. 'After casting Resonance Liberation [Final Act - Breakdown Form], generate an [Erosion Field], lasting for 30s. [Erosion Field] pulls in nearby targets once every 4s, dealing Fusion DMG, considered [Resonance Liberation DMG].' The preprocess turret branch only reads Outro Skill nodes, so a Forte Circuit persistent field is never derived — this field carries a real damage id (12110007001) and was scoring zero in every team. multiplier is mults[9] (skill level 10) off that row; skillType 'liberation' is the kit's own 'considered Resonance Liberation DMG'.",
-      "offFieldActions": [
+      "_comment": "Denia: Erosion Field. 'After casting Resonance Liberation [Final Act - Breakdown Form], generate an [Erosion Field], lasting for 30s. [Erosion Field] pulls in nearby targets once every 4s, dealing Fusion DMG, considered [Resonance Liberation DMG].' S4: 'The attack interval of Erosion Field is reduced to 3s.' A FIELD timed from its cast (off-field.js fieldHitTimes, #21), not a turret spread across teammates' windows. Bullets (DT_ReBulletDataMain, data/bullet-timings.json): parent 1211990001 (S4 variant 1211990002, picked by the S4 buff 1211702401's tag) lasts 30s; its damaging child 1211990011 fires 0.2s after spawn, every 4.0s, 8 times (S4: 3.0s, 10 times); the parent fires 2.4103s into AM_Burst02, Final Act: Breakdown Form. A recast destroys the live field at frame 0 with 'spawn child bullets' set, one extra hit. The hit row 1211990011 is the sim's forte_heavy_erosion_field_dmg_per_tick (rates equal at all 20 levels).",
+      "fieldSummons": [
         {
-          "type": "turret",
-          "trigger": "liberation",
-          "element": 2,
-          "scaling": "atk",
-          "skillType": "liberation",
-          "multiplier": 1.3633,
-          "hitsPerCast": null,
-          "cooldown": 4.0,
+          "name": "Erosion Field",
+          "spawnKey": "liberation_final_act_breakdown_form",
+          "skillKey": "forte_heavy_erosion_field_dmg_per_tick",
+          "spawnDelay": 2.4103,
           "duration": 30,
-          "note": "Erosion Field (Final Act - Breakdown Form, one pull per 4s for 30s)",
-          "skillKey": "forte_heavy_erosion_field_dmg_per_tick"
+          "firstHit": 0.2,
+          "interval": 4.0,
+          "count": 8,
+          "byChain": { "4": { "interval": 3.0, "count": 10 } }
         }
       ]
     },

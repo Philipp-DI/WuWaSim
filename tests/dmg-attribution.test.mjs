@@ -41,6 +41,8 @@ import { resolveSkill } from '../src/core/skill.js';
 import { resolveTotalStats } from '../src/core/stats.js';
 import { createBuild } from '../src/core/build.js';
 import { makeTarget } from '../src/core/target.js';
+import { computeDamage } from '../src/core/formula.js';
+import { resolveInstanceFormula } from '../tools/preprocess/skill-rows.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -112,7 +114,7 @@ const rowsOfKey = (resonatorId, key) => {
 
     // Every stated attribution is a real bucket name, and never `forte_*` —
     // Forte is provenance, not a damage type (the same boundary formulaType has).
-    const VALID = new Set(['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo']);
+    const VALID = new Set(['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo', 'tune_rupture']);
     const bad = [];
     for (const resonator of dataset.resonators) {
         for (const row of rowsFor(resonator.id)) {
@@ -133,6 +135,45 @@ const rowsOfKey = (resonatorId, key) => {
         }
     }
     assert(`no row states two non-echo attributions (${twoTypes.join(', ') || 'none'})`, twoTypes.length === 0);
+}
+
+// ── 2a. Tune Rupture DMG is its own type (game tag 12, #21) ──────────────────
+//
+// The response rows that "deal Tune Rupture DMG" (Mornye's Particle Jet,
+// Lynae's Spectral Analysis, Aemeath's Starburst and her Seraphic Duet extra
+// instances) carry type 12, which `GetAttackTypeDamageBonus` (cases 0-5) reads
+// as no attack-type bonus at all. They also never crit unless a kit grants a
+// FIXED crit (Aemeath S6; maintainer, 2026-12-06). Reading them as their
+// mechanical skillType paid them a Heavy/Skill bucket and the wielder's crit.
+{
+    assert('an all-type-12 row is attributed to tune_rupture, keeping its level key',
+        JSON.stringify(resolveInstanceFormula([12, 12], 'forte_heavy'))
+            === JSON.stringify({ formulaType: 'heavy', isEchoSkill: false, ambiguous: false, dmgTypes: ['tune_rupture'] }));
+    assert('a row mixing type 12 with a bucket type keeps the bucket reading',
+        JSON.stringify(resolveInstanceFormula([12, 1], 'forte_heavy').dmgTypes) === JSON.stringify(['heavy']));
+    const tuneRupture = [];
+    for (const resonator of dataset.resonators) {
+        for (const row of rowsFor(resonator.id)) {
+            if (row.dmgTypes?.includes('tune_rupture')) tuneRupture.push(`${resonator.name}: ${row.name}`);
+        }
+    }
+    assert(`the Tune Rupture rows are Mornye's, Lynae's and Aemeath's (${tuneRupture.join(', ')})`,
+        tuneRupture.length > 0 && tuneRupture.every(entry => /^(Mornye|Lynae|Aemeath):/.test(entry)));
+    assert("Aemeath's Seraphic Duet extra instance is one of them",
+        rowsOfKey(1210, 'forte_heavy_seraphic_duet_bonus_dmg_per_instance')[0]?.dmgTypes?.[0] === 'tune_rupture');
+
+    const stats = { atk: 1000, critRate: 0.5, critDmg: 2.0, dmgBonusBySkillType: { heavy: 0.5 } };
+    const target = makeTarget();
+    const skill = { skillType: 'forte_heavy', dmgType: 'tune_rupture', multiplier: 1, scaling: 'atk', element: 2 };
+    const plain = computeDamage({ stats, skill, target });
+    assert("Tune Rupture DMG does not crit on the wielder's crit stats",
+        plain.expected === plain.nonCrit && plain.crit === plain.nonCrit);
+    assert('…and reads no Heavy bucket', plain.breakdown.typeDmg === 0);
+    const fixed = computeDamage({ stats, skill, target, context: { fixedCrit: { rate: 0.8, dmg: 2.75 } } });
+    assert('a FIXED crit replaces the crit term on it (80% / 275%)',
+        Math.abs(fixed.expected / fixed.nonCrit - (1 + 0.8 * 1.75)) < 1e-9);
+    const ordinary = computeDamage({ stats, skill: { ...skill, dmgType: 'heavy' }, target });
+    assert("the wielder's other hits keep their own crit", Math.abs(ordinary.expected / ordinary.nonCrit - 1.5) < 1e-9);
 }
 
 // ── 2b. Why the set lives on the ROW and not on the skill entry ───────────────

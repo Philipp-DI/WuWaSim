@@ -87,14 +87,16 @@ const ALLOW = new Map(Object.entries({
         + 'the way her S6.1 was is no longer blocked by structure; the Innate Gift? gauge still is.',
 }));
 
-// ── The six attribution tags come from the GAME, and 'forte' is not one ──────
+// ── The seven attribution tags come from the GAME, and 'forte' is not one ────
+// Six are the attack-type buckets (game types 0-5); the seventh is Tune Rupture
+// DMG (game type 12), which reads no attack-type bucket at all (#21).
 const attributionTags = new Set();
 for (const rows of Object.values(dataset.damageTable)) {
     for (const row of rows) for (const tag of row.dmgTypes ?? []) attributionTags.add(tag);
 }
 {
-    assert('the game ships exactly six attribution tags', attributionTags.size === 6);
-    for (const tag of ['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo']) {
+    assert('the game ships exactly seven attribution tags', attributionTags.size === 7);
+    for (const tag of ['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo', 'tune_rupture']) {
         assert(`'${tag}' is one of them`, attributionTags.has(tag));
     }
     assert("'forte' is NOT an attribution tag — it is a provenance prefix on a KEY",

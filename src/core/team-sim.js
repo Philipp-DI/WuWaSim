@@ -75,7 +75,7 @@ import { DERIVED_SOURCE } from './buffs/external-buffs.js';
 import { resolveTotalStats } from './stats.js';
 import { resolveTeamSlots } from './team.js';
 import { runSegment, SEGMENT_KIND, emptyCarry } from './team-segment.js';
-import { computeOffFieldContribution, offFieldActionIsSimulable } from './off-field.js';
+import { computeOffFieldContribution, offFieldActionIsSimulable, fieldHitTimes } from './off-field.js';
 import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
@@ -310,9 +310,7 @@ export function simulateTeamRotation({
         for (let memberIndex = 0; memberIndex < occupied.length; memberIndex++) {
             const turn = beginTurn(sim, pass, memberIndex);
             runIntroSegment(sim, turn);
-            const onFieldWindow = runRotationSegment(sim, turn);
-            if (onFieldWindow) applyOffFieldContributions(sim, turn, onFieldWindow);
-            recordOutroSwap(sim, turn);
+            endTurn(sim, turn, runRotationSegment(sim, turn));
         }
     }
     const { segments, memberAcc, concertoSwaps, openerAdjustments } = sim;
@@ -1144,6 +1142,89 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
             if (offFieldSteps.length) appendToEnemyTimeline(sim, offFieldSteps, offMemberIndex, memberTarget);
         }
     }
+}
+
+/**
+ * Stage: what follows a member's own casts in a turn — teammates' off-field
+ * damage over that window, every field hit landed so far, then the swap.
+ */
+function endTurn(sim, turn, onFieldWindow) {
+    if (onFieldWindow) applyOffFieldContributions(sim, turn, onFieldWindow);
+    runFieldSummons(sim, turn.pass);
+    recordOutroSwap(sim, turn);
+}
+
+/**
+ * Stage: every field hit that landed since the last call, for every member
+ * whose kit spawns one (`fieldSummons`, off-field.js fieldHitTimes). A field
+ * hits on its own clock from the cast that spawned it, whoever is on-field, so
+ * it is priced here rather than per teammate window. Each hit is its own
+ * off-field cast at its own time: it takes the owner's buffs then, lands on
+ * the shared enemy (it applies the owner's statuses like any other hit), and
+ * occupies no slice of the timeline. A hit past the fight's end never lands.
+ */
+function runFieldSummons(sim, pass) {
+    // Per member, the team time up to which its field hits are priced.
+    sim.fieldPricedUntil ??= sim.occupied.map(() => 0);
+    sim.occupied.forEach((slot, memberIndex) => {
+        const build = slot.build;
+        const resonator = sim.dataset.resonators.find(entry => entry.id === build.resonatorId);
+        if (!resonator?.fieldSummons?.length) return;
+        const casts = sim.segments
+            .filter(segment => segment.resonatorId === build.resonatorId
+                && (segment.kind === 'intro' || segment.kind === 'rotation'))
+            .flatMap(segment => segment.steps);
+        const from = sim.fieldPricedUntil[memberIndex];
+        for (const field of resonator.fieldSummons) {
+            const hits = fieldHitTimes(casts, field, build.chain ?? 0)
+                .filter(hit => hit.time >= from && hit.time < sim.cursor);
+            if (hits.length) priceFieldHits(sim, memberIndex, field, hits, pass);
+        }
+        sim.fieldPricedUntil[memberIndex] = sim.cursor;
+    });
+}
+
+function priceFieldHits(sim, memberIndex, field, hits, pass) {
+    const build = sim.occupied[memberIndex].build;
+    const resonator = sim.dataset.resonators.find(entry => entry.id === build.resonatorId);
+    let damage = 0;
+    const steps = [];
+    for (const hit of hits) {
+        const target = memberTargetAt(sim, memberIndex, hit.time);
+        // The carry is read, never written back: a field hit is not a segment
+        // of the member's own timeline.
+        const { result } = runSegment(SEGMENT_KIND.OFF_FIELD,
+            { build: { ...build, rotation: [field.skillKey], rotationMeta: [{}] } }, {
+                dataset: sim.dataset, timingMode: sim.timingMode, startTime: hit.time, target,
+                enemyStatuses: sim.memberInflicts[memberIndex],
+                teamBuffs: sim.externalTeamBuffs(memberIndex),
+                externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, hit.time),
+                tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
+            }, sim.memberCarry[memberIndex]);
+        damage += result.totals.skillDamage;
+        const fieldSteps = result.steps.map(step => ({
+            ...step, startTime: hit.time, endTime: hit.time, stepDuration: 0, freezeTime: 0,
+            offField: true, fieldSummon: field.name,
+        }));
+        steps.push(...fieldSteps);
+        appendToEnemyTimeline(sim, fieldSteps, memberIndex, target);
+    }
+    sim.memberAcc[memberIndex].offFieldDmg += damage;
+    sim.memberAcc[memberIndex].damage      += damage;
+    sim.segments.push({
+        slotIndex:     sim.occupied[memberIndex].slotIndex,
+        resonatorId:   build.resonatorId,
+        resonatorName: resonator?.name ?? `Resonator ${build.resonatorId}`,
+        buildId:       build.id,
+        kind:          'offField',
+        pass,
+        startTime:     hits[0].time,
+        endTime:       hits[hits.length - 1].time,
+        damage,
+        steps,
+        offFieldActions: [],
+        simResult:     null,
+    });
 }
 
 /**

@@ -33,7 +33,9 @@ code is `ARCHITECTURE.md` §8.
 | **Shifting / Interfered** | The two halves of a tune status. A cast inflicts **Shifting** (25s); a Tune Break on a Shifting target converts it to **Interfered**. Three families share the shape — Tune Rupture, Tune Strain, Hack. |
 | **Tune Break Boost** | A points stat (`WeaknessMastery`, attribute 142), base 10 on the seven Tune-family responders and 0 on everyone else, raised by kit grants. A Tune Strain RESPONDER converts it: +0.12% of their total DMG per point per Interfered stack. |
 | **Unison** | A 3.7 team mechanic. The kit texts name a state a resonator gains (Suoming's Liberation "grants Suoming Unison"), a **Unison Response** a teammate triggers, and **Unison Boon** stacks on the team; Hsin has a Resonance Mode - Unison. Role tag 39 marks who takes part (Jinhsi, Hsin, Suoming). |
+| **Tune Rupture DMG** | The damage a Tune Rupture Response deals (and Aemeath's Seraphic Duet extra instances): an ATK-scaled row the game tags type 12. It reads no attack-type bucket and never crits on the wielder's stats; only a kit's fixed crit (Aemeath S6) lets it crit. Attribution `tune_rupture`. |
 | **Coordinated Attack** | Damage a benched (off-field) resonator contributes while someone else is active. |
+| **Field summon** | A summon a named cast spawns that hits on its own clock, on-field or off, until it expires or a recast replaces it (Denia's Erosion Field, `fieldSummons`). Unlike a turret off-field action, it is not spread across teammates' windows. |
 | **Amplify / Deepen** | Separate multiplicative damage buckets on top of the additive DMG-bonus bucket. |
 | **STA** | Stamina — cost rows in the data that look numeric but are NOT damage (a known matching trap). |
 

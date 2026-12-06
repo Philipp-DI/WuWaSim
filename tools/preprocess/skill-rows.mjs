@@ -178,7 +178,16 @@ export function paramIdOf(paramKey) {
     return variant ? Number(variant[1]) + Number(variant[2]) * PARAM_SUFFIX_STRIDE : null;
 }
 
+// Game type 12 is Tune Rupture DMG: the response rows that "deal Tune Rupture
+// DMG" (Mornye, Lynae, Aemeath) carry it, and `GetAttackTypeDamageBonus`
+// (cases 0-5) gives it no attack-type bonus. A row whose every instance is 12
+// is attributed to it alone; the formula then reads no bucket and no crit.
+const TUNE_RUPTURE_TYPE = 12;
+
 export function resolveInstanceFormula(hitTypes, baseFormula) {
+    if (hitTypes.length > 0 && hitTypes.every(type => type === TUNE_RUPTURE_TYPE)) {
+        return { formulaType: mechanicalToFormula(baseFormula), isEchoSkill: false, ambiguous: false, dmgTypes: ['tune_rupture'] };
+    }
     const known = hitTypes.filter(type => Number.isInteger(type) && type >= 0 && type <= 5);
     const isEchoSkill = known.includes(5);
     const nonEcho = [...new Set(known.filter(type => type <= 4))];

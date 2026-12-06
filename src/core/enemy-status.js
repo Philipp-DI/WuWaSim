@@ -708,7 +708,50 @@ export const AFFLICTION_TRIGGERS = Object.freeze({
             + 'Four tables: base 100%+10%/stack, S2 100%+15%/stack, and the '
             + 'Stardust Resonance pair at +200% / +400%.',
     }],
+    // Denia S6 (#21): "While Denia is in Resonance Mode - Fusion Burst, after
+    // Erosion Field deals damage, trigger Fusion Burst on the target based on
+    // its max limit. The Fusion Burst DMG triggered gains a 200% DMG Multiplier
+    // increase … and does not remove the Fusion Burst stacks … The effect can
+    // be triggered on the same target up to 1 [time]. When the target is
+    // damaged by Resonance Liberation Final Act: Breakdown Form, the effect's
+    // trigger count is reset. The trigger count can be reset for the same
+    // target once every 2s."
+    //
+    // No MARK: a once-per-arming trigger. The field hit (bullet 1211990011)
+    // applies buff 1211702602 and the marker 1211702612 that 602's requirement
+    // (type 14, "1211702612#0#0#0") forbids; passive 1211703014 removes the
+    // marker when Final Act's own hit (damage 12111080120/123, 1.6316s into
+    // AM_Burst02) lands, at most once per 2s per target. Both buffs need Fusion
+    // Burst on the target (ApplicationTagRequirements). Table "1#30000" is
+    // 1 + 200%, on the status's value at the target's cap, the same encoding
+    // as Aemeath's tables (maintainer, 2026-12-06; the client has no code for
+    // ExtraEffect 121, so the composition is inferred).
+    //
+    // Whether a hit's own Fusion Burst lands before the requirement is read is
+    // not in the data; the hit is judged with its own application counted.
+    // The presence timeline never drops at a detonation, so this matters only
+    // for a target nothing has inflicted yet.
+    1211: [{
+        status: 'fusion_burst',
+        mode: 'fusion_burst',
+        minChain: 6,
+        keys: ['forte_heavy_erosion_field_dmg_per_tick'],
+        rearm: { keys: ['liberation_final_act_breakdown_form'], at: 1.6316, cooldownSeconds: 2 },
+        buffId: 1211702602,
+        note: 'S6: the first Erosion Field hit after each Final Act: Breakdown Form '
+            + "triggers Fusion Burst at the target's cap, x3.0.",
+    }],
 });
+
+// A mark's cap and grants at the build's chain level (all null without a mark).
+function markAtChain(mark, byChainValue) {
+    if (!mark) return { markCap: null, markPerApplication: null, markOnCast: null };
+    return {
+        markCap: byChainValue(mark.capByChain, mark.cap),
+        markPerApplication: byChainValue(mark.perApplicationByChain, mark.perApplication ?? 1),
+        markOnCast: byChainValue(mark.onCastByChain, mark.onCast ?? 0),
+    };
+}
 
 /**
  * The kit-triggered affliction entry live for a build, or null.
@@ -719,6 +762,7 @@ export const AFFLICTION_TRIGGERS = Object.freeze({
 export function afflictionTriggerFor(resonatorId, chainLevel = 0, resonanceMode = null) {
     for (const entry of AFFLICTION_TRIGGERS[Number(resonatorId)] ?? []) {
         if (entry.mode && resonanceMode && entry.mode !== resonanceMode) continue;
+        if ((entry.minChain ?? 0) > chainLevel) continue;
         const byChain = Object.entries(entry.buffIdByChain ?? {})
             .map(([level, id]) => [Number(level), id])
             .filter(([level]) => level <= chainLevel)
@@ -737,9 +781,7 @@ export function afflictionTriggerFor(resonatorId, chainLevel = 0, resonanceMode 
         return {
             ...entry,
             buffId: byChain ? byChain[1] : entry.buffId,
-            markCap: byChainValue(entry.mark.capByChain, entry.mark.cap),
-            markPerApplication: byChainValue(entry.mark.perApplicationByChain, entry.mark.perApplication ?? 1),
-            markOnCast: byChainValue(entry.mark.onCastByChain, entry.mark.onCast ?? 0),
+            ...markAtChain(entry.mark, byChainValue),
             // The table to use while the kit's empowering state is up, already
             // resolved for this chain level (null when the kit has no such state).
             stardustBuffId: entry.stardust
@@ -782,15 +824,24 @@ export function afflictionTriggerFor(resonatorId, chainLevel = 0, resonanceMode 
  * @returns {number}
  */
 export function afflictionCritMultiplier(build, resonator) {
+    const crit = afflictionFixedCrit(build, resonator);
+    return crit ? 1 + crit.rate * (crit.dmg - 1) : 1;
+}
+
+/**
+ * The FIXED crit a kit grants one member's status lane, or null. `status`
+ * narrows it to the grants naming that status (Aemeath S6's Tune Rupture copy
+ * reaches her type-12 hits through `skill.js`, `formula.js context.fixedCrit`).
+ * @returns {{ rate: number, dmg: number }|null}
+ */
+export function afflictionFixedCrit(build, resonator, status = null) {
     const mode = build?.resonanceMode ?? null;
-    let rate = 0, critDmg = 0;
-    for (const { effect } of unlockedEffects(build, resonator, 'status')) {
-        if (effect.mode && effect.mode !== mode) continue;
-        if (effect.stat === 'afflictionCritRate') rate = Math.max(rate, effect.value ?? 0);
-        else if (effect.stat === 'afflictionCritDmg') critDmg = Math.max(critDmg, effect.value ?? 0);
-    }
-    if (!(rate > 0) || !(critDmg > 1)) return 1;
-    return 1 + Math.min(rate, 1) * (critDmg - 1);
+    const grants = unlockedEffects(build, resonator, 'status').map(({ effect }) => effect)
+        .filter(effect => (!effect.mode || effect.mode === mode) && (!status || effect.statusGrant === status));
+    const largest = stat => Math.max(0, ...grants.filter(effect => effect.stat === stat).map(effect => effect.value ?? 0));
+    const rate = largest('afflictionCritRate'), critDmg = largest('afflictionCritDmg');
+    if (!(rate > 0) || !(critDmg > 1)) return null;
+    return { rate: Math.min(rate, 1), dmg: critDmg };
 }
 
 /**
@@ -959,18 +1010,10 @@ export function markEventsFor(timeline, steps, entry, consumeKeys = null) {
  * @returns {Array<{status, t, stacks, multiplier, damage, applicatorId}>}
  */
 export function resolveAfflictionTriggers(timeline, steps, build, dataset, damageOf) {
-    const entry = afflictionTriggerFor(build?.resonatorId, build?.chain ?? 0, build?.resonanceMode ?? null);
-    if (!entry || !timeline) return [];
-    const tableFor = (buffId) => (dataset?.afflictionDamage?.multipliers ?? [])
-        .find(row => row.buffId === buffId)?.byStacks;
-    const table = tableFor(entry.buffId);
-    if (!table) return [];
-    const empowered = entry.stardustBuffId ? tableFor(entry.stardustBuffId) : null;
-    // A kit can make this lane crit at FIXED values (Aemeath S6). Applied here
-    // rather than inside damageOf so every caller gets it, and reported on the
-    // instance so a doubled number is explainable instead of mysterious.
-    const critMultiplier = afflictionCritMultiplier(build,
-        (dataset?.resonators ?? []).find(candidate => candidate.id === build?.resonatorId));
+    const setup = timeline ? afflictionSetup(build, dataset) : null;
+    if (!setup) return [];
+    const { entry, table, empowered, critMultiplier } = setup;
+    if (!entry.mark) return rearmedTriggers(timeline, steps, entry, table, build, dataset, damageOf, critMultiplier);
 
     // When did the empowering state last open? Same cast-window shape the
     // cap-raise gates use, so a state and a raise armed by one cast agree.
@@ -1016,6 +1059,71 @@ export function resolveAfflictionTriggers(timeline, steps, build, dataset, damag
         }
     }
     return out;
+}
+
+// The live kit entry for a build with its tables read, or null when the build
+// has none or its table is missing.
+function afflictionSetup(build, dataset) {
+    const entry = afflictionTriggerFor(build?.resonatorId, build?.chain ?? 0, build?.resonanceMode ?? null);
+    if (!entry) return null;
+    const tableFor = (buffId) => (dataset?.afflictionDamage?.multipliers ?? [])
+        .find(row => row.buffId === buffId)?.byStacks;
+    const table = tableFor(entry.buffId);
+    if (!table) return null;
+    // A kit can make this lane crit at FIXED values (Aemeath S6). Applied by the
+    // resolver rather than inside damageOf so every caller gets it, and reported
+    // on the instance so a doubled number is explainable instead of mysterious.
+    const critMultiplier = afflictionCritMultiplier(build,
+        (dataset?.resonators ?? []).find(candidate => candidate.id === build?.resonatorId));
+    return { entry, table, empowered: entry.stardustBuffId ? tableFor(entry.stardustBuffId) : null, critMultiplier };
+}
+
+/**
+ * A trigger that fires once per ARMING rather than consuming a mark (Denia
+ * S6): a `keys` hit on a target holding the status fires if armed and disarms
+ * it; a `rearm.keys` cast re-arms it `rearm.at` seconds after its start (the
+ * cast's own hit), at most once per `rearm.cooldownSeconds`. Armed at the start.
+ */
+function rearmedTriggers(timeline, steps, entry, table, build, dataset, damageOf, critMultiplier) {
+    const out = [];
+    let armed = true;
+    let lastRearm = -Infinity;
+    for (const event of rearmEvents(steps, entry)) {
+        if (!event.fires) {
+            if (event.time - lastRearm >= entry.rearm.cooldownSeconds - 1e-9) { armed = true; lastRearm = event.time; }
+            continue;
+        }
+        if (!armed || !(timeline.statusStacksAt(entry.status, event.time) > 0)) continue;
+        armed = false;
+        const instance = burstAtCap(timeline, entry, table['1'], event.time, build, dataset, damageOf, critMultiplier);
+        if (instance) out.push(instance);
+    }
+    return out;
+}
+
+// The trigger's hits and its re-arming hits, in time order. A re-arm lands at
+// its cast's own hit (`rearm.at` into the cast).
+function rearmEvents(steps, entry) {
+    const events = [];
+    for (const step of steps ?? []) {
+        const start = step.startTime ?? step.endTime ?? 0;
+        if (entry.keys.includes(step.skillKey)) events.push({ time: start, fires: true });
+        if (entry.rearm.keys.includes(step.skillKey)) events.push({ time: start + entry.rearm.at, fires: false });
+    }
+    return events.sort((left, right) => left.time - right.time);
+}
+
+// One triggered burst: the status's own value at the target's cap now, times
+// the kit's factor. Null when either is missing or it deals nothing.
+function burstAtCap(timeline, entry, factor, time, build, dataset, damageOf, critMultiplier) {
+    const cap = timeline.capAt(entry.status, time);
+    const base = stackMvTable(entry.status, dataset)?.[cap];
+    if (base == null || factor == null) return null;
+    const multiplier = base * factor;
+    const damage = damageOf(entry.status, multiplier, build?.level ?? 90) * critMultiplier;
+    if (!(damage > 0)) return null;
+    return { status: entry.status, t: time, stacks: 1, multiplier, damage, burstCap: cap,
+        applicatorId: build.resonatorId, empowered: false, critMultiplier };
 }
 
 /** Statuses that deal damage but have no confirmed per-stack multiplier yet. */

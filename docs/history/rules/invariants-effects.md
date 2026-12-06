@@ -36,6 +36,16 @@ Superseded phrase, verbatim: "and `afflictionCritMultiplier` is the one consumer
 
 Why it changed: `statusAmplifyWindows` (`enemy-status.js`) also reads the `'status'` lane now, to pay Lucilla S2.0's Glacio Chafe amplify.
 
+### 2026-12-06 — producers for Denia's and Aemeath's grants (#21)
+
+Superseded text, verbatim:
+
+"Skipping UNDERSTATES, which is the safe direction, and is temporary: the value is recorded for a producer that does not exist yet. VALIDATED EXTERNALLY, and the validation says she is now UNDER: arabwuwa puts Denia's S6 at 339% of S0 in Fusion Burst mode, the sim was 598% before and is 294% after, so the 2.0 was over-compensating for her Erosion Field -> Fusion Burst chain, which is modelled NOT AT ALL (her S4 scores a gain of exactly zero where the reference has +6%). Its real home is an `AFFLICTION_TRIGGERS` entry: the 2.0 applies only to the Fusion Burst instance triggered by Erosion Field DMG, with its own internal cooldown (maintainer, 2026-10-03)."
+
+"two consumers ask for the `'status'` lane: `afflictionCritMultiplier` (every `afflictionCrit*` effect is a status grant) and `statusAmplifyWindows` (a state-bound status amplify, `invariants-status.md`);"
+
+Why it changed: Denia S6's Erosion Field trigger has an `AFFLICTION_TRIGGERS` entry and Erosion Field is a timed field; Aemeath S2's ramp is read by `cast-extra-hits.js`; `afflictionCritMultiplier` became a wrapper over `afflictionFixedCrit`.
+
 ## A mode-gated outro is a MENU, not one grant
 
 ### 2026-11-22 — Outro grants read from the game's buff tables (roadmap step 15, #113)
@@ -59,3 +69,11 @@ The Outro text regex in `tools/preprocess/resonators.mjs` was replaced by `tools
 The Outro text regex in `tools/preprocess/resonators.mjs` was replaced by `tools/extract/extract_outro_buffs.py` and `tools/preprocess/outro-buffs.mjs`. The row's Detail before this change, verbatim:
 
 The Outro parser's Pattern D reads a bare "DMG Amplified by X%" as All DMG, and it runs only when no scoped pattern MATCHED in the segment — placed or refused. A matched label that maps to no sim scope lands in `outroBuffRefusals` with reason `outroScopeUnmapped` and is paid nowhere. Youhu's "Coordinated Attack DMG Amplified by 100%" fell through to Pattern D as All DMG and doubled every hit of the incoming member (57 meta teams, median 25.2 %, max 45.0 % of team damage; #88). Two refuse today: Youhu (Coordinated Attacks are off-field actions, no formula skill type) and Aemeath (her "All-DMG" label cleans to "All- DMG"; #91, roadmap step 15). A refused grant is still the outro lane's, so the Outro node's text stays out of `skillNodeEffects`
+
+## A clause that NAMES its skills is scoped by the NAMES
+
+### 2026-12-06 — Tune Rupture DMG is a seventh attribution (#21)
+
+Superseded phrase, verbatim: "it is not an attribution tag (the game ships exactly basic/heavy/liberation/intro/skill/echo)"
+
+Why it changed: rows whose every instance carries game type 12 (Tune Rupture DMG: Mornye's, Lynae's and Aemeath's responses, and Aemeath's Seraphic Duet extra instances) are attributed `tune_rupture`, which reads no attack-type bucket (`tools/preprocess/skill-rows.mjs resolveInstanceFormula`).

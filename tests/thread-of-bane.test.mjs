@@ -1,5 +1,6 @@
 // tests/thread-of-bane.test.mjs — Chisa's Thread of Bane (team-wide DEF ignore)
-// and Denia's Erosion Field (off-field persistent lane), both wired 2026-08-10.
+// and Denia's Erosion Field (off-field persistent lane), both wired 2026-08-10;
+// the field is timed from its cast since #21.
 //
 // Both were found by the DPS-gap harness (tools/benchmark-gap.mjs): the team was
 // 1.634x below the external benchmark and these were two of the named causes.
@@ -141,22 +142,25 @@ function memberBuild(resonatorId, weaponId, sonataId, mode) {
 }
 
 // ── Denia's Erosion Field ────────────────────────────────────────────────────
+// A FIELD timed from Final Act: Breakdown Form since #21 (patch.json
+// `fieldSummons`, off-field.js fieldHitTimes), no longer a turret spread over
+// teammates' windows. Its hits are her own skill key, so the bucket, element
+// and multiplier come from the damage row like any cast.
 {
     const denia = dataset.resonators.find(resonator => resonator.id === DENIA);
-    const actions = denia?.offFieldActions ?? [];
-    const field = actions.find(action => /erosion field/i.test(action.note ?? ''));
-    assert('Denia ships an Erosion Field off-field action', !!field);
+    const field = (denia?.fieldSummons ?? []).find(entry => entry.name === 'Erosion Field');
+    assert('Denia ships an Erosion Field field summon', !!field);
+    assert('and no longer an Erosion Field turret',
+        !(denia?.offFieldActions ?? []).some(action => /erosion field/i.test(action.note ?? '')));
     if (field) {
-        assert('it is a 4s-period turret lasting 30s',
-            field.type === 'turret' && field.cooldown === 4 && field.duration === 30);
-        assert('armed by her Liberation', field.trigger === 'liberation');
-        assert('Fusion element', field.element === 2);
+        assert('spawned by Final Act: Breakdown Form, 8 hits every 4s for 30s',
+            field.spawnKey === 'liberation_final_act_breakdown_form'
+            && field.interval === 4 && field.count === 8 && field.duration === 30);
+        const def = dataset.autoSkillMap[String(DENIA)][field.skillKey];
         // The kit: "dealing Fusion DMG, considered [Resonance Liberation DMG]".
-        assert('typed liberation, not the default basic bucket', field.skillType === 'liberation');
-        // mults[9] of damageTable row 12110007001 (skill level 10).
-        const row = (dataset.damageTable[String(DENIA)] ?? []).find(entry => entry.id === 12110007001);
-        assert('multiplier equals the damage row at skill level 10',
-            !!row && Math.abs(field.multiplier - row.mults[9]) < 1e-4);
+        assert('its hits are typed liberation, not the default basic bucket', def?.formulaType === 'liberation');
+        const row = (dataset.damageTable[String(DENIA)] ?? []).find(entry => entry.id === def?.damageIds?.[0]);
+        assert('Fusion element', row?.element === 2);
     }
 }
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-06T12:50:18.862Z",
+  "generatedAt": "2026-12-06T18:40:07.728Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -113717,7 +113717,10 @@
         "relatedProp": 7,
         "name": "Forte Circuit: Tune Rupture Response — Particle Jet",
         "energyGen": 0,
-        "concertoGen": 0
+        "concertoGen": 0,
+        "dmgTypes": [
+          "tune_rupture"
+        ]
       }
     ],
     "1210": [
@@ -116964,7 +116967,10 @@
         "relatedProp": 7,
         "name": "Forte Circuit: Tune Rupture Response — Starburst",
         "energyGen": 0,
-        "concertoGen": 0
+        "concertoGen": 0,
+        "dmgTypes": [
+          "tune_rupture"
+        ]
       },
       {
         "id": 12100007004,
@@ -116994,7 +117000,10 @@
         "relatedProp": 7,
         "name": "Forte Circuit: Seraphic Duet Bonus DMG (Per Instance)",
         "energyGen": 0,
-        "concertoGen": 0
+        "concertoGen": 0,
+        "dmgTypes": [
+          "tune_rupture"
+        ]
       }
     ],
     "1211": [
@@ -191052,7 +191061,10 @@
         "relatedProp": 7,
         "name": "Forte Circuit: Tune Rupture Response — Spectral Analysis",
         "energyGen": 0,
-        "concertoGen": 0
+        "concertoGen": 0,
+        "dmgTypes": [
+          "tune_rupture"
+        ]
       },
       {
         "id": 15090008000,

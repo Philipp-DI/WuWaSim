@@ -15,7 +15,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { computeOffFieldContribution } from '../src/core/off-field.js';
+import { computeOffFieldContribution, fieldHitTimes } from '../src/core/off-field.js';
 import { computeDamage } from '../src/core/formula.js';
 import { computeStateTimeline } from '../src/core/rotation-state.js';
 import { stateDefsForResonator } from '../src/core/rotation-rules.js';
@@ -172,6 +172,36 @@ const synBuild = { resonatorId: 9999, rotation: [] };
             assert('Phrolova off-field > 0 when Maestro active', dmgYes > 0);
         } else { passed++; }
     } else { passed += 3; }
+}
+
+// ── A FIELD is timed from the cast that spawns it (#21) ─────────────────────
+// Denia's Erosion Field (bullets 1211990001 / S4 1211990002): it spawns 2.41s
+// into Final Act: Breakdown Form, hits 0.2s after spawning and then every 4s,
+// 8 times (S4: every 3s, 10 times). A recast destroys the live field at the
+// recast's start, which fires one extra hit.
+{
+    const denia = (patch.resonators ?? []).find(entry => entry.id === 1211);
+    const field = denia?.fieldSummons?.[0];
+    assert('Denia carries the Erosion Field as a field summon, not a window-spread turret',
+        field?.skillKey === 'forte_heavy_erosion_field_dmg_per_tick'
+        && !(denia.offFieldActions ?? []).some(action => action.skillKey === field.skillKey));
+    if (field) {
+        const near = (got, want) => got.length === want.length && got.every((value, i) => Math.abs(value - want[i]) < 1e-9);
+        const spawnAt = start => ({ skillKey: field.spawnKey, startTime: start });
+        const one = fieldHitTimes([spawnAt(10)], field, 0);
+        assert('S0: 8 hits from 2.41 + 0.2s after the cast, every 4s',
+            near(one.map(hit => hit.time), [0, 1, 2, 3, 4, 5, 6, 7].map(k => 10 + 2.4103 + 0.2 + 4 * k)));
+        assert('S4: 10 hits every 3s',
+            near(fieldHitTimes([spawnAt(10)], field, 4).map(hit => hit.time),
+                Array.from({ length: 10 }, (_, k) => 10 + 2.4103 + 0.2 + 3 * k)));
+        const recast = fieldHitTimes([spawnAt(0), spawnAt(9)], field, 0);
+        assert('a recast cuts the old field at its start and fires one extra hit there',
+            near(recast.map(hit => hit.time), [2.6103, 6.6103, 9, ...[0, 1, 2, 3, 4, 5, 6, 7].map(k => 9 + 2.6103 + 4 * k)])
+            && recast[2].recast === true);
+        assert('a recast after the field expired fires no extra hit',
+            fieldHitTimes([spawnAt(0), spawnAt(40)], field, 0).length === 16);
+        assert('other casts spawn nothing', fieldHitTimes([{ skillKey: 'basic_1', startTime: 0 }], field, 0).length === 0);
+    }
 }
 
 console.log(`\noff-field-state: ${passed} passed, ${failed} failed`);

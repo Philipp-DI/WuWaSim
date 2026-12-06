@@ -28,6 +28,9 @@ import { collectActiveEffects, resolveChainInherentContext } from './buffs.js';
 import { targetModApplies } from './buffs/external-buffs.js';
 import { isActiveOnHit } from './hit-modifier.js';
 import { attributionOf } from './dmg-attribution.js';
+import { afflictionFixedCrit } from './enemy-status.js';
+import { castExtraInstances } from './cast-extra-hits.js';
+import { effectiveSkillMap } from './skill-map.js';
 
 /**
  * The chain-added damage instances live for a build on one skill key.
@@ -68,6 +71,41 @@ function amplifyModifierScope(scope) {
     if (scope.type === 'element') return { element: scope.elementId };
     if (scope.type === 'skillType') return { dmgType: scope.skillType };
     return null;
+}
+
+/**
+ * The hits a cast ADDS under a Resonance Mode (cast-extra-hits.js), each
+ * resolved as its own key, so a clause naming the cast does not reach them,
+ * then scaled by its per-instance factor. Damage is linear in the multiplier
+ * (these rows carry no flat part), so scaling the result equals pricing it at
+ * the scaled multiplier.
+ */
+function castExtraHits(args, resonator) {
+    const { build, dataset, skillKey, states } = args;
+    const extras = castExtraInstances(build, resonator, skillKey, states);
+    if (!extras.length) return [];
+    const skillMap = effectiveSkillMap(dataset, build.resonatorId) ?? {};
+    return extras.flatMap(({ rowKey, factor }) => {
+        const extra = resolveSkill({ ...args, skillDef: skillMap[rowKey], skillKey: rowKey, states: null });
+        return (extra?.hits ?? []).map(hit => scaledHit(hit, factor));
+    });
+}
+
+function scaledHit(hit, factor) {
+    const { result } = hit;
+    return {
+        ...hit,
+        skill: { ...hit.skill, multiplier: hit.skill.multiplier * factor },
+        result: { ...result, damage: result.damage * factor, expected: result.expected * factor,
+            crit: result.crit * factor, nonCrit: result.nonCrit * factor,
+            breakdown: { ...result.breakdown, multiplier: result.breakdown.multiplier * factor,
+                baseDmg: result.breakdown.baseDmg * factor } },
+    };
+}
+
+// Tune Rupture DMG crits only at a kit's FIXED values (formula.js).
+function tuneRuptureFixedCrit(dmgType, build, resonator) {
+    return dmgType === 'tune_rupture' ? afflictionFixedCrit(build, resonator, 'tune_rupture') : null;
 }
 
 /**
@@ -115,7 +153,7 @@ export function resolveTimedSkill(args) {
         : { ...resolved, hits, totalExpected: total('expected'), totalCrit: total('crit'), totalNonCrit: total('nonCrit') };
 }
 
-export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null }) {
+export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null, states }) {
     if (!skillDef || !build || !dataset || !stats || !target) return null;
 
     // formulaType → skill level key (matches build.skillLevels keys).
@@ -160,7 +198,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
     const resonator = dataset.resonators?.find(resonator => resonator.id === build.resonatorId);
     const effects = activeEffects ?? collectActiveEffects(build, resonator);
 
-    const hits = rows.map(row => {
+    const hits = [...rows.map(row => {
         // Apply multiplierUp effects (chain DMG-multiplier increases) to the base multiplier.
         // multiplierUp matches the NODE skill type (skillDef.skillType), while
         // dmgBonus/amplify match the FORMULA type (how the hit is categorized for
@@ -237,8 +275,8 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
             context.defIgnore = (target.defIgnore ?? 0) + externalDefIgnore + kitDefIgnore;
         }
         if (externalResReduce || kitResReduce) context.resReduce = externalResReduce + kitResReduce;
-        return { id: row.id, skill, result: computeDamage({ stats, skill, target, context }) };
-    });
+        return { id: row.id, skill, result: computeDamage({ stats, skill, target, context: { ...context, fixedCrit: tuneRuptureFixedCrit(dmgType, build, resonator) } }) };
+    }), ...castExtraHits({ skillDef, build, dataset, stats, target, amplifyContext, activeEffects, skillKey, targetContext, states }, resonator)];
 
     // Also resolve any support rows (heal/shield) attached to this skillDef.
     const supportOutput = resolveSupport({ skillDef, build, dataset, stats });
