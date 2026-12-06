@@ -28,15 +28,14 @@
  * "60% Fusion DMG Bonus" — two lines above her Fusion Burst clause, in the same
  * node — out of it. The same rule the outro scope map already uses.
  *
- * SKIPPED, NOT DROPPED, and not yet ROUTED. `computeNegativeStatusDamage({
- * amplify })` exists for exactly this and has no producer (no caller passes it),
- * so the value is recorded on the effect and withheld from the wielder meanwhile.
- * That understates, which is the safe direction; paying it to the wielder was
- * inflation. Where it should eventually go differs per clause: Lucilla's amplifies
- * Glacio Chafe DMG AS A WHOLE, not only her own instances (maintainer,
- * 2026-10-03), so it belongs on the SHARED enemy timeline, while Denia's and
- * Aemeath's are DMG-MULTIPLIER increases on an affliction and belong in
- * `AFFLICTION_TRIGGERS` / `computeAfflictionDamage({ multiplier })`.
+ * SKIPPED, NOT DROPPED: the value is recorded on the effect and withheld from
+ * the wielder; paying it to the wielder was inflation. Where it goes differs per
+ * clause. Lucilla's amplifies Glacio Chafe DMG AS A WHOLE, not only her own
+ * instances (maintainer, 2026-10-03), and is ROUTED: `statusAmplifyWindows`
+ * puts it on the SHARED enemy timeline (#22). Denia's and Aemeath's are
+ * DMG-MULTIPLIER increases on an affliction and belong in `AFFLICTION_TRIGGERS`
+ * / `computeAfflictionDamage({ multiplier })`; until then they understate,
+ * which is the safe direction.
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';

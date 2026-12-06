@@ -80,7 +80,7 @@ import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
 import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnemyStatusTimeline, distinctApplicators, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
-    statusDamageGaps, resolveEnemyStatusDamage, NEGATIVE_STATUS_DEFS,
+    statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, NEGATIVE_STATUS_DEFS,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
 import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle } from './buffs/conditional-buffs.js';
@@ -211,7 +211,7 @@ export function simulateTeamRotation({
     const sim = {
         dataset, target, passCount, timingMode, enforceConcerto, deriveOpeners,
         occupied, memberStats, memberInflicts, memberWindowSpecs, statusApplications, statusCapRaises, raiseGates,
-        defIgnoreGates,
+        defIgnoreGates, statusAmplifies: [],
         externalTeamBuffs, timeline,
         memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
         // A live per-member Resonance Energy ledger, advanced segment-by-segment
@@ -327,7 +327,7 @@ export function simulateTeamRotation({
     // survived and bursts know the cap in force. Each instance is credited to
     // whoever applied it; an affliction to the member whose cast consumed it.
     const enemy = resolveEnemyStatusDamage({
-        applications: sim.statusApplications, capRaises: sim.statusCapRaises,
+        applications: sim.statusApplications, capRaises: sim.statusCapRaises, amplifies: sim.statusAmplifies,
         roster: sim.occupied.map(slot => ({ build: slot.build, steps: memberSteps.get(slot.build.resonatorId) ?? [] })),
         target, dataset, endTime: sim.cursor,
     });
@@ -928,7 +928,7 @@ function runRotationSegment(sim, turn) {
     sim.statusCapRaises.push(...capRaiseWindowsFromSteps(
         offsetSteps, build.resonatorId, build.chain ?? 0));
 
-    appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget);
+    appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget, simResult.stateWindows);
 
     const segment = {
         slotIndex:     turn.slot.slotIndex,
@@ -1011,7 +1011,7 @@ function memberTargetAt(sim, memberIndex, time,
  * the stack count the timeline holds as it is appended, against this
  * segment's target (`stackPricing`, kept on purpose by #106).
  */
-function appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget) {
+function appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget, stateWindows) {
     const build = sim.occupied[memberIndex].build;
     const own = applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
         build.level ?? 90, statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset,
@@ -1030,6 +1030,11 @@ function appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget) {
         own,
         sim.occupied.map(slot => ({ resonatorId: slot.build.resonatorId, chain: slot.build.chain ?? 0 })),
         sim.raiseGates));
+
+    // Status amplifies this member's states hold: they pay every member's
+    // instances of that status (statusAmplifyWindows).
+    sim.statusAmplifies.push(...statusAmplifyWindows(stateWindows, build,
+        sim.dataset.resonators.find(entry => entry.id === build.resonatorId), sim.cursor));
 
     const capRaiseCount = sim.statusCapRaises.length;
     for (const application of own) {

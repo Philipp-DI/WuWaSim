@@ -16,8 +16,9 @@ import {
     resolveStatusOverTimeDamage, statusDamageGaps, statusHasDamageModel,
     afflictionTriggerFor, markStacksAt, resolveAfflictionTriggers, computeAfflictionDamage,
     afflictionCritMultiplier, soloStatusDamage, stackMvTable, statusApplyRules, statusBurstRules,
-    markEventsFor,
+    markEventsFor, statusAmplifyWindows, resolveEnemyStatusDamage,
 } from '../src/core/enemy-status.js';
+import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { stateDefsForResonator } from '../src/core/rotation-rules.js';
 import { computeStateTimeline, stateActive } from '../src/core/rotation-state.js';
 import { resolveChainInherentContext } from '../src/core/buffs.js';
@@ -1143,6 +1144,66 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
             dataset: d, target: DEFAULT_TARGET }).statusDamage.total;
         assert(`${resonator.name} reference statusDamage.total is ${expected} (got ${total})`, total === expected);
     }
+}
+
+// ── A status-specific AMPLIFY reaches the status's own damage (#22) ─────────
+// Lucilla S2.0: "Glacio Chafe DMG … is Amplified by 80%" while Clear As Day
+// holds, in Glacio Chafe mode. It amplifies the STATUS, so it lives on the
+// shared enemy timeline and pays every member's Glacio Chafe (maintainer,
+// 2026-10-03), through its 30s grace even after she swaps out (2026-12-06).
+{
+    const lucilla = resoOf(1109);
+    const rotation = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'))['1109'].rotation;
+    const lucillaAt = (chain, resonanceMode) => ({ ...createBuild(lucilla), chain, resonanceMode, rotation });
+    const sim = simulateRotation({ build: lucillaAt(2, 'glacio_chafe'), dataset: d, target: DEFAULT_TARGET });
+    const lettingItGo = sim.steps.find(step => step.skillKey === 'liberation_letting_it_go');
+    const liberation = sim.steps.find(step => step.skillKey === 'liberation');
+
+    const clearAsDay = sim.stateWindows.find(window => window.name === 'clear as day buff');
+    assert('the state window carries its own grace expiry past rotation end (Letting It Go end + 30s)',
+        Math.abs(clearAsDay?.expiresAt - (lettingItGo.endTime + 30)) < 1e-9);
+
+    const windows = statusAmplifyWindows(sim.stateWindows, lucillaAt(2, 'glacio_chafe'), lucilla, 100);
+    assert('Lucilla S2 Glacio Chafe mode: one 80% Glacio Chafe amplify window, offset into team time',
+        windows.length === 1 && windows[0].status === 'glacio_chafe' && windows[0].amount === 0.8
+        && Math.abs(windows[0].start - (liberation.endTime + 100)) < 1e-9
+        && Math.abs(windows[0].end - (lettingItGo.endTime + 30 + 100)) < 1e-9);
+    assert('Echo mode: no Glacio Chafe amplify',
+        statusAmplifyWindows(sim.stateWindows, lucillaAt(2, 'echo'), lucilla).length === 0);
+    assert('S1: no Glacio Chafe amplify',
+        statusAmplifyWindows(sim.stateWindows, lucillaAt(1, 'glacio_chafe'), lucilla).length === 0);
+    // Cartethyia SK0.0 is gated on Mandate of Divinity, which is not modelled:
+    // only a STATE-bound status amplify is produced (maintainer, 2026-12-06).
+    const cartethyia = resoOf(1409);
+    assert('Cartethyia SK0.0 (Aero Erosion amplify, seconds window) is not produced',
+        statusAmplifyWindows([{ name: 'manifest', start: 0, end: 50 }],
+            { ...createBuild(cartethyia), chain: 6 }, cartethyia).length === 0);
+
+    // Priced on the shared timeline: a TEAMMATE's application inside the
+    // window is amplified ×1.8, one outside is not.
+    const application = (time) => ({ status: 'glacio_chafe', t: time, applicatorId: 1108, applicatorLevel: 90 });
+    const price = (amplifies) => resolveEnemyStatusDamage({
+        applications: [application(1), application(20)], capRaises: [], amplifies, roster: [],
+        target: DEFAULT_TARGET, dataset: d, endTime: 30 }).instances;
+    const plain = price([]);
+    const amplified = price([{ status: 'glacio_chafe', amount: 0.8, start: 10, end: 40, source: '1109:S2.0' }]);
+    assert('an application before the window is not amplified', amplified[0].damage === plain[0].damage);
+    assert("a teammate's application inside the window is amplified by 80%",
+        Math.abs(amplified[1].damage - plain[1].damage * 1.8) < 1e-6);
+
+    // Team wiring: Hiyuki's Glacio Chafe, credited to her, rises when Lucilla
+    // holds S2 rather than S1 — the window reached the shared enemy.
+    const hiyuki = { ...createBuild(resoOf(1108)), id: 1108,
+        rotation: JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'))['1108']?.rotation ?? [] };
+    const hiyukiStatus = (chain) => {
+        const builds = { 1109: { ...lucillaAt(chain, 'glacio_chafe'), id: 1109 }, 1108: hiyuki };
+        const team = simulateTeamRotation({ team: { slots: [1109, 1108] }, resolveBuild: (id) => builds[id],
+            dataset: d, target: DEFAULT_TARGET });
+        return team.memberTotals.find(member => member.resonatorId === 1108).statusDmg;
+    };
+    const atS1 = hiyukiStatus(1), atS2 = hiyukiStatus(2);
+    assert(`Hiyuki's Glacio Chafe is amplified by Lucilla S2 in a team (S1 ${atS1.toFixed(1)} → S2 ${atS2.toFixed(1)})`,
+        atS1 > 0 && atS2 > atS1);
 }
 
 console.log(`\nenemy-status: ${passed} passed, ${failed} failed`);

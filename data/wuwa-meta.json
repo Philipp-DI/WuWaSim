@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.7",
-  "generatedAt": "2026-12-06T12:50:24.001Z",
-  "engineHash": "b31f1a43bfcaa509a45a145e2a792874211b74651af4275cf79a789935774a05",
+  "generatedAt": "2026-12-06T14:12:03.966Z",
+  "engineHash": "f79a813920bd4f55473658c3bffbbe3086dc3a3aeb957181cb38b1b654e72be1",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -82727,37 +82727,37 @@
         },
         {
           "chain": 2,
-          "teamDamage": 2373192,
+          "teamDamage": 2396078,
           "ownDamage": 282293,
-          "teamGain": 0.0112,
+          "teamGain": 0.0209,
           "ownGain": 0.1022
         },
         {
           "chain": 3,
-          "teamDamage": 2489507,
+          "teamDamage": 2512393,
           "ownDamage": 398608,
-          "teamGain": 0.0607,
+          "teamGain": 0.0705,
           "ownGain": 0.5564
         },
         {
           "chain": 4,
-          "teamDamage": 2489507,
+          "teamDamage": 2512393,
           "ownDamage": 398608,
-          "teamGain": 0.0607,
+          "teamGain": 0.0705,
           "ownGain": 0.5564
         },
         {
           "chain": 5,
-          "teamDamage": 2489507,
+          "teamDamage": 2512393,
           "ownDamage": 398608,
-          "teamGain": 0.0607,
+          "teamGain": 0.0705,
           "ownGain": 0.5564
         },
         {
           "chain": 6,
-          "teamDamage": 2489507,
+          "teamDamage": 2512393,
           "ownDamage": 398608,
-          "teamGain": 0.0607,
+          "teamGain": 0.0705,
           "ownGain": 0.5564
         }
       ],

@@ -29,6 +29,13 @@ The mark now names a recipient lane (`appliesTo: 'status'`), the default wielder
 `effects.mjs` stamps `statusGrant` (`statusGrantIn`) and `resolveChainInherentContext` skips it;
 
 
+
+### 2026-12-06 — a second status-lane consumer (#22)
+
+Superseded phrase, verbatim: "and `afflictionCritMultiplier` is the one consumer that asks for the `'status'` lane (every `afflictionCrit*` effect is a status grant);"
+
+Why it changed: `statusAmplifyWindows` (`enemy-status.js`) also reads the `'status'` lane now, to pay Lucilla S2.0's Glacio Chafe amplify.
+
 ## A mode-gated outro is a MENU, not one grant
 
 ### 2026-11-22 — Outro grants read from the game's buff tables (roadmap step 15, #113)

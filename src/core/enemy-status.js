@@ -355,6 +355,65 @@ export function capRaiseWindowsFromSteps(steps, resonatorId, chainLevel = 0) {
 }
 
 /**
+ * Windows in which a kit AMPLIFIES a negative status's own damage, on the shared
+ * enemy (#22). Lucilla S2.0: "Glacio Chafe DMG … is Amplified by 80%" while her
+ * Clear As Day holds, in Glacio Chafe mode. It amplifies the STATUS as a whole,
+ * not only her own instances (maintainer, 2026-10-03), so it is a window on the
+ * enemy timeline like a cap raise, and it pays whoever applied the stack.
+ *
+ * Only a STATE-bound status-lane amplify is produced. Cartethyia SK0.0 (Aero
+ * Erosion, 12s after her Liberation) is the other status-lane amplify, and its
+ * kit gates it on Mandate of Divinity, which is not modelled: producing it from
+ * its seconds window would pay it unconditionally (maintainer, 2026-12-06).
+ *
+ * A window runs to the state's own timer when one is running (`expiresAt`), so
+ * her 30s grace after Letting It Go keeps paying teammates after she swaps
+ * out; otherwise to the state's last active step.
+ *
+ * @param {Array<{name, start, end, expiresAt}>} stateWindows — the member's
+ *        deriveStateWindows output, in its own segment-local time
+ * @param {object} build     — chain level + resonanceMode
+ * @param {object} resonator — dataset entry
+ * @param {number} [offset=0] — segment start in team time
+ * @returns {Array<{status, amount, start, end, source}>}
+ */
+export function statusAmplifyWindows(stateWindows, build, resonator, offset = 0) {
+    const out = [];
+    const mode = build?.resonanceMode ?? null;
+    for (const { effect, key } of unlockedEffects(build, resonator, 'status')) {
+        if (!isStateBoundStatusAmplify(effect, mode)) continue;
+        for (const window of stateWindows ?? []) {
+            if (!stateActive(new Set([window.name]), effect.window.state)) continue;
+            out.push({ status: effect.statusGrant, amount: effect.value, start: window.start + offset,
+                end: (window.expiresAt ?? window.end) + offset, source: `${resonator.id}:${key}` });
+        }
+    }
+    return out;
+}
+
+function isStateBoundStatusAmplify(effect, mode) {
+    return effect.stat === 'amplify' && !!effect.statusGrant && effect.window?.type === 'stateBound'
+        && (!effect.mode || effect.mode === mode);
+}
+
+/**
+ * The status amplify in force at one instant. Repeats of one source do not
+ * add (one effect re-entered is one grant); distinct sources sum, as amplify
+ * does everywhere else.
+ */
+export function statusAmplifyAt(amplifies, status, time) {
+    const bySource = new Map();
+    for (const window of amplifies ?? []) {
+        if (window.status !== status) continue;
+        if (time < window.start - 1e-9 || time > window.end + 1e-9) continue;
+        bySource.set(window.source, Math.max(bySource.get(window.source) ?? 0, window.amount));
+    }
+    let total = 0;
+    for (const amount of bySource.values()) total += amount;
+    return total;
+}
+
+/**
  * GATE windows a member's own casts open, for its own inflict-triggered raises.
  * Kept separate from the raise windows because a gate outlives the segment that
  * opened it: Suisui deploys Ceaseless Landscape in HER segment, and it is a
@@ -1050,7 +1109,7 @@ const TUNE_AMP = 16.00;   // 1600%, MV-style fraction
  *
  * @param {object} timeline    — from buildEnemyStatusTimeline
  * @param {number} endTime     — team-rotation end, in the same clock as applications
- * @param {(status:string, stacks:number, atkLv:number) => number} damageOf
+ * @param {(status:string, stacks:number, atkLv:number, time:number) => number} damageOf
  * @returns {Array<{status, t, stacks, applicatorId, damage, kind}>}
  */
 /**
@@ -1138,7 +1197,7 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
                 const stacks = timeline.statusStacksAt(status, time);
                 if (stacks <= 0) continue;
                 const applicator = timeline.lastApplicatorAt(status, time);
-                const damage = damageOf(status, stacks, applicator?.applicatorLevel ?? 90);
+                const damage = damageOf(status, stacks, applicator?.applicatorLevel ?? 90, time);
                 if (damage > 0) out.push({ status, t: time, stacks, applicatorId: applicator?.applicatorId ?? null, damage, kind: 'tick' });
             }
         }
@@ -1164,7 +1223,7 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
             const rule = (burstRules ?? []).find(entry => entry.status === status)
                 ?? { status, threshold: burstThresholdFor(status, burstRules) };
             for (const burst of burstInstants(timeline, status, rule)) {
-                const damage = damageOf(status, burst.stacks, burst.applicatorLevel);
+                const damage = damageOf(status, burst.stacks, burst.applicatorLevel, burst.t);
                 if (damage > 0) {
                     out.push({ status, t: burst.t, stacks: burst.stacks, held: burst.held,
                         applicatorId: burst.applicatorId, damage, kind: 'burst' });
@@ -1496,9 +1555,10 @@ export function applicationsFromSteps(steps, inflicted, applicatorId, applicator
  * @param {object} args.resonator — dataset entry, for statusesInflictedBy
  * @param {object} args.dataset
  * @param {object} args.target
+ * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output for this rotation
  * @returns {{ instances: Array<object>, total: number, gaps: Array<object> }}
  */
-export function soloStatusDamage({ steps, build, resonator, dataset, target }) {
+export function soloStatusDamage({ steps, build, resonator, dataset, target, amplifies }) {
     const empty = { instances: [], total: 0, gaps: [] };
     if (!steps?.length || !resonator || !target) return empty;
 
@@ -1517,7 +1577,7 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target }) {
         ...capRaiseWindowsFromInflicts(applications, [{ resonatorId, chain }], gates),
     ];
     const { timeline, instances } = resolveEnemyStatusDamage({
-        applications, capRaises, roster: [{ build: { ...build, resonatorId }, steps }], target, dataset,
+        applications, capRaises, amplifies, roster: [{ build: { ...build, resonatorId }, steps }], target, dataset,
         endTime: steps[steps.length - 1].endTime ?? 0,
     });
     instances.sort((left, right) => left.t - right.t);
@@ -1666,6 +1726,7 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target }) {
  * @param {object} args
  * @param {StatusApplication[]} args.applications — in the order they were recorded
  * @param {Array<object>} args.capRaises — in the order they were recorded
+ * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output, any member's
  * @param {Array<{build: object, steps: Array}>} args.roster — each member's build and steps
  * @param {object} args.target
  * @param {object} args.dataset
@@ -1673,7 +1734,7 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target }) {
  * @returns {{ timeline: object, instances: Array<object> }} instances unsorted:
  *          stack hits in application order, then ticks and bursts, then afflictions
  */
-export function resolveEnemyStatusDamage({ applications, capRaises, roster, target, dataset, endTime }) {
+export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], roster, target, dataset, endTime }) {
     const timeline = buildEnemyStatusTimeline(applications, capRaises);
     const instances = [];
 
@@ -1685,7 +1746,8 @@ export function resolveEnemyStatusDamage({ applications, capRaises, roster, targ
             : timeline;
         const stacks = stacksFrom.statusStacksAt(application.status, application.t);
         const damage = computeNegativeStatusDamage({ status: application.status, stacks,
-            atkLv: application.applicatorLevel, target: pricing?.target ?? target, dataset });
+            atkLv: application.applicatorLevel, target: pricing?.target ?? target, dataset,
+            amplify: statusAmplifyAt(amplifies, application.status, application.t) });
         if (damage > 0) {
             instances.push({ status: application.status, t: application.t, stacks, damage,
                 kind: 'stack', applicatorId: application.applicatorId });
@@ -1694,8 +1756,9 @@ export function resolveEnemyStatusDamage({ applications, capRaises, roster, targ
 
     const burstRules = roster.flatMap(({ build }) =>
         statusBurstRules(build.resonatorId, build.resonanceMode ?? null) ?? []);
-    instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv) =>
-        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset }), dataset, burstRules));
+    instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv, time) =>
+        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset,
+            amplify: statusAmplifyAt(amplifies, status, time) }), dataset, burstRules));
 
     for (const { build, steps } of roster) {
         instances.push(...resolveAfflictionTriggers(timeline, steps, build, dataset,

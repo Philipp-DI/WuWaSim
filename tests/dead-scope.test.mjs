@@ -81,10 +81,6 @@ const NODE_LENS_STATS = new Set(['multiplierUp']);
 
 // ── Known-dead, each with its investigated cause. May only SHRINK. ───────────
 const ALLOW = new Map(Object.entries({
-    '1109.S2.0': 'Lucilla: the category belongs to the TRIGGER, not the grant — "While casting '
-        + 'Resonance Liberation - Clear As Day, Lucilla grants the following enhancements…". '
-        + "CLAUDE.md's own \"leading TRIGGER is not the SCOPE\" invariant; the grant itself states "
-        + 'no category, and her kit reads no liberation bucket under either mode.',
     '1412.SK0.2': 'Sigrika: the same grant restated in her Forte text ("[Innate Gift?] … 30% DMG '
         + "Amplification\"), same 'forte'-from-a-name cause and same Innate Gift? blocker. Its "
         + 'skillNodeEffects slot is addressable by effect-overrides.json since #20, so curating it '
@@ -161,7 +157,11 @@ for (const resonator of dataset.resonators) {
             // `resolveChainInherentContext` skips these outright — the outro lane
             // (`outroBuffs`) owns the grant, and all four roster clauses of this
             // shape are already carried there at the same value and duration.
-            if (effect.recipient === 'incoming') return;
+            // A grant to a negative status's own damage ('status') is paid on
+            // the enemy timeline (enemy-status.js statusAmplifyWindows), which
+            // reads no skillType: Lucilla S2.0's 'liberation' was lifted off the
+            // skill name in its preamble and gates nothing (#22).
+            if (['incoming', 'status'].includes(effect.appliesTo)) return;
             const bucketLens = BUCKET_LENS_STATS.has(effect.stat);
             if (!bucketLens && !NODE_LENS_STATS.has(effect.stat)) return;  // not gated on skillType
             const live = bucketLens

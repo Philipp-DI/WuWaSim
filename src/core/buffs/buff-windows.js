@@ -104,7 +104,10 @@ export function deriveEffectWindows(unlocked, effectKeysByStep, steps) {
  * and reliably points at the wrong cast. `null` for a state that is on from
  * step 0 with no entering cast (initiallyActive stances).
  *
- * @returns {Array<{ name, startStep, endStep, start, end, endReason, consumedBy, enteredBy }>}
+ * `expiresAt` is the state's own timer at its last active step, or null when
+ * none runs: a state can expire between steps, or after the rotation ends.
+ *
+ * @returns {Array<{ name, startStep, endStep, start, end, endReason, consumedBy, enteredBy, expiresAt }>}
  */
 export function deriveStateWindows(stateTimeline, stateDefs, rotation, skillMap, steps) {
     if (!Array.isArray(steps) || steps.length === 0 || !stateDefs?.length) return [];
@@ -117,13 +120,19 @@ export function deriveStateWindows(stateTimeline, stateDefs, rotation, skillMap,
             const active = i < steps.length && (stateTimeline.activeAt[i]?.has(name) ?? false);
             if (active && start == null) start = i;
             if (!active && start != null) {
-                windows.push(mkStateWindow(name, def, start, i - 1, i, rotation, skillMap, steps));
+                windows.push({ ...mkStateWindow(name, def, start, i - 1, i, rotation, skillMap, steps),
+                    expiresAt: timerAt(stateTimeline, i - 1, name) });
                 start = null;
             }
         }
     }
     windows.sort((windowA, windowB) => windowA.startStep - windowB.startStep || windowA.name.localeCompare(windowB.name));
     return windows;
+}
+
+// The state's own running timer at one step, or null when none runs.
+function timerAt(stateTimeline, stepIndex, name) {
+    return stateTimeline.expiresAtByStep?.[stepIndex]?.[name] ?? null;
 }
 
 export function mkStateWindow(name, def, startStep, endStep, closerIdx, rotation, skillMap, steps) {

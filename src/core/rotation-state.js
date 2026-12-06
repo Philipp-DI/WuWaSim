@@ -90,11 +90,26 @@
  * rough approximation when no stated timer exists; use 'seconds' when the kit
  * text gives a real duration (e.g. "lasts for 8s") AND stepTimes is available.
  */
+// Step 4 of the walk: the active set (canonical name + aliases) and each
+// active state's running timer, where one runs.
+function recordActiveStates(runtime, active, expiresAt) {
+    for (const [name, state] of runtime) {
+        if (!state.active) continue;
+        active.add(name);
+        if (state.expiresAt != null) expiresAt[name] = state.expiresAt;
+        for (const alias of state.def.aliases ?? []) active.add(String(alias).toLowerCase());
+    }
+}
+
 export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = null) {
     const rot = Array.isArray(rotation) ? rotation : [];
     const defs = Array.isArray(stateDefs) ? stateDefs : [];
     const activeAt = rot.map(() => new Set());
-    if (defs.length === 0) return { activeAt, states: [] };
+    // The running timer of each state active at step i, where one is running:
+    // a state that outlives the rotation (Lucilla's 30s grace after Letting It
+    // Go) still ends at a known time, which the step-sampled set cannot show.
+    const expiresAtByStep = rot.map(() => ({}));
+    if (defs.length === 0) return { activeAt, expiresAtByStep, states: [] };
     // stepTimes (optional): { start, end, gameStart?, gameEnd?: number[] }, one
     // entry per rotation step, in seconds from rotation start — needed for
     // exit.mode 'seconds' (a REAL elapsed-time expiry, e.g. Cantarella's Mirage
@@ -210,12 +225,7 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
 
         // 4. Record the active set for this step (canonical name + aliases, so
         // effect gates naming a state GROUP match exactly, not fuzzily).
-        for (const [name, state] of runtime) {
-            if (state.active) {
-                activeAt[i].add(name);
-                for (const alias of state.def.aliases ?? []) activeAt[i].add(String(alias).toLowerCase());
-            }
-        }
+        recordActiveStates(runtime, activeAt[i], expiresAtByStep[i]);
 
         // 5. Decrement duration counters AFTER recording (the entering step counts),
         // and close out any exit.uses budget spent on THIS step — the cast that
@@ -231,7 +241,7 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
         }
     }
 
-    return { activeAt, states: defs.map(def => def.name.toLowerCase()) };
+    return { activeAt, expiresAtByStep, states: defs.map(def => def.name.toLowerCase()) };
 }
 
 /**

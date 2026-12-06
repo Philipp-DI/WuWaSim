@@ -37,7 +37,7 @@ import { DERIVED_SOURCE } from './buffs/external-buffs.js';
 
 import { computeStateTimeline } from './rotation-state.js';
 import { resolveChainLockedRotation, resourceDefsForResonator, stateDefsForResonator, targetStackDefsForResonator, timingVariantFor } from './rotation-rules.js';
-import { soloStatusDamage, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
+import { soloStatusDamage, statusAmplifyWindows, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
 import { resolveTuneStrain } from './tune-break.js';
 
 // P11 §3a — map a step's skillType to one of the seven display categories used
@@ -588,9 +588,10 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
  * prices it once when the run ends, so a segment prices none (CLAUDE.md,
  * "Status damage is priced once, on one enemy timeline").
  */
-function statusLaneOf({ sharedEnemy, steps, build, resonator, dataset, target }, skillDamage) {
+function statusLaneOf({ sharedEnemy, steps, build, resonator, dataset, target, stateWindows }, skillDamage) {
     if (sharedEnemy) return { statusDamage: null, statusTotal: null, totalDamage: skillDamage };
-    const statusDamage = soloStatusDamage({ steps, build, resonator, dataset, target });
+    const statusDamage = soloStatusDamage({ steps, build, resonator, dataset, target,
+        amplifies: statusAmplifyWindows(stateWindows, build, resonator) });
     return { statusDamage, statusTotal: statusDamage.total, totalDamage: skillDamage + statusDamage.total };
 }
 
@@ -1133,7 +1134,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const dpsTime = timingMode === 'toa' ? gameTime : time;
 
     const { statusDamage, statusTotal, totalDamage } = statusLaneOf(
-        { sharedEnemy, steps, build, resonator, dataset, target }, cumulative);
+        { sharedEnemy, steps, build, resonator, dataset, target, stateWindows }, cumulative);
 
     return {
         steps,
