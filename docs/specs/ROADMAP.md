@@ -502,7 +502,7 @@ and lands between steps. Placements are from
 
 - [Encore's and Rebecca's Outro damage is missing (Encore ~3–5 % team, size disputed)](https://github.com/Philipp-DI/WuWaSim/issues/92) — number change.
 - [Character state remainder: Zhezhi airborne entry, Brant 3rd candidate, Rebecca mode→Intro and Hot Hand](https://github.com/Philipp-DI/WuWaSim/issues/33) — number change.
-- [Taoqi S6.0 is dead: needs a shield state and Basic+Heavy scope](https://github.com/Philipp-DI/WuWaSim/issues/23) — number change.
+- ~~[Taoqi S6.0 is dead: needs a shield state and Basic+Heavy scope](https://github.com/Philipp-DI/WuWaSim/issues/23) — number change.~~ Done 2026-12-06: LOCK B moved no team, because her reference rotation casts Skill last and states do not carry across segments (`docs/history/2026-12-06-taoqi-s6-shield-state.md`).
 - [multiplierUp scope residue: key-side name-resolution gaps (Suisui S5.0, Luuk S3.1, Galbrena S6.0, Rebecca S3.0)](https://github.com/Philipp-DI/WuWaSim/issues/38) — number change.
 - [Rename pass → team cycle in code identifiers](https://github.com/Philipp-DI/WuWaSim/issues/13) — zero-diff; rides along with each decomposition.
 

@@ -76,7 +76,8 @@
       "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional"
     },
     "1601": {
-      "S5.0": "9279f01fac multiplierUp · The damage of Forte Circuit Power Shift is incre"
+      "S5.0": "9279f01fac multiplierUp · The damage of Forte Circuit Power Shift is incre",
+      "S6.0": "a71d9e76d1 multiplierUp · The damage of Taoqi's Basic Attack and Heavy Att"
     },
     "1603": {
       "S3.1": "a1b08654db atkRatio · When in Budding Mode, Camellya's ATK is increase",
@@ -610,7 +611,7 @@
       "S2.0": "84bbfdea8e critRate · The Crit. Rate and Crit. DMG of Resonance Libera",
       "S2.1": "c69e7871a5 critDmg · The Crit. Rate and Crit. DMG of Resonance Libera",
       "S5.0": "9279f01fac multiplierUp · The damage of Forte Circuit Power Shift is incre",
-      "S6.0": "a71d9e76d1 multiplierUp · The damage of Taoqi's Basic Attack and Heavy Att"
+      "S6.0": "f1839171af skillTypeBonus · The damage of Taoqi's Basic Attack and Heavy Att"
     },
     "1602": {
       "S1.0": "2441ec8fcf atkRatio · When Danjin attacks a target with Resonance Skil",

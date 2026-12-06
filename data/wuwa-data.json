@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-06T10:33:02.149Z",
+  "generatedAt": "2026-12-06T12:50:18.862Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -24579,10 +24579,10 @@
           ],
           "effects": [
             {
-              "stat": "multiplierUp",
+              "stat": "skillTypeBonus",
               "value": 0.4,
               "element": null,
-              "skillType": "basic",
+              "skillType": null,
               "teamWide": false,
               "condition": "The damage of Taoqi's Basic Attack and Heavy Attack is increased by 40% while the Shield granted by Resonance Skill Rock",
               "conditionKind": "other",
@@ -24590,11 +24590,27 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "stateEnter",
+                "state": "rocksteady shield"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "stateBound",
+                "state": "rocksteady shield"
+              },
+              "skillKeys": [
+                "basic_1",
+                "basic_2",
+                "basic_3",
+                "basic_4",
+                "basic_dodge_counter",
+                "basic_strategic_parry_damage",
+                "midair_mid_air_attack",
+                "forte_heavy_timed_counters_1",
+                "forte_heavy_timed_counters_2",
+                "forte_heavy_timed_counters_3",
+                "heavy"
+              ],
+              "_resolvedVia": "2026-12-06 (#23): \"The damage of Taoqi's Basic Attack and Heavy Attack is increased by 40% while the Shield granted by Resonance Skill Rocksteady Shield holds\" shipped as a trigger:unknown multiplierUp scoped to 'basic' only, so it was dead, and would have missed the Heavy half once live. The GAME ships it as two additive buffs, db_buff 1601030029 (GameAttributeID 17, Basic Attack DMG Bonus) and 1601030028 (18, Heavy Attack DMG Bonus), ModifierMagnitude 4000 each, gated on the chain tag and on OngoingTagRequirements = the Rocksteady Shield state tag (also granted by 1601030002 for 12s / 1601030022 for 30s at S3). So the stat is skillTypeBonus (the (1 + sum) bucket, matching buff-facts 0.4 = additive), not multiplierUp. An attack-type DMG Bonus applies by the hit's DMG type, so the scope is every key whose formulaType is basic or heavy (Timed Counters are \"considered as Basic Attack DMG\", damage.json Type 0), except heavy_dmg_reduction, which is Rocksteady Defense's 35% damage-taken row and not a hit; a skillTypeBonus carries one skillType, so the two are enumerated as keys, which no hit can double-count since each hit has one type. Bound to the Rocksteady Shield state in rotation-rules.js STATE_DEFS."
             }
           ]
         }

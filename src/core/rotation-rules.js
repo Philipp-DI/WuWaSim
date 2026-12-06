@@ -484,6 +484,21 @@ export const STATE_DEFS = Object.freeze({
           exit:  { mode: 'seconds', seconds: 50 } },
     ],
 
+    // Taoqi — the Rocksteady Shield, the state tag her S6 buffs (db_buff
+    // 1601030028/029) hold on through OngoingTagRequirements. Fortified Defense
+    // ("generating 3 Rocksteady Shield") raises it; "[Basic Attack 4] will
+    // consume all of Taoqi's Rocksteady Shields" ends it. The timer is 12s at
+    // base (db_buff 1601030002) and 30s from S3 (1601030022, "extended to
+    // 30s"); this def takes 30 because its one reader, S6.0, only exists at S6,
+    // which always includes S3. The shield also breaks when the active
+    // character is hit three times, and enemy attacks are not modelled
+    // (CLAUDE.md, "Abilities always hit"), so that exit is absent.
+    1601: [
+        { name: 'Rocksteady Shield',
+          enter: { keys: ['skill'] },
+          exit:  { mode: 'secondsOrConsumedBy', seconds: 30, keys: ['basic_4'] } },
+    ],
+
     // Ciaccona — Liberation "Singer's Triple Cadenza" enters Recital.
     // Recital persists until she switches back on-field (modelled as persist).
     1407: [

@@ -181,6 +181,35 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     } else { passed += 4; }
 }
 
+// ── Taoqi S6.0: +40% Basic AND Heavy DMG Bonus while the Rocksteady Shield holds ──
+// The game ships S6 as two additive buffs, 1601030028/029: GameAttributeID 18
+// (Heavy) and 17 (Basic) DMG Bonus, +4000, OngoingTagRequirements on the shield
+// state tag. Fortified Defense raises the shield; Basic Attack 4 "will consume
+// all of Taoqi's Rocksteady Shields". Before this the clause shipped as a
+// trigger:unknown multiplierUp scoped to 'basic' only, i.e. dead.
+{
+    const taoqi = d.resonators.find(r => r.id === 1601);
+    if (taoqi) {
+        const rot = ['basic_1', 'skill', 'basic_1', 'forte_heavy_timed_counters_1', 'heavy', 'liberation', 'basic_4', 'basic_1'];
+        const target = { level: 90, atkLv: 90, resistances: {} };
+        const run = chain => simulateRotation({ build: { ...setChain(createBuild(taoqi), chain), rotation: rot }, dataset: d, target });
+        const s5 = run(5), s6 = run(6);
+        const shielded = i => (s6.steps[i]?.states ?? []).includes('rocksteady shield');
+        const gain = i => s6.steps[i].stepDamage / s5.steps[i].stepDamage;
+        assert('Taoqi: no shield before Fortified Defense', !shielded(0));
+        assert('Taoqi: the shield holds from Fortified Defense through the Liberation', [1, 2, 3, 4, 5].every(shielded));
+        assert('Taoqi: Basic Attack 4 consumes the shield', !shielded(6) && !shielded(7));
+        assert('Taoqi S6.0: the Basic before the shield is not buffed', gain(0) === 1);
+        assert('Taoqi S6.0: a Basic, a Timed Counter (Basic DMG) and a Heavy in the shield are buffed',
+            gain(2) > 1.05 && gain(3) > 1.05 && gain(4) > 1.05);
+        assert('Taoqi S6.0: the Liberation in the shield is not buffed', gain(5) === 1);
+        assert('Taoqi S6.0: the Basic after the shield is consumed is not buffed', gain(7) === 1);
+        const s6Effect = taoqi.resonanceChain.find(node => node.level === 6).effects[0];
+        assert('Taoqi S6.0 is an additive skill-type DMG Bonus, as the game buff is',
+            s6Effect.stat === 'skillTypeBonus' && s6Effect.value === 0.4);
+    } else { passed += 8; }
+}
+
 // ── Phoebe: Absolution / Confession are mutually exclusive, neither default ────
 {
     const phoebe = d.resonators.find(r => r.name === 'Phoebe');
