@@ -15,7 +15,12 @@
  * unconditional effects apply; no state the cast enters, no window it opens.
  * It is not a one-cast sim and differs from the sim where a cast switches on
  * its own buffs. Returns null when the resonator has no skill map.
+ *
+ * A chain-locked key the build's chain has not unlocked gets no entry
+ * (CHAIN_LOCKED_SKILLS, #120): the sim casts its fallback for that input, and
+ * the fallback key already has its own entry.
  */
+import { CHAIN_LOCKED_SKILLS } from './rotation-rules.js';
 import { resolveSkill, resolveSupport } from './skill.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { resolveTotalStats } from './stats.js';
@@ -26,9 +31,12 @@ export function kitView({ build, dataset, target }) {
     if (!skillMap) return null;
     const stats = resolveTotalStats(build, dataset);
     const gearInputs = staticHitInputs({ build, dataset });
+    const chainLocks = CHAIN_LOCKED_SKILLS[Number(build?.resonatorId)] ?? {};
+    const chainLevel = build?.chain ?? 0;
     const abilities = [];
     for (const [key, def] of Object.entries(skillMap)) {
         if (key.startsWith('_')) continue;
+        if (chainLocks[key] && chainLevel < chainLocks[key].minChain) continue;
         const resolved = resolveSkill({ skillDef: def, build, dataset, stats, target, skillKey: key,
             amplifyContext: gearInputs.amplify, targetContext: gearInputs.targetMods });
         const support = resolved ? resolved.supportOutput : resolveSupport({ skillDef: def, build, dataset, stats });
