@@ -83,7 +83,7 @@ import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnem
     statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, NEGATIVE_STATUS_DEFS,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
-import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle } from './buffs/conditional-buffs.js';
+import { incomingResonatorContribution, distinctApplicatorTierContribution, teammateInflicterGrantBundle } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
 import { deriveEnergyShortfalls } from './opener.js';
@@ -176,13 +176,16 @@ export function simulateTeamRotation({
     // is resolved from the gate rather than from realised applications.
     const defIgnoreGates = [];
     // A teammate's inflicter-gated grants (Kumokiri, Forged Dwarf Star) reach
-    // this member only if this member inflicts one of their statuses (#93).
+    // this member only if this member inflicts one of their statuses (#93),
+    // and each such buff only once (#127).
     const externalTeamBuffs = (memberIndex) => {
         const others = memberStats.map((_, j) => j).filter(j => j !== memberIndex);
         return mergeTeamBundles([
             ...others.map(j => memberTeamWide[j]),
-            ...others.map(j => inflicterGrantBundle(
-                memberStats[j]?.stats?.inflicterGatedTeamWide, memberInflicts[memberIndex])),
+            teammateInflicterGrantBundle(
+                others.map(j => memberStats[j]?.stats?.inflicterGatedTeamWide),
+                memberStats[memberIndex]?.stats?.inflicterGatedTeamWide,
+                memberInflicts[memberIndex]),
         ]);
     };
 

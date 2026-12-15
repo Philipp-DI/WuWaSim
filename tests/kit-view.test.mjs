@@ -18,7 +18,7 @@ import { staticHitInputs } from '../src/core/static-hit-inputs.js';
 import { simulateRotation } from '../src/core/sim.js';
 import { resolveSkill } from '../src/core/skill.js';
 import { resolveTotalStats } from '../src/core/stats.js';
-import { createBuild, setWeapon } from '../src/core/build.js';
+import { createBuild, setChain, setWeapon } from '../src/core/build.js';
 import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -129,6 +129,18 @@ for (const [resonatorName, weaponName, abilityKey] of [
     const { step, mayDiffer } = oneCastStep(build, card.key);
     assert('Denia Final Act: the sim step has a buff window of its own', mayDiffer);
     assert('Denia Final Act: the cold card stays below that sim step', card.resolved.totalExpected < step.stepDamage);
+}
+
+// ── A chain-locked key gets no card below its chain (#120) ───────────────────
+{
+    const climax = 'forte_heavy_dance_with_the_wolf_climax';
+    const base = 'forte_heavy_dance_with_the_wolf';
+    const keysAt = (chain) => kitView({ build: setChain(createBuild(resonatorNamed('Lupa')), chain), dataset, target: DEFAULT_TARGET })
+        .map(ability => ability.key);
+    assert('Lupa S0: no card for the S6-only Climax', !keysAt(0).includes(climax));
+    assert('Lupa S0: the base move the sim casts keeps its card', keysAt(0).includes(base));
+    assert('Lupa S5: still no Climax card', !keysAt(5).includes(climax));
+    assert('Lupa S6: Climax has its card', keysAt(6).includes(climax));
 }
 
 assert('no skill map → null', kitView({ build: { resonatorId: -1 }, dataset, target: DEFAULT_TARGET }) === null);

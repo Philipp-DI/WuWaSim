@@ -230,13 +230,26 @@ function assignBuckets(into, folded) {
 }
 
 /**
- * A team grant gated on inflicting (`recipientInflicts`) reaches only the
- * members who inflict one of its statuses (#93, enemy-status.js
- * inflicterGrantReaches). Returns the bundle such grants give one member, each
- * credited as that member's own grant.
+ * The inflicter-gated grants one member receives from its teammates. Such a
+ * grant reaches only members who inflict one of its statuses (#93,
+ * enemy-status.js inflicterGrantReaches), credited as the member's own grant.
+ * Kumokiri: "Effects of the same name cannot be stacked", so a buff id reaches
+ * a member once: not again when the member's own weapon already grants it,
+ * and not twice from two teammates. Grants with different buff ids (Kumokiri
+ * at different refinement ranks) still add: whether "same name" covers ranks
+ * is open (#127).
  */
-export function inflicterGrantBundle(gatedGrants, inflicts) {
-    return foldExternalGrants(reachingGrants(gatedGrants, inflicts));
+export function teammateInflicterGrantBundle(teammateGatedLists, ownGatedGrants, inflicts) {
+    const held = new Set(reachingGrants(ownGatedGrants, inflicts).map(grant => grant.buffId));
+    const received = [];
+    for (const gatedGrants of teammateGatedLists) {
+        for (const grant of reachingGrants(gatedGrants, inflicts)) {
+            if (grant.buffId != null && held.has(grant.buffId)) continue;
+            if (grant.buffId != null) held.add(grant.buffId);
+            received.push(grant);
+        }
+    }
+    return foldExternalGrants(received);
 }
 
 function reachingGrants(gatedGrants, inflicts) {

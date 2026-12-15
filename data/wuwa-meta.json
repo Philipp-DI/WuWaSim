@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.7",
-  "generatedAt": "2026-12-06T18:40:09.342Z",
-  "engineHash": "52c7560573c72884ee49d82f6a76d2c85460ecdfc5f729cd2036169925f0b470",
+  "generatedAt": "2026-12-15T14:36:18.460Z",
+  "engineHash": "8cc40ce2fe54672c559b1bc0aa96951df189e8812bc8d2df119efc6d40cbbd6a",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -21827,20 +21827,22 @@
         },
         {
           "members": [
-            1508,
-            1509,
+            1209,
+            1205,
             1301
           ],
-          "score": 0.852,
+          "score": 0.848,
           "roles": [
             [
-              "healer"
-            ],
-            [
+              "healer",
               "buffer",
               "tb_rupture",
-              "tb_boost",
+              "tb_shifter",
               "tb_strain"
+            ],
+            [
+              "main_dps",
+              "buffer"
             ],
             [
               "main_dps"
@@ -21848,76 +21850,75 @@
           ],
           "curated": false,
           "archetype": null,
-          "reason": "Lynae's Resonance Liberation DMG Amplification boosts Calcharo's Resonance Liberation Damage",
+          "reason": "Changli's Resonance Liberation DMG Amplification boosts Calcharo's Resonance Liberation Damage",
           "modes": {},
           "erOverride": {
+            "1205": {
+              "minViable": 1.432,
+              "recommended": 1.432
+            },
+            "1209": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
             "1301": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1508": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1509": {
-              "minViable": 1.781,
-              "recommended": 1.781
+              "minViable": 1.78,
+              "recommended": 1.78
             }
           },
-          "teamDamage": 1515360,
-          "teamTime": 27.88,
-          "teamDps": 54345,
+          "teamDamage": 1538286,
+          "teamTime": 28.45,
+          "teamDps": 54069,
           "passes": [
             {
               "pass": 1,
-              "damage": 1366254,
-              "time": 31.98,
-              "dps": 42728
+              "damage": 1262236,
+              "time": 27.32,
+              "dps": 46207
             },
             {
               "pass": 2,
-              "damage": 1589913,
-              "time": 25.84,
-              "dps": 61532
+              "damage": 1676311,
+              "time": 29.02,
+              "dps": 57770
             },
             {
               "pass": 3,
-              "damage": 1589913,
-              "time": 25.84,
-              "dps": 61532
+              "damage": 1676311,
+              "time": 29.02,
+              "dps": 57770
             }
           ],
           "perMember": [
             {
-              "id": 1508,
-              "damage": 309975,
-              "dps": 11117
+              "id": 1209,
+              "damage": 49317,
+              "dps": 1733
             },
             {
-              "id": 1509,
-              "damage": 302966,
-              "dps": 10865
+              "id": 1205,
+              "damage": 631872,
+              "dps": 22210
             },
             {
               "id": 1301,
-              "damage": 930179,
-              "dps": 33359
+              "damage": 883712,
+              "dps": 31062
             }
           ],
           "opener": {
+            "1205": {
+              "shortfalls": 2,
+              "requiredEr": 1.432
+            },
+            "1209": {
+              "shortfalls": 2,
+              "requiredEr": 2.202
+            },
             "1301": {
               "shortfalls": 2,
-              "requiredEr": 2.16
-            },
-            "1508": {
-              "shortfalls": 2,
-              "requiredEr": 2.1
-            },
-            "1509": {
-              "shortfalls": 2,
-              "requiredEr": 1.781
+              "requiredEr": 1.78
             }
           }
         }
@@ -47587,6 +47588,15 @@
           "score": 0.949
         },
         {
+          "anchor": 1301,
+          "members": [
+            1209,
+            1205,
+            1301
+          ],
+          "score": 0.848
+        },
+        {
           "anchor": 1601,
           "members": [
             1601,
@@ -48248,6 +48258,15 @@
             1301
           ],
           "score": 1
+        },
+        {
+          "anchor": 1301,
+          "members": [
+            1209,
+            1205,
+            1301
+          ],
+          "score": 0.848
         },
         {
           "anchor": 1302,
@@ -51384,15 +51403,6 @@
           "score": 1
         },
         {
-          "anchor": 1301,
-          "members": [
-            1508,
-            1509,
-            1301
-          ],
-          "score": 0.852
-        },
-        {
           "anchor": 1302,
           "members": [
             1302,
@@ -51744,15 +51754,6 @@
             1301
           ],
           "score": 0.873
-        },
-        {
-          "anchor": 1301,
-          "members": [
-            1508,
-            1509,
-            1301
-          ],
-          "score": 0.852
         },
         {
           "anchor": 1305,
