@@ -374,7 +374,12 @@ Why this order:
 - **Depends on:** [Step 12: Per-hit resolver, every hit at step start](#step-12-per-hit-resolver-every-hit-at-step-start).
 - **Closes:** nothing.
 - **Proof:** number change. Named example: Mortefi with +20 % Fusion, −1.82 %.
+  Measured (same builds, 351 meta teams): 343 fall, none rise, median −7.7 %,
+  worst −18.0 %. Meta hits carry 40–180 % DMG bonus, not the example's 12 %;
+  accepted by the maintainer, 2026-12-19. Landed after the stand-alone fix
+  [Stacking sonata buffs count their stacks twice](https://github.com/Philipp-DI/WuWaSim/issues/141).
 - **Decided in:** [Verify: is per-hit buff scoping split across the buff lanes?](https://github.com/Philipp-DI/WuWaSim/issues/46), [Decide the per-hit modifier resolver](https://github.com/Philipp-DI/WuWaSim/issues/66).
+- **Status:** done 2026-12-19 ([history](../history/2026-12-19-step-14-dmg-window-bucket.md)).
 
 ### Step 15: Outro buff extractor
 

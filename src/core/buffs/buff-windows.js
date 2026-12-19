@@ -217,27 +217,23 @@ export function hitWindowTime(step, offset) {
     return step.startTime + Math.max(0, offset - frozen);
 }
 
-// The multiplier the live windows give one hit at one moment.
-function windowMultiplier(live, step, hitOnStep) {
+// Element and DMG-type windows join the hit's DMG-bonus bucket; amplify multiplies
+// (CLAUDE.md, "The BUCKET comes from the game, not from the sentence").
+function windowMultiplier(live, step, hitOnStep, hitDmgBonus) {
     const sums = { flat: 0, element: 0, dmgType: 0, amplify: 0 };
     for (const { window, sum, scope, bonus } of live) {
         const stacks = windowStacksOnHit(window, step, hitOnStep.time);
         if (stacks > 0 && isActiveOnHit({ scope }, hitOnStep)) sums[sum] += bonus * stacks;
     }
-    let multiplier = 1 + sums.flat;
-    multiplier += sums.element;
-    multiplier += sums.dmgType;
-    multiplier *= 1 + sums.amplify;
-    return multiplier;
+    const dmgBonusGrowth = (sums.element + sums.dmgType) / (1 + hitDmgBonus);
+    return (1 + sums.flat + dmgBonusGrowth) * (1 + sums.amplify);
 }
 
 // Scale each step's damage by any conditional buffs active during it.
 // Mutates the steps array in place. Each hit is judged when it lands:
 // `hit.instances` holds the row's game hits with their offset from the step
 // start and their share of its damage (#111); a row without them is timed
-// per step, at the step start. Bonuses within one kind add (WuWa's additive DMG
-// bonus model); amplify is its own multiplicative layer per hit, matching how
-// amplify composes in the per-hit formula path.
+// per step, at the step start.
 export function applyBuffsToSteps(steps, buffWindows) {
     if (!buffWindows.length) return;
 
@@ -259,8 +255,10 @@ export function applyBuffsToSteps(steps, buffWindows) {
         for (const hit of step.resolved.hits) {
             const element = hit.skill?.element ?? null;
             const dmgType = hit.skill?.dmgType ?? hit.skill?.skillType;
+            const rowDmgBonus = hit.result.breakdown?.dmgBonus ?? 0;
             const multipliers = (hit.instances ?? [{ offset: 0 }]).map(instance =>
-                windowMultiplier(live, step, { element, dmgType, time: hitWindowTime(step, instance.offset) }));
+                windowMultiplier(live, step, { element, dmgType, time: hitWindowTime(step, instance.offset) },
+                    instance.dmgBonus ?? rowDmgBonus));
             if (multipliers.some(multiplier => multiplier !== 1)) anyApplied = true;
             // Every hit of the row under one multiplier: the row's own total,
             // with no rounding from summing its parts.

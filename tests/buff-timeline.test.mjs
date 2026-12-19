@@ -158,6 +158,42 @@ function mkSteps(types) {
     assert('...and is not marked buffed', untouched.buffed !== true);
 }
 
+// -- A DMG% window adds INTO the hit's DMG-bonus bucket (#112) ---------------
+// +20% Fusion on a hit already holding 12% is 1.32/1.12, not 1.20 (#46, Mortefi).
+{
+    const FUSION = 2;
+    const hitWith = (dmgBonus, instances) => ({
+        skill: { element: FUSION, dmgType: 'skill' }, instances,
+        result: { expected: 100, crit: 200, nonCrit: 50, breakdown: { dmgBonus } },
+    });
+    const stepOf = (...hits) => ({ index: 0, startTime: 0, endTime: 1, stepDamage: 100 * hits.length,
+        resolved: { hits } });
+    const fusion = (pct, extra = {}) => ({ bonusKind: 'element', element: FUSION, bonusPct: pct, start: 0, end: 10, ...extra });
+
+    const element = stepOf(hitWith(0.12));
+    applyBuffsToSteps([element], [fusion(0.20)]);
+    assert('an element window adds into the hit\'s DMG bonus (1.32/1.12)',
+        Math.abs(element.stepDamage - 100 * 1.32 / 1.12) < 1e-9);
+
+    const dmgType = stepOf(hitWith(0.12));
+    applyBuffsToSteps([dmgType], [{ bonusKind: 'dmgType', element: null, dmgType: 'skill', bonusPct: 0.20, start: 0, end: 10 }]);
+    assert('a DMG-type window adds into the same bucket', Math.abs(dmgType.stepDamage - 100 * 1.32 / 1.12) < 1e-9);
+
+    // An amplify window stays its own multiplicative layer.
+    const amplify = stepOf(hitWith(0.12));
+    applyBuffsToSteps([amplify], [{ bonusKind: 'amplify', element: null, dmgType: null, bonusPct: 0.20, start: 0, end: 10 }]);
+    assert('an amplify window still multiplies (x1.20)', Math.abs(amplify.stepDamage - 120) < 1e-9);
+
+    // A row split by hit time judges each game hit against its own bucket:
+    // the second hit (dmgBonus 0.32) sits under a window that the first misses.
+    const split = stepOf(hitWith(0.12, [
+        { offset: 0, expected: 50, crit: 100, nonCrit: 25 },
+        { offset: 2, expected: 50, crit: 100, nonCrit: 25, dmgBonus: 0.32 },
+    ]));
+    applyBuffsToSteps([split], [fusion(0.20, { start: 1 })]);
+    assert('a split row reads each hit\'s own DMG bonus', Math.abs(split.stepDamage - (50 + 50 * 1.52 / 1.32)) < 1e-9);
+}
+
 // -- The RECIPIENT is part of a grant's identity -----------------------------
 // The grouping key carried the bonus but not who RECEIVES it, so two grants of
 // one tier differing ONLY in recipient collided and the second was absorbed as a

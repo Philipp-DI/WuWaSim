@@ -120,7 +120,7 @@ function timedInstances(hitTimes, effects, effectsAtHit, resultFor) {
         if (!resultByEffects.has(atHit)) resultByEffects.set(atHit, resultFor(atHit));
         const result = resultByEffects.get(atHit);
         return { offset: at, share, expected: result.expected * share, crit: result.crit * share,
-                 nonCrit: result.nonCrit * share, split: atHit !== effects };
+                 nonCrit: result.nonCrit * share, dmgBonus: result.breakdown?.dmgBonus ?? 0, split: atHit !== effects };
     });
 }
 
