@@ -195,9 +195,8 @@ function mkSteps(types) {
     applyBuffsToSteps([step], grouped.map(entry => ({ ...entry, start: 0, end: 10 })));
     assert('the wielder receives BOTH halves (30%, not 15%)', Math.abs(step.stepDamage - 130) < 1e-9);
 
-    // `buffId` must NOT join the key: Void Thunder's two rows differ only there
-    // and must stay MERGED, because its "stacks up to 2 times" is read from the
-    // text and doubles the single merged window.
+    // `buffId` must NOT join the key: Void Thunder's two rows differ only there,
+    // arrive already counted as 2 stacks (sonataWindowGrants), and stay MERGED.
     const voidThunderText = 'Electro DMG + 15% after releasing Heavy Attack or Resonance Skill. '
         + 'This effect stacks up to 2 times, each stack lasts 15s.';
     const voidThunderGrant = (buffId) => ({
@@ -207,7 +206,7 @@ function mkSteps(types) {
     });
     const merged = groupStackingBuffs([voidThunderGrant(30000003003), voidThunderGrant(30000003004)]);
     assert('identical grants differing only in buffId STAY merged', merged.length === 1);
-    assert('...at the text-read stack count', merged[0].stacks === 2);
+    assert('...at its stack count', merged[0].stacks === 2);
 }
 
 console.log(`\nbuff-timeline: ${passed} passed, ${failed} failed`);

@@ -85,7 +85,6 @@ export function parseSonataBuffs(tier, externalGrants = null, derivedSources = {
     if (fromData.length) {
         const triggers = findAllTriggers(text);
         const textDuration = parseDurationSeconds(text) ?? 15;
-        const stacks = parseStacks(text);
         const out = [];
         for (const grant of fromData) {
             // WHICH trigger, decided by the data. The game fires almost every
@@ -117,7 +116,7 @@ export function parseSonataBuffs(tier, externalGrants = null, derivedSources = {
                     bonusKind: grant.bonusKind,
                     element: grant.element,
                     dmgType: grant.dmgType,
-                    stacks,
+                    stacks: grant.stacks,
                     teamWide: grant.teamWide,
                     // Marks the buff as DATA-derived so computeBuffWindows can
                     // skip the text-only recipient guard: the tables already

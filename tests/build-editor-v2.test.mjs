@@ -582,7 +582,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 // CLAUDE.md, "Every surface measures against ONE enemy": the rotation total
 // must move with api.dmgTarget like the ability cards do. Pins measured on
 // 2026-11-22 by a direct core simulateRotation against core/target.js
-// makeTarget; the bare-build pins are the issue's own numbers (#61).
+// makeTarget, re-measured 2026-12-19 after Freezing Frost's stacks stopped
+// counting twice (#141); the bare-build pins are the issue's own numbers (#61).
 {
     const previousApi = api;
     const hiyuki = resoOf(1108);
@@ -597,10 +598,10 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 
     const freshDefault = rotationTotal(freshBuild, { level: 90, res: 0.1 });
     const freshHarder = rotationTotal(freshBuild, { level: 100, res: 0.2 });
-    assert(`Hiyuki fresh build: rotation total at the panel defaults is unchanged (801,740; got ${freshDefault})`,
-        withinOnePpm(freshDefault, 801740.327110675));
-    assert(`Hiyuki fresh build: rotation total follows the panel to Lv 100 / 20% RES (708,517; got ${freshHarder})`,
-        withinOnePpm(freshHarder, 708517.0765133897));
+    assert(`Hiyuki fresh build: rotation total at the panel defaults is unchanged (561,459; got ${freshDefault})`,
+        withinOnePpm(freshDefault, 561459.3710541604));
+    assert(`Hiyuki fresh build: rotation total follows the panel to Lv 100 / 20% RES (496,074; got ${freshHarder})`,
+        withinOnePpm(freshHarder, 496074.0716074698));
 
     const bareDefault = rotationTotal(bareBuild, { level: 90, res: 0.1 });
     const bareHarder = rotationTotal(bareBuild, { level: 100, res: 0.4 });

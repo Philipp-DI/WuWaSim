@@ -193,10 +193,16 @@ export function derivedGrantValue(grant, sources = {}) {
  * part of the value's MAGNITUDE, not its uptime: Kumokiri's Liberation bonus is
  * "8%, stacking up to 3 times", which is 24% at cap.
  */
+function perStackValue(grant, sources) {
+    const value = grant?.derived ? derivedGrantValue(grant, sources) : Number(grant?.value);
+    return value != null && Number.isFinite(value) ? value : null;
+}
+
+const stackLimitOf = grant => Math.max(1, Number(grant.stackLimit) || 1);
+
 function grantValue(grant, sources) {
-    const base = grant?.derived ? derivedGrantValue(grant, sources) : Number(grant?.value);
-    if (base == null || !Number.isFinite(base)) return null;
-    return base * Math.max(1, Number(grant.stackLimit) || 1);
+    const value = perStackValue(grant, sources);
+    return value == null ? null : value * stackLimitOf(grant);
 }
 
 // The game's own damage-type tag (`skill.damage[*].type`, and the parameter of
@@ -452,8 +458,8 @@ export function sonataWindowGrants(grants, sources = {}) {
         if (grant?.scope) continue;
         const route = bucketForAttribute(grant?.attribute);
         if (!route) continue;
-        const value = grantValue(grant, sources);
-        if (value == null || !Number.isFinite(value) || value === 0) continue;
+        const value = perStackValue(grant, sources);
+        if (value == null || value === 0) continue;
 
         // crit / amplify / defIgnore belong to the other sonata lane and are
         // skipped here — crediting them in both would double them.
@@ -463,19 +469,26 @@ export function sonataWindowGrants(grants, sources = {}) {
         const element = route.bucket === 'dmgByElement' ? Number(route.key) : null;
         const dmgType = route.bucket === 'dmgBySkillType' ? route.key : null;
 
-        out.push({
+        const window = {
             bonusPct: value,
             bonusKind, element, dmgType,
             duration: grant.durationSeconds ?? null,
-            // The stack limit is already folded into `bonusPct` above, matching
-            // how the text path credits a stacking sonata buff at cap.
-            stacks: 1,
+            stacks: stackLimitOf(grant),
             teamWide: !!grant.teamWide,
             buffId: grant.buffId ?? null,
             triggerType: grant.triggerType ?? null,
-        });
+        };
+        // Rows differing only in buffId are stacks of one buff (Void Thunder ships its 2 stacks as 2 rows).
+        const twin = out.find(entry => isSameWindowGrant(entry, window));
+        if (twin) twin.stacks += window.stacks;
+        else out.push(window);
     }
     return out;
+}
+
+function isSameWindowGrant(first, second) {
+    return ['bonusPct', 'bonusKind', 'element', 'dmgType', 'duration', 'teamWide', 'triggerType']
+        .every(field => first[field] === second[field]);
 }
 
 // The buckets the WINDOW path owns. Its complement is the conditional lane's,

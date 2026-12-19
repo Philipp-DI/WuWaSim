@@ -1,5 +1,15 @@
 # invariants-team-gear.md — rule history
 
+## A tier's SECOND grant needs its own group key
+
+2026-12-19 (#141): a data grant now ramps by its own `stackLimit` at its
+per-stack value, and `sonataWindowGrants` counts rows differing only in `buffId`
+as stacks. Before, `grantValue` folded the stack limit into the value and
+`parseSonataBuffs` ramped it again by the text's count (Havoc Eclipse paid
++120 % Havoc instead of +30 %). The superseded sentence, verbatim:
+
+`buffId` deliberately does NOT: Void Thunder's two rows differ only there and must stay MERGED, because its "stacks up to 2 times" is read from the TEXT and doubles the single merged window.
+
 ## A team grant fired by INFLICTING reaches only inflicters
 
 2026-11-22 (#93): the rule follows Kumokiri's `TriggerPreset[1]` list as

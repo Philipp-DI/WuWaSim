@@ -9,7 +9,11 @@
  *   node tests/sonata-buffs.test.mjs
  */
 
+import { readFileSync } from 'fs';
 import { parseSonataBuffs, detectDamageType, isIncomingResonatorBuff } from '../src/core/buffs/sonata-buffs.js';
+import { sonataExternalGrants } from '../src/core/buffs/external-buffs.js';
+
+const dataset = JSON.parse(readFileSync(new URL('../data/wuwa-data.json', import.meta.url), 'utf8'));
 
 let passed = 0, failed = 0;
 function assert(name, cond) { if (cond) passed++; else { failed++; console.error(`  ✗ FAIL: ${name}`); } }
@@ -63,6 +67,31 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('"incoming Resonator" is a transfer', isIncomingResonatorBuff('Casting Outro Skill increases the ATK of the incoming Resonator by 15%.') === true);
     assert('a party-wide buff is NOT an incoming transfer', isIncomingResonatorBuff('Increases the ATK of all party members by 15%.') === false);
     assert('a self buff is NOT an incoming transfer', isIncomingResonatorBuff("Increase the Resonator's ATK by 15%.") === false);
+}
+
+// ── A data grant stacks by the game's own stack limit, counted once (#141) ──
+// Each row is one stack source: Void Thunder ships its two stacks as two rows.
+{
+    const fivePiece = name => {
+        const sonata = dataset.sonatas.find(entry => entry.name === name);
+        const tier = sonata.tiers.find(entry => entry.pieces === 5);
+        return parseSonataBuffs(tier, sonataExternalGrants(dataset, sonata.id, 5));
+    };
+    const atCap = (name, bonusKind) => fivePiece(name).find(buff => buff.bonusKind === bonusKind);
+    const capValue = buff => buff.bonusPct * buff.stacks;
+    for (const [name, bonusKind, perStack, stacks] of [
+        ['Havoc Eclipse', 'element', 0.075, 4],
+        ['Freezing Frost', 'element', 0.10, 3],
+        ['Frosty Resolve', 'dmgType', 0.18, 2],
+        ['Frosty Resolve', 'element', 0.225, 1],
+        ['Rite of Gilded Revelation', 'element', 0.10, 3],
+        ['Void Thunder', 'element', 0.15, 2],
+    ]) {
+        const buff = atCap(name, bonusKind);
+        assert(`${name} ${bonusKind}: ${perStack} per stack × ${stacks} stacks (got ${buff?.bonusPct} × ${buff?.stacks})`,
+            Math.abs(buff.bonusPct - perStack) < 1e-9 && buff.stacks === stacks
+            && Math.abs(capValue(buff) - perStack * stacks) < 1e-9);
+    }
 }
 
 console.log(`\nsonata-buffs.test.mjs: ${passed} passed, ${failed} failed`);

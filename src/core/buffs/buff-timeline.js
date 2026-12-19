@@ -120,9 +120,8 @@ export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 1
  * `false` then also blocked the `window.teamWide ?? isTeamWideBuff(raw)` text
  * fallback that would otherwise have caught it: the data path was strictly worse
  * here than the text path it replaced. `teamWide` therefore joins the key.
- * `buffId` deliberately does NOT — Void Thunder's two rows differ only there and
- * must stay merged, because its "stacks up to 2 times" is read from the TEXT and
- * doubles the single merged window.
+ * `buffId` does not: rows differing only there are stacks of one buff, which
+ * `sonataWindowGrants` already counts (Void Thunder).
  *
  * @param {Array<object>} buffs — ParsedBuffs already carrying sonataId/raw/…
  * @returns {Array<object>} merged buffs: { ...shared, triggerTypes: string[] }
