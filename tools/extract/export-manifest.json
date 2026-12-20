@@ -71,6 +71,19 @@
           ],
           "required": false,
           "note": "the build this export was taken from (PatchVersion); ships inside the paks, so only an export carries it"
+        },
+        {
+          "path": "Content/Aki/Data/Fight/UI/DT_SpecialEnergyBarInfo.uasset",
+          "neededBy": [
+            "extract_gauge_defs.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Data/Fight/UI/DT_SpecialEnergyBarInfo.uexp",
+          "neededBy": [
+            "extract_gauge_defs.py"
+          ],
+          "note": "the battle UI gauge bars: which SpecialEnergy channel each resonator shows"
         }
       ]
     },
@@ -203,6 +216,7 @@
     "python tools/extract/extract_buff_facts.py <root>   # needs data/hit-map.json + data/bullet-timings.json",
     "node tools/extract/scan_notify_semantics.mjs <root> --json data/notify-semantics.json",
     "node tools/extract-forte.mjs                    # NO export needed: reads data/bindata/* + data/hit-map.json",
+    "python tools/extract/extract_gauge_defs.py <root>   # needs data/gauge-income.json, skill-join.json, forte-data.json",
     "node tools/preprocess.mjs && npm run meta       # re-bake, then re-rank"
   ],
   "notInExport": [

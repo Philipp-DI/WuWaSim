@@ -441,7 +441,7 @@ durations are unparsed; the opener filler weaves no real combos. Open work lives
 | version update, staging, review gate | `update-game-version/update.mjs`; `update-game-version/staging/<version>/`; `reports/<version>/review.md`; adopted version in `data/game-version.json` |
 | skill map | `core/skill-map.js effectiveSkillMap` (curated `skillMap` first, generated fallback); the only per-resonator skill-map read in `src/` (`tests/skill-map.test.mjs`) |
 | attribution | `core/dmg-attribution.js` (mirrors the client's `GetAttackTypeDamageBonus`); `dmgTypes` on a damage row; `build.resonanceMode` |
-| grant, state, resource / gauge | `STAGE_GRANTS`, `SWAP_IN_ENTRY`, `STATE_DEFS`, `RESOURCE_DEFS` (`src/core/rotation-rules.js`); gauge timeline in `rotation-resources.js computeResourceTimeline` |
+| grant, state, resource / gauge | `STAGE_GRANTS`, `SWAP_IN_ENTRY`, `STATE_DEFS`, `RESOURCE_DEFS` (`src/core/rotation-rules.js`) over the extracted `resonator.gauges` (`data/gauge-defs.json`); gauge timeline in `rotation-resources.js computeResourceTimeline` |
 | cast lane | `data/gauge-income.json` (from `DT_SkillInfo`) |
 | `stepDuration`, `freezeTime` | `resolveStepDuration`, `resolveFreezeSchedule` (`sim.js`); measured values in `data/actionable-times.json` (`TIMING_MODEL.md`) |
 | effectStacks | `build.effectStacks`, read first by `buffs.js scaleEffect` |

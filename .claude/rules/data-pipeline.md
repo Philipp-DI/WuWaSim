@@ -21,6 +21,7 @@ data/forte-data.json                      ← committed Forte extraction (tools/
 data/buff-facts.json                      ← the game's own bucket per value (extract_buff_facts.py)
 data/extra-effects.json                   ← the game's ExtraEffect enum (extract_extra_effects.py)
 data/outro-buffs.json                     ← every Outro's grants (extract_outro_buffs.py); `outroBuffs` reads it
+data/gauge-defs.json                      ← every resonator's SpecialEnergy gauges (extract_gauge_defs.py); `resonator.gauges` reads it
           ↓ node tools/preprocess.mjs
 data/wuwa-data.json                       ← compiled output used by all sim code
 data/data-version.json                    ← content-hash manifest (cache-buster)

@@ -20,7 +20,9 @@
  * DamageTrigger chains in db_PassiveSkill, and this module is per-cast by
  * construction (CLAUDE.md, "Gauge income is readable ON A CAST, and only there").
  *
- * Definitions live in rotation-rules.js RESOURCE_DEFS (curated, hand-editable):
+ * Definitions come from resourceDefsForResonator (rotation-rules.js): curated
+ * RESOURCE_DEFS entries, plus one extracted gauge per SpecialEnergy channel no
+ * curated entry claims (data/gauge-defs.json). Shape:
  *   { name, channel?, cap, start?, chainOverrides?, gains: { skillKey: amount },
  *     spend?: { skillKey: amount }, spendAll?: [skillKey],
  *     tick?: { period, refillTo?, amount?, byState? } }

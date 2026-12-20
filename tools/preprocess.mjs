@@ -164,6 +164,73 @@ function skillNodeWindow(stackTrigger, nodeSeconds, resonatorId) {
     return nodeSeconds != null ? { type: 'seconds', seconds: nodeSeconds } : { type: 'persist' };
 }
 
+/**
+ * Forte-gauge overlay (Lever 2) — data/forte-data.json is the committed
+ * distillation of the BinData SpecialEnergy channels (tools/extract-forte.mjs).
+ * Stamp per-cast `forteGen` onto skill-map entries and expose per-resonator
+ * { channel, cap } as `forte`. Absent file → skipped (openers keep their
+ * non-Forte behavior; graceful, no regression).
+ */
+function stampForteOverlay(resonators, autoSkillMap) {
+    const forte = {};
+    const fortePath = resolve(__dirname, '../data/forte-data.json');
+    if (!existsSync(fortePath)) {
+        process.stderr.write(`  forte overlay: data/forte-data.json absent — skipped\n`);
+        return forte;
+    }
+    const forteData = JSON.parse(readFileSync(fortePath, 'utf8'));
+    let stamped = 0;
+    for (const [rid, entry] of Object.entries(forteData)) {
+        if (rid.startsWith('_')) continue;      // _doc / _specialEnergyCaps
+        forte[rid] = { channel: entry.channel, cap: entry.cap };
+        const map = autoSkillMap[rid];
+        if (!map) continue;
+        for (const [key, gen] of Object.entries(entry.gen ?? {})) {
+            if (map[key]) { map[key].forteGen = gen; stamped++; }
+        }
+    }
+    const { capped, boosted } = stampGameCapsAndBoost(resonators, forteData);
+    process.stderr.write(`  forte overlay: ${Object.keys(forte).length} resonators, ${stamped} skills stamped, ${capped} gauge-cap sets, ${boosted} Tune Break Boost bases\n`);
+    return forte;
+}
+
+/**
+ * The game's declared cap for EVERY SpecialEnergy channel a resonator owns (not
+ * just the one Forte bar its rotation runs on), which rotation-rules.js resolves
+ * a gauge's cap from by channel, and the Tune Break Boost it starts the fight
+ * with (attribute 142 WeaknessMastery; absent means zero, read by tune-break.js
+ * and Pact of Neonlight Leap's 5-piece).
+ */
+function stampGameCapsAndBoost(resonators, forteData) {
+    let capped = 0, boosted = 0;
+    for (const resonator of resonators) {
+        const perChannel = forteData._specialEnergyCaps?.[String(resonator.id)];
+        if (perChannel) { resonator.specialEnergyCaps = perChannel; capped++; }
+        const boostBase = forteData._tuneBreakBoostBase?.[String(resonator.id)];
+        if (boostBase) { resonator.tuneBreakBoostBase = boostBase; boosted++; }
+    }
+    return { capped, boosted };
+}
+
+/** Every SpecialEnergy channel the game shows or a cast moves (data/gauge-defs.json). */
+function stampExtractedGauges(resonators) {
+    const gaugePath = resolve(__dirname, '../data/gauge-defs.json');
+    if (!existsSync(gaugePath)) {
+        process.stderr.write('  gauge defs: data/gauge-defs.json absent — skipped\n');
+        return;
+    }
+    const extracted = JSON.parse(readFileSync(gaugePath, 'utf8')).resonators;
+    let stamped = 0;
+    for (const resonator of resonators) {
+        const gauges = extracted[String(resonator.id)]?.gauges ?? [];
+        if (gauges.length === 0) continue;
+        resonator.gauges = gauges.map(({ channel, gains, spend, spendAll }) =>
+            ({ channel, gains: gains ?? {}, ...(spend && { spend }), ...(spendAll && { spendAll }) }));
+        stamped += gauges.length;
+    }
+    process.stderr.write(`  gauge defs: ${stamped} extracted gauges stamped\n`);
+}
+
 function stampTuneBreakTiming(resonator, entry) {
     if (!resonator?.tuneBreak || !(entry.stepDuration > 0)) return false;
     Object.assign(resonator.tuneBreak, {
@@ -832,45 +899,8 @@ async function main() {
     const strainResponders = applyTuneStrain(resonators);
     process.stderr.write(`  Tune Strain chain:     ${strainResponders} responders derived\n`);
 
-    // Forte-gauge overlay (Lever 2) — data/forte-data.json is the committed
-    // distillation of the BinData SpecialEnergy channels (tools/extract-forte.mjs).
-    // Stamp per-cast `forteGen` onto skill-map entries and expose per-resonator
-    // { channel, cap } as `forte`. Absent file → skipped (openers keep their
-    // non-Forte behavior; graceful, no regression).
-    const forte = {};
-    const fortePath = resolve(__dirname, '../data/forte-data.json');
-    if (existsSync(fortePath)) {
-        const forteData = JSON.parse(readFileSync(fortePath, 'utf8'));
-        let stamped = 0;
-        for (const [rid, entry] of Object.entries(forteData)) {
-            if (rid.startsWith('_')) continue;      // _doc / _specialEnergyCaps
-            forte[rid] = { channel: entry.channel, cap: entry.cap };
-            const map = autoSkillMap[rid];
-            if (!map) continue;
-            for (const [key, gen] of Object.entries(entry.gen ?? {})) {
-                if (map[key]) { map[key].forteGen = gen; stamped++; }
-            }
-        }
-        // The game's declared cap for EVERY SpecialEnergy channel a resonator
-        // owns (not just the one Forte bar its rotation runs on). This is the
-        // authoritative answer to "how many stacks can this gauge hold", so a
-        // curated gauge definition never has to trust a kit-text regex for it —
-        // rotation-rules.js resolves a def's cap from here by channel.
-        let capped = 0, boosted = 0;
-        for (const resonator of resonators) {
-            const perChannel = forteData._specialEnergyCaps?.[String(resonator.id)];
-            if (perChannel) { resonator.specialEnergyCaps = perChannel; capped++; }
-            // Tune Break Boost the resonator starts the fight with (attribute 142
-            // WeaknessMastery). Absent for everyone but the seven responders, so
-            // an absent field means zero — src/core/tune-break.js adds it to the
-            // kit grants, and Pact of Neonlight Leap's 5-piece scales off it.
-            const boostBase = forteData._tuneBreakBoostBase?.[String(resonator.id)];
-            if (boostBase) { resonator.tuneBreakBoostBase = boostBase; boosted++; }
-        }
-        process.stderr.write(`  forte overlay: ${Object.keys(forte).length} resonators, ${stamped} skills stamped, ${capped} gauge-cap sets, ${boosted} Tune Break Boost bases\n`);
-    } else {
-        process.stderr.write(`  forte overlay: data/forte-data.json absent — skipped\n`);
-    }
+    const forte = stampForteOverlay(resonators, autoSkillMap);
+    stampExtractedGauges(resonators);
 
     // Affliction (negative-status) LevelModifier curve, straight from the game's
     // own AbnormalDamageConfig table (tools/extract/extract_abnormal_damage.py).

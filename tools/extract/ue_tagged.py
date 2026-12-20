@@ -88,7 +88,7 @@ class TaggedReader:
         return self.pkg.fname(self.b, p)
 
     # ---- value decoders -------------------------------------------------
-    def read_value(self, p, ptype, size, struct_name, inner_type, depth):
+    def read_value(self, p, ptype, size, struct_name, inner_type, depth, key_type=None):
         b = self.b
         if ptype in SIMPLE_READERS:
             width, fn = SIMPLE_READERS[ptype]
@@ -112,7 +112,32 @@ class TaggedReader:
             return self.read_struct(p, struct_name, size, depth)
         if ptype == 'ArrayProperty':
             return self.read_array(p, inner_type, size, depth)
+        if ptype == 'MapProperty':
+            return self.read_map(p, key_type, inner_type, size, depth)
         return {'__raw': f'{ptype}[{size}B]'}
+
+    def read_map(self, p, key_type, value_type, size, depth):
+        """A map whose keys are tagged structs and whose values are simple scalars
+        (DT_SpecialEnergyBarInfo's GameplayTag -> int). Any other shape, or a walk
+        that does not end exactly on the declared size, stays raw."""
+        raw = {'__raw': f'MapProperty[{size}B]'}
+        if key_type != 'StructProperty' or value_type not in SIMPLE_READERS:
+            return raw
+        end = p + size
+        try:
+            removed, count = i32(self.b, p), i32(self.b, p + 4)
+            q = p + 8
+            if removed != 0 or count < 0:
+                return raw
+            width, read = SIMPLE_READERS[value_type]
+            entries = []
+            for _ in range(count):
+                key, q = self.read_properties(q, depth + 1, limit=end)
+                entries.append({'key': key, 'value': read(self.b, q)})
+                q += width
+            return entries if q == end else raw
+        except Exception:
+            return raw
 
     def read_struct(self, p, struct_name, size, depth):
         if struct_name in NATIVE_STRUCTS:
@@ -212,7 +237,7 @@ class TaggedReader:
             size = i32(b, p); p += 4
             _arr_idx = i32(b, p); p += 4
 
-            struct_name = inner_type = None
+            struct_name = inner_type = key_type = None
             bool_val = None
             if ptype == 'StructProperty':
                 struct_name, p = self.fname(p)
@@ -224,7 +249,7 @@ class TaggedReader:
             elif ptype in ('ArrayProperty', 'SetProperty'):
                 inner_type, p = self.fname(p)
             elif ptype == 'MapProperty':
-                _k, p = self.fname(p)
+                key_type, p = self.fname(p)
                 inner_type, p = self.fname(p)
 
             has_guid = b[p]; p += 1
@@ -238,7 +263,7 @@ class TaggedReader:
                 if size < 0 or vstart + size > len(b):
                     raise ValueError(f'bad size {size} for {name}')
                 out[strip_suffix(name)] = self.read_value(
-                    vstart, ptype, size, struct_name, inner_type, depth)
+                    vstart, ptype, size, struct_name, inner_type, depth, key_type)
             # ALWAYS reposition by the declared size -- keeps us aligned.
             p = vstart + size
         return out, p

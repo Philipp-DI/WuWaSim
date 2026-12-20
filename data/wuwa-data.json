@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-06T18:40:07.728Z",
+  "generatedAt": "2026-12-20T14:31:14.991Z",
   "source": "Arikatsu/WutheringWaves_Data@3.7 + nanoka.cc",
   "gameVersion": "3.7",
   "sourceRefPinned": true,
@@ -773,6 +773,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -1094,6 +1100,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -1472,6 +1484,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 40,
+            "liberation": 60
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -1859,6 +1880,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro_dmg": 4500
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -2235,6 +2264,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spendAll": [
+            "heavy_frostfall"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -2661,6 +2699,22 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 10
+          },
+          "spend": {
+            "basic_containment_tactics": 120,
+            "liberation": 120
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -3090,6 +3144,30 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "basic_present_3": 100,
+            "intro": 100
+          },
+          "spend": {
+            "liberation_blade_liberation": 300,
+            "liberation_inward_vision": 300
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "liberation_inward_vision": 50
+          },
+          "spend": {
+            "forte_basic_iai": 100,
+            "liberation_blade_liberation": 300,
+            "liberation_inward_vision": 300
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -3607,6 +3685,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "resonanceModes": [
         {
           "key": "glacio_chafe",
@@ -4002,6 +4086,24 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spendAll": [
+            "intro",
+            "skill_awakening_spring"
+          ]
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spendAll": [
+            "intro",
+            "skill_awakening_spring"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -4371,6 +4473,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 2,
+          "gains": {
+            "intro": 15
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -4778,6 +4888,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_cloudy_frenzy_damage": 100
+          },
+          "spendAll": [
+            "forte_heavy_cosmos_rupture_damage"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -5152,6 +5274,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_fury_fugue_damage": 100
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -5603,6 +5734,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -6032,6 +6169,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_returned_from_ashes": 99999
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -6592,6 +6738,17 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_dance_with_the_wolf": 10000,
+            "forte_heavy_dance_with_the_wolf_climax": 10000,
+            "liberation_foebreaker": 10000
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -7255,6 +7412,22 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "skill_ascent_of_malice": 1000
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {},
+          "spendAll": [
+            "skill_ascent_of_malice"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -7638,6 +7811,19 @@
         "5": 10000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "basic_1": 2000,
+            "basic_2": 4300,
+            "basic_3": 3700,
+            "basic_4": 10000,
+            "basic_dodge_counter": 2000,
+            "heavy": 2000
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -8430,6 +8616,28 @@
         "5": 60000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "forte_heavy_seraphic_duet_overture": 5000,
+            "liberation_heavenfall_edict_overdrive": 10000
+          },
+          "spend": {
+            "liberation_heavenfall_edict_finale": 20000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "liberation_heavenfall_edict_overdrive": 3000
+          },
+          "spend": {
+            "forte_heavy_seraphic_duet_overture": 10000,
+            "liberation_heavenfall_edict_finale": 20000
+          }
+        }
+      ],
       "resonanceModes": [
         {
           "key": "tune_rupture",
@@ -9087,6 +9295,27 @@
         "5": 10000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro_it_s_been_a_while": 25,
+            "intro_knock_knock": 25,
+            "skill_phantom_bubble_stagecraft_form": 25
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "intro_it_s_been_a_while": 1,
+            "intro_knock_knock": 1
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {}
+        }
+      ],
       "resonanceModes": [
         {
           "key": "fusion_burst",
@@ -9636,6 +9865,32 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "basic_devil_s_bane_3": 50,
+            "basic_devil_s_bane_4": 50,
+            "basic_drink_soul_3": 50,
+            "basic_drink_soul_4": 50,
+            "intro": 100,
+            "skill_afterlife_s_guide": 100,
+            "skill_netherworld_traverse": 100
+          },
+          "spend": {
+            "forte_heavy_soul_raid": 300,
+            "forte_heavy_stardome_meander": 300
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "forte_heavy_soul_raid": 2500,
+            "forte_heavy_stardome_meander": 2500
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -10019,6 +10274,22 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spendAll": [
+            "forte_heavy_mercy_damage"
+          ]
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spendAll": [
+            "forte_heavy_death_messenger_damage"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -10442,6 +10713,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 3000,
+            "skill_lightning_execution_damage": 1000
+          },
+          "spendAll": [
+            "forte_heavy_chameleon_cipher_damage"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -10759,6 +11042,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -11155,6 +11444,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -11572,6 +11867,24 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_decipher": 100
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "forte_heavy_decipher": 5,
+            "forte_heavy_law_of_reigns": 5,
+            "liberation_cogitation_model": 5
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -11978,6 +12291,34 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "heavy_thunderoar_backstep": 10000,
+            "heavy_thunderoar_uppercut": 10000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "forte_heavy_undying_sunlight_plunge": 10000
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {
+            "liberation_sublime_is_the_sun_everbright_protector": 100,
+            "liberation_sublime_is_the_sun_sunborne": 100,
+            "liberation_sword_of_eternal_oath": 100
+          },
+          "spend": {
+            "liberation_sublime_is_the_sun_everbright_protector": 10000
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -12898,6 +13239,30 @@
         "5": 10000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_bang_bang_bang_guts": 12000,
+            "forte_heavy_rat_tat_tat_huntress": 12000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "forte_heavy_bang_bang_bang_guts": 6000,
+            "forte_heavy_rat_tat_tat_huntress": 6000
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {},
+          "spend": {
+            "liberation_boom_fireworks": 12000
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -13301,6 +13666,16 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -13909,6 +14284,20 @@
         "4": 6000,
         "5": 4
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro_answering_form_dmg_in_resonance_mode_electro_flare": 6000,
+            "intro_answering_form_dmg_in_resonance_mode_unison": 6000,
+            "intro_answering_form_manifold_unison": 6000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "resonanceModes": [
         {
           "key": "electro_flare",
@@ -14519,6 +14908,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "liberation_umbral_canopy_miasma_lock": 200
+          },
+          "spend": {
+            "forte_basic_umbral_canopy_engraved_heart_dmg_hold": 800,
+            "forte_heavy_furled_canopy_sealed_delusion": 800
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -14931,6 +15332,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 1
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -15286,6 +15695,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -15783,6 +16198,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "skill": 270
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -16084,6 +16511,19 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "forte_heavy_minor_zhoutian_shock_damage": 25,
+            "skill_chi_parry_damage": 25
+          },
+          "spend": {
+            "basic_dodge_counter": 120,
+            "forte_heavy_yielding_pull_damage": 120
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -16449,6 +16889,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 20
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -16807,6 +17255,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 3,
+          "gains": {
+            "basic_4": 4000,
+            "intro": 2000
+          },
+          "spendAll": [
+            "forte_heavy_quadruple_downbeat"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -17261,6 +17721,19 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "liberation_blade_of_howling_squall": 1000
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -17684,6 +18157,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 40,
+            "liberation": 60
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -18202,6 +18684,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro_skill_damage": 400
+          },
+          "spend": {
+            "forte_heavy_thus_spoke_the_blade_to_sacrifice": 300,
+            "forte_heavy_thus_spoke_the_blade_to_teach": 300
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -18777,6 +19271,19 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "forte_heavy_forte_circuit_learn_my_true_name": 100
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -19393,6 +19900,24 @@
         "5": 25
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "skill_judgement": 3000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "intro": 3000
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -19745,6 +20270,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 50
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -20085,6 +20618,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 1,
+            "skill": 1
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -20513,6 +21055,24 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 100
+          },
+          "spend": {
+            "forte_heavy_energized_pounce": 1000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "forte_heavy_energized_rebound": 1000
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -20903,6 +21463,19 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_illation": 5
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -21502,6 +22075,16 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -22000,6 +22583,18 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "skill_standard_defense_protocol": 20
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -22509,6 +23104,32 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 20,
+            "liberation": 40
+          },
+          "spendAll": [
+            "forte_heavy_sawring_eradication"
+          ]
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "intro": 100,
+            "liberation": 100
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {},
+          "spendAll": [
+            "forte_heavy_sawring_eradication"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -22990,6 +23611,33 @@
         "5": 10000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_basic_visual_impact": 16000,
+            "heavy_kaleidoscopic_parade_mid_air_heavy_attack": 36000,
+            "skill_lynae_style_palettes": 36000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "intro_time_to_show_some_colors": 100
+          }
+        },
+        {
+          "channel": 3,
+          "gains": {
+            "forte_basic_visual_impact": 1
+          },
+          "spend": {
+            "forte_basic_iridescent_splash": 3,
+            "skill_lynae_style_palettes": 3
+          }
+        }
+      ],
       "resonanceModes": [
         {
           "key": "tune_rupture",
@@ -23680,6 +24328,16 @@
         "5": 10000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -24375,6 +25033,19 @@
         "5": 10000
       },
       "tuneBreakBoostBase": 10,
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "heavy_dual_threading": 10000
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -24747,6 +25418,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "intro": 3
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -25185,6 +25864,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spendAll": [
+            "forte_heavy_full_energy_chaoscleave_damage"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -25676,6 +26364,12 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -25991,6 +26685,15 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {},
+          "spend": {
+            "forte_heavy_devastation_damage": 2
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -26431,6 +27134,14 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "skill": 100
+          }
+        }
+      ],
       "roles": [
         {
           "id": 3,
@@ -26888,6 +27599,22 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "forte_heavy_perception_drain": 1,
+            "skill_graceful_step": 2
+          }
+        },
+        {
+          "channel": 2,
+          "gains": {},
+          "spend": {
+            "forte_heavy_perception_drain": 3
+          }
+        }
+      ],
       "roles": [
         {
           "id": 1,
@@ -27472,6 +28199,18 @@
         "4": 6000,
         "5": 124
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {}
+        },
+        {
+          "channel": 3,
+          "gains": {
+            "midair_mid_air_attack": 14
+          }
+        }
+      ],
       "roles": [
         {
           "id": 2,
@@ -27992,6 +28731,31 @@
         "4": 6000,
         "5": 10000
       },
+      "gauges": [
+        {
+          "channel": 1,
+          "gains": {
+            "forte_heavy_sword_stance_flow_azure": 10000,
+            "forte_heavy_sword_stance_flow_feather": 10000
+          },
+          "spendAll": [
+            "liberation_hush_of_a_thousand_voices"
+          ]
+        },
+        {
+          "channel": 2,
+          "gains": {
+            "forte_heavy_sword_stance_flow_azure": 300,
+            "forte_heavy_sword_stance_flow_feather": 300,
+            "intro_skybound_feather": 300,
+            "liberation_hush_of_a_thousand_voices": 300
+          },
+          "spendAll": [
+            "forte_heavy_azure_sword_stance",
+            "forte_heavy_feather_sword_stance_feather_fall"
+          ]
+        }
+      ],
       "roles": [
         {
           "id": 2,

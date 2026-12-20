@@ -159,6 +159,34 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         Object.values(capsFor(1509) ?? {}).includes(120));
 }
 
+// ── Extracted gauges (data/gauge-defs.json) under the curated overlay ───────
+{
+    const resonatorsWithGauges = dataset.resonators.filter(resonator => resonator.gauges?.length);
+    assert('the dataset carries extracted gauges for at least 55 of 60 resonators',
+        resonatorsWithGauges.length >= 55);
+    for (const resonator of resonatorsWithGauges) {
+        const channels = resourceDefsForResonator(resonator.id, dataset)
+            .filter(def => def.channel != null).map(def => def.channel);
+        assert(`${resonator.id}: every extracted channel resolves to exactly one gauge`,
+            resonator.gauges.every(gauge => channels.filter(channel => channel === gauge.channel).length === 1));
+    }
+
+    const denia = resourceDefsForResonator(1211, dataset);
+    assert('a curated gauge outranks the extracted one on its channel',
+        JSON.stringify(denia.map(def => def.name)) === JSON.stringify(['Dark Core', 'Void Particle', 'Conformal Charge']));
+
+    const jianxin = resourceDefsForResonator(1405, dataset);
+    assert('an uncurated gauge is named by its channel', jianxin.length === 1 && jianxin[0].name === 'SpecialEnergy1');
+    assert('and takes its cap and casts from the game',
+        jianxin[0]?.cap === 120 && jianxin[0]?.gains?.skill_chi_parry_damage === 25
+        && jianxin[0]?.spend?.forte_heavy_yielding_pull_damage === 120);
+    const levels = computeResourceTimeline(['skill_chi_parry_damage', 'forte_heavy_yielding_pull_damage', 'basic_1'], jianxin)
+        .get('specialenergy1');
+    assert('and walks like any other gauge', JSON.stringify(levels) === JSON.stringify([0, 25, 0]));
+
+    assert('offline, only the curated gauges resolve', resourceDefsForResonator(1405).length === 0);
+}
+
 // ── Changli's Enflamement, end to end on her real reference rotation ────────
 {
     const CHANGLI = 1205;

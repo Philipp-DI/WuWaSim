@@ -713,8 +713,9 @@ export function renderBuffWindows(sim) {
     </div>`;
 }
 
-// The gauges this resonator HAS a curated definition for (rotation-rules.js
-// RESOURCE_DEFS). An effect that scales on one of them is derivable, so the
+// The gauges this resonator HAS a definition for (rotation-rules.js
+// resourceDefsForResonator; extracted ones are named by channel, so only a
+// curated name can match a kit's). An effect that scales on one of them is derivable, so the
 // stepper must not also offer it a manual count; an effect naming a gauge with
 // no definition still gets a row.
 export function curatedResourceNames() {

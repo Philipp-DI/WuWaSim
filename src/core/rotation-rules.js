@@ -1272,6 +1272,8 @@ export function swapInEntryForResonator(resonatorId) {
 // extraction before trusting it; tests/gauge-income.test.mjs pins the ones the
 // game states.
 
+// The extractor (data/gauge-defs.json) gives every channel a gauge named
+// `SpecialEnergy{N}`; an entry here with that `channel` replaces it.
 export const RESOURCE_DEFS = Object.freeze({
     // Changli — "Changli can hold up to 4 stacks of Enflamement. Changli obtains
     // 1 stack of Enflamement for every Basic Attack: [True Sight - Conquest] on
@@ -1816,10 +1818,25 @@ export function resolveChainLockedRotation(rotation, resonatorId, chainLevel = 0
     return substitutions.length ? { rotation: resolved, substitutions } : { rotation, substitutions };
 }
 
+/**
+ * Every gauge of a resonator: the curated RESOURCE_DEFS entries, then each
+ * extracted channel (`resonator.gauges`, data/gauge-defs.json) no curated entry
+ * claims. An extracted gauge is named by its channel, so no effect binds to it
+ * by a kit name until a curated entry claims that channel.
+ */
 export function resourceDefsForResonator(resonatorId, dataset = null, chainLevel = 0) {
+    const resonator = dataset?.resonators?.find(entry => entry.id === Number(resonatorId)) ?? null;
+    const curated = curatedResourceDefs(resonatorId, resonator?.specialEnergyCaps ?? null, chainLevel);
+    const claimed = new Set(curated.map(def => def.channel));
+    const extracted = (resonator?.gauges ?? [])
+        .filter(gauge => !claimed.has(gauge.channel) && resonator.specialEnergyCaps?.[gauge.channel] != null)
+        .map(gauge => ({ ...gauge, name: `SpecialEnergy${gauge.channel}`, cap: resonator.specialEnergyCaps[gauge.channel] }));
+    return extracted.length ? [...curated, ...extracted] : curated;
+}
+
+function curatedResourceDefs(resonatorId, caps, chainLevel) {
     const defs = RESOURCE_DEFS[Number(resonatorId)] ?? [];
     if (defs.length === 0) return defs;
-    const caps = dataset?.resonators?.find(entry => entry.id === Number(resonatorId))?.specialEnergyCaps ?? null;
     return defs.map(def => {
         const chained = chainOverrideFor(def.chainOverrides, chainLevel);
         const rawGameCap = def.channel != null ? caps?.[def.channel] ?? null : null;
