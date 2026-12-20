@@ -129,8 +129,8 @@ Ordered by how often each is actually wrong. For each: PASS / FAIL / N-A + evide
 
 ## 4. Extraction toolbox (the game's own tables)
 
-Export root: `exportRoot` in the gitignored `update-game-version/local.json` (FModel export holding
-`Content/`). Tools in `tools/extract/`.
+Export root: `exportRoot` in the gitignored `update-game-version/local.json` (the export holding
+`Content/`, written by `tools/export-game.mjs`). Tools in `tools/extract/`.
 
 ### ConfigDB — ~500 SQLite tables, read with the client's own accessors
 

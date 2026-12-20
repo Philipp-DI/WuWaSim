@@ -27,8 +27,7 @@ name. The orchestrator never commits or pushes.
 Copy `local.example.json` to `local.json` (gitignored) and fill in:
 
 - `installPath`: the game's install root, the folder holding `Client/`.
-- `exportRoot`: the FModel export's `Client` folder, the one holding `Content/Aki/`.
-- `slimRoot` (required by `tools/plan-export.mjs`): the slim game root it links; `patchRoot` is optional and defaults to `slimRoot` + `Patch`.
+- `exportRoot`: the export root, the folder holding `Content/Aki/` (`tools/export-game.mjs` writes there).
 
 Steps marked "runs on local" probe the nanoka CDN first and refuse when it is
 unreachable: it blocks datacenter IPs, so those steps need the maintainer's
@@ -111,29 +110,15 @@ USER, maintainer's machine. Needed for the id-keyed artifacts (`external-buffs`,
 `gauge-income`, `status-appliers`, `buff-facts`, `skill-join`,
 `actionable-times`).
 
-1. If FModel cannot mount the paks: update the AES key and the mappings.
-2. Load the REAL install in FModel once after a patch, then close it: the
-   planner reads FModel's newest log for the pak mount points.
-3. With FModel CLOSED: `node tools/plan-export.mjs --profile` and
-   `node tools/plan-export.mjs --profile --patch-only` (FModel keys AES keys
-   and UE version to the exact game-directory path, and rewrites its settings
-   on exit).
-4. `node tools/plan-export.mjs --link` and `--link --patch-only`; run the
-   printed commands (Developer Mode or an elevated PowerShell). Each first
-   removes its previous link set (a patch leaves the old `_P` links dangling,
-   and FModel's scan stops at the first one: "Mounted: 1/1"). The FULL root
-   gets the base paks and their `_P` patches; the PATCH root only the `_P`.
-5. Print the selection once:
-   `node tools/check-export.mjs --regex --dir <BodyType>/<Dir> ...`, one
-   `--dir` per new or changed resonator. FModel names them by the game's own
-   internal names (3.7: `FemaleXL/Xinyuehu`, `FemaleXL/XinyuehuShen`,
-   `FemaleS/Suoming`).
-6. **Pass 1, full root:** load it in FModel (`Mounted: 8/8`), open Search,
-   switch Regex on, paste the line, Enter, click a result, Ctrl+A, right-click >
-   Export > Raw Data.
-7. **Pass 2, patch root:** the same, on the patch root. It holds the hotfix
-   paks alone, so it lists only what the hotfix re-ships, and its copies
-   overwrite the base copies from pass 1. Never pick between duplicates by hand.
+1. `node tools/export-game.mjs [--dir <BodyType>/<Dir> ...] [--for <id>]`, one
+   `--dir` per new or changed resonator (the game's internal names; 3.7:
+   `FemaleXL/Xinyuehu`, `FemaleXL/XinyuehuShen`, `FemaleS/Suoming`). It mounts
+   the install's base paks and newest hotfix lane headlessly, writes the
+   manifest's files to `exportRoot` (each `_P` copy wins), and runs
+   `check-export.mjs`. `--all` exports every file instead.
+2. A pak printed NOT MOUNTED means the AES keys are stale: refresh them in
+   FModel (its `AppSettings.json` is where the exporter reads them) or pass
+   `--keys <json>`.
 
 The next step, not this confirmation, decides whether the export is complete.
 

@@ -33,7 +33,7 @@ const ROOT_MAX_LINES = 100;
 const ROOT_MAX_BYTES = 8000;
 // Local-only paths (see .gitignore): a glob must match a COMMITTED file, so a
 // match that only exists on one machine must not count.
-const SKIP_DIRS = new Set(['.git', 'node_modules', '.venv', '.p3', '.assets_raw',
+const SKIP_DIRS = new Set(['.git', 'node_modules', '.venv', '.p3', '.assets_raw', '.exported_game_files',
     'templates', 'docs-local', '__pycache__']);
 const SKIP_PATHS = new Set(['.claude/worktrees']);
 

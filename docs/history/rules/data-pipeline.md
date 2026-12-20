@@ -1,5 +1,59 @@
 # History — .claude/rules/data-pipeline.md
 
+## Game-file export
+
+### 2026-12-20 — the headless exporter replaced the FModel slim-root flow
+
+`tools/export-game.mjs` (CUE4Parse, headless) mounts the real install, so the
+slim roots, `tools/plan-export.mjs` and the two-pass FModel export were removed.
+The two paragraphs before, verbatim:
+
+**Headless export (default).** `node tools/export-game.mjs` replaces the FModel
+GUI: `tools/ue-export` (C#, CUE4Parse, the reader FModel is built on) mounts the
+install's `Content/Paks` plus the newest hotfix lane, writes exactly what the
+manifest selects (`selectionRegex`, the same pattern FModel's Search box gets)
+to `exportRoot`, and runs `check-export.mjs`. A path both a base pak and its
+`_P` pak ship is written once, from the `_P` copy (CUE4Parse mounts `_P` with a
+higher read order), so there is no second pass and no slim root. Measured
+2026-12-20 on 3.8.17: 74/74 paks mounted, 235 files / 25.9 MB in 7 s, peak
+816 MB (851 MB with one resonator's assets), BuildInfo 3.8.17 = install hotfix. Keys are read from FModel's
+`AppSettings.json` at run time (`--keys` for another file) and never written.
+
+**Targeted FModel export (fallback).** Three steps, none of which need the whole client:
+`node tools/plan-export.mjs --link` reads FModel's own log for each pak's MOUNT
+POINT and resolves the smallest set that can hold what we need — **8 paks of
+101, 3.35 GB of 89.5 GB**: 4 base plus their 4 hotfix patches — emitting
+symlinks for a slim game root (FModel resolves `<GameDirectory>/Client/Content/
+Paks`, so the tree must mirror that shape, and each pak's `.sig` travels with
+it). It then lists the folders to export. **THE BASE PAKS ARE NOT THE LIVE
+GAME.** `Content/Paks` holds the client as INSTALLED (`BuildInfo.txt` said
+3.6.0); every hotfix since arrives as `_P` patch paks under
+`Client/Saved/Resources/<version>/Resource/<hotfix>/` (46 paks, 9 GB, at 3.6.15)
+which the client mounts OVER the base. That is why a full-root FModel load reads
+248 paks when `Content/Paks` holds 55. ~~"The log is history, the disk is now":
+a `_P` pak the log names but `Content/Paks` lacks was dropped as stale.~~ It was
+never stale — it was in the other directory — and the export built without it
+was launch day's data. The planner now resolves each chosen base pak's `_P`
+sibling in the NEWEST hotfix lane and sources from the REAL install (not
+FModel's current Game Directory, which is the slim root itself once in use).
+Re-run after every hotfix, not just every patch. Symlinks need Developer Mode OR elevation;
+the emitted commands leave errors VISIBLE (`| Out-Null` is what hid the failure
+the first time). Re-run after every patch. **FModel keys the AES keys AND the UE
+version to the exact GameDirectory path**, so pointing it at the slim root makes
+a fresh default profile — one key, stock UE 4.26 — and saving that setting reset
+the ORIGINAL profile too (`Mounted: 26/248`, 468 `ArgumentOutOfRangeException`
+in `MountTo`: Kuro's pak format parsed as stock 4.26). That looked exactly like
+expired keys and was not — the same morning's first load read `AES: 39/39`.
+`node tools/plan-export.mjs --profile` (FModel CLOSED, it rewrites the file on
+exit) clones the game's profile onto the slim root and restores `UeVersion`
+68812811 (`0x041A0000` GAME_UE4_26 + 11 = the Wuthering Waves entry) on both. The paks are AES-encrypted (main key plus ~450
+per-chunk dynamic keys) and Oodle-compressed, so reading them directly would mean
+reimplementing CUE4Parse — the mount point is the cheap lever instead. Content is
+chunked BY FOLDER, so the MOST SPECIFIC mount covering a path is the chunk that
+holds it; a plain prefix test is useless because the bulk chunks mount at
+`Client/Content/` and match everything (it selects 69 of 81 GB). That is a
+heuristic about Kuro's chunking, which is why the flow ends at the verifier.
+
 ## The upstream version is PINNED
 
 ### 2026-10-19 — 3.7 adopted

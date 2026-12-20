@@ -13,8 +13,12 @@
 
 **[Verification Method]**
 - Real run against the 3.8.17 install into a scratch dir: 74/74 paks, 235 files / 25.9 MB, 7 s, peak 816 MB; with `--for 1102` (Sanhua) 1119 files / 64.9 MB, 4 s, 851 MB.
-- `check-export.mjs`: 0 missing / empty / stale; BuildInfo `PatchVersion=3.8.17` matches the install's hotfix folder `3.8.17` `node tools/export-game.mjs --out <scratch>` end to end: "Export is sufficient", build 3.8.17 = 3.8.17.
+- `check-export.mjs`: 0 missing / empty / stale; BuildInfo `PatchVersion=3.8.17` matches the install's hotfix folder `3.8.17`; `node tools/export-game.mjs --out <scratch>` end to end: "Export is sufficient", build 3.8.17 = 3.8.17.
 - All 8 `db_*.db`: SQLite `integrity_check` ok, rows present. `extract_gauge_defs.py` parses the exported `DT_SpecialEnergyBarInfo` (60 resonators, 93 gauges vs 92 on the 3.7.15 FModel export). A JS diff against the 3.7.15 export shows a version change (`GetComponent(45)`→`46`), not corruption.
+
+**Part 2: full export, legacy removal**
+- `node tools/export-game.mjs --all` into `.exported_game_files/` (gitignored; now `exportRoot`): 1,333,347 files, 58.4 GB, 0 failures, 90 min, peak 6.5 GB (two 1.4 GB shader archives read whole); build 3.8.17 = install.
+- Removed the WuWaSlim flow: `tools/plan-export.mjs`, `slimRoot`/`patchRoot`, the FModel fallback steps (rule and skill text moved verbatim to `docs/history/rules/`), README export steps, manifest `_doc`; spec lines struck through.
 
 **[Residual Risks]**
 - Not yet compared byte for byte with an FModel export of the SAME build (the only FModel export on disk is 3.7.15).
@@ -22,4 +26,4 @@
 - Keys still come from FModel's settings file: a new hotfix needing a new key shows up as NOT MOUNTED until the keys are refreshed.
 - No automated test covers the C# exporter (needs the install).
 
-**[Updated Docs]** `.claude/rules/data-pipeline.md`, `.claude/skills/update-game-version/SKILL.md`.
+**[Updated Docs]** `.claude/rules/data-pipeline.md`, `.claude/skills/update-game-version/SKILL.md`, `.claude/skills/resonator-audit/references/wuwa.md`, `update-game-version/README.md`, `docs/specs/VERSION-UPDATE-SPEC.md`, `docs/history/rules/`.

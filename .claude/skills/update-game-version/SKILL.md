@@ -46,33 +46,21 @@ later one, by design.
 
 ## The export
 
-Run it yourself, no FModel window needed:
+Run it yourself (it is headless, so it can run in the background):
 `node tools/export-game.mjs [--dir <BodyType>/<Dir> …] [--for <id>]`, one
 `--dir` per new or changed resonator. It mounts the install's base paks plus
 the newest hotfix lane headlessly (`tools/ue-export`, CUE4Parse; .NET 10+ SDK),
 lets each `_P` pak win, writes the manifest's files to `exportRoot`, and ends
 with `check-export.mjs`. AES keys come from FModel's `AppSettings.json`, or
-`--keys <json>`; a pak reported NOT MOUNTED means the keys are stale.
-
-Fallback, the FModel GUI (print with the real names filled in):
-
-1. Load the REAL install in FModel once, then close it: the planner reads
-   FModel's newest log.
-2. `node tools/plan-export.mjs --profile`, then `--profile --patch-only`
-   (FModel closed).
-3. `node tools/plan-export.mjs --link`, then `--link --patch-only`; paste the
-   printed commands into PowerShell (Developer Mode or elevated).
-4. `node tools/check-export.mjs --regex --dir <BodyType>/<Dir> …`, one `--dir`
-   per new or changed resonator.
-5. Pass 1 on the full slim root, then pass 2 on the patch root: Search, Regex
-   on, paste, Enter, click a result, Ctrl+A, right-click > Export > Raw Data.
-   Never pick between duplicates by hand; pass 2 overwrites them.
+`--keys <json>`; a pak reported NOT MOUNTED means the keys are stale. `--all` exports every
+file instead (58 GB, ~90 min at 3.8.17). History:
+`docs/history/rules/update-game-version-SKILL.md`.
 
 A new resonator's asset folder carries the game's INTERNAL name, not the
 English one. The nanoka portrait name hints at it (`T_IconRole_Pile_<Name>_UI`),
 the folder may be longer (3.7: Hsin is `FemaleXL/Xinyuehu` and
 `FemaleXL/XinyuehuShen`; Suoming is `FemaleS/Suoming`), and the maintainer
-confirms it in FModel. Say "hypothesis" until the animation names match the kit.
+confirms it in the export (`Content/Aki/Character/Role/`). Say "hypothesis" until the animation names match the kit.
 
 ## Traps this procedure has already hit
 
@@ -80,8 +68,7 @@ confirms it in FModel. Say "hypothesis" until the animation names match the kit.
   Check both halves.
 - A nanoka fetch keyed on `manifest.latest` reads ahead of `live`.
 - Base paks are launch day; hotfixes are `_P` paks under
-  `Client/Saved/Resources/<ver>/Resource/<hotfix>/`. A patch leaves the old
-  `_P` links dangling, and FModel then mounts only 1 pak.
+  `Client/Saved/Resources/<ver>/Resource/<hotfix>/`; the export must mount both.
 - A file left over from an earlier export passes an existence check; the
   STALE check exists because of `db_AbnormalDamage.db` at 3.7.
 - The asset scanners take `<exportRoot>/Content/Aki/Character/Role`, never the
@@ -98,5 +85,5 @@ confirms it in FModel. Say "hypothesis" until the animation names match the kit.
 ## Never
 
 Commit or push unasked; set the review decision; answer the in-game checks;
-pick FModel duplicates by hand; edit the hooks to get past them; or write a
+edit the hooks to get past them; or write a
 path, key or account name into a committed file.

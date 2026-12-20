@@ -54,7 +54,7 @@ update-game-version/
   diff-report.mjs          staging vs committed, both halves        (new)
   install.mjs              staging → data/, bumps data/game-version.json (new, Phase 1)
   sources.mjs              shared paths, table lists, version helpers (new, Phase 1)
-  plan-export.mjs          moved from tools/
+  ~~plan-export.mjs          moved from tools/~~ (deleted 2026-12-20: tools/export-game.mjs)
   check-export.mjs         moved from tools/
   local.json               gitignored
   staging/<version>/       gitignored
@@ -84,7 +84,7 @@ update-game-version/
 | 4 | `diff` | AUTO | any | Per table: added/removed/changed ids, new fields. Per nanoka file: text and param changes. Effect-slot key sets per resonator, before vs after (CLAUDE.md, "Effect-slot keys are FROZEN…"). Shells: a resonator in one half only | Never; writes `reports/<v>/diff.md` |
 | 5 | `review` | GATE | maintainer, with Claude Code | Semantic kit-text changes, changed effect-slot keys and shells are each answered | No `reports/<v>/review.md` with `decision: install` exists yet |
 | 6 | `install` | AUTO | any | `staging/` → `data/extracted-nanoka/`, `data/bindata/`; bumps `PINNED_REF` and the nanoka version in ONE place | — |
-| 7 | `export` | USER | maintainer's machine | Update AES key and mappings if rotated. `plan-export.mjs --profile` (FModel closed), then `--link` (Developer Mode or elevation); in FModel, load the slim root and export the listed folders | Always: waits for the user |
+| 7 | `export` | USER | maintainer's machine | ~~Update AES key and mappings if rotated. `plan-export.mjs --profile` (FModel closed), then `--link` (Developer Mode or elevation); in FModel, load the slim root and export the listed folders~~ `node tools/export-game.mjs` (headless, 2026-12-20); refresh AES keys if a pak is NOT MOUNTED | Always: waits for the user |
 | 8 | `check-export` | AUTO | maintainer's machine | `check-export.mjs <root>` against `export-manifest.json`, file sizes included | Any missing or zero-byte file |
 | 9 | `extract` | AUTO | maintainer's machine | `tools/extract/*` in declared input→output order; the timing chain `extract_timings.py` → `scan_bullet_timings.py` → `map-timings.mjs`; `build-skill-join.mjs` | An extractor fails or writes a SMALLER output without explanation |
 | 10 | `compile` | AUTO | any | `preprocess` → `extract-forte` → `preprocess` (the `hit-map.json` cycle) → `optimize` | LOCK A/B movement not yet attributed (`generated-data-locks.md`) |
@@ -173,8 +173,8 @@ runs steps 7–12 only.
    Measured deviations: `BuildInfo.txt` ships inside the paks, so `status` reads
    it from the EXPORT root and reads the install's version from its newest
    `Saved/Resources/<version>/Resource/<hotfix>/` lane; the one place for both
-   versions is the new `data/game-version.json`; `plan-export.mjs` and
-   `check-export.mjs` stay in `tools/` until Phase 2.
+   versions is the new `data/game-version.json`; ~~`plan-export.mjs` and~~
+   `check-export.mjs` stay~~s~~ in `tools/` until Phase 2 (`plan-export.mjs` deleted 2026-12-20).
 2. **Export and extract (steps 7–9).** First run: bring the id-keyed artifacts
    (`external-buffs`, `gauge-income`, `status-appliers`, `buff-facts`,
    `skill-join`, `actionable-times`) to 3.7.
@@ -207,11 +207,13 @@ runs steps 7–12 only.
      in-game checks itself, and never installs without a recorded
      `decision: install`.
    - **Privacy.** No paths or keys in the skill; those live in `local.json`.
-   - **The export is two passes, never a hand-picked duplicate** (2026-10-19,
+   - ~~**The export is two passes, never a hand-picked duplicate** (2026-10-19,
      3.7). FModel lists a file the hotfix re-ships twice (base and `_P` pak), and
      both export to one path. So: one selection regex
      (`check-export.mjs --regex`), exported first from the full slim root,
-     then from the patch-only root (`plan-export.mjs --patch-only`). The
+     then from the patch-only root (`plan-export.mjs --patch-only`).~~ Since
+     2026-12-20 `tools/export-game.mjs` writes each path once, from the `_P`
+     copy. The
      `check-export` gate fails on a missing, zero-byte or stale file, and on a
      `BuildInfo` that is not the install's newest hotfix.
 

@@ -14,7 +14,7 @@ const ID_LENGTH_OPTIONS = {
 };
 
 export default [
-    { ignores: ['.venv/', 'assets/', 'data/', 'docs-local/', 'templates/'] },
+    { ignores: ['.venv/', '.exported_game_files/', 'assets/', 'data/', 'docs-local/', 'templates/'] },
     js.configs.recommended,
     {
         files: ['**/*.js', '**/*.mjs'],

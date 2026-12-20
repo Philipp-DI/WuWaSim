@@ -12,7 +12,9 @@
  *
  * Usage:
  *   node tools/export-game.mjs [--dir <BodyType>/<Dir> ...] [--for <resonatorId>]
- *                              [--out <export root>] [--keys <json>]
+ *                              [--all] [--out <export root>] [--keys <json>]
+ *
+ *   --all   every file in the mounted paks, not just the manifest's selection
  *
  *   --out   defaults to exportRoot in update-game-version/local.json
  *   --keys  defaults to FModel's AppSettings.json (its stored AES keys), or a
@@ -61,7 +63,7 @@ if (dirs.length) console.log(`assets:  ${dirs.join(', ')}`);
 const exporter = spawnSync('dotnet', [
     'run', '--project', join(here, 'ue-export'), '-c', 'Release', '--',
     '--paks', baseDir, ...(hotfixDir ? ['--paks', hotfixDir] : []),
-    '--keys', keysPath, '--regex', selectionRegex(manifest, dirs), '--out', outRoot,
+    '--keys', keysPath, '--regex', argv.includes('--all') ? '.' : selectionRegex(manifest, dirs), '--out', outRoot,
 ], { stdio: 'inherit' });
 if (exporter.error) fail(`could not start dotnet (${exporter.error.message}); install the .NET 10 SDK`);
 if (exporter.status !== 0) process.exit(exporter.status ?? 1);
