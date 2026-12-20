@@ -410,10 +410,14 @@ Why this order:
   `.claude/rules/invariants-team-gear.md`).
 - **Depends on:** [Step 0: Youhu's Outro applied as All DMG](#step-0-youhus-outro-applied-as-all-dmg), [Step 12: Per-hit resolver, every hit at step start](#step-12-per-hit-resolver-every-hit-at-step-start), [Step 15: Outro buff extractor](#step-15-outro-buff-extractor).
 - **Closes:** nothing.
-- **Proof:** number change. Intro/Outro segments rise 4–100 %; team DPS
-  median +0.35 %, max +1.85 % (measured with real gear). The Aemeath
-  benchmark gap is re-measured after.
+- **Proof:** number change. ~~Intro/Outro segments rise 4–100 %; team DPS
+  median +0.35 %, max +1.85 % (measured with real gear).~~ Measured after
+  step 14 (348 meta teams, same builds): Intro +1.8 % to +106 %, Outro +2.0 %
+  to +49.8 %; team DPS median +0.24 %, max +1.72 %; no team falls, rotation
+  and off-field segments unmoved. Accepted by the maintainer, 2026-12-20. The
+  Aemeath benchmark gap went 1.268x → 1.261x (team DPS gap 1.307x → 1.301x).
 - **Decided in:** [Verify: do the four team segment kinds get different team inputs?](https://github.com/Philipp-DI/WuWaSim/issues/44), [Decide the segment seam: read-only context, or continuation in and out](https://github.com/Philipp-DI/WuWaSim/issues/50), [Reconcile: how much do missing team buffs cost intro/outro damage, and does the game apply them?](https://github.com/Philipp-DI/WuWaSim/issues/60), [Decide the per-hit modifier resolver](https://github.com/Philipp-DI/WuWaSim/issues/66).
+- **Status:** done 2026-12-20 ([history](../history/2026-12-20-step-16-intro-outro-team-buffs.md)).
 
 ### Step 17: Shared gauge walk
 

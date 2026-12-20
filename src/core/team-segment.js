@@ -10,11 +10,9 @@
 //     passed in and returned updated.
 //
 // Which inputs and which carry a kind reads is stated in the two tables below.
-// They reproduce today's behaviour, gaps included, on purpose: Intro and Outro
-// miss the team buffs, which roadmap step 16 closes as its own number change.
-// Step 9 (#107) gave both the team's Tune Strain; step 10 (#108) the team's DEF
-// target, which team-sim builds per member (`memberTargetAt`) and passes as
-// `target`.
+// Intro and Outro read the team's Tune Strain (step 9, #107), DEF target
+// (step 10, #108; team-sim's `memberTargetAt`) and team buffs (step 16, #114;
+// `memberTeamBuffsAt`), scoped per hit like any other hit's.
 import { simulateRotation } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
 
@@ -41,10 +39,10 @@ export const SEGMENT_REASON = Object.freeze({
 
 /** The team-context fields each segment kind passes to `simulateRotation`. */
 export const TEAM_INPUTS_READ = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'externalBuffWindows', 'tuneStrainAmplify'],
+    [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.OFF_FIELD]: ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
-    [SEGMENT_KIND.OUTRO]: ['target', 'externalBuffWindows', 'tuneStrainAmplify'],
+    [SEGMENT_KIND.OUTRO]: ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
 });
 
 /** The carry fields each kind reads in, and writes back when it produced a result. */

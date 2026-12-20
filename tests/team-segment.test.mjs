@@ -5,11 +5,10 @@
  *   node tests/team-segment.test.mjs
  *
  * Pins three things:
- *   1. What each segment kind reads. The tables reproduce today's gaps on
- *      purpose (Intro and Outro get no team buffs); step 16 changes those rows
- *      as a recorded number change and must update this test when it does.
- *      Step 9 (#107) gave both Tune Strain; step 10 (#108) changed the value
- *      team-sim passes as `target`, not a row (tests/thread-of-bane.test.mjs).
+ *   1. What each segment kind reads. Step 9 (#107) gave Intro and Outro Tune
+ *      Strain; step 10 (#108) changed the value team-sim passes as `target`,
+ *      not a row (tests/thread-of-bane.test.mjs); step 16 (#114) gave both the
+ *      team buffs, scoped per hit like any other hit's.
  *   2. A segment that produces nothing says why, and leaves the carry alone.
  *   3. The carry: read on the segment clock, returned on the team clock.
  * And the status-damage split: inside a team context a segment prices no
@@ -36,14 +35,14 @@ const buildOf = (resonatorId) =>
 const context = (overrides = {}) => ({ dataset, timingMode: 'toa', startTime: 0, target: DEFAULT_TARGET, ...overrides });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
-// ── 1. What each kind reads (today's gaps, pinned) ───────────────────────────
+// ── 1. What each kind reads ──────────────────────────────────────────────────
 {
     assert('the rotation reads every team input', same(TEAM_INPUTS_READ.rotation,
         ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('the Intro reads Tune Strain, misses statuses and team buffs (step 16)',
-        same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('the Outro reads Tune Strain, misses those and the outro amplify too (step 16)',
-        same(TEAM_INPUTS_READ.outro, ['target', 'externalBuffWindows', 'tuneStrainAmplify']));
+    assert('the Intro reads team buffs, not enemy statuses',
+        same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
+    assert('the Outro reads team buffs, not enemy statuses or the incoming amplify',
+        same(TEAM_INPUTS_READ.outro, ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('off-field reads all but the incoming amplify',
         same(TEAM_INPUTS_READ.offField, ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('carry: rotation reads and writes all three', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks'])
@@ -74,6 +73,20 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         context({ tuneStrainAmplify: 0.5 }), emptyCarry());
     assert("the team's Tune Strain reaches the Intro",
         introWithTuneStrain.result?.totals.skillDamage > introPlain.result?.totals.skillDamage);
+
+    // Team buffs reach Intro and Outro hits by the same rules as any hit
+    // (.claude/rules/invariants-team-gear.md): an unscoped bonus applies, one
+    // scoped to another skill type does not, one naming the segment's own does.
+    const damageWith = (kind, teamBuffs) =>
+        runSegment(kind, { build: carlotta }, context({ teamBuffs }), emptyCarry()).result?.totals.skillDamage;
+    for (const [kind, plainDamage] of [['intro', introPlain.result?.totals.skillDamage], ['outro', plain.result?.totals.skillDamage]]) {
+        assert(`${kind}: an All-DMG team buff applies`, damageWith(kind, { dmgAll: 0.5 }) > plainDamage);
+        assert(`${kind}: a team ATK buff applies`, damageWith(kind, { atkRatio: 0.2 }) > plainDamage);
+        assert(`${kind}: a Liberation-scoped team buff does not`,
+            damageWith(kind, { dmgBySkillType: { liberation: 5 } }) === plainDamage);
+        assert(`${kind}: a team buff naming the ${kind} applies`,
+            damageWith(kind, { dmgBySkillType: { [kind]: 0.5 } }) > plainDamage);
+    }
 }
 
 // ── 2. Reason codes ──────────────────────────────────────────────────────────

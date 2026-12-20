@@ -771,6 +771,7 @@ function runIntroSegment(sim, turn) {
     const { result: introResult, carry, reason } = runSegment(SEGMENT_KIND.INTRO, { build }, {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
         target: memberTargetAt(sim, memberIndex, sim.cursor), amplifyContext: turn.amplifyContext,
+        teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
@@ -840,33 +841,7 @@ function runRotationSegment(sim, turn) {
     const enemyTl = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises);
     const present = enemyTl.presentStatusesAt(sim.cursor);
     const enemyStatuses = new Set([...present, ...sim.memberInflicts[memberIndex]]);
-    // Team-wide auras (L3) + the PREVIOUS member's incoming-resonator
-    // transfer (e.g. a Wishes wielder's Snowfall Outro → +25% Glacio DMG to
-    // whoever swaps in — gated on the prev member's own inflict).
-    // Pact of Neonlight Leap's second half scales off the Tune Break Boost of
-    // the resonator swapping IN — which is THIS member, not the one handing the
-    // buff over (the game reads the buff HOLDER's attribute set, policy[2] = 0).
-    // `sim.tuneStrain.perMember` already holds each member's total for the whole
-    // team, so this reads it rather than recomputing a second, divergable one.
-    const incomingSources = {
-        [DERIVED_SOURCE.TUNE_BREAK_BOOST]:
-            sim.tuneStrain?.perMember?.get(build.resonatorId)?.points ?? 0,
-    };
-    const prevIncoming = (turn.handoffFired && turn.prevReso)
-        ? incomingResonatorContribution(turn.prevBuild, sim.dataset, turn.prevReso, incomingSources) : null;
-    // Distinct-applicator tier (Snow Rust-style): how many distinct teammates
-    // have, by this point, inflicted a qualifying status — counting earlier
-    // members from the shared timeline PLUS this member itself if its own kit
-    // inflicts one (same "assume this member's own inflicts apply for its
-    // whole window" approximation as the enemyStatuses union above).
-    const countDistinct = (statuses) => {
-        const set = distinctApplicators(sim.statusApplications, statuses, sim.cursor);
-        if (statuses.some(status => sim.memberInflicts[memberIndex].has(status))) set.add(build.resonatorId);
-        return set;
-    };
-    const ownTier = distinctApplicatorTierContribution(
-        build.resonatorId, build.resonanceMode ?? null, countDistinct, build.chain ?? 0);
-    const teamBuffs = mergeTeamBundles([sim.externalTeamBuffs(memberIndex), prevIncoming, ownTier]);
+    const { teamBuffs, prevIncoming } = memberTeamBuffsAt(sim, turn, sim.cursor);
 
     const memberTarget = memberTargetAt(sim, memberIndex, sim.cursor, enemyTl);
 
@@ -964,6 +939,45 @@ function runRotationSegment(sim, turn) {
         if (trigger) sim.firedTriggers[memberIndex].add(trigger);
     }
     return { rotTime, memberTarget };
+}
+
+/**
+ * The team buffs a member's segment starting at `time` reads: the teammates'
+ * flat team-wide bundles, the previous member's incoming-resonator transfer and
+ * this member's distinct-applicator tier. Intro, rotation and Outro all read it
+ * (roadmap step 16, #114); the per-hit scope match decides which hits it pays.
+ */
+function memberTeamBuffsAt(sim, turn, time) {
+    const { build, memberIndex } = turn;
+    // Team-wide auras (L3) + the PREVIOUS member's incoming-resonator
+    // transfer (e.g. a Wishes wielder's Snowfall Outro → +25% Glacio DMG to
+    // whoever swaps in — gated on the prev member's own inflict).
+    // Pact of Neonlight Leap's second half scales off the Tune Break Boost of
+    // the resonator swapping IN — which is THIS member, not the one handing the
+    // buff over (the game reads the buff HOLDER's attribute set, policy[2] = 0).
+    // `sim.tuneStrain.perMember` already holds each member's total for the whole
+    // team, so this reads it rather than recomputing a second, divergable one.
+    const incomingSources = {
+        [DERIVED_SOURCE.TUNE_BREAK_BOOST]:
+            sim.tuneStrain?.perMember?.get(build.resonatorId)?.points ?? 0,
+    };
+    const prevIncoming = (turn.handoffFired && turn.prevReso)
+        ? incomingResonatorContribution(turn.prevBuild, sim.dataset, turn.prevReso, incomingSources) : null;
+    // Distinct-applicator tier (Snow Rust-style): how many distinct teammates
+    // have, by this point, inflicted a qualifying status — counting earlier
+    // members from the shared timeline PLUS this member itself if its own kit
+    // inflicts one (same "assume this member's own inflicts apply for its
+    // whole window" approximation as runRotationSegment's enemyStatuses).
+    const countDistinct = (statuses) => {
+        const set = distinctApplicators(sim.statusApplications, statuses, time);
+        if (statuses.some(status => sim.memberInflicts[memberIndex].has(status))) set.add(build.resonatorId);
+        return set;
+    };
+    const ownTier = distinctApplicatorTierContribution(
+        build.resonatorId, build.resonanceMode ?? null, countDistinct, build.chain ?? 0);
+    const teamBuffs = mergeTeamBundles([sim.externalTeamBuffs(memberIndex), prevIncoming, ownTier]);
+
+    return { teamBuffs, prevIncoming };
 }
 
 /**
@@ -1334,6 +1348,7 @@ function recordOutroSwap(sim, turn) {
         const { result: outroResult, reason } = runSegment(SEGMENT_KIND.OUTRO, { build }, {
             dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
             target: memberTargetAt(sim, memberIndex, sim.cursor),
+            teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
             externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
             tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
         }, sim.memberCarry[memberIndex]);
