@@ -1,6 +1,6 @@
 ---
 name: update-game-version
-description: Adopt a new Wuthering Waves game version or hotfix into the WuWa Sim dataset, or resume one in progress — stage both upstream halves, diff them, stop at the review gate, install, guide the FModel export, run the extractors, compile, verify, and record. Use whenever the user says a new patch, version, hotfix or banner is out, asks to update, bump, adopt or refresh the game data, mentions a new resonator, weapon or echo set that the sim lacks, or asks where a running version update stands.
+description: Adopt a new Wuthering Waves game version or hotfix into the WuWa Sim dataset, or resume one in progress — stage both upstream halves, diff them, stop at the review gate, install, run the game-file export, run the extractors, compile, verify, and record. Use whenever the user says a new patch, version, hotfix or banner is out, asks to update, bump, adopt or refresh the game data, mentions a new resonator, weapon or echo set that the sim lacks, or asks where a running version update stands.
 ---
 
 # Update game version
@@ -44,9 +44,17 @@ later one, by design.
 | `in-game` (USER) | Generate the checklist: every changed value on EXISTING content the stat sheet can show. The maintainer may defer it; say so in the record. |
 | `record` | `docs/history/<date>-adopt-<v>.md`. Commit only when asked (CLAUDE.md, COMMIT CONVENTIONS). |
 
-## The export, as the maintainer does it
+## The export
 
-Print these with the real version and directory names filled in:
+Run it yourself, no FModel window needed:
+`node tools/export-game.mjs [--dir <BodyType>/<Dir> …] [--for <id>]`, one
+`--dir` per new or changed resonator. It mounts the install's base paks plus
+the newest hotfix lane headlessly (`tools/ue-export`, CUE4Parse; .NET 10+ SDK),
+lets each `_P` pak win, writes the manifest's files to `exportRoot`, and ends
+with `check-export.mjs`. AES keys come from FModel's `AppSettings.json`, or
+`--keys <json>`; a pak reported NOT MOUNTED means the keys are stale.
+
+Fallback, the FModel GUI (print with the real names filled in):
 
 1. Load the REAL install in FModel once, then close it: the planner reads
    FModel's newest log.

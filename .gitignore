@@ -46,3 +46,8 @@ docs/reports/
 # Frozen archive (chronicle, old backlog, finished plans): local-only since #14.
 # In a clone: git show archive-2026-11:docs/history/archive/<file>
 docs/history/archive/
+
+# Headless exporter build output (tools/ue-export): dotnet bin/obj, plus the
+# Oodle library it downloads next to its binary.
+tools/ue-export/bin/
+tools/ue-export/obj/

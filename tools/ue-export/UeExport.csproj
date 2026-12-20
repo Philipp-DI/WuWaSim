@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Headless replacement for the FModel GUI export: mounts the game's paks with
+       CUE4Parse (FModel's own reader) and writes the selected files' raw bytes.
+       Driven by tools/export-game.mjs; see that file for the flow. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- CUE4Parse's NuGet package targets net10.0: needs the .NET 10 SDK or newer. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CUE4Parse" Version="1.2.2.202612" />
+  </ItemGroup>
+
+</Project>

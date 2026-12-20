@@ -29,7 +29,7 @@
 import { existsSync, readFileSync, statSync, readdirSync } from 'fs';
 import { resolve, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import { selectionRegex } from './extract/export-selection.mjs';
+import { selectionRegex, assetDirsFor } from './extract/export-selection.mjs';
 import { loadLocal } from '../update-game-version/sources.mjs';
 import { readExportBuild, readInstall } from '../update-game-version/status.mjs';
 
@@ -62,20 +62,6 @@ for (const name of groups) {
     for (const entry of manifest.groups[name].paths) {
         wanted.push({ ...entry, group: name, required: entry.required !== false });
     }
-}
-
-// A resonator's own asset directory, read from the repo's committed timing data
-// rather than guessed — it records the source_table each covered resonator was
-// extracted from. A brand-new resonator has no entry, which is itself the
-// answer: their directory has never been exported.
-function assetDirsFor(resonatorId) {
-    const path = resolve(here, '../data/timing-data.json');
-    if (!existsSync(path)) return [];
-    const entry = JSON.parse(readFileSync(path, 'utf8')).resonators?.[String(resonatorId)];
-    if (!entry) return null;
-    return [...new Set((entry.source_table ?? [])
-        .map(table => table.split('/').slice(0, 2).join('/'))
-        .filter(Boolean))];
 }
 
 if (listOnly) {

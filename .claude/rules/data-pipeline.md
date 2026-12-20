@@ -40,7 +40,18 @@ upstream moved to 3.6 during an unrelated engine change. That is
 indistinguishable from a regression in the LOCK A diff. `--ref` still overrides,
 so probing costs nothing: `node tools/preprocess.mjs --ref 3.6 --out /tmp/x.json`.
 
-**Targeted FModel export.** Three steps, none of which need the whole client:
+**Headless export (default).** `node tools/export-game.mjs` replaces the FModel
+GUI: `tools/ue-export` (C#, CUE4Parse, the reader FModel is built on) mounts the
+install's `Content/Paks` plus the newest hotfix lane, writes exactly what the
+manifest selects (`selectionRegex`, the same pattern FModel's Search box gets)
+to `exportRoot`, and runs `check-export.mjs`. A path both a base pak and its
+`_P` pak ship is written once, from the `_P` copy (CUE4Parse mounts `_P` with a
+higher read order), so there is no second pass and no slim root. Measured
+2026-12-20 on 3.8.17: 74/74 paks mounted, 235 files / 25.9 MB in 7 s, peak
+816 MB (851 MB with one resonator's assets), BuildInfo 3.8.17 = install hotfix. Keys are read from FModel's
+`AppSettings.json` at run time (`--keys` for another file) and never written.
+
+**Targeted FModel export (fallback).** Three steps, none of which need the whole client:
 `node tools/plan-export.mjs --link` reads FModel's own log for each pak's MOUNT
 POINT and resolves the smallest set that can hold what we need — **8 paks of
 101, 3.35 GB of 89.5 GB**: 4 base plus their 4 hotfix patches — emitting
