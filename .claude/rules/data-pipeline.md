@@ -56,7 +56,7 @@ A full Client export is ~1 GB of ConfigDB alone (486 `db_*.db`); the extractors
 read **8 of them plus a handful of small JavaScript files — ~22 MB**.
 `tools/extract/export-manifest.json` is the list and
 `node tools/check-export.mjs <root>` proves an export satisfies it
-(`--list` prints the FModel selection, `--for <id>` adds one resonator's asset
+(`--list` prints the selection, `--for <id>` adds one resonator's asset
 dir, read from `timing-data.json`'s own `source_table`). VERIFY BEFORE
 EXTRACTING: a missing table does not fail loudly — the extractor writes a smaller
 JSON and a buff quietly stops existing. A ZERO-BYTE file is the nastier form and

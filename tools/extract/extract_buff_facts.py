@@ -35,7 +35,7 @@ emitted; a Crit Rate or ATK buff has only one lane and needs no correction.
 
 Output: data/buff-facts.json (committed, like data/status-damage.json).
 
-    python tools/extract/extract_buff_facts.py <fmodel-export-root>
+    python tools/extract/extract_buff_facts.py <export-root>
 """
 import json
 import os

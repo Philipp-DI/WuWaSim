@@ -384,7 +384,7 @@ def extract(root, verbose=True):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[1])
-    parser.add_argument('root', help='FModel export root (holds Content/)')
+    parser.add_argument('root', help='export root (holds Content/)')
     parser.add_argument('-o', '--out', default=None, help='output JSON path')
     parser.add_argument('-q', '--quiet', action='store_true')
     args = parser.parse_args()

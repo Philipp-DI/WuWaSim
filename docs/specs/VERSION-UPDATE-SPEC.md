@@ -45,7 +45,7 @@ update-game-version/
   README.md                the runbook (§4) — the human-facing document
   update.mjs               orchestrator (§5)
   steps.json               declarative step list: id, kind, runsOn, command, inputs, outputs
-  local.example.json       template for local.json (install path, FModel export root)
+  local.example.json       template for local.json (install path, export root)
   status.mjs               readiness report                         (new)
   fetch-arikatsu.mjs       stage BinData at a version               (new)
   fetch-nanoka.mjs         stage nanoka at a version                (merges the three fetch-nanoka-*.mjs)
@@ -119,7 +119,7 @@ runs steps 7–12 only.
 
 - **Automated:** steps 1–4, 6 and 8–12, given an export root.
 - **Stays manual:**
-  - the FModel export (a GUI);
+  - ~~the FModel export (a GUI);~~ automated 2026-12-20 (`tools/export-game.mjs`, headless);
   - the AES key and mappings when they rotate;
   - the review gate;
   - in-game checks;
@@ -145,7 +145,7 @@ runs steps 7–12 only.
 
 ## 8. Privacy
 
-- **Local paths stay local.** The install path and the FModel export root live
+- **Local paths stay local.** The install path and the export root live
   only in the gitignored `update-game-version/local.json`.
 - **`.gitignore` gains** `update-game-version/local.json`,
   `update-game-version/staging/` and `update-game-version/reports/`.
@@ -179,7 +179,7 @@ runs steps 7–12 only.
    (`external-buffs`, `gauge-income`, `status-appliers`, `buff-facts`,
    `skill-join`, `actionable-times`) to 3.7.
 3. **Assets.**
-   - The crest fetcher from `FetterElementPath`. Its source is the FModel
+   - The crest fetcher from `FetterElementPath`. Its source is the game
      export; the nanoka CDN mapping is a *hypothesis, unverified*.
    - `SONATA_SLUGS` derived from data.
    - The three overlapping icon tools (`download-icons.mjs` with
@@ -199,8 +199,8 @@ runs steps 7–12 only.
    - **Resume from the repo, not the chat.** Every invocation starts with
      `update.mjs status` and continues at the next unfinished step, so a new
      session, a compact or a restart loses nothing.
-   - **USER steps.** The skill prints the exact instructions (e.g. the FModel
-     selection from `check-export.mjs --list`), stops, and resumes when the
+   - **USER steps.** The skill prints the exact instructions (e.g. the
+     asset folders to pass to `tools/export-game.mjs --dir`), stops, and resumes when the
      maintainer confirms. The following AUTO check, not the confirmation,
      decides whether the step succeeded.
    - **Gates stay hard stops.** The skill never answers the review gate or the

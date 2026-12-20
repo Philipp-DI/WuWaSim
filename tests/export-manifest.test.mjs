@@ -3,7 +3,7 @@
  *
  *   node tests/export-manifest.test.mjs
  *
- * The manifest exists so a game patch needs ~16 MB of FModel export instead of
+ * The manifest exists so a game patch needs ~16 MB of game-file export instead of
  * the ~1 GB ConfigDB tree. That saving is only safe while the list is COMPLETE:
  * an extractor that grows a new table, and a manifest that does not mention it,
  * produces a targeted export that silently yields a smaller JSON — a buff that
@@ -77,9 +77,9 @@ assert('preprocess runs before extract_buff_facts',
 assert('the manifest records what needs no export at all',
     manifest.notInExport.some(note => note.includes('bindata') && note.includes('nanoka')));
 
-// The FModel Search regex (tools/extract/export-selection.mjs) must select
+// The selection regex (tools/extract/export-selection.mjs) must select
 // exactly the manifest: every listed file and directory, none of their
-// neighbours. FModel matches it against the path it lists, which carries the
+// neighbours. The exporter matches it against each file's path, which carries the
 // "Client/" root, so the test does too.
 {
     const assetDirs = ['FemaleXL/Xinyuehu', 'FemaleS/Suoming'];

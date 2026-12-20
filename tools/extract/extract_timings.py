@@ -3,7 +3,7 @@ Full-roster timing extraction.
 
     python3 extract_timings.py <asset_root> [-o out.json] [--report report.md]
 
-Walks an FModel-exported asset tree, finds every DT_SkillInfo, resolves the
+Walks an exported asset tree, finds every DT_SkillInfo, resolves the
 montages each skill references, parses their notify timelines, and emits one
 joined JSON keyed by resonatorId -> skillId.
 

@@ -35,7 +35,7 @@ later one, by design.
 | `status`, `stage-*`, `diff` | Run them. A failed fetch is reported, never retried around. |
 | `review` (GATE) | Read `reports/<v>/diff.md`. Draft the answers in `reports/<v>/review.md`: every semantic kit-text change and what it does to the sim, every changed or **overridden** effect-slot key, every shell. Check findings with two `verifier` agents (CLAUDE.md, "Verified means independently derived"). **Never set `decision: install` yourself**: the maintainer does, and the gate opens only for the diff hash the review names. |
 | `install` | Runs after the decision. Afterwards `git status data/` must show only the files the diff named. |
-| `export` (USER) | Print the steps below, then stop. When the maintainer confirms, run `update.mjs export --version <v>`; `check-export` decides, not the confirmation. |
+| `export` (USER) | Run `node tools/export-game.mjs` (below; the maintainer names a new resonator's `--dir`). When it ends green, run `update.mjs export --version <v>` to record it; `check-export` decides, not the confirmation. |
 | `check-export` | Fails on a missing, zero-byte or stale file, or a `BuildInfo` that is not the install's newest hotfix. A failure goes back to the maintainer with the exact file. |
 | `extract` | By hand until spec Phase 2 (README, "### extract"). Snapshot every output's size first; a SMALLER output stops the run until explained. Then `update.mjs extract --version <v>` records it. |
 | `compile` | Attribute every LOCK A and LOCK B movement before going on: per entity against a snapshot taken before the step, and on `teamDps` (what the card shows and `score` normalises), never `teamDamage`. Movement in a team without new content has a cause in some extractor output; find it. |

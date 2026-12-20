@@ -29,7 +29,7 @@ differs — …0000 is exactly half — and the calibrated curve matches …1000
 
 Output: data/status-damage.json (committed, like data/bindata/*.json).
 
-    python tools/extract/extract_status_damage.py <fmodel-export-root>
+    python tools/extract/extract_status_damage.py <export-root>
 """
 import json
 import os

@@ -30,7 +30,7 @@ Two things worth knowing about the classes it names, both read off their own
 
 Output: data/extra-effects.json (committed, like data/status-damage.json).
 
-    python tools/extract/extract_extra_effects.py <fmodel-export-root>
+    python tools/extract/extract_extra_effects.py <export-root>
 """
 import json
 import os

@@ -1,7 +1,7 @@
 # Handover — Full-Roster Combat Timing Extraction
 
 **Status:** pipeline built, verified byte-exact against Rebecca (resonator 1308).
-**Goal:** point the runner at an FModel-exported asset tree and produce
+**Goal:** point the runner at an exported asset tree and produce
 `data/timing-data.json` covering every resonator.
 **Supersedes:** the "measure `SequenceLength`" plan in `docs/history/archive/LANE-B-ASSET-EXTRACTION.md` §4
 — see §3 below for why that number is a trap.
@@ -30,7 +30,7 @@ mechanic's own assets or a global combat config. Treat as a separate hunt.
 ## 2. Prerequisites
 
 - Python 3, no third-party packages.
-- An FModel export tree containing, for each character, `DT_SkillInfo` and the
+- An export tree containing, for each character, `DT_SkillInfo` and the
   `AM_*` montages. **Both `.uasset` and `.uexp` are required for every asset** —
   a `.uasset` alone is a header with no payload and will be reported as an error.
 - No `.usmap` needed. These assets use classic tagged serialization, which is

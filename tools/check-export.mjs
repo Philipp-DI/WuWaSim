@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verify a targeted FModel export before running any ConfigDB extractor.
+ * Verify a game-file export before running any ConfigDB extractor.
  *
  * A FULL Client export is ~1 GB of ConfigDB alone (486 `db_*.db`). The
  * extractors read SIX of them plus a handful of small JavaScript files — about
@@ -18,10 +18,8 @@
  *
  * Usage:
  *   node tools/check-export.mjs <export-root>            # verify
- *   node tools/check-export.mjs <export-root> --list     # print the paths to select in FModel
+ *   node tools/check-export.mjs <export-root> --list     # print the paths the export selects
  *   node tools/check-export.mjs <export-root> --for 1212 # add one resonator's asset dir
- *   node tools/check-export.mjs --regex [--dir FemaleS/Suoming ...] [--for 1212]
- *                     # one regex for FModel's Search box: paste, select all, export
  *
  * Exits non-zero when anything required is missing, empty, stale, or from a
  * different build than the install's newest hotfix.
@@ -29,7 +27,7 @@
 import { existsSync, readFileSync, statSync, readdirSync } from 'fs';
 import { resolve, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import { selectionRegex, assetDirsFor } from './extract/export-selection.mjs';
+import { assetDirsFor } from './extract/export-selection.mjs';
 import { loadLocal } from '../update-game-version/sources.mjs';
 import { readExportBuild, readInstall } from '../update-game-version/status.mjs';
 
@@ -41,15 +39,6 @@ const root = argv.find(arg => !arg.startsWith('--'));
 const listOnly = argv.includes('--list');
 const forIndex = argv.indexOf('--for');
 const forResonator = forIndex >= 0 ? argv[forIndex + 1] : null;
-
-if (argv.includes('--regex')) {
-    const named = argv.flatMap((arg, index) => (arg === '--dir' ? [argv[index + 1]] : []));
-    const resolved = forResonator ? assetDirsFor(forResonator) ?? [] : [];
-    console.error('FModel: open Search, switch Regex ON, paste the line below, press Enter,');
-    console.error('click a result, Ctrl+A, right-click > Export > Raw Data.');
-    console.log(selectionRegex(manifest, [...named, ...resolved]));
-    process.exit(0);
-}
 
 if (!root && !listOnly) {
     console.error('Usage: node tools/check-export.mjs <export-root> [--list] [--for <resonatorId>]');
@@ -65,7 +54,7 @@ for (const name of groups) {
 }
 
 if (listOnly) {
-    console.log('# Select these under Content/ in FModel, then Export.');
+    console.log('# The files tools/export-game.mjs selects (plus --dir / --for asset folders).');
     console.log('# Everything else in the client is unnecessary for the extractors.\n');
     for (const name of groups) {
         console.log(`# --- ${name}: ${manifest.groups[name].why.split('.')[0]}.`);
@@ -153,10 +142,10 @@ if (forResonator) {
     }
 }
 
-// The export's BUILD must be the install's newest hotfix. FModel lists a file
-// the hotfix re-ships twice (base pak and `_P` pak) and both export to one path,
-// so the base copy can be the one left on disk — at 3.7 BuildInfo read 3.7.0
-// against an install on 3.7.15. BuildInfo is in every hotfix, so it is the canary.
+// The export's BUILD must be the install's newest hotfix. A file the hotfix
+// re-ships exists in both the base pak and the `_P` pak, and the base copy can be
+// the one left on disk — at 3.7 BuildInfo read 3.7.0 against an install on
+// 3.7.15. BuildInfo is in every hotfix, so it is the canary.
 const installPath = loadLocal().installPath;
 const installedBuild = installPath ? readInstall(resolve(installPath)).hotfix : null;
 const exportedBuild = readExportBuild(root).patchVersion;
@@ -168,8 +157,8 @@ if (!installedBuild || !exportedBuild) {
 }
 
 if (missing || empty || stale || wrongBuild) {
-    console.error(`\nFAIL: ${missing} missing, ${empty} empty, ${stale} stale${wrongBuild ? ', export is not the install\'s newest hotfix (re-export from the patch root)' : ''}.`
-        + ' Run with --list for the FModel selection.');
+    console.error(`\nFAIL: ${missing} missing, ${empty} empty, ${stale} stale${wrongBuild ? ', export is not the install\'s newest hotfix (re-run tools/export-game.mjs)' : ''}.`
+        + ' Run with --list for the files the export selects.');
     process.exit(1);
 }
 console.log('\nExport is sufficient for every ConfigDB extractor.');

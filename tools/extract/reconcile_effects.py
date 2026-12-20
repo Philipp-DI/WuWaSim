@@ -54,7 +54,7 @@ widenings:
     PhantomFetter.BuffIds   echo sonata SET bonuses (64 rows = 32 sets x 2)
     PhantomSkill.BuffIds    echo active skills
 
-    python tools/extract/reconcile_effects.py <fmodel-export-root> [--depth N]
+    python tools/extract/reconcile_effects.py <export-root> [--depth N]
 
 Writes docs/reports/effect-reconciliation.md (local and gitignored, like the other QA reports).
 """

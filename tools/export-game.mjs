@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Export what the extractors need straight from the installed game: no FModel
- * window, no slim roots, no two-pass export.
+ * Export what the extractors need straight from the installed game.
  *
  * It mounts the install's base paks plus its newest hotfix lane with the
  * headless exporter in tools/ue-export (CUE4Parse, the reader FModel is built
- * on), selects exactly what tools/extract/export-manifest.json lists (the same
- * regex FModel's Search box gets), writes the raw files to the export root, and
+ * on), selects exactly what tools/extract/export-manifest.json lists (via
+ * export-selection.mjs), writes the raw files to the export root, and
  * then runs tools/check-export.mjs on the result. The exporter runs at below-
  * normal priority, so it can run in the background while you work.
  *

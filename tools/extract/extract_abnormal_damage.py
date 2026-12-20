@@ -16,7 +16,7 @@ The table settles two things that file flagged as assumptions:
 Output: data/abnormal-damage.json (committed, like data/bindata/*.json), so a
 fresh checkout does not need the multi-GB client export to build.
 
-    python tools/extract/extract_abnormal_damage.py <fmodel-export-root>
+    python tools/extract/extract_abnormal_damage.py <export-root>
 """
 import json
 import os

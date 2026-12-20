@@ -45,7 +45,7 @@ existing reader (`weaponPassiveStats`), which is reliable precisely because that
 clause is always first and always unconditional; this file owns the CONDITIONAL
 grants, which is where the text reader actually fails.
 
-    python tools/extract/extract_external_buffs.py <fmodel-export-root>
+    python tools/extract/extract_external_buffs.py <export-root>
 
 Output: data/external-buffs.json (committed, like data/status-damage.json).
 """

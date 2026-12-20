@@ -36,7 +36,7 @@ WHAT IS EMITTED. Facts, not verdicts. A grant carries its raw scope
 gates, target tags, receiver and source tags) and the path that reached it.
 `tools/preprocess/outro-buffs.mjs` decides what the sim credits.
 
-    python tools/extract/extract_outro_buffs.py <fmodel-export-root>
+    python tools/extract/extract_outro_buffs.py <export-root>
 
 Output: data/outro-buffs.json (committed).
 """

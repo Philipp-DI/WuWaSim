@@ -21,7 +21,7 @@ tables — should be checked against the game's own table first.
 
 Usage:
     from configdb import ConfigDB
-    db = ConfigDB(r"<exportRoot>")   # FModel export folder holding Content/
+    db = ConfigDB(r"<exportRoot>")   # export folder holding Content/
     for row in db.read('db_buff', 'Buff'):
         print(row['Id'], row['StackLimitCount'])
 
@@ -159,8 +159,8 @@ class ConfigDB:
         self.js_dir = os.path.join(export_root, 'Content', 'Aki', 'JavaScript',
                                    'Core', 'Define', 'Config')
         if not os.path.isdir(self.db_dir):
-            raise SystemExit(f'ConfigDB not found under {export_root!r} — pass the FModel '
-                             f'export root (the folder holding Content/ and Client.uproject).')
+            raise SystemExit(f'ConfigDB not found under {export_root!r} — pass the '
+                             f'export root (the folder holding Content/).')
 
     def schema(self, accessor):
         path = os.path.join(self.js_dir, accessor + '.js')

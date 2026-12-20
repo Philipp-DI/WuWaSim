@@ -1,6 +1,6 @@
 {
   "_doc": "What a game-file export must contain for the ConfigDB/client extractors to run. THE FLOW: `node tools/export-game.mjs` exports exactly these files (plus any --dir/--for asset folders) from the installed game, headlessly, then runs `node tools/check-export.mjs <root>`, which proves the export is complete before you run anything. VERIFY FIRST: a missing table does not fail loudly -- the extractor writes a smaller JSON and a buff quietly stops existing. A ZERO-BYTE file is the nastier form and the shipped export already carries two. Paths are relative to the export root (the directory containing Content/). Keep in sync when an extractor grows a new input; tests/export-manifest.test.mjs greps the extractors and fails if this list omits a table.",
-  "exportRootExample": "<FModel output dir>/Exports/Client",
+  "exportRootExample": "<export root>",
   "groups": {
     "configdb": {
       "why": "SQLite tables of (Id, BinData) FlatBuffers blobs. Each needs its JS accessor from the `accessors` group to be readable at all — configdb.py pairs db_<X>.db with Define/Config/<Accessor>.js and reads the field offsets out of the JavaScript, so the schema is never guessed. The last two are read only by reconcile_effects.py, which writes a QA report (docs/effect-reconciliation.md) rather than committed data -- skip them if you are not running it.",
@@ -206,6 +206,6 @@
     "node tools/preprocess.mjs && npm run meta       # re-bake, then re-rank"
   ],
   "notInExport": [
-    "data/bindata/*.json and data/extracted-nanoka/** come from Arikatsu and nanoka respectively, NOT from FModel. tools/extract-forte.mjs and the whole preprocess pass need no client export at all."
+    "data/bindata/*.json and data/extracted-nanoka/** come from Arikatsu and nanoka respectively, NOT from the client export. tools/extract-forte.mjs and the whole preprocess pass need no client export at all."
   ]
 }

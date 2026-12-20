@@ -523,7 +523,7 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     // A resonator the TIMING EXTRACTION has never seen resolves 'estimated' for
     // every one of its keys, which is honest but says nothing about whether the
     // measured pipeline still reaches the roster it HAS measured. The extraction
-    // comes from the FModel client export, and that export lags a game patch by
+    // comes from the client export, and that export lags a game patch by
     // however long it takes to re-run it — so the ratio below is taken over the
     // covered roster and the uncovered set is asserted SEPARATELY by name,
     // turning a silent threshold slip into a visible, countable gap.

@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Headless replacement for the FModel GUI export: mounts the game's paks with
-       CUE4Parse (FModel's own reader) and writes the selected files' raw bytes.
-       Driven by tools/export-game.mjs; see that file for the flow. -->
+  <!-- Headless game-file export: mounts the game's paks with CUE4Parse and writes
+       the selected files' raw bytes. Driven by tools/export-game.mjs; see that
+       file for the flow. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <!-- CUE4Parse's NuGet package targets net10.0: needs the .NET 10 SDK or newer. -->

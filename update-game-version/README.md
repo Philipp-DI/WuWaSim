@@ -106,7 +106,7 @@ into `data/game-version.json`. Refuses without the review decision.
 
 ### export
 
-USER, maintainer's machine. Needed for the id-keyed artifacts (`external-buffs`,
+USER, maintainer's machine (the game must be installed). Needed for the id-keyed artifacts (`external-buffs`,
 `gauge-income`, `status-appliers`, `buff-facts`, `skill-join`,
 `actionable-times`).
 

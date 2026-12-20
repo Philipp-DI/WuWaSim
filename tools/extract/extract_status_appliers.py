@@ -24,7 +24,7 @@ applying more stacks than the game defines an applier for.
 
 Output: data/status-appliers.json (committed, like data/status-damage.json).
 
-    python tools/extract/extract_status_appliers.py <fmodel-export-root>
+    python tools/extract/extract_status_appliers.py <export-root>
 """
 import json
 import os

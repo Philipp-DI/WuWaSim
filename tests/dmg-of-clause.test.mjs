@@ -138,7 +138,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         JSON.stringify(buffFacts['1305']?.['0.63']?.scopeByFamily?.damage?.slice().sort())
             === JSON.stringify(yao.skillKeys.slice().sort()));
     // NOT stackable, and the game's own buff rows say so twice over (read from
-    // db_buff in the slim-root export, which is not committed — hence a comment
+    // db_buff in the game-file export, which is not committed — hence a comment
     // rather than an assertion). His S3 node is a three-link chain:
     //   1305073001  root, requirement type 2 (SkillGenre) para "3" = Liberation
     //   1305073003  carrier, 24s, DefaultStackCount 5 = StackLimitCount 5,

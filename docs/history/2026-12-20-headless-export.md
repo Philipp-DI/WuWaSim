@@ -20,6 +20,10 @@
 - `node tools/export-game.mjs --all` into `.exported_game_files/` (gitignored; now `exportRoot`): 1,333,347 files, 58.4 GB, 0 failures, 90 min, peak 6.5 GB (two 1.4 GB shader archives read whole); build 3.8.17 = install.
 - Removed the WuWaSlim flow: `tools/plan-export.mjs`, `slimRoot`/`patchRoot`, the FModel fallback steps (rule and skill text moved verbatim to `docs/history/rules/`), README export steps, manifest `_doc`; spec lines struck through.
 
+**Part 3: cleanup**
+- Deleted `G:\WuWaSlim` and `G:\WuWaSlimPatch` (file symlinks only; the install's 947 paks unchanged) and their two FModel profiles (backup: `%APPDATA%\FModel\AppSettings.json.bak-2026-12-20`).
+- Removed `check-export.mjs --regex` (FModel Search-box mode); reworded `--list` and the wrong-build hint. FModel wording dropped from extractor docstrings, test comments, the manifest, the spec and README. `update-game-version` skill's `export` row says to run `export-game.mjs`; the `export` step stays kind USER.
+
 **[Residual Risks]**
 - Not yet compared byte for byte with an FModel export of the SAME build (the only FModel export on disk is 3.7.15).
 - The Steam install moved to Kuro's new launcher: the game now lives in `<Steam>/Wuthering Waves/Wuthering Waves Game` (local `installPath` updated; the outer folder holds a stale 3.7.19 lane).

@@ -30,7 +30,7 @@ Two things, both previously unknown to the sim:
 
 Output: data/affliction-damage.json (committed, like data/bindata/*.json).
 
-    python tools/extract/extract_affliction_damage.py <fmodel-export-root>
+    python tools/extract/extract_affliction_damage.py <export-root>
 """
 import json
 import os

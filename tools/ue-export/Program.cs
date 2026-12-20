@@ -1,7 +1,7 @@
 // Headless game-file export, driven by tools/export-game.mjs:
 //   UeExport --paks <dir> [--paks <dir> ...] --keys <json> --regex <pattern> --out <root>
 // Writes the raw bytes of every file whose path matches --regex under --out, minus
-// the leading "Client/" (FModel's Raw Data layout). A path in both a base pak and
+// the leading "Client/" (the layout the extractors read). A path in both a base pak and
 // its `_P` pak is written once: CUE4Parse resolves it to the `_P` copy.
 
 using System.Diagnostics;
