@@ -1,4 +1,4 @@
-# 2026-12-21 — Electro Flare half-stack loss and Electro Rage overflow (#36) — STOPPED at the proof
+# 2026-12-21 — Electro Flare half-stack loss and Electro Rage overflow (#36)
 
 **[Files Changed]**
 
@@ -15,10 +15,10 @@
 
 - New `enemy-status.test.mjs` block: 10 → 5 → 2 → 1 → gone, Rage 2 consumed, Rage cap 10 / 13 under a raise, Hsin keep. Defs asserted equal to `status-damage.json`. Solo pinned totals unchanged (Buling's solo rotation ends before the first tick).
 - LOCK B: every Buling team falls 1.51–4.02 % teamDps (largest: 1105/1307/1104 22989 → 22065, 1307/1404/1409 −3.34 %, 1307/1506/1507 −3.24 %); 4 Buling teams leave rankings (1108, 1208, 1210, 1402 anchors). No non-Buling team moves except score renormalisation.
+- Accepted by the maintainer 2026-12-21: the Buling teams fall 1.5–4.0 % against the ticket's "understatement only" prediction, because the game's tick handler removes stacks the sim kept; Rage left unpriced.
 
 **[Residual Risks]**
 
-- Ticket's advance statement is "understatement only"; the measured movement is DOWN. Stopped for the maintainer; not merged.
-- Electro Rage's boost is unpriced (would offset part of the drop); the existing 1-stack-per-15s decay model is unchanged (hypothesis, unverified: buff 10031000 has `StackExpirationRemoveNumber` 0, which may mean all stacks drop 15s after the last refresh).
+- Electro Rage's boost is unpriced (#146; would offset part of the drop); the existing 1-stack-per-15s decay model is unchanged (hypothesis, unverified: buff 10031000 has `StackExpirationRemoveNumber` 0, which may mean all stacks drop 15s after the last refresh).
 
-**[Updated Docs]** `docs/NEGATIVE-STATUS-REFERENCE.md` §4 (struck the TBD note, recorded the handler).
+**[Updated Docs]** `docs/NEGATIVE-STATUS-REFERENCE.md` §4 (struck the TBD note, recorded the handler); `docs/specs/ROADMAP.md` §5 (#36 struck, done).
