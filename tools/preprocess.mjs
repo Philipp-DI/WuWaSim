@@ -539,6 +539,9 @@ async function main() {
                 // `resolveSkill` builds, so it is the honest granularity.
                 // Absent ⇒ read [formulaType], which is today's behaviour.
                 ...(row.dmgTypes ? { dmgTypes: row.dmgTypes } : {}),
+                // The game hits this row's multiplier sums (#94: Sanhua basic 3,
+                // "10.85%*4", is one row of 4). Absent ⇒ unknown, never 1.
+                ...(row.hitIds?.length ? { hitCount: row.hitIds.length } : {}),
             });
 
             if (row.hitIds?.length) {
