@@ -304,5 +304,47 @@ function runTeam(names, rotations = {}) {
         d.echoes.filter(entry => /Fallacy/i.test(String(entry.name))).length === 1);
 }
 
+// ── An Outro grant runs out after its duration (#90) ─────────────────────────
+// Baizhi's Outro: the incoming Resonator's DMG is amplified by 15% for 6s. The
+// window opens at the swap and runs on the game clock (a freeze holds it), so a
+// receiver's step landing past 6s of game time no longer reads it. Measured
+// against the same grant made permanent and the grant removed.
+{
+    const baizhi = byName('Baizhi');
+    const grant = baizhi.outroBuffs[0];
+    assert('Baizhi\'s Outro grants 15% All DMG for 6s',
+        grant.duration === 6 && Math.abs(grant.value - 0.15) < 1e-9 && grant.scope.elementId === null);
+    const sanhuaRotation = Array.from({ length: 6 }, () => ['basic_1', 'basic_2', 'basic_3', 'basic_4']).flat();
+    const sanhuaSteps = () => {
+        const result = runTeam(['Baizhi', 'Sanhua'], { Baizhi: ['basic_1'], Sanhua: sanhuaRotation });
+        const intro = result.segments.find(segment => segment.kind === 'intro' && segment.resonatorId === 1102);
+        const rotation = result.segments.find(segment => segment.kind === 'rotation' && segment.resonatorId === 1102);
+        // No Liberation, so no freeze: the game clock is the team clock here.
+        const frozen = [intro, rotation].some(segment => segment.simResult.totals.gameTime !== segment.simResult.totals.time);
+        return { swap: intro.startTime, frozen, steps: rotation.steps };
+    };
+    const { swap, frozen, steps: timed } = sanhuaSteps();
+    grant.duration = null;
+    let permanent;
+    try { permanent = sanhuaSteps().steps; } finally { grant.duration = 6; }
+    baizhi.outroBuffs = [];
+    let none;
+    try { none = sanhuaSteps().steps; } finally { baizhi.outroBuffs = [grant]; }
+
+    const close = (actual, expected) => Math.abs(actual - expected) < 1e-6 * Math.max(1, Math.abs(expected));
+    assert('no freeze in this rotation (so team time is game time)', !frozen);
+    const inside = timed.filter(step => step.endTime <= swap + 6);
+    const expired = timed.filter(step => step.startTime >= swap + 6);
+    assert('the rotation runs on both sides of the 6s window (so the checks below are not vacuous)',
+        inside.length > 0 && expired.length > 0);
+    assert('a step inside the 6s window reads the grant in full',
+        inside.every(step => close(step.stepDamage, permanent[step.index].stepDamage)
+            && step.stepDamage > none[step.index].stepDamage));
+    assert('a step starting after the 6s window reads no grant',
+        expired.every(step => close(step.stepDamage, none[step.index].stepDamage)));
+    assert('…while a permanent grant would still have paid it',
+        expired.every(step => permanent[step.index].stepDamage > none[step.index].stepDamage));
+}
+
 console.log(`outro: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

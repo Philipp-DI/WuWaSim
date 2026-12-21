@@ -486,13 +486,39 @@ export function effectsAtHitFor(skillDef, stepDetailed, gameStart, freezeTime) {
     const stepEffects = stepDetailed.map(({ effect }) => effect);
     const byKeys = new Map();
     return offset => {
-        const time = gameStart + Math.max(0, offset - (freezeTime ?? 0));
+        const time = hitGameTime(gameStart, offset, freezeTime);
         const live = stepDetailed.filter(entry => entry.activeUntil == null
             || isActiveOnHit({ window: { start: -Infinity, end: entry.activeUntil } }, { time }));
         if (live.length === stepDetailed.length) return stepEffects;
         const keys = live.map(({ key }) => key).join('|');
         if (!byKeys.has(keys)) byKeys.set(keys, live.map(({ effect }) => effect));
         return byKeys.get(keys);
+    };
+}
+
+function hitGameTime(gameStart, offset, freezeTime) {
+    return gameStart + Math.max(0, offset - (freezeTime ?? 0));
+}
+
+/** The amplify entries live at game time `time`: one with `activeUntil` (an Outro grant, #90) ends there. */
+function amplifyLiveAt(amplify, time) {
+    const live = amplify.filter(entry => entry.activeUntil == null
+        || isActiveOnHit({ window: { start: -Infinity, end: entry.activeUntil } }, { time }));
+    return live.length === amplify.length ? amplify : live;
+}
+
+/**
+ * The amplify entries live when a hit lands `offset` seconds into the step,
+ * or null when none of them can run out. Entries only run out, so the live
+ * set is fixed by its size; each set is built once.
+ */
+function amplifyAtHitFor(skillDef, stepAmplify, gameStart, freezeTime) {
+    if (!skillDef?.hitTimes || !stepAmplify.some(entry => entry.activeUntil != null)) return null;
+    const bySize = new Map([[stepAmplify.length, stepAmplify]]);
+    return offset => {
+        const live = amplifyLiveAt(stepAmplify, hitGameTime(gameStart, offset, freezeTime));
+        if (!bySize.has(live.length)) bySize.set(live.length, live);
+        return bySize.get(live.length);
     };
 }
 
@@ -507,11 +533,12 @@ export function effectsAtHitFor(skillDef, stepDetailed, gameStart, freezeTime) {
  *     freeze to place them in (Jinhsi's Stella Glamor after Solar Flare; data
  *     plus maintainer observation, 2026-12-06).
  */
-function hitTimingArgs(skillDef, timingVariant, stepDetailed, gameStart, freezeTime, timingMode) {
+function hitTimingArgs(skillDef, timingVariant, stepDetailed, stepAmplify, gameStart, freezeTime, timingMode) {
     const freezePaidElsewhere = skillDef.freezeTime > 0 && !(freezeTime > 0);
     const timedDef = (timingVariant || freezePaidElsewhere) && skillDef.hitTimes ? { ...skillDef, hitTimes: undefined } : skillDef;
     const frozen = timingMode === 'toa' ? freezeTime : 0;
-    return { skillDef: timedDef, effectsAtHit: effectsAtHitFor(timedDef, stepDetailed, gameStart, frozen) };
+    return { skillDef: timedDef, effectsAtHit: effectsAtHitFor(timedDef, stepDetailed, gameStart, frozen),
+             amplifyAtHit: amplifyAtHitFor(timedDef, stepAmplify, gameStart, frozen) };
 }
 
 /** A damaging step whose hits carry no times is timed per step, and says so (#111). */
@@ -937,9 +964,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // step and the computeStepTimes pre-pass agree (resolveFreezeSchedule).
         const freezeTime = stepTimes.freeze[i];
         const timingSource = resolveTimingSource(skillDef, dataset);
-        const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: effectiveAmplify,
+        const stepAmplify = amplifyLiveAt(effectiveAmplify, stepTimes.gameStart[i]);
+        const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: stepAmplify,
                                         activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext, states: stepStates,
-                                        ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepTimes.gameStart[i], freezeTime, timingMode) });
+                                        ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepAmplify, stepTimes.gameStart[i], freezeTime, timingMode) });
 
         const stepDamage  = resolved?.totalExpected ?? 0;
         const stepCrit    = resolved?.totalCrit     ?? 0;

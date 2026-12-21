@@ -734,6 +734,8 @@ function beginTurn(sim, pass, memberIndex) {
         // the Resonance Mode that member is actually in. Four outros are a MENU
         // keyed by mode (`outroBuffs[*].mode`), and only one branch of a menu can
         // be live — Denia's Tune Strain grant was reaching Fusion Burst teams.
+        // Each grant's `activeUntil` is on the Intro's game clock; runIntroSegment
+        // moves it onto the rotation's.
         amplifyContext: (handoffFired && prevReso?.outroBuffs?.length)
             ? outroBuffsInMode(prevReso.outroBuffs, prevBuild?.resonanceMode ?? null, resonator)
             : null,
@@ -744,8 +746,9 @@ function beginTurn(sim, pass, memberIndex) {
  * The outro grants live for a member in `resonanceMode`. An ungated grant always
  * applies; a mode-gated one only in its own mode; a `recipientRole`-gated one
  * only when the INCOMING resonator carries that role category (Suoming's Unison
- * Boon branch reaches Unison resonators only). Returns null when nothing
- * survives, so the caller's "no outro buffs" path is unchanged.
+ * Boon branch reaches Unison resonators only). A grant with a duration ends
+ * that many game seconds after the swap (`activeUntil`). Returns null when
+ * nothing survives, so the caller's "no outro buffs" path is unchanged.
  */
 function outroBuffsInMode(outroBuffs, resonanceMode, recipient) {
     const live = outroBuffs.filter(buff => (!buff.mode || buff.mode === resonanceMode)
@@ -754,7 +757,20 @@ function outroBuffsInMode(outroBuffs, resonanceMode, recipient) {
         // stacking grant is credited at its cap from the swap. Rebecca's Overlimit
         // is 0.5% Heavy per stack, 1 stack every 0.2s up to 70 (35%), so the cap
         // lands 14s in. Cost: unmeasured.
-        .map(buff => (buff.maxStacks > 1 ? { ...buff, value: buff.value * buff.maxStacks } : buff));
+        .map(buff => (buff.maxStacks > 1 ? { ...buff, value: buff.value * buff.maxStacks } : buff))
+        .map(buff => (buff.duration > 0 ? { ...buff, activeUntil: buff.duration } : buff));
+    return live.length ? live : null;
+}
+
+/**
+ * The outro grants still live `elapsedGameTime` seconds after the swap, each
+ * `activeUntil` moved onto the next segment's own game clock (#90). A grant
+ * with no duration lasts the receiver's whole turn.
+ */
+function outroBuffsAfter(amplifyContext, elapsedGameTime) {
+    const live = (amplifyContext ?? [])
+        .filter(buff => buff.activeUntil == null || buff.activeUntil > elapsedGameTime)
+        .map(buff => (buff.activeUntil == null ? buff : { ...buff, activeUntil: buff.activeUntil - elapsedGameTime }));
     return live.length ? live : null;
 }
 
@@ -777,6 +793,7 @@ function runIntroSegment(sim, turn) {
     }, sim.memberCarry[memberIndex]);
     sim.memberCarry[memberIndex] = carry;
     const introTime = introResult?.totals.time ?? OUTRO_CAST_TIME;
+    turn.amplifyContext = outroBuffsAfter(turn.amplifyContext, introResult?.totals.gameTime ?? introTime);
     // SKILL damage only — see the note on rotDmg below.
     const introDmg  = introResult?.totals.skillDamage ?? 0;
     sim.concertoGauge[memberIndex] = Math.min(CONCERTO_MAX, sim.concertoGauge[memberIndex] + concertoGainOf(introResult));

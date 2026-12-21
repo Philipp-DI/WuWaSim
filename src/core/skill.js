@@ -111,16 +111,23 @@ function tuneRuptureFixedCrit(dmgType, build, resonator) {
 /**
  * The game hits of the key's timed row (#111): each with its offset from the
  * step start, its share of the row, and its share of the damage, priced under
- * the effects live when it lands. `resultFor(effects)` resolves the whole row.
+ * the effects and amplify live when it lands. `resultFor(effects, amplify)`
+ * resolves the whole row.
  */
-function timedInstances(hitTimes, effects, effectsAtHit, resultFor) {
-    const resultByEffects = new Map([[effects, resultFor(effects)]]);
+function timedInstances(hitTimes, effects, amplify, inputsAtHit, resultFor) {
+    const results = new Map();
+    const resultOnce = (atEffects, atAmplify) => {
+        const byAmplify = results.get(atEffects) ?? new Map();
+        results.set(atEffects, byAmplify);
+        if (!byAmplify.has(atAmplify)) byAmplify.set(atAmplify, resultFor(atEffects, atAmplify));
+        return byAmplify.get(atAmplify);
+    };
     return hitTimes.map(({ at, share }) => {
-        const atHit = effectsAtHit?.(at) ?? effects;
-        if (!resultByEffects.has(atHit)) resultByEffects.set(atHit, resultFor(atHit));
-        const result = resultByEffects.get(atHit);
+        const { effects: atEffects, amplify: atAmplify } = inputsAtHit(at);
+        const result = resultOnce(atEffects, atAmplify);
         return { offset: at, share, expected: result.expected * share, crit: result.crit * share,
-                 nonCrit: result.nonCrit * share, dmgBonus: result.breakdown?.dmgBonus ?? 0, split: atHit !== effects };
+                 nonCrit: result.nonCrit * share, dmgBonus: result.breakdown?.dmgBonus ?? 0,
+                 split: atEffects !== effects || atAmplify !== amplify };
     });
 }
 
@@ -134,18 +141,21 @@ function summedResult(result, instances) {
 /**
  * resolveSkill, with the key's own row split into its timed game hits
  * (#111). Per-hit times belong to that row (a chain-added row has none). With
- * `effectsAtHit` (offset -> effects, sim.js effectsAtHitFor) a hit that lands
- * after a 'seconds' effect ran out is priced without it.
+ * `effectsAtHit` / `amplifyAtHit` (offset -> effects / amplify entries, sim.js
+ * effectsAtHitFor / amplifyAtHitFor) a hit that lands after a 'seconds' effect
+ * or an Outro grant ran out is priced without it.
  */
 export function resolveTimedSkill(args) {
     const resolved = resolveSkill(args);
-    const { skillDef, activeEffects, effectsAtHit = null } = args;
+    const { skillDef, activeEffects, amplifyContext = null, effectsAtHit = null, amplifyAtHit = null } = args;
     const hitTimes = skillDef?.damageIds?.length === 1 ? skillDef.hitTimes : null;
     const timedHit = resolved?.hits[0];
     if (!hitTimes || timedHit?.id !== skillDef.damageIds[0]) return resolved;
-    const resultFor = effects => (effects === activeEffects ? timedHit.result
-        : resolveSkill({ ...args, activeEffects: effects }).hits[0].result);
-    const instances = timedInstances(hitTimes, activeEffects, effectsAtHit, resultFor);
+    const resultFor = (effects, amplify) => (effects === activeEffects && amplify === amplifyContext ? timedHit.result
+        : resolveSkill({ ...args, activeEffects: effects, amplifyContext: amplify }).hits[0].result);
+    const inputsAtHit = offset => ({ effects: effectsAtHit?.(offset) ?? activeEffects,
+                                     amplify: amplifyAtHit?.(offset) ?? amplifyContext });
+    const instances = timedInstances(hitTimes, activeEffects, amplifyContext, inputsAtHit, resultFor);
     const result = instances.some(instance => instance.split) ? summedResult(timedHit.result, instances) : timedHit.result;
     const hits = [{ ...timedHit, result, instances }, ...resolved.hits.slice(1)];
     const total = field => hits.reduce((sum, hit) => sum + hit.result[field], 0);
