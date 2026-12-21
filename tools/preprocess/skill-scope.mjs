@@ -181,8 +181,10 @@ const MODE_LABEL = /\[([^\]]+)\]\s+mode\b/i;
 // is not a category a skill is filed under, so stripping it does not expose a
 // skill name — it exposes the MODE's name, and "Resonance Mode - Tune Rupture"
 // then resolves to `forte_heavy_tune_rupture_response_starburst`.
+// `mid-?(?:air\s*)?attack` also reads "Mid-Attack", the game's typo in Luuk
+// Herssen S3 for his "Mid-air Attack - Gavel of Earthshaker" (#38).
 const PROSE_CATEGORY =
-    /(?:basic attack|heavy attack|mid-?air attack|resonance skill|resonance liberation|intro skill|outro skill|forte circuit|dodge counter)\s*[-:–]?\s*/gi;
+    /(?:basic attack|heavy attack|mid-?(?:air\s*)?attack|resonance skill|resonance liberation|intro skill|outro skill|forte circuit|dodge counter)\s*[-:–]?\s*/gi;
 const PROSE_CATEGORY_LEAD = new RegExp(`^${PROSE_CATEGORY.source}`, 'i');
 
 // Words the game glues onto a skill name that no skill KEY ever carries — the
