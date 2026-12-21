@@ -23,7 +23,7 @@ import { canSatisfyCondition } from '../triggerability.js';
 import { isTeamWideBuff } from '../buffs.js';
 import { statusesInflictedBy, inflicterGrantReaches } from '../enemy-status.js';
 import { weaponExternalGrants, sonataExternalGrants, foldExternalGrants,
-    sonataConditionalGrants } from './external-buffs.js';
+    sonataConditionalGrants, teamCastWindowOf } from './external-buffs.js';
 
 const ELEMENT_NAMES = Object.freeze({ glacio: 1, fusion: 2, electro: 3, aero: 4, spectro: 5, havoc: 6 });
 const TYPE_PHRASES = Object.freeze([
@@ -285,7 +285,8 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
         const out = { ...emptyContribution(), teamWide: emptyContribution() };
         if (!satisfiable) return out;
         assignBuckets(out, folded);
-        assignBuckets(out.teamWide, folded.teamWide);
+        // A cast-timed team grant reaches teammates as a window (#8), not flat.
+        assignBuckets(out.teamWide, foldExternalGrants(wielderGrants.filter(grant => !teamCastWindowOf(grant))).teamWide);
         out.targetMods = folded.targetMods;
         out.inflicterGated = gatedGrants;
         return out;
@@ -299,6 +300,32 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
     // engine. Nothing to double-count against, nothing taken away.
     if (folded && satisfiable) out.targetMods = folded.targetMods;
     return out;
+}
+
+/**
+ * The weapon team grants team-sim windows from the wielder's casts (#8), as
+ * buffs.js teamWideWindowSpecs shapes them. The wielder's own copy stays in
+ * weaponConditionalContribution, so these never reach the wielder twice.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): the rest
+ * of lane 2 is credited to teammates for the whole rotation. Crit, ATK and
+ * scoped amplify need per-hit stat re-resolution; an inflict, heal, Unison,
+ * nested Heavy-extension or skill-id trigger is not derived. Cost: up to 9.71 %
+ * team DPS on a meta team (the whole flat credit, Kumokiri on Chisa; 2026-12-21).
+ */
+export function weaponTeamWindowSpecs(build, dataset) {
+    const weaponDef = build?.weapon ? dataset.weapons?.find(weapon => weapon.id === build.weapon.id) : null;
+    if (!weaponDef?.effect) return [];
+    const rank = build.weapon.rank ?? 1;
+    const resonator = dataset.resonators?.find(entry => entry.id === build.resonatorId);
+    const text = substituteParams(weaponDef.effect, weaponDef.effectParams, rank);
+    if (!canSatisfyCondition(resonator, dataset, text, null)) return [];
+    return (weaponExternalGrants(dataset, weaponDef.id, rank) ?? []).flatMap(grant => {
+        const window = teamCastWindowOf(grant);
+        if (!window) return [];
+        return [{ ...window, key: `weapon-${weaponDef.id}`, label: weaponDef.name, sourceLabel: `WEAPON · ${weaponDef.name}`,
+            firesAtCastStart: true, selfApplicable: false, raw: text }];
+    });
 }
 
 /**

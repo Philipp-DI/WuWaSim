@@ -187,6 +187,12 @@ SELF_TARGET_TYPES = (ADD_BUFF_TRIGGER_TARGET_OWNER, ADD_BUFF_TRIGGER_TARGET_INST
 # ("casting an Outro Skill grants the incoming Resonator …"), which the engine
 # already models as its own lane (incomingResonatorContribution).
 EVENT_ROLE_SWAP_OUTGOING = 10
+# Event 2 is a CAST: `BaseSkillComponent` raises
+# `BuffComp.TriggerEvents(2, …, {SkillId, SkillGenres})` as a skill begins. A
+# chain behind it gated on requirement type 2 (`SkillGenres`) alone fires on
+# casting that genre, emitted per grant as `triggerEvent` + `triggerSkillGenres`.
+EVENT_SKILL_CAST = 2
+REQUIREMENT_SKILL_GENRES = 2
 
 # Requirement kinds (data/extra-effects.json `requirement`) that ARE a damage
 # scope. DamageTypes carries the same 0..5 tag as `skill.damage[*].type`:
@@ -306,6 +312,7 @@ class Resolver:
         seen = set()
         self.recipient_of = {}
         self.trigger_of = {}
+        self.cast_trigger_of = {}
         inflict_gate = {}
         stack = [(buff_id, False) for buff_id in root_ids]
         while stack:
@@ -364,10 +371,13 @@ class Resolver:
                     recipient = None
                 else:
                     recipient = 'other'
+                cast_genres = self._cast_genres_of(row) if event_type == EVENT_SKILL_CAST else None
                 for next_id in _ids_from(params[2]):
                     stack.append((next_id, team_wide))
                     if recipient:
                         self.recipient_of[next_id] = recipient
+                    if cast_genres is not None:
+                        self.cast_trigger_of.setdefault(next_id, cast_genres)
         # Attached after the walk: one grant can hang off several inflict
         # passives (Kumokiri's apply and apply-failed triggers), and the union
         # of their lists is complete only once every passive has been read.
@@ -375,6 +385,16 @@ class Resolver:
             if team_wide and buff_id in inflict_gate:
                 grant['recipientInflicts'] = sorted(inflict_gate[buff_id])
         return found
+
+    @staticmethod
+    def _cast_genres_of(row):
+        """The SkillGenres an event-2 chain fires on, or None when any other
+        requirement also gates it (a SkillIds list or any other condition)."""
+        requirements = [int(requirement) for requirement in row.get('ExtraEffectRequirements') or []]
+        if requirements != [REQUIREMENT_SKILL_GENRES]:
+            return None
+        paras = row.get('ExtraEffectReqPara') or []
+        return sorted(int(genre) for genre in _ids_from(paras[:1]))
 
     @staticmethod
     def _scope_of(row):
@@ -490,7 +510,11 @@ def extract_weapons(db, resolver, names):
             if not grants:
                 continue
             ranks[str(level)] = [
-                dict(grant, buffId=buff_id, attributeName=names.get(grant['attribute']))
+                dict(grant, buffId=buff_id, attributeName=names.get(grant['attribute']),
+                     triggerType=resolver.trigger_of.get(buff_id),
+                     **({'triggerEvent': EVENT_SKILL_CAST,
+                         'triggerSkillGenres': resolver.cast_trigger_of[buff_id]}
+                        if buff_id in resolver.cast_trigger_of else {}))
                 for (buff_id, _team), grant in sorted(grants.items())
             ]
         if ranks:

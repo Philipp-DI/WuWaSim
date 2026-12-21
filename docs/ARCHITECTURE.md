@@ -221,8 +221,11 @@ for three of these sources, and the three lanes are deliberately disjoint:
    flat residue remains for the few effects with no derivable timing
    (`teamWideContribution`).
 2. Weapon/sonata conditional clauses with a team recipient (e.g. Kumokiri) —
-   `stats.js weaponSonataTeamWide`, currently flat for the whole rotation
-   (open: issue #8).
+   `stats.js weaponSonataTeamWide`, ~~currently flat for the whole rotation~~
+   flat for the whole rotation except a grant fired by an Intro or Liberation
+   cast into an element/DMG-type bucket, which is windowed from the cast's
+   start (`conditional-buffs.js weaponTeamWindowSpecs`, e.g. Emerald Sentence;
+   the rest is open: issue #8).
 3. Window-path sonata buffs + echo auras — accrued onto a chronological
    team buff timeline (`sim.timeline`) as segments simulate; later segments literally receive
    the overlapping windows (`externalBuffWindows` into `simulateRotation`),

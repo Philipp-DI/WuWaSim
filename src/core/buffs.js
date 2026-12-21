@@ -76,9 +76,10 @@
  *            with no derivable timing. One effect appears in exactly one of
  *            the two (partition, never both).
  *   LANE 2 — weapon/sonata conditional clauses with a team recipient:
- *            stats.js weaponSonataTeamWide → team-sim's flat mergeTeamBundles
- *            (window derivation is the documented open item —
- *            docs/history/archive/TEAM-BUFF-TIMELINE-PLAN.md).
+ *            stats.js weaponSonataTeamWide → team-sim's flat mergeTeamBundles,
+ *            except an Intro/Liberation-cast grant into an element or
+ *            DMG-type bucket: conditional-buffs.js weaponTeamWindowSpecs →
+ *            windowed like LANE 1 (#8; the flat rest is still open).
  *   LANE 3 — window-path sonata buffs + echo auras:
  *            the wielder's own sim windows are accrued onto team-sim's
  *            team-buff timeline (accrueSegmentWindowsToTimeline) and later
