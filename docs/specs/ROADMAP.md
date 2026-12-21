@@ -441,7 +441,7 @@ Why this order:
 - **Depends on:** [Step 17: Shared gauge walk](#step-17-shared-gauge-walk).
 - **Closes:** this step's own issue, [Per-resonator special resources (RESOURCE_DEFS covers 7 of 60)](https://github.com/Philipp-DI/WuWaSim/issues/39).
 - **Proof:** number change. Size unmeasured. Measured 2026-12-20: zero (LOCK B moved only `engineHash`), because no effect binds to a gauge named by its channel.
-- **Status:** landed 2026-12-20 ([history](../history/2026-12-20-step-18-gauge-defs.md)): extractor and overlay in place; the bar table was re-exported (3.8.17) and every resonator now has its bars. Not committed and #39 still open.
+- **Status:** landed 2026-12-20 ([history](../history/2026-12-20-step-18-gauge-defs.md)): extractor and overlay in place; the bar table was re-exported (3.8.17) and every resonator now has its bars. ~~Not committed and #39 still open.~~ Committed in d1fa620; #39 closed 2026-12-21.
 - **Decided in:** [Decide whether curated kit tables leave the engine modules, and what engineHash covers](https://github.com/Philipp-DI/WuWaSim/issues/52), [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84), [#39](https://github.com/Philipp-DI/WuWaSim/issues/39) (maintainer, 2026-12-20: `data/gauge-defs.json` with `RESOURCE_DEFS` as a code overlay; a gauge is a channel a bar shows or a cast moves; id for logic, name for readability).
 
 ### Step 19: Gauge income on hit
