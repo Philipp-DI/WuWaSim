@@ -14,6 +14,9 @@ import { isTeamWideBuff, teamWideContribution, teamWideWindowSpecs, mergeTeamBun
 import { resolveTotalStats, PROP } from '../src/core/stats.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { createBuild, setEcho } from '../src/core/build.js';
+import { weaponExternalGrants } from '../src/core/buffs/external-buffs.js';
+import { teamMemberBuildFor } from '../src/data/meta-loader.js';
+import { applyTeamRecipe } from '../src/ui/components/build-editor/suggested-teams-panel.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -265,6 +268,37 @@ function build(id, sonataId, rot = null, chain = 0) {
         A.auras.length === 1 && A.auras[0].dmgBoost === bellBorne.activeSkill.teamBuff.dmgBoost);
     assert('a non-aura echo → no aura', B.auras.length === 0);
     assert('the echo aura amplifies the teammate carry damage', A.dmg > B.dmg);
+}
+
+// ── LANE 2: a weapon team grant fired by a plain CAST is windowed (#8) ───────
+// Emerald Sentence: "Casting Intro Skill grants 20% Echo Skill DMG Bonus to all
+// Resonators in the team for 30s." The game ships it behind AddBuffTrigger
+// event 2 (BaseSkillComponent fires it when a skill begins) gated on SkillGenre
+// 4 (Intro). So a teammate who plays BEFORE the wielder's first Intro gets
+// nothing — the flat model credited them the whole rotation — and one who plays
+// inside the 30s after it gets the bonus.
+{
+    const EMERALD_SENTENCE = 21020066, CAMELLYA = 1603, QIUYUAN = 1411, HIYUKI = 1108;
+    const teamGrant = (weaponExternalGrants(d, EMERALD_SENTENCE, 1) ?? []).find(grant => grant.teamWide);
+    assert('Emerald Sentence: its team grant carries the cast trigger from the data (event 2, SkillGenre 4 = Intro)',
+        teamGrant?.triggerEvent === 2 && JSON.stringify(teamGrant?.triggerSkillGenres) === '[4]'
+        && teamGrant?.durationSeconds === 30);
+
+    const withoutGrant = structuredClone(d);
+    const ranks = withoutGrant.externalBuffs.weapons[String(EMERALD_SENTENCE)].ranks;
+    for (const rank of Object.keys(ranks)) ranks[rank] = ranks[rank].filter(grant => !grant.teamWide);
+    const memberBuild = (id) => ({ ...applyTeamRecipe(createBuild(resonatorOf(id)), teamMemberBuildFor(meta, id)), id, level: 90 });
+    const slots = [HIYUKI, QIUYUAN, CAMELLYA];
+    const builds = new Map(slots.map(id => [id, memberBuild(id)]));
+    const damage = (data) => new Map(simulateTeamRotation({
+        team: { slots }, resolveBuild: (id) => builds.get(id), dataset: data, target: TARGET, passCount: 1,
+    }).memberTotals.map(entry => [entry.resonatorId, entry.damage]));
+    const real = damage(d), bare = damage(withoutGrant);
+    assert(`a teammate who plays before Qiuyuan's Intro gets nothing (${real.get(HIYUKI)} vs ${bare.get(HIYUKI)})`,
+        real.get(HIYUKI) > 0 && real.get(HIYUKI) === bare.get(HIYUKI));
+    // Camellya casts her Echo second in her rotation, inside the 30s.
+    assert(`a teammate whose Echo lands inside the 30s after her Intro gets the bonus (${real.get(CAMELLYA)} > ${bare.get(CAMELLYA)})`,
+        real.get(CAMELLYA) > bare.get(CAMELLYA));
 }
 
 console.log(`\nteam-buffs: ${passed} passed, ${failed} failed`);

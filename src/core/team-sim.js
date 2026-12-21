@@ -83,7 +83,7 @@ import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnem
     statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, NEGATIVE_STATUS_DEFS,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
-import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle } from './buffs/conditional-buffs.js';
+import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
 import { deriveEnergyShortfalls } from './opener.js';
@@ -426,8 +426,9 @@ export function simulateTeamRotation({
  * - echoTeamBuffs: echo team-wide DMG Boost aura carriers (informational
  *   result field; damage/display flow through the member's own sim windows).
  * - memberWindowSpecs: WINDOWABLE team-wide chain/inherent effects — effects
- *   with a resolvable castMatch trigger + seconds window (e.g. Changli S4);
- *   non-windowable team effects stay in the FLAT memberTeamWide path.
+ *   with a resolvable castMatch trigger + seconds window (e.g. Changli S4) —
+ *   plus cast-timed weapon team grants (weaponTeamWindowSpecs, e.g. Emerald
+ *   Sentence); non-windowable ones stay in the FLAT memberTeamWide path.
  * - memberCost/memberEchoGain/memberEchoCooldown/memberEchoLock: Resonance
  *   Energy constants for the per-member Resonance Energy ledger (opener.js
  *   greedyFiller — and charges it the same timeline time the sim does).
@@ -463,8 +464,10 @@ function resolveMemberContext(occupied, dataset) {
             dmgBoost: boost, duration: def.activeSkill.teamBuff.duration ?? null,
         };
     }).filter(Boolean);
-    const memberWindowSpecs = occupied.map(slot =>
-        teamWideWindowSpecs(slot.build, resonatorOf(slot)));
+    const memberWindowSpecs = occupied.map(slot => [
+        ...teamWideWindowSpecs(slot.build, resonatorOf(slot)),
+        ...weaponTeamWindowSpecs(slot.build, dataset),
+    ]);
     const memberCost = occupied.map(slot =>
         dataset.baseStats?.[String(slot.build.resonatorId)]?.energyMax ?? null);
     const memberEchoGain = occupied.map(slot => slot0EchoOf(slot)?.activeSkill?.energyGain ?? 0);
@@ -572,7 +575,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                 spec.triggerSkillKeys
                     ? spec.triggerSkillKeys.includes(step.skillKey)
                     : phraseTypesForStep(step.skillType).includes(spec.triggerSkillType),
-              ).map(step => step.endTime);
+              ).map(step => spec.firesAtCastStart ? step.startTime : step.endTime);
         if (!fires.length) continue;
         const maxStacks = spec.maxStacks ?? 1;
         const intervals = mergeFireWindows(fires, spec.seconds, maxStacks);
@@ -581,7 +584,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         // Intro/outro-triggered → the wielder can never natively self-apply
         // (the trigger fires outside their rotation sim) → the timeline is
         // their own only credit path too (see timelineWindowsFor).
-        const selfApplicable = spec.triggerSkillType === 'intro' || spec.triggerSkillType === 'outro';
+        const selfApplicable = spec.selfApplicable ?? (spec.triggerSkillType === 'intro' || spec.triggerSkillType === 'outro');
         for (const sample of samples) {
             timeline.runs.push({
                 start: sample.start, end: sample.end, stacks: sample.stacks,
@@ -593,7 +596,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         }
         const list = timeline.memberStackedBuffWindows.get(segment.resonatorId) ?? [];
         list.push({
-            name: dispName, sonataName: `KIT · ${spec.label}`, trigger: spec.triggerSkillType ?? 'cast',
+            name: dispName, sonataName: spec.sourceLabel ?? `KIT · ${spec.label}`, trigger: spec.triggerSkillType ?? 'cast',
             bonusPct: spec.bonusPct, bonusKind: spec.bonusKind, element: spec.element, dmgType: spec.dmgType,
             maxStacks, start: intervals[0].start, end: intervals[intervals.length - 1].end,
             samples,

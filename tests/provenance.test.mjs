@@ -122,6 +122,7 @@ const REGISTRY = [
     { file: 'src/core/buffs/external-buffs.js', name: 'ELEMENT_RES_BASE', values: [28], status: 'technical', why: 'Attribute-id base for per-element resistance.' },
     { file: 'src/core/buffs/external-buffs.js', name: 'ELEMENT_RES_IGNORE_BASE', values: [100], status: 'technical', why: 'Attribute-id base for per-element RES ignore.' },
     { file: 'src/core/buffs/external-buffs.js', name: 'SCALE_BASE_POLICY', values: [9], status: 'technical', why: 'CalculationPolicy mode 9 (scale base).' },
+    { file: 'src/core/buffs/external-buffs.js', name: 'SKILL_CAST_EVENT', values: [2], status: 'technical', why: 'The buff event id BaseSkillComponent fires as a skill begins (TriggerEvents(2, …)).' },
     { file: 'src/core/buffs/conditional-buffs.js', name: 'ELEMENT_NAMES', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
     { file: 'src/core/buffs/sonata-buffs.js', name: 'ELEMENT_NAMES', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
     { file: 'src/core/buffs/weapon-buffs.js', name: 'ELEMENT_NAMES', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
