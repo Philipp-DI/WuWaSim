@@ -170,6 +170,14 @@ function effectsOf(resonator) {
         dataset.resonators.find(entry => entry.name === 'Sanhua').id)]);
     assert('a leading qualifier does not stop a name resolving',
         resolveNameToKeys('the next Heavy Attack Detonate', sanhua).join('|') === 'forte_heavy_detonate_damage');
+
+    // Luuk Herssen S3.1 writes "Mid-Attack", the game's typo for the "Mid-air
+    // Attack - Gavel of Earthshaker" his own Forte text names (#38).
+    const luuk = Object.keys(dataset.autoSkillMap[String(
+        dataset.resonators.find(entry => entry.name === 'Luuk Herssen').id)]);
+    assert('"Mid-Attack" is read as the category Mid-air Attack',
+        resolveNameToKeys('the next Mid-Attack - Gavel of Earthshaker', luuk).join('|')
+            === 'forte_heavy_gavel_of_earthshaker');
 }
 
 // ── Guard 1: no always-on multiplierUp may be scoped to nothing ──────────────

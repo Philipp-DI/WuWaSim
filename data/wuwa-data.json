@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-21T08:32:02.414Z",
+  "generatedAt": "2026-12-21T12:14:42.965Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -23916,6 +23916,7 @@
                 "type": "persist"
               },
               "skillKeys": [
+                "forte_heavy_gavel_of_earthshaker",
                 "skill_ichor_deposit"
               ]
             }
