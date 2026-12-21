@@ -231,10 +231,14 @@ def attribute_names(export_root):
                         'Define', 'Net', 'Protocol.js')
     with open(path, encoding='utf-8', errors='replace') as handle:
         source = handle.read()
-    start = source.index('e[0]="Proto_EAttributeType_None"')
-    window = source[start:start + 40000]
+    # The minifier renames the enum's helper variable between builds (3.7 `e[0]=`,
+    # 3.8 `t[0]=`), so the variable letter is matched, not pinned.
+    anchor = re.search(r'\w\[0\]="Proto_EAttributeType_None"', source)
+    if anchor is None:
+        raise SystemExit('attribute enum anchor Proto_EAttributeType_None not found in Protocol.js')
+    window = source[anchor.start():anchor.start() + 40000]
     names = {}
-    for number, name in re.findall(r'e\[(\d+)\]="(Proto_\w+)"\]=\1\b', window):
+    for number, name in re.findall(r'\w\[(\d+)\]="(Proto_\w+)"\]=\1\b', window):
         names.setdefault(int(number), name)
     if names.get(7) != 'Proto_Atk' or names.get(99) != 'Proto_IgnoreDefRate':
         raise SystemExit('attribute enum did not parse as expected — '

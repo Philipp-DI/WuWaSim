@@ -41,14 +41,6 @@ const EXCEPTIONS = {
     '1407.midair_mid_air_attack_2': INPUT_LABEL + ' (夏空-空中普攻2, mid-air basic 2)',
     '1412.forte_heavy_runic_chain_whip': INPUT_LABEL + ' (强化重击, enhanced heavy)',
     '1412.forte_heavy_runic_soliskin': INPUT_LABEL + ' (强化重击, enhanced heavy)',
-    '1413.midair_stringblade_1': INPUT_LABEL + ' (空中下落攻击, plunging attack)',
-    '1413.midair_stringblade_2': INPUT_LABEL + ' (空中下落攻击, plunging attack)',
-    '1413.midair_stringblade_3': INPUT_LABEL + ' (空中下落攻击, plunging attack)',
-    '1413.forte_basic_ephemeral_transcendence_1': INPUT_LABEL + ' (强化普攻1, enhanced basic 1)',
-    '1413.forte_basic_ephemeral_transcendence_2': INPUT_LABEL + ' (强化普攻2, enhanced basic 2)',
-    '1413.forte_basic_ephemeral_transcendence_3': INPUT_LABEL + ' (强化普攻3, enhanced basic 3)',
-    '1413.forte_basic_ephemeral_transcendence_4': INPUT_LABEL + ' (强化普攻4, enhanced basic 4)',
-    '1413.forte_heavy_heaven_s_reckoning_ephemeral_transcendence': INPUT_LABEL + ' (重击2, heavy 2; its 11-digit ids are 14130100 + hit index)',
     '1508.forte_heavy_sawring_blitz_3_falltone': INPUT_LABEL + ' (电锯第3段普攻-开车跳劈, chainsaw stage 3)',
     '1610.midair_azure_sword_stance': INPUT_LABEL + ' (【下落攻击】硬剑-下落攻击, plunging attack)',
     '1306.basic_dodge_counter_thunderoar_backstep': DODGE_COUNTER + ' (地面闪反-S2)',
@@ -56,11 +48,8 @@ const EXCEPTIONS = {
     '1202.heavy': UNVERIFIED + ' (120207 技能-移动射击强化退出, reached by the de-zero-pad fallback; damage Type 1 is heavy)',
     '1202.heavy_full_charge_heavy_attack': UNVERIFIED + ' (120207 技能-移动射击强化退出, as 1202.heavy)',
     '1412.forte_heavy_runic_outburst': UNVERIFIED + ' (1412202 强化重击; its damage is fired from AM_Attack03, rows 1412003/14120031)',
-    '1413.basic_dodge_counter_stringblade': UNVERIFIED + ' (14130120 御剑跳跃冲刺, stance; the dodge-counter rows are 14130130/14130131)',
-    '1413.forte_heavy_dodge_counter_ephemeral_transcendence': UNVERIFIED + ' (14130120 御剑跳跃冲刺, as above)',
-    '1413.basic_stringblade_1': 'WRONG ROW, known: longest-prefix tie picks 14130100 重击2 over 1413010 普攻1 ' +
-        '(draft issue "Qingxiao basic_stringblade_1 takes her Heavy Attack 2 timing", ' +
-        'docs/history/2026-11-22-qiuyuan-liberation-timing.md)',
+    // Lily's damage 151240032 is Stage 3 by its rate (48%, the kit's Stage 3; the 120% Dodge Counter is 151240031).
+    '1512.basic_3': UNVERIFIED + ' (151240032 闪反普通攻击3, dodge-counter basic 3, genre 5; her plain Stage 3 row is 15124003 普通攻击3, genre 0)',
 };
 
 const mismatches = new Set();

@@ -179,7 +179,10 @@ for (const resonator of dataset.resonators) {
     // S1.0, Lupa S2.0, Aemeath S2.2, Rebecca IH0.0, Hsin IH0.1, Jiyan S5.1,
     // Danjin S1.0, Cantarella IH1.0. Each counts its own trigger or is
     // stacksUnknown at 1; no solo reference rotation moved.
-    assert('the dataset still holds exactly 39 stackable effects', stackables.size === 39);
+    // 41 since 3.8: Lily S2.0 and S2.1, "each stack of Dream Aroma additionally increases
+    // Crit. Rate by 2% and Crit. DMG by 6%". Dream Aroma is not tracked, so both carry
+    // stackTrigger 'unknown' and resolve to one stack; both default OFF.
+    assert('the dataset still holds exactly 41 stackable effects', stackables.size === 41);
 
     // Each entry below was hand-checked against the kit text in wuwa-data.json.
     const expected = {

@@ -6752,6 +6752,22 @@
       "sort_index": 0,
       "formation_spine_skel": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Feixue/Portraits_Feixue.Portraits_Feixue-data",
       "formation_spine_atlas": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Feixue/Portraits_Feixue.Portraits_Feixue-atlas"
+    },
+    "81011108": {
+      "id": 81011108,
+      "suit_weapon_skin_id": 0,
+      "quality_id": 5,
+      "name": "Hiyuki",
+      "title_name": "Lune Noire",
+      "sub_dec_name": "Hiyuki - Deluxe Outfit",
+      "bg_description": "A costume Hiyuki wore while filming a movie with Startorch Academy students.\nHer gaze has lost none of its resolve or compassion, nor have her movements any of their grace. With blade and frost at her command, she remains as formidable as ever.",
+      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Feixue1_UI.T_IconRole_Pile_Feixue1_UI",
+      "portrait": "/Game/Aki/UI/UIResources/Common/Image/PixActivity/T_ActivityRoleFeixue.T_ActivityRoleFeixue",
+      "sort_index": 10,
+      "formation_spine_skel": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Feixue1/Portraits_Feixue_Skin1.Portraits_Feixue_Skin1-data",
+      "formation_spine_atlas": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Feixue1/Portraits_Feixue_Skin1.Portraits_Feixue_Skin1-atlas",
+      "skeleton": "/Game/Aki/UI/UIResources/Common/Spine/Skin/Feixue1/c_Feixue_Skin1.c_Feixue_Skin1-data",
+      "atlas": "/Game/Aki/UI/UIResources/Common/Spine/Skin/Feixue1/c_Feixue_Skin1.c_Feixue_Skin1-atlas"
     }
   },
   "forte": {

@@ -355,7 +355,10 @@ def scan(root, verbose=True):
     errors = []
     scanned = candidates = montage_count = table_count = 0
 
-    for dirpath, _dirs, files in os.walk(root):
+    for dirpath, dirs, files in os.walk(root):
+        # Game-mode copies of a moveset (CommonAnim_RoleTower, Data_RoleTower) are
+        # not the real cast; see extract_timings.py build_index.
+        dirs[:] = [d for d in dirs if not d.endswith('_RoleTower')]
         for fn in files:
             if not fn.endswith('.uasset'):
                 continue

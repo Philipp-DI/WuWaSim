@@ -2,13 +2,13 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-12-06T09:27:38.701Z",
-    "hitMapHash": "5123dc85a9a62bc6c254b6485fc72c3e470d5d61bee7a65886c1b7eb217973a3",
+    "generatedAt": "2026-12-20T16:31:36.883Z",
+    "hitMapHash": "ed989d87715041399afa0a031c9fce7103cffa17b20c42f7763f6962d54dcd83",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), longest exact-prefix match against that resonator's row ids, then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
-      "bulletChain": 1078,
-      "skillRow": 56,
-      "breakWeakness": 60
+      "bulletChain": 1105,
+      "skillRow": 39,
+      "breakWeakness": 61
     },
     "stepDurationRule": "stepDuration is the montage-derived length of the step, and stepDurationRule NAMES the marker it came from: \"nextAtt\" (TsAnimNotifyStateNextAtt opening -- the only rung that is a measurement of when the player may act), then \"skillEnd\" (TsAnimNotifyEndSkill), \"idleReturn\" (TsAnimNotifyFightStand), and finally \"sequenceLength\", the montage's authored length INCLUDING the idle-return tail, which is not a duration at all and is only defensible for a phase montage that has no tail. The rule ships beside the number because the previous single name (actionableAt) made the weakest rung indistinguishable from the strongest. Negative raw offsets clamp to 0. Damage is NOT part of this: see damageAt / resolvesAt.",
     "freezeTimeNote": "The TsAnimNotifyStateTimeStopRequest window ONLY. The shipped client JavaScript names that notify \"instance timer and all combat units buffs + skill cooldowns freeze\" -- exactly the freeze the sim models. The other freeze notify, TsAnimNotifyStateAbsoluteTimeStop, is named \"animation and bullet freeze\": it holds the animation without stopping any clock, so it is EXCLUDED and reported separately as freezeAnimationTime. Supersedes the HARDCODED_FREEZE_FRACTIONS estimate in sim.js for entries present here.",
@@ -19,9 +19,9 @@
     "sequenceLengthNote": "sequenceLength is the montage's full authored length, generally NOT the skill's effective duration -- WuWa follows every action with an idle-return tail (the TsAnimNotifyFightStand notify marks where it starts) when nothing cancels it, so the gap between skillEndAt/stepDuration and sequenceLength is that return-to-idle animation, not a measurement error. Kept for provenance; reachable as a duration only via stepDurationRule=\"sequenceLength\", which says so.",
     "abilityFieldsNote": "staminaCost (positive STA; the source is negative and x100) and interruptLevel are DT_SkillInfo ROW properties, and one animation is regularly reached from several rows. Both are null unless every such row agrees -- Camellya ships every Form B basic as a ground row (0 STA) and an air row (5 STA) pointing at the SAME montage, confirmed in-game as free on the ground. chainStage is the game's own 普攻N tag. switchBehavior holds WINDOWS, not flags: 切人结束技能 (\"switching ends the skill\") and 不能切人 (\"cannot switch out\") are timed AddTag states. isLoop is convention-based (asset _Loop / row 循环) because the montage carries no loop signal at all -- it flags that the measured times are per-ITERATION and must not be read as the whole action.",
     "coverage": {
-      "totalSkillMapKeys": 1161,
-      "resolved": 1134,
-      "resolvedPct": 97.7
+      "totalSkillMapKeys": 1176,
+      "resolved": 1144,
+      "resolvedPct": 97.3
     },
     "resonatorsInDatasetNotInExtraction": []
   },
@@ -5680,9 +5680,42 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 20,
         "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1108107001",
         "sourceMontage": "FemaleXL/TaiDaoNv/CommonAnim/AM_AttackBurst06pro.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_AttackBurst06pro.uasset",
+            "stepDuration": 2.5,
+            "nextAttAt": 2.5,
+            "nextAttDuration": 0.6667,
+            "skillEndAt": 2.5,
+            "freezeTime": 2.5,
+            "hitTimes": [
+              0.1667
+            ],
+            "bulletId": "1108107001",
+            "bulletName": "绯雪神刀强化重击-小打点",
+            "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_AttackBurst06pro_20011.uasset",
+            "stepDuration": 2.5,
+            "nextAttAt": 2.5,
+            "nextAttDuration": 0.6667,
+            "skillEndAt": 2.5,
+            "freezeTime": 2.5,
+            "hitTimes": [
+              0.1667
+            ],
+            "bulletId": "1108107001",
+            "bulletName": "绯雪神刀强化重击-小打点",
+            "hitStopSeconds": 0
+          }
+        ],
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -5986,9 +6019,42 @@
         ],
         "staminaCost": 0,
         "interruptLevel": 10,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1108031001",
         "sourceMontage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst01.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst01.uasset",
+            "stepDuration": 4,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 4,
+            "freezeTime": 4,
+            "hitTimes": [
+              3.5
+            ],
+            "bulletId": "1108031001",
+            "bulletName": "绯雪大招-拔刀-伤害子弹",
+            "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst01_20011.uasset",
+            "stepDuration": 4,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 4,
+            "freezeTime": 4,
+            "hitTimes": [
+              3.5
+            ],
+            "bulletId": "1108031001",
+            "bulletName": "绯雪大招-拔刀-伤害子弹",
+            "hitStopSeconds": 0
+          }
+        ],
         "freezeClass": "major",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -6032,7 +6098,7 @@
         "disambiguatedBySkillRow": true,
         "sourceBulletId": "1108131001",
         "sourceMontage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst02.uasset",
-        "montageCandidates": 2,
+        "montageCandidates": 3,
         "stepDurationSpread": 0,
         "variants": [
           {
@@ -6046,6 +6112,18 @@
             "bulletId": "1108131001",
             "bulletName": "绯雪神刀大招收刀-劈屏幕-0豆",
             "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst02_20011.uasset",
+            "stepDuration": 6,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 6,
+            "freezeTime": 6,
+            "hitTimes": null,
+            "bulletId": "1108131001",
+            "bulletName": "绯雪神刀大招收刀-劈屏幕-0豆",
             "hitStopSeconds": 0
           },
           {
@@ -7283,7 +7361,7 @@
         "disambiguatedBySkillRow": true,
         "sourceBulletId": "1110004108",
         "sourceMontage": "FemaleM/Suisui/CommonAnim/AM_Attack01_4_Lower.uasset",
-        "montageCandidates": 5,
+        "montageCandidates": 4,
         "stepDurationSpread": 0,
         "variants": [
           {
@@ -7309,18 +7387,6 @@
             "bulletId": "1110004108",
             "bulletName": "蓄力-无目标",
             "chosen": true,
-            "hitStopSeconds": 0
-          },
-          {
-            "montage": "FemaleM/Suisui/CommonAnim/AM_Attack01_4_Lower_Child.uasset",
-            "stepDuration": 1,
-            "nextAttAt": null,
-            "nextAttDuration": null,
-            "skillEndAt": 1,
-            "freezeTime": null,
-            "hitTimes": null,
-            "bulletId": "1110004108",
-            "bulletName": "蓄力-无目标",
             "hitStopSeconds": 0
           },
           {
@@ -42370,38 +42436,9 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 2,
-        "disambiguatedBySkillRow": true,
         "sourceBulletId": "141210101",
         "sourceMontage": "FemaleMS/Xigelika/CommonAnim/AM_Attack02_wind.uasset",
-        "montageCandidates": 2,
-        "stepDurationSpread": 0.0333,
-        "variants": [
-          {
-            "montage": "FemaleMS/Xigelika/CommonAnim/AM_Attack03_knife.uasset",
-            "stepDuration": 0.9,
-            "nextAttAt": 0.9,
-            "nextAttDuration": 0.9,
-            "skillEndAt": 1.0326,
-            "freezeTime": null,
-            "hitTimes": null,
-            "bulletId": "141210200",
-            "bulletName": "派生e50点表现子弹中心点x",
-            "hitStopSeconds": 0
-          },
-          {
-            "montage": "FemaleMS/Xigelika/CommonAnim/AM_Attack02_wind.uasset",
-            "stepDuration": 0.9333,
-            "nextAttAt": 0.9333,
-            "nextAttDuration": 1.7667,
-            "skillEndAt": 1.2015,
-            "freezeTime": null,
-            "hitTimes": null,
-            "bulletId": "141210101",
-            "bulletName": "【伤害】【聚】派生e_1",
-            "chosen": true,
-            "hitStopSeconds": 0
-          }
-        ],
+        "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -42711,138 +42748,193 @@
     },
     "1413": {
       "basic_stringblade_1": {
-        "stepDuration": 3,
-        "stepDurationRule": "skillEnd",
-        "freezeTime": 3,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": 3,
-        "idleReturnAt": null,
-        "sequenceLength": 8.333333,
-        "staminaCost": 0,
-        "interruptLevel": 6,
-        "switchBehavior": {
-          "cannotSwitch": [
-            {
-              "from": 0.0001,
-              "duration": 3
-            }
-          ]
-        },
+        "stepDuration": 0.4927,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.4927,
+        "nextAttDuration": 1.8171,
+        "skillEndAt": 0.8094,
+        "idleReturnAt": 6.191,
+        "sequenceLength": 7,
         "hitTimes": [
-          0.53,
-          0.73,
-          0.79,
-          0.97,
-          1,
-          1.2,
-          1.39,
-          1.5,
-          1.7,
-          1.9765
+          0.2467,
+          0.3772
         ],
-        "hitCount": 10,
-        "sourceSkillId": "14130100",
-        "sourceSkillName": "重击2",
-        "sourceSkillGenre": "heavy",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "hitCount": 2,
+        "damageAt": [
+          0.2467
+        ],
+        "resolvesAt": 0.2467,
+        "firstDamageAt": 0.2467,
+        "hitStopSeconds": 0.0594,
+        "montageTimes": {
+          "stepDuration": 0.4333,
+          "nextAttAt": 0.4333,
+          "resolvesAt": 0.2467
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "141301001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Attack01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "basic_stringblade_2": {
-        "stepDuration": 0.5333,
+        "stepDuration": 0.6224,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 0.5333,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.6224,
         "nextAttDuration": 0.8725,
-        "skillEndAt": 0.8207,
+        "skillEndAt": 0.9098,
         "idleReturnAt": 4.9911,
         "sequenceLength": 7.333333,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": [
           0.192,
-          0.4354
+          0.475
         ],
         "hitCount": 2,
-        "sourceSkillId": "1413020",
-        "sourceSkillName": "普攻2",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.192
+        ],
+        "resolvesAt": 0.192,
+        "firstDamageAt": 0.192,
+        "hitStopSeconds": 0.0891,
+        "montageTimes": {
+          "stepDuration": 0.5333,
+          "nextAttAt": 0.5333,
+          "resolvesAt": 0.192
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "141302001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Attack02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "basic_stringblade_3": {
-        "stepDuration": 0.7,
+        "stepDuration": 0.8193,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 0.7,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.8193,
         "nextAttDuration": 1.6714,
-        "skillEndAt": 1.2938,
+        "skillEndAt": 1.4131,
         "idleReturnAt": 7.3058,
         "sequenceLength": 8.966666,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": null,
         "hitCount": 0,
-        "sourceSkillId": "1413030",
-        "sourceSkillName": "普攻3",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.1037,
+          0.2083,
+          0.2994,
+          0.3433
+        ],
+        "resolvesAt": 0.3433,
+        "firstDamageAt": 0.1037,
+        "hitStopSeconds": 0.1193,
+        "montageTimes": {
+          "stepDuration": 0.7,
+          "nextAttAt": 0.7,
+          "resolvesAt": 0.2542
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": null,
+        "sourceBulletId": "141303001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Attack03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "basic_stringblade_4": {
-        "stepDuration": 0.7794,
+        "stepDuration": 0.8784,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
+        "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 0.7794,
+        "skillEndAt": 0.8784,
         "idleReturnAt": null,
         "sequenceLength": 10.166667,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": [
           0.2909,
-          0.4442,
-          0.5072,
-          0.5579,
-          0.6193
+          0.5432,
+          0.6062,
+          0.6569,
+          0.7183
         ],
         "hitCount": 5,
-        "sourceSkillId": "1413040",
-        "sourceSkillName": "普攻4",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.2909,
+          0.5432,
+          0.6062,
+          0.6569,
+          0.7183
+        ],
+        "resolvesAt": 0.7183,
+        "firstDamageAt": 0.2909,
+        "hitStopSeconds": 0.099,
+        "montageTimes": {
+          "stepDuration": 0.7794,
+          "nextAttAt": null,
+          "resolvesAt": 0.6193
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "141304001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Attack04.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "heavy_stringblade": {
-        "stepDuration": 2.1,
+        "stepDuration": 2.3529,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 2.1,
+        "freezeAnimationTime": null,
+        "nextAttAt": 2.3529,
         "nextAttDuration": 0.6102,
-        "skillEndAt": 2.4345,
+        "skillEndAt": 2.6874,
         "idleReturnAt": null,
         "sequenceLength": 5.066667,
+        "hitTimes": [
+          0.4396,
+          0.725,
+          0.9291,
+          1.8895
+        ],
+        "hitCount": 4,
+        "damageAt": [
+          0.4396,
+          0.725,
+          0.9291,
+          1.8895
+        ],
+        "resolvesAt": 1.8895,
+        "firstDamageAt": 0.4396,
+        "hitStopSeconds": 0.2529,
+        "montageTimes": {
+          "stepDuration": 2.1,
+          "nextAttAt": 2.1,
+          "resolvesAt": 1.6366
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 30,
         "interruptLevel": 6,
         "switchBehavior": {
@@ -42853,124 +42945,151 @@
             }
           ]
         },
-        "hitTimes": [
-          0.4396,
-          0.6656,
-          0.7954,
-          1.6366
-        ],
-        "hitCount": 4,
-        "sourceSkillId": "1413070",
-        "sourceSkillName": "重击1",
-        "sourceSkillGenre": "heavy",
+        "sourceBulletId": "141307001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Skill01.uasset",
+        "montageCandidates": 1,
         "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
-        "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "midair_stringblade_1": {
-        "stepDuration": 0.512821,
-        "stepDurationRule": "sequenceLength",
-        "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": null,
-        "idleReturnAt": null,
-        "sequenceLength": 0.512821,
-        "staminaCost": 30,
-        "interruptLevel": 2,
-        "hitTimes": null,
-        "hitCount": 0,
-        "sourceSkillId": "14130110",
-        "sourceSkillName": "空中下落攻击",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
-        "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
-        "provenance": "extracted"
-      },
-      "midair_stringblade_2": {
-        "stepDuration": 0.512821,
-        "stepDurationRule": "sequenceLength",
-        "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": null,
-        "idleReturnAt": null,
-        "sequenceLength": 0.512821,
-        "staminaCost": 30,
-        "interruptLevel": 2,
-        "hitTimes": null,
-        "hitCount": 0,
-        "sourceSkillId": "14130110",
-        "sourceSkillName": "空中下落攻击",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
-        "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
-        "provenance": "extracted"
-      },
-      "midair_stringblade_3": {
-        "stepDuration": 0.512821,
-        "stepDurationRule": "sequenceLength",
-        "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": null,
-        "idleReturnAt": null,
-        "sequenceLength": 0.512821,
-        "staminaCost": 30,
-        "interruptLevel": 2,
-        "hitTimes": null,
-        "hitCount": 0,
-        "sourceSkillId": "14130110",
-        "sourceSkillName": "空中下落攻击",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
-        "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
-        "provenance": "extracted"
-      },
-      "basic_plunging_attack": {
-        "stepDuration": 0.5097,
+        "stepDuration": 0.65,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5097,
+        "nextAttAt": 0.65,
+        "nextAttDuration": 1.2705,
+        "skillEndAt": 1.0514,
+        "idleReturnAt": null,
+        "sequenceLength": 5.6,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.0001
+        ],
+        "resolvesAt": 0.0001,
+        "firstDamageAt": 0.0001,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.65,
+          "nextAttAt": 0.65,
+          "resolvesAt": 0.0001
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1413011002",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AirAttack01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "midair_stringblade_2": {
+        "stepDuration": 0.7634,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.7634,
+        "nextAttDuration": 0.602,
+        "skillEndAt": 1.0688,
+        "idleReturnAt": null,
+        "sequenceLength": 5.166667,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.1964,
+          0.3016
+        ],
+        "resolvesAt": 0.3016,
+        "firstDamageAt": 0.1964,
+        "hitStopSeconds": 0.1188,
+        "montageTimes": {
+          "stepDuration": 0.6446,
+          "nextAttAt": 0.6446,
+          "resolvesAt": 0.2422
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1413011010",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackEX01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "midair_stringblade_3": {
+        "stepDuration": 0.3426,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.3426,
+        "nextAttDuration": 1.185,
+        "skillEndAt": 1.1436,
+        "idleReturnAt": 3.6146,
+        "sequenceLength": 5.1,
+        "hitTimes": [
+          0.001,
+          0.057
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.057
+        ],
+        "resolvesAt": 0.057,
+        "firstDamageAt": 0.057,
+        "hitStopSeconds": 0.099,
+        "montageTimes": {
+          "stepDuration": 0.2436,
+          "nextAttAt": 0.2436,
+          "resolvesAt": 0.0273
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 30,
+        "interruptLevel": 2,
+        "sourceBulletId": "1413011006",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AirAttack02_End.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_plunging_attack": {
+        "stepDuration": 0.5691,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.5691,
         "nextAttDuration": 0.8993,
-        "skillEndAt": 1.0446,
+        "skillEndAt": 1.104,
         "idleReturnAt": 3.6146,
         "sequenceLength": 5.3333,
         "hitTimes": [
           0.001,
-          0.139
+          0.1687
         ],
         "hitCount": 2,
         "damageAt": [
-          0.139
+          0.1687
         ],
-        "resolvesAt": 0.139,
-        "firstDamageAt": 0.139,
-        "hitStopSeconds": 0,
+        "resolvesAt": 0.1687,
+        "firstDamageAt": 0.1687,
+        "hitStopSeconds": 0.0594,
         "montageTimes": {
           "stepDuration": 0.5097,
           "nextAttAt": 0.5097,
           "resolvesAt": 0.139
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1413011001",
+            "at": 0.169
+          }
+        ],
         "staminaCost": 30,
         "interruptLevel": 2,
         "sourceBulletId": "1413011001",
@@ -42981,81 +43100,115 @@
         "provenance": "extracted"
       },
       "basic_dodge_counter_stringblade": {
-        "stepDuration": 5.1278,
-        "stepDurationRule": "skillEnd",
+        "stepDuration": 0.8193,
+        "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": 5.1278,
-        "idleReturnAt": null,
-        "sequenceLength": 8.233334,
-        "staminaCost": 0,
-        "interruptLevel": 6,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.8193,
+        "nextAttDuration": 1.6714,
+        "skillEndAt": 1.4131,
+        "idleReturnAt": 7.3058,
+        "sequenceLength": 8.966666,
         "hitTimes": null,
         "hitCount": 0,
-        "sourceSkillId": "14130120",
-        "sourceSkillName": "御剑跳跃冲刺",
-        "sourceSkillGenre": "stance",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.1037,
+          0.2083,
+          0.2994,
+          0.3433
+        ],
+        "resolvesAt": 0.3433,
+        "firstDamageAt": 0.1037,
+        "hitStopSeconds": 0.1193,
+        "montageTimes": {
+          "stepDuration": 0.7,
+          "nextAttAt": 0.7,
+          "resolvesAt": 0.2542
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": null,
+        "sourceBulletId": "1413012001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Attack03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "skill_judgement": {
-        "stepDuration": 1.3,
+        "stepDuration": 1.35,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 1.3,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.35,
         "nextAttDuration": 1.0738,
-        "skillEndAt": 1.3,
+        "skillEndAt": 1.35,
         "idleReturnAt": null,
         "sequenceLength": 10.933334,
-        "staminaCost": 0,
-        "interruptLevel": 5,
         "hitTimes": [
           0.07,
           0.07
         ],
         "hitCount": 2,
-        "sourceSkillId": "1413060",
-        "sourceSkillName": "派生2",
-        "sourceSkillGenre": "skill",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.07
+        ],
+        "resolvesAt": 0.07,
+        "firstDamageAt": 0.07,
+        "hitStopSeconds": 0.05,
+        "montageTimes": {
+          "stepDuration": 1.3,
+          "nextAttAt": 1.3,
+          "resolvesAt": 0.07
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 5,
+        "sourceBulletId": "141306001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackSpecial02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "skill_ascendant": {
-        "stepDuration": 0.95,
+        "stepDuration": 1.0787,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
+        "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 0.95,
+        "skillEndAt": 1.0787,
         "idleReturnAt": null,
         "sequenceLength": 6.666667,
-        "staminaCost": 0,
-        "interruptLevel": 5,
         "hitTimes": [
           0.2634,
           0.2642
         ],
         "hitCount": 2,
-        "sourceSkillId": "1413050",
-        "sourceSkillName": "派生1",
-        "sourceSkillGenre": "skill",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.2634,
+          0.2642
+        ],
+        "resolvesAt": 0.2642,
+        "firstDamageAt": 0.2634,
+        "hitStopSeconds": 0.1287,
+        "montageTimes": {
+          "stepDuration": 0.95,
+          "nextAttAt": null,
+          "resolvesAt": 0.2642
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 5,
+        "sourceBulletId": "141305001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackSpecial01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "liberation": {
@@ -43110,7 +43263,7 @@
               3.967
             ],
             "bulletId": "1413014001",
-            "bulletName": null,
+            "bulletName": "大招持续伤害1",
             "chosen": true,
             "hitStopSeconds": 0
           },
@@ -43127,7 +43280,7 @@
               3.967
             ],
             "bulletId": "1413014001",
-            "bulletName": null,
+            "bulletName": "大招持续伤害1",
             "hitStopSeconds": 0
           }
         ],
@@ -43136,14 +43289,34 @@
         "provenance": "extracted"
       },
       "intro": {
-        "stepDuration": 0.9531,
+        "stepDuration": 1.0818,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 0.9531,
+        "freezeAnimationTime": 0.5154,
+        "nextAttAt": 1.0818,
         "nextAttDuration": 1.0401,
-        "skillEndAt": 1.7668,
+        "skillEndAt": 1.8955,
         "idleReturnAt": null,
         "sequenceLength": 6.966667,
+        "hitTimes": [
+          0.5807,
+          0.7248
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.5807,
+          0.7248
+        ],
+        "resolvesAt": 0.7248,
+        "firstDamageAt": 0.5807,
+        "hitStopSeconds": 0.1287,
+        "montageTimes": {
+          "stepDuration": 0.9531,
+          "nextAttAt": 0.9531,
+          "resolvesAt": 0.5961
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -43154,176 +43327,229 @@
             }
           ]
         },
-        "hitTimes": [
-          0.5807,
-          0.5961
-        ],
-        "hitCount": 2,
-        "sourceSkillId": "14130150",
-        "sourceSkillName": "QTE",
-        "sourceSkillGenre": "intro",
+        "sourceBulletId": "1413015001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_QTE.uasset",
+        "montageCandidates": 1,
         "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
-        "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "forte_basic_ephemeral_transcendence_1": {
-        "stepDuration": 0.6446,
+        "stepDuration": 0.7634,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 0.6446,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.7634,
         "nextAttDuration": 0.602,
-        "skillEndAt": 0.95,
+        "skillEndAt": 1.0688,
         "idleReturnAt": null,
         "sequenceLength": 5.166667,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": null,
         "hitCount": 0,
-        "sourceSkillId": "1413080",
-        "sourceSkillName": "强化普攻1",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.1964,
+          0.3016,
+          0.3865
+        ],
+        "resolvesAt": 0.3865,
+        "firstDamageAt": 0.1964,
+        "hitStopSeconds": 0.1188,
+        "montageTimes": {
+          "stepDuration": 0.6446,
+          "nextAttAt": 0.6446,
+          "resolvesAt": 0.2974
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "141308001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackEX01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "forte_basic_ephemeral_transcendence_2": {
-        "stepDuration": 0.83,
+        "stepDuration": 0.9795,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 0.83,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.9795,
         "nextAttDuration": 0.8308,
-        "skillEndAt": 1.4,
+        "skillEndAt": 1.5495,
         "idleReturnAt": null,
         "sequenceLength": 4.666667,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": [
           0.2388,
-          0.2513,
-          0.2775,
-          0.3516,
-          0.3694
+          0.281,
+          0.3374,
+          0.4417,
+          0.4892
         ],
         "hitCount": 5,
-        "sourceSkillId": "1413081",
-        "sourceSkillName": "强化普攻2",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.2388,
+          0.281,
+          0.3374,
+          0.4417,
+          0.4892
+        ],
+        "resolvesAt": 0.4892,
+        "firstDamageAt": 0.2388,
+        "hitStopSeconds": 0.1495,
+        "montageTimes": {
+          "stepDuration": 0.83,
+          "nextAttAt": 0.83,
+          "resolvesAt": 0.3694
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "141308101",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackEX02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "forte_basic_ephemeral_transcendence_3": {
-        "stepDuration": 0.9,
+        "stepDuration": 0.9505,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 0.9,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.9505,
         "nextAttDuration": 0.6319,
-        "skillEndAt": 1.1667,
+        "skillEndAt": 1.2172,
         "idleReturnAt": null,
         "sequenceLength": 5.533333,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": [
           0.1667,
-          0.3179,
-          0.4748,
-          0.6332,
-          0.7915
+          0.3283,
+          0.4951,
+          0.6634,
+          0.8316
         ],
         "hitCount": 5,
-        "sourceSkillId": "1413082",
-        "sourceSkillName": "强化普攻3",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.1667,
+          0.3283,
+          0.4951,
+          0.6634,
+          0.8316
+        ],
+        "resolvesAt": 0.8316,
+        "firstDamageAt": 0.1667,
+        "hitStopSeconds": 0.0505,
+        "montageTimes": {
+          "stepDuration": 0.9,
+          "nextAttAt": 0.9,
+          "resolvesAt": 0.7915
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "141308201",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackEX03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "forte_basic_ephemeral_transcendence_4": {
-        "stepDuration": 1.3,
+        "stepDuration": 1.4683,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": 1.3,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.4683,
         "nextAttDuration": 0.9107,
-        "skillEndAt": 2.0004,
+        "skillEndAt": 2.1687,
         "idleReturnAt": null,
         "sequenceLength": 5.666667,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": [
-          0.9653,
-          1.1652
+          1.0049,
+          1.3335
         ],
         "hitCount": 2,
-        "sourceSkillId": "1413083",
-        "sourceSkillName": "强化普攻4",
-        "sourceSkillGenre": "basic",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.164,
+          0.3765,
+          0.5412,
+          0.7245,
+          1.0176
+        ],
+        "resolvesAt": 1.0176,
+        "firstDamageAt": 0.164,
+        "hitStopSeconds": 0.1683,
+        "montageTimes": {
+          "stepDuration": 1.3,
+          "nextAttAt": 1.3,
+          "resolvesAt": 0.978
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": null,
+        "sourceBulletId": "141308301",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackEX04.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "forte_heavy_dodge_counter_ephemeral_transcendence": {
-        "stepDuration": 5.1278,
-        "stepDurationRule": "skillEnd",
+        "stepDuration": 1.4683,
+        "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": 5.1278,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.4683,
+        "nextAttDuration": 0.9107,
+        "skillEndAt": 2.1687,
         "idleReturnAt": null,
-        "sequenceLength": 8.233334,
-        "staminaCost": 0,
-        "interruptLevel": 6,
-        "hitTimes": null,
-        "hitCount": 0,
-        "sourceSkillId": "14130120",
-        "sourceSkillName": "御剑跳跃冲刺",
-        "sourceSkillGenre": "stance",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "sequenceLength": 5.666667,
+        "hitTimes": [
+          1.0049,
+          1.3335
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.164,
+          0.3765,
+          0.5412,
+          0.7245,
+          1.0176
+        ],
+        "resolvesAt": 1.0176,
+        "firstDamageAt": 0.164,
+        "hitStopSeconds": 0.1683,
+        "montageTimes": {
+          "stepDuration": 1.3,
+          "nextAttAt": 1.3,
+          "resolvesAt": 0.978
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": null,
+        "sourceBulletId": "1413012004",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AttackEX04.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "forte_heavy_heaven_s_reckoning_ephemeral_transcendence": {
         "stepDuration": 3,
         "stepDurationRule": "skillEnd",
         "freezeTime": 3,
+        "freezeAnimationTime": 3,
         "nextAttAt": null,
         "nextAttDuration": null,
         "skillEndAt": 3,
         "idleReturnAt": null,
         "sequenceLength": 8.333333,
-        "staminaCost": 0,
-        "interruptLevel": 6,
-        "switchBehavior": {
-          "cannotSwitch": [
-            {
-              "from": 0.0001,
-              "duration": 3
-            }
-          ]
-        },
         "hitTimes": [
           0.53,
           0.73,
@@ -43337,15 +43563,43 @@
           1.9765
         ],
         "hitCount": 10,
-        "sourceSkillId": "14130100",
-        "sourceSkillName": "重击2",
-        "sourceSkillGenre": "heavy",
-        "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
+        "damageAt": [
+          0.53,
+          0.73,
+          0.79,
+          0.97,
+          1,
+          1.2,
+          1.39,
+          1.5,
+          1.7,
+          1.9765
+        ],
+        "resolvesAt": 1.9765,
+        "firstDamageAt": 0.53,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 3,
+          "nextAttAt": null,
+          "resolvesAt": 1.9765
+        },
         "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 6,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0.0001,
+              "duration": 3
+            }
+          ]
+        },
+        "sourceBulletId": "1413010001",
+        "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_Skill02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "__tunebreak__": {
@@ -56070,6 +56324,423 @@
         "weaponMatched": true
       }
     },
+    "1512": {
+      "basic_1": {
+        "stepDuration": 0.3995,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.3995,
+        "nextAttDuration": 0.4339,
+        "skillEndAt": 0.8333,
+        "idleReturnAt": 7.9333,
+        "sequenceLength": 8.266666,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.2667
+        ],
+        "resolvesAt": 0.2667,
+        "firstDamageAt": 0.2667,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.3995,
+          "nextAttAt": 0.3995,
+          "resolvesAt": 0.2667
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "151240011",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_2": {
+        "stepDuration": 0.7333,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.7333,
+        "nextAttDuration": 1.2667,
+        "skillEndAt": 2,
+        "idleReturnAt": 6.1667,
+        "sequenceLength": 6.5,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.0001,
+          0.2667
+        ],
+        "resolvesAt": 0.2667,
+        "firstDamageAt": 0.0001,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.7333,
+          "nextAttAt": 0.7333,
+          "resolvesAt": 0.2667
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "151240021",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack02.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleMS/Lili/CommonAnim/AM_QTE.uasset",
+            "stepDuration": 0.7333,
+            "nextAttAt": 0.7333,
+            "nextAttDuration": 1.2667,
+            "skillEndAt": 2,
+            "freezeTime": null,
+            "hitTimes": null,
+            "bulletId": "151240022",
+            "bulletName": null,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleMS/Lili/CommonAnim/AM_Attack02.uasset",
+            "stepDuration": 0.7333,
+            "nextAttAt": 0.7333,
+            "nextAttDuration": 1.2667,
+            "skillEndAt": 2,
+            "freezeTime": null,
+            "hitTimes": null,
+            "bulletId": "151240021",
+            "bulletName": null,
+            "chosen": true,
+            "hitStopSeconds": 0
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_3": {
+        "stepDuration": 0.4333,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 0.4333,
+        "nextAttDuration": 1.4,
+        "skillEndAt": 1.8333,
+        "idleReturnAt": 7.9971,
+        "sequenceLength": 8.4,
+        "staminaCost": 0,
+        "interruptLevel": 7,
+        "hitTimes": null,
+        "hitCount": 0,
+        "sourceSkillId": "151240032",
+        "sourceSkillName": "闪反普通攻击3",
+        "sourceSkillGenre": "dodgeCounter",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
+      },
+      "basic_4": {
+        "stepDuration": 1.2,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.2,
+        "nextAttDuration": 0.9667,
+        "skillEndAt": 2.1667,
+        "idleReturnAt": 6.8,
+        "sequenceLength": 7.133333,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.4333
+        ],
+        "resolvesAt": 0.4333,
+        "firstDamageAt": 0.4333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 1.2,
+          "nextAttAt": 1.2,
+          "resolvesAt": 0.4333
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "151240042",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack04.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_plunging_attack": {
+        "stepDuration": 0.4,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.4,
+        "nextAttDuration": 0.7667,
+        "skillEndAt": 1.1667,
+        "idleReturnAt": 6.8667,
+        "sequenceLength": 7.2,
+        "hitTimes": [
+          0.0667
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.0667
+        ],
+        "resolvesAt": 0.0667,
+        "firstDamageAt": 0.0667,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.4,
+          "nextAttAt": 0.4,
+          "resolvesAt": 0.0667
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 5,
+        "sourceBulletId": "151260012",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_AirAttack_End.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_dodge_counter": {
+        "stepDuration": 0.6,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.6,
+        "nextAttDuration": 0.6667,
+        "skillEndAt": 1.2667,
+        "idleReturnAt": 8,
+        "sequenceLength": 8.4,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.2333
+        ],
+        "resolvesAt": 0.2333,
+        "firstDamageAt": 0.2333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.6,
+          "nextAttAt": 0.6,
+          "resolvesAt": 0.2333
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "151240031",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "skill_reverie_blend": {
+        "stepDuration": 0.6667,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.6667,
+        "nextAttDuration": 1,
+        "skillEndAt": 1.1667,
+        "idleReturnAt": null,
+        "sequenceLength": 8,
+        "hitTimes": [
+          0.5
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.5
+        ],
+        "resolvesAt": 0.5,
+        "firstDamageAt": 0.5,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.6667,
+          "nextAttAt": 0.6667,
+          "resolvesAt": 0.5
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 5,
+        "sourceBulletId": "151260011",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Skill01_1.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "skill_nightmare_blend": {
+        "stepDuration": 0.6667,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.6667,
+        "nextAttDuration": 1,
+        "skillEndAt": 1.1667,
+        "idleReturnAt": null,
+        "sequenceLength": 8,
+        "hitTimes": [
+          0.5
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.5
+        ],
+        "resolvesAt": 0.5,
+        "firstDamageAt": 0.5,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.6667,
+          "nextAttAt": 0.6667,
+          "resolvesAt": 0.5
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 5,
+        "sourceBulletId": "151260011",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Skill01_1.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "intro_eternal_bloom": {
+        "stepDuration": 1.3667,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": 1.3667,
+        "nextAttAt": 1.3667,
+        "nextAttDuration": 0.4667,
+        "skillEndAt": 1.8333,
+        "idleReturnAt": null,
+        "sequenceLength": 6.166667,
+        "hitTimes": [
+          1.3333
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          1.3333
+        ],
+        "resolvesAt": 1.3333,
+        "firstDamageAt": 1.3333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 1.3667,
+          "nextAttAt": 1.3667,
+          "resolvesAt": 1.3333
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0,
+              "duration": 1.3667
+            }
+          ]
+        },
+        "sourceBulletId": "151280022",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Burst01_QTE.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_woven_phantasm": {
+        "stepDuration": 4.5,
+        "stepDurationRule": "sequenceLength",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": null,
+        "nextAttDuration": null,
+        "skillEndAt": null,
+        "idleReturnAt": null,
+        "sequenceLength": 4.5,
+        "hitTimes": [
+          0.0001,
+          0.5061
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.5061
+        ],
+        "resolvesAt": 0.5061,
+        "firstDamageAt": 0.5061,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 4.5,
+          "nextAttAt": null,
+          "resolvesAt": 0.5061
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 3,
+        "isPhaseOnly": true,
+        "sourceBulletId": "151250022",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_ChargeAttack02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "__tunebreak__": {
+        "stepDuration": 1.6,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 1.6,
+        "nextAttAt": 1.6,
+        "nextAttDuration": 0.4797,
+        "skillEndAt": 1.6,
+        "idleReturnAt": null,
+        "sequenceLength": 3.9,
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0.0001,
+              "duration": 1.6
+            }
+          ]
+        },
+        "hitTimes": [
+          1.2
+        ],
+        "hitCount": 1,
+        "sourceSkillId": "151210001",
+        "sourceSkillName": "手枪破弱",
+        "sourceSkillGenre": "tuneBreak",
+        "freezeClass": "major",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "breakWeakness",
+        "provenance": "extracted",
+        "weaponMatched": true
+      }
+    },
     "1601": {
       "basic_1": {
         "stepDuration": 0.493,
@@ -63627,7 +64298,7 @@
         "nextAttDuration": 1.7,
         "skillEndAt": 5.4,
         "idleReturnAt": null,
-        "sequenceLength": 14.966666,
+        "sequenceLength": 15.266666,
         "hitTimes": [
           4.2
         ],

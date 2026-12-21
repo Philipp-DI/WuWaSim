@@ -66,6 +66,7 @@
   "130": "SyncMaxStackFromAnotherBuffEffect",
   "131": "ReplaceAbnormalCueEffect",
   "132": "ModifyPassiveSkillProbability",
+  "134": "RecordAndRestoreStateEffect",
   "137": "BindBuffStackToProp",
   "1003": "AbnormalIce",
   "1004": "AbnormalFire",

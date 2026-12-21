@@ -65,6 +65,16 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('a cap on a strict drop cuts exactly', generateCandidates(1407, { cap: 1 }).length === 1);
 }
 
+// ── by default nothing is cut before the sim ─────────────────────────────────
+// Affinity does not predict the sim's ranking. At 3.8 Zani's (1507) true top 8,
+// ranked over all 136 of her candidates, sat at affinity ranks 3, 52, 68, 71,
+// 78, 119, 127 and 136; the 30 cut kept one of them and the card showed seven
+// teams 3-14k teamDps weaker. So the default simulates every candidate.
+{
+    assert('Zani gets every candidate by default',
+        generateCandidates(1507).length === generateCandidates(1507, { cap: Infinity }).length);
+}
+
 // ── no two UNLINKED MAIN_DPS in a generated team ─────────────────────────────
 // The real rule (mainDpsConflict in team-enum.js): 2+ carries are only allowed
 // when an explicit affinity hint links them — curated-team membership is one

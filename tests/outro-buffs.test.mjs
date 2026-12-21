@@ -152,7 +152,8 @@ function outroText(id) {
 
 // ── Coverage: every Outro has grants or a reason code ────────────────────────
 {
-    assert('the dataset has 60 resonators', dataset.resonators.length === 60);
+    // 61 since 3.8: Lily (1512).
+    assert('the dataset has 61 resonators', dataset.resonators.length === 61);
     for (const resonator of dataset.resonators) {
         const entry = extracted.resonators[String(resonator.id)];
         assert(`${resonator.name}: the extractor reached an Outro row`, entry?.skillRows?.length > 0);

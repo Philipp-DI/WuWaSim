@@ -1,0 +1,4270 @@
+{
+  "id": 1512,
+  "rarity": 5,
+  "weapon": 3,
+  "element": 5,
+  "tag": {
+    "1": {
+      "name": "Support and Healer",
+      "desc": "Improves team survivability",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelA1.SP_RoleLabelA1",
+      "color": "77ffb7"
+    },
+    "8": {
+      "name": "Traction",
+      "desc": "Pulls targets within range towards a specific position",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelC1.SP_RoleLabelC1",
+      "color": "77adff"
+    },
+    "13": {
+      "name": "DMG Amplification",
+      "desc": "Provides DMG Amplification for a specific Resonator in the team",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelC7.SP_RoleLabelC7",
+      "color": "ff7777"
+    }
+  },
+  "name": "Lily",
+  "nick_name": "",
+  "desc": "A young perfumer swept up in the Federated Cities' Resonator War, whose rare Resonance Ability made her a psychotherapist to the soldiers around her.\nShe could not stop the war. What a gentle girl could do was save whoever stood in front of her, with everything she had.",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.T_IconRoleHead256_77_UI",
+  "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Lili_UI.T_IconRole_Pile_Lili_UI",
+  "background_stand": "/Game/Aki/UI/UIResources/UiActivity/Image/RoleHalfBody/T_ActivityRoleOntrialHalfBodyLili.T_ActivityRoleOntrialHalfBodyLili",
+  "chara_info": {
+    "birth": "Unknown",
+    "sex": "Female",
+    "country": "<s>Federated Cities</s>",
+    "influence": "<s>Clotho Doctors Alliance</s>",
+    "info": "A young perfumer swept up in the Federated Cities' Resonator War, whose rare Resonance Ability made her a psychotherapist to the soldiers around her.\nShe could not stop the war. What a gentle girl could do was save whoever stood in front of her, with everything she had.",
+    "talent_name": "Dream Weaving",
+    "talent_doc": "[Forte Examination Report: RA2777-G]\nForte Overview: Tests reveal a <te href=850067>Rabelle's Curve</te> with a pronounced periodic waveform. Therefore, the subject is classified as a <te href=850068>Congenital Resonator</te>. Her <te href=850072>Tacet Mark</te> is located on her chest.\nSubsequent testing, read alongside her work as a perfumer, indicates that the subject has an acute sense of smell and can induce dreams in others with specially prepared perfumes. Duration varies from dream to dream but falls within a range of 15 to 60 minutes.\n<i>\"What a rare gift. Talent like this is exactly what the Mental Health Care Center at the Clotho Doctors Alliance has been short of.\"</i>\n<i>\"This report was written by the Clotho Doctors Alliance and has now been confirmed valid by <te href=851069>Startorch Academy</te>.\"</i>",
+    "talent_certification": "This student's waveform graph shows elliptical fluctuations. The Time Domain pattern is regular, with no sign of abnormal fluctuation. Examination results are determined to be within normal parameters.\nResonant Criticality: High. This member demonstrates high stability with minimal risk of <te href=850073>Overclocking</te>. Records indicate no history of Overclocking.\nA solitary acute fluctuation is present in the subject's historical curve. Readings normalized thereafter.\nGiven the subject's background, the fluctuation is dated to the Resonator War, when an incident drove her to overuse her Forte to the verge of Overclocking. The subsequent rapid return to baseline remains unexplained and is pending further testing. Preliminary analysis suggests the involvement of an external force acting on her frequency.\n<i>\"This Overclock assessment has been re-tested and confirmed by <te href=851069>Startorch Academy</te>.\"</i>",
+    "cv_name_cn": "CuCu",
+    "cv_name_jp": "Natsumi Takamori",
+    "cv_name_ko": "Kim I An",
+    "cv_name_en": "Yasmine Meaden"
+  },
+  "stories": [
+    {
+      "title": "When the Age Was at Peace",
+      "content": "\"Night wind carries my harp to the clouds;\nThe sun goes down where the shadows creep;\nFireflies swing their lanterns through the grass;\nI count the stars till they fall asleep...\"\nThe song came down the lane with a light step under it. The singer's shadow lay slanted across the flagstones and shivered whenever the wind came, as if it were not hers at all but something the dusk had lent her for the evening.\n\"Oh, look who it is. Our garden fairy. Lily's home.\"\nThe neighbours waved her over, and Lily, in her black-and-white dress, lifted the flowers from her basket one and two at a time and put them into their hands.\n\"May you laugh today, and again tomorrow.\"\nShe was the florist's daughter, and to her parents and practically the whole town, she'd been their treasure, their little princess. In spring she turned the garden over with a little trowel. In summer she danced to the cicadas. In autumn and winter she'd breathe on the window till it fogged and draw the whole family on it.\nA garden fairy, the whole town's little princess, was to pass her seasons among the flowers, watching them open and watching them fall. That was to have been the whole of it...\nThen one enormous noise broke the peace. She would remember the order of it all her life. The northern sky went dark. The birds rose out of the wood and spread across the light in a grey shadow. No one spoke. When it had passed, the world seemed emptied, and the lane was so quiet you could hear a pebble turn over on the flagstones.\n\"What was that?\"\n\"Couldn't tell you. Some celebration in the city, maybe.\"\nPeople put their heads out, had a look, and went back inside.\nIt was only afterward, long afterward, that Lily learned what it had been: the first shell of the war, on its way to her home."
+    },
+    {
+      "title": "When We Gave Promises",
+      "content": "Lily began her internship at the Clotho Doctors Alliance on her birthday.\nThere were no flowers, no cake, nobody from home. What welcomed her was the smell of disinfectant, which hung in those corridors all year and never thinned.\n\"New, are you? Right, then. Down to the laundry.\"\nSheets, blankets and pillowcases stiff with dried blood, heaped up and waiting for somebody to wash them. That was her first day's work at the Alliance. Early on she still wondered what had been done to the person each sheet came from, and said a small blessing over them. Then the blood got under her nails, and into the detergent, and into the water and down the drain, and somewhere in all of that her mind was rinsed as blank and white as the linen.\nShe lay awake all night holding her feelings down. In the dark she understood, better than she ever had, what she had come here to do. She had come so that more people would walk out of the war alive.\n\"Prof. Rabelle from Clotho Doctors Alliance will lead the grand rounds on 16 August...\"\nRabelle ran the Alliance in those days, and once a week he walked the wards with doctors and nurses from every department, so that the patients would be better looked after. Before long, Lily was one of the figures at the back of the group.\n\"Who's the attending on this one?\"\n\"Me... Professor...\"\nA hand rose slowly at the end of the line, and everyone turned to find a girl who looked younger than any of them. She came forward with her ears burning and began turning the pages of a thick file. She had been meticulous. The patient's temperature, day by day. The state of his mind. The dreams he had had. Even what he said in his fever.\n\"Professor. A surgeon can close a wound he can see. The ones he can't see are still there, and they open and close on their own. If a man is to be healed all the way through, Surgery and the Mental Health Care Center may need to take him on in joint treatment.\"\nWhen she finished, there was not a sound in the ward. The silence held until Rabelle closed the file in his hands.\n\"What's your name?\"\n\"...Lily. Lily Grace.\"\nAfter that, she became one of Rabelle's students, and soon the Alliance began to take the soldiers' minds as seriously as their bodies.\nShe was quick. She never stopped. And she caught what the others let pass. By any measure, she would make an exceptional doctor. But Rabelle saw the weakness in her early, and knew what it would cost her.\nThe day before she graduated, Rabelle called her to his office.\n\"Take this as my last piece of advice to you. Not from your teacher. From an old man.\"\n\"The most dangerous thing a doctor can do is lay her own heart against somebody else's wound. You hurt when they hurt. And it goes on until you can't tell which of the pain is theirs and which is yours.\"\n\"There's only so much you can carry, Lily. Don't go past it.\"\nShe wanted to tell him, \"I'm not sure I can.\" What came out was, \"Thank you.\"\nIt was the gentleness she had been born with, and it was the burden she was born to carry."
+    },
+    {
+      "title": "When We Remembered",
+      "content": "The field hospital nearest the front had been set up in an old office block, and Lily had been working there the better part of a year.\n\"Mr. Delio, how are we today? Anything you'd like to tell me?\"\nLily sat down by the bed. She called him mister, though what she was looking at was a student of eighteen or nineteen inside a uniform cut for a bigger man.\n\"Don't waste your breath, doctor. He hasn't said a word since they brought him in.\"\nLily didn't give up. \"That's all right. I'll sit with him a while. Mr. Delio, here's an idea. I'll talk, and you listen. How's that?\"\nShe came every day after that, and she told him what she remembered from before the war—what her family's garden had looked like, which flowers came up brightest, which of them were the toughest.\nThe days wore on. The shells drew nearer and fell back again, now like thunder traveling the rim of the sky, now like the earth turning over in its sleep. Then one afternoon, after the cannons fell silent, as she was settling into the chair to begin, Delio turned his head and pointed at a pot on the windowsill. \"Doctor. That flower you told me about. It's open. It really is tough, like you said.\"\nLily held her breath. It was the first time he had spoken.\n\"My home's in the south of the Federated Cities. We had a fruit tree by the door...\"\nHe talked a great deal that day. His home. His sister. His school years. While he talked, a smile got away from the corner of his mouth, and there was nothing in that hospital worth more.\nLily listened and said nothing. Her eyes stung, and it was all she could do to stay in the chair, so she folded her hands on her knees and gripped them hard, the way one would grip at something running out between the fingers.\nWhen he came to the part about graduating, he stopped, as though the memories had run out on him, and his face closed over again into the coldness it wore the rest of the time.\n\"I'm tired, doctor. We can pick it up tomorrow.\"\nLily drew the curtain for him and quietly said goodbye. In the office afterward, she wrote in his file: Recalling good things is itself a kind of healing. I believe this is a good start.\nThe next morning, before it was properly light, she woke to hurrying feet in the hall.\nThe officers had sealed off Delio's room. By the time they let her in, the bed was already gone. There was only a stool in the middle of the floor, and a rope above it.\n\"Why... He smiled yesterday... Why...\"\nShe thought about that last smile and understood, slowly, that it had been a farewell. A man at the edge of a cliff turned round one last time before he stepped off and took in everything in the world that was beautiful—his home, his sister, his school years—carefully, once more, and then did not look again.\n\"Doctor? What's the matter, are you unwell? Another one's in from the front, and he needs joint treatment. Everyone else is in the ward. You're the only one missing.\"\nThe officer's knock snapped Lily out of her thoughts and back into the room.\n\"I'm fine. I'll be right there.\"\nLily packed Delio's file away, and packed her own feelings away with it. She still came to the ward every day, and still talked with the soldiers who were left. But now she would look a man in the eyes before she opened her mouth. She had learned that some smiles are farewells, and some silences are cries for help."
+    },
+    {
+      "title": "When We Are Forgotten",
+      "content": "\"You're free now.\"\nShe could still hear the cat saying it.\nFree? Free to go where? Something deep in her mind made the choice for her, because her feet had already set out for the one place her memory still held onto: home, the Federated Cities.\n\"Fifth Sector. Miss Lily Grace?\" The official at the border turned her papers over and turned them back. They were a Resonator soldier's identification. He scratched his head and kept turning them, as though a different answer might work its way up to the surface. It was a long time before he found anything to say. \"Welcome back, Miss Grace. Only your country isn't here any more. This is the New Federation now. Welcome to the New Federation for the first time.\"\n\"Not here any more? What does that mean?\"\nShe took it for a joke at first. But there were the strange streets, and the strange buildings, and the strange way people looked at her, and she understood...\nTime in the Somnoire does not keep pace with time in the world. The Federated Cities she remembered had crumbled while she was away.\nShe wanted out from under the stares. She wanted to go home, even if only the thinnest chance of a home was left...\nClinging to that chance, she stumbled through the city, asking strangers, and from the broken pieces she could still describe, she assembled a direction home. But at the junction, Lily found that her house had become a tower burning with light from the pavement to the roof. A restaurant had taken the ground floor. Men and women in fine clothes were arranged along the window, and the lamps lacquered their laughing faces bright, so bright. She stood on the other side of the glass like someone from another world.\n\"Good evening, miss. Will you be dining with us?\"\n\"Our little princess is back. Go and wash your hands. Dinner's ready.\"\nThe waiter's voice fell exactly over her mother's. Her mother used to call her in to dinner from behind that door, in a voice that went up high and long. Now, standing here, she heard the old voice fall and smash on the ground.\nThe night came the whole way down. Lily hauled her case along a street that was taking her nowhere and stood in the gaps between the lamps, where the light drew her shadow out long and wrung it out of shape. And there she understood at last. The age had walked on past the Federated Cities, and shed the soldiers along with them, and nobody anywhere still held the memory that any of them had been here.\nShe folded down onto her heels, buried her face in her hands and cried. It went on for a long time before she got up, took the handle of the case, and walked on. She did not know where she was going. She knew only that she must not stop, because the moment she stopped she would truly have nowhere left to go."
+    },
+    {
+      "title": "When We Reach for Tomorrow",
+      "content": "\"I don't know why that war started. What I do know is what it left behind, in me, and in the people I saw. All the wounds that won't heal...\"\nIn a classroom at <te href=851069>Startorch Academy</te>, Lily stood at the lectern, swallowed her tears, and set the sentence down in front of the students without letting her voice waver.\nNo murmur ran along the rows. Nobody clapped. The students had no idea what they were supposed to feel. Sympathy? Anger? Grief?\nThen Lucilla knocked on the door. \"That's all for today, everyone. Lily, come with me.\"\nLucilla walked her up to the President's office. It had always been Lily who brewed the tea, Lily who did the tending; that was what a doctor was for. At Startorch Academy she found herself on the other end of it.\nLucilla eased a cup of coffee across the desk to her. It must have been too hot; Lily flinched at the first mouthful and made a small noise like a startled squirrel.\n\"Careful. Too hot? Too bitter? I'm still no good at coffee, clearly. You don't have to force it down...\"\n\"I'm all right, President Lucilla.\"\n\"I don't just mean the coffee. I mean all of it, everything you've been carrying. If it hurts, you don't have to keep...\"\n\"No. This is something I have to do. I promised them I'd tell as many people as I could what that war did to the people in it, so that it never happens again.\"\nSometimes, Lucilla thought the girl before her was every bit as stubborn as she herself had once been, back in the days when she staked the fate of Startorch Academy on the table and stood against a <te href=850074>Threnodian</te>.\n\"Well. All right, then.\"\n\"President, where are you going?\"\n\"Giving you some privacy. What I meant to say was: if it hurts, you don't have to keep telling it. And if you want to let it out anyway, then cry out loud. There is always some corner of the world that will take a person's crying. And don't worry, the President's office is very well soundproofed.\"\nThe door clicked shut, and the room was hers. She took the cup in both hands and smiled. The President probably never knew that Lily had made an agreement with herself: no more crying alone.\nAnd President Lucilla really was no good at coffee. Lily drank the cup down and found herself drowsy instead of sharp. She let go and went under on the sofa... and somewhere in the blur of the dream she came back to the Dream Abode, in the Somnoire.\n\"So you've come. You've got your color back. How is the world outside?\"\n\"Mm. Better than the dream. Gentler.\"\nLily told the keeper of the Dream Abode how her life at Startorch Academy had been.\n\"And are you happy now? Content? Does anything in you kindle at the thought of tomorrow, even a spark?\"\nLily nodded, and the keeper of the Dream Abode took the nod for an answer. It stretched itself out long, and nothing at all showed on its face.\n\"Good. It suits me too, your staying alive. So go on using those eyes of yours and see more of the real world for me. Now, time to wake.\"\nWhen she woke, Lucilla was already back at the desk, working.\n\"Ah. You're awake...\"\n\"Mm. Thank you, President Lucilla. I've been a trouble to all of you. I think it's time I was on my way.\"\n\"Have you decided where you'll go next?\"\n\"The New Federation... I want to look at it again, and get to know it properly this time.\""
+    }
+  ],
+  "voices": [
+    {
+      "type": 1,
+      "title": "Thoughts: I",
+      "content": "They say that when we die, we turn into stars... so the ones who love us can look up and find us anytime they so please.\nI once dreamed those stars came down and became people I could hold. I didn't have to look up anymore. Didn't have to cry. I sat beside them on a beautiful train, riding through the stars, flying through the night. I thought my time would stay frozen right there, forever. Then a new passenger stepped aboard. And time... started moving again.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_toplayer01.play_favor_word_lili_sys_toplayer01"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: II",
+      "content": "The war split my life clean in two.\nThe first half was an ordinary perfumer's life. If I had to paint a picture of it, I think... it'd be filled with the smell of wheat on a sunny day. Earth after rain. The sweetness of flowers in full bloom. Those wonderful, happy smells that always made me look forward to tomorrow.\nThe second half belonged to the battlefield. I became a medic. The smells I knew started disappearing, until only one was left: the sharp, cold sting of disinfectant. It seemed to erase every other smell that had made up my world till then, and I started dreading what tomorrow would bring.\nThen I escaped to that train. And somewhere along the way... I stopped smelling anything at all. The smells of the perfumer, the smells of the medic, neither part of me seemed to matter anymore. All I had left was one thought: \"Lily\" ought to disappear along with all the smells.\nIt wasn't until one particular dream that I finally understood...\nAll that beauty, all that pain—they kept weaving together, blending into something new. A fragrance that held the sweetness of life, and the weight of it, too. So I want to give it my all to follow that scent back to all the beautiful things I thought I'd lost.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_toplayer02.play_favor_word_lili_sys_toplayer02"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: III",
+      "content": "Would you like me to pick out a scent for you? Hm... let me think. I'd start with an oceanic-woody accord as the base, and finish with a white musk. Yes, I think that would suit you. You're a wanderer, roving across every corner of <te href=850079>Solaris</te>. The tide may carry your voice away, and the wind may blow away your scent. But an oceanic-woody composition like this? It's you. It carries both the freshness of sea mist, and the quiet, solitary calm of wood.\nYou walk your path alone, but little by little, you've been making your way into this world. I can feel it. That warm heart beating in your chest. It moves you, always in the moments that matter, to step forward and help. I feel like I saw such a figure in a dream once... So I'd finish with white musk, to bring out that unique quality of yours.\nDo you like it? If you do, I'd be happy to blend it for you.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_toplayer03.play_favor_word_lili_sys_toplayer03"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: IV",
+      "content": "On that train, so many soldiers' last wish was simply to go home. They all said \"home\" meant happiness.\nFor someone like me, what would \"home\" even be...? Hm, perhaps it's the Somnoire?\nI had my own little room there, and company to talk to. Even if... they were three inscrutable cats who came and went as they pleased.\nSometimes I'd brew flower tea, and they'd curl up beside me, and we'd watch all sorts of dreams drift by outside the window. Happy dreams. Sad dreams. Empty dreams... I'd take a sip of that warm tea, and it would spread through me. Was that... happiness? Or was it just the warmth of the tea?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_toplayer04.play_favor_word_lili_sys_toplayer04"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: V",
+      "content": "Do I have any plans for the future?\nI don't rightly know. The \"future\" always felt so far away to me. I could never quite picture what it might look like. But someone in a dream once told me: \"A blank canvas means endless possibilities. You can paint it with whatever colors you choose.\" So maybe I don't need to worry so much about what's coming. Maybe all I need to do is paint today, as best I can, with whatever colors I've got.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_toplayer05.play_favor_word_lili_sys_toplayer05"
+    },
+    {
+      "type": 1,
+      "title": "Lily's Hobby",
+      "content": "I do so enjoy the process of making perfume. It takes so much imagination and creativity. Standing at my workbench, surrounded by all those little bottles of essential oils, I sometimes feel like a painter before her palette. Except my colors are invisible. I have to rely on my sense of smell to catch 'em, and coax 'em all into singing together in balance.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_taste.play_favor_word_lili_sys_taste"
+    },
+    {
+      "type": 1,
+      "title": "Lily's Trouble",
+      "content": "The New Federation's culture, its way of life—it's all changed so much since my time. Since I came back, I can't help but feel like I don't quite belong anymore. There's so much I've got to learn if I want to find my place in this new world.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_worry.play_favor_word_lili_sys_worry"
+    },
+    {
+      "type": 1,
+      "title": "Favorite Food",
+      "content": "I do so love a creamy fruit cake. The fresh tang of the fruit balances the sweetness of the cream perfectly. And the decorating! There's just something lovely about piping those little scallops and swirls. Ivory and Ebony have been trying their hand at it, too. Though kittens being kittens, they always manage to turn our \"lessons\" into outright \"cake fights.\" You should see the kitchen after we're done...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_foodlike.play_favor_word_lili_sys_foodlike"
+    },
+    {
+      "type": 1,
+      "title": "Disliked Food",
+      "content": "Anything with a strong, pungent smell... I can't help it. My whole body recoils. I imagine it's because my nose is so finely tuned, being a perfumer and all. When I'm around that kind of food, the smell just about takes over every thought. My mind keeps whispering: \"It stinks. Trust me, it stinks,\" over and over...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_foodhate.play_favor_word_lili_sys_foodhate"
+    },
+    {
+      "type": 1,
+      "title": "Ideals",
+      "content": "My dreams... Suppose it's more like my reason to keep going each day. I'll carry the memory of that war for everyone who can't. I'll stop that tragedy from ever happening to anyone else. And I'll hold onto those words I wrote in my diary—\"May your soul wander no more.\" One step at a time, till my very last breath.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_dream.play_favor_word_lili_sys_dream"
+    },
+    {
+      "type": 1,
+      "title": "Chat: I",
+      "content": "I still keep a diary. But I reckon I ought to change how I start my entries now. No more \"Day such-and-such in the world of the dead.\" Instead, I should write the month and day. And the weather. Something like, \"Clear skies...\"",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_storyobj.play_favor_word_lili_sys_storyobj"
+    },
+    {
+      "type": 1,
+      "title": "Chat: II",
+      "content": "When the war first broke out, I had all these feelings bottled up inside. I wanted to find some way to let 'em out, but who was I supposed to be angry at? The officers who gave the orders? The enemy? I don't know... Sometimes, I even doubted myself—did this world hate me? Maybe that was its way of punishing me.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_storyexp.play_favor_word_lili_sys_storyexp"
+    },
+    {
+      "type": 1,
+      "title": "About Anna",
+      "content": "Lady Anna and I were close friends when we studied at the Clotho Doctors Alliance. We were sent to different war zones after, but we never stopped writing letters. Right up until I was sent to the Fifth Sector...\nLuckily, we both made it out alive. When I saw her again, she'd become the New Federation's \"Queen of the Deep,\" with powerful folks kneeling at her feet. But even now that she's taken her place among the powers that be, I'll never think ill of her. We always stood side by side, ever since our days in the Alliance. She's saving people in her own way, I'm sure of it. So... until we can stand beside each other again, I won't let myself break!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_about_anna.play_favor_word_lili_sys_about_anna"
+    },
+    {
+      "type": 1,
+      "title": "About Meta",
+      "content": "Meta calls itself the owner of the Somnoire and likes to compare itself to a <te href=850083>Sentinel</te>. But it doesn't carry that same weight or authority. Honestly, it's more like a child sometimes—mischievous, playful, curious about every little thing. I know it's got secrets, plenty of 'em. I know it probably saved me for its own reasons. But I don't need to know why. I have this life now, this quiet, simple life, and that's more than enough for me.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_about_meita.play_favor_word_lili_sys_about_meita"
+    },
+    {
+      "type": 1,
+      "title": "About Rabelle",
+      "content": "Professor Rabelle was one of my most important teachers back at the Clotho Doctors Alliance. He taught me more than just medicine. He taught me what it truly means to be a healer. That all we can do is give every last bit of ourselves to save every life we can. And trust that will be enough.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_about_labeier.play_favor_word_lili_sys_about_labeier"
+    },
+    {
+      "type": 1,
+      "title": "About Lucilla",
+      "content": "During my short stay at <te href=851069>Startorch Academy</te>, Miss Lucilla was ever so kind to me. It wasn't until later that I learned she was from the New Federation. When I told her my story, she didn't speak a word. She simply embraced me. The last person who held me like that was Cassandra. The two of them are quite alike... both warm, both steady, both a comfort to be near.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_about_luosela.play_favor_word_lili_sys_about_luosela"
+    },
+    {
+      "type": 1,
+      "title": "About Sigrika",
+      "content": "Before I returned to the New Federation, I spent some time at <te href=851069>Startorch Academy</te>. That's where I met Sigrika. We became fast friends. She has a rare gift for knowing when not to pry. She never pressed me about my past, and she never tried too hard to lift my spirits. But sometimes, she'd wear this quiet, lonely look on her face when she thought no one was watching. That's when it struck me. Here was this bright, vivacious girl, and yet she had no one waiting for her after her lessons.\nI don't like to assume, but... I think she might've suffered a loss too. Someone dear to her. And that's why she clung to me the way she did.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_about_xigelika.play_favor_word_lili_sys_about_xigelika"
+    },
+    {
+      "type": 1,
+      "title": "Birthday Wishes",
+      "content": "Close your eyes! I'll count to three, and then you can open 'em. Three, two, one... Happy birthday!\nI made this cake myself. Though I confess, Meta and the little ones pitched in a bit too. The candles are already lit, so go on, make a wish. I'll be right here, adding one of my own: \"May your tomorrows be filled with the sun's light, and may this world treat you gently...\"",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_birthcele.play_favor_word_lili_sys_birthcele"
+    },
+    {
+      "type": 1,
+      "title": "Idle: I",
+      "content": "Oh... no...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_idle_idle02.play_favor_word_lili_idle_idle02"
+    },
+    {
+      "type": 1,
+      "title": "Idle: II",
+      "content": "If I were to use that as a note... Mm...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_idle_idle03.play_favor_word_lili_idle_idle03"
+    },
+    {
+      "type": 1,
+      "title": "Self-Introduction",
+      "content": "Just call me Lily. If something's weighing on you, know you can always confide in me.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_introduction.play_favor_word_lili_sys_introduction"
+    },
+    {
+      "type": 1,
+      "title": "Greeting",
+      "content": "Past sorrows scatter with the wind. I pray this fragrance guides you forward.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_gacha.play_favor_word_lili_sys_gacha"
+    },
+    {
+      "type": 1,
+      "title": "Join Team: I",
+      "content": "Need a hand?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_jointeam_01.play_favor_word_lili_sys_jointeam_01"
+    },
+    {
+      "type": 1,
+      "title": "Join Team: II",
+      "content": "I'm not much of a fighter, but... I'll give it my best.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_jointeam_02.play_favor_word_lili_sys_jointeam_02"
+    },
+    {
+      "type": 1,
+      "title": "Join Team: III",
+      "content": "In your dream, I'll be there to light the way.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_jointeam_03.play_favor_word_lili_sys_jointeam_03"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: I",
+      "content": "All along, this was where the dream began...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_rankup01.play_favor_word_lili_sys_rankup01"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: II",
+      "content": "The \"monsters\" in my dreams... This time, I'll face 'em on my own.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_rankup02.play_favor_word_lili_sys_rankup02"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: III",
+      "content": "I'm grateful to Meta for the strength it gave me, truly I am. But to keep the promise I made to those soldiers, I need to grow stronger from within.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_rankup03.play_favor_word_lili_sys_rankup03"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: IV",
+      "content": "May every dream from here on become a beautiful memory.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_rankup04.play_favor_word_lili_sys_rankup04"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: V",
+      "content": "My fears, my worries, the ones I wanted to protect... they were all tucked away in a beautiful dreamland. I meant to stay there forever, to sleep and never wake. Then a dark silhouette, a face I can't quite recall, became a breath of wind and stirred me. In that moment, I knew. It was time to wake from that dream.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_sys_rankup05.play_favor_word_lili_sys_rankup05"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: I",
+      "content": "Need a different note.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk01_a_01.play_favor_word_lili_atk_heavyatk01_a_01"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: II",
+      "content": "Let the fragrance fill the air.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk01_a_02.play_favor_word_lili_atk_heavyatk01_a_02"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: III",
+      "content": "A new scent.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk01_a_03.play_favor_word_lili_atk_heavyatk01_a_03"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: IV",
+      "content": "This time...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk02_a_01.play_favor_word_lili_atk_heavyatk02_a_01"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: V",
+      "content": "Nightmares...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk02_a_02.play_favor_word_lili_atk_heavyatk02_a_02"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: VI",
+      "content": "Aim...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk02_a_03.play_favor_word_lili_atk_heavyatk02_a_03"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: VII",
+      "content": "Be braver.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk02_b_01.play_favor_word_lili_atk_heavyatk02_b_01"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: VIII",
+      "content": "Fade away.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk02_b_02.play_favor_word_lili_atk_heavyatk02_b_02"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: IX",
+      "content": "And fire.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_atk_heavyatk02_b_03.play_favor_word_lili_atk_heavyatk02_b_03"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: I",
+      "content": "Dissolve, reform...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_skill_skill01_01.play_favor_word_lili_skill_skill01_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: II",
+      "content": "Hold it steady.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_skill_skill01_02.play_favor_word_lili_skill_skill01_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: III",
+      "content": "Notes converge.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_skill_skill02_01.play_favor_word_lili_skill_skill02_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: IV",
+      "content": "A little shake...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_skill_skill02_02.play_favor_word_lili_skill_skill02_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: I",
+      "content": "This scent, into dreamland.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst01_01.play_favor_word_lili_burst_burst01_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: II",
+      "content": "May this dream never end.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst01_02.play_favor_word_lili_burst_burst01_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: III",
+      "content": "May the petals bloom once more.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst01_03.play_favor_word_lili_burst_burst01_03"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: IV",
+      "content": "Mm... bless your hearts...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst02_01.play_favor_word_lili_burst_burst02_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: V",
+      "content": "...Mm....",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst02_02.play_favor_word_lili_burst_burst02_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: VI",
+      "content": "...Hehe. Soft like velvet petals...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst03_01.play_favor_word_lili_burst_burst03_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: VII",
+      "content": "Hm? What time... is it?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst03_02.play_favor_word_lili_burst_burst03_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: VIII",
+      "content": "No... One more, let me save one more...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst04_01.play_favor_word_lili_burst_burst04_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: IX",
+      "content": "Huh... was that just a nightmare?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst04_02.play_favor_word_lili_burst_burst04_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: X",
+      "content": "Dreams... end here.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_burst_burst05.play_favor_word_lili_burst_burst05"
+    },
+    {
+      "type": 2,
+      "title": "Intro Skill: I",
+      "content": "Take cover.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_skill_qte.play_favor_word_lili_skill_qte"
+    },
+    {
+      "type": 2,
+      "title": "Intro Skill: II",
+      "content": "Goodnight, my nightmare.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_skill_qte_sp.play_favor_word_lili_skill_qte_sp"
+    },
+    {
+      "type": 2,
+      "title": "Dodge",
+      "content": "Careful now!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_limitdodge_01.play_favor_word_lili_com_limitdodge_01"
+    },
+    {
+      "type": 2,
+      "title": "Hit: I",
+      "content": "That hurts.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_behitfly_01.play_favor_word_lili_com_behitfly_01"
+    },
+    {
+      "type": 2,
+      "title": "Hit: II",
+      "content": "Why... has it come to this again?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_behitfly_03.play_favor_word_lili_com_behitfly_03"
+    },
+    {
+      "type": 2,
+      "title": "Injured: I",
+      "content": "Don't worry, I'm all right...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_hpdown01.play_favor_word_lili_com_hpdown01"
+    },
+    {
+      "type": 2,
+      "title": "Injured: II",
+      "content": "Even so, no retreat.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_hpdown02.play_favor_word_lili_com_hpdown02"
+    },
+    {
+      "type": 2,
+      "title": "Injured: III",
+      "content": "I've felt this pain before...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_hpdown03.play_favor_word_lili_com_hpdown03"
+    },
+    {
+      "type": 2,
+      "title": "Fallen: I",
+      "content": "The flowers... have withered...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_die_01.play_favor_word_lili_com_die_01"
+    },
+    {
+      "type": 2,
+      "title": "Fallen: II",
+      "content": "It can't end here...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_die_02.play_favor_word_lili_com_die_02"
+    },
+    {
+      "type": 2,
+      "title": "Fallen: III",
+      "content": "Is this a dream, or is it reality?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_die_03.play_favor_word_lili_com_die_03"
+    },
+    {
+      "type": 2,
+      "title": "Echo Summon",
+      "content": "You be careful, now.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_hxsummon.play_favor_word_lili_com_hxsummon"
+    },
+    {
+      "type": 2,
+      "title": "Echo Transform",
+      "content": "Help me.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_hxchange.play_favor_word_lili_com_hxchange"
+    },
+    {
+      "type": 2,
+      "title": "Enemies Near",
+      "content": "Ready or not?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_engage.play_favor_word_lili_com_engage"
+    },
+    {
+      "type": 2,
+      "title": "Glider",
+      "content": "My body... feels light as a feather.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_fly_01.play_favor_word_lili_com_fly_01"
+    },
+    {
+      "type": 2,
+      "title": "Sensor",
+      "content": "I'll sneak up nice and quiet.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_scan.play_favor_word_lili_com_scan"
+    },
+    {
+      "type": 2,
+      "title": "Dash",
+      "content": "This I know, I can't look back.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_accelerate.play_favor_word_lili_com_accelerate"
+    },
+    {
+      "type": 2,
+      "title": "Supply Chest: I",
+      "content": "A blessing I'll treasure most gladly.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_openbox_01.play_favor_word_lili_com_openbox_01"
+    },
+    {
+      "type": 2,
+      "title": "Supply Chest: II",
+      "content": "May every day bring such kind fortune.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_openbox_02.play_favor_word_lili_com_openbox_02"
+    },
+    {
+      "type": 2,
+      "title": "Supply Chest: III",
+      "content": "Please, tuck this away for later.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_lili_com_openbox_03.play_favor_word_lili_com_openbox_03"
+    }
+  ],
+  "goods": [
+    {
+      "title": "The First Perfume",
+      "content": "The first perfume Lily ever got right. It was high summer, and she built it around lemon and citrus so that whoever opened the bottle would catch the sun at its strongest. Even on days when rain drummed against the windowpane, this scent would still fill the room with sunlight.",
+      "icon": "/Game/Aki/UI/UIResources/UiRole/Image/Treasure/T_Treasure177_UI.T_Treasure177_UI"
+    },
+    {
+      "title": "Perfumer's Notebook",
+      "content": "The working notebook from Lily's perfumery days. When the war broke out, it became a journal instead, and what it holds now are the soldiers she knew, the years spent among them, and a piece of New Federation history that must not be forgotten.",
+      "icon": "/Game/Aki/UI/UIResources/UiRole/Image/Treasure/T_Treasure176_UI.T_Treasure176_UI"
+    },
+    {
+      "title": "Proof They Once Lived",
+      "content": "Dog tags worn by the Resonator soldiers of the Federated Cities. There was an unwritten pact among them: the last one standing gathers the fallen's tags and carries them forward.\nSo the weight fell to Lily, and she carried it without a word. She strung each tag onto the cord with care, as if that could keep their souls from scattering too far from home.\n\"I'll take you home. I promise.\"\nThe girl has kept that promise through every one of the long years since.",
+      "icon": "/Game/Aki/UI/UIResources/UiRole/Image/Treasure/T_Treasure178_UI.T_Treasure178_UI"
+    }
+  ],
+  "special_cook": {
+    "id": 80001062,
+    "name": "Crispy Lilies",
+    "desc": "Increases ATK of all Resonators in the team by 28% for 30m. Only effective on your own Resonators in Co-op Mode.",
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconCook/T_IconCook_SP_34_UI.T_IconCook_SP_34_UI",
+    "rarity": 3
+  },
+  "stats": {
+    "0": {
+      "1": {
+        "life": 1337,
+        "atk": 23,
+        "def": 90
+      },
+      "2": {
+        "life": 1449.5754,
+        "atk": 24.9366,
+        "def": 97.407
+      },
+      "3": {
+        "life": 1562.2845,
+        "atk": 26.8755,
+        "def": 104.823
+      },
+      "4": {
+        "life": 1674.9936,
+        "atk": 28.8144,
+        "def": 112.239
+      },
+      "5": {
+        "life": 1787.569,
+        "atk": 30.751,
+        "def": 119.655
+      },
+      "6": {
+        "life": 1900.2781,
+        "atk": 32.6899,
+        "def": 127.071
+      },
+      "7": {
+        "life": 2012.9872,
+        "atk": 34.6288,
+        "def": 134.487
+      },
+      "8": {
+        "life": 2125.5626,
+        "atk": 36.5654,
+        "def": 141.903
+      },
+      "9": {
+        "life": 2238.2717,
+        "atk": 38.5043,
+        "def": 149.319
+      },
+      "10": {
+        "life": 2350.9808,
+        "atk": 40.4432,
+        "def": 156.735
+      },
+      "11": {
+        "life": 2463.5562,
+        "atk": 42.3798,
+        "def": 164.151
+      },
+      "12": {
+        "life": 2576.2653,
+        "atk": 44.3187,
+        "def": 171.567
+      },
+      "13": {
+        "life": 2688.9744,
+        "atk": 46.2576,
+        "def": 178.983
+      },
+      "14": {
+        "life": 2801.6835,
+        "atk": 48.1965,
+        "def": 186.399
+      },
+      "15": {
+        "life": 2914.2589,
+        "atk": 50.1331,
+        "def": 193.815
+      },
+      "16": {
+        "life": 3026.968,
+        "atk": 52.072,
+        "def": 201.231
+      },
+      "17": {
+        "life": 3139.6771,
+        "atk": 54.0109,
+        "def": 208.647
+      },
+      "18": {
+        "life": 3252.2525,
+        "atk": 55.9475,
+        "def": 216.063
+      },
+      "19": {
+        "life": 3364.9616,
+        "atk": 57.8864,
+        "def": 223.479
+      },
+      "20": {
+        "life": 3477.6707,
+        "atk": 59.8253,
+        "def": 230.895
+      }
+    },
+    "1": {
+      "20": {
+        "life": 4368.9149,
+        "atk": 77.0753,
+        "def": 289.224
+      },
+      "21": {
+        "life": 4481.624,
+        "atk": 79.0119,
+        "def": 296.64
+      },
+      "22": {
+        "life": 4594.3331,
+        "atk": 80.9508,
+        "def": 304.056
+      },
+      "23": {
+        "life": 4706.9085,
+        "atk": 82.8897,
+        "def": 311.472
+      },
+      "24": {
+        "life": 4819.6176,
+        "atk": 84.8286,
+        "def": 318.888
+      },
+      "25": {
+        "life": 4932.3267,
+        "atk": 86.7652,
+        "def": 326.304
+      },
+      "26": {
+        "life": 5045.0358,
+        "atk": 88.7041,
+        "def": 333.72
+      },
+      "27": {
+        "life": 5157.6112,
+        "atk": 90.643,
+        "def": 341.136
+      },
+      "28": {
+        "life": 5270.3203,
+        "atk": 92.5796,
+        "def": 348.552
+      },
+      "29": {
+        "life": 5383.0294,
+        "atk": 94.5185,
+        "def": 355.968
+      },
+      "30": {
+        "life": 5495.6048,
+        "atk": 96.4574,
+        "def": 363.384
+      },
+      "31": {
+        "life": 5608.3139,
+        "atk": 98.394,
+        "def": 370.8
+      },
+      "32": {
+        "life": 5721.023,
+        "atk": 100.3329,
+        "def": 378.216
+      },
+      "33": {
+        "life": 5833.5984,
+        "atk": 102.2718,
+        "def": 385.632
+      },
+      "34": {
+        "life": 5946.3075,
+        "atk": 104.2084,
+        "def": 393.048
+      },
+      "35": {
+        "life": 6059.0166,
+        "atk": 106.1473,
+        "def": 400.464
+      },
+      "36": {
+        "life": 6171.7257,
+        "atk": 108.0862,
+        "def": 407.88
+      },
+      "37": {
+        "life": 6284.3011,
+        "atk": 110.0251,
+        "def": 415.296
+      },
+      "38": {
+        "life": 6397.0102,
+        "atk": 111.9617,
+        "def": 422.712
+      },
+      "39": {
+        "life": 6509.7193,
+        "atk": 113.9006,
+        "def": 430.128
+      },
+      "40": {
+        "life": 6622.2947,
+        "atk": 115.8395,
+        "def": 437.544
+      }
+    },
+    "2": {
+      "40": {
+        "life": 7513.6726,
+        "atk": 133.0895,
+        "def": 495.873
+      },
+      "41": {
+        "life": 7626.3817,
+        "atk": 135.0261,
+        "def": 503.289
+      },
+      "42": {
+        "life": 7738.9571,
+        "atk": 136.965,
+        "def": 510.705
+      },
+      "43": {
+        "life": 7851.6662,
+        "atk": 138.9039,
+        "def": 518.121
+      },
+      "44": {
+        "life": 7964.3753,
+        "atk": 140.8405,
+        "def": 525.537
+      },
+      "45": {
+        "life": 8076.9507,
+        "atk": 142.7794,
+        "def": 532.953
+      },
+      "46": {
+        "life": 8189.6598,
+        "atk": 144.7183,
+        "def": 540.369
+      },
+      "47": {
+        "life": 8302.3689,
+        "atk": 146.6572,
+        "def": 547.785
+      },
+      "48": {
+        "life": 8415.078,
+        "atk": 148.5938,
+        "def": 555.201
+      },
+      "49": {
+        "life": 8527.6534,
+        "atk": 150.5327,
+        "def": 562.617
+      },
+      "50": {
+        "life": 8640.3625,
+        "atk": 152.4716,
+        "def": 570.033
+      }
+    },
+    "3": {
+      "50": {
+        "life": 9531.7404,
+        "atk": 169.7216,
+        "def": 628.362
+      },
+      "51": {
+        "life": 9644.3158,
+        "atk": 171.6582,
+        "def": 635.778
+      },
+      "52": {
+        "life": 9757.0249,
+        "atk": 173.5971,
+        "def": 643.194
+      },
+      "53": {
+        "life": 9869.734,
+        "atk": 175.536,
+        "def": 650.61
+      },
+      "54": {
+        "life": 9982.3094,
+        "atk": 177.4726,
+        "def": 658.026
+      },
+      "55": {
+        "life": 10095.0185,
+        "atk": 179.4115,
+        "def": 665.442
+      },
+      "56": {
+        "life": 10207.7276,
+        "atk": 181.3504,
+        "def": 672.858
+      },
+      "57": {
+        "life": 10320.4367,
+        "atk": 183.2893,
+        "def": 680.274
+      },
+      "58": {
+        "life": 10433.0121,
+        "atk": 185.2259,
+        "def": 687.69
+      },
+      "59": {
+        "life": 10545.7212,
+        "atk": 187.1648,
+        "def": 695.106
+      },
+      "60": {
+        "life": 10658.4303,
+        "atk": 189.1037,
+        "def": 702.522
+      }
+    },
+    "4": {
+      "60": {
+        "life": 11549.6745,
+        "atk": 206.3537,
+        "def": 760.86
+      },
+      "61": {
+        "life": 11662.3836,
+        "atk": 208.2903,
+        "def": 768.276
+      },
+      "62": {
+        "life": 11775.0927,
+        "atk": 210.2292,
+        "def": 775.692
+      },
+      "63": {
+        "life": 11887.6681,
+        "atk": 212.1681,
+        "def": 783.108
+      },
+      "64": {
+        "life": 12000.3772,
+        "atk": 214.1047,
+        "def": 790.524
+      },
+      "65": {
+        "life": 12113.0863,
+        "atk": 216.0436,
+        "def": 797.94
+      },
+      "66": {
+        "life": 12225.6617,
+        "atk": 217.9825,
+        "def": 805.347
+      },
+      "67": {
+        "life": 12338.3708,
+        "atk": 219.9191,
+        "def": 812.763
+      },
+      "68": {
+        "life": 12451.0799,
+        "atk": 221.858,
+        "def": 820.179
+      },
+      "69": {
+        "life": 12563.789,
+        "atk": 223.7969,
+        "def": 827.595
+      },
+      "70": {
+        "life": 12676.3644,
+        "atk": 225.7358,
+        "def": 835.011
+      }
+    },
+    "5": {
+      "70": {
+        "life": 13567.7423,
+        "atk": 237.2358,
+        "def": 893.349
+      },
+      "71": {
+        "life": 13680.4514,
+        "atk": 239.1724,
+        "def": 900.765
+      },
+      "72": {
+        "life": 13793.0268,
+        "atk": 241.1113,
+        "def": 908.181
+      },
+      "73": {
+        "life": 13905.7359,
+        "atk": 243.0502,
+        "def": 915.597
+      },
+      "74": {
+        "life": 14018.445,
+        "atk": 244.9868,
+        "def": 923.013
+      },
+      "75": {
+        "life": 14131.0204,
+        "atk": 246.9257,
+        "def": 930.429
+      },
+      "76": {
+        "life": 14243.7295,
+        "atk": 248.8646,
+        "def": 937.845
+      },
+      "77": {
+        "life": 14356.4386,
+        "atk": 250.8012,
+        "def": 945.261
+      },
+      "78": {
+        "life": 14469.014,
+        "atk": 252.7401,
+        "def": 952.677
+      },
+      "79": {
+        "life": 14581.7231,
+        "atk": 254.679,
+        "def": 960.093
+      },
+      "80": {
+        "life": 14694.4322,
+        "atk": 256.6179,
+        "def": 967.509
+      }
+    },
+    "6": {
+      "80": {
+        "life": 15585.8101,
+        "atk": 268.1179,
+        "def": 1025.838
+      },
+      "81": {
+        "life": 15698.3855,
+        "atk": 270.0545,
+        "def": 1033.254
+      },
+      "82": {
+        "life": 15811.0946,
+        "atk": 271.9934,
+        "def": 1040.67
+      },
+      "83": {
+        "life": 15923.8037,
+        "atk": 273.9323,
+        "def": 1048.086
+      },
+      "84": {
+        "life": 16036.3791,
+        "atk": 275.8689,
+        "def": 1055.502
+      },
+      "85": {
+        "life": 16149.0882,
+        "atk": 277.8078,
+        "def": 1062.918
+      },
+      "86": {
+        "life": 16261.7973,
+        "atk": 279.7467,
+        "def": 1070.334
+      },
+      "87": {
+        "life": 16374.3727,
+        "atk": 281.6833,
+        "def": 1077.75
+      },
+      "88": {
+        "life": 16487.0818,
+        "atk": 283.6222,
+        "def": 1085.166
+      },
+      "89": {
+        "life": 16599.7909,
+        "atk": 285.5611,
+        "def": 1092.582
+      },
+      "90": {
+        "life": 16712.5,
+        "atk": 287.5,
+        "def": 1099.998
+      }
+    }
+  },
+  "stats_weakness": {
+    "weakness_build_up": 0,
+    "weakness_build_up_max": 10000,
+    "weakness_total_bonus": 0,
+    "break_weakness_ratio": 10000,
+    "weakness_mastery": 0
+  },
+  "level_exp": [
+    0,
+    400,
+    400,
+    500,
+    600,
+    700,
+    900,
+    1000,
+    1200,
+    1300,
+    1500,
+    1700,
+    2000,
+    2200,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4300,
+    4600,
+    5000,
+    5400,
+    5800,
+    6300,
+    6700,
+    7200,
+    7700,
+    8200,
+    8700,
+    9300,
+    9800,
+    10400,
+    11000,
+    11700,
+    12300,
+    13000,
+    13700,
+    14400,
+    15100,
+    15900,
+    16700,
+    17500,
+    18300,
+    19200,
+    20000,
+    20900,
+    21900,
+    22800,
+    23800,
+    24800,
+    25800,
+    26900,
+    28000,
+    29100,
+    30300,
+    31400,
+    32600,
+    33900,
+    35100,
+    36400,
+    37700,
+    39100,
+    40500,
+    41900,
+    43300,
+    44800,
+    46300,
+    47900,
+    49500,
+    51100,
+    52800,
+    54500,
+    56200,
+    58000,
+    59800,
+    61600,
+    63500,
+    65400,
+    67400,
+    69400,
+    71400,
+    73500,
+    75600,
+    77800,
+    80000,
+    82300,
+    84600,
+    86900,
+    105600,
+    107400,
+    110000,
+    113600,
+    118600,
+    125500,
+    134900,
+    147300,
+    163600,
+    184500
+  ],
+  "skill_trees": {
+    "1": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Mend and Cleanse",
+        "desc": "<size=40><color=Title>Basic Attack</color></size>\n{Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} repeatedly or hold <color=Highlight>Normal Attack</color> to perform up to 4 consecutive attacks, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Mid-air Attack</color></size>\nConsume STA to perform a Plunging Attack, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Dodge Counter</color></size>\n{Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Normal Attack</color> shortly after a successful Dodge to attack the target, dealing <color=Light>Spectro DMG</color>. {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Normal Attack</color> shortly after casting this skill to cast Basic Attack Stage 4.",
+        "param": [],
+        "simple_desc": "<size=40><color=Title>Basic Attack</color></size>\nDeal <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Mid-air Attack</color></size>\nConsume STA to perform a Plunging Attack, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Dodge Counter</color></size>\n{Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Normal Attack</color> shortly after a successful Dodge to attack the target, dealing <color=Light>Spectro DMG</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorGun.SP_IconNorGun",
+        "type": "Normal Attack",
+        "level": {
+          "1": {
+            "name": "Basic Attack Stage 1 DMG",
+            "param": [
+              [
+                "32.00%",
+                "34.63%",
+                "37.25%",
+                "40.93%",
+                "43.55%",
+                "46.57%",
+                "50.77%",
+                "54.96%",
+                "59.16%",
+                "63.62%",
+                "68.87%",
+                "74.12%",
+                "79.37%",
+                "84.62%",
+                "89.86%",
+                "95.11%",
+                "100.36%",
+                "105.61%",
+                "110.86%",
+                "116.10%"
+              ]
+            ],
+            "format": null
+          },
+          "2": {
+            "name": "Basic Attack Stage 2 DMG",
+            "param": [
+              [
+                "14.66%+14.66%*3",
+                "15.87%+15.87%*3",
+                "17.07%+17.07%*3",
+                "18.75%+18.75%*3",
+                "19.95%+19.95%*3",
+                "21.34%+21.34%*3",
+                "23.26%+23.26%*3",
+                "25.18%+25.18%*3",
+                "27.11%+27.11%*3",
+                "29.15%+29.15%*3",
+                "31.55%+31.55%*3",
+                "33.96%+33.96%*3",
+                "36.36%+36.36%*3",
+                "38.77%+38.77%*3",
+                "41.17%+41.17%*3",
+                "43.58%+43.58%*3",
+                "45.98%+45.98%*3",
+                "48.38%+48.38%*3",
+                "50.79%+50.79%*3",
+                "53.19%+53.19%*3"
+              ]
+            ],
+            "format": null
+          },
+          "3": {
+            "name": "Basic Attack Stage 3 DMG",
+            "param": [
+              [
+                "48.00%",
+                "51.94%",
+                "55.88%",
+                "61.39%",
+                "65.32%",
+                "69.85%",
+                "76.15%",
+                "82.44%",
+                "88.74%",
+                "95.43%",
+                "103.31%",
+                "111.18%",
+                "119.05%",
+                "126.92%",
+                "134.79%",
+                "142.67%",
+                "150.54%",
+                "158.41%",
+                "166.28%",
+                "174.15%"
+              ]
+            ],
+            "format": null
+          },
+          "4": {
+            "name": "Basic Attack Stage 4 DMG",
+            "param": [
+              [
+                "19.34%*3+19.34%",
+                "20.93%*3+20.93%",
+                "22.52%*3+22.52%",
+                "24.74%*3+24.74%",
+                "26.32%*3+26.32%",
+                "28.15%*3+28.15%",
+                "30.68%*3+30.68%",
+                "33.22%*3+33.22%",
+                "35.76%*3+35.76%",
+                "38.45%*3+38.45%",
+                "41.63%*3+41.63%",
+                "44.80%*3+44.80%",
+                "47.97%*3+47.97%",
+                "51.14%*3+51.14%",
+                "54.31%*3+54.31%",
+                "57.49%*3+57.49%",
+                "60.66%*3+60.66%",
+                "63.83%*3+63.83%",
+                "67.00%*3+67.00%",
+                "70.17%*3+70.17%"
+              ]
+            ],
+            "format": null
+          },
+          "5": {
+            "name": "Plunging Attack DMG",
+            "param": [
+              [
+                "57.60%",
+                "62.33%",
+                "67.05%",
+                "73.66%",
+                "78.39%",
+                "83.82%",
+                "91.38%",
+                "98.93%",
+                "106.49%",
+                "114.52%",
+                "123.97%",
+                "133.41%",
+                "142.86%",
+                "152.31%",
+                "161.75%",
+                "171.20%",
+                "180.64%",
+                "190.09%",
+                "199.54%",
+                "208.98%"
+              ]
+            ],
+            "format": null
+          },
+          "6": {
+            "name": "Dodge Counter DMG",
+            "param": [
+              [
+                "120.00%",
+                "129.84%",
+                "139.68%",
+                "153.46%",
+                "163.30%",
+                "174.62%",
+                "190.36%",
+                "206.10%",
+                "221.85%",
+                "238.58%",
+                "258.26%",
+                "277.94%",
+                "297.62%",
+                "317.30%",
+                "336.98%",
+                "356.66%",
+                "376.34%",
+                "396.02%",
+                "415.70%",
+                "435.38%"
+              ]
+            ],
+            "format": null
+          },
+          "7": {
+            "name": "Mid-air Attack STA Cost",
+            "param": [
+              [
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30"
+              ]
+            ],
+            "format": null
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43021021,
+              "value": 2
+            },
+            {
+              "key": 41100061,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43021021,
+              "value": 3
+            },
+            {
+              "key": 41100061,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43021022,
+              "value": 2
+            },
+            {
+              "key": 41100062,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43021022,
+              "value": 3
+            },
+            {
+              "key": 41100062,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43021023,
+              "value": 3
+            },
+            {
+              "key": 41100063,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43021023,
+              "value": 5
+            },
+            {
+              "key": 41100063,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43021024,
+              "value": 2
+            },
+            {
+              "key": 41100064,
+              "value": 2
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43021024,
+              "value": 3
+            },
+            {
+              "key": 41100064,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43021024,
+              "value": 6
+            },
+            {
+              "key": 41100064,
+              "value": 4
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "151240011": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              3200,
+              3463,
+              3725,
+              4093,
+              4355,
+              4657,
+              5077,
+              5496,
+              5916,
+              6362,
+              6887,
+              7412,
+              7937,
+              8462,
+              8986,
+              9511,
+              10036,
+              10561,
+              11086,
+              11610
+            ],
+            "energy": 100,
+            "element_power": 260,
+            "hardness_lv": 10000,
+            "tough_lv": 4000,
+            "weakness_lvl": 3200
+          },
+          "151240021": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1466,
+              1587,
+              1707,
+              1875,
+              1995,
+              2134,
+              2326,
+              2518,
+              2711,
+              2915,
+              3155,
+              3396,
+              3636,
+              3877,
+              4117,
+              4358,
+              4598,
+              4838,
+              5079,
+              5319
+            ],
+            "energy": 46,
+            "element_power": 120,
+            "hardness_lv": 10000,
+            "tough_lv": 1833,
+            "weakness_lvl": 1466
+          },
+          "151240022": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1466,
+              1587,
+              1707,
+              1875,
+              1995,
+              2134,
+              2326,
+              2518,
+              2711,
+              2915,
+              3155,
+              3396,
+              3636,
+              3877,
+              4117,
+              4358,
+              4598,
+              4838,
+              5079,
+              5319
+            ],
+            "energy": 46,
+            "element_power": 120,
+            "hardness_lv": 10000,
+            "tough_lv": 1833,
+            "weakness_lvl": 1466
+          },
+          "151240031": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              12000,
+              12984,
+              13968,
+              15346,
+              16330,
+              17462,
+              19036,
+              20610,
+              22185,
+              23858,
+              25826,
+              27794,
+              29762,
+              31730,
+              33698,
+              35666,
+              37634,
+              39602,
+              41570,
+              43538
+            ],
+            "energy": 300,
+            "element_power": 780,
+            "hardness_lv": 10000,
+            "tough_lv": 12000,
+            "weakness_lvl": 9600
+          },
+          "151240032": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              4800,
+              5194,
+              5588,
+              6139,
+              6532,
+              6985,
+              7615,
+              8244,
+              8874,
+              9543,
+              10331,
+              11118,
+              11905,
+              12692,
+              13479,
+              14267,
+              15054,
+              15841,
+              16628,
+              17415
+            ],
+            "energy": 150,
+            "element_power": 390,
+            "hardness_lv": 10000,
+            "tough_lv": 6000,
+            "weakness_lvl": 4800
+          },
+          "151240041": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1934,
+              2093,
+              2252,
+              2474,
+              2632,
+              2815,
+              3068,
+              3322,
+              3576,
+              3845,
+              4163,
+              4480,
+              4797,
+              5114,
+              5431,
+              5749,
+              6066,
+              6383,
+              6700,
+              7017
+            ],
+            "energy": 61,
+            "element_power": 158,
+            "hardness_lv": 10000,
+            "tough_lv": 2418,
+            "weakness_lvl": 1934
+          },
+          "151240042": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1934,
+              2093,
+              2252,
+              2474,
+              2632,
+              2815,
+              3068,
+              3322,
+              3576,
+              3845,
+              4163,
+              4480,
+              4797,
+              5114,
+              5431,
+              5749,
+              6066,
+              6383,
+              6700,
+              7017
+            ],
+            "energy": 61,
+            "element_power": 158,
+            "hardness_lv": 10000,
+            "tough_lv": 2418,
+            "weakness_lvl": 1934
+          },
+          "151260012": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              5760,
+              6233,
+              6705,
+              7366,
+              7839,
+              8382,
+              9138,
+              9893,
+              10649,
+              11452,
+              12397,
+              13341,
+              14286,
+              15231,
+              16175,
+              17120,
+              18064,
+              19009,
+              19954,
+              20898
+            ],
+            "energy": 180,
+            "element_power": 468,
+            "hardness_lv": 10000,
+            "tough_lv": 7200,
+            "weakness_lvl": 5760
+          }
+        }
+      }
+    },
+    "2": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 2,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Dream Blend",
+        "desc": "<size=40><color=Title>Resonance Skill - Nightmare Blend</color></size>\nLily starts with <color=Highlight>Heavy Attack - Woven Fairytale</color> by default. When <color=Highlight>Heavy Attack - Woven Fairytale</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} Resonance Skill to deal <color=Light>Spectro DMG</color> to nearby targets, then switch to <color=Highlight>Heavy Attack - Woven Phantasm</color>.\nThis skill shares a Cooldown with <color=Highlight>Resonance Skill - Reverie Blend</color>.\n<size=10></size>\n<size=40><color=Title>Resonance Skill - Reverie Blend</color></size>\nWhen <color=Highlight>Heavy Attack - Woven Phantasm</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} Resonance Skill to deal <color=Light>Spectro DMG</color> to nearby targets, then switch to <color=Highlight>Heavy Attack - Woven Fairytale</color>.\nThis skill shares a Cooldown with <color=Highlight>Resonance Skill - Nightmare Blend</color>.",
+        "param": [],
+        "simple_desc": "<size=40><color=Title>Nightmare Blend</color></size>\nWhen <color=Highlight>Heavy Attack - Woven Fairytale</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} Resonance Skill to switch to <color=Highlight>Heavy Attack - Woven Phantasm</color>, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Reverie Blend</color></size>\nWhen <color=Highlight>Heavy Attack - Woven Phantasm</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} Resonance Skill to switch to <color=Highlight>Heavy Attack - Woven Fairytale</color>, dealing <color=Light>Spectro DMG</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliB1.SP_IconLiliB1",
+        "type": "Resonance Skill",
+        "level": {
+          "8": {
+            "name": "Resonance Skill - Reverie Blend DMG",
+            "param": [
+              [
+                "80.00%",
+                "86.56%",
+                "93.12%",
+                "102.31%",
+                "108.87%",
+                "116.41%",
+                "126.91%",
+                "137.40%",
+                "147.90%",
+                "159.05%",
+                "172.17%",
+                "185.29%",
+                "198.41%",
+                "211.53%",
+                "224.65%",
+                "237.77%",
+                "250.89%",
+                "264.01%",
+                "277.13%",
+                "290.25%"
+              ]
+            ],
+            "format": null
+          },
+          "9": {
+            "name": "Resonance Skill - Nightmare Blend DMG",
+            "param": [
+              [
+                "80.00%",
+                "86.56%",
+                "93.12%",
+                "102.31%",
+                "108.87%",
+                "116.41%",
+                "126.91%",
+                "137.40%",
+                "147.90%",
+                "159.05%",
+                "172.17%",
+                "185.29%",
+                "198.41%",
+                "211.53%",
+                "224.65%",
+                "237.77%",
+                "250.89%",
+                "264.01%",
+                "277.13%",
+                "290.25%"
+              ]
+            ],
+            "format": null
+          },
+          "10": {
+            "name": "Resonance Skill - Reverie Blend/Nightmare Blend Cooldown",
+            "param": [
+              [
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13",
+                "13"
+              ]
+            ],
+            "format": "{0}s"
+          },
+          "11": {
+            "name": "Resonance Skill - Reverie Blend/Nightmare Blend Concerto Regen",
+            "param": [
+              [
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8",
+                "8"
+              ]
+            ],
+            "format": "{0}"
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43021021,
+              "value": 2
+            },
+            {
+              "key": 41100061,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43021021,
+              "value": 3
+            },
+            {
+              "key": 41100061,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43021022,
+              "value": 2
+            },
+            {
+              "key": 41100062,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43021022,
+              "value": 3
+            },
+            {
+              "key": 41100062,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43021023,
+              "value": 3
+            },
+            {
+              "key": 41100063,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43021023,
+              "value": 5
+            },
+            {
+              "key": 41100063,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43021024,
+              "value": 2
+            },
+            {
+              "key": 41100064,
+              "value": 2
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43021024,
+              "value": 3
+            },
+            {
+              "key": 41100064,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43021024,
+              "value": 6
+            },
+            {
+              "key": 41100064,
+              "value": 4
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "151260011": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 4,
+            "rate_lv": [
+              8000,
+              8656,
+              9312,
+              10231,
+              10887,
+              11641,
+              12691,
+              13740,
+              14790,
+              15905,
+              17217,
+              18529,
+              19841,
+              21153,
+              22465,
+              23777,
+              25089,
+              26401,
+              27713,
+              29025
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 20000,
+            "weakness_lvl": 7736
+          }
+        }
+      }
+    },
+    "3": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 3,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Into the Dream Cradle",
+        "desc": "Casting this skill sends Lily into <color=Highlight>Slumberland</color> and grants her <color=Highlight><te href=151203>Cradle Lullaby</te></color>.\nCasting this skill also grants Lily a Shield equal to 100% of her Max HP for 4s. This Shield will not be passed on to the incoming Resonator.\nCan be cast in mid-air close to the ground.\n<size=10></size>\n<size=40><color=Title>Slumberland</color></size>\nLasts for 50s. When Lily is in <color=Highlight>Slumberland</color>, she heals the nearby active Resonator every 3s. During <color=Highlight>Slumberland</color>, use directional input to command <color=Highlight>Dreambind</color> to attack, dealing <color=Light>Spectro DMG</color> to nearby targets. <color=Highlight>Dreambind</color> pulls in targets within a certain range every 5s while attacking, and stops attacking 10s after movement stops. {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} Resonance Liberation again during <color=Highlight>Slumberland</color> to end it early.\nWhen Lily is in <color=Highlight>Slumberland</color> and a Resonator in the team other than Lily casts <color=Highlight>Intro Skill</color>, targets within a certain range are pulled in. This effect can be triggered once every 10s. Lily is immune to interruption during <color=Highlight>Slumberland</color> and takes 50% less DMG.\nSwitching to another Resonator during <color=Highlight>Slumberland</color> keeps Lily on the field but stops the attacks of <color=Highlight>Dreambind</color>. Lily leaves the field when <color=Highlight>Slumberland</color> ends, or earlier if she gets too far from the active Resonator. Casting <color=Highlight>Intro Skill - Eternal Bloom</color> also ends <color=Highlight>Slumberland</color> immediately.\n<size=10></size>\n<size=40><color=Title>Cradle Lullaby</color></size>\nLasts for 25s. While this effect is active, each <color=Highlight>Intro Skill</color> cast by a Resonator in the team other than Lily grants 1 stack of <color=Highlight><te href=151204>Dream Aroma</te></color>. <color=Highlight>Cradle Lullaby</color> is removed when Lily is the incoming Resonator.\n<size=10></size>\n<size=40><color=Title>Dream Aroma</color></size>\nStacks up to 4 times. Each stack increases the ATK of all Resonators in the team by 0.1% for every 1% of Lily's Energy Regen exceeding 190%, up to 7%. This effect is removed when Lily is the incoming Resonator or when <color=Highlight>Cradle Lullaby</color> ends.",
+        "param": [],
+        "simple_desc": "Casting this skill sends Lily into <color=Highlight>Slumberland</color> and grants her <color=Highlight>Cradle Lullaby</color>.\nCasting this skill also grants a Shield.\n<size=10></size>\n<size=40><color=Title>Slumberland</color></size>\nWhile in <color=Highlight>Slumberland</color>, Lily continuously heals the active Resonator.\nDuring <color=Highlight>Slumberland</color>, when a Resonator in the team casts <color=Highlight>Intro Skill</color>, targets within a certain range are pulled in.\n<size=10></size>\n<size=40><color=Title>Cradle Lullaby</color></size>\nWhile this effect is active, when the active Resonator casts <color=Highlight>Intro Skill</color>, the ATK of all Resonators in the team is increased. This effect is removed when Lily is the incoming Resonator.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliC1.SP_IconLiliC1",
+        "type": "Resonance Liberation",
+        "level": {
+          "19": {
+            "name": "Cooldown",
+            "param": [
+              [
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25"
+              ]
+            ],
+            "format": "{0}s"
+          },
+          "20": {
+            "name": "Resonance Cost",
+            "param": [
+              [
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175"
+              ]
+            ],
+            "format": null
+          },
+          "21": {
+            "name": "Concerto Regen",
+            "param": [
+              [
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20"
+              ]
+            ],
+            "format": "{0}"
+          },
+          "22": {
+            "name": "Slumberland Healing",
+            "param": [
+              [
+                "287+0.52%",
+                "321+0.54%",
+                "359+0.56%",
+                "402+0.59%",
+                "454+0.63%",
+                "503+0.68%",
+                "511+0.75%",
+                "523+0.84%",
+                "531+0.94%",
+                "546+1.09%",
+                "591+1.18%",
+                "636+1.28%",
+                "681+1.37%",
+                "726+1.46%",
+                "771+1.55%",
+                "816+1.64%",
+                "861+1.73%",
+                "906+1.82%",
+                "951+1.91%",
+                "996+2.00%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "23": {
+            "name": "Dreambind Continuous DMG",
+            "param": [
+              [
+                "10.00%",
+                "10.82%",
+                "11.64%",
+                "12.79%",
+                "13.61%",
+                "14.56%",
+                "15.87%",
+                "17.18%",
+                "18.49%",
+                "19.89%",
+                "21.53%",
+                "23.17%",
+                "24.81%",
+                "26.45%",
+                "28.09%",
+                "29.73%",
+                "31.37%",
+                "33.01%",
+                "34.65%",
+                "36.29%"
+              ]
+            ],
+            "format": null
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43021021,
+              "value": 2
+            },
+            {
+              "key": 41100061,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43021021,
+              "value": 3
+            },
+            {
+              "key": 41100061,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43021022,
+              "value": 2
+            },
+            {
+              "key": 41100062,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43021022,
+              "value": 3
+            },
+            {
+              "key": 41100062,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43021023,
+              "value": 3
+            },
+            {
+              "key": 41100063,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43021023,
+              "value": 5
+            },
+            {
+              "key": 41100063,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43021024,
+              "value": 2
+            },
+            {
+              "key": 41100064,
+              "value": 2
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43021024,
+              "value": 3
+            },
+            {
+              "key": 41100064,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43021024,
+              "value": 6
+            },
+            {
+              "key": 41100064,
+              "value": 4
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "151270015": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              68,
+              70,
+              73,
+              77,
+              82,
+              88,
+              98,
+              110,
+              122,
+              142,
+              154,
+              166,
+              178,
+              189,
+              201,
+              213,
+              225,
+              237,
+              248,
+              260
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "151270016": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              52,
+              54,
+              56,
+              59,
+              63,
+              68,
+              75,
+              84,
+              94,
+              109,
+              118,
+              128,
+              137,
+              146,
+              155,
+              164,
+              173,
+              182,
+              191,
+              200
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "151270020": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 2,
+            "rate_lv": [
+              1000,
+              1082,
+              1164,
+              1279,
+              1361,
+              1456,
+              1587,
+              1718,
+              1849,
+              1989,
+              2153,
+              2317,
+              2481,
+              2645,
+              2809,
+              2973,
+              3137,
+              3301,
+              3465,
+              3629
+            ],
+            "energy": 0,
+            "element_power": 70,
+            "hardness_lv": 10000,
+            "tough_lv": 267,
+            "weakness_lvl": 200
+          },
+          "151270021": {
+            "element": 0,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              0
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          }
+        }
+      }
+    },
+    "4": {
+      "parent_nodes": [
+        7
+      ],
+      "node_type": 3,
+      "coordinate": 2,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Woven Scent",
+        "desc": "Casting <color=Highlight>Intro Skill - Eternal Bloom</color> additionally restores 10 points of Concerto Energy, triggered once every 20s.\nCasting <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> additionally restores 15 points of Concerto Energy, triggered once every 20s.",
+        "param": [],
+        "simple_desc": "Casting <color=Highlight>Intro Skill - Eternal Bloom</color> additionally restores Concerto Energy.\nCasting <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> additionally restores Concerto Energy.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliD1.SP_IconLiliD1",
+        "type": "Inherent Skill",
+        "level": {},
+        "consume": {
+          "1": [
+            {
+              "key": 43021022,
+              "value": 3
+            },
+            {
+              "key": 41100062,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 10000
+            }
+          ]
+        },
+        "damage": {}
+      }
+    },
+    "5": {
+      "parent_nodes": [
+        4
+      ],
+      "node_type": 3,
+      "coordinate": 3,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Flowers for You",
+        "desc": "While a nearby active Resonator has 50% or more HP, Lily grants them 10% DMG Reduction.\nWhen a Resonator in the team takes a fatal blow, they will not fall and will instead gain a Shield equal to 10% of Lily's Max HP for 10s. This effect can be triggered once every 5 min.\nCasting <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> grants Lily <color=Highlight>Floral Blessing</color>.\n<size=10></size>\n<size=40><color=Title>Floral Blessing</color></size>\nLasts for 60s. When the HP of a surviving Resonator in the team is below 50% of their Max HP, restore 50% of their Max HP and remove <color=Highlight>Floral Blessing</color>. This effect can be triggered once every 120s.",
+        "param": [],
+        "simple_desc": "While the nearby active Resonator has high HP, Lily grants them DMG Reduction.\nWhen a Resonator in the team takes a fatal blow, they will not be downed and will instead gain a Shield.\nCasting <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> grants Lily <color=Highlight>Floral Blessing</color>.\n<size=10></size>\n<size=40><color=Title>Floral Blessing</color></size>\nWhen a Resonator in the team has low HP, restore their HP.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliD2.SP_IconLiliD2",
+        "type": "Inherent Skill",
+        "level": {},
+        "consume": {
+          "1": [
+            {
+              "key": 43021023,
+              "value": 3
+            },
+            {
+              "key": 41100063,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 20000
+            }
+          ]
+        },
+        "damage": {}
+      }
+    },
+    "6": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 4,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Blooming Dream",
+        "desc": "<size=40><color=Title>First Bloom</color></size>\nAttack the target, dealing <color=Light>Spectro DMG</color>. {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Normal Attack</color> shortly after casting this skill to cast Basic Attack Stage 3.\n<size=10></size>\n<size=40><color=Title>Eternal Bloom</color></size>\nAfter casting <color=Highlight>Resonance Liberation - Into the Dream Cradle</color>, Lily's next Intro Skill <color=Highlight>First Bloom</color> is replaced with <color=Highlight>Eternal Bloom</color>. When cast, it attacks the target, dealing <color=Light>Spectro DMG</color>.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nCasting this skill grants <color=Highlight>Deep Dream Fragrance</color> for 8s. Casting <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color> consumes <color=Highlight>Deep Dream Fragrance</color> to additionally grant 100 points of <color=Highlight>Dreambell Chime</color>.\n{Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Normal Attack</color> shortly after casting this skill to cast Basic Attack Stage 3.",
+        "param": [],
+        "simple_desc": "<size=40><color=Title>First Bloom</color></size>\nAttack the target, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Eternal Bloom</color></size>\nAfter casting <color=Highlight>Resonance Liberation - Into the Dream Cradle</color>, Lily's Intro Skill <color=Highlight>First Bloom</color> is replaced with <color=Highlight>Eternal Bloom</color>. When cast, it attacks the target, dealing greater <color=Light>Spectro DMG</color>.\nAfter the skill is cast, casting <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color> additionally grants 100 points of <color=Highlight>Dreambell Chime</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliQTE.SP_IconLiliQTE",
+        "type": "Intro Skill",
+        "level": {
+          "24": {
+            "name": "Intro Skill - First Bloom DMG",
+            "param": [
+              [
+                "27.34%+27.34%*3",
+                "29.59%+29.59%*3",
+                "31.83%+31.83%*3",
+                "34.97%+34.97%*3",
+                "37.21%+37.21%*3",
+                "39.79%+39.79%*3",
+                "43.37%+43.37%*3",
+                "46.96%+46.96%*3",
+                "50.55%+50.55%*3",
+                "54.36%+54.36%*3",
+                "58.84%+58.84%*3",
+                "63.33%+63.33%*3",
+                "67.81%+67.81%*3",
+                "72.29%+72.29%*3",
+                "76.78%+76.78%*3",
+                "81.26%+81.26%*3",
+                "85.75%+85.75%*3",
+                "90.23%+90.23%*3",
+                "94.71%+94.71%*3",
+                "99.20%+99.20%*3"
+              ]
+            ],
+            "format": null
+          },
+          "25": {
+            "name": "Intro Skill - Eternal Bloom DMG",
+            "param": [
+              [
+                "18.16%",
+                "19.65%",
+                "21.14%",
+                "23.22%",
+                "24.71%",
+                "26.42%",
+                "28.80%",
+                "31.18%",
+                "33.57%",
+                "36.10%",
+                "39.07%",
+                "42.05%",
+                "45.03%",
+                "48.01%",
+                "50.98%",
+                "53.96%",
+                "56.94%",
+                "59.91%",
+                "62.89%",
+                "65.87%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "26": {
+            "name": "Concerto Regen",
+            "param": [
+              [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            ],
+            "format": "{0}"
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43021021,
+              "value": 2
+            },
+            {
+              "key": 41100061,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43021021,
+              "value": 3
+            },
+            {
+              "key": 41100061,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43021022,
+              "value": 2
+            },
+            {
+              "key": 41100062,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43021022,
+              "value": 3
+            },
+            {
+              "key": 41100062,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43021023,
+              "value": 3
+            },
+            {
+              "key": 41100063,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43021023,
+              "value": 5
+            },
+            {
+              "key": 41100063,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43021024,
+              "value": 2
+            },
+            {
+              "key": 41100064,
+              "value": 2
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43021024,
+              "value": 3
+            },
+            {
+              "key": 41100064,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43021024,
+              "value": 6
+            },
+            {
+              "key": 41100064,
+              "value": 4
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "151280012": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 3,
+            "rate_lv": [
+              2734,
+              2959,
+              3183,
+              3497,
+              3721,
+              3979,
+              4337,
+              4696,
+              5055,
+              5436,
+              5884,
+              6333,
+              6781,
+              7229,
+              7678,
+              8126,
+              8575,
+              9023,
+              9471,
+              9920
+            ],
+            "energy": 86,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 3418,
+            "weakness_lvl": 2734
+          },
+          "151280013": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 3,
+            "rate_lv": [
+              2734,
+              2959,
+              3183,
+              3497,
+              3721,
+              3979,
+              4337,
+              4696,
+              5055,
+              5436,
+              5884,
+              6333,
+              6781,
+              7229,
+              7678,
+              8126,
+              8575,
+              9023,
+              9471,
+              9920
+            ],
+            "energy": 86,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 3418,
+            "weakness_lvl": 2734
+          },
+          "151280022": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 3,
+            "rate_lv": [
+              1816,
+              1965,
+              2114,
+              2322,
+              2471,
+              2642,
+              2880,
+              3118,
+              3357,
+              3610,
+              3907,
+              4205,
+              4503,
+              4801,
+              5098,
+              5396,
+              5694,
+              5991,
+              6289,
+              6587
+            ],
+            "energy": 342,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 13670,
+            "weakness_lvl": 82936
+          }
+        }
+      }
+    },
+    "7": {
+      "parent_nodes": [],
+      "node_type": 1,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Dreamland of Flowers",
+        "desc": "<size=40><color=Title>Dream Perfume</color></size>\nCan hold up to 300 points.\n<color=Highlight>Basic Attack</color>, <color=Highlight>Mid-air Attack</color>, and <color=Highlight>Dodge Counter</color> restore <color=Highlight>Dream Perfume</color> when dealing damage.\nCasting <color=Highlight>Resonance Skill - Reverie Blend</color> or <color=Highlight>Resonance Skill - Nightmare Blend</color> restores 130 points of <color=Highlight>Dream Perfume</color>.\nCasting <color=Highlight>Intro Skill - Eternal Bloom</color> restores 130 points of <color=Highlight>Dream Perfume</color>.\n<size=10></size>\n<size=40><color=Title>Dreambell Chime</color></size>\nCan hold up to 300 points.\nCan be gained continuously during <color=Highlight>Heavy Attack - Woven Fairytale</color> and <color=Highlight>Heavy Attack - Woven Phantasm</color>. Any unconsumed <color=Highlight>Dreambell Chime</color> will be converted into an equal amount of <color=Highlight>Dream Perfume</color>.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Woven Fairytale</color></size>\nWhen <color=Highlight>Dream Perfume</color> is full, hold <color=Highlight>Normal Attack</color> to cast <color=Highlight>Heavy Attack - Woven Fairytale</color>, consuming all <color=Highlight>Dream Perfume</color> to grant 1 stack of <color=Highlight>Dream Shelter</color>. During the skill, Lily pulls in nearby targets and continuously deals <color=Light>Spectro DMG</color> to them. She also heals all Resonators in the team every second for 2s.\nCasting <color=Highlight>Heavy Attack - Woven Fairytale</color> grants Lily <color=Highlight>Wish of Praying Dream</color>.\nSwitching to another Resonator during <color=Highlight>Heavy Attack - Woven Fairytale</color> ends the skill immediately.\nLily continuously gains <color=Highlight>Dreambell Chime</color> and Concerto Energy (up to 30 points) during the skill.\nWhen <color=Highlight>Dreambell Chime</color> reaches 300 points, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> to end the skill immediately and cast <color=Highlight>Heavy Attack - Fairytale's Finale</color>. <color=Highlight>Heavy Attack - Fairytale's Finale</color> is automatically cast at the end of <color=Highlight>Heavy Attack - Woven Fairytale</color>. Casting <color=Highlight>Heavy Attack - Fairytale's Finale</color> consumes all <color=Highlight>Dreambell Chime</color>.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Fairytale's Finale</color></size>\nAttack targets within range, dealing <color=Light>Spectro DMG</color>.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nLily gains <color=Highlight>Sillage</color> for 6s while casting this skill. Casting Outro Skill consumes <color=Highlight>Sillage</color> and grants <color=Highlight><te href=151202>Silvered Dream</te></color> to Resonators in the team. This effect can be triggered once every 20s.\nLily cannot be switched out while casting this skill.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Woven Phantasm</color></size>\nWhen <color=Highlight>Dream Perfume</color> is full, hold <color=Highlight>Normal Attack</color> to cast <color=Highlight>Heavy Attack - Woven Phantasm</color>, consuming all <color=Highlight>Dream Perfume</color> to grant 1 stack of <color=Highlight>Dream Shelter</color>. During the skill, Lily pulls in nearby targets and continuously deals <color=Light>Spectro DMG</color> to them. She also heals all Resonators in the team every second for 2s.\nCasting <color=Highlight>Heavy Attack - Woven Phantasm</color> grants Lily <color=Highlight>Wish of Praying Dream</color>.\nSwitching to another Resonator during <color=Highlight>Heavy Attack - Woven Phantasm</color> ends the skill immediately.\nLily continuously gains <color=Highlight>Dreambell Chime</color> and Concerto Energy (up to 30 points) during the skill.\nWhen <color=Highlight>Dreambell Chime</color> reaches 300 points, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> to end the skill immediately and cast <color=Highlight>Heavy Attack - Phantasm's End</color>. <color=Highlight>Heavy Attack - Phantasm's End</color> is automatically cast at the end of <color=Highlight>Heavy Attack - Woven Phantasm</color>. Casting <color=Highlight>Heavy Attack - Phantasm's End</color> consumes all <color=Highlight>Dreambell Chime</color>.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Phantasm's End</color></size>\nAttack targets within range, dealing <color=Light>Spectro DMG</color>.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nLily gains <color=Highlight>Sillage</color> for 6s while casting this skill. Casting Outro Skill consumes <color=Highlight>Sillage</color> and grants <color=Highlight><te href=151202>Silvered Dream</te></color> to Resonators in the team. This effect can be triggered once every 20s.\nLily cannot be switched out while casting this skill.\n<size=10></size>\n<size=40><color=Title>Silvered Dream</color></size>\nLasts for 30s.\nWhen the Resonator with this effect is the active Resonator and can trigger Unison Response, each stack of <color=Highlight><te href=131111>Unison Boon</te></color> on the team increases their ATK by 0.1% for every 1% of Lily's Energy Regen exceeding 190%, up to 7%, counting up to 4 stacks of <color=Highlight><te href=131111>Unison Boon</te></color>.\nThe active Resonator's Echo Skill DMG gains more Crit. Rate and Crit. DMG. For every 0.7% of Lily's Energy Regen exceeding 190%, the Crit. Rate of Echo Skill DMG is increased by 0.1%, up to 10%, and the Crit. DMG of Echo Skill DMG is increased by 0.2%, up to 20%.\nAll Resonators in the team gain increased resistance to interruption.\n<size=10></size>\n<size=40><color=Title>Dream Shelter</color></size>\nCasting <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color> grants 1 stack of <color=Highlight>Dream Shelter</color>, stacking up to 1 time. <color=Highlight>Dream Shelter</color> is removed when <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> ends, or when <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color> is interrupted. Receiving damage from an enemy target consumes 1 stack of <color=Highlight>Dream Shelter</color> to grant Lily immunity to interruption and reduce the DMG taken by 60% for 1s. This effect can be triggered once per second.\n<size=10></size>\n<size=40><color=Title>Wish of Praying Dream</color></size>\nCan be gained once every 25s.\nWhen Lily has <color=Highlight>Wish of Praying Dream</color>, the current <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color> consumes <color=Highlight>Wish of Praying Dream</color> to increase the skill's healing by 400%.",
+        "param": [],
+        "simple_desc": "<size=40><color=Title>Forte Gauge</color></size>\nCan be restored in the following ways:\n- Hitting an enemy with <color=Highlight>Basic Attack</color>, <color=Highlight>Mid-air Attack</color>, or <color=Highlight>Dodge Counter</color>.\n- Casting <color=Highlight>Resonance Skill - Reverie Blend</color>, <color=Highlight>Resonance Skill - Nightmare Blend</color>, or <color=Highlight>Intro Skill - Eternal Bloom</color>.\nCasting <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color> consumes all <color=Highlight>Forte Gauge</color>.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Woven Fairytale</color></size>\nDeal <color=Light>Spectro DMG</color>. During the skill, Lily continuously gains <color=Highlight>Dreambell Chime</color> and heals all Resonators in the team every second.\nWhen <color=Highlight>Dreambell Chime</color> is full, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> to consume all <color=Highlight>Dreambell Chime</color> and cast <color=Highlight>Heavy Attack - Fairytale's Finale</color>.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Fairytale's Finale</color></size>\nDeal <color=Light>Spectro DMG</color>. Lily gains <color=Highlight>Sillage</color>. Casting Outro Skill consumes <color=Highlight>Sillage</color> and grants <color=Highlight>Silvered Dream</color> to all Resonators in the team.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Woven Phantasm</color></size>\nDeal <color=Light>Spectro DMG</color>. During the skill, Lily continuously gains <color=Highlight>Dreambell Chime</color> and heals all Resonators in the team every second.\nWhen <color=Highlight>Dreambell Chime</color> is full, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> to consume all <color=Highlight>Dreambell Chime</color> and cast <color=Highlight>Heavy Attack - Phantasm's End</color>.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Phantasm's End</color></size>\nDeal <color=Light>Spectro DMG</color>. Lily gains <color=Highlight>Sillage</color>. Casting Outro Skill consumes <color=Highlight>Sillage</color> and grants <color=Highlight>Silvered Dream</color> to all Resonators in the team.\n<size=10></size>\n<size=40><color=Title>Silvered Dream</color></size>\nWhen the Resonator with this effect is the active Resonator and can trigger Unison Response, their ATK is increased based on the <color=Highlight>Unison Boon</color> stack count on the team.\nThe active Resonator's Echo Skill Crit. Rate and Echo Skill Crit. DMG are increased.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliY.SP_IconLiliY",
+        "type": "Forte Circuit",
+        "level": {
+          "12": {
+            "name": "Heavy Attack - Woven Fairytale Healing",
+            "param": [
+              [
+                "185+0.33%",
+                "207+0.35%",
+                "231+0.36%",
+                "259+0.38%",
+                "292+0.41%",
+                "323+0.43%",
+                "329+0.48%",
+                "336+0.54%",
+                "342+0.60%",
+                "351+0.70%",
+                "380+0.76%",
+                "409+0.82%",
+                "438+0.88%",
+                "467+0.94%",
+                "496+0.99%",
+                "525+1.05%",
+                "554+1.11%",
+                "583+1.17%",
+                "612+1.23%",
+                "641+1.29%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "13": {
+            "name": "Heavy Attack - Woven Phantasm Healing",
+            "param": [
+              [
+                "185+0.33%",
+                "207+0.35%",
+                "231+0.36%",
+                "259+0.38%",
+                "292+0.41%",
+                "323+0.43%",
+                "329+0.48%",
+                "336+0.54%",
+                "342+0.60%",
+                "351+0.70%",
+                "380+0.76%",
+                "409+0.82%",
+                "438+0.88%",
+                "467+0.94%",
+                "496+0.99%",
+                "525+1.05%",
+                "554+1.11%",
+                "583+1.17%",
+                "612+1.23%",
+                "641+1.29%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "14": {
+            "name": "Heavy Attack - Woven Fairytale DMG",
+            "param": [
+              [
+                "12.50%+12.50%*19",
+                "13.53%+13.53%*19",
+                "14.55%+14.55%*19",
+                "15.99%+15.99%*19",
+                "17.01%+17.01%*19",
+                "18.19%+18.19%*19",
+                "19.83%+19.83%*19",
+                "21.47%+21.47%*19",
+                "23.11%+23.11%*19",
+                "24.86%+24.86%*19",
+                "26.91%+26.91%*19",
+                "28.96%+28.96%*19",
+                "31.01%+31.01%*19",
+                "33.06%+33.06%*19",
+                "35.11%+35.11%*19",
+                "37.16%+37.16%*19",
+                "39.21%+39.21%*19",
+                "41.26%+41.26%*19",
+                "43.31%+43.31%*19",
+                "45.36%+45.36%*19"
+              ]
+            ],
+            "format": null
+          },
+          "15": {
+            "name": "Heavy Attack - Woven Phantasm DMG",
+            "param": [
+              [
+                "10.87%*23",
+                "11.77%*23",
+                "12.66%*23",
+                "13.90%*23",
+                "14.80%*23",
+                "15.82%*23",
+                "17.25%*23",
+                "18.67%*23",
+                "20.10%*23",
+                "21.61%*23",
+                "23.40%*23",
+                "25.18%*23",
+                "26.96%*23",
+                "28.75%*23",
+                "30.53%*23",
+                "32.31%*23",
+                "34.09%*23",
+                "35.88%*23",
+                "37.66%*23",
+                "39.44%*23"
+              ]
+            ],
+            "format": null
+          },
+          "16": {
+            "name": "Heavy Attack - Fairytale's Finale DMG",
+            "param": [
+              [
+                "18.00%",
+                "19.48%",
+                "20.96%",
+                "23.02%",
+                "24.50%",
+                "26.20%",
+                "28.56%",
+                "30.92%",
+                "33.28%",
+                "35.79%",
+                "38.74%",
+                "41.69%",
+                "44.65%",
+                "47.60%",
+                "50.55%",
+                "53.50%",
+                "56.45%",
+                "59.41%",
+                "62.36%",
+                "65.31%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "17": {
+            "name": "Heavy Attack - Phantasm's End DMG",
+            "param": [
+              [
+                "18.00%",
+                "19.48%",
+                "20.96%",
+                "23.02%",
+                "24.50%",
+                "26.20%",
+                "28.56%",
+                "30.92%",
+                "33.28%",
+                "35.79%",
+                "38.74%",
+                "41.69%",
+                "44.65%",
+                "47.60%",
+                "50.55%",
+                "53.50%",
+                "56.45%",
+                "59.41%",
+                "62.36%",
+                "65.31%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "18": {
+            "name": "Heavy Attack - Fairytale's Finale/Phantasm's End Concerto Regen",
+            "param": [
+              [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            ],
+            "format": "{0}"
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43021021,
+              "value": 2
+            },
+            {
+              "key": 41100061,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43021021,
+              "value": 3
+            },
+            {
+              "key": 41100061,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43021022,
+              "value": 2
+            },
+            {
+              "key": 41100062,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43021022,
+              "value": 3
+            },
+            {
+              "key": 41100062,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43021023,
+              "value": 3
+            },
+            {
+              "key": 41100063,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43021023,
+              "value": 5
+            },
+            {
+              "key": 41100063,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43021024,
+              "value": 2
+            },
+            {
+              "key": 41100064,
+              "value": 2
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43021024,
+              "value": 3
+            },
+            {
+              "key": 41100064,
+              "value": 3
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43021024,
+              "value": 6
+            },
+            {
+              "key": 41100064,
+              "value": 4
+            },
+            {
+              "key": 41400294,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "151250010": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              1250,
+              1353,
+              1455,
+              1599,
+              1701,
+              1819,
+              1983,
+              2147,
+              2311,
+              2486,
+              2691,
+              2896,
+              3101,
+              3306,
+              3511,
+              3716,
+              3921,
+              4126,
+              4331,
+              4536
+            ],
+            "energy": 45,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 1250,
+            "weakness_lvl": 1000
+          },
+          "151250011": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              1250,
+              1353,
+              1455,
+              1599,
+              1701,
+              1819,
+              1983,
+              2147,
+              2311,
+              2486,
+              2691,
+              2896,
+              3101,
+              3306,
+              3511,
+              3716,
+              3921,
+              4126,
+              4331,
+              4536
+            ],
+            "energy": 78,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 2160,
+            "weakness_lvl": 1727
+          },
+          "151250022": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              1087,
+              1177,
+              1266,
+              1390,
+              1480,
+              1582,
+              1725,
+              1867,
+              2010,
+              2161,
+              2340,
+              2518,
+              2696,
+              2875,
+              3053,
+              3231,
+              3409,
+              3588,
+              3766,
+              3944
+            ],
+            "energy": 60,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 1667,
+            "weakness_lvl": 1333
+          },
+          "151250024": {
+            "element": 0,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              0
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "151250025": {
+            "element": 0,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              0
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "151250031": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 1,
+            "rate_lv": [
+              1800,
+              1948,
+              2096,
+              2302,
+              2450,
+              2620,
+              2856,
+              3092,
+              3328,
+              3579,
+              3874,
+              4169,
+              4465,
+              4760,
+              5055,
+              5350,
+              5645,
+              5941,
+              6236,
+              6531
+            ],
+            "energy": 3000,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 5000,
+            "weakness_lvl": 4000
+          },
+          "151250032": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 1,
+            "rate_lv": [
+              1800,
+              1948,
+              2096,
+              2302,
+              2450,
+              2620,
+              2856,
+              3092,
+              3328,
+              3579,
+              3874,
+              4169,
+              4465,
+              4760,
+              5055,
+              5350,
+              5645,
+              5941,
+              6236,
+              6531
+            ],
+            "energy": 2000,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 5000,
+            "weakness_lvl": 4000
+          },
+          "151250033": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 1,
+            "rate_lv": [
+              1800,
+              1948,
+              2096,
+              2302,
+              2450,
+              2620,
+              2856,
+              3092,
+              3328,
+              3579,
+              3874,
+              4169,
+              4465,
+              4760,
+              5055,
+              5350,
+              5645,
+              5941,
+              6236,
+              6531
+            ],
+            "energy": 3000,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 5000,
+            "weakness_lvl": 4000
+          },
+          "151250034": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 1,
+            "rate_lv": [
+              1800,
+              1948,
+              2096,
+              2302,
+              2450,
+              2620,
+              2856,
+              3092,
+              3328,
+              3579,
+              3874,
+              4169,
+              4465,
+              4760,
+              5055,
+              5350,
+              5645,
+              5941,
+              6236,
+              6531
+            ],
+            "energy": 2000,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 5000,
+            "weakness_lvl": 4000
+          },
+          "151270011": {
+            "element": 0,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              0
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "151270012": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 1,
+            "rate_lv": [
+              33,
+              35,
+              36,
+              38,
+              41,
+              43,
+              48,
+              54,
+              60,
+              70,
+              76,
+              82,
+              88,
+              94,
+              99,
+              105,
+              111,
+              117,
+              123,
+              129
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "151270014": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 1,
+            "rate_lv": [
+              168,
+              175,
+              182,
+              192,
+              205,
+              219,
+              244,
+              273,
+              303,
+              353,
+              383,
+              412,
+              441,
+              470,
+              499,
+              529,
+              558,
+              587,
+              616,
+              645
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          }
+        }
+      }
+    },
+    "8": {
+      "parent_nodes": [],
+      "node_type": 3,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Blooming Fragrance",
+        "desc": "Resonators in the team gain 25% All DMG Amplification for 30s.",
+        "param": [],
+        "simple_desc": "Resonators in the team gain All DMG Amplification for 30s.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliT.SP_IconLiliT",
+        "type": "Outro Skill",
+        "level": {},
+        "consume": {
+          "1": []
+        },
+        "damage": {}
+      }
+    },
+    "9": {
+      "parent_nodes": [
+        1
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500006,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021023,
+          "value": 3
+        },
+        {
+          "key": 41100063,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "10": {
+      "parent_nodes": [
+        2
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500005,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021023,
+          "value": 3
+        },
+        {
+          "key": 41100063,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "11": {
+      "parent_nodes": [
+        3
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500005,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021023,
+          "value": 3
+        },
+        {
+          "key": 41100063,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "12": {
+      "parent_nodes": [
+        6
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500006,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021023,
+          "value": 3
+        },
+        {
+          "key": 41100063,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "13": {
+      "parent_nodes": [
+        9
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500008,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021024,
+          "value": 3
+        },
+        {
+          "key": 41100064,
+          "value": 3
+        },
+        {
+          "key": 41400294,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "14": {
+      "parent_nodes": [
+        10
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500007,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021024,
+          "value": 3
+        },
+        {
+          "key": 41100064,
+          "value": 3
+        },
+        {
+          "key": 41400294,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "15": {
+      "parent_nodes": [
+        11
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500007,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021024,
+          "value": 3
+        },
+        {
+          "key": 41100064,
+          "value": 3
+        },
+        {
+          "key": 41400294,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "16": {
+      "parent_nodes": [
+        12
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500008,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43021024,
+          "value": 3
+        },
+        {
+          "key": 41100064,
+          "value": 3
+        },
+        {
+          "key": 41400294,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "17": {
+      "parent_nodes": [],
+      "node_type": 3,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Tune Break: Pistols",
+        "desc": "When the target's <color=Highlight>Off-Tune Level</color> is full, the Resonator may cast <color=Highlight><te href=100001>Tune Break</te></color> on the target.",
+        "param": [],
+        "simple_desc": "When the target's <color=Highlight>Off-Tune Level</color> is full, the Resonator may cast <color=Highlight><te href=100001>Tune Break</te></color> on the target.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakGun.SP_IconWeakPointBreakGun",
+        "type": "Tune Break",
+        "level": {},
+        "consume": {
+          "1": []
+        },
+        "damage": {}
+      }
+    }
+  },
+  "skill_branches": {},
+  "chains": {
+    "1": {
+      "name": "Look, White Flowers from the Ruins of Dreams",
+      "desc": "Lily is immune to interruption while casting <color=Highlight>Heavy Attack - Woven Fairytale</color>, <color=Highlight>Heavy Attack - Woven Phantasm</color>, <color=Highlight>Heavy Attack - Fairytale's Finale</color>, or <color=Highlight>Heavy Attack - Phantasm's End</color>.\nWhile <color=Highlight><te href=151203>Cradle Lullaby</te></color> is active, each <color=Highlight>Intro Skill</color> cast by a Resonator in the team other than Lily now grants 2 stacks of <color=Highlight><te href=151204>Dream Aroma</te></color>.",
+      "param": [],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LiliM1_UI.T_IconDevice_LiliM1_UI"
+    },
+    "2": {
+      "name": "Listen, a Requiem from the Dream Cradle",
+      "desc": "While <color=Highlight><te href=151203>Cradle Lullaby</te></color> is active, when a Resonator in the team other than Lily casts an <color=Highlight>Intro Skill</color>, each stack of <color=Highlight><te href=151204>Dream Aroma</te></color> additionally increases Crit. Rate by {0} and Crit. DMG by {1}.",
+      "param": [
+        "2%",
+        "6%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LiliM2_UI.T_IconDevice_LiliM2_UI"
+    },
+    "3": {
+      "name": "May Your Soul Wander No More",
+      "desc": "Lily additionally gains <SapTag=0>{0}</SapTag> {Cus:Sap,S=point P=points SapTag=0} of <color=Highlight><te href=151201>Dream Perfume</te></color> upon entering combat, triggered once every {1}s. After Lily casts <color=Highlight>Intro Skill - Eternal Bloom</color>, she additionally gains <SapTag=2>{2}</SapTag> {Cus:Sap,S=point P=points SapTag=2} of <color=Highlight><te href=151201>Dream Perfume</te></color>.\nCasting <color=Highlight>Resonance Liberation - Into the Dream Cradle</color> additionally restores {3} points of Concerto Energy.\nDealing DMG with <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> additionally restores {4} points of Resonance Energy.\nDuring <color=Highlight>Heavy Attack - Woven Fairytale</color> or <color=Highlight>Heavy Attack - Woven Phantasm</color>, Lily gains <color=Highlight>Dreambell Chime</color> faster.",
+      "param": [
+        "170",
+        "12",
+        "170",
+        "10",
+        "10"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LiliM3_UI.T_IconDevice_LiliM3_UI"
+    },
+    "4": {
+      "name": "May Your Past Sink into Silence",
+      "desc": "<color=Highlight>Slumberland</color>'s healing is increased by {0}.",
+      "param": [
+        "30%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LiliM4_UI.T_IconDevice_LiliM4_UI"
+    },
+    "5": {
+      "name": "May You Find Peace in Endless Light",
+      "desc": "While Lily is in <color=Highlight>Slumberland</color>, the pull-in effect range is increased by {0} when a Resonator in the team other than Lily casts <color=Highlight>Intro Skill</color>.",
+      "param": [
+        "50%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LiliM5_UI.T_IconDevice_LiliM5_UI"
+    },
+    "6": {
+      "name": "May My Reverie Never End",
+      "desc": "The <color=Light>Spectro DMG</color> dealt by <color=Highlight>Heavy Attack - Fairytale's Finale</color> and <color=Highlight>Heavy Attack - Phantasm's End</color> is increased by {0}.\nThe <color=Light>Spectro DMG</color> dealt by <color=Highlight>Intro Skill - Eternal Bloom</color> is increased by {1}.",
+      "param": [
+        "100%",
+        "700%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LiliM6_UI.T_IconDevice_LiliM6_UI"
+    }
+  },
+  "ascensions": {
+    "1": [
+      {
+        "key": 41100061,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 5000
+      }
+    ],
+    "2": [
+      {
+        "key": 41400264,
+        "value": 3
+      },
+      {
+        "key": 42601650,
+        "value": 4
+      },
+      {
+        "key": 41100062,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 10000
+      }
+    ],
+    "3": [
+      {
+        "key": 41400264,
+        "value": 6
+      },
+      {
+        "key": 42601650,
+        "value": 8
+      },
+      {
+        "key": 41100062,
+        "value": 8
+      },
+      {
+        "key": 2,
+        "value": 15000
+      }
+    ],
+    "4": [
+      {
+        "key": 41400264,
+        "value": 9
+      },
+      {
+        "key": 42601650,
+        "value": 12
+      },
+      {
+        "key": 41100063,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 20000
+      }
+    ],
+    "5": [
+      {
+        "key": 41400264,
+        "value": 12
+      },
+      {
+        "key": 42601650,
+        "value": 16
+      },
+      {
+        "key": 41100063,
+        "value": 8
+      },
+      {
+        "key": 2,
+        "value": 40000
+      }
+    ],
+    "6": [
+      {
+        "key": 41400264,
+        "value": 16
+      },
+      {
+        "key": 42601650,
+        "value": 20
+      },
+      {
+        "key": 41100064,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 80000
+      }
+    ]
+  },
+  "skin": {
+    "81001512": {
+      "id": 81001512,
+      "suit_weapon_skin_id": 0,
+      "quality_id": 3,
+      "name": "Lily",
+      "title_name": "Orison of the Dream Cradle",
+      "sub_dec_name": "Lily - Original Outfit",
+      "bg_description": "A beautiful dress Lily received from her mother on the day she became a perfumer. Woven into its fabric are a mother's love for her daughter and her heartfelt wishes for the future.\n\"May you stay true to your heart and be met with kindness in this world. May you find beauty in life and pass it on to others.\"",
+      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Lili_UI.T_IconRole_Pile_Lili_UI",
+      "portrait": "/Game/Aki/UI/UIResources/Common/Image/PixActivity/T_ActivityRoleLili.T_ActivityRoleLili",
+      "sort_index": 0,
+      "formation_spine_skel": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Lili/Portraits_Lili.Portraits_Lili-data",
+      "formation_spine_atlas": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Lili/Portraits_Lili.Portraits_Lili-atlas"
+    }
+  },
+  "forte": {
+    "skill_input_list": {},
+    "icon": "",
+    "desc_list": []
+  },
+  "forte_new": {
+    "features": [
+      "During Resonance Liberation, when a Resonator in the team triggers Intro Skill, all Resonators in the team gain DMG Bonus. Stackable.",
+      "Increase Echo Skill Crit. Rate and Crit. DMG. Provide ATK boost to Resonators in the team who can trigger <color=Highlight>Unison Response</color>.",
+      "Outro Skill grants <color=Highlight>All DMG Amplification</color> to all Resonators in the team."
+    ],
+    "instructions": {
+      "151201": {
+        "name": "Forte Gauge",
+        "desc": {
+          "151201": {
+            "desc": "<color=Highlight>Basic Attack</color>, <color=Highlight>Mid-air Attack</color>, and <color=Highlight>Dodge Counter</color> restore <color=Highlight>Dream Perfume</color> on hit. At full <color=Highlight>Dream Perfume</color>, <color=Highlight>Heavy Attack</color> becomes available.",
+            "input_list": [],
+            "image_list": [
+              "/Game/Aki/UI/UIResources/UiRole/Image/T_RoleSkillTreeLili1.T_RoleSkillTreeLili1"
+            ]
+          },
+          "151202": {
+            "desc": "Casting <color=Highlight>Heavy Attack</color> consumes all <color=Highlight>Dream Perfume</color>. While casting <color=Highlight>Heavy Attack</color>, Lily continuously gains <color=Highlight>Dreambell Chime</color>.",
+            "input_list": [],
+            "image_list": [
+              "/Game/Aki/UI/UIResources/UiRole/Image/T_RoleSkillTreeLili2.T_RoleSkillTreeLili2"
+            ]
+          },
+          "151203": {
+            "desc": "At full <color=Highlight>Dreambell Chime</color>, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold Normal Attack to cast <color=Highlight>Heavy Attack - Fairytale's Finale</color> or <color=Highlight>Heavy Attack - Phantasm's End</color> at the cost of all <color=Highlight>Dreambell Chime</color>.",
+            "input_list": [],
+            "image_list": []
+          }
+        },
+        "type": 0
+      },
+      "151202": {
+        "name": "Instructions",
+        "desc": {
+          "151204": {
+            "desc": "Resonance Skill - Dream Blend: {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} {0} to cast the skill and gain <color=Highlight>Dream Perfume</color>. Can switch between <color=Highlight>Heavy Attack - Woven Fairytale</color> and <color=Highlight>Heavy Attack - Woven Phantasm</color> based on the current active Heavy Attack.",
+            "input_list": [
+              "技能1"
+            ],
+            "image_list": []
+          },
+          "151205": {
+            "desc": "Resonance Liberation - Into the Dream Cradle: {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} {0} to cast the skill and enter <color=Highlight>Slumberland</color>, enhancing Lily's next <color=Highlight>Intro Skill</color>. When <color=Highlight>Slumberland</color> is active, <color=Highlight>Intro Skill</color> cast by Resonators in the team other than Lily pulls in targets within range.",
+            "input_list": [
+              "大招"
+            ],
+            "image_list": []
+          }
+        },
+        "type": 1
+      }
+    }
+  },
+  "live2d": "LiLi",
+  "audio": "lili",
+  "recommend": {
+    "weapon": [
+      21030076,
+      21030015,
+      21030024
+    ],
+    "property": "Energy Regen",
+    "param": [
+      2,
+      26000
+    ]
+  }
+}

@@ -34,7 +34,7 @@ Re-run `npm run data` (preprocess) whenever source data or a curated input
 changes, then `npm run meta` (optimize) to refresh the meta.
 
 **The upstream version is PINNED** (`data/game-version.json`, read by
-`tools/preprocess.mjs` as `PINNED_REF`; currently `3.7`, adopted 2026-10-19 through `update-game-version/`). `resolveRef()` asks GitHub for the default branch, which
+`tools/preprocess.mjs` as `PINNED_REF`; currently `3.8`, adopted 2026-12-20 through `update-game-version/`). `resolveRef()` asks GitHub for the default branch, which
 tracks the LIVE game — so a bare `npm run data` used to be a function of the
 calendar, not of the checkout, and it silently rewrote 63,091 lines when
 upstream moved to 3.6 during an unrelated engine change. That is

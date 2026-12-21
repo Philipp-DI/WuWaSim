@@ -16,7 +16,7 @@
   "desc": "A mysterious Resonator with the power to absorb all sounds. Currently journeying to find their lost memories.",
   "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.T_IconRoleHead256_4_UI",
   "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujuenan_UI.T_IconRole_Pile_zhujuenan_UI",
-  "background_stand": "",
+  "background_stand": "/Game/Aki/UI/UIResources/UiActivity/Image/RoleHalfBody/T_ActivityRoleOntrialHalfBodyMale.T_ActivityRoleOntrialHalfBodyMale",
   "chara_info": {
     "birth": "Unknown",
     "sex": "Male",

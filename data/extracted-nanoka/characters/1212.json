@@ -525,7 +525,7 @@
   "special_cook": {
     "id": 80001091,
     "name": "Moonlit Splendor",
-    "desc": "Increases ATK of all Resonators in the team by 28% for 30 min. Only effective on your own Resonators in Co-op Mode.",
+    "desc": "Increases ATK of all Resonators in the team by 28% for 30m. Only effective on your own Resonators in Co-op Mode.",
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconCook/T_IconCook_SP_30_UI.T_IconCook_SP_30_UI",
     "rarity": 3
   },

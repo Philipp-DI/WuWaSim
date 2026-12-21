@@ -34,7 +34,7 @@
   "desc": "Jianxin, a Taoist monk and successor of <te href=850134>Fengyiquan</te>, has dedicated her life to mastering the ultimate martial art. With the power to harness and transform environmental Chi, she can create protective barriers that purify both body and mind.",
   "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_23_UI.T_IconRoleHead256_23_UI",
   "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jiexin_UI.T_IconRole_Pile_jiexin_UI",
-  "background_stand": "",
+  "background_stand": "/Game/Aki/UI/UIResources/UiActivity/Image/RoleHalfBody/T_ActivityRoleOntrialHalfBodyJianxin.T_ActivityRoleOntrialHalfBodyJianxin",
   "chara_info": {
     "birth": "April 6th",
     "sex": "Female",

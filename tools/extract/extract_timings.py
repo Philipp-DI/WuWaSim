@@ -70,7 +70,11 @@ def build_index(root):
     index = {}
     dt_files = []
     stray_montages = []
-    for dirpath, _dirs, files in os.walk(root):
+    for dirpath, dirs, files in os.walk(root):
+        # RoleTower copies (CommonAnim_RoleTower, Data_RoleTower) are a game-mode
+        # variant of a resonator's moveset, like the _Rogue tables above. At 3.8
+        # one became Carlotta's Liberation montage (0.22s instead of 1.26s).
+        dirs[:] = [d for d in dirs if not d.endswith('_RoleTower')]
         for fn in files:
             if not fn.endswith('.uasset'):
                 continue

@@ -11,7 +11,7 @@
  *   2. Role/synergy enumeration — {anchor} ∪ {compatible teammates}, filtered by
  *      the §4a rules (no two MAIN_DPS unless an explicit hint links them, at
  *      least one sustain/heal, positive mutual affinity), capped by summed
- *      pairwise affinity.
+ *      pairwise affinity, sorted by it (a cap is opt-in).
  *
  * Deterministic: sorted iteration + stable tie-breaks, so the meta is
  * reproducible (same requirement as P12 §5a). The sim (team-rank.js) ranks the
@@ -102,11 +102,13 @@ function curatedCandidatesFor(anchorId) {
  *
  * @param {number} anchorId
  * @param {object} [opts]
- * @param {number} [opts.cap=30]            — max candidates after pruning
+ * @param {number} [opts.cap=Infinity]      — max candidates after pruning (default: none)
  * @param {number} [opts.minAffinity=1]     — drop enumerated teams below this summed affinity
  * @returns {Array<{members:number[], affinity:number, roles:string[][], modes:object, curated:boolean, archetype?:string, reason?:string}>}
  */
-export function generateCandidates(anchorId, { cap = 30, minAffinity = 1 } = {}) {
+// No default cap: affinity does not predict the sim's ranking (3.8: Zani's true top 8 sat at
+// affinity ranks 3..136 of 136, and a 30 cut kept one of them).
+export function generateCandidates(anchorId, { cap = Infinity, minAffinity = 1 } = {}) {
     if (rolesOf(anchorId).length === 0) return [];   // uncovered anchor → no suggestions
 
     const out = [];

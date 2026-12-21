@@ -1,6 +1,6 @@
 {
  "_doc": "External buff grants read from the game ConfigDB — see tools/extract/extract_external_buffs.py. Values are fractions (0.32 = 32%). `durationSeconds` null = lasts as long as its source. A grant reachable from several trigger paths appears ONCE, keyed by its buff id.",
- "generatedAt": "2026-11-22T11:21:05+00:00",
+ "generatedAt": "2026-12-20T16:31:43+00:00",
  "attributeNames": {
   "0": "Proto_EAttributeType_None",
   "1": "Proto_Lv",
@@ -62,7 +62,6 @@
   "57": "Proto_ReactionChange14",
   "58": "Proto_ReactionChange15",
   "59": "Proto_EnergyMax",
-  "60": "Proto_Energy",
   "61": "Proto_SpecialEnergy1Max",
   "62": "Proto_SpecialEnergy1",
   "63": "Proto_SpecialEnergy2Max",
@@ -1787,7 +1786,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "2": [
@@ -1799,7 +1798,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "3": [
@@ -1811,7 +1810,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "4": [
@@ -1823,7 +1822,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "5": [
@@ -1835,7 +1834,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ]
    }
@@ -1852,7 +1851,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "2": [
@@ -1864,7 +1863,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "3": [
@@ -1876,7 +1875,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "4": [
@@ -1888,7 +1887,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "5": [
@@ -1900,7 +1899,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ]
    }
@@ -1917,7 +1916,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "2": [
@@ -1929,7 +1928,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "3": [
@@ -1941,7 +1940,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "4": [
@@ -1953,7 +1952,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "5": [
@@ -1965,7 +1964,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ]
    }
@@ -1982,7 +1981,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "2": [
@@ -1994,7 +1993,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "3": [
@@ -2006,7 +2005,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "4": [
@@ -2018,7 +2017,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "5": [
@@ -2030,7 +2029,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ]
    }
@@ -2047,7 +2046,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "2": [
@@ -2059,7 +2058,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "3": [
@@ -2071,7 +2070,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "4": [
@@ -2083,7 +2082,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ],
     "5": [
@@ -2095,7 +2094,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      }
     ]
    }
@@ -3157,7 +3156,7 @@
       "value": 0.04,
       "teamWide": false,
       "buffId": 110006713,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": null,
@@ -3179,7 +3178,7 @@
       "value": 0.05,
       "teamWide": false,
       "buffId": 110006714,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": null,
@@ -3201,7 +3200,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110006715,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": null,
@@ -3223,7 +3222,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110006716,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": null,
@@ -3245,7 +3244,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110006717,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": null,
@@ -3567,7 +3566,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3589,7 +3588,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3611,7 +3610,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3633,7 +3632,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3655,7 +3654,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3682,7 +3681,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3704,7 +3703,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3726,7 +3725,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3748,7 +3747,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3770,7 +3769,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3797,7 +3796,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3819,7 +3818,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3841,7 +3840,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3863,7 +3862,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3885,7 +3884,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3912,7 +3911,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3934,7 +3933,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3956,7 +3955,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -3978,7 +3977,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -4000,7 +3999,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -4027,7 +4026,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -4049,7 +4048,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -4071,7 +4070,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -4093,7 +4092,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -4115,7 +4114,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": "Proto_Energy"
+      "attributeName": null
      },
      {
       "durationSeconds": 16.0,
@@ -10951,6 +10950,171 @@
       "teamWide": false,
       "buffId": 110058503,
       "attributeName": "Proto_SpecialDamageChange"
+     }
+    ]
+   }
+  },
+  "21030076": {
+   "resonId": 21030076,
+   "ranks": {
+    "1": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.08,
+      "teamWide": false,
+      "buffId": 110060121,
+      "attributeName": "Proto_ElementEnergy"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 7,
+      "value": 0.16,
+      "teamWide": false,
+      "buffId": 110060221,
+      "attributeName": "Proto_Atk"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 114,
+      "value": 0.24,
+      "teamWide": true,
+      "buffId": 110060231,
+      "attributeName": "Proto_DamageChangePhantom"
+     }
+    ],
+    "2": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.1,
+      "teamWide": false,
+      "buffId": 110060122,
+      "attributeName": "Proto_ElementEnergy"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 7,
+      "value": 0.2,
+      "teamWide": false,
+      "buffId": 110060222,
+      "attributeName": "Proto_Atk"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 114,
+      "value": 0.3,
+      "teamWide": true,
+      "buffId": 110060232,
+      "attributeName": "Proto_DamageChangePhantom"
+     }
+    ],
+    "3": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.12,
+      "teamWide": false,
+      "buffId": 110060123,
+      "attributeName": "Proto_ElementEnergy"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 7,
+      "value": 0.24,
+      "teamWide": false,
+      "buffId": 110060223,
+      "attributeName": "Proto_Atk"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 114,
+      "value": 0.36,
+      "teamWide": true,
+      "buffId": 110060233,
+      "attributeName": "Proto_DamageChangePhantom"
+     }
+    ],
+    "4": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.14,
+      "teamWide": false,
+      "buffId": 110060124,
+      "attributeName": "Proto_ElementEnergy"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 7,
+      "value": 0.28,
+      "teamWide": false,
+      "buffId": 110060224,
+      "attributeName": "Proto_Atk"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 114,
+      "value": 0.42,
+      "teamWide": true,
+      "buffId": 110060234,
+      "attributeName": "Proto_DamageChangePhantom"
+     }
+    ],
+    "5": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.16,
+      "teamWide": false,
+      "buffId": 110060125,
+      "attributeName": "Proto_ElementEnergy"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 7,
+      "value": 0.32,
+      "teamWide": false,
+      "buffId": 110060225,
+      "attributeName": "Proto_Atk"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 114,
+      "value": 0.48,
+      "teamWide": true,
+      "buffId": 110060235,
+      "attributeName": "Proto_DamageChangePhantom"
      }
     ]
    }

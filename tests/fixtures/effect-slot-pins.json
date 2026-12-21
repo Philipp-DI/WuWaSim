@@ -607,6 +607,22 @@
       "SK2.0": "a4fd387669 elementBonus · Lucy's Spectro DMG Bonus is increased by 65% for",
       "SK2.1": "76214d0273 multiplierUp · When casting [Heavy Attack - Multi-threading], i"
     },
+    "1512": {
+      "S2.0": "963322ae5e critRate · While Cradle Lullaby is active, when a Resonator",
+      "S2.1": "f0625d0128 critDmg · While Cradle Lullaby is active, when a Resonator",
+      "S6.0": "b878840611 multiplierUp · The Spectro DMG dealt by Heavy Attack - Fairytal",
+      "S6.1": "0075fd463c multiplierUp · The Spectro DMG dealt by Intro Skill - Eternal B",
+      "SK0.0": "8e9a275e9c atkRatio · Each stack increases the ATK of all Resonators i",
+      "SK1.0": "9517aff5fe critRate · For every 1% of Lily's Energy Regen exceeding 10",
+      "SK1.1": "7e80d1841c critDmg · For every 1% of Lily's Energy Regen exceeding 10",
+      "SK2.0": "9517aff5fe critRate · For every 1% of Lily's Energy Regen exceeding 10",
+      "SK2.1": "7e80d1841c critDmg · For every 1% of Lily's Energy Regen exceeding 10",
+      "SK2.2": "9517aff5fe critRate · For every 1% of Lily's Energy Regen exceeding 10",
+      "SK2.3": "7e80d1841c critDmg · For every 1% of Lily's Energy Regen exceeding 10",
+      "SK2.4": "ffe22757f5 atkRatio · When the Resonator with this effect is the activ",
+      "SK2.5": "d422e548b1 critRate · For every 0.7% of Lily's Energy Regen exceeding ",
+      "SK2.6": "15760297e6 critDmg · For every 0.7% of Lily's Energy Regen exceeding "
+    },
     "1601": {
       "S2.0": "84bbfdea8e critRate · The Crit. Rate and Crit. DMG of Resonance Libera",
       "S2.1": "c69e7871a5 critDmg · The Crit. Rate and Crit. DMG of Resonance Libera",

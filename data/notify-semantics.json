@@ -1,9 +1,9 @@
 {
  "_meta": {
   "source": "Content/Aki/JavaScript/Game (shipped client JavaScript, relative to the export root)",
-  "generatedAt": "2026-11-16T15:57:18.975Z",
+  "generatedAt": "2026-12-20T16:32:06.733Z",
   "note": "GetNotifyName() is the designer-facing label and the authority on what a notify does. `dead` lists declared-but-never-read properties — do not classify on those.",
-  "count": 209
+  "count": 211
  },
  "notifies": [
   {
@@ -2468,6 +2468,64 @@
    "bytes": 1341
   },
   {
+   "notify": "TsAnimNotifyStateGrabMove",
+   "kind": "state",
+   "label": "抓取表现移动",
+   "declared": [
+    "Entity",
+    "ActorComp",
+    "MoveComp",
+    "dHy",
+    "OwnerEntity",
+    "OwnerActorComp",
+    "OwnerMoveComp",
+    "SkillComp",
+    "TargetEntity",
+    "TargetActorComp",
+    "OnOwnerHit",
+    "OnTargetMoveStateChanged",
+    "MoveStateEventTarget",
+    "监听子弹Id列表",
+    "运动曲线",
+    "空中运动曲线"
+   ],
+   "used": [
+    "Entity",
+    "ActorComp",
+    "MoveComp",
+    "dHy",
+    "OwnerEntity",
+    "OnOwnerHit",
+    "MoveStateEventTarget",
+    "OnTargetMoveStateChanged",
+    "运动曲线",
+    "空中运动曲线",
+    "监听子弹Id列表"
+   ],
+   "dead": [
+    "OwnerActorComp",
+    "OwnerMoveComp",
+    "SkillComp",
+    "TargetEntity",
+    "TargetActorComp"
+   ],
+   "calls": [
+    "FName",
+    "Create",
+    "Init",
+    "DeepCopy",
+    "Subtraction",
+    "BeginWhirlpool",
+    "GenId",
+    "CheckInfo",
+    "Info",
+    "DisableCollision",
+    "RestoreCollision",
+    "EnableCollision"
+   ],
+   "bytes": 27805
+  },
+  {
    "notify": "TsAnimNotifyStateHideActor",
    "kind": "state",
    "label": "隐藏Actor",
@@ -2563,6 +2621,33 @@
     "LockOnInfo"
    ],
    "bytes": 1173
+  },
+  {
+   "notify": "TsAnimNotifyStateInputBehavior",
+   "kind": "state",
+   "label": "输入行为",
+   "declared": [
+    "输入行为"
+   ],
+   "used": [
+    "输入行为"
+   ],
+   "dead": [],
+   "calls": [
+    "CleanupState",
+    "GetComponent",
+    "IsSkillMontageInvalid",
+    "GetName",
+    "CheckError",
+    "Error",
+    "InputBehaviorInputHandler",
+    "CreateContext",
+    "InputBehaviorRuntimeState",
+    "InputBehaviorAnsState",
+    "Start",
+    "ProcessConditions"
+   ],
+   "bytes": 4079
   },
   {
    "notify": "TsAnimNotifyStateInteractionRotateToLocation",

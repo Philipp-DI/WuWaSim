@@ -851,6 +851,18 @@
     "zh": "奔雷",
     "ja": "迸る雷霆"
   },
+  "21030076": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21030076_UI.T_IconWeapon21030076_UI",
+    "rank": 5,
+    "type": 3,
+    "en": "Lullaby",
+    "desc": "So close to crumbling, the flower gave itself to the softness of dreams. There, its thoughts froze and its hopes set, until it withered in the lovely dream cradle.\nIt waits, and waits... It waits on for a prayer, an accident, a chance to bloom again and find its peace.",
+    "atk": 412,
+    "sub": "Energy Regen",
+    "ko": "럴러바이",
+    "zh": "安魂",
+    "ja": "ララバイ"
+  },
   "21030084": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21030084_UI.T_IconWeapon21030084_UI",
     "rank": 4,

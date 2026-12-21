@@ -1366,7 +1366,7 @@
       ]
     }
   },
-  "effect": "ATK is increased by {0}. Upon gaining Unison, the wielder gains {1} Electro DMG Bonus for {3}s.\nUpon gaining Unison, the wielder removes Yearning Mind and grants all Resonators in the team the Binding Mind effect: gain {2} Electro DMG Bonus for {3}s. Effects of the same name cannot stack.\nWhen the wielder consumes Concerto Energy, they remove Binding Mind from all Resonators in the team and gain the Yearning Mind effect: the wielder additionally gains {4} Electro DMG Bonus for {5}s. Switching to another Resonator ends this effect early.",
+  "effect": "ATK is increased by {0}. When the wielder gains Unison while not already having it, they gain {1} Electro DMG Bonus for {3}s.\nWhen the wielder gains Unison while not already having it, they remove Yearning Mind and grant all Resonators in the team the Binding Mind effect, granting {2} Electro DMG Bonus for {3}s. Effects with the same name cannot stack.\nWhen the wielder consumes fewer than {4} points of Concerto Energy, they remove Binding Mind from all Resonators on the team and gain the Yearning Mind effect, additionally gaining {5} Electro DMG Bonus for {6}s. Switching to another Resonator ends this effect early.",
   "effect_name": "Locked Thunder, Trapped Rain",
   "param": [
     [
@@ -1396,6 +1396,13 @@
       "30",
       "30",
       "30"
+    ],
+    [
+      "100",
+      "100",
+      "100",
+      "100",
+      "100"
     ],
     [
       "40%",
