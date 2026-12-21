@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.8",
-  "generatedAt": "2026-12-21T12:19:34.952Z",
-  "engineHash": "a5734b5dadccedcb3322b855904591f03f30adc6473340b393a2511e010f71c1",
+  "generatedAt": "2026-12-21T12:35:14.174Z",
+  "engineHash": "8129a6306605ce3e7f07e0315956628ffa769b746660e4416c9e97badb47850d",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -3451,16 +3451,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1775.7626293656358,
-                "critDmg": 1218.225392057444,
-                "atkRatio": 1023.3141101582733,
+                "critRate": 1850.8880905848055,
+                "critDmg": 1269.7636680262221,
+                "atkRatio": 1066.6064642299607,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222737,
+                "dmgBonus.skill": 781.5652961329906,
                 "dmgBonus.liberation": 492.4423851222964,
-                "dmgBonus.element": 1418.422825481306,
+                "dmgBonus.element": 1471.083062892023,
                 "energyRegen": 0
               }
             },
@@ -3474,16 +3474,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1536.3523268586578,
-                "critDmg": 1053.9828830581391,
-                "atkRatio": 855.7888312292343,
+                "critRate": 1601.0105317578418,
+                "critDmg": 1098.340313330933,
+                "atkRatio": 891.8051594065328,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 130.9293772673118,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 754.0831263810687,
+                "dmgBonus.skill": 808.5623702653975,
                 "dmgBonus.liberation": 509.45248478106805,
-                "dmgBonus.element": 1467.4184325791139,
+                "dmgBonus.element": 1521.8976764634135,
                 "energyRegen": 0
               }
             },
@@ -3497,16 +3497,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1609.9998574662604,
-                "critDmg": 1104.5072551588237,
-                "atkRatio": 927.7904288854916,
+                "critRate": 1687.6505442726484,
+                "critDmg": 1157.7779101517226,
+                "atkRatio": 972.5379881360568,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222737,
+                "dmgBonus.skill": 781.5652961330197,
                 "dmgBonus.liberation": 492.4423851222382,
-                "dmgBonus.element": 1418.422825481306,
+                "dmgBonus.element": 1471.083062892052,
                 "energyRegen": 0
               }
             },
@@ -3520,16 +3520,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1570.0774349376152,
-                "critDmg": 1077.1192991153075,
-                "atkRatio": 904.7844383271004,
+                "critRate": 1635.7333002048254,
+                "critDmg": 1122.161153743451,
+                "atkRatio": 942.6197729779815,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222155,
+                "dmgBonus.skill": 781.5652961329324,
                 "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254812479,
+                "dmgBonus.element": 1471.0830628919648,
                 "energyRegen": 0
               }
             },
@@ -3543,16 +3543,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1570.0774349376152,
-                "critDmg": 1077.1192991153075,
-                "atkRatio": 904.7844383271004,
+                "critRate": 1635.7333002048254,
+                "critDmg": 1122.161153743451,
+                "atkRatio": 942.6197729779815,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222155,
+                "dmgBonus.skill": 781.5652961329324,
                 "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254812479,
+                "dmgBonus.element": 1471.0830628919648,
                 "energyRegen": 0
               }
             },
@@ -3566,16 +3566,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1749.2935424616153,
-                "critDmg": 1200.0668199387146,
-                "atkRatio": 1008.0608383166837,
+                "critRate": 1818.1059397127829,
+                "critDmg": 1247.274148347089,
+                "atkRatio": 1047.7151794411475,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222446,
-                "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254813352,
+                "dmgBonus.skill": 781.5652961329615,
+                "dmgBonus.liberation": 492.4423851222964,
+                "dmgBonus.element": 1471.083062892023,
                 "energyRegen": 0
               }
             },
@@ -3589,16 +3589,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1536.3523268586578,
-                "critDmg": 1053.9828830581391,
-                "atkRatio": 855.7888312292343,
+                "critRate": 1601.0105317578418,
+                "critDmg": 1098.340313330933,
+                "atkRatio": 891.8051594065328,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 130.9293772673118,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 754.0831263810687,
+                "dmgBonus.skill": 808.5623702653975,
                 "dmgBonus.liberation": 509.45248478106805,
-                "dmgBonus.element": 1467.4184325791139,
+                "dmgBonus.element": 1521.8976764634135,
                 "energyRegen": 0
               }
             }
@@ -3616,16 +3616,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1775.7626293656358,
-                "critDmg": 1218.225392057444,
-                "atkRatio": 1023.3141101582733,
+                "critRate": 1850.8880905848055,
+                "critDmg": 1269.7636680262221,
+                "atkRatio": 1066.6064642299607,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222737,
+                "dmgBonus.skill": 781.5652961329906,
                 "dmgBonus.liberation": 492.4423851222964,
-                "dmgBonus.element": 1418.422825481306,
+                "dmgBonus.element": 1471.083062892023,
                 "energyRegen": 0
               }
             },
@@ -3639,16 +3639,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1536.3523268586578,
-                "critDmg": 1053.9828830581391,
-                "atkRatio": 855.7888312292343,
+                "critRate": 1601.0105317578418,
+                "critDmg": 1098.340313330933,
+                "atkRatio": 891.8051594065328,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 130.9293772673118,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 754.0831263810687,
+                "dmgBonus.skill": 808.5623702653975,
                 "dmgBonus.liberation": 509.45248478106805,
-                "dmgBonus.element": 1467.4184325791139,
+                "dmgBonus.element": 1521.8976764634135,
                 "energyRegen": 0
               }
             },
@@ -3662,16 +3662,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1609.9998574662604,
-                "critDmg": 1104.5072551588237,
-                "atkRatio": 927.7904288854916,
+                "critRate": 1687.6505442726484,
+                "critDmg": 1157.7779101517226,
+                "atkRatio": 972.5379881360568,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222737,
+                "dmgBonus.skill": 781.5652961330197,
                 "dmgBonus.liberation": 492.4423851222382,
-                "dmgBonus.element": 1418.422825481306,
+                "dmgBonus.element": 1471.083062892052,
                 "energyRegen": 0
               }
             },
@@ -3685,16 +3685,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1570.0774349376152,
-                "critDmg": 1077.1192991153075,
-                "atkRatio": 904.7844383271004,
+                "critRate": 1635.7333002048254,
+                "critDmg": 1122.161153743451,
+                "atkRatio": 942.6197729779815,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222155,
+                "dmgBonus.skill": 781.5652961329324,
                 "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254812479,
+                "dmgBonus.element": 1471.0830628919648,
                 "energyRegen": 0
               }
             },
@@ -3708,16 +3708,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1570.0774349376152,
-                "critDmg": 1077.1192991153075,
-                "atkRatio": 904.7844383271004,
+                "critRate": 1635.7333002048254,
+                "critDmg": 1122.161153743451,
+                "atkRatio": 942.6197729779815,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222155,
+                "dmgBonus.skill": 781.5652961329324,
                 "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254812479,
+                "dmgBonus.element": 1471.0830628919648,
                 "energyRegen": 0
               }
             },
@@ -3731,16 +3731,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1749.2935424616153,
-                "critDmg": 1200.0668199387146,
-                "atkRatio": 1008.0608383166837,
+                "critRate": 1818.1059397127829,
+                "critDmg": 1247.274148347089,
+                "atkRatio": 1047.7151794411475,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222446,
-                "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254813352,
+                "dmgBonus.skill": 781.5652961329615,
+                "dmgBonus.liberation": 492.4423851222964,
+                "dmgBonus.element": 1471.083062892023,
                 "energyRegen": 0
               }
             },
@@ -3754,16 +3754,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1536.3523268586578,
-                "critDmg": 1053.9828830581391,
-                "atkRatio": 855.7888312292343,
+                "critRate": 1601.0105317578418,
+                "critDmg": 1098.340313330933,
+                "atkRatio": 891.8051594065328,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 130.9293772673118,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 754.0831263810687,
+                "dmgBonus.skill": 808.5623702653975,
                 "dmgBonus.liberation": 509.45248478106805,
-                "dmgBonus.element": 1467.4184325791139,
+                "dmgBonus.element": 1521.8976764634135,
                 "energyRegen": 0
               }
             }
@@ -3781,16 +3781,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1775.7626293656358,
-                "critDmg": 1218.225392057444,
-                "atkRatio": 1023.3141101582733,
+                "critRate": 1850.8880905848055,
+                "critDmg": 1269.7636680262221,
+                "atkRatio": 1066.6064642299607,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222737,
+                "dmgBonus.skill": 781.5652961329906,
                 "dmgBonus.liberation": 492.4423851222964,
-                "dmgBonus.element": 1418.422825481306,
+                "dmgBonus.element": 1471.083062892023,
                 "energyRegen": 0
               }
             },
@@ -3804,16 +3804,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1536.3523268586578,
-                "critDmg": 1053.9828830581391,
-                "atkRatio": 855.7888312292343,
+                "critRate": 1601.0105317578418,
+                "critDmg": 1098.340313330933,
+                "atkRatio": 891.8051594065328,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 130.9293772673118,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 754.0831263810687,
+                "dmgBonus.skill": 808.5623702653975,
                 "dmgBonus.liberation": 509.45248478106805,
-                "dmgBonus.element": 1467.4184325791139,
+                "dmgBonus.element": 1521.8976764634135,
                 "energyRegen": 0
               }
             },
@@ -3827,16 +3827,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1609.9998574662604,
-                "critDmg": 1104.5072551588237,
-                "atkRatio": 927.7904288854916,
+                "critRate": 1687.6505442726484,
+                "critDmg": 1157.7779101517226,
+                "atkRatio": 972.5379881360568,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222737,
+                "dmgBonus.skill": 781.5652961330197,
                 "dmgBonus.liberation": 492.4423851222382,
-                "dmgBonus.element": 1418.422825481306,
+                "dmgBonus.element": 1471.083062892052,
                 "energyRegen": 0
               }
             },
@@ -3850,16 +3850,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1570.0774349376152,
-                "critDmg": 1077.1192991153075,
-                "atkRatio": 904.7844383271004,
+                "critRate": 1635.7333002048254,
+                "critDmg": 1122.161153743451,
+                "atkRatio": 942.6197729779815,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222155,
+                "dmgBonus.skill": 781.5652961329324,
                 "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254812479,
+                "dmgBonus.element": 1471.0830628919648,
                 "energyRegen": 0
               }
             },
@@ -3873,16 +3873,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1570.0774349376152,
-                "critDmg": 1077.1192991153075,
-                "atkRatio": 904.7844383271004,
+                "critRate": 1635.7333002048254,
+                "critDmg": 1122.161153743451,
+                "atkRatio": 942.6197729779815,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222155,
+                "dmgBonus.skill": 781.5652961329324,
                 "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254812479,
+                "dmgBonus.element": 1471.0830628919648,
                 "energyRegen": 0
               }
             },
@@ -3896,16 +3896,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1749.2935424616153,
-                "critDmg": 1200.0668199387146,
-                "atkRatio": 1008.0608383166837,
+                "critRate": 1818.1059397127829,
+                "critDmg": 1247.274148347089,
+                "atkRatio": 1047.7151794411475,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 126.55777869414305,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 728.9050587222446,
-                "dmgBonus.liberation": 492.4423851222673,
-                "dmgBonus.element": 1418.4228254813352,
+                "dmgBonus.skill": 781.5652961329615,
+                "dmgBonus.liberation": 492.4423851222964,
+                "dmgBonus.element": 1471.083062892023,
                 "energyRegen": 0
               }
             },
@@ -3919,16 +3919,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1536.3523268586578,
-                "critDmg": 1053.9828830581391,
-                "atkRatio": 855.7888312292343,
+                "critRate": 1601.0105317578418,
+                "critDmg": 1098.340313330933,
+                "atkRatio": 891.8051594065328,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 130.9293772673118,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 754.0831263810687,
+                "dmgBonus.skill": 808.5623702653975,
                 "dmgBonus.liberation": 509.45248478106805,
-                "dmgBonus.element": 1467.4184325791139,
+                "dmgBonus.element": 1521.8976764634135,
                 "energyRegen": 0
               }
             }
@@ -3946,16 +3946,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2202.7955298033194,
-                "critDmg": 1511.182521548937,
-                "atkRatio": 1269.3992486183124,
+                "critRate": 2296.702356327325,
+                "critDmg": 1575.6053665098734,
+                "atkRatio": 1323.5146912079072,
                 "hpRatio": 0,
                 "defRatio": 0,
-                "dmgBonus.basic": 158.1971480025677,
+                "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690171,
-                "dmgBonus.liberation": 615.5529814028414,
-                "dmgBonus.element": 1755.3990864171064,
+                "dmgBonus.skill": 976.9566508324351,
+                "dmgBonus.liberation": 615.5529814028123,
+                "dmgBonus.element": 1821.2243831805245,
                 "energyRegen": 0
               }
             },
@@ -3969,16 +3969,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1904.041863854538,
-                "critDmg": 1306.228719835548,
-                "atkRatio": 1060.6016164348694,
+                "critRate": 1984.864619978558,
+                "critDmg": 1361.6755076764966,
+                "atkRatio": 1105.6220266565215,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 942.6039397018903,
+                "dmgBonus.skill": 1010.7029945572431,
                 "dmgBonus.liberation": 636.8156059763278,
-                "dmgBonus.element": 1816.0346334436617,
+                "dmgBonus.element": 1884.1336882990145,
                 "energyRegen": 0
               }
             },
@@ -3992,16 +3992,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1996.648829057929,
-                "critDmg": 1369.759821699321,
-                "atkRatio": 1150.6036257424566,
+                "critRate": 2093.7121875659504,
+                "critDmg": 1436.3481404404738,
+                "atkRatio": 1206.5380748056632,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690753,
+                "dmgBonus.skill": 976.9566508324642,
                 "dmgBonus.liberation": 615.5529814028123,
-                "dmgBonus.element": 1755.3990864171355,
+                "dmgBonus.element": 1821.2243831805245,
                 "energyRegen": 0
               }
             },
@@ -4015,16 +4015,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1945.689044806175,
-                "critDmg": 1334.7999108854856,
-                "atkRatio": 1121.2371634613664,
+                "critRate": 2027.7588763902313,
+                "critDmg": 1391.1022291706468,
+                "atkRatio": 1168.5313317749824,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540691044,
+                "dmgBonus.skill": 976.9566508324933,
                 "dmgBonus.liberation": 615.5529814028123,
-                "dmgBonus.element": 1755.3990864171647,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4038,16 +4038,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1945.689044806175,
-                "critDmg": 1334.7999108854856,
-                "atkRatio": 1121.2371634613664,
+                "critRate": 2027.7588763902313,
+                "critDmg": 1391.1022291706468,
+                "atkRatio": 1168.5313317749824,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540691044,
+                "dmgBonus.skill": 976.9566508324933,
                 "dmgBonus.liberation": 615.5529814028123,
-                "dmgBonus.element": 1755.3990864171647,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4061,16 +4061,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2169.709149207978,
-                "critDmg": 1488.4842913316388,
-                "atkRatio": 1250.3326461584074,
+                "critRate": 2255.7246457719593,
+                "critDmg": 1547.4934518420778,
+                "atkRatio": 1299.9005725640163,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690753,
+                "dmgBonus.skill": 976.9566508324933,
                 "dmgBonus.liberation": 615.5529814028414,
-                "dmgBonus.element": 1755.3990864171938,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4084,16 +4084,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 1904.041863854538,
-                "critDmg": 1306.228719835548,
-                "atkRatio": 1060.6016164348694,
+                "critRate": 1984.864619978558,
+                "critDmg": 1361.6755076764966,
+                "atkRatio": 1105.6220266565215,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 942.6039397018903,
+                "dmgBonus.skill": 1010.7029945572431,
                 "dmgBonus.liberation": 636.8156059763278,
-                "dmgBonus.element": 1816.0346334436617,
+                "dmgBonus.element": 1884.1336882990145,
                 "energyRegen": 0
               }
             }
@@ -4111,16 +4111,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2378.9233279052714,
-                "critDmg": 1632.011371276225,
-                "atkRatio": 1370.895956572669,
+                "critRate": 2480.7214843893016,
+                "critDmg": 1701.8479006876878,
+                "atkRatio": 1429.5589153462788,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690753,
+                "dmgBonus.skill": 976.9566508324642,
                 "dmgBonus.liberation": 615.5529814028414,
-                "dmgBonus.element": 1755.3990864171355,
+                "dmgBonus.element": 1821.2243831805245,
                 "energyRegen": 0
               }
             },
@@ -4134,16 +4134,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2086.253523721738,
-                "critDmg": 1431.231277670944,
-                "atkRatio": 1162.0983243891387,
+                "critRate": 2175.2401946057507,
+                "critDmg": 1492.2787511523638,
+                "atkRatio": 1211.6662507947185,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 942.6039397018321,
+                "dmgBonus.skill": 1010.702994557214,
                 "dmgBonus.liberation": 636.8156059763278,
-                "dmgBonus.element": 1816.0346334436035,
+                "dmgBonus.element": 1884.1336882990145,
                 "energyRegen": 0
               }
             },
@@ -4157,16 +4157,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2172.776627159852,
-                "critDmg": 1490.5886714266671,
-                "atkRatio": 1252.1003336966387,
+                "critRate": 2277.7313156278688,
+                "critDmg": 1562.5906746183464,
+                "atkRatio": 1312.5822989438311,
                 "hpRatio": 0,
                 "defRatio": 0,
-                "dmgBonus.basic": 158.1971480026259,
+                "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540691044,
-                "dmgBonus.liberation": 615.5529814027832,
-                "dmgBonus.element": 1755.3990864171647,
+                "dmgBonus.skill": 976.9566508325224,
+                "dmgBonus.liberation": 615.5529814028414,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4180,16 +4180,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2121.8168429082143,
-                "critDmg": 1455.6287606128026,
-                "atkRatio": 1222.733871415694,
+                "critRate": 2211.778004452208,
+                "critDmg": 1517.3447633484902,
+                "atkRatio": 1274.5755559132958,
                 "hpRatio": 0,
                 "defRatio": 0,
-                "dmgBonus.basic": 158.1971480025968,
+                "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690753,
+                "dmgBonus.skill": 976.9566508324642,
                 "dmgBonus.liberation": 615.5529814028414,
-                "dmgBonus.element": 1755.3990864171355,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4203,16 +4203,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2121.8168429082143,
-                "critDmg": 1455.6287606128026,
-                "atkRatio": 1222.733871415694,
+                "critRate": 2211.778004452208,
+                "critDmg": 1517.3447633484902,
+                "atkRatio": 1274.5755559132958,
                 "hpRatio": 0,
                 "defRatio": 0,
-                "dmgBonus.basic": 158.1971480025968,
+                "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690753,
+                "dmgBonus.skill": 976.9566508324642,
                 "dmgBonus.liberation": 615.5529814028414,
-                "dmgBonus.element": 1755.3990864171355,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4226,16 +4226,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2345.836947309872,
-                "critDmg": 1609.3131410589558,
-                "atkRatio": 1351.8293541128223,
+                "critRate": 2439.7437738338776,
+                "critDmg": 1673.7359860198922,
+                "atkRatio": 1405.944796702388,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025968,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690462,
+                "dmgBonus.skill": 976.9566508324351,
                 "dmgBonus.liberation": 615.5529814028414,
-                "dmgBonus.element": 1755.3990864171355,
+                "dmgBonus.element": 1821.2243831805536,
                 "energyRegen": 0
               }
             },
@@ -4249,16 +4249,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2086.253523721738,
-                "critDmg": 1431.231277670944,
-                "atkRatio": 1162.0983243891387,
+                "critRate": 2175.2401946057507,
+                "critDmg": 1492.2787511523638,
+                "atkRatio": 1211.6662507947185,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 942.6039397018321,
+                "dmgBonus.skill": 1010.702994557214,
                 "dmgBonus.liberation": 636.8156059763278,
-                "dmgBonus.element": 1816.0346334436035,
+                "dmgBonus.element": 1884.1336882990145,
                 "energyRegen": 0
               }
             }
@@ -4276,16 +4276,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3308.731505448348,
-                "critDmg": 2269.8871283700573,
-                "atkRatio": 1906.7140958248638,
+                "critRate": 3410.52966193232,
+                "critDmg": 2339.723657781491,
+                "atkRatio": 1965.3770545984735,
                 "hpRatio": 0,
                 "defRatio": 0,
-                "dmgBonus.basic": 158.1971480026259,
+                "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690462,
-                "dmgBonus.liberation": 1354.216559086286,
-                "dmgBonus.element": 2494.062664100551,
+                "dmgBonus.skill": 976.9566508324351,
+                "dmgBonus.liberation": 1354.2165590862278,
+                "dmgBonus.element": 2559.88796086394,
                 "energyRegen": 0
               }
             },
@@ -4299,16 +4299,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2864.955445912783,
-                "critDmg": 1965.4436992916744,
-                "atkRatio": 1595.8558656885289,
+                "critRate": 2953.9421167967957,
+                "critDmg": 2026.4911727731524,
+                "atkRatio": 1645.4237920941378,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 942.6039397017739,
+                "dmgBonus.skill": 1010.7029945571558,
                 "dmgBonus.liberation": 1400.9943331479153,
-                "dmgBonus.element": 2580.213360615162,
+                "dmgBonus.element": 2648.312415470573,
                 "energyRegen": 0
               }
             },
@@ -4322,16 +4322,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2925.4784851709264,
-                "critDmg": 2006.9642843121255,
-                "atkRatio": 1685.857874996058,
+                "critRate": 3030.433173638943,
+                "critDmg": 2078.966287503805,
+                "atkRatio": 1746.3398402432504,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480026259,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540691044,
+                "dmgBonus.skill": 976.9566508325224,
                 "dmgBonus.liberation": 1354.2165590861696,
-                "dmgBonus.element": 2494.062664100522,
+                "dmgBonus.element": 2559.88796086394,
                 "energyRegen": 0
               }
             },
@@ -4345,16 +4345,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2918.79528080218,
-                "critDmg": 2002.3794095504563,
-                "atkRatio": 1682.0065622033144,
+                "critRate": 3008.7564423461736,
+                "critDmg": 2064.095412286144,
+                "atkRatio": 1733.8482467009162,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690462,
+                "dmgBonus.skill": 976.9566508324351,
                 "dmgBonus.liberation": 1354.2165590862278,
-                "dmgBonus.element": 2494.062664100551,
+                "dmgBonus.element": 2559.88796086394,
                 "energyRegen": 0
               }
             },
@@ -4368,16 +4368,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2918.79528080218,
-                "critDmg": 2002.3794095504563,
-                "atkRatio": 1682.0065622033144,
+                "critRate": 3008.7564423461736,
+                "critDmg": 2064.095412286144,
+                "atkRatio": 1733.8482467009162,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.1313540690462,
+                "dmgBonus.skill": 976.9566508324351,
                 "dmgBonus.liberation": 1354.2165590862278,
-                "dmgBonus.element": 2494.062664100551,
+                "dmgBonus.element": 2559.88796086394,
                 "energyRegen": 0
               }
             },
@@ -4391,16 +4391,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3275.64512485289,
-                "critDmg": 2247.1888981528464,
-                "atkRatio": 1887.6474933649297,
+                "critRate": 3369.551951376896,
+                "critDmg": 2311.6117431137827,
+                "atkRatio": 1941.7629359545535,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 911.131354068988,
-                "dmgBonus.liberation": 1354.2165590862278,
-                "dmgBonus.element": 2494.062664100551,
+                "dmgBonus.skill": 976.9566508324351,
+                "dmgBonus.liberation": 1354.216559086286,
+                "dmgBonus.element": 2559.88796086394,
                 "energyRegen": 0
               }
             },
@@ -4414,16 +4414,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2864.955445912783,
-                "critDmg": 1965.4436992916744,
-                "atkRatio": 1595.8558656885289,
+                "critRate": 2953.9421167967957,
+                "critDmg": 2026.4911727731524,
+                "atkRatio": 1645.4237920941378,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 942.6039397017739,
+                "dmgBonus.skill": 1010.7029945571558,
                 "dmgBonus.liberation": 1400.9943331479153,
-                "dmgBonus.element": 2580.213360615162,
+                "dmgBonus.element": 2648.312415470573,
                 "energyRegen": 0
               }
             }
@@ -4441,16 +4441,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3428.875218420697,
-                "critDmg": 2352.3092491076677,
-                "atkRatio": 1975.9490007036366,
+                "critRate": 3576.4825453225058,
+                "critDmg": 2453.5722167542554,
+                "atkRatio": 2061.010290925333,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480026259,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 988.8193577993079,
+                "dmgBonus.skill": 1084.2660381062888,
                 "dmgBonus.liberation": 1354.216559086286,
-                "dmgBonus.element": 2571.7506678308127,
+                "dmgBonus.element": 2667.1973481377936,
                 "energyRegen": 0
               }
             },
@@ -4464,16 +4464,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2969.978851191583,
-                "critDmg": 2037.4928442366072,
-                "atkRatio": 1654.356676787691,
+                "critRate": 3099.0095239733637,
+                "critDmg": 2126.0116807846935,
+                "atkRatio": 1726.2301700757816,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 1022.9754668769601,
+                "dmgBonus.skill": 1121.7190964172478,
                 "dmgBonus.liberation": 1400.9943331479153,
-                "dmgBonus.element": 2660.584887790319,
+                "dmgBonus.element": 2759.328517330636,
                 "energyRegen": 0
               }
             },
@@ -4487,16 +4487,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3049.347584592033,
-                "critDmg": 2091.942129723844,
-                "atkRatio": 1757.2395986307529,
+                "critRate": 3201.5318828706513,
+                "critDmg": 2196.345034351747,
+                "atkRatio": 1844.9384482392343,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480026259,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 988.819357799337,
+                "dmgBonus.skill": 1084.2660381062306,
                 "dmgBonus.liberation": 1354.2165590861696,
-                "dmgBonus.element": 2571.7506678307545,
+                "dmgBonus.element": 2667.197348137677,
                 "energyRegen": 0
               }
             },
@@ -4510,16 +4510,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3024.9687945916958,
-                "critDmg": 2075.2175627604884,
-                "atkRatio": 1743.1908967473719,
+                "critRate": 3155.4124788304907,
+                "critDmg": 2164.7057667272456,
+                "atkRatio": 1818.3613392688567,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 988.8193577993079,
+                "dmgBonus.skill": 1084.2660381061723,
                 "dmgBonus.liberation": 1354.2165590862278,
-                "dmgBonus.element": 2571.7506678308127,
+                "dmgBonus.element": 2667.1973481377354,
                 "energyRegen": 0
               }
             },
@@ -4533,16 +4533,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3024.9687945916958,
-                "critDmg": 2075.2175627604884,
-                "atkRatio": 1743.1908967473719,
+                "critRate": 3155.4124788304907,
+                "critDmg": 2164.7057667272456,
+                "atkRatio": 1818.3613392688567,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 988.8193577993079,
+                "dmgBonus.skill": 1084.2660381061723,
                 "dmgBonus.liberation": 1354.2165590862278,
-                "dmgBonus.element": 2571.7506678308127,
+                "dmgBonus.element": 2667.1973481377354,
                 "energyRegen": 0
               }
             },
@@ -4556,16 +4556,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 3386.4753717032727,
-                "critDmg": 2323.2217072054045,
-                "atkRatio": 1951.5153513539117,
+                "critRate": 3522.6402701630723,
+                "critDmg": 2416.6348323987913,
+                "atkRatio": 2029.9827431087615,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 158.1971480025677,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 988.8193577993079,
-                "dmgBonus.liberation": 1354.216559086286,
-                "dmgBonus.element": 2571.7506678308127,
+                "dmgBonus.skill": 1084.2660381062306,
+                "dmgBonus.liberation": 1354.2165590862278,
+                "dmgBonus.element": 2667.1973481377936,
                 "energyRegen": 0
               }
             },
@@ -4579,16 +4579,16 @@
               },
               "conditionalThresholds": [],
               "weights": {
-                "critRate": 2969.978851191583,
-                "critDmg": 2037.4928442366072,
-                "atkRatio": 1654.356676787691,
+                "critRate": 3099.0095239733637,
+                "critDmg": 2126.0116807846935,
+                "atkRatio": 1726.2301700757816,
                 "hpRatio": 0,
                 "defRatio": 0,
                 "dmgBonus.basic": 163.6616436158074,
                 "dmgBonus.heavy": 0,
-                "dmgBonus.skill": 1022.9754668769601,
+                "dmgBonus.skill": 1121.7190964172478,
                 "dmgBonus.liberation": 1400.9943331479153,
-                "dmgBonus.element": 2660.584887790319,
+                "dmgBonus.element": 2759.328517330636,
                 "energyRegen": 0
               }
             }
@@ -23461,27 +23461,27 @@
               "recommended": 1.201
             }
           },
-          "teamDamage": 1138468,
+          "teamDamage": 1165350,
           "teamTime": 34.82,
-          "teamDps": 32692,
+          "teamDps": 33464,
           "passes": [
             {
               "pass": 1,
-              "damage": 1103318,
+              "damage": 1126359,
               "time": 34.06,
-              "dps": 32395
+              "dps": 33072
             },
             {
               "pass": 2,
-              "damage": 1156044,
+              "damage": 1184845,
               "time": 35.21,
-              "dps": 32836
+              "dps": 33654
             },
             {
               "pass": 3,
-              "damage": 1156044,
+              "damage": 1184845,
               "time": 35.21,
-              "dps": 32836
+              "dps": 33654
             }
           ],
           "perMember": [
@@ -23497,8 +23497,8 @@
             },
             {
               "id": 1304,
-              "damage": 517388,
-              "dps": 14857
+              "damage": 544269,
+              "dps": 15629
             }
           ],
           "opener": {
@@ -23522,7 +23522,7 @@
             1509,
             1304
           ],
-          "score": 0.958,
+          "score": 0.957,
           "roles": [
             [
               "healer",
@@ -23556,27 +23556,27 @@
               "recommended": 1.263
             }
           },
-          "teamDamage": 1040881,
+          "teamDamage": 1064516,
           "teamTime": 33.25,
-          "teamDps": 31307,
+          "teamDps": 32018,
           "passes": [
             {
               "pass": 1,
-              "damage": 1030637,
+              "damage": 1050896,
               "time": 32.41,
-              "dps": 31805
+              "dps": 32430
             },
             {
               "pass": 2,
-              "damage": 1046003,
+              "damage": 1071326,
               "time": 33.67,
-              "dps": 31067
+              "dps": 31819
             },
             {
               "pass": 3,
-              "damage": 1046003,
+              "damage": 1071326,
               "time": 33.67,
-              "dps": 31067
+              "dps": 31819
             }
           ],
           "perMember": [
@@ -23592,8 +23592,8 @@
             },
             {
               "id": 1304,
-              "damage": 506432,
-              "dps": 15232
+              "damage": 530067,
+              "dps": 15943
             }
           ],
           "opener": {
@@ -23613,11 +23613,103 @@
         },
         {
           "members": [
+            1204,
+            1607,
+            1304
+          ],
+          "score": 0.952,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Cantarella's Resonance Skill DMG Amplification boosts Jinhsi's Resonance Skill DMG",
+          "modes": {},
+          "erOverride": {
+            "1204": {
+              "minViable": 1.261,
+              "recommended": 1.261
+            },
+            "1304": {
+              "minViable": 1.518,
+              "recommended": 1.518
+            },
+            "1607": {
+              "minViable": 1.247,
+              "recommended": 1.247
+            }
+          },
+          "teamDamage": 1123828,
+          "teamTime": 35.27,
+          "teamDps": 31865,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1098273,
+              "time": 34.27,
+              "dps": 32051
+            },
+            {
+              "pass": 2,
+              "damage": 1136606,
+              "time": 35.77,
+              "dps": 31776
+            },
+            {
+              "pass": 3,
+              "damage": 1136606,
+              "time": 35.77,
+              "dps": 31776
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1204,
+              "damage": 374770,
+              "dps": 10626
+            },
+            {
+              "id": 1607,
+              "damage": 274834,
+              "dps": 7793
+            },
+            {
+              "id": 1304,
+              "damage": 500861,
+              "dps": 14202
+            }
+          ],
+          "opener": {
+            "1204": {
+              "shortfalls": 2,
+              "requiredEr": 1.262
+            },
+            "1304": {
+              "shortfalls": 2,
+              "requiredEr": 1.518
+            },
+            "1607": {
+              "shortfalls": 2,
+              "requiredEr": 1.247
+            }
+          }
+        },
+        {
+          "members": [
             1206,
             1211,
             1304
           ],
-          "score": 0.953,
+          "score": 0.945,
           "roles": [
             [
               "healer",
@@ -23650,27 +23742,27 @@
               "recommended": 1.585
             }
           },
-          "teamDamage": 1094502,
+          "teamDamage": 1110414,
           "teamTime": 35.11,
-          "teamDps": 31170,
+          "teamDps": 31623,
           "passes": [
             {
               "pass": 1,
-              "damage": 1065868,
+              "damage": 1079507,
               "time": 34.71,
-              "dps": 30708
+              "dps": 31101
             },
             {
               "pass": 2,
-              "damage": 1108819,
+              "damage": 1125867,
               "time": 35.32,
-              "dps": 31397
+              "dps": 31880
             },
             {
               "pass": 3,
-              "damage": 1108819,
+              "damage": 1125867,
               "time": 35.32,
-              "dps": 31397
+              "dps": 31880
             }
           ],
           "perMember": [
@@ -23686,8 +23778,8 @@
             },
             {
               "id": 1304,
-              "damage": 362624,
-              "dps": 10327
+              "damage": 378535,
+              "dps": 10780
             }
           ],
           "opener": {
@@ -23707,103 +23799,11 @@
         },
         {
           "members": [
-            1204,
-            1607,
-            1304
-          ],
-          "score": 0.953,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Cantarella's Resonance Skill DMG Amplification boosts Jinhsi's Resonance Skill DMG",
-          "modes": {},
-          "erOverride": {
-            "1204": {
-              "minViable": 1.261,
-              "recommended": 1.261
-            },
-            "1304": {
-              "minViable": 1.518,
-              "recommended": 1.518
-            },
-            "1607": {
-              "minViable": 1.247,
-              "recommended": 1.247
-            }
-          },
-          "teamDamage": 1099091,
-          "teamTime": 35.27,
-          "teamDps": 31164,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1077070,
-              "time": 34.27,
-              "dps": 31432
-            },
-            {
-              "pass": 2,
-              "damage": 1110101,
-              "time": 35.77,
-              "dps": 31035
-            },
-            {
-              "pass": 3,
-              "damage": 1110101,
-              "time": 35.77,
-              "dps": 31035
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1204,
-              "damage": 374770,
-              "dps": 10626
-            },
-            {
-              "id": 1607,
-              "damage": 274834,
-              "dps": 7793
-            },
-            {
-              "id": 1304,
-              "damage": 476124,
-              "dps": 13500
-            }
-          ],
-          "opener": {
-            "1204": {
-              "shortfalls": 2,
-              "requiredEr": 1.262
-            },
-            "1304": {
-              "shortfalls": 2,
-              "requiredEr": 1.518
-            },
-            "1607": {
-              "shortfalls": 2,
-              "requiredEr": 1.247
-            }
-          }
-        },
-        {
-          "members": [
             1410,
             1607,
             1304
           ],
-          "score": 0.943,
+          "score": 0.942,
           "roles": [
             [
               "healer",
@@ -23835,27 +23835,27 @@
               "recommended": 1.221
             }
           },
-          "teamDamage": 1163370,
+          "teamDamage": 1188998,
           "teamTime": 37.72,
-          "teamDps": 30840,
+          "teamDps": 31520,
           "passes": [
             {
               "pass": 1,
-              "damage": 1120492,
+              "damage": 1142458,
               "time": 36.82,
-              "dps": 30430
+              "dps": 31026
             },
             {
               "pass": 2,
-              "damage": 1184809,
+              "damage": 1212267,
               "time": 38.17,
-              "dps": 31038
+              "dps": 31758
             },
             {
               "pass": 3,
-              "damage": 1184809,
+              "damage": 1212267,
               "time": 38.17,
-              "dps": 31038
+              "dps": 31758
             }
           ],
           "perMember": [
@@ -23871,8 +23871,8 @@
             },
             {
               "id": 1304,
-              "damage": 478588,
-              "dps": 12687
+              "damage": 504215,
+              "dps": 13366
             }
           ],
           "opener": {
@@ -23892,104 +23892,11 @@
         },
         {
           "members": [
-            1410,
-            1304,
-            1507
-          ],
-          "score": 0.934,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Zani's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1304": {
-              "minViable": 1.725,
-              "recommended": 1.725
-            },
-            "1410": {
-              "minViable": 1.399,
-              "recommended": 1.399
-            },
-            "1507": {
-              "minViable": 1.68,
-              "recommended": 1.68
-            }
-          },
-          "teamDamage": 1312898,
-          "teamTime": 42.98,
-          "teamDps": 30546,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1288242,
-              "time": 42.08,
-              "dps": 30614
-            },
-            {
-              "pass": 2,
-              "damage": 1324619,
-              "time": 43.43,
-              "dps": 30500
-            },
-            {
-              "pass": 3,
-              "damage": 1325832,
-              "time": 43.43,
-              "dps": 30528
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1410,
-              "damage": 386788,
-              "dps": 8999
-            },
-            {
-              "id": 1304,
-              "damage": 386696,
-              "dps": 8997
-            },
-            {
-              "id": 1507,
-              "damage": 577168,
-              "dps": 13429
-            }
-          ],
-          "opener": {
-            "1304": {
-              "shortfalls": 2,
-              "requiredEr": 1.726
-            },
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.399
-            },
-            "1507": {
-              "shortfalls": 2,
-              "requiredEr": 1.68
-            }
-          }
-        },
-        {
-          "members": [
             1204,
             1206,
             1304
           ],
-          "score": 0.931,
+          "score": 0.932,
           "roles": [
             [
               "buffer"
@@ -24021,27 +23928,27 @@
               "recommended": 1.592
             }
           },
-          "teamDamage": 1020884,
+          "teamDamage": 1045621,
           "teamTime": 33.54,
-          "teamDps": 30441,
+          "teamDps": 31179,
           "passes": [
             {
               "pass": 1,
-              "damage": 1008182,
+              "damage": 1029385,
               "time": 32.53,
-              "dps": 30988
+              "dps": 31640
             },
             {
               "pass": 2,
-              "damage": 1027235,
+              "damage": 1053739,
               "time": 34.04,
-              "dps": 30180
+              "dps": 30958
             },
             {
               "pass": 3,
-              "damage": 1027235,
+              "damage": 1053739,
               "time": 34.04,
-              "dps": 30180
+              "dps": 30958
             }
           ],
           "perMember": [
@@ -24057,8 +23964,8 @@
             },
             {
               "id": 1304,
-              "damage": 445723,
-              "dps": 13291
+              "damage": 470460,
+              "dps": 14028
             }
           ],
           "opener": {
@@ -24078,11 +23985,104 @@
         },
         {
           "members": [
+            1410,
+            1304,
+            1507
+          ],
+          "score": 0.925,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Iuno's Heavy Attack DMG Amplification boosts Zani's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1304": {
+              "minViable": 1.725,
+              "recommended": 1.725
+            },
+            "1410": {
+              "minViable": 1.399,
+              "recommended": 1.399
+            },
+            "1507": {
+              "minViable": 1.68,
+              "recommended": 1.68
+            }
+          },
+          "teamDamage": 1331105,
+          "teamTime": 42.98,
+          "teamDps": 30970,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1303848,
+              "time": 42.08,
+              "dps": 30984
+            },
+            {
+              "pass": 2,
+              "damage": 1344127,
+              "time": 43.43,
+              "dps": 30949
+            },
+            {
+              "pass": 3,
+              "damage": 1345339,
+              "time": 43.43,
+              "dps": 30977
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1410,
+              "damage": 386788,
+              "dps": 8999
+            },
+            {
+              "id": 1304,
+              "damage": 404903,
+              "dps": 9421
+            },
+            {
+              "id": 1507,
+              "damage": 577168,
+              "dps": 13429
+            }
+          ],
+          "opener": {
+            "1304": {
+              "shortfalls": 2,
+              "requiredEr": 1.726
+            },
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.399
+            },
+            "1507": {
+              "shortfalls": 2,
+              "requiredEr": 1.68
+            }
+          }
+        },
+        {
+          "members": [
             1607,
             1211,
             1304
           ],
-          "score": 0.929,
+          "score": 0.921,
           "roles": [
             [
               "healer",
@@ -24114,27 +24114,27 @@
               "recommended": 1.242
             }
           },
-          "teamDamage": 1112623,
+          "teamDamage": 1128535,
           "teamTime": 36.63,
-          "teamDps": 30378,
+          "teamDps": 30812,
           "passes": [
             {
               "pass": 1,
-              "damage": 1087096,
+              "damage": 1100734,
               "time": 35.78,
-              "dps": 30380
+              "dps": 30761
             },
             {
               "pass": 2,
-              "damage": 1125387,
+              "damage": 1142435,
               "time": 37.05,
-              "dps": 30377
+              "dps": 30837
             },
             {
               "pass": 3,
-              "damage": 1125387,
+              "damage": 1142435,
               "time": 37.05,
-              "dps": 30377
+              "dps": 30837
             }
           ],
           "perMember": [
@@ -24150,8 +24150,8 @@
             },
             {
               "id": 1304,
-              "damage": 362624,
-              "dps": 9901
+              "damage": 378535,
+              "dps": 10335
             }
           ],
           "opener": {
@@ -47294,7 +47294,7 @@
             1607,
             1304
           ],
-          "score": 0.953
+          "score": 0.952
         },
         {
           "anchor": 1304,
@@ -47303,7 +47303,7 @@
             1206,
             1304
           ],
-          "score": 0.931
+          "score": 0.932
         },
         {
           "anchor": 1306,
@@ -47685,7 +47685,7 @@
             1211,
             1304
           ],
-          "score": 0.953
+          "score": 0.945
         },
         {
           "anchor": 1304,
@@ -47694,7 +47694,7 @@
             1206,
             1304
           ],
-          "score": 0.931
+          "score": 0.932
         },
         {
           "anchor": 1305,
@@ -48906,7 +48906,7 @@
             1211,
             1304
           ],
-          "score": 0.953
+          "score": 0.945
         },
         {
           "anchor": 1304,
@@ -48915,7 +48915,7 @@
             1211,
             1304
           ],
-          "score": 0.929
+          "score": 0.921
         },
         {
           "anchor": 1405,
@@ -50384,7 +50384,7 @@
             1607,
             1304
           ],
-          "score": 0.943
+          "score": 0.942
         },
         {
           "anchor": 1304,
@@ -50393,7 +50393,7 @@
             1304,
             1507
           ],
-          "score": 0.934
+          "score": 0.925
         },
         {
           "anchor": 1305,
@@ -51391,7 +51391,7 @@
             1304,
             1507
           ],
-          "score": 0.934
+          "score": 0.925
         },
         {
           "anchor": 1506,
@@ -51962,7 +51962,7 @@
             1509,
             1304
           ],
-          "score": 0.958
+          "score": 0.957
         },
         {
           "anchor": 1305,
@@ -53171,7 +53171,7 @@
             1509,
             1304
           ],
-          "score": 0.958
+          "score": 0.957
         },
         {
           "anchor": 1304,
@@ -53180,7 +53180,7 @@
             1607,
             1304
           ],
-          "score": 0.953
+          "score": 0.952
         },
         {
           "anchor": 1304,
@@ -53189,7 +53189,7 @@
             1607,
             1304
           ],
-          "score": 0.943
+          "score": 0.942
         },
         {
           "anchor": 1304,
@@ -53198,7 +53198,7 @@
             1211,
             1304
           ],
-          "score": 0.929
+          "score": 0.921
         },
         {
           "anchor": 1305,
@@ -83119,57 +83119,57 @@
         1304
       ],
       "baseline": {
-        "teamDamage": 1138468,
-        "ownDamage": 517388
+        "teamDamage": 1165350,
+        "ownDamage": 544269
       },
       "nodes": [
         {
           "chain": 1,
-          "teamDamage": 1138468,
-          "ownDamage": 517388,
+          "teamDamage": 1165350,
+          "ownDamage": 544269,
           "teamGain": 0,
           "ownGain": 0
         },
         {
           "chain": 2,
-          "teamDamage": 1138468,
-          "ownDamage": 517388,
+          "teamDamage": 1165350,
+          "ownDamage": 544269,
           "teamGain": 0,
           "ownGain": 0
         },
         {
           "chain": 3,
-          "teamDamage": 1138468,
-          "ownDamage": 517388,
+          "teamDamage": 1165350,
+          "ownDamage": 544269,
           "teamGain": 0,
           "ownGain": 0
         },
         {
           "chain": 4,
-          "teamDamage": 1174825,
-          "ownDamage": 553744,
-          "teamGain": 0.0319,
-          "ownGain": 0.0703
+          "teamDamage": 1203776,
+          "ownDamage": 582696,
+          "teamGain": 0.033,
+          "ownGain": 0.0706
         },
         {
           "chain": 5,
-          "teamDamage": 1355385,
-          "ownDamage": 734305,
-          "teamGain": 0.1905,
-          "ownGain": 0.4193
+          "teamDamage": 1384337,
+          "ownDamage": 763256,
+          "teamGain": 0.1879,
+          "ownGain": 0.4024
         },
         {
           "chain": 6,
-          "teamDamage": 1385421,
-          "ownDamage": 764340,
-          "teamGain": 0.2169,
-          "ownGain": 0.4773
+          "teamDamage": 1427400,
+          "ownDamage": 806320,
+          "teamGain": 0.2249,
+          "ownGain": 0.4815
         }
       ],
-      "fullChain": 0.4773,
+      "fullChain": 0.4815,
       "bestNode": {
         "chain": 5,
-        "step": 0.349
+        "step": 0.3318
       }
     },
     "1305": {

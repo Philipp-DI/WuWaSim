@@ -102,6 +102,22 @@ export function projectDamageTable(damage, knownRoleIds) {
     return out;
 }
 
+// The per-point multiplier a damage row ADDS for each point of a gauge, summed
+// over the row's matched hits: a FormulaType 1 instance carries it per level in
+// FormulaParam5 (Jinhsi's Stella Glamor: 44.54% per Incandescence at level 10,
+// equal to the kit table's "Additional multiplier per Incandescence"). Which
+// gauge it reads is curated (RESOURCE_DEFS `scalesDamageRows`): FormulaParam1
+// names an attribute whose meaning is a hypothesis, unverified. null when no
+// hit carries one.
+export function perPointMultsOf(hitIds, damageById) {
+    const perHit = (hitIds ?? []).map(id => damageById.get(Number(id)))
+        .filter(hit => hit?.FormulaType === 1 && hit.FormulaParam5?.some(value => value !== 0));
+    if (!perHit.length) return null;
+    const levels = Math.max(...perHit.map(hit => hit.FormulaParam5.length));
+    return Array.from({ length: levels }, (_, level) =>
+        perHit.reduce((sum, hit) => sum + (hit.FormulaParam5[level] ?? 0), 0) / 10000);
+}
+
 // Per-resonator base stats (level 1). PropertyId from RoleInfo joins
 // directly here. We keep only the offensive/defensive fields the
 // damage engine reads — drops ~60 unused stamina/swim/element-power

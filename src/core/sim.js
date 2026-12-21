@@ -27,7 +27,7 @@ import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
 import { unlockedEffects, effectsActiveAtStepDetailed, manualStacksFrom } from './buffs.js';
 import { isActiveOnHit } from './hit-modifier.js';
 import { computeTargetStackTimeline } from './target-stacks.js';
-import { computeResourceConsumption, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline } from './rotation-resources.js';
+import { computeResourceConsumption, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt } from './rotation-resources.js';
 
 import {
     computeBuffWindows, applyBuffsToSteps, windowStacksAtStep,
@@ -598,6 +598,7 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
         stepTimes,
         activeStates: stateTimeline.activeAt,
         tickPhases: carryInResourceTicks,
+        damageHits: damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes),
     };
     return {
         rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
@@ -620,6 +621,34 @@ function statusLaneOf({ sharedEnemy, steps, build, resonator, dataset, target, s
     const statusDamage = soloStatusDamage({ steps, build, resonator, dataset, target,
         amplifies: statusAmplifyWindows(stateWindows, build, resonator) });
     return { statusDamage, statusTotal: statusDamage.total, totalDamage: skillDamage + statusDamage.total };
+}
+
+/**
+ * Each step's damage hits as `{ at, element }` on segment gameTime, for gauge
+ * income paid on a hit. A row with per-hit times lands on them; otherwise the
+ * step's rows land at its first damage. A frozen (Liberation) step lands at its start.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a hit is clipped to its
+ * step's gameTime end. Cost: 0.00% on Jinhsi's reference rotation (passes 1-3; unclipped and
+ * all-at-step-start give the same Incandescence at Stella Glamor).
+ */
+function damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes) {
+    const damageRows = dataset?.damageTable?.[String(resonatorId)];
+    return rotation.map((key, i) => {
+        const rows = (skillMap[key]?.damageIds ?? [])
+            .map(id => damageRows?.find(row => row.id === id)).filter(Boolean);
+        if (!rows.length) return [];
+        const start = stepTimes.gameStart[i];
+        const latest = Math.max(start, stepTimes.gameEnd[i]);
+        const offsets = rows.length === 1 && skillMap[key].hitTimes
+            ? skillMap[key].hitTimes.map(hit => hit.at) : [skillMap[key].firstDamageAt ?? 0];
+        return rows.flatMap(row => offsets.map(offset => ({ at: Math.min(start + offset, latest), element: row.element })));
+    });
+}
+
+/** Gauge points step i consumed from a gauge whose spend scales its damage rows (`perPointMults`). */
+function pointsScalingRowsAt(resourceDefs, resourceConsumed, stepIndex) {
+    return (resourceDefs ?? []).filter(def => def.scalesDamageRows)
+        .reduce((sum, def) => sum + resourceConsumedAt(resourceConsumed, def.name, stepIndex), 0);
 }
 
 /**
@@ -967,6 +996,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         const stepAmplify = amplifyLiveAt(effectiveAmplify, stepTimes.gameStart[i]);
         const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: stepAmplify,
                                         activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext, states: stepStates,
+                                        perPointCount: pointsScalingRowsAt(resourceDefs, resourceConsumed, i),
                                         ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepAmplify, stepTimes.gameStart[i], freezeTime, timingMode) });
 
         const stepDamage  = resolved?.totalExpected ?? 0;

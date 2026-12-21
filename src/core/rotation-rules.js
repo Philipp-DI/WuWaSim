@@ -1295,6 +1295,23 @@ export const RESOURCE_DEFS = Object.freeze({
         },
         spendAll: ['forte_heavy_flaming_sacrifice'],
     }],
+    // Jinhsi — "Jinhsi can hold up to 50 Incandescence" (SpecialEnergy1Max 50,
+    // the bar on channel 1); Illuminous Epiphany "Consume[s] up to 50
+    // Incandescence, with each point […] granting bonus DMG Multiplier to
+    // [Stella Glamor]". `scalesDamageRows`: Stella Glamor's row carries that
+    // per-point value (`perPointMults`), paid on what the step consumes.
+    // Income: trigger row 1304705001, +1 SpecialEnergy1 when a Spectro
+    // Resonator deals damage, CD 3s. Within her own segment that is her own
+    // damage; the other elements, Coordinated Attacks (+2) and her Outro's 1s
+    // rate are teammates' income and wait for team-wide income (#19).
+    1304: [{
+        name: 'Incandescence',
+        channel: 1,
+        cap: 50,
+        onDamage: { element: 5, amount: 1, cooldown: 3 },
+        spendAll: ['forte_heavy_illuminous_epiphany_stella_glamor'],
+        scalesDamageRows: true,
+    }],
     // Sigrika — "After casting [Heavy Attack - Schemata of Runes], gain 50 of
     // [Full Stop], up to 100 points." The Runic variants ARE Schemata casts
     // ("this skill gains the effect of [Runic X]"). Forte Circuit "Learn My

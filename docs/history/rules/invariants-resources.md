@@ -44,6 +44,10 @@ The row's full Detail text before condensation, verbatim (it holds the supersede
 
 ~~Gauge INCOME is NOT in the dumps and stays curated~~ — that held only for the four `data/bindata/` tables (Changli's 40 damage instances all read `SpecialEnergy 0`). The grant is not on the damage instance, it is on the CAST: `DT_SkillInfo` row → `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*` (`data/gauge-income.json` ← `extract_gauge_income.py`, 50 resonators). Denia's three gauges reproduce her kit to the digit with no text parsing — cap 3/100/100 and +1/+25/+40. What it CANNOT see is income earned on a HIT: that lives in `db_PassiveSkill` (`DamageTrigger`, with its own CD) behind ExtraEffect chains, which is why Changli's Enflamement and Camellya's Crimson Bud show nothing in the cast lane and stay curated. The trigger lane is extracted but NOT wired — `rotation-resources.js` is per-cast by construction. Read the magnitude through `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining a gauge by its own full size is a flat `add` of `-cap`, NOT a `spendAll` shape — a reader that looks only for `spendAll` misses half the roster's spends
 
+### 2026-12-21 — trigger lane wired for Jinhsi (#95)
+
+Superseded sentence, verbatim: "The trigger lane is extracted but NOT wired — `rotation-resources.js` is per-cast by construction."
+
 ## A missing STATE is not one missing clause, and an aggregate is not a cause
 
 ### 2026-10-07 — condensed to current truth

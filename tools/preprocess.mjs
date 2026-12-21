@@ -26,7 +26,7 @@ import { makeTextResolver } from './preprocess/text.mjs';
 import { ELEMENT_COLORS, WEAPON_TYPES } from './preprocess/constants.mjs';
 import {
     buildPropertyDict, projectGrowthCurve, projectBaseStats,
-    projectSkillTreeBonuses, projectDamageTable,
+    projectSkillTreeBonuses, projectDamageTable, perPointMultsOf,
 } from './preprocess/base-stats.mjs';
 import {
     parseMult, generateSkillLabel, mechanicalToFormula,
@@ -454,6 +454,7 @@ async function main() {
     const skillTree     = projectSkillTreeBonuses(raw.skillTree);
     const weaponGrowthCurves = projectWeaponGrowthCurves(raw.weaponGrowth);
     const damageTable   = projectDamageTable(raw.damage, resonators.map(resonator => resonator.id));
+    const damageById    = new Map(raw.damage.map(instance => [Math.trunc(instance.Id), instance]));
     const supportTable  = {};   // resonatorId → [{id, rowType, scalingStat, flatsByLevel, ratiosByLevel}]
 
     // Merge nanoka skill damage into the damageTable for nanoka-sourced chars.
@@ -523,6 +524,7 @@ async function main() {
 
         for (const row of character.skillDamage ?? []) {
             const synId = rid * 1e7 + row.nodeId * 1000 + row.paramId;
+            const perPoint = perPointMultsOf(row.hitIds, damageById);
 
             damageTable[rid].push({
                 id:          synId,
@@ -539,6 +541,7 @@ async function main() {
                 // `resolveSkill` builds, so it is the honest granularity.
                 // Absent ⇒ read [formulaType], which is today's behaviour.
                 ...(row.dmgTypes ? { dmgTypes: row.dmgTypes } : {}),
+                ...(perPoint ? { perPointMults: perPoint } : {}),
             });
 
             if (row.hitIds?.length) {

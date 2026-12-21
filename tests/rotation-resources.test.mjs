@@ -19,8 +19,9 @@ import { dirname, resolve } from 'path';
 import { computeResourceConsumption, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt, resourceLevelAt } from '../src/core/rotation-resources.js';
 import { RESOURCE_DEFS, resourceDefsForResonator } from '../src/core/rotation-rules.js';
 import { effectsActiveAtStepDetailed, unlockedEffects } from '../src/core/buffs.js';
-import { createBuild } from '../src/core/build.js';
-import { ECHO_STEP_KEY, phraseTypesForStep, TUNE_BREAK_STEP_KEY } from '../src/core/sim.js';
+import { createBuild, setChain } from '../src/core/build.js';
+import { ECHO_STEP_KEY, phraseTypesForStep, simulateRotation, TUNE_BREAK_STEP_KEY } from '../src/core/sim.js';
+import { DEFAULT_TARGET } from '../src/core/target.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -92,8 +93,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         for (const def of defs) {
             assert(`RESOURCE_DEFS ${idString} '${def.name}': cap is a positive number`,
                 typeof def.cap === 'number' && def.cap > 0);
-            assert(`RESOURCE_DEFS ${idString} '${def.name}': has at least one gain`,
-                Object.keys(def.gains ?? {}).length > 0);
+            assert(`RESOURCE_DEFS ${idString} '${def.name}': has income (a cast gain, a tick or a hit)`,
+                Object.keys(def.gains ?? {}).length > 0 || def.tick?.period > 0 || !!def.onDamage);
             for (const [key, amount] of Object.entries(def.gains ?? {})) {
                 // Two rotation steps are SYNTHETIC — the Echo cast and the Tune
                 // Break response are real steps with no `autoSkillMap` entry
@@ -849,6 +850,80 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         Math.round(0.35 / consumed.perStack) === base.cap);
     assert('both are scoped by NAME to the five skills the clauses list',
         held.skillKeys?.length === 11 && consumed.skillKeys?.length === 11);
+}
+
+// ── Income on a HIT, rate-limited by a cooldown (DamageTrigger rows) ─────────
+{
+    const def = [{ name: 'G', cap: 50, onDamage: { element: 5, amount: 1, cooldown: 3 }, spendAll: ['burn'] }];
+    const hits = (...times) => times.map(time => ({ at: time, element: 5 }));
+    const context = { damageHits: [hits(0, 1), hits(2.5), [{ at: 3.2, element: 2 }], hits(3.5, 7), []] };
+    const rotation = ['a', 'b', 'c', 'd', 'burn'];
+    assert('a hit pays once its cooldown has run, and later steps see it',
+        JSON.stringify(computeResourceTimeline(rotation, def, null, context).get('g')) === JSON.stringify([0, 1, 1, 1, 3]));
+    assert('a hit of another element pays nothing', computeResourceConsumption(rotation, def, null, context).get('g')[4] === 3);
+    const since = computeResourceTickPhases(['a'], def, null, { ...context, stepTimes: { gameStart: [0], gameEnd: [2] } }).get('g');
+    assert('the carried phase is the seconds since it last paid', since === 2);
+    const carried = computeResourceTimeline(['a', 'b'], def, null, { damageHits: [hits(0.5), []], tickPhases: new Map([['g', 2]]) }).get('g');
+    assert('a carried cooldown still blocks a hit 2.5s after the last payment', carried[1] === 0);
+}
+
+// ── Jinhsi's Incandescence: a per-point multiplier on the damage ROW (#95) ───
+// "Consume up to 50 Incandescence, with each point of Incandescence granting
+// bonus DMG Multiplier percentage to [Stella Glamor]." The game ships the
+// per-point value on the Stella Glamor damage instance itself (BinData
+// 1304310003, FormulaType 1, FormulaParam5), so it is added to the row's base
+// multiplier — and the S6 row 1304310013 is the answer key: S6's "+45%" must
+// scale the base AND the per-point part, which only a base-level addition does.
+// Within her own segment the income is her own Spectro damage: trigger row
+// 1304705001, +1, once every 3s (the other elements, Coordinated Attacks and
+// her Outro's 1s rate are teammates' income, #19).
+{
+    const JINHSI = 1304;
+    const STELLA = 'forte_heavy_illuminous_epiphany_stella_glamor';
+    const incandescence = resourceDefsForResonator(JINHSI, dataset).find(def => def.name === 'Incandescence');
+    const spectroRow = JSON.parse(readFileSync(resolve(__dirname, '../data/gauge-income.json'), 'utf8'))
+        .resonators[String(JINHSI)].trigger.find(row => row.passiveId === '1304705001');
+    assert('Jinhsi has an Incandescence gauge on channel 1, cap 50 (the game\'s SpecialEnergy1Max)',
+        incandescence?.channel === 1 && incandescence.cap === 50);
+    assert('it fills from her own Spectro damage at the trigger row\'s rate (+1 per 3s)',
+        incandescence?.onDamage?.amount === spectroRow.effect.amount
+        && incandescence.onDamage.cooldown === spectroRow.cooldownSeconds
+        && incandescence.onDamage.element === dataset.resonators.find(entry => entry.id === JINHSI).element);
+    assert('Stella Glamor consumes all of it', incandescence?.spendAll?.includes(STELLA));
+
+    // The per-point value, against the kit's own table (an independent source).
+    const nanoka = JSON.parse(readFileSync(resolve(__dirname, '../data/extracted-nanoka/characters/1304.json'), 'utf8'));
+    const kitPerPoint = nanoka.skill_trees['7'].skill.level['10'];
+    assert('the kit table names the per-Incandescence multiplier',
+        kitPerPoint?.name === 'Additional multiplier per Incandescence');
+    const stellaRow = dataset.damageTable[String(JINHSI)]
+        .find(row => row.id === dataset.autoSkillMap[String(JINHSI)][STELLA].damageIds[0]);
+    const perPointOk = kitPerPoint.param[0].every((text, level) =>
+        Math.abs(parseFloat(text) / 100 - (stellaRow?.perPointMults?.[level] ?? NaN)) < 1e-9);
+    assert('the Stella Glamor row carries the per-point multiplier at every level', perPointOk);
+
+    const jinhsi = dataset.resonators.find(entry => entry.id === JINHSI);
+    const rotation = rotationsById[String(JINHSI)].rotation;
+    const stellaAt = rotation.indexOf(STELLA);
+    const simAt = (chain) => {
+        const build = { ...setChain(createBuild(jinhsi), chain), rotation };
+        const sim = simulateRotation({ build, dataset, target: DEFAULT_TARGET });
+        return { held: sim.resourceLevels.get('incandescence')?.[stellaAt], step: sim.steps[stellaAt] };
+    };
+    const sequenceZero = simAt(0);
+    const level = sequenceZero.step.resolved.skillLv;
+    assert(`Stella Glamor enters holding some Incandescence from her own hits (${sequenceZero.held})`, sequenceZero.held > 0);
+    assert('S0: its multiplier is the base row plus that many points',
+        Math.abs(sequenceZero.step.resolved.hits[0].skill.multiplier
+            - (stellaRow.mults[level - 1] + sequenceZero.held * stellaRow.perPointMults[level - 1])) < 1e-9);
+    // Answer key: BinData 1304310013 (the S6 row) — RateLv 50449, FormulaParam5 6458 at level 10.
+    const sequenceSix = simAt(6);
+    assert('S6: the multiplier reproduces the game\'s own S6 row (5.0449 + 0.6458 per point at L10)',
+        sequenceSix.step.resolved.skillLv === 10 && sequenceSix.held === sequenceZero.held
+        && Math.abs(sequenceSix.step.resolved.hits[0].skill.multiplier - (5.0449 + sequenceSix.held * 0.6458)) < 1e-3);
+    const scaledRows = dataset.damageTable[String(JINHSI)].filter(row => row.perPointMults);
+    assert(`Stella Glamor is her only row with a per-point multiplier (${scaledRows.length})`,
+        scaledRows.length === 1 && scaledRows[0] === stellaRow);
 }
 
 console.log(`rotation-resources: ${passed} passed, ${failed} failed`);

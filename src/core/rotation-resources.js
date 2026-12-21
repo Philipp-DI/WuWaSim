@@ -16,16 +16,16 @@
  * A TICK is a clock: ~~real-time ticks are out of scope, so a kit whose gauge
  * fills on a timer cannot be modelled here~~ they now are, on the gameTime axis,
  * because that is the axis the rest of the engine already runs its timers on.
- * What stays out of scope is income earned on a HIT — that lives behind
- * DamageTrigger chains in db_PassiveSkill, and this module is per-cast by
- * construction (CLAUDE.md, "Gauge income is readable ON A CAST, and only there").
+ * Income earned on a HIT (a DamageTrigger row in db_PassiveSkill) is modelled
+ * only where a curated entry states it as `onDamage` (Jinhsi's Incandescence).
  *
  * Definitions come from resourceDefsForResonator (rotation-rules.js): curated
  * RESOURCE_DEFS entries, plus one extracted gauge per SpecialEnergy channel no
  * curated entry claims (data/gauge-defs.json). Shape:
  *   { name, channel?, cap, start?, chainOverrides?, gains: { skillKey: amount },
  *     spend?: { skillKey: amount }, spendAll?: [skillKey],
- *     tick?: { period, refillTo?, amount?, byState? } }
+ *     tick?: { period, refillTo?, amount?, byState? },
+ *     onDamage?: { element, amount, cooldown } }   — see damageIncomeOf
  *   clearedOnSwap?: true — the kit empties it on a swap, so it does NOT carry
  *     between segments (the stated exception to the carry rule).
  *
@@ -214,6 +214,7 @@ function walkResource(rotation, def, startLevels = null, context = null) {
 
     const clock = gaugeClock(def, cap, name, context);
     const stepEnds = context?.stepTimes?.gameEnd ?? context?.stepTimes?.end ?? null;
+    const damageIncome = damageIncomeOf(def, cap, context?.tickPhases?.get(name));
 
     for (let i = 0; i < steps.length; i++) {
         // A tick that fell before this step's start belongs to the step already
@@ -234,13 +235,41 @@ function walkResource(rotation, def, startLevels = null, context = null) {
         consumed.push(spent);
         const gain = def.gains?.[steps[i]] ?? 0;
         if (gain) level = Math.min(cap, level + gain);
+        level = damageIncome.fireOnHits(level, context?.damageHits?.[i]);
     }
 
     // Ticks between the last step's start and the segment's end still belong to
     // this segment: they move the level the NEXT segment carries in.
     const ranFor = steps.length && Array.isArray(stepEnds) ? (stepEnds[steps.length - 1] ?? 0) : 0;
     level = clock.fireThrough(level, clock.phaseIn + ranFor, Math.max(0, steps.length - 1));
-    return { levels, consumed, endLevel: level, endTickPhase: clock.phaseIn + ranFor };
+    const endTickPhase = def.onDamage ? damageIncome.sinceLastFiring(ranFor) : clock.phaseIn + ranFor;
+    return { levels, consumed, endLevel: level, endTickPhase };
+}
+
+/**
+ * Income on a damage HIT, rate-limited: `onDamage: { element, amount, cooldown }`
+ * pays `amount` on a hit of `element` once `cooldown` seconds of gameTime have
+ * passed since it last paid (a db_PassiveSkill DamageTrigger row: Jinhsi's
+ * Incandescence). `context.damageHits[i]` lists step i's hits as
+ * `{ at, element }` (segment gameTime); a hit pays after the step's own spend.
+ * Its carried phase is the seconds since it last paid, on this member's own
+ * gameTime, so off-field time does not cool it down (understates, the safe way).
+ */
+function damageIncomeOf(def, cap, carriedSince) {
+    const income = def.onDamage;
+    let lastFiring = carriedSince == null ? -Infinity : -carriedSince;
+    return {
+        fireOnHits(level, hits) {
+            if (!income) return level;
+            for (const hit of hits ?? []) {
+                if (hit.element !== income.element || hit.at - lastFiring < income.cooldown - 1e-9) continue;
+                level = Math.min(cap, level + income.amount);
+                lastFiring = hit.at;
+            }
+            return level;
+        },
+        sinceLastFiring: (segmentEnd) => (lastFiring === -Infinity ? null : segmentEnd - lastFiring),
+    };
 }
 
 /**

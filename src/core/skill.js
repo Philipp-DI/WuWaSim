@@ -163,7 +163,7 @@ export function resolveTimedSkill(args) {
         : { ...resolved, hits, totalExpected: total('expected'), totalCrit: total('crit'), totalNonCrit: total('nonCrit') };
 }
 
-export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null, states }) {
+export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null, states, perPointCount = 0 }) {
     if (!skillDef || !build || !dataset || !stats || !target) return null;
 
     // formulaType → skill level key (matches build.skillLevels keys).
@@ -227,7 +227,9 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
         const dmgType = attributionOf(row, formulaType, { modes: resonator?.resonanceModes, resonanceMode: build.resonanceMode });
         const ctxFormula = resolveChainInherentContext(effects, { element: row.element, skillType: dmgType, skillKey });
         const ctxNode = resolveChainInherentContext(effects, { element: row.element, skillType: skillDef.skillType, skillKey });
-        const baseMult = row.mults?.[skillLv - 1] ?? 0;
+        // A gauge-scaled row adds its per-point value for each point the step
+        // consumed, before multiplierUp (Jinhsi's S6 scales both, as its row does).
+        const baseMult = (row.mults?.[skillLv - 1] ?? 0) + (row.perPointMults?.[skillLv - 1] ?? 0) * perPointCount;
         const multiplier = baseMult * (1 + (ctxNode.multiplierUp ?? 0));
 
         const skill = {
