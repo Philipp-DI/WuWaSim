@@ -1794,6 +1794,19 @@ export const CHAIN_LOCKED_SKILLS = Object.freeze({
 });
 
 /**
+ * The CHAIN_LOCKED_SKILLS entry for a key the build's chain level has not
+ * created yet, else null.
+ *
+ * @param {number|string} resonatorId
+ * @param {string} key
+ * @param {number} chainLevel
+ */
+export function unmetChainLock(resonatorId, key, chainLevel = 0) {
+    const lock = CHAIN_LOCKED_SKILLS[Number(resonatorId)]?.[key];
+    return lock && (chainLevel ?? 0) < lock.minChain ? lock : null;
+}
+
+/**
  * Swap any chain-locked step a build has not unlocked for what the same input
  * actually produces at that chain level.
  *
@@ -1806,12 +1819,11 @@ export const CHAIN_LOCKED_SKILLS = Object.freeze({
  * @returns {{ rotation: string[], substitutions: Array<{from: string, to: string, minChain: number}> }}
  */
 export function resolveChainLockedRotation(rotation, resonatorId, chainLevel = 0) {
-    const locks = CHAIN_LOCKED_SKILLS[Number(resonatorId)];
-    if (!locks || !Array.isArray(rotation)) return { rotation, substitutions: [] };
+    if (!CHAIN_LOCKED_SKILLS[Number(resonatorId)] || !Array.isArray(rotation)) return { rotation, substitutions: [] };
     const substitutions = [];
     const resolved = rotation.map(key => {
-        const lock = locks[key];
-        if (!lock || (chainLevel ?? 0) >= lock.minChain) return key;
+        const lock = unmetChainLock(resonatorId, key, chainLevel);
+        if (!lock) return key;
         substitutions.push({ from: key, to: lock.fallback, minChain: lock.minChain });
         return lock.fallback;
     });

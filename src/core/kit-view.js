@@ -14,10 +14,13 @@
  * a COLD standalone cast: the gear's static hit inputs and the kit's
  * unconditional effects apply; no state the cast enters, no window it opens.
  * It is not a one-cast sim and differs from the sim where a cast switches on
- * its own buffs. Returns null when the resonator has no skill map.
+ * its own buffs. A key the build's chain level has not created
+ * (CHAIN_LOCKED_SKILLS) gets no card: the sim casts its fallback, which has its
+ * own card (#120). Returns null when the resonator has no skill map.
  */
 import { resolveSkill, resolveSupport } from './skill.js';
 import { effectiveSkillMap } from './skill-map.js';
+import { unmetChainLock } from './rotation-rules.js';
 import { resolveTotalStats } from './stats.js';
 import { staticHitInputs } from './static-hit-inputs.js';
 
@@ -28,7 +31,7 @@ export function kitView({ build, dataset, target }) {
     const gearInputs = staticHitInputs({ build, dataset });
     const abilities = [];
     for (const [key, def] of Object.entries(skillMap)) {
-        if (key.startsWith('_')) continue;
+        if (key.startsWith('_') || unmetChainLock(build.resonatorId, key, build.chain)) continue;
         const resolved = resolveSkill({ skillDef: def, build, dataset, stats, target, skillKey: key,
             amplifyContext: gearInputs.amplify, targetContext: gearInputs.targetMods });
         const support = resolved ? resolved.supportOutput : resolveSupport({ skillDef: def, build, dataset, stats });

@@ -6,9 +6,10 @@
  * The build page's ability cards price each ability solo, as a cold standalone
  * cast, with the gear's static hit inputs (weapon and sonata amplify scopes and
  * target mods). Pinned against the sim itself: for every ability whose one-cast
- * sim step has no buff window active and no chain-locked substitution, the
- * kit-view price equals that step's price. A cast that opens its own buffs is
- * the expected, documented deviation (maintainer, 2026-11-20).
+ * sim step has no buff window active, the kit-view price equals that step's
+ * price. A cast that opens its own buffs is the expected, documented deviation
+ * (maintainer, 2026-11-20). A key the build's chain has not created gets no
+ * card (#120).
  */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -34,13 +35,12 @@ const buildWith = (resonatorName, weaponName) =>
 const close = (left, right) => Math.abs(left - right) <= 1e-6 * Math.max(1, Math.abs(right));
 
 // A one-cast sim step, and whether the kit view is allowed to differ from it:
-// the cast has a buff window of its own active, or the sim substituted the
-// key because the build's chain level has not created it (CHAIN_LOCKED_SKILLS).
+// the cast has a buff window of its own active.
 function oneCastStep(build, key) {
     const result = simulateRotation({ build: { ...build, rotation: [key], rotationMeta: [{}] }, dataset, target: DEFAULT_TARGET });
     const step = result.steps[0];
-    const substituted = (result.chainLockedSubstitutions ?? []).length > 0;
-    return { step, mayDiffer: substituted || (step.activeBuffNames?.length ?? 0) > 0 };
+    return { step, substituted: (result.chainLockedSubstitutions ?? []).length > 0,
+        mayDiffer: (step.activeBuffNames?.length ?? 0) > 0 };
 }
 
 // Every cold ability's kit-view price equals its one-cast sim step.
@@ -110,8 +110,11 @@ for (const [resonatorName, weaponName, abilityKey] of [
         for (const { key, resolved } of kitView({ build, dataset, target: DEFAULT_TARGET }) ?? []) {
             if (!resolved) continue;
             compared++;
-            const { step, mayDiffer } = oneCastStep(build, key);
-            if (!mayDiffer && !close(resolved.totalExpected, step.stepDamage)) {
+            const { step, substituted, mayDiffer } = oneCastStep(build, key);
+            if (substituted) {
+                unexplained++;
+                console.error(`    ${resonator.name} ${key}: card for a key the sim substitutes at chain ${build.chain ?? 0}`);
+            } else if (!mayDiffer && !close(resolved.totalExpected, step.stepDamage)) {
                 unexplained++;
                 console.error(`    ${resonator.name} ${key}: kit ${resolved.totalExpected} vs sim ${step.stepDamage}`);
             }
@@ -129,6 +132,16 @@ for (const [resonatorName, weaponName, abilityKey] of [
     const { step, mayDiffer } = oneCastStep(build, card.key);
     assert('Denia Final Act: the sim step has a buff window of its own', mayDiffer);
     assert('Denia Final Act: the cold card stays below that sim step', card.resolved.totalExpected < step.stepDamage);
+}
+
+// ── A key the build's chain has not created gets no card (#120) ─────────────
+{
+    const climax = 'forte_heavy_dance_with_the_wolf_climax';
+    const lupa = createBuild(resonatorNamed('Lupa'));
+    const keysAt = (chain) => kitView({ build: { ...lupa, chain }, dataset, target: DEFAULT_TARGET }).map(ability => ability.key);
+    assert('Lupa S0: no Dance with the Wolf: Climax card', !keysAt(0).includes(climax));
+    assert('Lupa S0: the base Dance with the Wolf card stays', keysAt(0).includes('forte_heavy_dance_with_the_wolf'));
+    assert('Lupa S6: the Climax card is back', keysAt(6).includes(climax));
 }
 
 assert('no skill map → null', kitView({ build: { resonatorId: -1 }, dataset, target: DEFAULT_TARGET }) === null);
