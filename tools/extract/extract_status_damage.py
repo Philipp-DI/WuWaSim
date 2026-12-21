@@ -63,6 +63,26 @@ def parse_stack_table(text):
     return out
 
 
+# Electro Flare's handler (client ExtraEffectAbnormal.js, class AbnormalThunder)
+# reads its parameters as: [0] share of Flare stacks a tick removes, [1] share of
+# Electro Rage stacks it removes, [2] the Electro Rage buff that stacks past the
+# Flare cap overflow into. Removal rounds UP (Math.ceil) after the damage lands.
+ELECTRO_FLARE_EFFECT = 1002
+
+
+def electro_flare_tick_loss(buff, by_id):
+    params = buff['ExtraEffectParameters']
+    rage = by_id[int(params[2])]
+    return {
+        'tickStackLoss': int(params[0]) / 10000,
+        'overflow': {
+            'buffId': int(params[2]),
+            'maxStacks': rage['StackLimitCount'],
+            'tickStackLoss': int(params[1]) / 10000,
+        },
+    }
+
+
 def main(export_root):
     buffs = ConfigDB(export_root).read(
         'db_buff', 'Buff',
@@ -102,6 +122,8 @@ def main(export_root):
             'isDefReduction': all(v < 0 for v in table.values()),
             'byStacks': {str(k): v for k, v in sorted(table.items())},
         }
+        if effect_id == ELECTRO_FLARE_EFFECT:
+            statuses[status].update(electro_flare_tick_loss(buff, by_id))
 
     out = {
         '_doc': 'GENERIC negative-status damage, straight from the game ConfigDB system buffs '

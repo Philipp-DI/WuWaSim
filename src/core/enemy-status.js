@@ -63,7 +63,9 @@ export const NEGATIVE_STATUS_DEFS = Object.freeze({
     glacio_chafe:   { element: 'glacio',  maxStacks: 10, stackDecayS: 15,   resetOnMax: true,  damageOnStack: true,  defReductionPerStack: 0 },
     fusion_burst:   { element: 'fusion',  maxStacks: 10, stackDecayS: 15,   resetOnMax: true,  damageOnMax: true,    defReductionPerStack: 0 },
     aero_erosion:   { element: 'aero',    maxStacks: 3,  stackDecayS: 14.8, resetOnMax: false, damageOnTick: true,   tickIntervalS: 3, defReductionPerStack: 0 },
-    electro_flare:  { element: 'electro', maxStacks: 10, stackDecayS: 15,   resetOnMax: false, damageOnTick: true,   tickIntervalS: 5, defReductionPerStack: 0 },
+    // A tick removes half its stacks; stacks past the cap overflow into Electro Rage (#36).
+    electro_flare:  { element: 'electro', maxStacks: 10, stackDecayS: 15,   resetOnMax: false, damageOnTick: true,   tickIntervalS: 5, defReductionPerStack: 0,
+        tickStackLoss: 0.5, overflow: { buffId: 10035000, maxStacks: 10, tickStackLoss: 1 } },
     spectro_frazzle:{ element: 'spectro', maxStacks: 10, stackDecayS: 3,    resetOnMax: false, damageOnTick: true,   tickIntervalS: 3, defReductionPerStack: 0 },
     havoc_bane:     { element: 'havoc',   maxStacks: 3,  stackDecayS: 25,   resetOnMax: false, damageOnTick: false,  defReductionPerStack: 0.02 },
     // Tune Break — gating-only (no DoT model); generous cap, no decay model.
@@ -118,9 +120,8 @@ export const STATUS_CAP_RAISES = Object.freeze({
     // [Fusion Burst], [Glacio Chafe], and [Aero Erosion], or dealing the
     // corresponding Negative Status DMG increases the max stack limit of the
     // corresponding [Negative Status] the target can receive by 3 for 15s. This
-    // effect does not stack." — plus the same for [Electro Flare] (its partner
-    // [Electro Rage] is an Electro-specific counter we do not model, so only the
-    // Flare half is represented).
+    // effect does not stack." — plus the same for [Electro Flare] and its
+    // overflow [Electro Rage], whose cap the timeline lifts with the Flare's (#36).
     1110: [{
         amount: 3, chain: 0, seconds: 15,
         onInflict: ['spectro_frazzle', 'fusion_burst', 'glacio_chafe', 'aero_erosion', 'electro_flare'],
@@ -1240,6 +1241,22 @@ export const STATUS_BURST_RULES = Object.freeze({
     1210: [{ status: 'fusion_burst', threshold: 6, reseed: 1, mode: 'fusion_burst' }],
 });
 
+/**
+ * Kits that stop a status's tick from removing stacks. Hsin, Resonance Mode -
+ * Electro Flare: "When Hsin enters combat, targets within a certain range do
+ * not lose [Electro Flare] stacks when it's triggered."
+ */
+export const STATUS_TICK_KEEPERS = Object.freeze({
+    1311: [{ status: 'electro_flare', mode: 'electro_flare' }],
+});
+
+/** The statuses whose ticks remove no stacks while these builds are on the team. */
+export function tickStackKeepers(builds) {
+    return new Set(builds.flatMap(build => (STATUS_TICK_KEEPERS[Number(build.resonatorId)] ?? [])
+        .filter(rule => rule.mode === (build.resonanceMode ?? null))
+        .map(rule => rule.status)));
+}
+
 /** The burst rules live for a build, or null. */
 export function statusBurstRules(resonatorId, resonanceMode = null) {
     const rules = (STATUS_BURST_RULES[Number(resonatorId)] ?? [])
@@ -1298,8 +1315,17 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
         const applications = timeline.applications.filter(entry => entry.status === status);
         if (applications.length === 0) continue;
 
-        // Periodic ticks, from the first application to the end of the fight.
-        if (def.damageOnTick && def.tickIntervalS > 0) {
+        if (def.tickStackLoss) {
+            for (const tick of timeline.ticksUntil(status, endTime)) {
+                const applicator = timeline.lastApplicatorAt(status, tick.t);
+                const damage = damageOf(status, tick.stacks, applicator?.applicatorLevel ?? 90, tick.t);
+                if (damage > 0) {
+                    out.push({ status, t: tick.t, stacks: tick.stacks, overflow: tick.overflow,
+                        applicatorId: applicator?.applicatorId ?? null, damage, kind: 'tick' });
+                }
+            }
+        } else if (def.damageOnTick && def.tickIntervalS > 0) {
+            // Periodic ticks, from the first application to the end of the fight.
             const first = applications[0].t;
             for (let time = first + def.tickIntervalS; time <= endTime + 1e-9; time += def.tickIntervalS) {
                 const stacks = timeline.statusStacksAt(status, time);
@@ -1843,14 +1869,15 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
  *          stack hits in application order, then ticks and bursts, then afflictions
  */
 export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], roster, target, dataset, endTime }) {
-    const timeline = buildEnemyStatusTimeline(applications, capRaises);
+    const keepStacksOnTick = tickStackKeepers(roster.map(({ build }) => build));
+    const timeline = buildEnemyStatusTimeline(applications, capRaises, { keepStacksOnTick });
     const instances = [];
 
     applications.forEach((application, index) => {
         if (!NEGATIVE_STATUS_DEFS[application.status]?.damageOnStack) return;
         const pricing = application.stackPricing;
         const stacksFrom = pricing
-            ? buildEnemyStatusTimeline(applications.slice(0, index + 1), capRaises.slice(0, pricing.capRaiseCount))
+            ? buildEnemyStatusTimeline(applications.slice(0, index + 1), capRaises.slice(0, pricing.capRaiseCount), { keepStacksOnTick })
             : timeline;
         const stacks = stacksFrom.statusStacksAt(application.status, application.t);
         const damage = computeNegativeStatusDamage({ status: application.status, stacks,
@@ -1876,6 +1903,45 @@ export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = 
     return { timeline, instances };
 }
 
+// A status whose tick REMOVES stacks (Electro Flare, #36) is walked with its
+// ticks interleaved: per the game's tick handler, the tick deals its damage,
+// then removes ceil(stacks × tickStackLoss) and ceil(overflow × its loss);
+// a stack landing past the cap goes to the overflow counter (Electro Rage),
+// whose cap rises with the status's. Emptied, the status is gone, so the
+// next application starts a new tick clock. Same-instant: application first.
+function tickLossWalk(events, def, capOf, keepsStacks, until, includeTickAtUntil) {
+    let stacks = 0, overflow = 0, last = null, nextTick = null;
+    const ticks = [];
+    const decayedSince = (time) => (last == null || !def.stackDecayS ? 0 : Math.floor((time - last) / def.stackDecayS));
+    const heldAt = (time) => Math.min(capOf(time), Math.max(0, stacks - decayedSince(time)));
+    const overflowCapAt = (time) => def.overflow.maxStacks + capOf(time) - def.maxStacks;
+    const tickThrough = (time, inclusive) => {
+        while (nextTick != null && (inclusive ? nextTick <= time + 1e-9 : nextTick < time - 1e-9)) {
+            const held = heldAt(nextTick);
+            if (held > 0) {
+                ticks.push({ t: nextTick, stacks: held, overflow });
+                const removed = keepsStacks ? 0 : Math.ceil(held * def.tickStackLoss);
+                stacks = held - removed + decayedSince(nextTick);
+                overflow -= Math.ceil(overflow * def.overflow.tickStackLoss);
+            }
+            if (heldAt(nextTick) > 0) nextTick += def.tickIntervalS;
+            else { nextTick = null; stacks = 0; overflow = 0; }
+        }
+    };
+    for (const application of events) {
+        if (application.t > until + 1e-9) break;
+        tickThrough(application.t, false);
+        const held = heldAt(application.t);
+        if (held === 0) nextTick = application.t + def.tickIntervalS;
+        const cap = capOf(application.t);
+        if (held + 1 > cap) overflow = Math.min(overflowCapAt(application.t), overflow + 1);
+        stacks = Math.min(cap, held + 1);
+        last = application.t;
+    }
+    tickThrough(until, includeTickAtUntil);
+    return { held: last == null ? 0 : heldAt(until), ticks };
+}
+
 /**
  * Build a queryable enemy-status timeline from per-cast applications.
  * Accrual: +1 stack per application (capped at maxStacks), with decay between
@@ -1886,8 +1952,10 @@ export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = 
  * @param {StatusApplication[]} applications
  * @param {Array<{status, amount, start, end, source}>} [capRaises] — windows in
  *        which a kit lifts the status's base cap (capRaiseWindowsFromSteps)
+ * @param {{keepStacksOnTick?: Set<string>}} [options] — statuses whose ticks
+ *        remove no stacks for this roster (tickStackKeepers)
  */
-export function buildEnemyStatusTimeline(applications = [], capRaises = []) {
+export function buildEnemyStatusTimeline(applications = [], capRaises = [], { keepStacksOnTick = new Set() } = {}) {
     const byStatus = new Map();
     for (const application of applications) {
         if (!byStatus.has(application.status)) byStatus.set(application.status, []);
@@ -1915,7 +1983,18 @@ export function buildEnemyStatusTimeline(applications = [], capRaises = []) {
         return base + extra;
     }
 
+    /** Ticks of a stack-losing status up to `endTime`, with the stacks and overflow each read. */
+    function ticksUntil(status, endTime) {
+        return walkTicks(status, endTime, true).ticks;
+    }
+
+    function walkTicks(status, until, includeTickAtUntil) {
+        return tickLossWalk(byStatus.get(status) ?? [], NEGATIVE_STATUS_DEFS[status], time => capAt(status, time),
+            keepStacksOnTick.has(status), until, includeTickAtUntil);
+    }
+
     function statusStacksAt(status, time) {
+        if (NEGATIVE_STATUS_DEFS[status]?.tickStackLoss) return walkTicks(status, time, false).held;
         const events = byStatus.get(status);
         if (!events || events.length === 0) return 0;
         const def = NEGATIVE_STATUS_DEFS[status] ?? {};
@@ -1958,7 +2037,7 @@ export function buildEnemyStatusTimeline(applications = [], capRaises = []) {
         return app;
     }
 
-    return { statusStacksAt, capAt, presentDuring, presentStatusesAt, lastApplicatorAt, statuses: [...byStatus.keys()], applications };
+    return { statusStacksAt, ticksUntil, capAt, presentDuring, presentStatusesAt, lastApplicatorAt, statuses: [...byStatus.keys()], applications };
 }
 
 /**

@@ -80,7 +80,7 @@ import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
 import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnemyStatusTimeline, distinctApplicators, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
-    statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, NEGATIVE_STATUS_DEFS,
+    statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, NEGATIVE_STATUS_DEFS, tickStackKeepers,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
 import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle } from './buffs/conditional-buffs.js';
@@ -838,7 +838,8 @@ function runRotationSegment(sim, turn) {
     // Team-aware status gating (L2): statuses present at this point in the
     // team rotation (from earlier members, persisting) PLUS the ones THIS
     // member inflicts during its own window.
-    const enemyTl = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises);
+    const enemyTl = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises,
+        { keepStacksOnTick: tickStackKeepers(sim.occupied.map(slot => slot.build)) });
     const present = enemyTl.presentStatusesAt(sim.cursor);
     const enemyStatuses = new Set([...present, ...sim.memberInflicts[memberIndex]]);
     const { teamBuffs, prevIncoming } = memberTeamBuffsAt(sim, turn, sim.cursor);

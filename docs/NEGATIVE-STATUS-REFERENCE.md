@@ -443,9 +443,16 @@ the first stack is applied.
 - **Aero Erosion**: damage ticks every 3s; stacks decay (separately) every 15s.
   At a given damage tick, use the *current* stack count (which may have changed
   via the 15s decay). These are two independent timers.
-- **Electro Flare**: tick removes half the stacks (rounded how — TBD; conservative:
+- ~~**Electro Flare**: tick removes half the stacks (rounded how — TBD; conservative:
   floor). Exact tick interval unconfirmed — **do not implement timed calculation
-  for Electro Flare yet; treat as static average or await calibration**.
+  for Electro Flare yet; treat as static average or await calibration**.~~
+  **Settled 2026-12-21 (#36)** from the client's own tick handler
+  (`ExtraEffectAbnormal.js`, class `AbnormalThunder`, buff 10031000): the tick
+  deals its damage, then removes `ceil(stacks × 0.5)` Flare stacks (rounded UP)
+  and `ceil(rage × 1.0)` Electro Rage stacks (buff 10035000, cap 10); a stack
+  landing past the Flare cap overflows into Electro Rage. The 5s interval is the
+  buff's `Period`. How much each Rage stack adds to the tick is server-side and
+  not in the client data, so Rage is counted but not priced.
 
 The **applicator** (last resonator to apply a stack) determines the Level
 Multiplier for that damage tick. For the single-character sim, this is always the

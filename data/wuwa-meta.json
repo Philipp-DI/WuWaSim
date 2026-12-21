@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.8",
-  "generatedAt": "2026-12-20T17:06:00.104Z",
-  "engineHash": "f41efe0933bf9c5020cf403d3bcc5a3dff641dd633a7862f8d1b804c880c3652",
+  "generatedAt": "2026-12-21T08:48:46.229Z",
+  "engineHash": "33c7aba09123271a3f58ac89d4398c5dbf881d5b5398ec9f6eeb6746c9bee0d7",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -7179,7 +7179,7 @@
             1307,
             1603
           ],
-          "score": 0.921,
+          "score": 0.892,
           "roles": [
             [
               "buffer"
@@ -7211,27 +7211,27 @@
               "recommended": 1.437
             }
           },
-          "teamDamage": 994207,
+          "teamDamage": 963040,
           "teamTime": 30.11,
-          "teamDps": 33022,
+          "teamDps": 31987,
           "passes": [
             {
               "pass": 1,
-              "damage": 954368,
+              "damage": 941928,
               "time": 29.44,
-              "dps": 32420
+              "dps": 31997
             },
             {
               "pass": 2,
-              "damage": 1010084,
+              "damage": 973595,
               "time": 30.44,
-              "dps": 33180
+              "dps": 31981
             },
             {
               "pass": 3,
-              "damage": 1018170,
+              "damage": 973595,
               "time": 30.44,
-              "dps": 33446
+              "dps": 31981
             }
           ],
           "perMember": [
@@ -7242,8 +7242,8 @@
             },
             {
               "id": 1307,
-              "damage": 82109,
-              "dps": 2727
+              "damage": 50941,
+              "dps": 1692
             },
             {
               "id": 1603,
@@ -8668,91 +8668,6 @@
         {
           "members": [
             1105,
-            1307,
-            1104
-          ],
-          "score": 0.851,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Zhezhi's Glacio DMG Amplification boosts Lingyang",
-          "modes": {},
-          "erOverride": {
-            "1104": {
-              "minViable": 1.232,
-              "recommended": 1.232
-            },
-            "1105": {
-              "minViable": 1.36,
-              "recommended": 1.36
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 706979,
-          "teamTime": 30.75,
-          "teamDps": 22989,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 651454,
-              "time": 29.86,
-              "dps": 21814
-            },
-            {
-              "pass": 2,
-              "damage": 729014,
-              "time": 31.2,
-              "dps": 23367
-            },
-            {
-              "pass": 3,
-              "damage": 740469,
-              "time": 31.2,
-              "dps": 23735
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1105,
-              "damage": 137466,
-              "dps": 4470
-            },
-            {
-              "id": 1307,
-              "damage": 72964,
-              "dps": 2373
-            },
-            {
-              "id": 1104,
-              "damage": 528814,
-              "dps": 17195
-            }
-          ],
-          "opener": {
-            "1104": {
-              "shortfalls": 2,
-              "requiredEr": 1.233
-            }
-          }
-        },
-        {
-          "members": [
-            1105,
             1110,
             1104
           ],
@@ -8924,6 +8839,91 @@
             "1206": {
               "shortfalls": 2,
               "requiredEr": 1.775
+            }
+          }
+        },
+        {
+          "members": [
+            1105,
+            1307,
+            1104
+          ],
+          "score": 0.817,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Zhezhi's Glacio DMG Amplification boosts Lingyang",
+          "modes": {},
+          "erOverride": {
+            "1104": {
+              "minViable": 1.232,
+              "recommended": 1.232
+            },
+            "1105": {
+              "minViable": 1.36,
+              "recommended": 1.36
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 678559,
+          "teamTime": 30.75,
+          "teamDps": 22065,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 642539,
+              "time": 29.86,
+              "dps": 21515
+            },
+            {
+              "pass": 2,
+              "damage": 696569,
+              "time": 31.2,
+              "dps": 22327
+            },
+            {
+              "pass": 3,
+              "damage": 696569,
+              "time": 31.2,
+              "dps": 22327
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1105,
+              "damage": 137466,
+              "dps": 4470
+            },
+            {
+              "id": 1307,
+              "damage": 44543,
+              "dps": 1448
+            },
+            {
+              "id": 1104,
+              "damage": 528814,
+              "dps": 17195
+            }
+          ],
+          "opener": {
+            "1104": {
+              "shortfalls": 2,
+              "requiredEr": 1.233
             }
           }
         },
@@ -9293,7 +9293,7 @@
             1307,
             1108
           ],
-          "score": 0.983,
+          "score": 0.96,
           "roles": [
             [
               "buffer"
@@ -9325,27 +9325,27 @@
               "provisional": true
             }
           },
-          "teamDamage": 1537362,
+          "teamDamage": 1501220,
           "teamTime": 30.11,
-          "teamDps": 51055,
+          "teamDps": 49854,
           "passes": [
             {
               "pass": 1,
-              "damage": 1479940,
+              "damage": 1463977,
               "time": 29.22,
-              "dps": 50643
+              "dps": 50096
             },
             {
               "pass": 2,
-              "damage": 1559514,
+              "damage": 1519346,
               "time": 30.56,
-              "dps": 51037
+              "dps": 49723
             },
             {
               "pass": 3,
-              "damage": 1572634,
+              "damage": 1520337,
               "time": 30.56,
-              "dps": 51466
+              "dps": 49755
             }
           ],
           "perMember": [
@@ -9356,8 +9356,8 @@
             },
             {
               "id": 1307,
-              "damage": 80686,
-              "dps": 2680
+              "damage": 44543,
+              "dps": 1479
             },
             {
               "id": 1108,
@@ -11796,98 +11796,6 @@
         },
         {
           "members": [
-            1307,
-            1509,
-            1108
-          ],
-          "score": 0.913,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "buffer",
-              "tb_rupture",
-              "tb_boost",
-              "tb_strain"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lynae's Resonance Liberation DMG Amplification boosts Hiyuki's Resonance Liberation Damage",
-          "modes": {},
-          "erOverride": {
-            "1108": {
-              "minViable": 1.211,
-              "recommended": 1.211
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1509": {
-              "minViable": 1.349,
-              "recommended": 1.349
-            }
-          },
-          "teamDamage": 1759798,
-          "teamTime": 26.97,
-          "teamDps": 65241,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1673935,
-              "time": 26.04,
-              "dps": 64276
-            },
-            {
-              "pass": 2,
-              "damage": 1798113,
-              "time": 27.44,
-              "dps": 65530
-            },
-            {
-              "pass": 3,
-              "damage": 1807345,
-              "time": 27.44,
-              "dps": 65867
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 84431,
-              "dps": 3130
-            },
-            {
-              "id": 1509,
-              "damage": 365118,
-              "dps": 13536
-            },
-            {
-              "id": 1108,
-              "damage": 1375693,
-              "dps": 51001
-            }
-          ],
-          "opener": {
-            "1108": {
-              "shortfalls": 2,
-              "requiredEr": 1.212
-            },
-            "1509": {
-              "shortfalls": 2,
-              "requiredEr": 1.35
-            }
-          }
-        },
-        {
-          "members": [
             1110,
             1509,
             1108
@@ -12075,6 +11983,101 @@
             "1508": {
               "shortfalls": 2,
               "requiredEr": 1.607
+            }
+          }
+        },
+        {
+          "members": [
+            1206,
+            1509,
+            1108
+          ],
+          "score": 0.907,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer",
+              "tb_rupture",
+              "tb_boost",
+              "tb_strain"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Lynae's Resonance Liberation DMG Amplification boosts Hiyuki's Resonance Liberation Damage",
+          "modes": {},
+          "erOverride": {
+            "1108": {
+              "minViable": 1.115,
+              "recommended": 1.115
+            },
+            "1206": {
+              "minViable": 1.76,
+              "recommended": 1.76
+            },
+            "1509": {
+              "minViable": 1.231,
+              "recommended": 1.231
+            }
+          },
+          "teamDamage": 1770115,
+          "teamTime": 27.31,
+          "teamDps": 64823,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1756139,
+              "time": 26.9,
+              "dps": 65277
+            },
+            {
+              "pass": 2,
+              "damage": 1776607,
+              "time": 27.51,
+              "dps": 64583
+            },
+            {
+              "pass": 3,
+              "damage": 1777598,
+              "time": 27.51,
+              "dps": 64619
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1206,
+              "damage": 215202,
+              "dps": 7881
+            },
+            {
+              "id": 1509,
+              "damage": 261531,
+              "dps": 9577
+            },
+            {
+              "id": 1108,
+              "damage": 1347921,
+              "dps": 49362
+            }
+          ],
+          "opener": {
+            "1108": {
+              "shortfalls": 2,
+              "requiredEr": 1.115
+            },
+            "1206": {
+              "shortfalls": 2,
+              "requiredEr": 1.761
+            },
+            "1509": {
+              "shortfalls": 2,
+              "requiredEr": 1.231
             }
           }
         }
@@ -12354,7 +12357,7 @@
             1307,
             1108
           ],
-          "score": 0.924,
+          "score": 0.904,
           "roles": [
             [
               "buffer"
@@ -12387,27 +12390,27 @@
               "provisional": true
             }
           },
-          "teamDamage": 1649396,
+          "teamDamage": 1614255,
           "teamTime": 28.27,
-          "teamDps": 58345,
+          "teamDps": 57102,
           "passes": [
             {
               "pass": 1,
-              "damage": 1572657,
+              "damage": 1556694,
               "time": 27.37,
-              "dps": 57468
+              "dps": 56885
             },
             {
               "pass": 2,
-              "damage": 1683722,
+              "damage": 1643036,
               "time": 28.72,
-              "dps": 58622
+              "dps": 57205
             },
             {
               "pass": 3,
-              "damage": 1691808,
+              "damage": 1643036,
               "time": 28.72,
-              "dps": 58903
+              "dps": 57205
             }
           ],
           "perMember": [
@@ -12418,8 +12421,8 @@
             },
             {
               "id": 1307,
-              "damage": 80403,
-              "dps": 2844
+              "damage": 45262,
+              "dps": 1601
             },
             {
               "id": 1108,
@@ -13179,97 +13182,6 @@
         {
           "members": [
             1110,
-            1307,
-            1108
-          ],
-          "score": 0.877,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Hiyuki + Suisui both scale off Glacio Chafe",
-          "modes": {},
-          "erOverride": {
-            "1108": {
-              "minViable": 1.391,
-              "recommended": 1.391
-            },
-            "1110": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1522001,
-          "teamTime": 26.64,
-          "teamDps": 57125,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1442160,
-              "time": 25.77,
-              "dps": 55960
-            },
-            {
-              "pass": 2,
-              "damage": 1539840,
-              "time": 27.08,
-              "dps": 56865
-            },
-            {
-              "pass": 3,
-              "damage": 1584003,
-              "time": 27.08,
-              "dps": 58496
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1110,
-              "damage": 79635,
-              "dps": 2989
-            },
-            {
-              "id": 1307,
-              "damage": 97485,
-              "dps": 3659
-            },
-            {
-              "id": 1108,
-              "damage": 1411879,
-              "dps": 52992
-            }
-          ],
-          "opener": {
-            "1108": {
-              "shortfalls": 2,
-              "requiredEr": 1.391
-            },
-            "1110": {
-              "shortfalls": 2,
-              "requiredEr": 2.649
-            }
-          }
-        },
-        {
-          "members": [
-            1110,
             1508,
             1108
           ],
@@ -13545,6 +13457,97 @@
             "1410": {
               "shortfalls": 2,
               "requiredEr": 1.286
+            }
+          }
+        },
+        {
+          "members": [
+            1110,
+            1307,
+            1108
+          ],
+          "score": 0.852,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Hiyuki + Suisui both scale off Glacio Chafe",
+          "modes": {},
+          "erOverride": {
+            "1108": {
+              "minViable": 1.391,
+              "recommended": 1.391
+            },
+            "1110": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1479293,
+          "teamTime": 26.64,
+          "teamDps": 55522,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1426197,
+              "time": 25.77,
+              "dps": 55340
+            },
+            {
+              "pass": 2,
+              "damage": 1499154,
+              "time": 27.08,
+              "dps": 55362
+            },
+            {
+              "pass": 3,
+              "damage": 1512529,
+              "time": 27.08,
+              "dps": 55856
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1110,
+              "damage": 79635,
+              "dps": 2989
+            },
+            {
+              "id": 1307,
+              "damage": 54777,
+              "dps": 2056
+            },
+            {
+              "id": 1108,
+              "damage": 1411879,
+              "dps": 52992
+            }
+          ],
+          "opener": {
+            "1108": {
+              "shortfalls": 2,
+              "requiredEr": 1.391
+            },
+            "1110": {
+              "shortfalls": 2,
+              "requiredEr": 2.649
             }
           }
         }
@@ -14790,7 +14793,7 @@
             1203,
             1511
           ],
-          "score": 0.931,
+          "score": 0.907,
           "roles": [
             [
               "healer",
@@ -14824,34 +14827,34 @@
               "recommended": 1.579
             }
           },
-          "teamDamage": 1454605,
+          "teamDamage": 1416717,
           "teamTime": 37.41,
-          "teamDps": 38881,
+          "teamDps": 37868,
           "passes": [
             {
               "pass": 1,
-              "damage": 1384951,
+              "damage": 1366138,
               "time": 36.48,
-              "dps": 37964
+              "dps": 37448
             },
             {
               "pass": 2,
-              "damage": 1486736,
+              "damage": 1442007,
               "time": 37.88,
-              "dps": 39251
+              "dps": 38070
             },
             {
               "pass": 3,
-              "damage": 1492127,
+              "damage": 1442007,
               "time": 37.88,
-              "dps": 39393
+              "dps": 38070
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 84456,
-              "dps": 2257
+              "damage": 46568,
+              "dps": 1245
             },
             {
               "id": 1203,
@@ -15446,96 +15449,6 @@
         {
           "members": [
             1204,
-            1307,
-            1511
-          ],
-          "score": 0.93,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Mortefi's Heavy Attack DMG Amplification boosts Lucy's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1204": {
-              "minViable": 1.511,
-              "recommended": 1.511
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1511": {
-              "minViable": 1.571,
-              "recommended": 1.571
-            }
-          },
-          "teamDamage": 1790870,
-          "teamTime": 30.04,
-          "teamDps": 59611,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1742850,
-              "time": 29.04,
-              "dps": 60013
-            },
-            {
-              "pass": 2,
-              "damage": 1812599,
-              "time": 30.54,
-              "dps": 59345
-            },
-            {
-              "pass": 3,
-              "damage": 1817161,
-              "time": 30.54,
-              "dps": 59494
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1204,
-              "damage": 331753,
-              "dps": 11043
-            },
-            {
-              "id": 1307,
-              "damage": 74694,
-              "dps": 2486
-            },
-            {
-              "id": 1511,
-              "damage": 1408715,
-              "dps": 46890
-            }
-          ],
-          "opener": {
-            "1204": {
-              "shortfalls": 2,
-              "requiredEr": 1.511
-            },
-            "1511": {
-              "shortfalls": 2,
-              "requiredEr": 1.571
-            }
-          }
-        },
-        {
-          "members": [
-            1204,
             1209,
             1306
           ],
@@ -15634,9 +15547,9 @@
           "members": [
             1204,
             1307,
-            1306
+            1511
           ],
-          "score": 0.88,
+          "score": 0.916,
           "roles": [
             [
               "buffer"
@@ -15652,71 +15565,71 @@
           ],
           "curated": false,
           "archetype": null,
-          "reason": "Mortefi's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
+          "reason": "Mortefi's Heavy Attack DMG Amplification boosts Lucy's Heavy Attack DMG",
           "modes": {},
           "erOverride": {
             "1204": {
-              "minViable": 1.409,
-              "recommended": 1.409
-            },
-            "1306": {
-              "minViable": 1.365,
-              "recommended": 1.365
+              "minViable": 1.511,
+              "recommended": 1.511
             },
             "1307": {
               "minViable": 1.25,
               "recommended": 1.25,
               "provisional": true
+            },
+            "1511": {
+              "minViable": 1.571,
+              "recommended": 1.571
             }
           },
-          "teamDamage": 1485920,
-          "teamTime": 26.32,
-          "teamDps": 56453,
+          "teamDamage": 1763849,
+          "teamTime": 30.04,
+          "teamDps": 58711,
           "passes": [
             {
               "pass": 1,
-              "damage": 1440681,
-              "time": 25.32,
-              "dps": 56900
+              "damage": 1733935,
+              "time": 29.04,
+              "dps": 59706
             },
             {
               "pass": 2,
-              "damage": 1500039,
-              "time": 26.82,
-              "dps": 55926
+              "damage": 1778806,
+              "time": 30.54,
+              "dps": 58238
             },
             {
               "pass": 3,
-              "damage": 1517040,
-              "time": 26.82,
-              "dps": 56560
+              "damage": 1778806,
+              "time": 30.54,
+              "dps": 58238
             }
           ],
           "perMember": [
             {
               "id": 1204,
-              "damage": 322181,
-              "dps": 12240
+              "damage": 331753,
+              "dps": 11043
             },
             {
               "id": 1307,
-              "damage": 74694,
-              "dps": 2838
+              "damage": 47673,
+              "dps": 1587
             },
             {
-              "id": 1306,
-              "damage": 1120120,
-              "dps": 42556
+              "id": 1511,
+              "damage": 1408715,
+              "dps": 46890
             }
           ],
           "opener": {
             "1204": {
               "shortfalls": 2,
-              "requiredEr": 1.409
+              "requiredEr": 1.511
             },
-            "1306": {
+            "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.366
+              "requiredEr": 1.571
             }
           }
         },
@@ -15811,6 +15724,96 @@
             "1511": {
               "shortfalls": 2,
               "requiredEr": 1.478
+            }
+          }
+        },
+        {
+          "members": [
+            1204,
+            1307,
+            1306
+          ],
+          "score": 0.864,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Mortefi's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1204": {
+              "minViable": 1.409,
+              "recommended": 1.409
+            },
+            "1306": {
+              "minViable": 1.365,
+              "recommended": 1.365
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1458899,
+          "teamTime": 26.32,
+          "teamDps": 55427,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1431766,
+              "time": 25.32,
+              "dps": 56548
+            },
+            {
+              "pass": 2,
+              "damage": 1472466,
+              "time": 26.82,
+              "dps": 54898
+            },
+            {
+              "pass": 3,
+              "damage": 1472466,
+              "time": 26.82,
+              "dps": 54898
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1204,
+              "damage": 322181,
+              "dps": 12240
+            },
+            {
+              "id": 1307,
+              "damage": 47673,
+              "dps": 1811
+            },
+            {
+              "id": 1306,
+              "damage": 1120120,
+              "dps": 42556
+            }
+          ],
+          "opener": {
+            "1204": {
+              "shortfalls": 2,
+              "requiredEr": 1.409
+            },
+            "1306": {
+              "shortfalls": 2,
+              "requiredEr": 1.366
             }
           }
         }
@@ -16201,98 +16204,6 @@
         },
         {
           "members": [
-            1307,
-            1205,
-            1210
-          ],
-          "score": 0.952,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer",
-              "tb_rupture"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Changli's Fusion DMG Amplification boosts Aemeath",
-          "modes": {},
-          "erOverride": {
-            "1205": {
-              "minViable": 1.303,
-              "recommended": 1.303
-            },
-            "1210": {
-              "minViable": 1.256,
-              "recommended": 1.256
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1613338,
-          "teamTime": 29.24,
-          "teamDps": 55177,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1532649,
-              "time": 28.31,
-              "dps": 54141
-            },
-            {
-              "pass": 2,
-              "damage": 1648387,
-              "time": 29.7,
-              "dps": 55492
-            },
-            {
-              "pass": 3,
-              "damage": 1658979,
-              "time": 29.7,
-              "dps": 55849
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 83158,
-              "dps": 2844
-            },
-            {
-              "id": 1205,
-              "damage": 499060,
-              "dps": 17068
-            },
-            {
-              "id": 1210,
-              "damage": 1063240,
-              "dps": 36363
-            }
-          ],
-          "opener": {
-            "1205": {
-              "shortfalls": 2,
-              "requiredEr": 1.303
-            },
-            "1210": {
-              "shortfalls": 2,
-              "requiredEr": 1.256
-            }
-          }
-        },
-        {
-          "members": [
             1410,
             1205,
             1210
@@ -16478,6 +16389,98 @@
             "1607": {
               "shortfalls": 2,
               "requiredEr": 1.153
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1205,
+            1210
+          ],
+          "score": 0.929,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer",
+              "tb_rupture"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Changli's Fusion DMG Amplification boosts Aemeath",
+          "modes": {},
+          "erOverride": {
+            "1205": {
+              "minViable": 1.303,
+              "recommended": 1.303
+            },
+            "1210": {
+              "minViable": 1.256,
+              "recommended": 1.256
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1573498,
+          "teamTime": 29.24,
+          "teamDps": 53815,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1510985,
+              "time": 28.31,
+              "dps": 53376
+            },
+            {
+              "pass": 2,
+              "damage": 1604176,
+              "time": 29.7,
+              "dps": 54004
+            },
+            {
+              "pass": 3,
+              "damage": 1605334,
+              "time": 29.7,
+              "dps": 54043
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 43319,
+              "dps": 1482
+            },
+            {
+              "id": 1205,
+              "damage": 499060,
+              "dps": 17068
+            },
+            {
+              "id": 1210,
+              "damage": 1063240,
+              "dps": 36363
+            }
+          ],
+          "opener": {
+            "1205": {
+              "shortfalls": 2,
+              "requiredEr": 1.303
+            },
+            "1210": {
+              "shortfalls": 2,
+              "requiredEr": 1.256
             }
           }
         },
@@ -17641,97 +17644,6 @@
         {
           "members": [
             1207,
-            1307,
-            1210
-          ],
-          "score": 0.944,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer",
-              "tb_rupture"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lupa's Fusion DMG Amplification boosts Aemeath",
-          "modes": {},
-          "erOverride": {
-            "1207": {
-              "minViable": 1.382,
-              "recommended": 1.382
-            },
-            "1210": {
-              "minViable": 1.292,
-              "recommended": 1.292
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1413852,
-          "teamTime": 27.49,
-          "teamDps": 51423,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1372208,
-              "time": 26.71,
-              "dps": 51371
-            },
-            {
-              "pass": 2,
-              "damage": 1430466,
-              "time": 27.89,
-              "dps": 51297
-            },
-            {
-              "pass": 3,
-              "damage": 1438882,
-              "time": 27.89,
-              "dps": 51599
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1207,
-              "damage": 195779,
-              "dps": 7121
-            },
-            {
-              "id": 1307,
-              "damage": 79572,
-              "dps": 2894
-            },
-            {
-              "id": 1210,
-              "damage": 1170818,
-              "dps": 42583
-            }
-          ],
-          "opener": {
-            "1207": {
-              "shortfalls": 2,
-              "requiredEr": 1.383
-            },
-            "1210": {
-              "shortfalls": 2,
-              "requiredEr": 1.292
-            }
-          }
-        },
-        {
-          "members": [
-            1207,
             1508,
             1210
           ],
@@ -17914,6 +17826,97 @@
             "1503": {
               "shortfalls": 2,
               "requiredEr": 1.974
+            }
+          }
+        },
+        {
+          "members": [
+            1207,
+            1307,
+            1210
+          ],
+          "score": 0.921,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer",
+              "tb_rupture"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Lupa's Fusion DMG Amplification boosts Aemeath",
+          "modes": {},
+          "erOverride": {
+            "1207": {
+              "minViable": 1.382,
+              "recommended": 1.382
+            },
+            "1210": {
+              "minViable": 1.292,
+              "recommended": 1.292
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1379161,
+          "teamTime": 27.49,
+          "teamDps": 50161,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1359769,
+              "time": 26.71,
+              "dps": 50905
+            },
+            {
+              "pass": 2,
+              "damage": 1388277,
+              "time": 27.89,
+              "dps": 49784
+            },
+            {
+              "pass": 3,
+              "damage": 1389435,
+              "time": 27.89,
+              "dps": 49825
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1207,
+              "damage": 195779,
+              "dps": 7121
+            },
+            {
+              "id": 1307,
+              "damage": 44880,
+              "dps": 1632
+            },
+            {
+              "id": 1210,
+              "damage": 1170818,
+              "dps": 42583
+            }
+          ],
+          "opener": {
+            "1207": {
+              "shortfalls": 2,
+              "requiredEr": 1.383
+            },
+            "1210": {
+              "shortfalls": 2,
+              "requiredEr": 1.292
             }
           }
         },
@@ -18574,96 +18577,6 @@
         },
         {
           "members": [
-            1307,
-            1410,
-            1208
-          ],
-          "score": 0.949,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Galbrena's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1208": {
-              "minViable": 1.317,
-              "recommended": 1.317
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1410": {
-              "minViable": 1.335,
-              "recommended": 1.335
-            }
-          },
-          "teamDamage": 1413471,
-          "teamTime": 30.31,
-          "teamDps": 46627,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1213756,
-              "time": 29.38,
-              "dps": 41307
-            },
-            {
-              "pass": 2,
-              "damage": 1512733,
-              "time": 30.78,
-              "dps": 49147
-            },
-            {
-              "pass": 3,
-              "damage": 1513925,
-              "time": 30.78,
-              "dps": 49185
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 81497,
-              "dps": 2688
-            },
-            {
-              "id": 1410,
-              "damage": 679339,
-              "dps": 22410
-            },
-            {
-              "id": 1208,
-              "damage": 672194,
-              "dps": 22174
-            }
-          ],
-          "opener": {
-            "1208": {
-              "shortfalls": 2,
-              "requiredEr": 1.317
-            },
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.336
-            }
-          }
-        },
-        {
-          "members": [
             1206,
             1211,
             1208
@@ -18846,6 +18759,99 @@
             "1410": {
               "shortfalls": 2,
               "requiredEr": 1.176
+            }
+          }
+        },
+        {
+          "members": [
+            1403,
+            1410,
+            1208
+          ],
+          "score": 0.929,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Iuno's Heavy Attack DMG Amplification boosts Galbrena's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1208": {
+              "minViable": 1.312,
+              "recommended": 1.312
+            },
+            "1403": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1410": {
+              "minViable": 1.331,
+              "recommended": 1.331
+            }
+          },
+          "teamDamage": 1254709,
+          "teamTime": 27.49,
+          "teamDps": 45641,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1132408,
+              "time": 26.77,
+              "dps": 42296
+            },
+            {
+              "pass": 2,
+              "damage": 1315860,
+              "time": 27.85,
+              "dps": 47249
+            },
+            {
+              "pass": 3,
+              "damage": 1315860,
+              "time": 27.85,
+              "dps": 47249
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1403,
+              "damage": 90919,
+              "dps": 3307
+            },
+            {
+              "id": 1410,
+              "damage": 557885,
+              "dps": 20293
+            },
+            {
+              "id": 1208,
+              "damage": 626678,
+              "dps": 22796
+            }
+          ],
+          "opener": {
+            "1208": {
+              "shortfalls": 2,
+              "requiredEr": 1.313
+            },
+            "1403": {
+              "shortfalls": 2,
+              "requiredEr": 1.882
+            },
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.332
             }
           }
         }
@@ -20236,98 +20242,6 @@
         },
         {
           "members": [
-            1307,
-            1211,
-            1210
-          ],
-          "score": 0.872,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "tb_boost",
-              "tb_strain"
-            ],
-            [
-              "main_dps",
-              "buffer",
-              "tb_rupture"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Fusion Burst: Denia + Aemeath Fusion Burst carries with Chisa enabler",
-          "modes": {},
-          "erOverride": {
-            "1210": {
-              "minViable": 1.279,
-              "recommended": 1.279
-            },
-            "1211": {
-              "minViable": 1.353,
-              "recommended": 1.353
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1854224,
-          "teamTime": 27.63,
-          "teamDps": 67099,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1751983,
-              "time": 26.7,
-              "dps": 65610
-            },
-            {
-              "pass": 2,
-              "damage": 1896844,
-              "time": 28.1,
-              "dps": 67504
-            },
-            {
-              "pass": 3,
-              "damage": 1913845,
-              "time": 28.1,
-              "dps": 68109
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 84782,
-              "dps": 3068
-            },
-            {
-              "id": 1211,
-              "damage": 615326,
-              "dps": 22267
-            },
-            {
-              "id": 1210,
-              "damage": 1185309,
-              "dps": 42893
-            }
-          ],
-          "opener": {
-            "1210": {
-              "shortfalls": 2,
-              "requiredEr": 1.279
-            },
-            "1211": {
-              "shortfalls": 2,
-              "requiredEr": 1.353
-            }
-          }
-        },
-        {
-          "members": [
             1110,
             1509,
             1210
@@ -20421,6 +20335,103 @@
             "1509": {
               "shortfalls": 2,
               "requiredEr": 1.439
+            }
+          }
+        },
+        {
+          "members": [
+            1410,
+            1509,
+            1210
+          ],
+          "score": 0.863,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer",
+              "tb_rupture",
+              "tb_boost",
+              "tb_strain"
+            ],
+            [
+              "main_dps",
+              "buffer",
+              "tb_rupture"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Lynae's Resonance Liberation DMG Amplification boosts Aemeath's Resonance Liberation Damage",
+          "modes": {},
+          "erOverride": {
+            "1210": {
+              "minViable": 1.13,
+              "recommended": 1.13
+            },
+            "1410": {
+              "minViable": 1.169,
+              "recommended": 1.169
+            },
+            "1509": {
+              "minViable": 1.207,
+              "recommended": 1.207
+            }
+          },
+          "teamDamage": 1782439,
+          "teamTime": 26.82,
+          "teamDps": 66457,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1750622,
+              "time": 25.92,
+              "dps": 67537
+            },
+            {
+              "pass": 2,
+              "damage": 1797768,
+              "time": 27.27,
+              "dps": 65923
+            },
+            {
+              "pass": 3,
+              "damage": 1798926,
+              "time": 27.27,
+              "dps": 65965
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1410,
+              "damage": 446356,
+              "dps": 16642
+            },
+            {
+              "id": 1509,
+              "damage": 270834,
+              "dps": 10098
+            },
+            {
+              "id": 1210,
+              "damage": 1097196,
+              "dps": 40908
+            }
+          ],
+          "opener": {
+            "1210": {
+              "shortfalls": 2,
+              "requiredEr": 1.131
+            },
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.169
+            },
+            "1509": {
+              "shortfalls": 2,
+              "requiredEr": 1.207
             }
           }
         }
@@ -20815,98 +20826,6 @@
         },
         {
           "members": [
-            1307,
-            1211,
-            1210
-          ],
-          "score": 0.872,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "tb_boost",
-              "tb_strain"
-            ],
-            [
-              "main_dps",
-              "buffer",
-              "tb_rupture"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Fusion Burst: Denia + Aemeath Fusion Burst carries with Chisa enabler",
-          "modes": {},
-          "erOverride": {
-            "1210": {
-              "minViable": 1.279,
-              "recommended": 1.279
-            },
-            "1211": {
-              "minViable": 1.353,
-              "recommended": 1.353
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1854224,
-          "teamTime": 27.63,
-          "teamDps": 67099,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1751983,
-              "time": 26.7,
-              "dps": 65610
-            },
-            {
-              "pass": 2,
-              "damage": 1896844,
-              "time": 28.1,
-              "dps": 67504
-            },
-            {
-              "pass": 3,
-              "damage": 1913845,
-              "time": 28.1,
-              "dps": 68109
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 84782,
-              "dps": 3068
-            },
-            {
-              "id": 1211,
-              "damage": 615326,
-              "dps": 22267
-            },
-            {
-              "id": 1210,
-              "damage": 1185309,
-              "dps": 42893
-            }
-          ],
-          "opener": {
-            "1210": {
-              "shortfalls": 2,
-              "requiredEr": 1.279
-            },
-            "1211": {
-              "shortfalls": 2,
-              "requiredEr": 1.353
-            }
-          }
-        },
-        {
-          "members": [
             1503,
             1211,
             1210
@@ -21093,6 +21012,98 @@
             "1410": {
               "shortfalls": 2,
               "requiredEr": 1.151
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1211,
+            1210
+          ],
+          "score": 0.852,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "tb_boost",
+              "tb_strain"
+            ],
+            [
+              "main_dps",
+              "buffer",
+              "tb_rupture"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Fusion Burst: Denia + Aemeath Fusion Burst carries with Chisa enabler",
+          "modes": {},
+          "erOverride": {
+            "1210": {
+              "minViable": 1.279,
+              "recommended": 1.279
+            },
+            "1211": {
+              "minViable": 1.353,
+              "recommended": 1.353
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1812760,
+          "teamTime": 27.63,
+          "teamDps": 65599,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1730319,
+              "time": 26.7,
+              "dps": 64798
+            },
+            {
+              "pass": 2,
+              "damage": 1853981,
+              "time": 28.1,
+              "dps": 65979
+            },
+            {
+              "pass": 3,
+              "damage": 1853981,
+              "time": 28.1,
+              "dps": 65979
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 43319,
+              "dps": 1568
+            },
+            {
+              "id": 1211,
+              "damage": 615326,
+              "dps": 22267
+            },
+            {
+              "id": 1210,
+              "damage": 1185309,
+              "dps": 42893
+            }
+          ],
+          "opener": {
+            "1210": {
+              "shortfalls": 2,
+              "requiredEr": 1.279
+            },
+            "1211": {
+              "shortfalls": 2,
+              "requiredEr": 1.353
             }
           }
         },
@@ -21394,7 +21405,7 @@
             1509,
             1301
           ],
-          "score": 0.965,
+          "score": 0.946,
           "roles": [
             [
               "healer",
@@ -21430,34 +21441,34 @@
               "recommended": 1.792
             }
           },
-          "teamDamage": 1399534,
+          "teamDamage": 1372064,
           "teamTime": 25.4,
-          "teamDps": 55092,
+          "teamDps": 54010,
           "passes": [
             {
               "pass": 1,
-              "damage": 1084677,
+              "damage": 1072238,
               "time": 24.47,
-              "dps": 44322
+              "dps": 43813
             },
             {
               "pass": 2,
-              "damage": 1554267,
+              "damage": 1521977,
               "time": 25.87,
-              "dps": 60082
+              "dps": 58833
             },
             {
               "pass": 3,
-              "damage": 1559658,
+              "damage": 1521977,
               "time": 25.87,
-              "dps": 60290
+              "dps": 58833
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 76949,
-              "dps": 3029
+              "damage": 49478,
+              "dps": 1948
             },
             {
               "id": 1509,
@@ -22148,91 +22159,6 @@
         },
         {
           "members": [
-            1302,
-            1307,
-            1108
-          ],
-          "score": 0.89,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Yinlin's Resonance Liberation DMG Amplification boosts Hiyuki's Resonance Liberation Damage",
-          "modes": {},
-          "erOverride": {
-            "1108": {
-              "minViable": 1.215,
-              "recommended": 1.215
-            },
-            "1302": {
-              "minViable": 1.358,
-              "recommended": 1.358
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1505254,
-          "teamTime": 29.84,
-          "teamDps": 50449,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1472735,
-              "time": 29.04,
-              "dps": 50707
-            },
-            {
-              "pass": 2,
-              "damage": 1514954,
-              "time": 30.23,
-              "dps": 50108
-            },
-            {
-              "pass": 3,
-              "damage": 1528074,
-              "time": 30.23,
-              "dps": 50542
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1302,
-              "damage": 100395,
-              "dps": 3365
-            },
-            {
-              "id": 1307,
-              "damage": 99323,
-              "dps": 3329
-            },
-            {
-              "id": 1108,
-              "damage": 1353424,
-              "dps": 45360
-            }
-          ],
-          "opener": {
-            "1108": {
-              "shortfalls": 2,
-              "requiredEr": 1.215
-            }
-          }
-        },
-        {
-          "members": [
             1206,
             1302,
             1305
@@ -22581,6 +22507,91 @@
             "1508": {
               "shortfalls": 2,
               "requiredEr": 1.552
+            }
+          }
+        },
+        {
+          "members": [
+            1302,
+            1307,
+            1108
+          ],
+          "score": 0.869,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Yinlin's Resonance Liberation DMG Amplification boosts Hiyuki's Resonance Liberation Damage",
+          "modes": {},
+          "erOverride": {
+            "1108": {
+              "minViable": 1.215,
+              "recommended": 1.215
+            },
+            "1302": {
+              "minViable": 1.358,
+              "recommended": 1.358
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1469112,
+          "teamTime": 29.84,
+          "teamDps": 49238,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1456772,
+              "time": 29.04,
+              "dps": 50158
+            },
+            {
+              "pass": 2,
+              "damage": 1474786,
+              "time": 30.23,
+              "dps": 48779
+            },
+            {
+              "pass": 3,
+              "damage": 1475777,
+              "time": 30.23,
+              "dps": 48812
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1302,
+              "damage": 100395,
+              "dps": 3365
+            },
+            {
+              "id": 1307,
+              "damage": 63180,
+              "dps": 2118
+            },
+            {
+              "id": 1108,
+              "damage": 1353424,
+              "dps": 45360
+            }
+          ],
+          "opener": {
+            "1108": {
+              "shortfalls": 2,
+              "requiredEr": 1.215
             }
           }
         },
@@ -24277,7 +24288,7 @@
             1509,
             1305
           ],
-          "score": 0.943,
+          "score": 0.926,
           "roles": [
             [
               "healer",
@@ -24312,34 +24323,34 @@
               "recommended": 1.384
             }
           },
-          "teamDamage": 1628092,
+          "teamDamage": 1598324,
           "teamTime": 26.01,
-          "teamDps": 62593,
+          "teamDps": 61448,
           "passes": [
             {
               "pass": 1,
-              "damage": 1519172,
+              "damage": 1503208,
               "time": 25.08,
-              "dps": 60574
+              "dps": 59937
             },
             {
               "pass": 2,
-              "damage": 1680193,
+              "damage": 1645881,
               "time": 26.48,
-              "dps": 63460
+              "dps": 62164
             },
             {
               "pass": 3,
-              "damage": 1684910,
+              "damage": 1645881,
               "time": 26.48,
-              "dps": 63638
+              "dps": 62164
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 73234,
-              "dps": 2816
+              "damage": 43466,
+              "dps": 1671
             },
             {
               "id": 1509,
@@ -25035,97 +25046,6 @@
         },
         {
           "members": [
-            1307,
-            1410,
-            1306
-          ],
-          "score": 0.991,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1306": {
-              "minViable": 1.334,
-              "recommended": 1.334
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1410": {
-              "minViable": 1.345,
-              "recommended": 1.345
-            }
-          },
-          "teamDamage": 1888865,
-          "teamTime": 28.76,
-          "teamDps": 65677,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1779989,
-              "time": 27.83,
-              "dps": 63961
-            },
-            {
-              "pass": 2,
-              "damage": 1939183,
-              "time": 29.23,
-              "dps": 66352
-            },
-            {
-              "pass": 3,
-              "damage": 1947424,
-              "time": 29.23,
-              "dps": 66634
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 84105,
-              "dps": 2924
-            },
-            {
-              "id": 1410,
-              "damage": 629942,
-              "dps": 21903
-            },
-            {
-              "id": 1306,
-              "damage": 1205669,
-              "dps": 41922
-            }
-          ],
-          "opener": {
-            "1306": {
-              "shortfalls": 2,
-              "requiredEr": 1.335
-            },
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.345
-            }
-          }
-        },
-        {
-          "members": [
             1403,
             1410,
             1306
@@ -25215,6 +25135,97 @@
             "1410": {
               "shortfalls": 2,
               "requiredEr": 1.341
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1410,
+            1306
+          ],
+          "score": 0.972,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Iuno's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1306": {
+              "minViable": 1.334,
+              "recommended": 1.334
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1410": {
+              "minViable": 1.345,
+              "recommended": 1.345
+            }
+          },
+          "teamDamage": 1852826,
+          "teamTime": 28.76,
+          "teamDps": 64423,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1761175,
+              "time": 27.83,
+              "dps": 63285
+            },
+            {
+              "pass": 2,
+              "damage": 1898652,
+              "time": 29.23,
+              "dps": 64965
+            },
+            {
+              "pass": 3,
+              "damage": 1898652,
+              "time": 29.23,
+              "dps": 64965
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 48066,
+              "dps": 1671
+            },
+            {
+              "id": 1410,
+              "damage": 629942,
+              "dps": 21903
+            },
+            {
+              "id": 1306,
+              "damage": 1205669,
+              "dps": 41922
+            }
+          ],
+          "opener": {
+            "1306": {
+              "shortfalls": 2,
+              "requiredEr": 1.335
+            },
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.345
             }
           }
         },
@@ -26265,97 +26276,6 @@
         },
         {
           "members": [
-            1307,
-            1308,
-            1306
-          ],
-          "score": 0.902,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "buffer",
-              "tb_boost"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Rebecca's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1306": {
-              "minViable": 1.323,
-              "recommended": 1.323
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1308": {
-              "minViable": 1.322,
-              "recommended": 1.322
-            }
-          },
-          "teamDamage": 1717728,
-          "teamTime": 28.74,
-          "teamDps": 59773,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1626587,
-              "time": 27.81,
-              "dps": 58496
-            },
-            {
-              "pass": 2,
-              "damage": 1760603,
-              "time": 29.2,
-              "dps": 60288
-            },
-            {
-              "pass": 3,
-              "damage": 1765994,
-              "time": 29.2,
-              "dps": 60473
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 84617,
-              "dps": 2944
-            },
-            {
-              "id": 1308,
-              "damage": 337124,
-              "dps": 11731
-            },
-            {
-              "id": 1306,
-              "damage": 1350376,
-              "dps": 46990
-            }
-          ],
-          "opener": {
-            "1306": {
-              "shortfalls": 2,
-              "requiredEr": 1.324
-            },
-            "1308": {
-              "shortfalls": 2,
-              "requiredEr": 1.323
-            }
-          }
-        },
-        {
-          "members": [
             1206,
             1308,
             1306
@@ -26446,6 +26366,97 @@
             "1308": {
               "shortfalls": 2,
               "requiredEr": 1.208
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1308,
+            1306
+          ],
+          "score": 0.885,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer",
+              "tb_boost"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Rebecca's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1306": {
+              "minViable": 1.323,
+              "recommended": 1.323
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1308": {
+              "minViable": 1.322,
+              "recommended": 1.322
+            }
+          },
+          "teamDamage": 1685386,
+          "teamTime": 28.74,
+          "teamDps": 58647,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1610624,
+              "time": 27.81,
+              "dps": 57922
+            },
+            {
+              "pass": 2,
+              "damage": 1722767,
+              "time": 29.2,
+              "dps": 58993
+            },
+            {
+              "pass": 3,
+              "damage": 1722767,
+              "time": 29.2,
+              "dps": 58993
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 52275,
+              "dps": 1819
+            },
+            {
+              "id": 1308,
+              "damage": 337124,
+              "dps": 11731
+            },
+            {
+              "id": 1306,
+              "damage": 1350376,
+              "dps": 46990
+            }
+          ],
+          "opener": {
+            "1306": {
+              "shortfalls": 2,
+              "requiredEr": 1.324
+            },
+            "1308": {
+              "shortfalls": 2,
+              "requiredEr": 1.323
             }
           }
         }
@@ -27105,11 +27116,11 @@
         },
         {
           "members": [
-            1307,
+            1206,
             1402,
             1108
           ],
-          "score": 0.922,
+          "score": 0.921,
           "roles": [
             [
               "healer",
@@ -27128,67 +27139,71 @@
           "modes": {},
           "erOverride": {
             "1108": {
-              "minViable": 1.255,
-              "recommended": 1.255
+              "minViable": 1.151,
+              "recommended": 1.151
             },
-            "1307": {
+            "1206": {
               "minViable": 1.25,
               "recommended": 1.25,
               "provisional": true
             },
             "1402": {
-              "minViable": 1.169,
-              "recommended": 1.169
+              "minViable": 1.058,
+              "recommended": 1.058
             }
           },
-          "teamDamage": 1278888,
-          "teamTime": 27.82,
-          "teamDps": 45967,
+          "teamDamage": 1292284,
+          "teamTime": 28.15,
+          "teamDps": 45899,
           "passes": [
             {
               "pass": 1,
-              "damage": 1208410,
-              "time": 26.89,
-              "dps": 44937
+              "damage": 1278770,
+              "time": 27.75,
+              "dps": 46081
             },
             {
               "pass": 2,
-              "damage": 1313036,
-              "time": 28.29,
-              "dps": 46418
+              "damage": 1298546,
+              "time": 28.36,
+              "dps": 45793
             },
             {
               "pass": 3,
-              "damage": 1315220,
-              "time": 28.29,
-              "dps": 46495
+              "damage": 1299536,
+              "time": 28.36,
+              "dps": 45828
             }
           ],
           "perMember": [
             {
-              "id": 1307,
-              "damage": 80627,
-              "dps": 2898
+              "id": 1206,
+              "damage": 195591,
+              "dps": 6947
             },
             {
               "id": 1402,
-              "damage": 228962,
-              "dps": 8230
+              "damage": 166372,
+              "dps": 5909
             },
             {
               "id": 1108,
-              "damage": 1016767,
-              "dps": 36545
+              "damage": 970380,
+              "dps": 34466
             }
           ],
           "opener": {
             "1108": {
               "shortfalls": 2,
-              "requiredEr": 1.255
+              "requiredEr": 1.152
+            },
+            "1206": {
+              "shortfalls": 2,
+              "requiredEr": 1.826
             },
             "1402": {
               "shortfalls": 2,
-              "requiredEr": 1.169
+              "requiredEr": 1.059
             }
           }
         }
@@ -27392,7 +27407,7 @@
             1403,
             1404
           ],
-          "score": 0.795,
+          "score": 0.774,
           "roles": [
             [
               "healer",
@@ -27426,34 +27441,34 @@
               "provisional": true
             }
           },
-          "teamDamage": 990993,
+          "teamDamage": 964473,
           "teamTime": 20.14,
-          "teamDps": 49195,
+          "teamDps": 47879,
           "passes": [
             {
               "pass": 1,
-              "damage": 895227,
+              "damage": 882788,
               "time": 19.21,
-              "dps": 46595
+              "dps": 45947
             },
             {
               "pass": 2,
-              "damage": 1033407,
+              "damage": 1005315,
               "time": 20.61,
-              "dps": 50142
+              "dps": 48779
             },
             {
               "pass": 3,
-              "damage": 1044344,
+              "damage": 1005315,
               "time": 20.61,
-              "dps": 50673
+              "dps": 48779
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 69986,
-              "dps": 3474
+              "damage": 43466,
+              "dps": 2158
             },
             {
               "id": 1403,
@@ -27955,102 +27970,11 @@
       "1404": [
         {
           "members": [
-            1307,
-            1410,
-            1404
-          ],
-          "score": 1,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Jiyan's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1404": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1410": {
-              "minViable": 1.322,
-              "recommended": 1.322
-            }
-          },
-          "teamDamage": 1595478,
-          "teamTime": 25.62,
-          "teamDps": 62265,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1489889,
-              "time": 24.69,
-              "dps": 60337
-            },
-            {
-              "pass": 2,
-              "damage": 1647676,
-              "time": 26.09,
-              "dps": 63155
-            },
-            {
-              "pass": 3,
-              "damage": 1648868,
-              "time": 26.09,
-              "dps": 63200
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 78866,
-              "dps": 3078
-            },
-            {
-              "id": 1410,
-              "damage": 629942,
-              "dps": 24584
-            },
-            {
-              "id": 1404,
-              "damage": 915183,
-              "dps": 35716
-            }
-          ],
-          "opener": {
-            "1404": {
-              "shortfalls": 8,
-              "requiredEr": 11.161
-            },
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.322
-            }
-          }
-        },
-        {
-          "members": [
             1403,
             1410,
             1404
           ],
-          "score": 0.994,
+          "score": 1,
           "roles": [
             [
               "buffer"
@@ -28144,7 +28068,7 @@
             1410,
             1404
           ],
-          "score": 0.984,
+          "score": 0.99,
           "roles": [
             [
               "buffer",
@@ -28234,11 +28158,102 @@
         },
         {
           "members": [
+            1307,
+            1410,
+            1404
+          ],
+          "score": 0.984,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Iuno's Heavy Attack DMG Amplification boosts Jiyan's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1404": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1410": {
+              "minViable": 1.322,
+              "recommended": 1.322
+            }
+          },
+          "teamDamage": 1560838,
+          "teamTime": 25.62,
+          "teamDps": 60913,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1473926,
+              "time": 24.69,
+              "dps": 59690
+            },
+            {
+              "pass": 2,
+              "damage": 1604294,
+              "time": 26.09,
+              "dps": 61492
+            },
+            {
+              "pass": 3,
+              "damage": 1604294,
+              "time": 26.09,
+              "dps": 61492
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 44227,
+              "dps": 1726
+            },
+            {
+              "id": 1410,
+              "damage": 629942,
+              "dps": 24584
+            },
+            {
+              "id": 1404,
+              "damage": 915183,
+              "dps": 35716
+            }
+          ],
+          "opener": {
+            "1404": {
+              "shortfalls": 8,
+              "requiredEr": 11.161
+            },
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.322
+            }
+          }
+        },
+        {
+          "members": [
             1103,
             1410,
             1404
           ],
-          "score": 0.968,
+          "score": 0.974,
           "roles": [
             [
               "healer",
@@ -28333,7 +28348,7 @@
             1410,
             1404
           ],
-          "score": 0.968,
+          "score": 0.974,
           "roles": [
             [
               "buffer"
@@ -28426,7 +28441,7 @@
             1410,
             1404
           ],
-          "score": 0.957,
+          "score": 0.963,
           "roles": [
             [
               "healer",
@@ -28521,7 +28536,7 @@
             1410,
             1404
           ],
-          "score": 0.924,
+          "score": 0.93,
           "roles": [
             [
               "healer",
@@ -28615,7 +28630,7 @@
             1410,
             1404
           ],
-          "score": 0.923,
+          "score": 0.929,
           "roles": [
             [
               "healer"
@@ -31109,7 +31124,7 @@
             1404,
             1409
           ],
-          "score": 0.799,
+          "score": 0.773,
           "roles": [
             [
               "healer",
@@ -31143,34 +31158,34 @@
               "recommended": 1.26
             }
           },
-          "teamDamage": 1132967,
+          "teamDamage": 1095079,
           "teamTime": 27.7,
-          "teamDps": 40905,
+          "teamDps": 39538,
           "passes": [
             {
               "pass": 1,
-              "damage": 1035524,
+              "damage": 1016710,
               "time": 26.77,
-              "dps": 38688
+              "dps": 37985
             },
             {
               "pass": 2,
-              "damage": 1178993,
+              "damage": 1134264,
               "time": 28.16,
-              "dps": 41864
+              "dps": 40275
             },
             {
               "pass": 3,
-              "damage": 1184384,
+              "damage": 1134264,
               "time": 28.16,
-              "dps": 42055
+              "dps": 40275
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 78949,
-              "dps": 2850
+              "damage": 41061,
+              "dps": 1483
             },
             {
               "id": 1404,
@@ -31741,97 +31756,6 @@
         },
         {
           "members": [
-            1307,
-            1410,
-            1306
-          ],
-          "score": 0.991,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1306": {
-              "minViable": 1.334,
-              "recommended": 1.334
-            },
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1410": {
-              "minViable": 1.345,
-              "recommended": 1.345
-            }
-          },
-          "teamDamage": 1888865,
-          "teamTime": 28.76,
-          "teamDps": 65677,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1779989,
-              "time": 27.83,
-              "dps": 63961
-            },
-            {
-              "pass": 2,
-              "damage": 1939183,
-              "time": 29.23,
-              "dps": 66352
-            },
-            {
-              "pass": 3,
-              "damage": 1947424,
-              "time": 29.23,
-              "dps": 66634
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 84105,
-              "dps": 2924
-            },
-            {
-              "id": 1410,
-              "damage": 629942,
-              "dps": 21903
-            },
-            {
-              "id": 1306,
-              "damage": 1205669,
-              "dps": 41922
-            }
-          ],
-          "opener": {
-            "1306": {
-              "shortfalls": 2,
-              "requiredEr": 1.335
-            },
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.345
-            }
-          }
-        },
-        {
-          "members": [
             1403,
             1410,
             1306
@@ -32015,6 +31939,97 @@
             "1511": {
               "shortfalls": 2,
               "requiredEr": 1.29
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1410,
+            1306
+          ],
+          "score": 0.972,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Iuno's Heavy Attack DMG Amplification boosts Augusta's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1306": {
+              "minViable": 1.334,
+              "recommended": 1.334
+            },
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1410": {
+              "minViable": 1.345,
+              "recommended": 1.345
+            }
+          },
+          "teamDamage": 1852826,
+          "teamTime": 28.76,
+          "teamDps": 64423,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1761175,
+              "time": 27.83,
+              "dps": 63285
+            },
+            {
+              "pass": 2,
+              "damage": 1898652,
+              "time": 29.23,
+              "dps": 64965
+            },
+            {
+              "pass": 3,
+              "damage": 1898652,
+              "time": 29.23,
+              "dps": 64965
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 48066,
+              "dps": 1671
+            },
+            {
+              "id": 1410,
+              "damage": 629942,
+              "dps": 21903
+            },
+            {
+              "id": 1306,
+              "damage": 1205669,
+              "dps": 41922
+            }
+          ],
+          "opener": {
+            "1306": {
+              "shortfalls": 2,
+              "requiredEr": 1.335
+            },
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.345
             }
           }
         },
@@ -32500,7 +32515,7 @@
             1411,
             1412
           ],
-          "score": 0.915,
+          "score": 0.892,
           "roles": [
             [
               "healer",
@@ -32532,34 +32547,34 @@
               "recommended": 1.305
             }
           },
-          "teamDamage": 1207532,
+          "teamDamage": 1176365,
           "teamTime": 26.36,
-          "teamDps": 45803,
+          "teamDps": 44621,
           "passes": [
             {
               "pass": 1,
-              "damage": 1106769,
+              "damage": 1090806,
               "time": 25.43,
-              "dps": 43518
+              "dps": 42890
             },
             {
               "pass": 2,
-              "damage": 1252108,
+              "damage": 1219144,
               "time": 26.83,
-              "dps": 46670
+              "dps": 45441
             },
             {
               "pass": 3,
-              "damage": 1263719,
+              "damage": 1219144,
               "time": 26.83,
-              "dps": 47102
+              "dps": 45441
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 72563,
-              "dps": 2752
+              "damage": 41395,
+              "dps": 1570
             },
             {
               "id": 1411,
@@ -33242,7 +33257,7 @@
             1411,
             1412
           ],
-          "score": 0.915,
+          "score": 0.892,
           "roles": [
             [
               "healer",
@@ -33274,34 +33289,34 @@
               "recommended": 1.305
             }
           },
-          "teamDamage": 1207532,
+          "teamDamage": 1176365,
           "teamTime": 26.36,
-          "teamDps": 45803,
+          "teamDps": 44621,
           "passes": [
             {
               "pass": 1,
-              "damage": 1106769,
+              "damage": 1090806,
               "time": 25.43,
-              "dps": 43518
+              "dps": 42890
             },
             {
               "pass": 2,
-              "damage": 1252108,
+              "damage": 1219144,
               "time": 26.83,
-              "dps": 46670
+              "dps": 45441
             },
             {
               "pass": 3,
-              "damage": 1263719,
+              "damage": 1219144,
               "time": 26.83,
-              "dps": 47102
+              "dps": 45441
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 72563,
-              "dps": 2752
+              "damage": 41395,
+              "dps": 1570
             },
             {
               "id": 1411,
@@ -35209,99 +35224,6 @@
         },
         {
           "members": [
-            1307,
-            1504,
-            1511
-          ],
-          "score": 0.846,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lucy's Basic Attack DMG Amplification boosts Lumi's Basic Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1504": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1511": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1244743,
-          "teamTime": 38.32,
-          "teamDps": 32481,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1197401,
-              "time": 37.39,
-              "dps": 32024
-            },
-            {
-              "pass": 2,
-              "damage": 1267818,
-              "time": 38.79,
-              "dps": 32686
-            },
-            {
-              "pass": 3,
-              "damage": 1269011,
-              "time": 38.79,
-              "dps": 32717
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 88099,
-              "dps": 2299
-            },
-            {
-              "id": 1504,
-              "damage": 233579,
-              "dps": 6095
-            },
-            {
-              "id": 1511,
-              "damage": 946919,
-              "dps": 24710
-            }
-          ],
-          "opener": {
-            "1504": {
-              "shortfalls": 2,
-              "requiredEr": 2.071
-            },
-            "1511": {
-              "shortfalls": 2,
-              "requiredEr": 1.828
-            }
-          }
-        },
-        {
-          "members": [
             1508,
             1504,
             1511
@@ -35393,6 +35315,95 @@
             "1511": {
               "shortfalls": 2,
               "requiredEr": 1.837
+            }
+          }
+        },
+        {
+          "members": [
+            1607,
+            1107,
+            1504
+          ],
+          "score": 0.837,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Cantarella's Resonance Skill DMG Amplification boosts Carlotta's Resonance Skill DMG",
+          "modes": {},
+          "erOverride": {
+            "1107": {
+              "minViable": 1.215,
+              "recommended": 1.215
+            },
+            "1504": {
+              "minViable": 1.481,
+              "recommended": 1.481
+            },
+            "1607": {
+              "minViable": 1.292,
+              "recommended": 1.292
+            }
+          },
+          "teamDamage": 1241089,
+          "teamTime": 38.63,
+          "teamDps": 32124,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1233755,
+              "time": 37.79,
+              "dps": 32646
+            },
+            {
+              "pass": 2,
+              "damage": 1244756,
+              "time": 39.06,
+              "dps": 31871
+            },
+            {
+              "pass": 3,
+              "damage": 1244756,
+              "time": 39.06,
+              "dps": 31871
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1607,
+              "damage": 300107,
+              "dps": 7768
+            },
+            {
+              "id": 1107,
+              "damage": 793383,
+              "dps": 20536
+            },
+            {
+              "id": 1504,
+              "damage": 176212,
+              "dps": 4561
+            }
+          ],
+          "opener": {
+            "1107": {
+              "shortfalls": 2,
+              "requiredEr": 1.215
+            },
+            "1607": {
+              "shortfalls": 2,
+              "requiredEr": 1.293
             }
           }
         }
@@ -35779,97 +35790,6 @@
         },
         {
           "members": [
-            1307,
-            1506,
-            1507
-          ],
-          "score": 0.904,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Zani's Spectro DMG Amplification boosts Phoebe",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1506": {
-              "minViable": 1.415,
-              "recommended": 1.415
-            },
-            "1507": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1266540,
-          "teamTime": 38,
-          "teamDps": 33330,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1174996,
-              "time": 37.07,
-              "dps": 31698
-            },
-            {
-              "pass": 2,
-              "damage": 1310617,
-              "time": 38.47,
-              "dps": 34073
-            },
-            {
-              "pass": 3,
-              "damage": 1314008,
-              "time": 38.47,
-              "dps": 34161
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 82076,
-              "dps": 2160
-            },
-            {
-              "id": 1506,
-              "damage": 642977,
-              "dps": 16920
-            },
-            {
-              "id": 1507,
-              "damage": 584425,
-              "dps": 15380
-            }
-          ],
-          "opener": {
-            "1506": {
-              "shortfalls": 2,
-              "requiredEr": 1.415
-            },
-            "1507": {
-              "shortfalls": 2,
-              "requiredEr": 1.842
-            }
-          }
-        },
-        {
-          "members": [
             1607,
             1506,
             1507
@@ -35958,6 +35878,97 @@
             "1607": {
               "shortfalls": 2,
               "requiredEr": 1.311
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1506,
+            1507
+          ],
+          "score": 0.875,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Zani's Spectro DMG Amplification boosts Phoebe",
+          "modes": {},
+          "erOverride": {
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1506": {
+              "minViable": 1.415,
+              "recommended": 1.415
+            },
+            "1507": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1225526,
+          "teamTime": 38,
+          "teamDps": 32251,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1153332,
+              "time": 37.07,
+              "dps": 31113
+            },
+            {
+              "pass": 2,
+              "damage": 1262882,
+              "time": 38.47,
+              "dps": 32832
+            },
+            {
+              "pass": 3,
+              "damage": 1260363,
+              "time": 38.47,
+              "dps": 32766
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 41061,
+              "dps": 1081
+            },
+            {
+              "id": 1506,
+              "damage": 642977,
+              "dps": 16920
+            },
+            {
+              "id": 1507,
+              "damage": 584425,
+              "dps": 15380
+            }
+          ],
+          "opener": {
+            "1506": {
+              "shortfalls": 2,
+              "requiredEr": 1.415
+            },
+            "1507": {
+              "shortfalls": 2,
+              "requiredEr": 1.842
             }
           }
         },
@@ -36440,99 +36451,6 @@
         },
         {
           "members": [
-            1307,
-            1507,
-            1511
-          ],
-          "score": 0.936,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Zani's Spectro DMG Amplification boosts Lucy",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1507": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1511": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1860628,
-          "teamTime": 36.99,
-          "teamDps": 50299,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1779360,
-              "time": 36.06,
-              "dps": 49344
-            },
-            {
-              "pass": 2,
-              "damage": 1901945,
-              "time": 37.46,
-              "dps": 50777
-            },
-            {
-              "pass": 3,
-              "damage": 1900577,
-              "time": 37.46,
-              "dps": 50740
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 87254,
-              "dps": 2359
-            },
-            {
-              "id": 1507,
-              "damage": 795435,
-              "dps": 21503
-            },
-            {
-              "id": 1511,
-              "damage": 1016929,
-              "dps": 27491
-            }
-          ],
-          "opener": {
-            "1507": {
-              "shortfalls": 2,
-              "requiredEr": 2.191
-            },
-            "1511": {
-              "shortfalls": 2,
-              "requiredEr": 1.873
-            }
-          }
-        },
-        {
-          "members": [
             1110,
             1507,
             1511
@@ -36817,6 +36735,99 @@
             "1511": {
               "shortfalls": 2,
               "requiredEr": 1.652
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1507,
+            1511
+          ],
+          "score": 0.916,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Zani's Spectro DMG Amplification boosts Lucy",
+          "modes": {},
+          "erOverride": {
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1507": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1511": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1819941,
+          "teamTime": 36.99,
+          "teamDps": 49199,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1757696,
+              "time": 36.06,
+              "dps": 48743
+            },
+            {
+              "pass": 2,
+              "damage": 1851670,
+              "time": 37.46,
+              "dps": 49435
+            },
+            {
+              "pass": 3,
+              "damage": 1850457,
+              "time": 37.46,
+              "dps": 49402
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 46568,
+              "dps": 1259
+            },
+            {
+              "id": 1507,
+              "damage": 795435,
+              "dps": 21503
+            },
+            {
+              "id": 1511,
+              "damage": 1016929,
+              "dps": 27491
+            }
+          ],
+          "opener": {
+            "1507": {
+              "shortfalls": 2,
+              "requiredEr": 2.191
+            },
+            "1511": {
+              "shortfalls": 2,
+              "requiredEr": 1.873
             }
           }
         },
@@ -39131,11 +39142,11 @@
         },
         {
           "members": [
-            1307,
+            1503,
             1510,
             1511
           ],
-          "score": 0.911,
+          "score": 0.904,
           "roles": [
             [
               "healer",
@@ -39155,68 +39166,72 @@
           "reason": "Lucy's Basic Attack DMG Amplification boosts Luuk Herssen's Basic Attack DMG",
           "modes": {},
           "erOverride": {
-            "1307": {
+            "1503": {
               "minViable": 1.25,
               "recommended": 1.25,
               "provisional": true
             },
             "1510": {
-              "minViable": 1.375,
-              "recommended": 1.375
+              "minViable": 1.303,
+              "recommended": 1.303
             },
             "1511": {
-              "minViable": 1.494,
-              "recommended": 1.494
+              "minViable": 1.41,
+              "recommended": 1.41
             }
           },
-          "teamDamage": 1494180,
-          "teamTime": 47.93,
-          "teamDps": 31177,
+          "teamDamage": 1438731,
+          "teamTime": 46.46,
+          "teamDps": 30965,
           "passes": [
             {
               "pass": 1,
-              "damage": 1450175,
-              "time": 46.99,
-              "dps": 30859
+              "damage": 1424995,
+              "time": 46.02,
+              "dps": 30966
             },
             {
               "pass": 2,
-              "damage": 1508356,
-              "time": 48.39,
-              "dps": 31170
+              "damage": 1445599,
+              "time": 46.69,
+              "dps": 30965
             },
             {
               "pass": 3,
-              "damage": 1524010,
-              "time": 48.39,
-              "dps": 31494
+              "damage": 1445599,
+              "time": 46.69,
+              "dps": 30965
             }
           ],
           "perMember": [
             {
-              "id": 1307,
-              "damage": 92955,
-              "dps": 1940
+              "id": 1503,
+              "damage": 108736,
+              "dps": 2340
             },
             {
               "id": 1510,
-              "damage": 516531,
-              "dps": 10778
+              "damage": 483251,
+              "dps": 10401
             },
             {
               "id": 1511,
-              "damage": 913874,
-              "dps": 19069
+              "damage": 873807,
+              "dps": 18807
             }
           ],
           "opener": {
+            "1503": {
+              "shortfalls": 2,
+              "requiredEr": 2.072
+            },
             "1510": {
               "shortfalls": 2,
-              "requiredEr": 1.376
+              "requiredEr": 1.304
             },
             "1511": {
               "shortfalls": 2,
-              "requiredEr": 1.495
+              "requiredEr": 1.41
             }
           }
         }
@@ -39704,97 +39719,6 @@
         },
         {
           "members": [
-            1307,
-            1410,
-            1511
-          ],
-          "score": 0.957,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Lucy's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1410": {
-              "minViable": 1.437,
-              "recommended": 1.437
-            },
-            "1511": {
-              "minViable": 1.53,
-              "recommended": 1.53
-            }
-          },
-          "teamDamage": 2007866,
-          "teamTime": 32.48,
-          "teamDps": 61815,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1909586,
-              "time": 31.55,
-              "dps": 60525
-            },
-            {
-              "pass": 2,
-              "damage": 2052886,
-              "time": 32.95,
-              "dps": 62309
-            },
-            {
-              "pass": 3,
-              "damage": 2061127,
-              "time": 32.95,
-              "dps": 62559
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 86508,
-              "dps": 2663
-            },
-            {
-              "id": 1410,
-              "damage": 629942,
-              "dps": 19394
-            },
-            {
-              "id": 1511,
-              "damage": 1316852,
-              "dps": 40541
-            }
-          ],
-          "opener": {
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.438
-            },
-            "1511": {
-              "shortfalls": 2,
-              "requiredEr": 1.531
-            }
-          }
-        },
-        {
-          "members": [
             1410,
             1606,
             1511
@@ -39976,6 +39900,103 @@
             "1511": {
               "shortfalls": 2,
               "requiredEr": 1.33
+            }
+          }
+        },
+        {
+          "members": [
+            1204,
+            1209,
+            1511
+          ],
+          "score": 0.941,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer",
+              "tb_rupture",
+              "tb_shifter",
+              "tb_strain"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Mortefi's Heavy Attack DMG Amplification boosts Lucy's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1204": {
+              "minViable": 1.377,
+              "recommended": 1.377
+            },
+            "1209": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1511": {
+              "minViable": 1.427,
+              "recommended": 1.427
+            }
+          },
+          "teamDamage": 1715120,
+          "teamTime": 28.21,
+          "teamDps": 60805,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1683633,
+              "time": 27.21,
+              "dps": 61887
+            },
+            {
+              "pass": 2,
+              "damage": 1730864,
+              "time": 28.71,
+              "dps": 60293
+            },
+            {
+              "pass": 3,
+              "damage": 1730864,
+              "time": 28.71,
+              "dps": 60293
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1204,
+              "damage": 322458,
+              "dps": 11432
+            },
+            {
+              "id": 1209,
+              "damage": 59070,
+              "dps": 2094
+            },
+            {
+              "id": 1511,
+              "damage": 1357166,
+              "dps": 48115
+            }
+          ],
+          "opener": {
+            "1204": {
+              "shortfalls": 2,
+              "requiredEr": 1.377
+            },
+            "1209": {
+              "shortfalls": 2,
+              "requiredEr": 2.025
+            },
+            "1511": {
+              "shortfalls": 2,
+              "requiredEr": 1.427
             }
           }
         }
@@ -41698,7 +41719,7 @@
             1511,
             1603
           ],
-          "score": 0.962,
+          "score": 0.943,
           "roles": [
             [
               "healer",
@@ -41731,34 +41752,34 @@
               "recommended": 1.342
             }
           },
-          "teamDamage": 2111933,
+          "teamDamage": 2070469,
           "teamTime": 40.72,
-          "teamDps": 51859,
+          "teamDps": 50841,
           "passes": [
             {
               "pass": 1,
-              "damage": 1984937,
+              "damage": 1963273,
               "time": 39.79,
-              "dps": 49881
+              "dps": 49337
             },
             {
               "pass": 2,
-              "damage": 2171803,
+              "damage": 2124068,
               "time": 41.19,
-              "dps": 52726
+              "dps": 51568
             },
             {
               "pass": 3,
-              "damage": 2179060,
+              "damage": 2124068,
               "time": 41.19,
-              "dps": 52903
+              "dps": 51568
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 82525,
-              "dps": 2026
+              "damage": 41061,
+              "dps": 1008
             },
             {
               "id": 1511,
@@ -42345,95 +42366,6 @@
         },
         {
           "members": [
-            1307,
-            1606,
-            1604
-          ],
-          "score": 0.852,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Roccia's Havoc DMG Amplification boosts Rover: Havoc",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1604": {
-              "minViable": 1.343,
-              "recommended": 1.343
-            },
-            "1606": {
-              "minViable": 1.313,
-              "recommended": 1.313
-            }
-          },
-          "teamDamage": 1118811,
-          "teamTime": 26.62,
-          "teamDps": 42035,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 999835,
-              "time": 25.69,
-              "dps": 38926
-            },
-            {
-              "pass": 2,
-              "damage": 1177703,
-              "time": 27.08,
-              "dps": 43487
-            },
-            {
-              "pass": 3,
-              "damage": 1178895,
-              "time": 27.08,
-              "dps": 43531
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 75839,
-              "dps": 2849
-            },
-            {
-              "id": 1606,
-              "damage": 359191,
-              "dps": 13495
-            },
-            {
-              "id": 1604,
-              "damage": 721167,
-              "dps": 27095
-            }
-          ],
-          "opener": {
-            "1604": {
-              "shortfalls": 2,
-              "requiredEr": 1.343
-            },
-            "1606": {
-              "shortfalls": 2,
-              "requiredEr": 1.314
-            }
-          }
-        },
-        {
-          "members": [
             1410,
             1607,
             1604
@@ -42710,6 +42642,95 @@
             "1607": {
               "shortfalls": 2,
               "requiredEr": 1.238
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1606,
+            1604
+          ],
+          "score": 0.83,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Roccia's Havoc DMG Amplification boosts Rover: Havoc",
+          "modes": {},
+          "erOverride": {
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1604": {
+              "minViable": 1.343,
+              "recommended": 1.343
+            },
+            "1606": {
+              "minViable": 1.313,
+              "recommended": 1.313
+            }
+          },
+          "teamDamage": 1089043,
+          "teamTime": 26.62,
+          "teamDps": 40917,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 987396,
+              "time": 25.69,
+              "dps": 38442
+            },
+            {
+              "pass": 2,
+              "damage": 1139866,
+              "time": 27.08,
+              "dps": 42090
+            },
+            {
+              "pass": 3,
+              "damage": 1139866,
+              "time": 27.08,
+              "dps": 42090
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 46071,
+              "dps": 1731
+            },
+            {
+              "id": 1606,
+              "damage": 359191,
+              "dps": 13495
+            },
+            {
+              "id": 1604,
+              "damage": 721167,
+              "dps": 27095
+            }
+          ],
+          "opener": {
+            "1604": {
+              "shortfalls": 2,
+              "requiredEr": 1.343
+            },
+            "1606": {
+              "shortfalls": 2,
+              "requiredEr": 1.314
             }
           }
         },
@@ -43363,95 +43384,6 @@
         },
         {
           "members": [
-            1307,
-            1606,
-            1603
-          ],
-          "score": 0.865,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Roccia's Havoc DMG Amplification boosts Camellya",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1603": {
-              "minViable": 1.249,
-              "recommended": 1.249
-            },
-            "1606": {
-              "minViable": 1.267,
-              "recommended": 1.267
-            }
-          },
-          "teamDamage": 1455153,
-          "teamTime": 32.37,
-          "teamDps": 44955,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1357016,
-              "time": 31.44,
-              "dps": 43165
-            },
-            {
-              "pass": 2,
-              "damage": 1504299,
-              "time": 32.83,
-              "dps": 45815
-            },
-            {
-              "pass": 3,
-              "damage": 1504144,
-              "time": 32.83,
-              "dps": 45810
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 82110,
-              "dps": 2537
-            },
-            {
-              "id": 1606,
-              "damage": 359191,
-              "dps": 11097
-            },
-            {
-              "id": 1603,
-              "damage": 1051030,
-              "dps": 32470
-            }
-          ],
-          "opener": {
-            "1603": {
-              "shortfalls": 2,
-              "requiredEr": 1.25
-            },
-            "1606": {
-              "shortfalls": 2,
-              "requiredEr": 1.267
-            }
-          }
-        },
-        {
-          "members": [
             1606,
             1607,
             1604
@@ -43631,6 +43563,95 @@
             "1607": {
               "shortfalls": 2,
               "requiredEr": 1.141
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1606,
+            1603
+          ],
+          "score": 0.843,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Roccia's Havoc DMG Amplification boosts Camellya",
+          "modes": {},
+          "erOverride": {
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1603": {
+              "minViable": 1.249,
+              "recommended": 1.249
+            },
+            "1606": {
+              "minViable": 1.267,
+              "recommended": 1.267
+            }
+          },
+          "teamDamage": 1419114,
+          "teamTime": 32.37,
+          "teamDps": 43842,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1338203,
+              "time": 31.44,
+              "dps": 42567
+            },
+            {
+              "pass": 2,
+              "damage": 1459569,
+              "time": 32.83,
+              "dps": 44452
+            },
+            {
+              "pass": 3,
+              "damage": 1459569,
+              "time": 32.83,
+              "dps": 44452
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 46071,
+              "dps": 1423
+            },
+            {
+              "id": 1606,
+              "damage": 359191,
+              "dps": 11097
+            },
+            {
+              "id": 1603,
+              "damage": 1051030,
+              "dps": 32470
+            }
+          ],
+          "opener": {
+            "1603": {
+              "shortfalls": 2,
+              "requiredEr": 1.25
+            },
+            "1606": {
+              "shortfalls": 2,
+              "requiredEr": 1.267
             }
           }
         }
@@ -44665,7 +44686,7 @@
             1511,
             1608
           ],
-          "score": 0.942,
+          "score": 0.922,
           "roles": [
             [
               "healer",
@@ -44700,34 +44721,34 @@
               "provisional": true
             }
           },
-          "teamDamage": 1740365,
+          "teamDamage": 1702927,
           "teamTime": 39.1,
-          "teamDps": 44511,
+          "teamDps": 43553,
           "passes": [
             {
               "pass": 1,
-              "damage": 1559475,
+              "damage": 1540662,
               "time": 38.17,
-              "dps": 40857
+              "dps": 40365
             },
             {
               "pass": 2,
-              "damage": 1827441,
+              "damage": 1784059,
               "time": 39.57,
-              "dps": 46188
+              "dps": 45092
             },
             {
               "pass": 3,
-              "damage": 1834179,
+              "damage": 1784059,
               "time": 39.57,
-              "dps": 46358
+              "dps": 45092
             }
           ],
           "perMember": [
             {
               "id": 1307,
-              "damage": 79484,
-              "dps": 2033
+              "damage": 42045,
+              "dps": 1075
             },
             {
               "id": 1511,
@@ -45491,96 +45512,6 @@
         },
         {
           "members": [
-            1307,
-            1410,
-            1610
-          ],
-          "score": 0.938,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Iuno's Heavy Attack DMG Amplification boosts Yangyang: Xuanling's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1307": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1410": {
-              "minViable": 1.3,
-              "recommended": 1.3
-            },
-            "1610": {
-              "minViable": 1.249,
-              "recommended": 1.249
-            }
-          },
-          "teamDamage": 1464301,
-          "teamTime": 31.92,
-          "teamDps": 45870,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1361619,
-              "time": 30.99,
-              "dps": 43935
-            },
-            {
-              "pass": 2,
-              "damage": 1512947,
-              "time": 32.39,
-              "dps": 46712
-            },
-            {
-              "pass": 3,
-              "damage": 1518337,
-              "time": 32.39,
-              "dps": 46879
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1307,
-              "damage": 82237,
-              "dps": 2576
-            },
-            {
-              "id": 1410,
-              "damage": 636508,
-              "dps": 19939
-            },
-            {
-              "id": 1610,
-              "damage": 766914,
-              "dps": 24024
-            }
-          ],
-          "opener": {
-            "1410": {
-              "shortfalls": 2,
-              "requiredEr": 1.3
-            },
-            "1610": {
-              "shortfalls": 2,
-              "requiredEr": 1.25
-            }
-          }
-        },
-        {
-          "members": [
             1606,
             1607,
             1610
@@ -45762,6 +45693,96 @@
             "1610": {
               "shortfalls": 2,
               "requiredEr": 1.278
+            }
+          }
+        },
+        {
+          "members": [
+            1307,
+            1410,
+            1610
+          ],
+          "score": 0.914,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Iuno's Heavy Attack DMG Amplification boosts Yangyang: Xuanling's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1307": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1410": {
+              "minViable": 1.3,
+              "recommended": 1.3
+            },
+            "1610": {
+              "minViable": 1.249,
+              "recommended": 1.249
+            }
+          },
+          "teamDamage": 1427312,
+          "teamTime": 31.92,
+          "teamDps": 44711,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1342805,
+              "time": 30.99,
+              "dps": 43327
+            },
+            {
+              "pass": 2,
+              "damage": 1469565,
+              "time": 32.39,
+              "dps": 45373
+            },
+            {
+              "pass": 3,
+              "damage": 1469565,
+              "time": 32.39,
+              "dps": 45373
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1307,
+              "damage": 45248,
+              "dps": 1417
+            },
+            {
+              "id": 1410,
+              "damage": 636508,
+              "dps": 19939
+            },
+            {
+              "id": 1610,
+              "damage": 766914,
+              "dps": 24024
+            }
+          ],
+          "opener": {
+            "1410": {
+              "shortfalls": 2,
+              "requiredEr": 1.3
+            },
+            "1610": {
+              "shortfalls": 2,
+              "requiredEr": 1.25
             }
           }
         },
@@ -45989,7 +46010,7 @@
             1410,
             1404
           ],
-          "score": 0.968
+          "score": 0.974
         },
         {
           "anchor": 1409,
@@ -46096,15 +46117,6 @@
           "anchor": 1104,
           "members": [
             1105,
-            1307,
-            1104
-          ],
-          "score": 0.851
-        },
-        {
-          "anchor": 1104,
-          "members": [
-            1105,
             1110,
             1104
           ],
@@ -46118,6 +46130,15 @@
             1104
           ],
           "score": 0.837
+        },
+        {
+          "anchor": 1104,
+          "members": [
+            1105,
+            1307,
+            1104
+          ],
+          "score": 0.817
         },
         {
           "anchor": 1104,
@@ -46376,6 +46397,15 @@
           "score": 0.651
         },
         {
+          "anchor": 1504,
+          "members": [
+            1607,
+            1107,
+            1504
+          ],
+          "score": 0.837
+        },
+        {
           "anchor": 1601,
           "members": [
             1410,
@@ -46465,7 +46495,7 @@
             1307,
             1108
           ],
-          "score": 0.983
+          "score": 0.96
         },
         {
           "anchor": 1105,
@@ -46555,7 +46585,7 @@
             1307,
             1108
           ],
-          "score": 0.924
+          "score": 0.904
         },
         {
           "anchor": 1109,
@@ -46615,15 +46645,6 @@
           "anchor": 1110,
           "members": [
             1110,
-            1307,
-            1108
-          ],
-          "score": 0.877
-        },
-        {
-          "anchor": 1110,
-          "members": [
-            1110,
             1508,
             1108
           ],
@@ -46648,6 +46669,15 @@
           "score": 0.861
         },
         {
+          "anchor": 1110,
+          "members": [
+            1110,
+            1307,
+            1108
+          ],
+          "score": 0.852
+        },
+        {
           "anchor": 1209,
           "members": [
             1209,
@@ -46669,15 +46699,6 @@
           "anchor": 1302,
           "members": [
             1302,
-            1307,
-            1108
-          ],
-          "score": 0.89
-        },
-        {
-          "anchor": 1302,
-          "members": [
-            1302,
             1410,
             1108
           ],
@@ -46688,6 +46709,15 @@
           "members": [
             1302,
             1508,
+            1108
+          ],
+          "score": 0.869
+        },
+        {
+          "anchor": 1302,
+          "members": [
+            1302,
+            1307,
             1108
           ],
           "score": 0.869
@@ -46749,11 +46779,11 @@
         {
           "anchor": 1402,
           "members": [
-            1307,
+            1206,
             1402,
             1108
           ],
-          "score": 0.922
+          "score": 0.921
         },
         {
           "anchor": 1405,
@@ -47090,7 +47120,7 @@
             1410,
             1404
           ],
-          "score": 0.957
+          "score": 0.963
         },
         {
           "anchor": 1409,
@@ -47299,7 +47329,7 @@
             1410,
             1404
           ],
-          "score": 0.968
+          "score": 0.974
         },
         {
           "anchor": 1405,
@@ -47354,6 +47384,15 @@
             1511
           ],
           "score": 0.95
+        },
+        {
+          "anchor": 1511,
+          "members": [
+            1204,
+            1209,
+            1511
+          ],
+          "score": 0.941
         },
         {
           "anchor": 1601,
@@ -47529,6 +47568,15 @@
             1107
           ],
           "score": 0.867
+        },
+        {
+          "anchor": 1108,
+          "members": [
+            1206,
+            1509,
+            1108
+          ],
+          "score": 0.907
         },
         {
           "anchor": 1202,
@@ -47720,6 +47768,15 @@
           "score": 0.897
         },
         {
+          "anchor": 1402,
+          "members": [
+            1206,
+            1402,
+            1108
+          ],
+          "score": 0.921
+        },
+        {
           "anchor": 1403,
           "members": [
             1206,
@@ -47735,7 +47792,7 @@
             1410,
             1404
           ],
-          "score": 0.924
+          "score": 0.93
         },
         {
           "anchor": 1409,
@@ -48217,6 +48274,15 @@
           "score": 0.958
         },
         {
+          "anchor": 1511,
+          "members": [
+            1204,
+            1209,
+            1511
+          ],
+          "score": 0.941
+        },
+        {
           "anchor": 1602,
           "members": [
             1602,
@@ -48356,15 +48422,6 @@
         {
           "anchor": 1205,
           "members": [
-            1307,
-            1205,
-            1210
-          ],
-          "score": 0.952
-        },
-        {
-          "anchor": 1205,
-          "members": [
             1410,
             1205,
             1210
@@ -48379,6 +48436,15 @@
             1210
           ],
           "score": 0.949
+        },
+        {
+          "anchor": 1205,
+          "members": [
+            1307,
+            1205,
+            1210
+          ],
+          "score": 0.929
         },
         {
           "anchor": 1205,
@@ -48492,15 +48558,6 @@
           "anchor": 1207,
           "members": [
             1207,
-            1307,
-            1210
-          ],
-          "score": 0.944
-        },
-        {
-          "anchor": 1207,
-          "members": [
-            1207,
             1508,
             1210
           ],
@@ -48514,6 +48571,15 @@
             1210
           ],
           "score": 0.937
+        },
+        {
+          "anchor": 1207,
+          "members": [
+            1207,
+            1307,
+            1210
+          ],
+          "score": 0.921
         },
         {
           "anchor": 1207,
@@ -48590,15 +48656,6 @@
         {
           "anchor": 1211,
           "members": [
-            1307,
-            1211,
-            1210
-          ],
-          "score": 0.872
-        },
-        {
-          "anchor": 1211,
-          "members": [
             1503,
             1211,
             1210
@@ -48613,6 +48670,15 @@
             1210
           ],
           "score": 0.858
+        },
+        {
+          "anchor": 1211,
+          "members": [
+            1307,
+            1211,
+            1210
+          ],
+          "score": 0.852
         },
         {
           "anchor": 1211,
@@ -48887,15 +48953,6 @@
           "score": 0.878
         },
         {
-          "anchor": 1210,
-          "members": [
-            1307,
-            1211,
-            1210
-          ],
-          "score": 0.872
-        },
-        {
           "anchor": 1304,
           "members": [
             1206,
@@ -49115,7 +49172,7 @@
             1307,
             1306
           ],
-          "score": 0.88
+          "score": 0.864
         },
         {
           "anchor": 1209,
@@ -49165,20 +49222,20 @@
         {
           "anchor": 1308,
           "members": [
-            1307,
-            1308,
-            1306
-          ],
-          "score": 0.902
-        },
-        {
-          "anchor": 1308,
-          "members": [
             1206,
             1308,
             1306
           ],
           "score": 0.897
+        },
+        {
+          "anchor": 1308,
+          "members": [
+            1307,
+            1308,
+            1306
+          ],
+          "score": 0.885
         },
         {
           "anchor": 1407,
@@ -49201,20 +49258,20 @@
         {
           "anchor": 1410,
           "members": [
-            1307,
-            1410,
-            1306
-          ],
-          "score": 0.991
-        },
-        {
-          "anchor": 1410,
-          "members": [
             1403,
             1410,
             1306
           ],
           "score": 0.99
+        },
+        {
+          "anchor": 1410,
+          "members": [
+            1307,
+            1410,
+            1306
+          ],
+          "score": 0.972
         },
         {
           "anchor": 1410,
@@ -49270,7 +49327,7 @@
             1307,
             1603
           ],
-          "score": 0.921
+          "score": 0.892
         },
         {
           "anchor": 1104,
@@ -49279,7 +49336,7 @@
             1307,
             1104
           ],
-          "score": 0.851
+          "score": 0.817
         },
         {
           "anchor": 1105,
@@ -49288,16 +49345,7 @@
             1307,
             1108
           ],
-          "score": 0.983
-        },
-        {
-          "anchor": 1108,
-          "members": [
-            1307,
-            1509,
-            1108
-          ],
-          "score": 0.913
+          "score": 0.96
         },
         {
           "anchor": 1109,
@@ -49306,7 +49354,7 @@
             1307,
             1108
           ],
-          "score": 0.924
+          "score": 0.904
         },
         {
           "anchor": 1110,
@@ -49315,7 +49363,7 @@
             1307,
             1108
           ],
-          "score": 0.877
+          "score": 0.852
         },
         {
           "anchor": 1203,
@@ -49324,7 +49372,7 @@
             1203,
             1511
           ],
-          "score": 0.931
+          "score": 0.907
         },
         {
           "anchor": 1204,
@@ -49333,7 +49381,7 @@
             1307,
             1511
           ],
-          "score": 0.93
+          "score": 0.916
         },
         {
           "anchor": 1204,
@@ -49342,7 +49390,7 @@
             1307,
             1306
           ],
-          "score": 0.88
+          "score": 0.864
         },
         {
           "anchor": 1205,
@@ -49351,7 +49399,7 @@
             1205,
             1210
           ],
-          "score": 0.952
+          "score": 0.929
         },
         {
           "anchor": 1207,
@@ -49360,25 +49408,7 @@
             1307,
             1210
           ],
-          "score": 0.944
-        },
-        {
-          "anchor": 1208,
-          "members": [
-            1307,
-            1410,
-            1208
-          ],
-          "score": 0.949
-        },
-        {
-          "anchor": 1210,
-          "members": [
-            1307,
-            1211,
-            1210
-          ],
-          "score": 0.872
+          "score": 0.921
         },
         {
           "anchor": 1211,
@@ -49387,7 +49417,7 @@
             1211,
             1210
           ],
-          "score": 0.872
+          "score": 0.852
         },
         {
           "anchor": 1301,
@@ -49396,7 +49426,7 @@
             1509,
             1301
           ],
-          "score": 0.965
+          "score": 0.946
         },
         {
           "anchor": 1302,
@@ -49405,7 +49435,7 @@
             1307,
             1108
           ],
-          "score": 0.89
+          "score": 0.869
         },
         {
           "anchor": 1305,
@@ -49414,7 +49444,7 @@
             1509,
             1305
           ],
-          "score": 0.943
+          "score": 0.926
         },
         {
           "anchor": 1306,
@@ -49423,7 +49453,7 @@
             1410,
             1306
           ],
-          "score": 0.991
+          "score": 0.972
         },
         {
           "anchor": 1308,
@@ -49432,16 +49462,7 @@
             1308,
             1306
           ],
-          "score": 0.902
-        },
-        {
-          "anchor": 1402,
-          "members": [
-            1307,
-            1402,
-            1108
-          ],
-          "score": 0.922
+          "score": 0.885
         },
         {
           "anchor": 1403,
@@ -49450,7 +49471,7 @@
             1403,
             1404
           ],
-          "score": 0.795
+          "score": 0.774
         },
         {
           "anchor": 1404,
@@ -49459,7 +49480,7 @@
             1410,
             1404
           ],
-          "score": 1
+          "score": 0.984
         },
         {
           "anchor": 1409,
@@ -49468,7 +49489,7 @@
             1404,
             1409
           ],
-          "score": 0.799
+          "score": 0.773
         },
         {
           "anchor": 1410,
@@ -49477,7 +49498,7 @@
             1410,
             1306
           ],
-          "score": 0.991
+          "score": 0.972
         },
         {
           "anchor": 1411,
@@ -49486,7 +49507,7 @@
             1411,
             1412
           ],
-          "score": 0.915
+          "score": 0.892
         },
         {
           "anchor": 1412,
@@ -49495,16 +49516,7 @@
             1411,
             1412
           ],
-          "score": 0.915
-        },
-        {
-          "anchor": 1504,
-          "members": [
-            1307,
-            1504,
-            1511
-          ],
-          "score": 0.846
+          "score": 0.892
         },
         {
           "anchor": 1506,
@@ -49513,7 +49525,7 @@
             1506,
             1507
           ],
-          "score": 0.904
+          "score": 0.875
         },
         {
           "anchor": 1507,
@@ -49522,25 +49534,7 @@
             1507,
             1511
           ],
-          "score": 0.936
-        },
-        {
-          "anchor": 1510,
-          "members": [
-            1307,
-            1510,
-            1511
-          ],
-          "score": 0.911
-        },
-        {
-          "anchor": 1511,
-          "members": [
-            1307,
-            1410,
-            1511
-          ],
-          "score": 0.957
+          "score": 0.916
         },
         {
           "anchor": 1603,
@@ -49549,7 +49543,7 @@
             1511,
             1603
           ],
-          "score": 0.962
+          "score": 0.943
         },
         {
           "anchor": 1604,
@@ -49558,7 +49552,7 @@
             1606,
             1604
           ],
-          "score": 0.852
+          "score": 0.83
         },
         {
           "anchor": 1606,
@@ -49567,7 +49561,7 @@
             1606,
             1603
           ],
-          "score": 0.865
+          "score": 0.843
         },
         {
           "anchor": 1608,
@@ -49576,7 +49570,7 @@
             1511,
             1608
           ],
-          "score": 0.942
+          "score": 0.922
         },
         {
           "anchor": 1610,
@@ -49585,7 +49579,7 @@
             1410,
             1610
           ],
-          "score": 0.938
+          "score": 0.914
         }
       ],
       "1308": [
@@ -49632,7 +49626,7 @@
             1410,
             1404
           ],
-          "score": 0.984
+          "score": 0.99
         },
         {
           "anchor": 1410,
@@ -49682,6 +49676,15 @@
       ],
       "1403": [
         {
+          "anchor": 1208,
+          "members": [
+            1403,
+            1410,
+            1208
+          ],
+          "score": 0.929
+        },
+        {
           "anchor": 1306,
           "members": [
             1403,
@@ -49697,7 +49700,7 @@
             1410,
             1404
           ],
-          "score": 0.994
+          "score": 1
         },
         {
           "anchor": 1410,
@@ -49798,7 +49801,7 @@
             1403,
             1404
           ],
-          "score": 0.795
+          "score": 0.774
         },
         {
           "anchor": 1403,
@@ -49888,7 +49891,7 @@
             1404,
             1409
           ],
-          "score": 0.799
+          "score": 0.773
         },
         {
           "anchor": 1409,
@@ -49962,7 +49965,7 @@
             1410,
             1404
           ],
-          "score": 0.923
+          "score": 0.929
         },
         {
           "anchor": 1407,
@@ -50331,20 +50334,29 @@
         {
           "anchor": 1208,
           "members": [
-            1307,
-            1410,
-            1208
-          ],
-          "score": 0.949
-        },
-        {
-          "anchor": 1208,
-          "members": [
             1410,
             1211,
             1208
           ],
           "score": 0.936
+        },
+        {
+          "anchor": 1208,
+          "members": [
+            1403,
+            1410,
+            1208
+          ],
+          "score": 0.929
+        },
+        {
+          "anchor": 1210,
+          "members": [
+            1410,
+            1509,
+            1210
+          ],
+          "score": 0.863
         },
         {
           "anchor": 1211,
@@ -50430,20 +50442,20 @@
         {
           "anchor": 1306,
           "members": [
-            1307,
-            1410,
-            1306
-          ],
-          "score": 0.991
-        },
-        {
-          "anchor": 1306,
-          "members": [
             1403,
             1410,
             1306
           ],
           "score": 0.99
+        },
+        {
+          "anchor": 1306,
+          "members": [
+            1307,
+            1410,
+            1306
+          ],
+          "score": 0.972
         },
         {
           "anchor": 1306,
@@ -50547,7 +50559,7 @@
         {
           "anchor": 1404,
           "members": [
-            1307,
+            1403,
             1410,
             1404
           ],
@@ -50556,16 +50568,16 @@
         {
           "anchor": 1404,
           "members": [
-            1403,
+            1308,
             1410,
             1404
           ],
-          "score": 0.994
+          "score": 0.99
         },
         {
           "anchor": 1404,
           "members": [
-            1308,
+            1307,
             1410,
             1404
           ],
@@ -50578,7 +50590,7 @@
             1410,
             1404
           ],
-          "score": 0.968
+          "score": 0.974
         },
         {
           "anchor": 1404,
@@ -50587,7 +50599,7 @@
             1410,
             1404
           ],
-          "score": 0.968
+          "score": 0.974
         },
         {
           "anchor": 1404,
@@ -50596,7 +50608,7 @@
             1410,
             1404
           ],
-          "score": 0.957
+          "score": 0.963
         },
         {
           "anchor": 1404,
@@ -50605,7 +50617,7 @@
             1410,
             1404
           ],
-          "score": 0.924
+          "score": 0.93
         },
         {
           "anchor": 1404,
@@ -50614,7 +50626,7 @@
             1410,
             1404
           ],
-          "score": 0.923
+          "score": 0.929
         },
         {
           "anchor": 1405,
@@ -50795,15 +50807,6 @@
             1511
           ],
           "score": 0.963
-        },
-        {
-          "anchor": 1511,
-          "members": [
-            1307,
-            1410,
-            1511
-          ],
-          "score": 0.957
         },
         {
           "anchor": 1511,
@@ -51006,16 +51009,16 @@
         {
           "anchor": 1610,
           "members": [
-            1307,
+            1110,
             1410,
             1610
           ],
-          "score": 0.938
+          "score": 0.914
         },
         {
           "anchor": 1610,
           "members": [
-            1110,
+            1307,
             1410,
             1610
           ],
@@ -51066,7 +51069,7 @@
             1411,
             1412
           ],
-          "score": 0.915
+          "score": 0.892
         },
         {
           "anchor": 1412,
@@ -51149,7 +51152,7 @@
             1411,
             1412
           ],
-          "score": 0.915
+          "score": 0.892
         },
         {
           "anchor": 1411,
@@ -51370,6 +51373,15 @@
           "score": 0.913
         },
         {
+          "anchor": 1510,
+          "members": [
+            1503,
+            1510,
+            1511
+          ],
+          "score": 0.904
+        },
+        {
           "anchor": 1603,
           "members": [
             1503,
@@ -51446,20 +51458,20 @@
         {
           "anchor": 1506,
           "members": [
-            1307,
-            1506,
-            1507
-          ],
-          "score": 0.904
-        },
-        {
-          "anchor": 1506,
-          "members": [
             1607,
             1506,
             1507
           ],
           "score": 0.894
+        },
+        {
+          "anchor": 1506,
+          "members": [
+            1307,
+            1506,
+            1507
+          ],
+          "score": 0.875
         },
         {
           "anchor": 1506,
@@ -51756,20 +51768,20 @@
         {
           "anchor": 1108,
           "members": [
-            1307,
-            1509,
-            1108
-          ],
-          "score": 0.913
-        },
-        {
-          "anchor": 1108,
-          "members": [
             1110,
             1509,
             1108
           ],
           "score": 0.912
+        },
+        {
+          "anchor": 1108,
+          "members": [
+            1206,
+            1509,
+            1108
+          ],
+          "score": 0.907
         },
         {
           "anchor": 1110,
@@ -51889,6 +51901,15 @@
           "score": 0.87
         },
         {
+          "anchor": 1210,
+          "members": [
+            1410,
+            1509,
+            1210
+          ],
+          "score": 0.863
+        },
+        {
           "anchor": 1301,
           "members": [
             1209,
@@ -51913,7 +51934,7 @@
             1509,
             1301
           ],
-          "score": 0.965
+          "score": 0.946
         },
         {
           "anchor": 1301,
@@ -51985,7 +52006,7 @@
             1509,
             1305
           ],
-          "score": 0.943
+          "score": 0.926
         },
         {
           "anchor": 1305,
@@ -52214,7 +52235,7 @@
             1203,
             1511
           ],
-          "score": 0.931
+          "score": 0.907
         },
         {
           "anchor": 1203,
@@ -52259,7 +52280,7 @@
             1307,
             1511
           ],
-          "score": 0.93
+          "score": 0.916
         },
         {
           "anchor": 1204,
@@ -52417,15 +52438,6 @@
         {
           "anchor": 1504,
           "members": [
-            1307,
-            1504,
-            1511
-          ],
-          "score": 0.846
-        },
-        {
-          "anchor": 1504,
-          "members": [
             1508,
             1504,
             1511
@@ -52462,15 +52474,6 @@
         {
           "anchor": 1507,
           "members": [
-            1307,
-            1507,
-            1511
-          ],
-          "score": 0.936
-        },
-        {
-          "anchor": 1507,
-          "members": [
             1110,
             1507,
             1511
@@ -52494,6 +52497,15 @@
             1511
           ],
           "score": 0.922
+        },
+        {
+          "anchor": 1507,
+          "members": [
+            1307,
+            1507,
+            1511
+          ],
+          "score": 0.916
         },
         {
           "anchor": 1507,
@@ -52552,11 +52564,11 @@
         {
           "anchor": 1510,
           "members": [
-            1307,
+            1503,
             1510,
             1511
           ],
-          "score": 0.911
+          "score": 0.904
         },
         {
           "anchor": 1603,
@@ -52583,7 +52595,7 @@
             1511,
             1603
           ],
-          "score": 0.962
+          "score": 0.943
         },
         {
           "anchor": 1603,
@@ -52655,7 +52667,7 @@
             1511,
             1608
           ],
-          "score": 0.942
+          "score": 0.922
         },
         {
           "anchor": 1608,
@@ -52711,7 +52723,7 @@
             1307,
             1603
           ],
-          "score": 0.921
+          "score": 0.892
         },
         {
           "anchor": 1102,
@@ -52797,20 +52809,20 @@
         {
           "anchor": 1606,
           "members": [
-            1307,
-            1606,
-            1603
-          ],
-          "score": 0.865
-        },
-        {
-          "anchor": 1606,
-          "members": [
             1606,
             1607,
             1603
           ],
           "score": 0.85
+        },
+        {
+          "anchor": 1606,
+          "members": [
+            1307,
+            1606,
+            1603
+          ],
+          "score": 0.843
         },
         {
           "anchor": 1607,
@@ -52981,20 +52993,20 @@
         {
           "anchor": 1604,
           "members": [
-            1307,
-            1606,
-            1604
-          ],
-          "score": 0.852
-        },
-        {
-          "anchor": 1604,
-          "members": [
             1206,
             1606,
             1604
           ],
           "score": 0.834
+        },
+        {
+          "anchor": 1604,
+          "members": [
+            1307,
+            1606,
+            1604
+          ],
+          "score": 0.83
         },
         {
           "anchor": 1604,
@@ -53249,6 +53261,15 @@
             1511
           ],
           "score": 0.933
+        },
+        {
+          "anchor": 1504,
+          "members": [
+            1607,
+            1107,
+            1504
+          ],
+          "score": 0.837
         },
         {
           "anchor": 1506,
@@ -83470,62 +83491,62 @@
     },
     "1404": {
       "team": [
-        1307,
+        1403,
         1410,
         1404
       ],
       "baseline": {
-        "teamDamage": 1595478,
-        "ownDamage": 915183
+        "teamDamage": 1410772,
+        "ownDamage": 835126
       },
       "nodes": [
         {
           "chain": 1,
-          "teamDamage": 1595478,
-          "ownDamage": 915183,
+          "teamDamage": 1410772,
+          "ownDamage": 835126,
           "teamGain": 0,
           "ownGain": 0
         },
         {
           "chain": 2,
-          "teamDamage": 1595478,
-          "ownDamage": 915183,
+          "teamDamage": 1410772,
+          "ownDamage": 835126,
           "teamGain": 0,
           "ownGain": 0
         },
         {
           "chain": 3,
-          "teamDamage": 1731090,
-          "ownDamage": 1050795,
-          "teamGain": 0.085,
-          "ownGain": 0.1482
+          "teamDamage": 1543106,
+          "ownDamage": 967460,
+          "teamGain": 0.0938,
+          "ownGain": 0.1585
         },
         {
           "chain": 4,
-          "teamDamage": 1814126,
-          "ownDamage": 1133173,
-          "teamGain": 0.137,
-          "ownGain": 0.2382
+          "teamDamage": 1621551,
+          "ownDamage": 1045905,
+          "teamGain": 0.1494,
+          "ownGain": 0.2524
         },
         {
           "chain": 5,
-          "teamDamage": 1829302,
-          "ownDamage": 1148349,
-          "teamGain": 0.1466,
-          "ownGain": 0.2548
+          "teamDamage": 1637239,
+          "ownDamage": 1061593,
+          "teamGain": 0.1605,
+          "ownGain": 0.2712
         },
         {
           "chain": 6,
-          "teamDamage": 1829302,
-          "ownDamage": 1148349,
-          "teamGain": 0.1466,
-          "ownGain": 0.2548
+          "teamDamage": 1637239,
+          "ownDamage": 1061593,
+          "teamGain": 0.1605,
+          "ownGain": 0.2712
         }
       ],
-      "fullChain": 0.2548,
+      "fullChain": 0.2712,
       "bestNode": {
         "chain": 3,
-        "step": 0.1482
+        "step": 0.1585
       }
     },
     "1405": {
