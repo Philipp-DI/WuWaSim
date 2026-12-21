@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.8",
-  "generatedAt": "2026-12-21T08:48:46.229Z",
-  "engineHash": "33c7aba09123271a3f58ac89d4398c5dbf881d5b5398ec9f6eeb6746c9bee0d7",
+  "generatedAt": "2026-12-21T08:58:30.821Z",
+  "engineHash": "8dafac3969ef2eccd181471de31315d2bc9fbce8583f626c90408b227238f461",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
