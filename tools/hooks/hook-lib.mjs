@@ -85,6 +85,10 @@ export function parsePorcelain(output) {
  * and wording whose every number is equal or LOWER is the same warning, not a
  * new one: an improvement must never block. A higher number is new.
  */
+// Size rules stay ESLint warnings but never block a stop: growing a function's
+// complexity or length is a formality, not a regression (maintainer, 2026-12-22).
+const NON_BLOCKING_RULES = new Set(['complexity', 'max-lines-per-function']);
+
 export function addedWarnings(before, after) {
     const numbersOf = (message) => (message.match(/\d+/g) ?? []).map(Number);
     const templateOf = (warning) => `${warning.ruleId}\0${warning.message.replace(/\d+/g, '#')}`;
@@ -96,6 +100,7 @@ export function addedWarnings(before, after) {
         return true;
     };
     return after.filter(warning => {
+        if (NON_BLOCKING_RULES.has(warning.ruleId)) return false;
         const numbers = numbersOf(warning.message);
         return !claim(warning, candidate => candidate.message === warning.message)
             && !claim(warning, candidate => numbers.every((value, i) => value <= candidate.numbers[i]));
@@ -201,6 +206,7 @@ function committedText(projectDir, relPath) {
  * Lint warnings each changed script adds over its committed version (a new
  * file starts from zero), as report lines, or null. The warning count may only
  * go down: this is the ratchet the S3/S4 cleanup describes, made mechanical.
+ * Size rules (complexity, function length) are exempt: see NON_BLOCKING_RULES.
  */
 export function addedLintWarnings(projectDir, entries) {
     if (entries.length === 0 || !hasEslint(projectDir)) return null;
