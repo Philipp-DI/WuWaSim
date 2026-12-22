@@ -43,28 +43,28 @@ export const SEGMENT_REASON = Object.freeze({
 /** The team-context fields each segment kind passes to `simulateRotation`. */
 export const TEAM_INPUTS_READ = Object.freeze({
     [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
-    [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
+    [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'teamHits'],
     [SEGMENT_KIND.OFF_FIELD]: ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.OUTRO]: ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
 });
 
 /** The carry fields each kind reads in, and writes back when it produced a result. */
 export const CARRY_READ = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states'],
-    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states'],
+    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states', 'incomeLedgers'],
+    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'],
     [SEGMENT_KIND.OFF_FIELD]: ['fires'],
     [SEGMENT_KIND.OUTRO]: [],
 });
 export const CARRY_WRITTEN = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states'],
-    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states'],
+    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states', 'incomeLedgers'],
+    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'],
     [SEGMENT_KIND.OFF_FIELD]: [],
     [SEGMENT_KIND.OUTRO]: [],
 });
 
 /** An empty carry for a member who has not played a segment yet. */
 export function emptyCarry() {
-    return { fires: null, resources: null, resourceTicks: null, states: null };
+    return { fires: null, resources: null, resourceTicks: null, states: null, incomeLedgers: null };
 }
 
 /**
@@ -82,9 +82,24 @@ function shiftFires(fires, delta) {
     };
 }
 
+/**
+ * Each gauge's team-wide income ledger (rotation-resources.js `incomeTracker`)
+ * moved between clocks: its firing times and Outro window end shift, its echo
+ * record does not.
+ */
+export function shiftIncomeLedgers(ledgers, delta) {
+    if (!ledgers) return null;
+    return new Map([...ledgers].map(([name, ledger]) => [name, {
+        lastFiring: Object.fromEntries(Object.entries(ledger.lastFiring).map(([key, time]) => [key, time + delta])),
+        fastUntil: ledger.fastUntil == null ? null : ledger.fastUntil + delta,
+        echoNames: ledger.echoNames,
+    }]));
+}
+
 const SIM_PARAM_OF_INPUT = {
     target: 'target', amplifyContext: 'amplifyContext', enemyStatuses: 'enemyStatuses',
     teamBuffs: 'teamBuffs', externalBuffWindows: 'externalBuffWindows', tuneStrainAmplify: 'tuneStrainAmplify',
+    teamHits: 'teamHits',
 };
 
 /** Carry (team clock) → `simulateRotation` params (segment clock). */
@@ -95,6 +110,7 @@ function carryInParams(kind, carry, startTime) {
         if (field === 'resources') params.carryInResources = carry.resources;
         if (field === 'resourceTicks') params.carryInResourceTicks = carry.resourceTicks;
         if (field === 'states') params.carryInStates = carry.states;
+        if (field === 'incomeLedgers') params.carryInIncomeLedgers = shiftIncomeLedgers(carry.incomeLedgers, -startTime);
     }
     return params;
 }
@@ -107,6 +123,7 @@ function carryOut(kind, carry, result, startTime) {
         if (field === 'resources') next.resources = result.resourceEndLevels;
         if (field === 'resourceTicks') next.resourceTicks = result.resourceEndTickPhases;
         if (field === 'states') next.states = result.stateEndActive;
+        if (field === 'incomeLedgers') next.incomeLedgers = shiftIncomeLedgers(result.resourceEndLedgers, startTime);
     }
     return next;
 }
@@ -141,8 +158,9 @@ function rotationFor(kind, build, dataset, carry) {
  *        off-field segments its `rotation` is the one to cast
  * @param {object} teamContext — read-only: { dataset, timingMode, startTime,
  *        target, amplifyContext, enemyStatuses, teamBuffs, externalBuffWindows,
- *        tuneStrainAmplify }; `startTime` is the segment's start on the team clock
- * @param {object} carry — this member's { fires, resources, resourceTicks }, team clock
+ *        tuneStrainAmplify, teamHits }; `startTime` is the segment's start on the team clock;
+ *        `teamHits` are teammates' hits over this segment, segment clock (#19)
+ * @param {object} carry — this member's { fires, resources, resourceTicks, incomeLedgers }, team clock
  * @returns {{ result: object|null, carry: object, reason?: string }}
  *          `result` is the `simulateRotation` result; null with a `reason`
  *          when the segment produced nothing, and `carry` is then unchanged.

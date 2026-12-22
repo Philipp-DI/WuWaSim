@@ -17,7 +17,10 @@
  * fills on a timer cannot be modelled here~~ they now are, on the gameTime axis,
  * because that is the axis the rest of the engine already runs its timers on.
  * Income earned on a HIT (a DamageTrigger row in db_PassiveSkill) is modelled
- * only where a curated entry states it as `onDamage` (Jinhsi's Incandescence).
+ * only where a curated entry states it as `onDamage` (Jinhsi's Incandescence),
+ * and income on ANY member's Echo Skill cast as `onEchoCast` (Galbrena, Sigrika).
+ * Both are TEAM-wide: the walk sees this member's own hits and casts, and
+ * team-gauge-income.js credits the teammates' through `creditGaugeIncome` (#19).
  *
  * Definitions come from resourceDefsForResonator (rotation-rules.js): curated
  * RESOURCE_DEFS entries, plus one extracted gauge per SpecialEnergy channel no
@@ -25,9 +28,10 @@
  *   { name, channel?, cap, start?, chainOverrides?, gains: { skillKey: amount },
  *     spend?: { skillKey: amount }, spendAll?: [skillKey],
  *     tick?: { period, refillTo?, amount?, byState? },
- *     onDamage?: { element, amount, cooldown } }   — see damageIncomeOf
- *   clearedOnSwap?: true — the kit empties it on a swap, so it does NOT carry
- *     between segments (the stated exception to the carry rule).
+ *     onDamage?: [{ amount, cooldown, coordinated? }], fastAfterOutro?: { cooldown, duration },
+ *     onEchoCast?: { amount, resetOn } }   — see incomeTracker
+ *   clearedOnSwap?: true — the kit empties it when the member swaps OUT
+ *     (team-gauge-income.js), the stated exception to the carry rule.
  *
  * A gauge does NOT necessarily begin a fight empty. Denia's inherent restores
  * Dark Cores to 2 on entering combat, so `start` is the level the fight opens
@@ -47,6 +51,9 @@
  */
 
 import { stateActive } from './rotation-state.js';
+
+// sim.js's ECHO_STEP_KEY, restated: sim.js imports this module.
+const ECHO_STEP_KEY = '__echo__';
 
 /**
  * Per-step ENTERING level for each curated resource.
@@ -199,22 +206,14 @@ function walkResource(rotation, def, startLevels = null, context = null) {
     const steps = Array.isArray(rotation) ? rotation : [];
     const cap = def.cap ?? Infinity;
     const name = def.name.toLowerCase();
-    // A gauge the KIT clears on a swap does not carry between segments. The
-    // general rule is the opposite — "A gauge belongs to the CHARACTER, not to a
-    // segment" — and this is the stated exception to it, not a weakening: a
-    // segment boundary IS a swap, and Galbrena's Forte says "All [Afterflame] is
-    // removed upon exiting [Demon Hypostasis]", which she is in by the end of her
-    // rotation. Measured without this: she banks 8 per pass and never spends, so a
-    // 3-pass team sim held 24 and her own damage rose 34.67% where one pass is
-    // 6.74% — a 5x overstatement of the effect being modelled.
-    const carried = def.clearedOnSwap ? 0 : startLevels?.get(name) ?? def.start ?? 0;
+    const carried = startLevels?.get(name) ?? def.start ?? 0;
     let level = Math.min(cap, Math.max(0, carried));
     const levels = [];
     const consumed = [];
 
     const clock = gaugeClock(def, cap, name, context);
     const stepEnds = context?.stepTimes?.gameEnd ?? context?.stepTimes?.end ?? null;
-    const damageIncome = damageIncomeOf(def, cap, context?.tickPhases?.get(name));
+    const income = incomeTracker(def, cap, context?.incomeLedgers?.get(name));
 
     for (let i = 0; i < steps.length; i++) {
         // A tick that fell before this step's start belongs to the step already
@@ -235,41 +234,74 @@ function walkResource(rotation, def, startLevels = null, context = null) {
         consumed.push(spent);
         const gain = def.gains?.[steps[i]] ?? 0;
         if (gain) level = Math.min(cap, level + gain);
-        level = damageIncome.fireOnHits(level, context?.damageHits?.[i]);
+        if (steps[i] === ECHO_STEP_KEY) level = income.onEcho(level, context?.ownEchoName);
+        for (const hit of context?.damageHits?.[i] ?? []) level = income.onHit(level, hit);
     }
 
     // Ticks between the last step's start and the segment's end still belong to
     // this segment: they move the level the NEXT segment carries in.
     const ranFor = steps.length && Array.isArray(stepEnds) ? (stepEnds[steps.length - 1] ?? 0) : 0;
     level = clock.fireThrough(level, clock.phaseIn + ranFor, Math.max(0, steps.length - 1));
-    const endTickPhase = def.onDamage ? damageIncome.sinceLastFiring(ranFor) : clock.phaseIn + ranFor;
-    return { levels, consumed, endLevel: level, endTickPhase };
+    return { levels, consumed, endLevel: level, endTickPhase: clock.phaseIn + ranFor, endLedger: income.ledger() };
 }
 
 /**
- * Income on a damage HIT, rate-limited: `onDamage: { element, amount, cooldown }`
- * pays `amount` on a hit of `element` once `cooldown` seconds of gameTime have
- * passed since it last paid (a db_PassiveSkill DamageTrigger row: Jinhsi's
- * Incandescence). `context.damageHits[i]` lists step i's hits as
- * `{ at, element }` (segment gameTime); a hit pays after the step's own spend.
- * Its carried phase is the seconds since it last paid, on this member's own
- * gameTime, so off-field time does not cool it down (understates, the safe way).
+ * Team-wide income for one gauge, and the LEDGER it carries between segments:
+ * when each income rule last paid, per element (`lastFiring`, keyed
+ * `rule:element`), the end of an Outro's faster window (`fastUntil`), and the
+ * echo names already paid since the record last reset (`echoNames`).
+ *
+ * `onDamage` rules pay `amount` on a hit once `cooldown` seconds have passed
+ * since the same rule paid for the same element (Jinhsi's DamageTrigger rows
+ * are one per element); a `coordinated` rule pays only on a Coordinated Attack.
+ * Before `fastUntil` the cooldown is `fastAfterOutro.cooldown`. `onEchoCast`
+ * pays once per distinct echo name ("Echoes with the same name can only
+ * trigger this effect once").
  */
-function damageIncomeOf(def, cap, carriedSince) {
-    const income = def.onDamage;
-    let lastFiring = carriedSince == null ? -Infinity : -carriedSince;
+function incomeTracker(def, cap, carried) {
+    const lastFiring = { ...(carried?.lastFiring ?? {}) };
+    const fastUntil = carried?.fastUntil ?? null;
+    const echoNames = new Set(carried?.echoNames ?? []);
+    const cooldownAt = (rule, time) =>
+        (def.fastAfterOutro && fastUntil != null && time < fastUntil ? def.fastAfterOutro.cooldown : rule.cooldown);
     return {
-        fireOnHits(level, hits) {
-            if (!income) return level;
-            for (const hit of hits ?? []) {
-                if (hit.element !== income.element || hit.at - lastFiring < income.cooldown - 1e-9) continue;
-                level = Math.min(cap, level + income.amount);
-                lastFiring = hit.at;
-            }
+        onHit(level, hit) {
+            (def.onDamage ?? []).forEach((rule, index) => {
+                if (rule.coordinated && !hit.coordinated) return;
+                const key = `${index}:${hit.element}`;
+                // Distance either way: a teammate's off-field hit can be credited
+                // after a later hit of the receiver's own segment.
+                if (key in lastFiring && Math.abs(hit.at - lastFiring[key]) < cooldownAt(rule, hit.at) - 1e-9) return;
+                level = Math.min(cap, level + rule.amount);
+                lastFiring[key] = hit.at;
+            });
             return level;
         },
-        sinceLastFiring: (segmentEnd) => (lastFiring === -Infinity ? null : segmentEnd - lastFiring),
+        onEcho(level, echoName) {
+            if (!def.onEchoCast || !echoName || echoNames.has(echoName)) return level;
+            echoNames.add(echoName);
+            return Math.min(cap, level + def.onEchoCast.amount);
+        },
+        ledger: () => ({ lastFiring, fastUntil, echoNames: [...echoNames] }),
     };
+}
+
+/**
+ * Credit a gauge with income from events outside its owner's own walk — the
+ * teammates' hits and Echo Skill casts (team-gauge-income.js).
+ *
+ * @param {object} def — one resolved resource def
+ * @param {number} level — the level held now
+ * @param {object|null} ledger — the gauge's income ledger, on the events' clock
+ * @param {Array<{ at: number, element?: number, coordinated?: boolean, echoName?: string }>} events
+ * @returns {{ level: number, ledger: object }}
+ */
+export function creditGaugeIncome(def, level, ledger, events) {
+    const income = incomeTracker(def, def.cap ?? Infinity, ledger);
+    for (const event of events) {
+        level = event.echoName ? income.onEcho(level, event.echoName) : income.onHit(level, event);
+    }
+    return { level, ledger: income.ledger() };
 }
 
 /**
@@ -342,6 +374,18 @@ export function computeResourceTickPhases(rotation, resourceDefs, startLevels = 
         phases.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).endTickPhase);
     }
     return phases;
+}
+
+/**
+ * Each gauge's income ledger when this rotation ends (`incomeTracker`), on the
+ * segment clock; team-segment.js moves it to the team clock and back.
+ */
+export function computeResourceEndLedgers(rotation, resourceDefs, startLevels = null, context = null) {
+    const ledgers = new Map();
+    for (const def of resourceDefs ?? []) {
+        ledgers.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).endLedger);
+    }
+    return ledgers;
 }
 
 /**

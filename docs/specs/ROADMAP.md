@@ -462,7 +462,7 @@ Why this order:
 - **Depends on:** [Step 18: Gauge definitions for all resonators](#step-18-gauge-definitions-for-all-resonators).
 - **Closes:** this step's own issue, [Jinhsi's Incandescence gauge is not modelled](https://github.com/Philipp-DI/WuWaSim/issues/95).
 - **Proof:** number change. Size unmeasured. Measured 2026-12-21: only Jinhsi's 8 teams move, all up, +1.39 % to +2.42 % team DPS (her own damage +5.2 % in her top team), from her own Spectro hits within her segment.
-- **Status:** done 2026-12-21 ([history](../history/2026-12-21-step-20-incandescence.md)). Teammates' income rows wait for [Step 21](#step-21-team-wide-gauge-income).
+- **Status:** done 2026-12-21 ([history](../history/2026-12-21-step-20-incandescence.md)). ~~Teammates' income rows wait for [Step 21](#step-21-team-wide-gauge-income).~~ Wired in Step 21 (2026-12-22).
 - **Decided in:** [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84).
 
 ### Step 21: Team-wide gauge income
@@ -472,7 +472,8 @@ Why this order:
 - **Goal:** team-wide gauge income flows through the cross-segment carry.
 - **Depends on:** [Step 6: Segment seam](#step-6-segment-seam), [Step 18: Gauge definitions for all resonators](#step-18-gauge-definitions-for-all-resonators).
 - **Closes:** this step's own issue, [Team-wide gauge income: "any Resonator in the team casts" (Galbrena Afterflame, Sigrika Soliskin Vitality)](https://github.com/Philipp-DI/WuWaSim/issues/19).
-- **Proof:** number change. Size unmeasured.
+- **Proof:** number change. Size unmeasured. Measured 2026-12-22: only Jinhsi's and Galbrena's teams move, all up: Jinhsi's 6 surviving teams +12.3 % to +20.1 % team DPS (her own damage +36.6 % to +45.2 %; Incandescence now reaches its cap of 50 from team cycle 2), Galbrena's 7 +1.0 % to +2.5 % (her own +5.5 %). Sigrika's teams do not move: the gauge fills, but every effect that reads it is still dark (#20).
+- **Status:** done 2026-12-22 ([history](../history/2026-12-22-step-21-team-gauge-income.md)).
 - **Decided in:** [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84).
 
 ## 5. Stand-alone fixes
