@@ -20,6 +20,14 @@ Titled "Status damage: solo builds its OWN enemy, teams SHARE one" before this c
 
 Why it changed (`docs/history/2026-12-04-step-8-one-enemy-timeline.md`): the rule that team-sim must read `totals.skillDamage` held only because a comment said so. Segments now price no status damage inside a team, and solo and team call the same pricing function.
 
+### 2026-12-22 — every instance meets the enemy as it lands (#71)
+
+The sentence replaced in the row's Detail, verbatim:
+
+Two quirks are kept on purpose (#106): a team stack hit is priced at the stack count held when it was appended, against its segment's target (`stackPricing`); ticks and afflictions read the plain target.
+
+Why it changed (`docs/history/2026-12-22-ns-def-consistency.md`): within one team run the same status was priced against two enemies. The maintainer settled that every instance takes the regular Resistances (DEF shred and the owner's DEF ignore) read when it lands, owned by the first applicator (2026-12-22).
+
 ## A status-specific AMPLIFY is a window on the ENEMY, and it pays every member
 
 ### 2026-12-06 — the producer is built (#22)

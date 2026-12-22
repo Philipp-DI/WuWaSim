@@ -144,7 +144,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('not present before first application', !tl.presentDuring('glacio_chafe', 0, 4));
     assert('present in a window inside the stack lifetime', tl.presentDuring('glacio_chafe', 10, 15));
     assert('presentStatusesAt collects active statuses', tl.presentStatusesAt(10).has('glacio_chafe'));
-    assert('lastApplicatorAt tracks the applicator', tl.lastApplicatorAt('glacio_chafe', 10)?.applicatorId === 1109);
+    assert('instanceOwnerAt tracks the applicator', tl.instanceOwnerAt('glacio_chafe', 10)?.applicatorId === 1109);
 }
 
 // ── no applications → empty timeline ─────────────────────────────────────────
@@ -1344,6 +1344,73 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const atS1 = hiyukiStatus(1), atS2 = hiyukiStatus(2);
     assert(`Hiyuki's Glacio Chafe is amplified by Lucilla S2 in a team (S1 ${atS1.toFixed(1)} → S2 ${atS2.toFixed(1)})`,
         atS1 > 0 && atS2 > atS1);
+}
+
+// ── #71: every status instance reads the enemy and its owner AS IT LANDS ────
+// Stack hits, ticks, bursts and afflictions all take the regular damage's
+// Resistances: the enemy's DEF shred and the owner's DEF ignore at the instant
+// the instance lands (maintainer, 2026-12-22). The owner is the FIRST
+// applicator since the status was last absent: one shared instance per enemy
+// (StackingType 2), its instigator written once at creation (hypothesis,
+// unverified: the server computes the damage).
+{
+    const shredded = { ...DEFAULT_TARGET, defShred: 0.06, defIgnore: 0.18 };
+    // From t=6 the enemy holds 6% shred, and only 1506 holds an 18% DEF ignore.
+    const targetAt = (applicatorId, time) => (time >= 6
+        ? { ...DEFAULT_TARGET, defShred: 0.06, defIgnore: applicatorId === 1506 ? 0.18 : 0 } : DEFAULT_TARGET);
+    const priceOf = (status, stacks, target, atkLv = 90) =>
+        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset: d });
+    const resolve71 = (applications, extra = {}) => resolveEnemyStatusDamage({ applications, capRaises: [],
+        roster: [], target: DEFAULT_TARGET, dataset: d, endTime: 9, ...extra }).instances;
+
+    // Spectro Frazzle: 1506 creates it, 1102 (level 80) adds to it.
+    const frazzleBy = (time, applicatorId, applicatorLevel = 90) =>
+        ({ status: 'spectro_frazzle', t: time, applicatorId, applicatorLevel });
+    const frazzle = [frazzleBy(0, 1506), frazzleBy(0.5, 1102, 80), frazzleBy(1, 1102, 80)];
+    const timeline = buildEnemyStatusTimeline(frazzle);
+    assert('the instance belongs to its FIRST applicator', timeline.instanceOwnerAt('spectro_frazzle', 2)?.applicatorId === 1506);
+    assert('...and, once it lapsed, a new instance belongs to whoever recreates it',
+        buildEnemyStatusTimeline([...frazzle, frazzleBy(12, 1102, 80)]).instanceOwnerAt('spectro_frazzle', 13)?.applicatorId === 1102);
+    const ticks = resolve71(frazzle, { targetAt });
+    assert('every tick is credited to the first applicator', ticks.length === 3 && ticks.every(tick => tick.applicatorId === 1506));
+    assert('a tick before the shred reads the clean enemy',
+        Math.abs(ticks[0].damage - priceOf('spectro_frazzle', ticks[0].stacks, DEFAULT_TARGET)) < 1e-6);
+    assert("a tick after it reads the shred AND the owner's DEF ignore at that instant",
+        Math.abs(ticks[1].damage - priceOf('spectro_frazzle', ticks[1].stacks, shredded)) < 1e-6);
+
+    // Glacio Chafe stack hits: priced live, by the instance owner, even when
+    // the application carries its segment's stackPricing.
+    const chafeBy = (time, applicatorId, applicatorLevel) =>
+        ({ status: 'glacio_chafe', t: time, applicatorId, applicatorLevel, stackPricing: { target: DEFAULT_TARGET, capRaiseCount: 0 } });
+    const hits = resolve71([chafeBy(1, 1506, 90), chafeBy(7, 1102, 80)], { targetAt });
+    assert('a stack hit is credited to the instance owner', hits.every(hit => hit.applicatorId === 1506));
+    assert("...and priced at the owner's level, the enemy's shred and the owner's ignore as it lands",
+        Math.abs(hits[1].damage - priceOf('glacio_chafe', 2, shredded)) < 1e-6);
+
+    // Fusion Burst clears at max, so each detonation belongs to the member
+    // who started that cycle, not to whoever landed the last stack.
+    const burstBy = (index) => ({ status: 'fusion_burst', t: index * 0.4,
+        applicatorId: Math.floor(index / 10) % 2 === 0 ? 1210 : 1203, applicatorLevel: 90 });
+    const fusionApps = Array.from({ length: 20 }, (_, i) => burstBy(i));
+    fusionApps[9] = { ...fusionApps[9], applicatorId: 1203 };
+    const bursts = resolve71(fusionApps, { targetAt }).filter(instance => instance.kind === 'burst');
+    assert('each Fusion Burst detonation belongs to the first applicator of its cycle',
+        JSON.stringify(bursts.map(burst => burst.applicatorId)) === JSON.stringify([1210, 1203]));
+    assert('...and reads the enemy as it detonates (second burst after the shred, 1203 holds no ignore)',
+        Math.abs(bursts[1].damage - priceOf('fusion_burst', 10, { ...DEFAULT_TARGET, defShred: 0.06 })) < 1e-6);
+
+    // Kit afflictions: the caster's ignore and the enemy's shred at the cast.
+    const trail = Array.from({ length: 41 }, (_, i) => ({ status: 'fusion_burst', t: i * 0.5, applicatorId: 1210, applicatorLevel: 90 }));
+    const aemeath = { resonatorId: 1210, chain: 6, level: 90, resonanceMode: 'fusion_burst' };
+    const duet = [{ skillKey: 'basic_aemeath_1', endTime: 19 }, { skillKey: 'forte_heavy_seraphic_duet_encore', endTime: 20 }];
+    const afflictionOf = (args) => resolveEnemyStatusDamage({ applications: trail, capRaises: [],
+        roster: [{ build: aemeath, steps: duet }], target: DEFAULT_TARGET, dataset: d, endTime: 21, ...args })
+        .instances.find(instance => instance.kind === 'affliction');
+    const plainDuet = afflictionOf({});
+    const shreddedDuet = afflictionOf({ targetAt: (applicatorId, time) => (applicatorId === 1210 && time === 20 ? shredded : DEFAULT_TARGET) });
+    const defMult = (target) => priceOf('glacio_chafe', 1, target);
+    assert('an affliction reads the enemy and its caster at the cast',
+        Math.abs(shreddedDuet.damage / plainDuet.damage - defMult(shredded) / defMult(DEFAULT_TARGET)) < 1e-9);
 }
 
 console.log(`\nenemy-status: ${passed} passed, ${failed} failed`);

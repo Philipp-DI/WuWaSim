@@ -328,11 +328,18 @@ export function simulateTeamRotation({
     // Segments priced none (`sharedEnemy`); every application and cap raise
     // they produced is on the timeline now, so ticks know how long a status
     // survived and bursts know the cap in force. Each instance is credited to
-    // whoever applied it; an affliction to the member whose cast consumed it.
+    // the member who created the status instance; an affliction to the member
+    // whose cast consumed it. Each meets the enemy as it lands: Havoc Bane's
+    // shred then, and its owner's DEF ignore then (#71).
+    const finalEnemy = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises);
     const enemy = resolveEnemyStatusDamage({
         applications: sim.statusApplications, capRaises: sim.statusCapRaises, amplifies: sim.statusAmplifies,
         roster: sim.occupied.map(slot => ({ build: slot.build, steps: memberSteps.get(slot.build.resonatorId) ?? [] })),
         target, dataset, endTime: sim.cursor,
+        targetAt: (applicatorId, time) => {
+            const memberIndex = sim.occupied.findIndex(slot => slot.build.resonatorId === applicatorId);
+            return memberIndex < 0 ? target : memberTargetAt(sim, memberIndex, time, finalEnemy);
+        },
     });
     for (const instance of enemy.instances) {
         const index = sim.occupied.findIndex(slot => slot.build.resonatorId === instance.applicatorId);
@@ -957,7 +964,7 @@ function runRotationSegment(sim, turn) {
     sim.statusCapRaises.push(...capRaiseWindowsFromSteps(
         offsetSteps, build.resonatorId, build.chain ?? 0));
 
-    appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget, simResult.stateWindows);
+    appendToEnemyTimeline(sim, offsetSteps, memberIndex, simResult.stateWindows);
 
     const segment = {
         slotIndex:     turn.slot.slotIndex,
@@ -1075,11 +1082,11 @@ function memberTargetAt(sim, memberIndex, time,
  * later members see them persist. Nothing is priced here: team-sim prices the
  * whole timeline once, when the run ends (`resolveEnemyStatusDamage`).
  *
- * A stack hit (Glacio Chafe) keeps how it has always been priced in a team: at
- * the stack count the timeline holds as it is appended, against this
- * segment's target (`stackPricing`, kept on purpose by #106).
+ * A stack hit (Glacio Chafe) keeps the stack count the timeline holds as it is
+ * appended (`stackPricing`, kept on purpose by #106); the enemy it meets is
+ * read when it lands, at pricing (#71).
  */
-function appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget, stateWindows) {
+function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
     const build = sim.occupied[memberIndex].build;
     const own = applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
         build.level ?? 90, statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset,
@@ -1106,7 +1113,7 @@ function appendToEnemyTimeline(sim, offsetSteps, memberIndex, memberTarget, stat
 
     const capRaiseCount = sim.statusCapRaises.length;
     for (const application of own) {
-        sim.statusApplications.push({ ...application, stackPricing: { target: memberTarget, capRaiseCount } });
+        sim.statusApplications.push({ ...application, stackPricing: { capRaiseCount } });
     }
 }
 
@@ -1209,7 +1216,7 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
             // a damaging instance from its owner, so it builds Fusion Burst the
             // same way her on-field casts do — which is most of why the lane
             // matters (more stacks → more detonations), not the tick damage.
-            if (offFieldSteps.length) appendToEnemyTimeline(sim, offFieldSteps, offMemberIndex, memberTarget);
+            if (offFieldSteps.length) appendToEnemyTimeline(sim, offFieldSteps, offMemberIndex);
         }
     }
 }
@@ -1277,7 +1284,7 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
             offField: true, fieldSummon: field.name,
         }));
         steps.push(...fieldSteps);
-        appendToEnemyTimeline(sim, fieldSteps, memberIndex, target);
+        appendToEnemyTimeline(sim, fieldSteps, memberIndex);
     }
     sim.memberAcc[memberIndex].offFieldDmg += damage;
     sim.memberAcc[memberIndex].damage      += damage;

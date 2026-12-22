@@ -11,7 +11,7 @@
  *   - statusStacksAt(status, t)        — exact stack count at a time
  *   - presentDuring(status, a, b)      — was the status up anywhere in a window
  *   - presentStatusesAt(t)             — the set present at a time (for gating)
- *   - lastApplicatorAt(status, t)      — whose level drives NS-damage (L4)
+ *   - instanceOwnerAt(status, t)       — whose stats price NS-damage (L4)
  *
  * Stack counts are real (per-cast accrual, the maintainer's L1 choice) so
  * stack-scaling effects (Snow-Rust tiers, NS DoT) read them later without a
@@ -1007,7 +1007,7 @@ export function markEventsFor(timeline, steps, entry, consumeKeys = null) {
  * @param {Array<{skillKey, endTime}>} steps — that member's team-time steps
  * @param {object} build
  * @param {object} dataset     — carries afflictionDamage.multipliers
- * @param {(status:string, multiplier:number, atkLv:number) => number} damageOf
+ * @param {(status:string, multiplier:number, atkLv:number, time:number) => number} damageOf
  * @returns {Array<{status, t, stacks, multiplier, damage, applicatorId}>}
  */
 export function resolveAfflictionTriggers(timeline, steps, build, dataset, damageOf) {
@@ -1053,7 +1053,7 @@ export function resolveAfflictionTriggers(timeline, steps, build, dataset, damag
         const base = entry.baseAtMaxStacks ? (stackMvTable(entry.status, dataset)?.[cap] ?? null) : 1;
         if (base == null) continue;
         const multiplier = base * boost;
-        const damage = damageOf(entry.status, multiplier, build?.level ?? 90) * critMultiplier;
+        const damage = damageOf(entry.status, multiplier, build?.level ?? 90, time) * critMultiplier;
         if (damage > 0) {
             out.push({ status: entry.status, t: time, stacks, multiplier, damage, burstCap: cap,
                 applicatorId: build.resonatorId, empowered: inState, critMultiplier });
@@ -1121,7 +1121,7 @@ function burstAtCap(timeline, entry, factor, time, build, dataset, damageOf, cri
     const base = stackMvTable(entry.status, dataset)?.[cap];
     if (base == null || factor == null) return null;
     const multiplier = base * factor;
-    const damage = damageOf(entry.status, multiplier, build?.level ?? 90) * critMultiplier;
+    const damage = damageOf(entry.status, multiplier, build?.level ?? 90, time) * critMultiplier;
     if (!(damage > 0)) return null;
     return { status: entry.status, t: time, stacks: 1, multiplier, damage, burstCap: cap,
         applicatorId: build.resonatorId, empowered: false, critMultiplier };
@@ -1212,13 +1212,13 @@ const TUNE_AMP = 16.00;   // 1600%, MV-style fraction
  * because a tick needs to know how long the status survived and a burst needs
  * the cap in force — neither is known while the rotation is still being built.
  *
- * Attribution follows `lastApplicatorAt`: the member who most recently applied
- * the status owns the damage, which is the same rule the per-application path
- * uses for the inflicting level.
+ * Attribution follows `instanceOwnerAt`: the member who created the status
+ * instance (first applicator since it was last absent) owns the damage, and
+ * its level and DEF ignore price it — the same rule the stack hits use (#71).
  *
  * @param {object} timeline    — from buildEnemyStatusTimeline
  * @param {number} endTime     — team-rotation end, in the same clock as applications
- * @param {(status:string, stacks:number, atkLv:number, time:number) => number} damageOf
+ * @param {(status:string, stacks:number, atkLv:number, time:number, applicatorId:number) => number} damageOf
  * @returns {Array<{status, t, stacks, applicatorId, damage, kind}>}
  */
 /**
@@ -1283,6 +1283,11 @@ function burstThresholdFor(status, rules) {
  * @param {object} timeline
  * @param {string} status
  * @param {object|Array|null} rules — STATUS_BURST_RULES entries, or one entry
+ * A detonation belongs to the member who started its cycle: the burst clears
+ * the instance (db_buff bClearStackOnOverflow), so the next application
+ * creates a new one under its own applicator (see `instanceOwnerAt`). A kit's
+ * re-seed is that kit's own infliction, so its `reseedBy` starts the cycle.
+ *
  * @returns {Array<{t:number, stacks:number, held:number, reseed:number, applicatorId, applicatorLevel}>}
  */
 export function burstInstants(timeline, status, rules) {
@@ -1291,16 +1296,18 @@ export function burstInstants(timeline, status, rules) {
     if (!rule || !timeline) return [];
     const reseed = rule.reseed ?? 0;
     const out = [];
-    let held = 0;
+    let held = 0, owner = null;
     for (const application of timeline.applications) {
         if (application.status !== status) continue;
+        if (held === 0 || !owner) owner = application;
         held += 1;
         const cap = timeline.capAt(status, application.t);
         const limit = rule.threshold == null ? cap : Math.min(rule.threshold, cap);
         if (held < limit) continue;
         out.push({ t: application.t, stacks: rule.threshold == null ? held : cap, held, reseed,
-            applicatorId: application.applicatorId, applicatorLevel: application.applicatorLevel ?? 90 });
+            applicatorId: owner.applicatorId, applicatorLevel: owner.applicatorLevel ?? 90 });
         held = reseed;
+        owner = reseed > 0 ? (rule.reseedBy ?? null) : null;
     }
     return out;
 }
@@ -1317,8 +1324,8 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
 
         if (def.tickStackLoss) {
             for (const tick of timeline.ticksUntil(status, endTime)) {
-                const applicator = timeline.lastApplicatorAt(status, tick.t);
-                const damage = damageOf(status, tick.stacks, applicator?.applicatorLevel ?? 90, tick.t);
+                const applicator = timeline.instanceOwnerAt(status, tick.t);
+                const damage = damageOf(status, tick.stacks, applicator?.applicatorLevel ?? 90, tick.t, applicator?.applicatorId ?? null);
                 if (damage > 0) {
                     out.push({ status, t: tick.t, stacks: tick.stacks, overflow: tick.overflow,
                         applicatorId: applicator?.applicatorId ?? null, damage, kind: 'tick' });
@@ -1330,8 +1337,8 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
             for (let time = first + def.tickIntervalS; time <= endTime + 1e-9; time += def.tickIntervalS) {
                 const stacks = timeline.statusStacksAt(status, time);
                 if (stacks <= 0) continue;
-                const applicator = timeline.lastApplicatorAt(status, time);
-                const damage = damageOf(status, stacks, applicator?.applicatorLevel ?? 90, time);
+                const applicator = timeline.instanceOwnerAt(status, time);
+                const damage = damageOf(status, stacks, applicator?.applicatorLevel ?? 90, time, applicator?.applicatorId ?? null);
                 if (damage > 0) out.push({ status, t: time, stacks, applicatorId: applicator?.applicatorId ?? null, damage, kind: 'tick' });
             }
         }
@@ -1357,7 +1364,7 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
             const rule = (burstRules ?? []).find(entry => entry.status === status)
                 ?? { status, threshold: burstThresholdFor(status, burstRules) };
             for (const burst of burstInstants(timeline, status, rule)) {
-                const damage = damageOf(status, burst.stacks, burst.applicatorLevel, burst.t);
+                const damage = damageOf(status, burst.stacks, burst.applicatorLevel, burst.t, burst.applicatorId);
                 if (damage > 0) {
                     out.push({ status, t: burst.t, stacks: burst.stacks, held: burst.held,
                         applicatorId: burst.applicatorId, damage, kind: 'burst' });
@@ -1849,13 +1856,19 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
  *   3. Kit-triggered afflictions — a member's cast consuming a mark, at that
  *      kit's own multiplier (Aemeath's Seraphic Duet).
  *
- * An application carrying `stackPricing: { target, capRaiseCount }` prices its
- * stack hit the way team-sim always has: against the target of the segment
- * that applied it, and at the stack count the timeline held when it was
- * appended (the applications before it and the first `capRaiseCount` cap
- * raises). Without it, the stack hit reads the finished timeline and the plain
- * target, as the solo lane always has. Ticks and afflictions read the plain
- * target in both. Kept on purpose so this step changes no number (#106).
+ * Every instance takes the regular damage's Resistances (wiki Negative Status
+ * and Damage pages, client formula 1001; maintainer 2026-12-22, #71): the
+ * enemy's DEF shred and its owner's DEF ignore AS IT LANDS, from
+ * `targetAt(ownerId, time)`. The owner of a stack hit, tick or burst is the
+ * member who created the status instance (`instanceOwnerAt`); an affliction's
+ * is the caster. Reading them live and the first-applicator owner are
+ * hypotheses, unverified: the server computes this damage.
+ *
+ * An application carrying `stackPricing: { capRaiseCount }` prices its stack
+ * hit at the stack count the timeline held when it was appended (the
+ * applications before it and the first `capRaiseCount` cap raises), as
+ * team-sim always has (#106). Without it, the stack hit reads the finished
+ * timeline, as the solo lane always has.
  *
  * @param {object} args
  * @param {StatusApplication[]} args.applications — in the order they were recorded
@@ -1863,12 +1876,16 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
  * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output, any member's
  * @param {Array<{build: object, steps: Array}>} args.roster — each member's build and steps
  * @param {object} args.target
+ * @param {(applicatorId:number, time:number) => object} [args.targetAt] — the
+ *        target as one member's instance meets it at one instant; defaults to
+ *        `target` (solo: no shred, the build's ignore already on it)
  * @param {object} args.dataset
  * @param {number} args.endTime — where ticks stop
  * @returns {{ timeline: object, instances: Array<object> }} instances unsorted:
  *          stack hits in application order, then ticks and bursts, then afflictions
  */
-export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], roster, target, dataset, endTime }) {
+export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], roster, target, targetAt = () => target,
+    dataset, endTime }) {
     const keepStacksOnTick = tickStackKeepers(roster.map(({ build }) => build));
     const timeline = buildEnemyStatusTimeline(applications, capRaises, { keepStacksOnTick });
     const instances = [];
@@ -1880,24 +1897,28 @@ export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = 
             ? buildEnemyStatusTimeline(applications.slice(0, index + 1), capRaises.slice(0, pricing.capRaiseCount), { keepStacksOnTick })
             : timeline;
         const stacks = stacksFrom.statusStacksAt(application.status, application.t);
+        const owner = timeline.instanceOwnerAt(application.status, application.t) ?? application;
         const damage = computeNegativeStatusDamage({ status: application.status, stacks,
-            atkLv: application.applicatorLevel, target: pricing?.target ?? target, dataset,
+            atkLv: owner.applicatorLevel, target: targetAt(owner.applicatorId, application.t), dataset,
             amplify: statusAmplifyAt(amplifies, application.status, application.t) });
         if (damage > 0) {
             instances.push({ status: application.status, t: application.t, stacks, damage,
-                kind: 'stack', applicatorId: application.applicatorId });
+                kind: 'stack', applicatorId: owner.applicatorId });
         }
     });
 
+    // A kit's re-seed after a detonation is that kit's own infliction.
     const burstRules = roster.flatMap(({ build }) =>
-        statusBurstRules(build.resonatorId, build.resonanceMode ?? null) ?? []);
-    instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv, time) =>
-        computeNegativeStatusDamage({ status, stacks, atkLv, target, dataset,
+        (statusBurstRules(build.resonatorId, build.resonanceMode ?? null) ?? []).map(rule => ({ ...rule,
+            reseedBy: { applicatorId: build.resonatorId, applicatorLevel: build.level ?? 90 } })));
+    instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv, time, ownerId) =>
+        computeNegativeStatusDamage({ status, stacks, atkLv, target: targetAt(ownerId, time), dataset,
             amplify: statusAmplifyAt(amplifies, status, time) }), dataset, burstRules));
 
     for (const { build, steps } of roster) {
         instances.push(...resolveAfflictionTriggers(timeline, steps, build, dataset,
-            (status, multiplier, atkLv) => computeAfflictionDamage({ status, multiplier, atkLv, target, dataset }))
+            (status, multiplier, atkLv, time) => computeAfflictionDamage({ status, multiplier, atkLv,
+                target: targetAt(build.resonatorId, time), dataset }))
             .map(instance => ({ ...instance, kind: 'affliction' })));
     }
     return { timeline, instances };
@@ -2028,16 +2049,37 @@ export function buildEnemyStatusTimeline(applications = [], capRaises = [], { ke
         return out;
     }
 
-    function lastApplicatorAt(status, time) {
-        let app = null;
-        for (const application of byStatus.get(status) ?? []) {
-            if (application.t > time + 1e-9) break;
-            app = application;
+    // Who owns the status instance the enemy holds: the FIRST applicator since
+    // the status was last absent. All six statuses are one shared instance per
+    // enemy (db_buff StackingType 2) whose instigator is written once, when it
+    // is created; a later applicator only adds stacks (client BaseBuffComponent
+    // GetStackableBuff, ActiveBuff InstigatorId has no setter). Hypothesis,
+    // unverified: the server computes the damage (#71, maintainer 2026-12-22).
+    const creatorsByStatus = new Map();
+    function creatorsOf(status) {
+        if (!creatorsByStatus.has(status)) {
+            const creators = [];
+            let previous = null;
+            for (const application of byStatus.get(status) ?? []) {
+                const sameInstant = previous != null && application.t - previous.t <= 1e-9;
+                if (!sameInstant && statusStacksAt(status, application.t - 1e-6) === 0) creators.push(application);
+                previous = application;
+            }
+            creatorsByStatus.set(status, creators);
         }
-        return app;
+        return creatorsByStatus.get(status);
     }
 
-    return { statusStacksAt, ticksUntil, capAt, presentDuring, presentStatusesAt, lastApplicatorAt, statuses: [...byStatus.keys()], applications };
+    function instanceOwnerAt(status, time) {
+        let owner = null;
+        for (const creator of creatorsOf(status)) {
+            if (creator.t > time + 1e-9) break;
+            owner = creator;
+        }
+        return owner;
+    }
+
+    return { statusStacksAt, ticksUntil, capAt, presentDuring, presentStatusesAt, instanceOwnerAt, statuses: [...byStatus.keys()], applications };
 }
 
 /**

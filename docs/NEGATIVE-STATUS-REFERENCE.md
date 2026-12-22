@@ -271,6 +271,15 @@ Same formula as regular damage (`ResMult` in `formula.js`). Whether Elemental
 Reduction applies is **unknown** — treat as **not applying** (conservative)
 until confirmed. Document this assumption in the validation report.
 
+**Settled 2026-12-22 (#71, maintainer, from the wiki Negative Status and Damage
+pages plus the client's formula 1001):** every instance, whether stack hit, tick,
+burst or kit affliction, takes these Resistances, DEF included: the enemy's DEF
+shred (Havoc Bane −2 %/stack, wiki and kit text; the game data carries no
+attribute modifier for it) and the owner's DEF ignore. Both are read **as the
+instance lands** (hypothesis, unverified: the client mirror copies stats per
+instance, but the server computes the damage). Before #71 only team stack hits
+saw them, sampled at their segment's start.
+
 ### 2e. Bonuses — critical restriction
 
 **Generic Attribute DMG Amplify does NOT affect Negative Status DMG.** Only
@@ -454,9 +463,22 @@ the first stack is applied.
   buff's `Period`. How much each Rage stack adds to the tick is server-side and
   not in the client data, so Rage is counted but not priced.
 
-The **applicator** (last resonator to apply a stack) determines the Level
+~~The **applicator** (last resonator to apply a stack) determines the Level
 Multiplier for that damage tick. For the single-character sim, this is always the
-simulated resonator. For the team sim, track `lastApplicator[statusType]`.
+simulated resonator. For the team sim, track `lastApplicator[statusType]`.~~
+**Superseded 2026-12-22 (#71):** the **owner** is the FIRST applicator since the
+status was last absent, and its level and DEF ignore price every stack hit, tick
+and burst of that instance (`instanceOwnerAt` in `enemy-status.js`). Source: the
+client data model. All six status buffs (10011000–10061000) have `StackingType 2`,
+one shared instance per enemy whoever applies it (`BaseBuffComponent.js`
+`GetStackableBuff`), and the instance's `InstigatorId` is written once at creation
+with no setter (`ActiveBuff.js`); a later applicator only adds stacks. Glacio
+Chafe and Fusion Burst clear at max (`bClearStackOnOverflow 1`), so the next
+application starts a new owner. **Hypothesis, unverified (server-side):** the
+server computes the damage, and its code is not in the client. The wiki's
+contradicting observation, that status damage "appears to scale with the stats of
+the character who applied the last stack", is noted; the maintainer chose the
+client data model (2026-12-22). A kit affliction belongs to its caster.
 
 ---
 
