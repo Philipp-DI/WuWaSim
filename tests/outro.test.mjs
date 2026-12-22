@@ -53,7 +53,9 @@ const outroEntry = (id) => Object.entries(d.autoSkillMap[String(id)] ?? {})
     // outro, a row and no outroBuff. 18 at 3.7: Hsin's outro does BOTH — "dealing
     // Electro DMG equal to 100% of Hsin's ATK" (row 13110008000, 1.0 x ATK) plus
     // a mode-keyed amplify menu in outroBuffs — so the halves are not exclusive.
-    assert(`18 resonators have an outro damage row (got ${withRow.length})`, withRow.length === 18);
+    // 20 since #92: Encore's Thermal Field tick and Rebecca's turret shot are
+    // Outro rows (tools/preprocess/outro-summon-rows.mjs), cast by their fields.
+    assert(`20 resonators have an outro damage row (got ${withRow.length})`, withRow.length === 20);
 
     const [key, def] = outroEntry(byName('Carlotta').id);
     const row = d.damageTable['1107'].find(entry => entry.id === def.damageIds[0]);

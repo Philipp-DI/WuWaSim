@@ -865,6 +865,9 @@
     "1203001990",
     "1203001990",
     "1203311001"
+   ],
+   "outro_thermal_field": [
+    "1203602001"
    ]
   },
   "1204": {
@@ -2591,6 +2594,12 @@
    ],
    "forte_heavy_bang_bang_bang_guts": [
     "1308012001"
+   ],
+   "outro_preem_choom_turret": [
+    "13080009001"
+   ],
+   "outro_preem_choom_turret_overload": [
+    "13080009002"
    ]
   },
   "1309": {

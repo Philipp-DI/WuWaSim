@@ -2,8 +2,8 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-12-22T06:48:31.432Z",
-    "hitMapHash": "ed989d87715041399afa0a031c9fce7103cffa17b20c42f7763f6962d54dcd83",
+    "generatedAt": "2026-12-22T15:37:42.592Z",
+    "hitMapHash": "21c743e14ba68ffb667ab05498cc3efd94f72728b3cf1761fe02e755fadff0df",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), longest exact-prefix match against that resonator's row ids, then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
       "bulletChain": 1105,
@@ -19,9 +19,9 @@
     "sequenceLengthNote": "sequenceLength is the montage's full authored length, generally NOT the skill's effective duration -- WuWa follows every action with an idle-return tail (the TsAnimNotifyFightStand notify marks where it starts) when nothing cancels it, so the gap between skillEndAt/stepDuration and sequenceLength is that return-to-idle animation, not a measurement error. Kept for provenance; reachable as a duration only via stepDurationRule=\"sequenceLength\", which says so.",
     "abilityFieldsNote": "staminaCost (positive STA; the source is negative and x100) and interruptLevel are DT_SkillInfo ROW properties, and one animation is regularly reached from several rows. Both are null unless every such row agrees -- Camellya ships every Form B basic as a ground row (0 STA) and an air row (5 STA) pointing at the SAME montage, confirmed in-game as free on the ground. chainStage is the game's own 普攻N tag. switchBehavior holds WINDOWS, not flags: 切人结束技能 (\"switching ends the skill\") and 不能切人 (\"cannot switch out\") are timed AddTag states. isLoop is convention-based (asset _Loop / row 循环) because the montage carries no loop signal at all -- it flags that the measured times are per-ITERATION and must not be read as the whole action.",
     "coverage": {
-      "totalSkillMapKeys": 1176,
+      "totalSkillMapKeys": 1179,
       "resolved": 1144,
-      "resolvedPct": 97.3
+      "resolvedPct": 97
     },
     "resonatorsInDatasetNotInExtraction": []
   },

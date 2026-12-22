@@ -607,6 +607,7 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
         incomeLedgers: carryInIncomeLedgers,
         ownEchoName: equippedEchoName(build, dataset),
         damageHits: withTeamHits(damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes), teamHits, stepTimes),
+        energyHits: energyHitsOf(rotation, skillMap, stepTimes),
     };
     return {
         rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
@@ -673,6 +674,26 @@ function equippedEchoName(build, dataset) {
     const slot0 = build?.echoes?.[0];
     const echoDef = slot0 ? dataset?.echoes?.find(echo => echo.id === slot0.id) : null;
     return echoDef?.activeSkill?.rateByLevel?.length ? echoDef.name : null;
+}
+
+/**
+ * Each step's damage instances that move a gauge, as `{ at, energy }` on segment
+ * gameTime (`hitEnergy`, one per hit-map instance). An instance lands on its
+ * own hit time when the key's `hitTimes` count its instances one for one.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): otherwise every
+ * instance lands at the step's first damage, clipped to the step's gameTime end.
+ * Cost: 0.00% on every reference rotation (no effect reads a gauge these hits move; measured 2026-12-22).
+ */
+function energyHitsOf(rotation, skillMap, stepTimes) {
+    return rotation.map((key, i) => {
+        const hitEnergy = skillMap[key]?.hitEnergy;
+        if (!hitEnergy) return [];
+        const start = stepTimes.gameStart[i];
+        const latest = Math.max(start, stepTimes.gameEnd[i]);
+        const hitTimes = skillMap[key].hitTimes;
+        const offsetOf = (k) => (hitTimes?.length === hitEnergy.length ? hitTimes[k].at : skillMap[key].firstDamageAt ?? 0);
+        return hitEnergy.flatMap((energy, k) => (energy ? [{ at: Math.min(start + offsetOf(k), latest), energy }] : []));
+    });
 }
 
 /** Gauge points step i consumed from a gauge whose spend scales its damage rows (`perPointMults`). */

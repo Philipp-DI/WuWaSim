@@ -23,6 +23,8 @@ import {
 } from '../src/core/team-segment.js';
 import { representativeMemberBuild } from '../tools/optimize/team-rank.js';
 import { DEFAULT_TARGET } from '../src/core/target.js';
+import { applyPatch } from '../src/data/loader.js';
+import { simulateTeamRotation } from '../src/core/team-sim.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -145,6 +147,43 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         assert(`${kind}: no status damage priced`, result.statusDamage === null && result.totals.statusDamage === null);
         assert(`${kind}: damage is skill damage`, result.totals.damage === result.totals.skillDamage);
     }
+}
+
+// ── 5. An Outro that spawns a field (#92) ────────────────────────────────────
+// Encore's Thermal Field and Rebecca's turret are fields their Outro swap
+// spawns (data/patch.json fieldSummons, so the dataset is patched the way the
+// app loads it). The Outro segment itself casts nothing; the field's hits land
+// on their own clock: Encore 4 ticks from the swap, Rebecca's turret switched
+// to its 21-shot overload when Lucy's Intro follows her Outro.
+{
+    const patched = applyPatch(dataset, JSON.parse(readFileSync(resolve(__dirname, '../data/patch.json'), 'utf8')));
+    const patchedBuild = id => representativeMemberBuild(patched.resonators.find(resonator => resonator.id === id), patched);
+    for (const id of [1203, 1308]) {
+        const outro = runSegment(SEGMENT_KIND.OUTRO, { build: patchedBuild(id) }, context({ dataset: patched }), emptyCarry());
+        assert(`${id}: the Outro segment is paid by its field`,
+            outro.result === null && outro.reason === SEGMENT_REASON.OUTRO_PAID_OFF_FIELD);
+    }
+    const runTeam = slots => simulateTeamRotation({
+        team: { slots }, resolveBuild: patchedBuild, dataset: patched,
+        target: DEFAULT_TARGET, passCount: 3, timingMode: 'toa',
+    });
+    const fieldSteps = (result, name) => result.segments
+        .filter(segment => segment.kind === 'offField').flatMap(segment => segment.steps)
+        .filter(step => step.fieldSummon === name);
+
+    const encoreTeam = runTeam([1209, 1203, 1511]);
+    const swaps = encoreTeam.segments.filter(segment => segment.kind === 'outro' && segment.resonatorId === 1203)
+        .map(segment => segment.startTime);
+    const ticks = fieldSteps(encoreTeam, 'Thermal Field');
+    assert(`Encore: every Thermal Field tick lands 0, 1.5, 3 or 4.5s after one of her Outros (${ticks.length} ticks, ${swaps.length} Outros)`,
+        ticks.length >= 4 && ticks.length <= 4 * swaps.length && ticks.every(step => swaps.some(swap =>
+            [0, 1.5, 3, 4.5].some(offset => Math.abs(step.startTime - swap - offset) < 1e-6))));
+    assert('Encore: the ticks deal damage', ticks.every(step => step.stepDamage > 0));
+
+    const shots = fieldSteps(runTeam([1110, 1308, 1511]), 'Preem Choom turret');
+    assert(`Rebecca > Lucy: the turret fires only its overload shots, 21 per Outro (${shots.length})`,
+        shots.length >= 21 && shots.length % 21 === 0
+        && shots.every(step => step.skillKey === 'outro_preem_choom_turret_overload' && step.stepDamage > 0));
 }
 
 console.log(`team-segment: ${passed} passed, ${failed} failed`);

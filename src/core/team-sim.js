@@ -76,7 +76,7 @@ import { resolveTotalStats } from './stats.js';
 import { resolveTeamSlots } from './team.js';
 import { runSegment, SEGMENT_KIND, emptyCarry } from './team-segment.js';
 import { creditTeamGaugeIncome, offFieldActionEvents, outroCastGauges, swapOutGauges, teamIncomeDefsOf } from './team-gauge-income.js';
-import { computeOffFieldContribution, offFieldActionIsSimulable, fieldHitTimes } from './off-field.js';
+import { computeOffFieldContribution, offFieldActionIsSimulable, fieldHitTimes, OUTRO_SWAP } from './off-field.js';
 import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
@@ -1280,6 +1280,10 @@ function endTurn(sim, turn, onFieldWindow) {
  * off-field cast at its own time: it takes the owner's buffs then, lands on
  * the shared enemy (it applies the owner's statuses like any other hit), and
  * occupies no slice of the timeline. A hit past the fight's end never lands.
+ *
+ * A field its owner's Outro spawns (#92) is spawned by each Outro swap, which
+ * is a segment, never a step; one a teammate's cast overloads (Rebecca's turret
+ * and Lucy's Intro) is handed that teammate's casts of that kind.
  */
 function runFieldSummons(sim, pass) {
     // Per member, the team time up to which its field hits are priced.
@@ -1288,13 +1292,17 @@ function runFieldSummons(sim, pass) {
         const build = slot.build;
         const resonator = sim.dataset.resonators.find(entry => entry.id === build.resonatorId);
         if (!resonator?.fieldSummons?.length) return;
-        const casts = sim.segments
-            .filter(segment => segment.resonatorId === build.resonatorId
-                && (segment.kind === 'intro' || segment.kind === 'rotation'))
-            .flatMap(segment => segment.steps);
+        const own = sim.segments.filter(segment => segment.resonatorId === build.resonatorId);
+        const casts = [
+            ...own.filter(segment => segment.kind === 'intro' || segment.kind === 'rotation').flatMap(segment => segment.steps),
+            ...own.filter(segment => segment.kind === 'outro').map(segment => ({ skillKey: OUTRO_SWAP, startTime: segment.startTime })),
+        ];
         const from = sim.fieldPricedUntil[memberIndex];
         for (const field of resonator.fieldSummons) {
-            const hits = fieldHitTimes(casts, field, build.chain ?? 0)
+            const overloadTimes = field.overload ? sim.segments
+                .filter(segment => segment.resonatorId === field.overload.castBy && segment.kind === field.overload.castKind)
+                .map(segment => segment.startTime) : [];
+            const hits = fieldHitTimes(casts, field, build.chain ?? 0, overloadTimes)
                 .filter(hit => hit.time >= from && hit.time < sim.cursor);
             if (hits.length) priceFieldHits(sim, memberIndex, field, hits, pass);
         }
@@ -1312,7 +1320,7 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
         // The carry is read, never written back: a field hit is not a segment
         // of the member's own timeline.
         const { result } = runSegment(SEGMENT_KIND.OFF_FIELD,
-            { build: { ...build, rotation: [field.skillKey], rotationMeta: [{}] } }, {
+            { build: { ...build, rotation: [hit.skillKey ?? field.skillKey], rotationMeta: [{}] } }, {
                 dataset: sim.dataset, timingMode: sim.timingMode, startTime: hit.time, target,
                 enemyStatuses: sim.memberInflicts[memberIndex],
                 teamBuffs: sim.externalTeamBuffs(memberIndex),

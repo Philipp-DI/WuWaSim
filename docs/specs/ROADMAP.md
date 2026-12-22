@@ -448,11 +448,24 @@ Why this order:
 
 - **In plain terms:** gauges the game fills when a hit lands are filled in the
   sim too.
-- **Goal:** wire the extracted `db_PassiveSkill` DamageTrigger gauge income
-  into the gauge walk.
+- **Goal:** ~~wire the extracted `db_PassiveSkill` DamageTrigger gauge income
+  into the gauge walk.~~ (wrong table: 24 of its 26 rows are Jinhsi's, none is
+  Changli's or Camellya's; maintainer rescope, 2026-12-21). Read the bullet
+  lane (`DT_ReBulletDataMain` → `能量恢复类GE数组的Id` / `命中后对攻击者应用GE的Id`
+  → SpecialEnergy buffs) with a `tools/` extractor, join each bullet to its
+  rotation keys by montage identity, and wire the per-cast grant into the gauge
+  walk. ~~The damage-table `SpecialEnergy` lane and Camellya's Crimson Bud chain
+  are verified separately and are not part of this step.~~ Both passed
+  verification and are wired as the step's second commit: each bullet-applied
+  damage instance's signed `SpecialEnergy1..5`, and Camellya's Crimson Pistil →
+  Crimson Bud chain.
 - **Depends on:** [Step 18: Gauge definitions for all resonators](#step-18-gauge-definitions-for-all-resonators).
 - **Closes:** this step's own issue, [Gauge income earned on a HIT (db_PassiveSkill DamageTrigger) is extracted but not wired](https://github.com/Philipp-DI/WuWaSim/issues/18).
-- **Proof:** number change. Size unmeasured.
+- **Proof:** number change. Size unmeasured. Measured 2026-12-22: zero teams
+  move (LOCK B: `generatedAt` and `engineHash` only). Changli's True Sight +1
+  is now read from her bullets and equals the curated value it replaces; every
+  other joined grant lands on an extracted channel no effect reads yet.
+- **Status:** done 2026-12-22 ([history](../history/2026-12-22-step-19-bullet-gauge-income.md)). Bullet lane: 418 of 678 bullet gauge moves joined, 260 refused with a reason (follow-up ticket). Damage-table lane: 446 damage ids on 22 resonators wired, 186 refused (no bullet applies the id). Camellya's Crimson Pistil and Crimson Bud are gauges. Measured: zero teams move, as predicted before measuring, because no effect reads a gauge either lane changes (Crimson Bud's "+5% Sweet Dream per Bud consumed" has no effect entry yet).
 - **Decided in:** [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84).
 
 ### Step 20: Jinhsi's Incandescence
@@ -512,7 +525,7 @@ and lands between steps. Placements are from
 
 **Any time** (no step edge):
 
-- [Encore's and Rebecca's Outro damage is missing (Encore ~3–5 % team, size disputed)](https://github.com/Philipp-DI/WuWaSim/issues/92) — number change.
+- ~~[Encore's and Rebecca's Outro damage is missing (Encore ~3–5 % team, size disputed)](https://github.com/Philipp-DI/WuWaSim/issues/92) — number change.~~ Done 2026-12-22: Encore's Thermal Field (4 ticks) and Rebecca's turret (70 shots, 21 overloaded after Lucy's Intro) are Outro fields; Encore teams +2.65–4.09 %, Rebecca teams +0.70–1.56 %, above the ticket's +0.12–0.58 % and accepted by the maintainer (`docs/history/2026-12-22-encore-rebecca-outro-fields.md`).
 - [Character state remainder: Zhezhi airborne entry, Brant 3rd candidate, Rebecca mode→Intro and Hot Hand](https://github.com/Philipp-DI/WuWaSim/issues/33) — number change. Partial 2026-12-22: Rebecca's mode carries Intro → rotation → next Intro, and Zhezhi's airborne entry is accepted as an approximation (`docs/history/2026-12-22-rebecca-mode-carry.md`); Brant → [#148](https://github.com/Philipp-DI/WuWaSim/issues/148)/[#149](https://github.com/Philipp-DI/WuWaSim/issues/149), Hot Hand → [#150](https://github.com/Philipp-DI/WuWaSim/issues/150).
 - ~~[Taoqi S6.0 is dead: needs a shield state and Basic+Heavy scope](https://github.com/Philipp-DI/WuWaSim/issues/23) — number change.~~ Done 2026-12-06: LOCK B moved no team, because her reference rotation casts Skill last and states do not carry across segments (`docs/history/2026-12-06-taoqi-s6-shield-state.md`).
 - [multiplierUp scope residue: key-side name-resolution gaps (Suisui S5.0, Luuk S3.1, Galbrena S6.0, Rebecca S3.0)](https://github.com/Philipp-DI/WuWaSim/issues/38) — number change. Partial 2026-12-21: Luuk S3.1 (`docs/history/2026-12-21-multiplierup-luuk-mid-attack.md`); Suisui/Galbrena wait on [#143](https://github.com/Philipp-DI/WuWaSim/issues/143); Rebecca S3.0 held for a maintainer decision (node-name resolution re-scopes about 30 other clauses).

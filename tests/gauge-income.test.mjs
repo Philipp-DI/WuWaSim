@@ -127,11 +127,11 @@ const resonatorOf = (id) => dataset.resonators.find(entry => entry.id === id);
     assert('Sigrika: her curated spendAll is a real cast', (fullStop?.spendAll ?? []).length > 0);
 }
 
-// ── Changli: the cast lane is EMPTY, and that is the point ───────────────────
-// Her Enflamement is earned "on hit", not on cast, so it cannot appear here.
-// This is what bounds the extraction's claim: it reads the CAST lane only, and
-// a gauge with no cast income legitimately shows nothing. Asserting it keeps a
-// future widening of the extractor from quietly inventing income for her.
+// ── Changli: the cast lane is EMPTY; her income is on a bullet HIT ─────────
+// Her Enflamement is earned "on hit": bullets 1205005011 (True Sight Conquest)
+// and 1205005110 (True Sight Charge) carry EnergyRecoverGeIds [1205104003,
+// 1205900201]. 1205104003 is +1 SpecialEnergy1; 1205900201 is her S2 Crit.
+// Rate buff, which is not gauge income and must stay out of the lane (#18).
 {
     const enflamement = RESOURCE_DEFS[1205]?.[0];
     const changli = castMoves(1205);
@@ -139,8 +139,17 @@ const resonatorOf = (id) => dataset.resonators.find(entry => entry.id === id);
         && !move.isCap && move.effect.kind === 'add' && move.effect.amount > 0);
     assert('Changli has no CAST-lane income for Enflamement (it is earned on hit)',
         income.length === 0);
-    assert('Changli\'s curated gains are still the only source for it',
-        Object.keys(enflamement?.gains ?? {}).length > 0);
+    for (const bulletId of ['1205005011', '1205005110']) {
+        const rows = gauge.bullets?.[bulletId] ?? [];
+        assert(`Changli bullet ${bulletId}: one move, buff 1205104003, +1 SpecialEnergy1 once per stage`,
+            rows.length === 1 && rows[0].buffId === 1205104003 && rows[0].channel === 1
+            && rows[0].effect.kind === 'add' && rows[0].effect.amount === 1 && rows[0].cadence === 'perStage');
+    }
+    const bulletRows = Object.values(gauge.bullets ?? {}).flat();
+    assert('the Crit. Rate buff 1205900201 is not read as gauge income',
+        !bulletRows.some(row => row.buffId === 1205900201));
+    assert(`every bullet-lane row moves a SpecialEnergy level, never a cap or Resonance Energy (${bulletRows.length} rows)`,
+        bulletRows.length > 600 && bulletRows.every(row => row.channel >= 1 && row.channel <= 4 && !row.isCap));
 }
 
 // ── Every classified effect is one the client's own switch defines ───────────

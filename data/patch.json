@@ -38,6 +38,47 @@
       ]
     },
     {
+      "id": 1203,
+      "_comment": "Encore: Outro Thermal Field (#92). 'Targets inside the Thermal Field are continuously burned, suffering Fusion DMG equal to 176.76% of Encore's ATK every 1.5s for 6s.' Chain (ConfigDB db_buff, data/outro-buffs.json): the Outro passive GA_ExitSkill_Anke_Passive adds buff 2002201110, whose removal (tag QTE.连携技能触发效果) applies 2002201111, ExtraEffect 29 'spawn bullet 1203601005' (安可退场被动1-地火). Bullet 1203601005 (DT_ReBulletDataMain) lives 6s; its child 1203601006 (damage row 1203602001: Type 7 Outro, Fusion, ATK, Rate 17676) is a TIMED child (召唤触发 EBulletChildrenType::NewEnumerator4, whose enum value is 0 '无特殊触发', BulletActionChild) with delay 0, interval 1.5, count 5. The 5th child is due at LiveTime 6.0s, the frame BulletActionUpdateLiveTime destroys the parent (LiveTime >= Duration, NeedDestroy set synchronously), so BulletActionChild never spawns it: 4 ticks at 0, 1.5, 3 and 4.5s. The field spawns at the swap (its spawn delay is not extracted).",
+      "fieldSummons": [
+        {
+          "name": "Thermal Field",
+          "spawnKey": "@outroSwap",
+          "skillKey": "outro_thermal_field",
+          "spawnDelay": 0,
+          "duration": 6,
+          "firstHit": 0,
+          "interval": 1.5,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": 1308,
+      "_comment": "Rebecca: Outro Preem Choom turret (#92). 'Summon a turret that continuously attacks enemies for 14s, dealing 2.5% Electro DMG each hit ... Lucy can enhance the turret, increasing its DMG Multiplier by 250%, but its on-field duration will be lowered to 4s.' GA_Rebecca_ExitSkill enables custom entity 13080009 (PaotaiID); ConfigDB db_entity_skill_preload maps 13080009 to Monster/Summon/R2T1RebeccaMd10011_Jiqiangta/BP_Rebecca_Jiqiangta. Its montages (tools/extract/scan_bullet_timings.py run on that folder): AM_Burst01_Sp (14s) fires bullet 13080009001 70 times, at 0.2s and every 0.2s to 13.99s; AM_Burst01_Sp02 (4s) fires 13080009002 21 times, at 0s and every 0.2s to 3.99s. Damage rows 13080009001 (Rate 250 = 2.5%) and 13080009002 (Rate 875 = 2.5% x 3.5), both Type 7 Outro, Electro, ATK. Lucy's Intro (Outdated Hallucination): 'If Rebecca's turret is on the field, its Overload effect is activated, increasing its DMG dealt for 4s', the Sp02 montage. Simplifications: each montage's last shot sits on the 0.2s grid (14.0s and 4.0s, real 13.99s and 3.99s); the turret spawns at the swap and overloads at the start of Lucy's Intro.",
+      "fieldSummons": [
+        {
+          "name": "Preem Choom turret",
+          "spawnKey": "@outroSwap",
+          "skillKey": "outro_preem_choom_turret",
+          "spawnDelay": 0,
+          "duration": 14,
+          "firstHit": 0.2,
+          "interval": 0.2,
+          "count": 70,
+          "overload": {
+            "castBy": 1511,
+            "castKind": "intro",
+            "skillKey": "outro_preem_choom_turret_overload",
+            "duration": 4,
+            "firstHit": 0,
+            "interval": 0.2,
+            "count": 21
+          }
+        }
+      ]
+    },
+    {
       "id": 1211,
       "_comment": "Denia: Erosion Field. 'After casting Resonance Liberation [Final Act - Breakdown Form], generate an [Erosion Field], lasting for 30s. [Erosion Field] pulls in nearby targets once every 4s, dealing Fusion DMG, considered [Resonance Liberation DMG].' S4: 'The attack interval of Erosion Field is reduced to 3s.' A FIELD timed from its cast (off-field.js fieldHitTimes, #21), not a turret spread across teammates' windows. Bullets (DT_ReBulletDataMain, data/bullet-timings.json): parent 1211990001 (S4 variant 1211990002, picked by the S4 buff 1211702401's tag) lasts 30s; its damaging child 1211990011 fires 0.2s after spawn, every 4.0s, 8 times (S4: 3.0s, 10 times); the parent fires 2.4103s into AM_Burst02, Final Act: Breakdown Form. A recast destroys the live field at frame 0 with 'spawn child bullets' set, one extra hit. The hit row 1211990011 is the sim's forte_heavy_erosion_field_dmg_per_tick (rates equal at all 20 levels).",
       "fieldSummons": [
@@ -50,6 +91,7 @@
           "firstHit": 0.2,
           "interval": 4.0,
           "count": 8,
+          "recastHit": true,
           "byChain": { "4": { "interval": 3.0, "count": 10 } }
         }
       ]
