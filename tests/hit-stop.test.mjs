@@ -9,7 +9,8 @@
  * and what is still running at the step end lands on that step. The data half
  * is the step's proof, read off the committed data/actionable-times.json.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { STATE_DEFS } from '../src/core/rotation-rules.js';
 import { evaluateCurve, meanCurveDepth, mapStepToWorldTime, recordDamageHits, HIT_STOP_REASONS } from '../tools/extract/hit-stop.mjs';
 
 let passed = 0, failed = 0;
@@ -269,6 +270,74 @@ assert('Cartethyia\'s Liberation adds 0 s (its freeze window cancels it)',
 const xuanling = actionableTimes['1610']?.forte_heavy_azure_sword_stance?.hitStopSeconds;
 assert(`Xuanling's forte_heavy_azure_sword_stance adds about 0.54 s (got ${xuanling})`,
     typeof xuanling === 'number' && near(xuanling, 0.54, 0.05));
+
+// -- guard: buffs whose timer slows during hit-stop (#80) ------------------------
+// A buff with `db_buff.bDurationAffectedByBulletTime` drains at the holder's
+// CurrentTimeScale, so attacker hit-stop stretches it (#75 §1.2); every other
+// buff runs in world time, as the sim does. No committed extract carries the
+// flag, so the 20 resonator ids are cited: 3.8 export, db_buff field slot 16
+// (Core/Define/Config/Buff.js), 53 of 28,012 rows set, these 20 carry a
+// resonator id; read twice (tools/extract/configdb.py and a raw FlatBuffers
+// read), docs/history/2026-12-22-bullet-time-buffs.md. Today the sim times none
+// of them, so the world clock is exact. If one becomes a timed window or state,
+// model the hit-stop clock for it first, then update this guard.
+const BULLET_TIME_BUFFS = new Set([
+    1305073002,                                  // Xiangli Yao S3 per-move child (1.5 s); the sim's S3.0 is its unflagged 24 s parent 1305073003
+    1308305001, 1308305002, 1308305003,          // Rebecca dodge invulnerability
+    1403080001,                                  // Aalto Gate of Quandary bullet bonus (10 s), unmodelled
+    1502000901, 14130085, 15090000152, 15090000153, // Rover (Spectro), 1413, Lynae dodge invulnerability
+    1601030002, 1601030003, 1601030004, 1601030005, // Taoqi base 12 s shield state, its damage reduction / DEF, trigger mark
+    1602100002, 1602100003, 1602201010, 1602301001, // Danjin enchanting (7 s), RES-shred mark (12 s), dual-blade form (no end)
+    1603905001, 1603905002, 1603905003,          // Camellya 10 s demon-form start, not her Budding Mode (1603906xxx)
+]);
+assert('20 flagged resonator buffs are pinned', BULLET_TIME_BUFFS.size === 20);
+
+// 1. No buff-id field in committed data (outro, external, gauge, status buffs,
+//    wuwa-data.json's copies of them) names a flagged buff. The meta output and
+//    the two gitignored timing inputs carry no buff ids and are skipped.
+const SKIPPED_DATA_FILES = new Set(['wuwa-meta.json', 'bullet-timings.json', 'timing-data.json']);
+const flaggedByField = [];
+const walkBuffIds = (node, file) => {
+    if (Array.isArray(node)) { node.forEach(item => walkBuffIds(item, file)); return; }
+    if (!node || typeof node !== 'object') return;
+    for (const [field, value] of Object.entries(node)) {
+        if (/buffids?$/i.test(field)) {
+            for (const id of [value].flat()) if (BULLET_TIME_BUFFS.has(Number(id))) flaggedByField.push(`${file}:${field}=${id}`);
+        }
+        walkBuffIds(value, file);
+    }
+};
+for (const file of readdirSync(new URL('../data/', import.meta.url))) {
+    if (file.endsWith('.json') && !SKIPPED_DATA_FILES.has(file)) walkBuffIds(load(file), file);
+}
+assert(`no data buff-id field names a hit-stop-slowed buff (${flaggedByField.join(', ')})`, flaggedByField.length === 0);
+
+// 2. Hand-written windows and states (src/core, effect overrides) cite their
+//    db_buff source in text. The ids share number space with damage ids, so a
+//    hit here may be a damage id: read it before allowing it.
+const ALLOWED_CITATIONS = new Set([
+    // Taoqi: cited as the 12 s base timer the def does NOT use; STATE_DEFS takes
+    // the unflagged 30 s S3 buff 1601030022 (pinned below), and S6.0 is its only reader.
+    'src/core/rotation-rules.js:1601030002',
+    'data/effect-overrides.json:1601030002',
+]);
+const citations = [];
+const scanText = path => {
+    const text = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+    for (const match of text.matchAll(/\b\d{8,11}\b/g)) {
+        const citation = `${path}:${match[0]}`;
+        if (BULLET_TIME_BUFFS.has(Number(match[0])) && !ALLOWED_CITATIONS.has(citation)) citations.push(citation);
+    }
+};
+for (const file of readdirSync(new URL('../src/core/', import.meta.url), { recursive: true })) {
+    if (String(file).endsWith('.js')) scanText(`src/core/${String(file).replace(/\\/g, '/')}`);
+}
+scanText('data/effect-overrides.json');
+assert(`no window or state cites a hit-stop-slowed buff (${citations.join(', ')})`, citations.length === 0);
+
+// 3. Taoqi's Rocksteady Shield runs on the unflagged S3 timer, not the flagged 12 s base.
+const shield = STATE_DEFS[1601]?.find(def => def.name === 'Rocksteady Shield');
+assert('Taoqi\'s Rocksteady Shield uses the unflagged 30 s timer (1601030022)', shield?.exit?.seconds === 30);
 
 console.log(`hit-stop: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);
