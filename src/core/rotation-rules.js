@@ -1312,6 +1312,9 @@ export const RESOURCE_DEFS = Object.freeze({
         cap: 50,
         onDamage: [{ amount: 1, cooldown: 3 }, { amount: 2, cooldown: 3, coordinated: true }],
         fastAfterOutro: { cooldown: 1, duration: 20 },
+        // S2: "restores 50 Incandescence while staying out of combat for more
+        // than 4s", so an S2+ fight opens on 50 (maintainer, 2026-12-22).
+        chainOverrides: { 2: { start: 50 } },
         spendAll: ['forte_heavy_illuminous_epiphany_stella_glamor'],
         scalesDamageRows: true,
     }],

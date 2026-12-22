@@ -963,8 +963,20 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     // Answer key: BinData 1304310013 (the S6 row) — RateLv 50449, FormulaParam5 6458 at level 10.
     const sequenceSix = simAt(6);
     assert('S6: the multiplier reproduces the game\'s own S6 row (5.0449 + 0.6458 per point at L10)',
-        sequenceSix.step.resolved.skillLv === 10 && sequenceSix.held === sequenceZero.held
-        && Math.abs(sequenceSix.step.resolved.hits[0].skill.multiplier - (5.0449 + sequenceSix.held * 0.6458)) < 1e-3);
+        sequenceSix.step.resolved.skillLv === 10
+        // The key is rounded to 4 decimals, so its error grows by half a unit per point held.
+        && Math.abs(sequenceSix.step.resolved.hits[0].skill.multiplier - (5.0449 + sequenceSix.held * 0.6458))
+            <= 0.00005 * (1 + sequenceSix.held));
+    // S2: "restores 50 Incandescence while staying out of combat for more than 4s" —
+    // the fight opens on 50 from S2 (maintainer, 2026-12-22); below S2 it opens empty.
+    const opening = (chain) => {
+        const build = { ...setChain(createBuild(jinhsi), chain), rotation };
+        return simulateRotation({ build, dataset, target: DEFAULT_TARGET }).resourceLevels.get('incandescence')[0];
+    };
+    assert('S0 and S1 open the fight on 0 Incandescence', opening(0) === 0 && opening(1) === 0);
+    assert('S2 and above open it on 50', opening(2) === 50 && opening(6) === 50);
+    assert('…which is the S2 node\'s own number',
+        /restores 50 Incandescence while staying out of combat/.test(jinhsi.resonanceChain[1].desc));
     const scaledRows = dataset.damageTable[String(JINHSI)].filter(row => row.perPointMults);
     assert(`Stella Glamor is her only row with a per-point multiplier (${scaledRows.length})`,
         scaledRows.length === 1 && scaledRows[0] === stellaRow);

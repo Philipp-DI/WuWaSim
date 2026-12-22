@@ -76,6 +76,10 @@ The row's full Detail text before condensation, verbatim (it holds the supersede
 
 Maintainer-directed 2026-08-14, modelled on the Tower of Adversity start state (`team-energy.js`, `team-sim.js`: "STARTS FULL"). Resonance Energy starts FULL (`baseStats.energyMax`) for every resonator; Concerto and Forte/SpecialEnergy start EMPTY; overcap is impossible (the gauge clamps at the cost, and the cost IS the meter). Generation spilled before the first Liberation is fine: a Liberation is placed for its BUFF WINDOW, not its energy efficiency. The engine may neither splice filler into a curated rotation nor drop a cast from it; a short gauge is a BUILD problem, so report the shortfall and the ER that fixes it (derived padding and gating are retired). Pass 1 is the WEAKEST pass (empty Concerto, no buffs ramped); the ER target binds from the SECOND pass.
 
+### 2026-12-22 — Jinhsi S2+ opens on 50 Incandescence (maintainer decision)
+
+Superseded clause, verbatim: "Concerto and Forte/SpecialEnergy start EMPTY;"
+
 ## paths frontmatter (team-er globs)
 
 ### 2026-11-17 — `team-er` dropped from the globs (#67)
