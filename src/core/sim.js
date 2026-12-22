@@ -21,7 +21,7 @@
 
 import { resolveTotalStats } from './stats.js';
 import { annotateStepCooldowns } from './cooldowns.js';
-import { resolveTimedSkill, resolveEchoSkill, resolveSupport } from './skill.js';
+import { resolveTimedSkill, resolveEchoSkill, resolveSupport, gameHitCount } from './skill.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
 import { unlockedEffects, effectsActiveAtStepDetailed, manualStacksFrom } from './buffs.js';
@@ -39,6 +39,9 @@ import { computeStateTimeline } from './rotation-state.js';
 import { resolveChainLockedRotation, resourceDefsForResonator, stateDefsForResonator, targetStackDefsForResonator, timingVariantFor } from './rotation-rules.js';
 import { soloStatusDamage, statusAmplifyWindows, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
 import { resolveTuneStrain } from './tune-break.js';
+
+// A rotation's hit total; one step of unknown count (null) makes it unknown.
+const addHits = (total, hitCount) => (total == null || hitCount == null ? null : total + hitCount);
 
 // P11 §3a — map a step's skillType to one of the seven display categories used
 // by step bars, tooltips, legends, and the totals donut.
@@ -668,7 +671,7 @@ function pointsScalingRowsAt(resourceDefs, resourceConsumed, stepIndex) {
  *       startTime, endTime,       // seconds from rotation start
  *       stepDamage,               // expected damage for this step
  *       stepCrit, stepNonCrit,
- *       hitCount,                 // number of damage instances rolled
+ *       hitCount,                 // game hits landed (#94); null when a row's count is unknown
  *       cumulativeDamage,         // running total after this step
  *       resolved,                 // full ResolvedSkill from skill.js
  *       missing,                  // true if the skill key isn't in skillMap
@@ -679,7 +682,7 @@ function pointsScalingRowsAt(resourceDefs, resourceConsumed, stepIndex) {
  *       skillDamage, statusDamage, // statusDamage null when sharedEnemy
  *       time,                     // sum of actionable-at times in seconds
  *       dps,                      // damage / time (0 when time is 0)
- *       hits,                     // total damage instances across all steps
+ *       hits,                     // game hits across all steps; null when any step's is unknown
  *       stepCount,                // number of rotation steps simulated
  *       missingSteps,             // count of rotation steps with no skill data
  *     },
@@ -851,7 +854,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             const stepDuration = tuneBreakStepTimeOf(resonator);
             totalNonCrit += damage;
             totalCrit += damage;      // it cannot crit — both branches are the one value
-            totalHits += 1;
+            totalHits = addHits(totalHits, 1);
             steps.push({
                 index: i, skillKey,
                 label: node.name || 'Tune Break',
@@ -930,7 +933,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             const stepDamage = resolved.totalExpected ?? 0;
             totalCrit += resolved.totalCrit ?? 0;
             totalNonCrit += resolved.totalNonCrit ?? 0;
-            totalHits += resolved.hits.length ?? 0;
+            totalHits = addHits(totalHits, gameHitCount(resolved));
 
             steps.push({
                 index: i, skillKey,
@@ -941,7 +944,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 stepDamage,
                 stepCrit: resolved.totalCrit ?? 0,
                 stepNonCrit: resolved.totalNonCrit ?? 0,
-                hitCount: resolved.hits.length ?? 0,
+                hitCount: gameHitCount(resolved),
                 echoDesc: fillEchoDesc(echoDef?.activeSkill),
                 resolved, missing: false, states: stepStates,
             });
@@ -1002,7 +1005,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         const stepDamage  = resolved?.totalExpected ?? 0;
         const stepCrit    = resolved?.totalCrit     ?? 0;
         const stepNonCrit = resolved?.totalNonCrit  ?? 0;
-        const hitCount    = resolved?.hits.length   ?? 0;
+        const hitCount    = resolved ? gameHitCount(resolved) : 0;
 
         // Aggregate heal + shield from the skill's support rows (if any).
         const support = resolved?.supportOutput ?? null;
@@ -1020,7 +1023,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
 
         totalCrit    += stepCrit;
         totalNonCrit += stepNonCrit;
-        totalHits    += hitCount;
+        totalHits    = addHits(totalHits, hitCount);
 
         steps.push({
             index: i, skillKey,

@@ -114,6 +114,41 @@ export function formatHitTiming(step) {
 }
 
 /**
+ * A cast's game-hit count (#94; core `gameHitCount`), worded.
+ *
+ * @param {number|null} count  null when a damage row's count is not in the data
+ */
+export function formatHitCount(count) {
+    if (count == null) return 'Hit count not in the data';
+    return `${count} hit${count === 1 ? '' : 's'}`;
+}
+
+/**
+ * The lines of a cast's hit breakdown (#94): a timed row splits into its game
+ * hits, an untimed row is one line naming the hits it sums, and with any row's
+ * count unknown every line is a row.
+ *
+ * @param {object[]} hits  ResolvedSkill.hits
+ * @returns {{label: string, multiplier: number, nonCrit: number, crit: number, expected: number}[]}
+ */
+export function hitBreakdown(hits) {
+    const rowLine = (hit, label) => ({ label, multiplier: hit.result.breakdown.multiplier,
+        nonCrit: hit.result.nonCrit, crit: hit.result.crit, expected: hit.result.expected });
+    if (hits.some(hit => hit.hitCount == null)) return hits.map((hit, index) => rowLine(hit, `Row ${index + 1}`));
+    let first = 1;
+    return hits.flatMap(hit => {
+        const start = first;
+        first += hit.hitCount;
+        if (hit.instances) {
+            return hit.instances.map((instance, index) => ({ label: `Hit ${start + index}`,
+                multiplier: hit.result.breakdown.multiplier * instance.share,
+                nonCrit: instance.nonCrit, crit: instance.crit, expected: instance.expected }));
+        }
+        return [rowLine(hit, hit.hitCount === 1 ? `Hit ${start}` : `Hits ${start}–${first - 1}`)];
+    });
+}
+
+/**
  * @param {object} def  a skill-map entry (or a sim step — same field names)
  * @returns {string} plain text, newline-separated; '' when nothing is measured
  */

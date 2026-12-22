@@ -20,7 +20,8 @@
  *     totalNonCrit:    number,
  *   }
  *
- *   Hit = { id, skill, result }   // result is the formula's full Damage object
+ *   Hit = { id, hitCount, skill, result }   // hitCount: the game hits the row sums (null = unknown);
+ *                                           // result is the formula's full Damage object
  */
 
 import { computeDamage, computeSupport } from './formula.js';
@@ -89,6 +90,21 @@ function castExtraHits(args, resonator) {
         const extra = resolveSkill({ ...args, skillDef: skillMap[rowKey], skillKey: rowKey, states: null });
         return (extra?.hits ?? []).map(hit => scaledHit(hit, factor));
     });
+}
+
+/**
+ * The game hits a resolved cast lands (#94): each row's own count, so Sanhua's
+ * one basic-3 row is 4. Null when any row's count is unknown, never the row count.
+ */
+export function gameHitCount(resolved) {
+    const hits = resolved?.hits ?? [];
+    if (hits.some(hit => hit.hitCount == null)) return null;
+    return hits.reduce((sum, hit) => sum + hit.hitCount, 0);
+}
+
+/** A table row's game hit count; null when the data ships none (#94). */
+function rowHitCount(row) {
+    return row.hitCount ?? null;
 }
 
 function scaledHit(hit, factor) {
@@ -197,7 +213,8 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
     for (const extra of chainExtraHitsFor(dataset.chainExtraHits?.[String(build.resonatorId)],
         build.chain ?? 0, skillKey)) {
         const row = tableForReso.find(candidate => candidate.id === extra.damageId);
-        if (row) for (let instance = 0; instance < extra.count; instance++) rows.push(row);
+        // Each pushed row is one bullet's instance (chain-extra-hits.mjs `count`).
+        if (row) for (let instance = 0; instance < extra.count; instance++) rows.push({ ...row, hitCount: 1 });
     }
     if (rows.length === 0) return null;
 
@@ -287,7 +304,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
             context.defIgnore = (target.defIgnore ?? 0) + externalDefIgnore + kitDefIgnore;
         }
         if (externalResReduce || kitResReduce) context.resReduce = externalResReduce + kitResReduce;
-        return { id: row.id, skill, result: computeDamage({ stats, skill, target, context: { ...context, fixedCrit: tuneRuptureFixedCrit(dmgType, build, resonator) } }) };
+        return { id: row.id, hitCount: rowHitCount(row), skill, result: computeDamage({ stats, skill, target, context: { ...context, fixedCrit: tuneRuptureFixedCrit(dmgType, build, resonator) } }) };
     }), ...castExtraHits({ skillDef, build, dataset, stats, target, amplifyContext, activeEffects, skillKey, targetContext, states }, resonator)];
 
     // Also resolve any support rows (heal/shield) attached to this skillDef.
@@ -373,7 +390,8 @@ export function resolveEchoSkill({ echo, dataset, stats, target }) {
     return {
         skillLv: null,
         echoName: echoDef.name,
-        hits: [{ id: `echo_${echo.id}`, skill, result }],
+        // An echo's active skill ships one multiplier and no per-hit count.
+        hits: [{ id: `echo_${echo.id}`, hitCount: null, skill, result }],
         totalExpected: result.expected,
         totalCrit: result.crit,
         totalNonCrit: result.nonCrit,

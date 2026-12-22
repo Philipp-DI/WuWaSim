@@ -273,6 +273,26 @@ function stampAbilityFacts(step, entry, key) {
     if (entry.chainStage && !/_\d+$/.test(key)) step.chainStage = entry.chainStage.stage;
 }
 
+/**
+ * The per-hit fields a damage row carries only when the game ships them.
+ * They live on the ROW and not on the skillMap entry because a key can gather
+ * several rows (`damageIds.push`) and they need not agree — the row is the hit
+ * `resolveSkill` builds, so it is the honest granularity.
+ * - dmgTypes: the DMG-type ATTRIBUTIONS from the game's own per-instance tags.
+ *   Absent ⇒ read [formulaType], which is today's behaviour.
+ * - perPointMults: see perPointMultsOf.
+ * - hitCount: the game hits this row's multiplier sums (#94: Sanhua basic 3,
+ *   "10.85%*4", is one row of 4). Absent ⇒ unknown, never 1.
+ */
+function perHitRowFields(row, damageById) {
+    const perPoint = perPointMultsOf(row.hitIds, damageById);
+    return {
+        ...(row.dmgTypes ? { dmgTypes: row.dmgTypes } : {}),
+        ...(perPoint ? { perPointMults: perPoint } : {}),
+        ...(row.hitIds?.length ? { hitCount: row.hitIds.length } : {}),
+    };
+}
+
 // =============================================================================
 // Main
 // =============================================================================
@@ -525,8 +545,6 @@ async function main() {
 
         for (const row of character.skillDamage ?? []) {
             const synId = rid * 1e7 + row.nodeId * 1000 + row.paramId;
-            const perPoint = perPointMultsOf(row.hitIds, damageById);
-
             damageTable[rid].push({
                 id:          synId,
                 mults:       row.mults.map(parseMult),
@@ -535,14 +553,7 @@ async function main() {
                 name:        row.label,
                 energyGen:   row.energyGen ?? 0,        // P11.5 — see autoSkillMap entry for usage
                 concertoGen: row.concertoGen ?? 0,      // P13 — see autoSkillMap entry for usage
-                // The DMG-type ATTRIBUTIONS this hit carries, from the game's own
-                // per-instance tags. It lives on the ROW and not on the skillMap
-                // entry because a key can gather several rows (`damageIds.push`)
-                // and they need not share an attribution — the row is the hit
-                // `resolveSkill` builds, so it is the honest granularity.
-                // Absent ⇒ read [formulaType], which is today's behaviour.
-                ...(row.dmgTypes ? { dmgTypes: row.dmgTypes } : {}),
-                ...(perPoint ? { perPointMults: perPoint } : {}),
+                ...perHitRowFields(row, damageById),
             });
 
             if (row.hitIds?.length) {

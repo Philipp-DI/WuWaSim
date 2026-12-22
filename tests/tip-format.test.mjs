@@ -10,7 +10,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { formatTipDesc, extractSkillSection, formatTimingFacts, formatHitTiming } from '../src/ui/tip-format.js';
+import { formatTipDesc, extractSkillSection, formatTimingFacts, formatHitTiming, formatHitCount, hitBreakdown } from '../src/ui/tip-format.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -225,6 +225,32 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('noPerHitTime is worded as "timing per step"',
         formatHitTiming({ hitTimingReason: 'noPerHitTime' }).startsWith('Timing per step'));
     assert('a step timed per hit shows nothing', formatHitTiming({}) === '' && formatHitTiming(null) === '');
+}
+
+// ── formatHitCount / hitBreakdown (#94) ──────────────────────────────────────
+// The label counts the game's hits, not damage rows: Sanhua's basic 3 is one
+// row of 4 hits ("10.85%*4"). An unknown count is worded, never shown as rows.
+{
+    assert('4 game hits read "4 hits"', formatHitCount(4) === '4 hits');
+    assert('1 game hit reads "1 hit"', formatHitCount(1) === '1 hit');
+    assert('an unknown count is worded', formatHitCount(null) === 'Hit count not in the data');
+
+    const result = (expected, multiplier) => ({ expected, crit: expected * 2, nonCrit: expected / 2, breakdown: { multiplier } });
+    const instance = expected => ({ expected, crit: expected * 2, nonCrit: expected / 2 });
+    const basic3 = { hitCount: 4, result: result(400, 0.8632),
+        instances: [instance(100), instance(100), instance(100), instance(100)].map((hit, i) => ({ ...hit, offset: 0.3 + i / 10, share: 0.25 })) };
+    const timed = hitBreakdown([basic3]);
+    assert('a timed row breaks into its 4 game hits', timed.length === 4
+        && timed.map(line => line.label).join() === 'Hit 1,Hit 2,Hit 3,Hit 4');
+    assert('each timed hit carries its share of the multiplier and damage',
+        Math.abs(timed[0].multiplier - 0.2158) < 1e-9 && timed[0].expected === 100 && timed[0].crit === 200);
+
+    const untimed = hitBreakdown([{ hitCount: 1, result: result(50, 0.5) }, { hitCount: 3, result: result(90, 0.9) }]);
+    assert('an untimed row of 3 is one line naming its hits', untimed.length === 2
+        && untimed[0].label === 'Hit 1' && untimed[1].label === 'Hits 2–4' && untimed[1].expected === 90);
+
+    const unknown = hitBreakdown([{ hitCount: null, result: result(50, 0.5) }, { hitCount: 2, result: result(90, 0.9) }]);
+    assert('with any count unknown, lines are rows, not hits', unknown.map(line => line.label).join() === 'Row 1,Row 2');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
