@@ -88,6 +88,7 @@ import { incomingResonatorContribution, distinctApplicatorTierContribution, infl
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
 import { deriveEnergyShortfalls } from './opener.js';
+import { DEFAULT_RESONATOR_LEVEL } from './target.js';
 
 // Havoc Bane has no DoT — it reduces enemy DEF for the WHOLE team (−2%/stack).
 // It feeds the DefMult bucket of computeDamage via target.defShred
@@ -100,6 +101,9 @@ const HAVOC_BANE_PER_STACK = NEGATIVE_STATUS_DEFS.havoc_bane?.defReductionPerSta
 // Time allotted for the Outro animation (no damage output — just the handoff
 // window). If we later add Outro damage params we can extend this.
 const OUTRO_CAST_TIME = 1.0;
+
+// Two buff-window edges within this tolerance touch.
+const WINDOW_EDGE_TOLERANCE = 1e-6;
 
 // Concerto (swap) gauge size — see simulateTeamRotation's enforceConcerto note.
 const CONCERTO_MAX = 100;
@@ -218,9 +222,7 @@ export function simulateTeamRotation({
         // A live per-member Resonance Energy ledger, advanced segment-by-segment
         // with the SAME rule the reported trace uses (see creditTraceToLedger).
         //
-        // IT STARTS FULL (2026-08-14, maintainer-directed). ~~The cold-start
-        // convention was an empty gauge~~, which is not how the mode this app
-        // exists to model works: in Tower of Adversity every resonator enters
+        // IT STARTS FULL (2026-08-14, maintainer-directed): in Tower of Adversity every resonator enters
         // with a full Resonance Energy meter. Starting at zero made the FIRST
         // Liberation of a rotation unpayable, and the engine bought the
         // shortfall with derived filler — 50.4s of it on the benchmark team,
@@ -453,8 +455,8 @@ function resolveMemberContext(occupied, dataset) {
     const resonatorOf = (slot) =>
         dataset.resonators.find(resonator => resonator.id === slot.build.resonatorId);
     const slot0EchoOf = (slot) => {
-        const slot0 = slot.build.echoes?.[0];
-        return slot0 ? dataset.echoes?.find(echo => echo.id === slot0.id) : null;
+        const slotZeroEcho = slot.build.echoes?.[0];
+        return slotZeroEcho ? dataset.echoes?.find(echo => echo.id === slotZeroEcho.id) : null;
     };
 
     const memberStats = occupied.map(slot => ({
@@ -536,7 +538,7 @@ function accrueSegmentWindowsToTimeline(timeline, segment, memberName) {
  */
 function timelineWindowsFor(timeline, resonatorId, segStart) {
     return timeline.runs
-        .filter(window => (window.sourceId !== resonatorId || window.selfApplicable) && window.end > segStart + 1e-6)
+        .filter(window => (window.sourceId !== resonatorId || window.selfApplicable) && window.end > segStart + WINDOW_EDGE_TOLERANCE)
         .map(window => ({ ...window, start: window.start - segStart, end: window.end - segStart }));
 }
 
@@ -564,7 +566,7 @@ function mergeFireWindows(fires, seconds, maxStacks) {
     const intervals = [];
     for (const fireTime of [...fires].sort((timeA, timeB) => timeA - timeB)) {
         const last = intervals[intervals.length - 1];
-        if (!last || fireTime > last.end + 1e-6) {
+        if (!last || fireTime > last.end + WINDOW_EDGE_TOLERANCE) {
             intervals.push({ start: fireTime, end: fireTime + seconds,
                 samples: [{ start: fireTime, end: fireTime + seconds, stacks: 1 }] });
             continue;
@@ -585,7 +587,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         // Trigger fire END times inside this segment (team time). Outro
         // segments carry no steps — the auto-injected Outro cast itself is
         // the fire.
-        const fires = segment.kind === 'outro'
+        const fires = segment.kind === SEGMENT_KIND.OUTRO
             ? (spec.triggerSkillType === 'outro' ? [segment.endTime] : [])
             : (segment.steps ?? []).filter(step =>
                 spec.triggerSkillKeys
@@ -668,8 +670,8 @@ function annotateTeamCooldowns(memberSteps, memberStats, dataset, timingMode) {
     let totalFreeze = 0;
     for (const [rid, steps] of memberSteps) {
         const memberStat = memberStats.find(member => member.build.resonatorId === rid);
-        const slot0 = memberStat?.build.echoes?.[0];
-        const echoDef = slot0 ? dataset.echoes?.find(echo => echo.id === slot0.id) : null;
+        const slotZeroEcho = memberStat?.build.echoes?.[0];
+        const echoDef = slotZeroEcho ? dataset.echoes?.find(echo => echo.id === slotZeroEcho.id) : null;
         totalFreeze += deriveGameTimes(steps, timingMode);
         const violations = annotateStepCooldowns(steps, {
             skillMap: effectiveSkillMap(dataset, rid) ?? {},
@@ -865,7 +867,7 @@ function runIntroSegment(sim, turn) {
         resonatorId:   build.resonatorId,
         resonatorName: turn.name,
         buildId:       build.id,
-        kind:          'intro',
+        kind:          SEGMENT_KIND.INTRO,
         pass:          turn.pass,
         startTime:     sim.cursor,
         endTime:       sim.cursor + introTime,
@@ -892,7 +894,7 @@ function runIntroSegment(sim, turn) {
  * team-aware status gating + team-wide buff bundles + Havoc Bane DEF shred,
  * reports any Resonance Energy shortfall when enabled, and advances the cursor.
  *
- * Returns { rotTime, memberTarget } — the on-field window the off-field
+ * Returns { segmentDuration, memberTarget } — the on-field window the off-field
  * stage needs — or null when the member has no rotation.
  */
 function runRotationSegment(sim, turn) {
@@ -904,13 +906,13 @@ function runRotationSegment(sim, turn) {
     // Team-aware status gating (L2): statuses present at this point in the
     // team rotation (from earlier members, persisting) PLUS the ones THIS
     // member inflicts during its own window.
-    const enemyTl = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises,
+    const enemyTimeline = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises,
         { keepStacksOnTick: tickStackKeepers(sim.occupied.map(slot => slot.build)) });
-    const present = enemyTl.presentStatusesAt(sim.cursor);
+    const present = enemyTimeline.presentStatusesAt(sim.cursor);
     const enemyStatuses = new Set([...present, ...sim.memberInflicts[memberIndex]]);
     const { teamBuffs, prevIncoming } = memberTeamBuffsAt(sim, turn, sim.cursor);
 
-    const memberTarget = memberTargetAt(sim, memberIndex, sim.cursor, enemyTl);
+    const memberTarget = memberTargetAt(sim, memberIndex, sim.cursor, enemyTimeline);
 
     // Derived opener (2026-07-12): pad or gate this pass's consuming
     // Liberations against the member's LIVE gauge — see opener.js.
@@ -948,7 +950,7 @@ function runRotationSegment(sim, turn) {
     }
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
-    const rotTime = simResult.totals.time;
+    const segmentDuration = simResult.totals.time;
     sim.gameClock += simResult.totals.gameTime;
     // A segment prices no status damage (`sharedEnemy`): the team's enemy
     // timeline does, once, when the run ends.
@@ -984,10 +986,10 @@ function runRotationSegment(sim, turn) {
         resonatorId:   build.resonatorId,
         resonatorName: turn.name,
         buildId:       build.id,
-        kind:          'rotation',
+        kind:          SEGMENT_KIND.ROTATION,
         pass:          turn.pass,
         startTime:     sim.cursor,
-        endTime:       sim.cursor + rotTime,
+        endTime:       sim.cursor + segmentDuration,
         damage:        rotDmg,
         steps:         offsetSteps,
         simResult,
@@ -997,17 +999,17 @@ function runRotationSegment(sim, turn) {
     creditTeamGaugeIncome(sim, segment);
     accrueSegmentWindowsToTimeline(sim.timeline, segment, turn.name);
     accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
-    if (prevIncoming) attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, rotTime);
+    if (prevIncoming) attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, segmentDuration);
 
     accum.damage    += rotDmg;
-    accum.time      += rotTime;
+    accum.time      += segmentDuration;
     accum.stepCount += simResult.totals.stepCount;
     // Accumulate healing and shielding from this member's steps
     for (const step of simResult.steps) {
         accum.heal   += step.stepHeal   ?? 0;
         accum.shield += step.stepShield ?? 0;
     }
-    sim.cursor += rotTime;
+    sim.cursor += segmentDuration;
     creditTraceToLedger(sim, simResult, memberIndex);
     // Record which off-field trigger categories this member has now actually
     // cast (not just "had a turn") — see applyOffFieldContributions.
@@ -1015,7 +1017,7 @@ function runRotationSegment(sim, turn) {
         const trigger = triggerOfSkillType(step.skillType);
         if (trigger) sim.firedTriggers[memberIndex].add(trigger);
     }
-    return { rotTime, memberTarget };
+    return { segmentDuration, memberTarget };
 }
 
 /**
@@ -1075,9 +1077,9 @@ function memberTeamBuffsAt(sim, turn, time) {
  * on, never retroactively.
  */
 function memberTargetAt(sim, memberIndex, time,
-    enemyTl = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises)) {
+    enemyTimeline = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises)) {
     const build = sim.occupied[memberIndex].build;
-    const havocStacks = enemyTl.statusStacksAt('havoc_bane', time);
+    const havocStacks = enemyTimeline.statusStacksAt('havoc_bane', time);
     const memberDefIgnore = defIgnoreForMemberAt(
         sim.defIgnoreGates,
         sim.occupied.map(slot => ({ resonatorId: slot.build.resonatorId, chain: slot.build.chain ?? 0 })),
@@ -1103,7 +1105,7 @@ function memberTargetAt(sim, memberIndex, time,
 function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
     const build = sim.occupied[memberIndex].build;
     const own = applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
-        build.level ?? 90, statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset,
+        build.level ?? DEFAULT_RESONATOR_LEVEL, statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset,
             build.chain ?? 0));
 
     // Cap raises on the SHARED enemy, recorded BEFORE any stack lands so a stack
@@ -1141,8 +1143,8 @@ function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
  * team-buff timeline (it's already applied), never team-wide. Steps list it
  * for tooltip transparency.
  */
-function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, rotTime) {
-    const entries = incomingDisplayEntries(prevIncoming, sim.cursor, sim.cursor + rotTime, turn.prevReso?.name ?? '?');
+function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, segmentDuration) {
+    const entries = incomingDisplayEntries(prevIncoming, sim.cursor, sim.cursor + segmentDuration, turn.prevReso?.name ?? '?');
     if (!entries.length) return;
     const list = sim.timeline.memberStackedBuffWindows.get(turn.build.resonatorId) ?? [];
     list.push(...entries);
@@ -1154,15 +1156,15 @@ function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, rot
 
 /**
  * What one benched member's off-field actions land over an on-field window of
- * `rotTime` seconds (computeOffFieldContribution), or null when its kit has none.
+ * `segmentDuration` seconds (computeOffFieldContribution), or null when its kit has none.
  */
-function offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget) {
+function offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget) {
     const offSlot = sim.occupied[offMemberIndex];
-    const offReso = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
-    if (!offReso?.offFieldActions?.length) return null;
+    const offFieldResonator = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
+    if (!offFieldResonator?.offFieldActions?.length) return null;
 
     // Compute states ever active in the off-field member's rotation,
-    // used to gate requiresState actions (P10-2).
+    // used to gate requiresState actions.
     const offStateDefs = stateDefsForResonator(offSlot.build.resonatorId);
     let offMemberStates = null;
     if (offStateDefs.length > 0) {
@@ -1175,7 +1177,7 @@ function offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget) {
         build:         offSlot.build,
         dataset:       sim.dataset,
         stats:         sim.memberStats[offMemberIndex].stats,
-        windowSeconds: rotTime,
+        windowSeconds: segmentDuration,
         target:        memberTarget,   // shares the window's Havoc Bane DEF shred
         computeDamage,
         memberStates:  offMemberStates,
@@ -1188,12 +1190,12 @@ function offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget) {
  * on the segment clock, for a member whose gauge fills on any member's damage
  * (Jinhsi): her walk takes them, so a Stella Glamor late in her turn sees them.
  */
-function teammateHitsInWindow(sim, memberIndex, rotTime, memberTarget) {
+function teammateHitsInWindow(sim, memberIndex, segmentDuration, memberTarget) {
     if (!sim.teamIncomeDefs[memberIndex].some(def => def.onDamage)) return [];
     return sim.occupied.flatMap((_, offMemberIndex) => {
         if (offMemberIndex === memberIndex) return [];
-        const contrib = offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget);
-        return contrib ? offFieldActionEvents(contrib.actions, 0, rotTime) : [];
+        const contribution = offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget);
+        return contribution ? offFieldActionEvents(contribution.actions, 0, segmentDuration) : [];
     });
 }
 
@@ -1211,21 +1213,21 @@ function teammateHitsInWindow(sim, memberIndex, rotTime, memberTarget) {
  * Liberation-gated mechanic yet). sim.firedTriggers tracks the categories
  * each member has fired, populated as their own segments simulate.
  */
-function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
+function applyOffFieldContributions(sim, turn, { segmentDuration, memberTarget }) {
     for (let offMemberIndex = 0; offMemberIndex < sim.occupied.length; offMemberIndex++) {
         if (offMemberIndex === turn.memberIndex) continue;   // skip the on-field member
         const offSlot  = sim.occupied[offMemberIndex];
-        const offReso  = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
-        const contrib = offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget);
-        if (!contrib) continue;
+        const offFieldResonator = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
+        const contribution = offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget);
+        if (!contribution) continue;
 
         // Re-price every action the pipeline CAN resolve (one with a real
         // skillKey) through the ordinary damage lane, so it takes the owner's
         // buffs and can drive triggers/conditions like any other cast. The bare
         // formula figure is replaced, never added to.
         const { damage: simulatedDamage, steps: offFieldSteps } =
-            simulateOffFieldActions(sim, offMemberIndex, contrib, memberTarget, rotTime);
-        const bareDamage = contrib.actions
+            simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget, segmentDuration);
+        const bareDamage = contribution.actions
             .filter(entry => !offFieldSteps.some(step => step.offFieldAction === entry.action))
             .reduce((sum, entry) => sum + entry.damage, 0);
         const totalDamage = bareDamage + simulatedDamage;
@@ -1237,17 +1239,17 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
             const segment = {
                 slotIndex:     offSlot.slotIndex,
                 resonatorId:   offSlot.build.resonatorId,
-                resonatorName: offReso.name,
+                resonatorName: offFieldResonator.name,
                 buildId:       offSlot.build.id,
-                kind:          'offField',
+                kind:          SEGMENT_KIND.OFF_FIELD,
                 pass:          turn.pass,
                 // The on-field member's walk already took these hits (teammateHitsInWindow).
                 onFieldResonatorId: turn.build.resonatorId,
-                startTime:     sim.cursor - rotTime,
+                startTime:     sim.cursor - segmentDuration,
                 endTime:       sim.cursor,
                 damage:        totalDamage,
                 steps:         offFieldSteps,
-                offFieldActions: contrib.actions,
+                offFieldActions: contribution.actions,
                 simResult:     null,
             };
             sim.segments.push(segment);
@@ -1294,8 +1296,8 @@ function runFieldSummons(sim, pass) {
         if (!resonator?.fieldSummons?.length) return;
         const own = sim.segments.filter(segment => segment.resonatorId === build.resonatorId);
         const casts = [
-            ...own.filter(segment => segment.kind === 'intro' || segment.kind === 'rotation').flatMap(segment => segment.steps),
-            ...own.filter(segment => segment.kind === 'outro').map(segment => ({ skillKey: OUTRO_SWAP, startTime: segment.startTime })),
+            ...own.filter(segment => segment.kind === SEGMENT_KIND.INTRO || segment.kind === SEGMENT_KIND.ROTATION).flatMap(segment => segment.steps),
+            ...own.filter(segment => segment.kind === SEGMENT_KIND.OUTRO).map(segment => ({ skillKey: OUTRO_SWAP, startTime: segment.startTime })),
         ];
         const from = sim.fieldPricedUntil[memberIndex];
         for (const field of resonator.fieldSummons) {
@@ -1342,7 +1344,7 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
         resonatorId:   build.resonatorId,
         resonatorName: resonator?.name ?? `Resonator ${build.resonatorId}`,
         buildId:       build.id,
-        kind:          'offField',
+        kind:          SEGMENT_KIND.OFF_FIELD,
         pass,
         startTime:     hits[0].time,
         endTime:       hits[hits.length - 1].time,
@@ -1377,15 +1379,15 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
  *
  * @returns {{ damage: number, steps: Array }}
  */
-function simulateOffFieldActions(sim, offMemberIndex, contrib, memberTarget, rotTime) {
+function simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget, segmentDuration) {
     const offSlot = sim.occupied[offMemberIndex];
     const build = offSlot.build;
     const skillMap = effectiveSkillMap(sim.dataset, build.resonatorId) ?? {};
-    const windowStart = sim.cursor - rotTime;
+    const windowStart = sim.cursor - segmentDuration;
 
     let damage = 0;
     const steps = [];
-    for (const entry of contrib.actions) {
+    for (const entry of contribution.actions) {
         if (!offFieldActionIsSimulable(entry.action, skillMap)) continue;
         const hits = Math.max(0, Math.floor(entry.hits ?? 0));
         if (hits === 0) continue;
@@ -1407,7 +1409,7 @@ function simulateOffFieldActions(sim, offMemberIndex, contrib, memberTarget, rot
         // Spread the hits evenly across the elapsed window at their real cadence
         // — the status timeline reads these times, so they have to be ordered
         // and inside the window, not stacked at one instant.
-        const spacing = hits > 0 ? rotTime / hits : 0;
+        const spacing = hits > 0 ? segmentDuration / hits : 0;
         result.steps.forEach((step, index) => {
             steps.push({
                 ...step,
@@ -1477,7 +1479,7 @@ function recordOutroSwap(sim, turn) {
             resonatorId:   build.resonatorId,
             resonatorName: turn.name,
             buildId:       build.id,
-            kind:          'outro',
+            kind:          SEGMENT_KIND.OUTRO,
             pass:          turn.pass,
             startTime:     sim.cursor,
             endTime:       sim.cursor + OUTRO_CAST_TIME,
@@ -1587,7 +1589,7 @@ function stackedWindowsForSegment(segment) {
         // stay capped: once their wielder is off-field they do nothing.
         const lastStacks = samples.length ? samples[samples.length - 1].stacks : 0;
         let end = Math.min(window.end, lastLocalEnd);
-        if (teamWide && window.end > lastLocalEnd + 1e-6) {
+        if (teamWide && window.end > lastLocalEnd + WINDOW_EDGE_TOLERANCE) {
             samples.push({ start: lastLocalEnd + shift, end: window.end + shift, stacks: Math.max(lastStacks, 1) });
             end = window.end;
         }
@@ -1658,7 +1660,7 @@ function constantStackRuns(samples) {
     let current = null;
     for (const sample of (samples ?? [])) {
         if ((sample.stacks ?? 0) > 0) {
-            if (current && current.stacks === sample.stacks && Math.abs(current.end - sample.start) < 1e-6) current.end = sample.end;
+            if (current && current.stacks === sample.stacks && Math.abs(current.end - sample.start) < WINDOW_EDGE_TOLERANCE) current.end = sample.end;
             else { current = { start: sample.start, end: sample.end, stacks: sample.stacks }; runs.push(current); }
         } else current = null;
     }

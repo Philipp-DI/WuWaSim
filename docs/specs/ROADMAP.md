@@ -485,7 +485,7 @@ Why this order:
 - **Goal:** team-wide gauge income flows through the cross-segment carry.
 - **Depends on:** [Step 6: Segment seam](#step-6-segment-seam), [Step 18: Gauge definitions for all resonators](#step-18-gauge-definitions-for-all-resonators).
 - **Closes:** this step's own issue, [Team-wide gauge income: "any Resonator in the team casts" (Galbrena Afterflame, Sigrika Soliskin Vitality)](https://github.com/Philipp-DI/WuWaSim/issues/19).
-- **Proof:** number change. Size unmeasured. Measured 2026-12-22: only Jinhsi's and Galbrena's teams move, all up: Jinhsi's 6 surviving teams +12.3 % to +20.1 % team DPS (her own damage +36.6 % to +45.2 %; Incandescence now reaches its cap of 50 from team cycle 2), Galbrena's 7 +1.0 % to +2.5 % (her own +5.5 %). Sigrika's teams do not move: the gauge fills, but every effect that reads it is still dark (#20).
+- **Proof:** number change. Size unmeasured. Measured 2026-12-22: only Jinhsi's and Galbrena's teams move, all up: Jinhsi's 6 surviving teams +12.3 % to +20.1 % team DPS (her own damage +36.6 % to +45.2 %; Incandescence now reaches its cap of 50 from team cycle 2), Galbrena's 7 +1.0 % to +2.5 % (her own +5.5 %); both measured on the branch base 6607516. On the merged tip (64e18b9, against 3b1c106): Jinhsi's teams +16.78 % to +20.13 %, Galbrena's +1.24 % to +3.14 %. Sigrika's teams do not move: the gauge fills, but every effect that reads it is still dark (#20).
 - **Status:** done 2026-12-22 ([history](../history/2026-12-22-step-21-team-gauge-income.md)).
 - **Decided in:** [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84).
 

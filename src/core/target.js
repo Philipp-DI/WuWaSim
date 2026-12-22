@@ -22,6 +22,9 @@
 /** Level-90 enemy: the ToA convention the whole app reports against. */
 export const DEFAULT_ENEMY_LEVEL = 90;
 
+/** The level a build without one is priced at: the resonator level cap. */
+export const DEFAULT_RESONATOR_LEVEL = 90;
+
 /** 10% elemental RES — the value the UI has always used. */
 export const DEFAULT_ENEMY_RES = 0.1;
 

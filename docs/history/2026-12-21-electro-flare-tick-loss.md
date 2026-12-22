@@ -15,6 +15,13 @@
 
 - New `enemy-status.test.mjs` block: 10 → 5 → 2 → 1 → gone, Rage 2 consumed, Rage cap 10 / 13 under a raise, Hsin keep. Defs asserted equal to `status-damage.json`. Solo pinned totals unchanged (Buling's solo rotation ends before the first tick).
 - LOCK B: every Buling team falls 1.51–4.02 % teamDps (largest: 1105/1307/1104 22989 → 22065, 1307/1404/1409 −3.34 %, 1307/1506/1507 −3.24 %); 4 Buling teams leave rankings (1108, 1208, 1210, 1402 anchors). No non-Buling team moves except score renormalisation.
+- Own DPS per resonator, summed over the 344 teams matched in `data/wuwa-meta.json` at ce17c62^1 vs ce17c62 (scratch script; 25 teams moved, 7 left, 6 entered):
+
+  | Resonator | Teams | Own DPS before | After | Δ | Worst team |
+  | --- | --- | --- | --- | --- | --- |
+  | Buling (1307) | 25 | 69002 | 39831 | −42.28 % | −50.25 % (1307>1511>1603) |
+
+  The other 52 resonators are unmoved; Buling's mildest team is 1307>1509>1301 −35.69 %.
 - Accepted by the maintainer 2026-12-21: the Buling teams fall 1.5–4.0 % against the ticket's "understatement only" prediction, because the game's tick handler removes stacks the sim kept; Rage left unpriced.
 
 **[Residual Risks]**

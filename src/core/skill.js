@@ -102,11 +102,6 @@ export function gameHitCount(resolved) {
     return hits.reduce((sum, hit) => sum + hit.hitCount, 0);
 }
 
-/** A table row's game hit count; null when the data ships none (#94). */
-function rowHitCount(row) {
-    return row.hitCount ?? null;
-}
-
 function scaledHit(hit, factor) {
     const { result } = hit;
     return {
@@ -304,7 +299,8 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
             context.defIgnore = (target.defIgnore ?? 0) + externalDefIgnore + kitDefIgnore;
         }
         if (externalResReduce || kitResReduce) context.resReduce = externalResReduce + kitResReduce;
-        return { id: row.id, hitCount: rowHitCount(row), skill, result: computeDamage({ stats, skill, target, context: { ...context, fixedCrit: tuneRuptureFixedCrit(dmgType, build, resonator) } }) };
+        // A row's game hit count is null when the data ships none (#94).
+        return { id: row.id, hitCount: row.hitCount ?? null, skill, result: computeDamage({ stats, skill, target, context: { ...context, fixedCrit: tuneRuptureFixedCrit(dmgType, build, resonator) } }) };
     }), ...castExtraHits({ skillDef, build, dataset, stats, target, amplifyContext, activeEffects, skillKey, targetContext, states }, resonator)];
 
     // Also resolve any support rows (heal/shield) attached to this skillDef.

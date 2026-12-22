@@ -40,7 +40,9 @@ The row's full Detail text before condensation, verbatim (it holds the supersede
 
 Lupa S6: "Forte Circuit Dance With the Wolf is replaced with Dance With the Wolf: Climax". The game ships BOTH as damage rows (12070007001, 12070007002), so both resolve as ordinary skill keys and nothing stopped an S0 build from casting the S6 one — her own REFERENCE ROTATION does, inflating that step 1.35x and her whole rotation **8.13%**, in every meta team (`team-rank.js` builds members at chain 0). `CHAIN_LOCKED_SKILLS` + `resolveChainLockedRotation` SUBSTITUTE rather than drop, because the player presses the same input either way and the game decides which move comes out; dropping the step would understate by removing a cast that happens. The pair is reported as `chainLockedSubstitutions` rather than applied silently. A lock is only expressible when BOTH keys exist — Qiuyuan S3's Straw Cape in Drizzly Rain and Camellya S6's Perennial have NO rows at all, so those are missing-damage gaps (understating) and cannot be written as locks. Measured: 17 of 416 meta teams moved, all containing Lupa, all DOWN (-1.42%..-5.37%), zero non-Lupa teams touched
 
-## Gauge income is readable ON A CAST, and only there
+## Gauge income is read on a CAST and on a BULLET HIT
+
+Titled "Gauge income is readable ON A CAST, and only there" until 2026-12-22 (#18).
 
 ### 2026-10-07 — condensed to current truth
 
@@ -55,6 +57,24 @@ Superseded sentence, verbatim: "The trigger lane is extracted but NOT wired — 
 ### 2026-12-22 — teammates' rows wired (#19)
 
 Superseded text, verbatim: "Jinhsi's Incandescence, from her own Spectro hits within her segment (row `1304705001`); teammates' rows wait for team-wide income (#19)."
+
+### 2026-12-22 — bullet lane wired (#18); retitled from "Gauge income is readable ON A CAST, and only there"
+
+The DamageTrigger lane held no Changli or Camellya row (24 of its 26 rows are Jinhsi's); the income is on the bullet table. The row before this change, verbatim:
+
+| Gauge income is readable ON A CAST, and only there | Where a gauge's income is not on its damage instances (Changli's 40 all read `SpecialEnergy 0`), it is on the CAST: `DT_SkillInfo` row → `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*` (`data/gauge-income.json` ← `extract_gauge_income.py`). What it CANNOT see is income earned on a HIT: that lives in `db_PassiveSkill` (`DamageTrigger`, with its own CD) behind ExtraEffect chains, which is why Changli's Enflamement and Camellya's Crimson Bud show nothing in the cast lane and stay curated. The trigger lane is extracted and wired only where a curated entry states it as `onDamage` (`{ element, amount, cooldown }`, paid on the walk's per-step `damageHits`): Jinhsi's Incandescence, from her own Spectro hits within her segment (row `1304705001`); teammates' rows wait for team-wide income (#19). Read the magnitude through `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining a gauge by its own full size is a flat `add` of `-cap`, NOT a `spendAll` shape — a reader that looks only for `spendAll` misses half the roster's spends. History: `docs/history/rules/invariants-resources.md` |
+
+Condensed out of the row (now in `tools/extract/extract_gauge_defs.py`'s docstring): the join is one grant per hit of the bullet's own damage ids in the key's hit-map list, else, for a one-stage bullet with no damage id, the damage its montage's other bullets apply must name exactly one key that only montages firing it cast; a shared damage id, an ambiguous montage or a state-tag gate is refused with its reason; a buff gated on tag `…共鸣.共鸣N` counts from chain N (`chainHitGains`). `skill-join.json` row `1205005` names both True Sight keys.
+
+### 2026-12-22 — damage-table lane and Camellya's Crimson Bud wired (#18)
+
+The row before this change, verbatim:
+
+| Gauge income is read on a CAST and on a BULLET HIT | `data/gauge-income.json` (`extract_gauge_income.py`) reads three lanes. **Cast:** `DT_SkillInfo` `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*`. **Bullet hit** (#18): `DT_ReBulletDataMain` `执行逻辑.能量恢复类GE数组的Id` applies each buff to the attacker once per bullet STAGE, however many targets (`AllowedAddEnergyBuff`); `命中后对攻击者应用GE的Id` once per victim per hit. Only SpecialEnergy rows count (Changli's S2 Crit. Rate `1205900201` shares the list). `extract_gauge_defs.py` joins bullets to keys by montage identity, never `skill-join.json`, and lists what it cannot join exactly under `hitRefused`; the walk pays `hitGains` per cast (negative = spend), merged into the curated entry claiming the channel. **Trigger:** `db_PassiveSkill`, wired only as a curated `onDamage` (Jinhsi, row `1304705001`; teammates' rows wait for #19). NOT read yet: damage-table `SpecialEnergy1..5` columns (Camellya) and montage/GA buffs (Changli's Liberation +4, curated). Magnitude by `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining by the gauge's own size is a flat `add` of `-cap`, NOT `spendAll`. History: `docs/history/rules/invariants-resources.md` |
+
+### 2026-12-22 — merged onto #19's tip
+
+#19's teammate wiring replaces the branch's "teammates wait for #19". The row on the tip before this merge was the bullet-lane entry's row above, with #19's sentence (entry "teammates' rows wired") already in place; the only difference, verbatim: "Jinhsi's Incandescence (her 24 rows `13047{element}00{n}`; see "A team-wide gauge fills from EVERY member's segment")." in place of "Jinhsi's Incandescence, from her own Spectro hits within her segment (row `1304705001`); teammates' rows wait for team-wide income (#19)."
 
 ## A missing STATE is not one missing clause, and an aggregate is not a cause
 
@@ -99,30 +119,8 @@ The source glob before the change, verbatim:
   - "src/core/{opener,cooldowns,off-field,triggerability,team-energy,sim,team-sim}.js"
 ```
 
-## Gauge income is read on a CAST and on a BULLET HIT
-
-### 2026-12-22 — bullet lane wired (#18); retitled from "Gauge income is readable ON A CAST, and only there"
-
-The DamageTrigger lane held no Changli or Camellya row (24 of its 26 rows are Jinhsi's); the income is on the bullet table. The row before this change, verbatim:
-
-| Gauge income is readable ON A CAST, and only there | Where a gauge's income is not on its damage instances (Changli's 40 all read `SpecialEnergy 0`), it is on the CAST: `DT_SkillInfo` row → `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*` (`data/gauge-income.json` ← `extract_gauge_income.py`). What it CANNOT see is income earned on a HIT: that lives in `db_PassiveSkill` (`DamageTrigger`, with its own CD) behind ExtraEffect chains, which is why Changli's Enflamement and Camellya's Crimson Bud show nothing in the cast lane and stay curated. The trigger lane is extracted and wired only where a curated entry states it as `onDamage` (`{ element, amount, cooldown }`, paid on the walk's per-step `damageHits`): Jinhsi's Incandescence, from her own Spectro hits within her segment (row `1304705001`); teammates' rows wait for team-wide income (#19). Read the magnitude through `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining a gauge by its own full size is a flat `add` of `-cap`, NOT a `spendAll` shape — a reader that looks only for `spendAll` misses half the roster's spends. History: `docs/history/rules/invariants-resources.md` |
-
-Condensed out of the row (now in `tools/extract/extract_gauge_defs.py`'s docstring): the join is one grant per hit of the bullet's own damage ids in the key's hit-map list, else, for a one-stage bullet with no damage id, the damage its montage's other bullets apply must name exactly one key that only montages firing it cast; a shared damage id, an ambiguous montage or a state-tag gate is refused with its reason; a buff gated on tag `…共鸣.共鸣N` counts from chain N (`chainHitGains`). `skill-join.json` row `1205005` names both True Sight keys.
-
-### 2026-12-22 — damage-table lane and Camellya's Crimson Bud wired (#18)
-
-The row before this change, verbatim:
-
-| Gauge income is read on a CAST and on a BULLET HIT | `data/gauge-income.json` (`extract_gauge_income.py`) reads three lanes. **Cast:** `DT_SkillInfo` `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*`. **Bullet hit** (#18): `DT_ReBulletDataMain` `执行逻辑.能量恢复类GE数组的Id` applies each buff to the attacker once per bullet STAGE, however many targets (`AllowedAddEnergyBuff`); `命中后对攻击者应用GE的Id` once per victim per hit. Only SpecialEnergy rows count (Changli's S2 Crit. Rate `1205900201` shares the list). `extract_gauge_defs.py` joins bullets to keys by montage identity, never `skill-join.json`, and lists what it cannot join exactly under `hitRefused`; the walk pays `hitGains` per cast (negative = spend), merged into the curated entry claiming the channel. **Trigger:** `db_PassiveSkill`, wired only as a curated `onDamage` (Jinhsi, row `1304705001`; teammates' rows wait for #19). NOT read yet: damage-table `SpecialEnergy1..5` columns (Camellya) and montage/GA buffs (Changli's Liberation +4, curated). Magnitude by `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining by the gauge's own size is a flat `add` of `-cap`, NOT `spendAll`. History: `docs/history/rules/invariants-resources.md` |
-
 ## An extracted gauge is a CHANNEL; a curated entry NAMES it
 
 ### 2026-12-22 — a bullet hit also makes a channel a gauge (#18)
 
 Superseded phrase, verbatim: "the battle UI shows (`DT_SpecialEnergyBarInfo`) or a cast moves (`gauge-income.json` joined through `skill-join.json`)"
-
-### 2026-12-22 — merged onto #19's tip
-
-#19's teammate wiring replaces the branch's "teammates wait for #19". The row on the tip before this merge, verbatim:
-
-| Gauge income is readable ON A CAST, and only there | Where a gauge's income is not on its damage instances (Changli's 40 all read `SpecialEnergy 0`), it is on the CAST: `DT_SkillInfo` row → `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*` (`data/gauge-income.json` ← `extract_gauge_income.py`). What it CANNOT see is income earned on a HIT: that lives in `db_PassiveSkill` (`DamageTrigger`, with its own CD) behind ExtraEffect chains, which is why Changli's Enflamement and Camellya's Crimson Bud show nothing in the cast lane and stay curated. The trigger lane is extracted and wired only where a curated entry states it as `onDamage` (`{ element, amount, cooldown }`, paid on the walk's per-step `damageHits`): Jinhsi's Incandescence (her 24 rows `13047{element}00{n}`; see "A team-wide gauge fills from EVERY member's segment"). Read the magnitude through `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining a gauge by its own full size is a flat `add` of `-cap`, NOT a `spendAll` shape — a reader that looks only for `spendAll` misses half the roster's spends. History: `docs/history/rules/invariants-resources.md` |

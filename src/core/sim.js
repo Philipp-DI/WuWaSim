@@ -39,6 +39,7 @@ import { computeStateTimeline } from './rotation-state.js';
 import { resolveChainLockedRotation, resourceDefsForResonator, stateDefsForResonator, targetStackDefsForResonator, timingVariantFor } from './rotation-rules.js';
 import { soloStatusDamage, statusAmplifyWindows, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
 import { resolveTuneStrain } from './tune-break.js';
+import { DEFAULT_RESONATOR_LEVEL } from './target.js';
 
 // A rotation's hit total; one step of unknown count (null) makes it unknown.
 const addHits = (total, hitCount) => (total == null || hitCount == null ? null : total + hitCount);
@@ -362,8 +363,8 @@ export function echoStepTimeOf(echoDef) {
 
 /** echoStepTimeOf for the build's slot-0 echo. */
 export function resolveEchoStepTime(build, dataset) {
-    const slot0 = build?.echoes?.[0];
-    return echoStepTimeOf(slot0 ? dataset?.echoes?.find(echo => echo.id === slot0.id) : null);
+    const slotZeroEcho = build?.echoes?.[0];
+    return echoStepTimeOf(slotZeroEcho ? dataset?.echoes?.find(echo => echo.id === slotZeroEcho.id) : null);
 }
 
 // The complete provenance vocabulary — one per pipeline tier
@@ -632,6 +633,12 @@ function statusLaneOf({ sharedEnemy, steps, build, resonator, dataset, target, s
     return { statusDamage, statusTotal: statusDamage.total, totalDamage: skillDamage + statusDamage.total };
 }
 
+/** A hit `offset` seconds into step `stepIndex`, on segment gameTime, clipped to the step's gameTime end. */
+function stepHitAt(stepTimes, stepIndex, offset) {
+    const start = stepTimes.gameStart[stepIndex];
+    return Math.min(start + offset, Math.max(start, stepTimes.gameEnd[stepIndex]));
+}
+
 /**
  * Each step's damage hits as `{ at, element }` on segment gameTime, for gauge
  * income paid on a hit. A row with per-hit times lands on them; otherwise the
@@ -646,11 +653,9 @@ function damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes) {
         const rows = (skillMap[key]?.damageIds ?? [])
             .map(id => damageRows?.find(row => row.id === id)).filter(Boolean);
         if (!rows.length) return [];
-        const start = stepTimes.gameStart[i];
-        const latest = Math.max(start, stepTimes.gameEnd[i]);
         const offsets = rows.length === 1 && skillMap[key].hitTimes
             ? skillMap[key].hitTimes.map(hit => hit.at) : [skillMap[key].firstDamageAt ?? 0];
-        return rows.flatMap(row => offsets.map(offset => ({ at: Math.min(start + offset, latest), element: row.element })));
+        return rows.flatMap(row => offsets.map(offset => ({ at: stepHitAt(stepTimes, i, offset), element: row.element })));
     });
 }
 
@@ -671,8 +676,8 @@ function withTeamHits(damageHits, teamHits, stepTimes) {
 
 /** The name of the echo an `__echo__` step casts (slot 0), or null when the step casts nothing (resolveEchoSkill). */
 function equippedEchoName(build, dataset) {
-    const slot0 = build?.echoes?.[0];
-    const echoDef = slot0 ? dataset?.echoes?.find(echo => echo.id === slot0.id) : null;
+    const slotZeroEcho = build?.echoes?.[0];
+    const echoDef = slotZeroEcho ? dataset?.echoes?.find(echo => echo.id === slotZeroEcho.id) : null;
     return echoDef?.activeSkill?.rateByLevel?.length ? echoDef.name : null;
 }
 
@@ -688,11 +693,9 @@ function energyHitsOf(rotation, skillMap, stepTimes) {
     return rotation.map((key, i) => {
         const hitEnergy = skillMap[key]?.hitEnergy;
         if (!hitEnergy) return [];
-        const start = stepTimes.gameStart[i];
-        const latest = Math.max(start, stepTimes.gameEnd[i]);
         const hitTimes = skillMap[key].hitTimes;
         const offsetOf = (k) => (hitTimes?.length === hitEnergy.length ? hitTimes[k].at : skillMap[key].firstDamageAt ?? 0);
-        return hitEnergy.flatMap((energy, k) => (energy ? [{ at: Math.min(start + offsetOf(k), latest), energy }] : []));
+        return hitEnergy.flatMap((energy, k) => (energy ? [{ at: stepHitAt(stepTimes, i, offsetOf(k)), energy }] : []));
     });
 }
 
@@ -897,7 +900,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // nothing from `stats` and nothing from the effect pipeline.
         if (skillKey === TUNE_BREAK_STEP_KEY) {
             const { damage, element, enemyType } = resolveTuneBreakStep({
-                resonator, level: build.level ?? 90, target });
+                resonator, level: build.level ?? DEFAULT_RESONATOR_LEVEL, target });
             const node = resonator?.tuneBreak ?? {};
             const stepDuration = tuneBreakStepTimeOf(resonator);
             totalNonCrit += damage;
@@ -949,10 +952,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         }
 
         if (skillKey === ECHO_STEP_KEY) {
-            const slot0 = build.echoes?.[0];
-            const echoDef = slot0 ? dataset.echoes?.find(echo => echo.id === slot0.id) : null;
-            const resolved = slot0
-                ? resolveEchoSkill({ echo: slot0, dataset, stats, target })
+            const slotZeroEcho = build.echoes?.[0];
+            const echoDef = slotZeroEcho ? dataset.echoes?.find(echo => echo.id === slotZeroEcho.id) : null;
+            const resolved = slotZeroEcho
+                ? resolveEchoSkill({ echo: slotZeroEcho, dataset, stats, target })
                 : null;
             // Echo step time (resolveEchoStepTime, computed once above): 0 for a
             // parallel echo (Summon / direct attack — fact 3), ECHO_CAST_TIME for
@@ -968,7 +971,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                     skillType: 'echo', stepDuration, startTime: cursor, endTime: cursor + stepDuration,
                     freezeTime: 0, timingSource: 'estimated',
                     stepDamage: 0, stepCrit: 0, stepNonCrit: 0, hitCount: 0,
-                    resolved: null, missing: !slot0, states: stepStates,
+                    resolved: null, missing: !slotZeroEcho, states: stepStates,
                 });
                 // No echo equipped / no active skill → no cast, no energy.
                 // (Equipped echoes DO generate energy — see the resolved

@@ -440,9 +440,9 @@ export const STATE_DEFS = Object.freeze({
     ],
 
     // Galbrena — [Demon Hypostasis], entered by Resonance Skill - Ascent of
-    // Malice. ~~WRITTEN AND THEN HELD BACK, 2026-10-04, and the reason is a
-    // number I could not explain~~ — the number is now accounted for and the
-    // entry is live. Both halves of that hold were wrong, in opposite ways.
+    // Malice. The entry was held back on 2026-10-04 over an unexplained number;
+    // that number is now accounted for and the entry is live. Both halves of that
+    // hold were wrong, in opposite ways.
     //
     // THE HELD READING: enabling the state made her own damage rise 30.66% in her
     // geared meta team, which I read as "the gauge must be sitting at its cap of
@@ -1309,17 +1309,13 @@ export function swapInEntryForResonator(resonatorId) {
 // What still has to be curated, and why: the channel↔name link, and the gains
 // a cast does NOT state.
 //
-// ~~Income is unreadable and stays curated~~ — that held only while the Buff
-// table was undumped. `data/gauge-income.json` (tools/extract/
-// extract_gauge_income.py) now reads it: a DT_SkillInfo row's SkillBuff /
+// Income is read: `data/gauge-income.json` (tools/extract/
+// extract_gauge_income.py): a DT_SkillInfo row's SkillBuff /
 // SkillStartBuff / SkillEndBuff resolve to db_buff rows whose GameAttributeID is
 // an Energy/SpecialEnergy channel, giving the exact per-cast delta for 50
 // resonators. Denia's entry below is filled entirely from it.
 //
-// ~~The boundary that remains is the CAST: income earned on a HIT lives in
-// db_PassiveSkill behind ExtraEffect chains and is not modelled here, which is
-// why Changli's Enflamement (1 per True Sight hit) is still hand-written~~ —
-// a bullet hit's grant is read too (#18): `resourceDefsForResonator` merges the
+// A bullet hit's grant is read too (#18): `resourceDefsForResonator` merges the
 // channel's `hitGains` into the entry claiming it (CLAUDE.md, "Gauge income is
 // read on a CAST and on a BULLET HIT"). Cross-check a curated `gains` against
 // the extraction before trusting it; tests/gauge-income.test.mjs pins the ones
@@ -1346,17 +1342,8 @@ export const RESOURCE_DEFS = Object.freeze({
         gains: { liberation: 4 },
         spendAll: ['forte_heavy_flaming_sacrifice'],
     }],
-    // Camellya — "Camellya can hold up to 100 Crimson Pistils" (SpecialEnergy1Max
-    // 10000, so 100 per point; her Intro's buff 1603600001 adds 10000 = "recovers
-    // 100"). "Activating Forte Circuit's [Ephemeral] recovers 100" is kit text
-    // only. Her hits spend Pistils through each damage row's SpecialEnergy1
-    // (`hitEnergy`). "Consuming 10 Crimson Pistils ... obtains 1 Crimson Bud(s).
-    // Each bud lasts for 15s, stacking up to 10 times"; "When in [Budding Mode],
-    // Camellya cannot gain Crimson Buds"; "Casting [Ephemeral] consumes all
-    // Crimson Buds". The listeners' installer is not in the client data
-    // (unverified); 81603001004, a 10-Bud grant nothing references, is left out.
-    // Not wired: the +4 Concerto per 10 Pistils (1603906030), and "[Budding
-    // Mode] ends when all Crimson Pistils are consumed" (STATE_DEFS persists).
+    // Camellya (#18): the Ephemeral +100 Pistils is kit text only; her hits spend them (`hitEnergy`).
+    // Not wired: +4 Concerto per 10 Pistils (1603906030); Budding Mode ending on an empty Pistil gauge.
     1603: [{
         name: 'Crimson Pistil',
         channel: 1,
@@ -1371,25 +1358,14 @@ export const RESOURCE_DEFS = Object.freeze({
         blockedInState: 'Budding Mode',
         spendAll: ['forte_heavy_ephemeral'],
     }],
-    // Jinhsi — "Jinhsi can hold up to 50 Incandescence" (SpecialEnergy1Max 50,
-    // the bar on channel 1); Illuminous Epiphany "Consume[s] up to 50
-    // Incandescence, with each point […] granting bonus DMG Multiplier to
-    // [Stella Glamor]". `scalesDamageRows`: Stella Glamor's row carries that
-    // per-point value (`perPointMults`), paid on what the step consumes.
-    // Income ([Eras in Unity], team-wide, #19): 24 DamageTrigger rows
-    // 13047{element}00{n}, one set per element, each with its own cooldown.
-    // n=1: +1 on any damage, CD 3s; n=3: +2 when the hit's DamageSubType holds 0,
-    // which the kit calls a Coordinated Attack (hypothesis, unverified: the kit
-    // text is the only witness for the sub-type's meaning); n=2/n=4: the same
-    // at CD 1s, her Outro's "1 time(s) every 1s for 20s" (Temporal Bender).
+    // Jinhsi (#95, #19): `coordinated` reads DamageSubType 0 as the kit's Coordinated Attack, a hypothesis
+    // (unverified). S2 opens on 50: "restores 50 Incandescence while out of combat" (maintainer, 2026-12-22).
     1304: [{
         name: 'Incandescence',
         channel: 1,
         cap: 50,
         onDamage: [{ amount: 1, cooldown: 3 }, { amount: 2, cooldown: 3, coordinated: true }],
         fastAfterOutro: { cooldown: 1, duration: 20 },
-        // S2: "restores 50 Incandescence while staying out of combat for more
-        // than 4s", so an S2+ fight opens on 50 (maintainer, 2026-12-22).
         chainOverrides: { 2: { start: 50 } },
         spendAll: ['forte_heavy_illuminous_epiphany_stella_glamor'],
         scalesDamageRows: true,
@@ -1431,9 +1407,6 @@ export const RESOURCE_DEFS = Object.freeze({
     // — no isCap row exists for her — so those two numbers are the kit's, with
     // the extracted S3 branch as the cross-check that the mechanism is real.
     //
-    // ~~MODELLED AT FIGHT START ONLY. The kit's "once every 12s" means a later
-    // swap-in can restore the gauge again; the resource model has no swap-in
-    // trigger, so a multi-pass team sim refills only on the opening pass.~~
     // It is a CYCLE, not a one-shot: "This effect can be triggered once every
     // 12s" is a rate limit on a passive that re-checks its condition, so it
     // fires at fight start and every 12s of gameTime after. Both extracted rows
@@ -1441,9 +1414,7 @@ export const RESOURCE_DEFS = Object.freeze({
     // opening level and stays: a refill to a floor is idempotent, so the two
     // agree at t=0 by construction and a test asserts it.
     //
-    // ~~The tick is GATED on Stagecraft Form, because the base clause says "When
-    // Denia engages in combat in Stagecraft Form".~~ That withheld the whole
-    // Breakdown Form branch. The form does not decide WHETHER the passive fires,
+    // The form does not decide WHETHER the passive fires,
     // it decides HOW FAR it refills (maintainer, 2026-09-02): in Stagecraft Form
     // the passive generation stops at 2 Dark Cores, in Breakdown Form it is not
     // limited and fills to the gauge's own cap. The CAP itself is 3 in both
@@ -1546,7 +1517,7 @@ export const RESOURCE_DEFS = Object.freeze({
     // move any damage number today, only what a future legality check or
     // `stackTrigger.resource` clause could read.
     //
-    // ~~NOT MODELLED: HIT income~~ ("Dealing damage with Basic Attack - Aemeath,
+    // HIT income ("Dealing damage with Basic Attack - Aemeath,
     // Mid-air Attack, Dodge Counter, […] Sync Strike: Armament Merge and Sync
     // Strike: Call of Dawn recovers Synchronization Rate") is read from each
     // damage row's SpecialEnergy2 (`hitEnergy`, CLAUDE.md, "Gauge income is read
@@ -1797,9 +1768,7 @@ export const TARGET_STACK_DEFS = Object.freeze({
     // parser already read all three off the clause (`maxStacks: 4`,
     // `stackSeconds: 5.5`, `perStack: 0.05`). Only the stack SOURCE was missing.
     //
-    // ~~NOT in the trigger list: Mid-air Attack - Hellsent Barrage, since the kit
-    // names the Forte mid-air explicitly wherever it means it.~~ CORRECTED
-    // 2026-10-03 (maintainer): a bare category name covers the WHOLE category —
+    // Maintainer, 2026-10-03: a bare category name covers the WHOLE category —
     // "when a certain exact ability isn't listed, it refers to the whole
     // category" — so the Forte mid-air shares the Mid-air Attack group. The same
     // rule is why "Basic Attack" covers all four of her basic stages while Dodge

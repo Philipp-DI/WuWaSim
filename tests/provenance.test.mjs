@@ -134,6 +134,10 @@ const REGISTRY = [
     { file: 'src/core/cooldowns.js', name: 'EPS', values: [0.000001], status: 'technical', why: 'Float comparison epsilon.' },
     { file: 'src/core/opener.js', name: 'EPS', values: [0.000001], status: 'technical', why: 'Float comparison epsilon.' },
     { file: 'src/core/target-stacks.js', name: 'EPS', values: [0.000001], status: 'technical', why: 'Float comparison epsilon.' },
+    { file: 'src/core/enemy-status.js', name: 'SAME_TIME_TOLERANCE', values: [1e-9], status: 'technical', why: 'Float tolerance: two event times this close are one instant (the inline 1e-9 it names).' },
+    { file: 'src/core/enemy-status.js', name: 'JUST_BEFORE_SECONDS', values: [0.000001], status: 'technical', why: 'Offset that reads the stack count just before an instant (the inline 1e-6 it names).' },
+    { file: 'src/core/team-sim.js', name: 'WINDOW_EDGE_TOLERANCE', values: [0.000001], status: 'technical', why: 'Float tolerance at a buff-window edge (the inline 1e-6 it names).' },
+    { file: 'src/core/target.js', name: 'DEFAULT_RESONATOR_LEVEL', values: [90], status: 'convention', why: 'A build without a level is priced at the resonator level cap (the inline `?? 90` it names).' },
     { file: 'src/core/stat-priority.js', name: 'NEAR_ZERO', values: [0.000001], status: 'technical', why: 'Weights below this are treated as zero.' },
 ];
 

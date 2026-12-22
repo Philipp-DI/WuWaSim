@@ -12,6 +12,7 @@
 
 **[Verification Method]**
 - Test-first both commits (walk units, Changli merge, Lupa S6 gate, damage-instance clamp/consumed, Bud conversion/expiry/block/spendAll, data pins).
+- Commit 1 (6f457c0): No size was stated in advance; the maintainer accepted the measured size on 2026-12-22.
 - LOCK B, both commits: 0 of 351 teams move (diff `generatedAt` + `engineHash`). Commit 2's zero was predicted before measuring: no effect reads Pistil, Bud, Imagination, Void Particle, Conformal Charge, Synchronization Rate or an extracted channel.
 
 **[Residual Risks]**

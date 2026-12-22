@@ -13,11 +13,8 @@
  * at a given step.
  *
  * Income arrives two ways. A CAST grant is a constant attached to a skill key.
- * A TICK is a clock: ~~real-time ticks are out of scope, so a kit whose gauge
- * fills on a timer cannot be modelled here~~ they now are, on the gameTime axis,
- * because that is the axis the rest of the engine already runs its timers on.
- * ~~Income earned on a HIT (a DamageTrigger row in db_PassiveSkill) is modelled
- * only where a curated entry states it as `onDamage` (Jinhsi's Incandescence).~~
+ * A TICK is a clock on the gameTime axis, the axis the rest of the engine
+ * already runs its timers on.
  * Income earned on a HIT comes two ways: a bullet hit (`hitGains`, extracted
  * per cast from DT_ReBulletDataMain: Changli's Enflamement), and a curated
  * `onDamage` trigger row (Jinhsi's Incandescence). Income on ANY member's Echo

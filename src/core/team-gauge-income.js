@@ -10,6 +10,7 @@
 import { creditGaugeIncome } from './rotation-resources.js';
 import { resourceDefsForResonator } from './rotation-rules.js';
 import { ECHO_STEP_KEY } from './sim.js';
+import { SEGMENT_KIND } from './team-segment.js';
 
 const EMPTY_LEDGER = Object.freeze({ lastFiring: {}, fastUntil: null, echoNames: [] });
 
@@ -68,7 +69,7 @@ export function creditTeamGaugeIncome(sim, segment) {
     sim.teamIncomeDefs.forEach((defs, memberIndex) => {
         const receiverId = sim.occupied[memberIndex].build.resonatorId;
         const isOwn = receiverId === segment.resonatorId;
-        if (isOwn && (segment.kind === 'intro' || segment.kind === 'rotation')) return;
+        if (isOwn && (segment.kind === SEGMENT_KIND.INTRO || segment.kind === SEGMENT_KIND.ROTATION)) return;
         if (segment.onFieldResonatorId === receiverId) return;
         updateGauges(sim, memberIndex, (def, level, ledger) => creditGaugeIncome(def, level, ledger, events));
     });

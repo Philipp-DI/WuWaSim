@@ -307,11 +307,10 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
  * buffs.js teamWideWindowSpecs shapes them. The wielder's own copy stays in
  * weaponConditionalContribution, so these never reach the wielder twice.
  *
- * Simplification (CLAUDE.md, "Effects exact, timing within budget"): the rest
- * of lane 2 is credited to teammates for the whole rotation. Crit, ATK and
- * scoped amplify need per-hit stat re-resolution; an inflict, heal, Unison,
- * nested Heavy-extension or skill-id trigger is not derived. Cost: up to 9.71 %
- * team DPS on a meta team (the whole flat credit, Kumokiri on Chisa; 2026-12-21).
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): Crit, ATK and scoped amplify grants
+ * reach teammates for the whole rotation, not their window. Cost: up to 9.71 % team DPS with the residue
+ * below (Kumokiri on Chisa, 2026-12-21), over 1 %: filed as #145.
+ * Unmodelled trigger (#145): an inflict, heal, Unison, nested Heavy-extension or skill-id trigger is not derived.
  */
 export function weaponTeamWindowSpecs(build, dataset) {
     const weaponDef = build?.weapon ? dataset.weapons?.find(weapon => weapon.id === build.weapon.id) : null;
