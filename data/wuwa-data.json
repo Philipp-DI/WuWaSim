@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-22T06:46:18.043Z",
+  "generatedAt": "2026-12-22T07:17:51.881Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -285151,6 +285151,12 @@
           "14": 9.7032,
           "15": 11.0893,
           "16": 12.4755
+        },
+        "tickStackLoss": 0.5,
+        "overflow": {
+          "buffId": 10035000,
+          "maxStacks": 10,
+          "tickStackLoss": 1
         }
       },
       "aero_erosion": {

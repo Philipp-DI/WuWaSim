@@ -74,6 +74,12 @@
     "14": 9.7032,
     "15": 11.0893,
     "16": 12.4755
+   },
+   "tickStackLoss": 0.5,
+   "overflow": {
+    "buffId": 10035000,
+    "maxStacks": 10,
+    "tickStackLoss": 1.0
    }
   },
   "aero_erosion": {
