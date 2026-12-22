@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-21T12:58:39.555Z",
+  "generatedAt": "2026-12-22T06:50:08.591Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -249421,7 +249421,6 @@
           ]
         },
         "timingSource": "curated",
-        "timingProvisional": "state",
         "hitTimes": [
           {
             "at": 0.7335,
@@ -249516,21 +249515,6 @@
           ]
         },
         "timingSource": "curated",
-        "timingProvisional": "state",
-        "variants": [
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start01.uasset",
-            "stepDuration": 1.1579,
-            "resolvesAt": 0.4853,
-            "freezeTime": null
-          },
-          {
-            "montage": "FemaleMS/Rebecca/CommonAnim/AM_QTE_M_Start02.uasset",
-            "stepDuration": 1.1579,
-            "resolvesAt": 0.4853,
-            "freezeTime": null
-          }
-        ],
         "hitTimes": [
           {
             "at": 0.4855,

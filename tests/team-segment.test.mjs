@@ -45,10 +45,11 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         same(TEAM_INPUTS_READ.outro, ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('off-field reads all but the incoming amplify',
         same(TEAM_INPUTS_READ.offField, ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('carry: rotation reads and writes all three', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks'])
-        && same(CARRY_WRITTEN.rotation, ['fires', 'resources', 'resourceTicks']));
-    assert('carry: the Intro carries the gauges, not the fires', same(CARRY_READ.intro, ['resources', 'resourceTicks'])
-        && same(CARRY_WRITTEN.intro, ['resources', 'resourceTicks']));
+    assert('carry: rotation reads and writes all four', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks', 'states'])
+        && same(CARRY_WRITTEN.rotation, ['fires', 'resources', 'resourceTicks', 'states']));
+    // States since #33: Rebecca's Intro switches her mode, and her rotation starts in it.
+    assert('carry: the Intro carries the gauges and states, not the fires', same(CARRY_READ.intro, ['resources', 'resourceTicks', 'states'])
+        && same(CARRY_WRITTEN.intro, ['resources', 'resourceTicks', 'states']));
     assert('carry: off-field reads the fires and writes nothing', same(CARRY_READ.offField, ['fires'])
         && same(CARRY_WRITTEN.offField, []));
     assert('carry: the Outro neither reads nor writes', same(CARRY_READ.outro, []) && same(CARRY_WRITTEN.outro, []));
