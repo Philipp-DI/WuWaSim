@@ -61,6 +61,7 @@ mapping is not guessable — look it up here rather than inferring it.
 | **ConfigDB** | The ~500 `db_*.db` SQLite files of `(Id, BinData)` FlatBuffers rows, plus the client's own JS accessors that spell out every field's offset and type — so the schema is READ, never guessed (`tools/extract/configdb.py`). |
 | **name-map skew** | A package whose `.uexp` addresses one MORE name-table entry than its `.uasset` declares, desynchronising the property walk. Confirmed on Lucilla (`FemaleXL/Luosela`); `parse_datatable`'s `repair_vocabulary` recovers it. |
 | **bullet chain** | montage notify → bullet → damage id, the exact-identity join from an animation to the hits it produces (`data/bullet-timings.json`). The alternative — prefix-matching a damage id against `DT_SkillInfo` row ids — is coarser because rows are shared. **The two id spaces differ** for E/Q/Intro: a DT row id is not a prefix of those damage ids. |
+| **bullet volley** | One distinct instant at which an ability's animation fires its damaging bullets (`damageAt`, `damageCount`). Several bullets, and several **hits**, can share one volley: Sanhua's Heavy Attack is 5 hits in 2 volleys. The hover box counts volleys; the "N hits" label counts game hits (#94). |
 | **folder suffixes** | `_GD` = an alternate combat form worth indexing (Aemeath's mech). `_FP`, `_Rogue`/`_Rouge`, `_photos`, `_story`, `_MainLine`, `_TowerDefense` = non-combat or mode-specific variants that REUSE the combat id space with different numbers — never merge them. |
 
 ---

@@ -77,20 +77,24 @@ function switchLine(switchBehavior, sawTheAnimation) {
     return sawTheAnimation ? '✅ Keeps resolving after a switch' : '';
 }
 
+// `damageCount` counts distinct bullet fire instants (map-timings.mjs
+// damageInstants), not game hits: a volley may land several hits (#94).
+const volleys = count => `${count} bullet volley${count === 1 ? '' : 's'}`;
+
 // What acting at the queue point actually costs. The timestamp alone does not
 // say — the consequence does. "0 of N" reads as a contradiction next to a
 // First-DMG time that rounds to the same number, so total loss is worded apart.
 function cancelCostLine(def) {
     const landed = def.damageBeforeNextAtt;
     if (!(def.damageCount > 0) || !(landed < def.damageCount)) return null;
-    return landed === 0
-        ? `⚠ Acting there loses all ${def.damageCount} hits`
-        : `⚠ Acting there lands only ${landed} of ${def.damageCount} hits`;
+    if (landed > 0) return `⚠ Acting there lands only ${landed} of ${volleys(def.damageCount)}`;
+    return def.damageCount === 1 ? '⚠ Acting there loses its 1 bullet volley'
+        : `⚠ Acting there loses all ${volleys(def.damageCount)}`;
 }
 
 // The measured instants, in the order a player experiences them.
 function timingLines(def) {
-    const hits = def.damageCount > 1 ? ` (${def.damageCount} hits)` : '';
+    const hits = def.damageCount > 1 ? ` (${volleys(def.damageCount)})` : '';
     return [
         typeof def.firstDamageAt === 'number' && `First DMG at ${secondsLabel(def.firstDamageAt)}`,
         typeof def.resolvesAt === 'number' && `Fully resolves at ${secondsLabel(def.resolvesAt)}${hits}`,
