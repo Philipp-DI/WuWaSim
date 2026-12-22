@@ -764,7 +764,7 @@ export const STAGE_GRANTS = Object.freeze({
     // Lucilla — Mid-air Attack / Compensate / Spotlight: "[Normal Attack]
     // shortly after casting this skill to cast [Basic Attack Stage 2]";
     // Mid-air Reminiscence → Tracing Forms Stage 2; Dodge Counter
-    // Reminiscence → Tracing Forms Stage 3.
+    // Reminiscence / Intro (Clip It: Hard Cut) → Tracing Forms Stage 3.
     1109: {
         basic_2: {
             after: ['midair_mid_air_attack', 'skill_compensate', 'skill_spotlight'],
@@ -775,18 +775,23 @@ export const STAGE_GRANTS = Object.freeze({
             note: 'Mid-air Attack - Reminiscence chains into Basic - Tracing Forms Stage 2.',
         },
         liberation_tracing_forms_3: {
-            after: ['liberation_dodge_counter_reminiscence'],
-            note: 'Dodge Counter - Reminiscence chains into Basic - Tracing Forms Stage 3.',
+            after: ['liberation_dodge_counter_reminiscence', 'intro_hard_cut'],
+            note: 'Dodge Counter - Reminiscence / Intro (Clip It: Hard Cut) chain into Basic - Tracing Forms Stage 3.',
         },
     },
 
     // Lupa — "After [Dodge Counter], Basic Attack [Starfall], Resonance Skill
     // [Shewolf's Hunt], or Resonance Skill [Feral Fang], Normal Attack in
-    // time to cast [Basic Attack Stage 2]."
+    // time to cast [Basic Attack Stage 2]." Intro: "[Normal Attack] following
+    // Intro Skill [Try Focusing, Eh?] to cast [Mid-air Attack Stage 3]."
     1207: {
         basic_2: {
             after: ['basic_dodge_counter', 'basic_starfall', 'skill_damage', 'skill_feral_fang'],
             note: 'Dodge Counter / Starfall / Shewolf’s Hunt / Feral Fang chain into Basic Attack Stage 2.',
+        },
+        midair_mid_air_attack_3: {
+            after: ['intro_skill_damage'],
+            note: 'Intro (Try Focusing, Eh?) chains into Mid-air Attack Stage 3.',
         },
     },
 
@@ -848,8 +853,10 @@ export const STAGE_GRANTS = Object.freeze({
         },
     },
 
-    // Aemeath — Intro: "[Resonance Skill] … shortly after casting this skill
-    // to cast [Basic Attack - Mech Stage 3] automatically"; Liberation
+    // Aemeath — Intro Songs Across the Universe: Normal Attack → Aemeath
+    // Stage 3, Form Switch → Mech Stage 3; Debut of Meteoric Radiance: Normal
+    // Attack → Mech Stage 3, Form Switch → Aemeath Stage 3. Form Switch has no
+    // skill-map key, so both paths read as Intro → stage; Liberation
     // Overdrive: "[Normal Attack] shortly after casting this skill to cast
     // [Basic Attack - Mech Stage 2]"; Seraphic Duet Overture: "Switch into the
     // Mech form … [Normal Attack] within a certain period of time to cast
@@ -858,8 +865,8 @@ export const STAGE_GRANTS = Object.freeze({
     // Aemeath Stage 2]"; Heavy Charged II → Aemeath Stage 3.
     1210: {
         skill_mech_3: {
-            after: ['intro_debut_of_meteoric_radiance'],
-            note: 'Intro (Debut of Meteoric Radiance): Form Switch shortly after casts Basic - Mech Stage 3.',
+            after: ['intro_debut_of_meteoric_radiance', 'intro_songs_across_the_universe'],
+            note: 'Intro (Debut: Normal Attack; Songs: Form Switch) chains into Basic - Mech Stage 3.',
         },
         skill_mech_2: {
             after: ['liberation_heavenfall_edict_overdrive', 'forte_heavy_seraphic_duet_overture'],
@@ -870,8 +877,8 @@ export const STAGE_GRANTS = Object.freeze({
             note: 'Seraphic Duet: Encore switches back to Aemeath and chains into Basic - Aemeath Stage 2.',
         },
         basic_aemeath_3: {
-            after: ['heavy_mech_charged_ii'],
-            note: 'Heavy Attack Charged II chains into Basic - Aemeath Stage 3.',
+            after: ['heavy_mech_charged_ii', 'intro_songs_across_the_universe', 'intro_debut_of_meteoric_radiance'],
+            note: 'Heavy Attack Charged II / Intro (Songs: Normal Attack; Debut: Form Switch) chain into Basic - Aemeath Stage 3.',
         },
     },
 
@@ -905,6 +912,46 @@ export const STAGE_GRANTS = Object.freeze({
         },
     },
 
+    // Jingran — Intro: "While in the [Yin Vessel] state, or hold [Normal
+    // Attack] shortly after casting this skill to cast [Basic Attack - Drink
+    // Soul Stage 2]"; the same for [Yang Font] → Devil's Bane Stage 2. The
+    // family cast already names the state, so adjacency is the whole gate.
+    1212: {
+        basic_drink_soul_2: {
+            after: ['intro'],
+            note: 'Intro (Yin Vessel) chains into Basic - Drink Soul Stage 2.',
+        },
+        basic_devil_s_bane_2: {
+            after: ['intro'],
+            note: 'Intro (Yang Font) chains into Basic - Devil’s Bane Stage 2.',
+        },
+    },
+
+    // Hsin — Intro (Answering Form): "[Normal Attack] within a short time to
+    // cast [Basic Attack - Answering Form Stage 3] (when in [Resonance Mode -
+    // Unison]) or [… Stage 4] (when in [Resonance Mode - Electro Flare])";
+    // Manifold Unison → Stage 3. The Intro keys carry the mode in their name.
+    1311: {
+        basic_answering_form_3: {
+            after: ['intro_answering_form_dmg_in_resonance_mode_unison', 'intro_answering_form_manifold_unison'],
+            note: 'Intro (Answering Form, Unison) / Manifold Unison chain into Basic - Answering Form Stage 3.',
+        },
+        basic_answering_form_4: {
+            after: ['intro_answering_form_dmg_in_resonance_mode_electro_flare'],
+            note: 'Intro (Answering Form, Electro Flare) chains into Basic - Answering Form Stage 4.',
+        },
+    },
+
+    // Suoming — Intro Thunder Rending and Whirling Thunder (Unison): "[Normal
+    // Attack] shortly after casting this skill to chain into [Basic Attack -
+    // Unfurled Canopy: Whirling Thunder Stage 2]."
+    1312: {
+        basic_unfurled_canopy_whirling_thunder_2: {
+            after: ['intro_unfurled_canopy_thunder_rending', 'intro_unfurled_canopy_whirling_thunder_unison'],
+            note: 'Intro (Thunder Rending / Whirling Thunder) chains into Whirling Thunder Stage 2.',
+        },
+    },
+
     // Yinlin — MAINTAINER-VERIFIED IN-GAME (2026-07-05), not described in any
     // kit text: her Intro chains directly into Basic Attack Stage 4 (Prydwen's
     // community rotation uses it; confirmed correct in-game).
@@ -921,16 +968,6 @@ export const STAGE_GRANTS = Object.freeze({
         basic_4: {
             after: ['skill_thunder_talisman'],
             note: 'Right after Resonance Skill (Thunder Talisman), Normal Attack performs Basic Attack Stage 4.',
-        },
-    },
-
-    // Rebecca — Skill "It's Big Boomin' Time!" / Intro "Yo, It's Big Boomin'
-    // Time!": "[Normal Attack] shortly after casting this skill to follow up
-    // with [Basic Attack - Guts] Stage 2."
-    1308: {
-        basic_guts_2: {
-            after: ['skill_it_s_big_boomin_time', 'intro_yo_it_s_big_boomin_time'],
-            note: 'It’s Big Boomin’ Time! (skill or intro) chains into Basic - Guts Stage 2.',
         },
     },
 
@@ -979,7 +1016,8 @@ export const STAGE_GRANTS = Object.freeze({
     },
 
     // Cartethyia — Intro: "[Normal Attack] shortly after … to perform [Basic
-    // Attack - Cartethyia Stage 2]"; Mid-air Fleurdelys Stage 3 has DIRECT
+    // Attack - Cartethyia Stage 2]"; Intro (Fleurdelys) → Fleurdelys Stage 2
+    // (forte_basic_*); Mid-air Fleurdelys Stage 3 has DIRECT
     // hold entry ("While airborne, hold [Normal Attack] to cast [Mid-air
     // Attack - Fleurdelys Stage 3]"); Mid-air 3 / May Tempest chain into
     // Fleurdelys Basic Stage 3.
@@ -987,6 +1025,10 @@ export const STAGE_GRANTS = Object.freeze({
         basic_2: {
             after: ['intro_sword_to_mark_tide_s_trace'],
             note: 'Intro (Sword to Mark Tide’s Trace) chains into Basic - Cartethyia Stage 2.',
+        },
+        forte_basic_2: {
+            after: ['intro_sword_to_call_for_freedom'],
+            note: 'Intro (Sword to Call for Freedom) chains into Basic - Fleurdelys Stage 2.',
         },
         forte_heavy_mid_air_attack_3: {
             free: true,
@@ -1092,7 +1134,8 @@ export const STAGE_GRANTS = Object.freeze({
     // Luuk Herssen — Dodge Counter: "[Normal Attack] right after casting this
     // skill to cast [Basic Attack Stage 3]." Mid-air stages 2–3 exist only as
     // named Scythe variants (no trailing digit → invisible to the stage
-    // parser), so Stage 4's real predecessors are curated here.
+    // parser), so Stage 4's real predecessors are curated here. For the same
+    // reason his Intro → Mid-air Stage 2 (Scythe) needs no grant.
     1510: {
         basic_3: {
             after: ['basic_ground_dodge_counter'],
@@ -1104,15 +1147,16 @@ export const STAGE_GRANTS = Object.freeze({
         },
     },
 
-    // Lucy — Pulse Interference → Basic 2; Heavy 1 → Basic 3; Dodge Counter →
+    // Lucy — Pulse Interference / Intro (outside Algorithm Compaction) → Basic
+    // 2; Intro (in Algorithm Compaction) → Thread Shredding 2; Heavy 1 → Basic 3; Dodge Counter →
     // Basic 4; Heavy Stage 2 reachable by holding after Basic 3 / Dodge
     // Counter / Pulse Interference ("Hold [Normal Attack] shortly after …
     // lands to cast [Heavy Attack Stage 2]"); the three Threading heavies and
     // Deadlock chain into Thread Shredding Stage 2.
     1511: {
         basic_2: {
-            after: ['skill_pulse_interference'],
-            note: 'Resonance Skill (Pulse Interference) chains into Basic Attack Stage 2.',
+            after: ['skill_pulse_interference', 'intro_outdated_hallucination'],
+            note: 'Resonance Skill (Pulse Interference) / Intro chain into Basic Attack Stage 2.',
         },
         basic_3: {
             after: ['heavy_1'],
@@ -1127,8 +1171,8 @@ export const STAGE_GRANTS = Object.freeze({
             note: 'Hold after Basic 3 / Dodge Counter / Pulse Interference casts Heavy Attack Stage 2 directly.',
         },
         basic_thread_shredding_2: {
-            after: ['heavy_single_threading', 'heavy_dual_threading', 'heavy_multithreading', 'skill_deadlock'],
-            note: 'Single/Dual/Multi-threading heavies and Deadlock chain into Thread Shredding Stage 2.',
+            after: ['heavy_single_threading', 'heavy_dual_threading', 'heavy_multithreading', 'skill_deadlock', 'intro_outdated_hallucination'],
+            note: 'Single/Dual/Multi-threading heavies, Deadlock and the Intro (in Algorithm Compaction) chain into Thread Shredding Stage 2.',
         },
     },
 

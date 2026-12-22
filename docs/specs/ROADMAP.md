@@ -494,7 +494,7 @@ and lands between steps. Placements are from
 
 - After [Step 4](#step-4-freeze-phase): ["stacking up to N times" clauses read flat, and skillNodeEffects has no override slot namespace](https://github.com/Philipp-DI/WuWaSim/issues/20) — number change.
 - After [Step 4](#step-4-freeze-phase): [Effect-override backlog: 96 of 398 chain/inherent effects have trigger:unknown](https://github.com/Philipp-DI/WuWaSim/issues/31) — number change, ongoing.
-- After [Step 6](#step-6-segment-seam): [Intro → attack-chain stage grants: 7 resonators missing, 2 partial, Rebecca stale](https://github.com/Philipp-DI/WuWaSim/issues/77) — number change.
+- ~~After [Step 6](#step-6-segment-seam): [Intro → attack-chain stage grants: 7 resonators missing, 2 partial, Rebecca stale](https://github.com/Philipp-DI/WuWaSim/issues/77) — number change.~~ Done 2026-12-21 (`docs/history/2026-12-21-intro-stage-grants.md`).
 - After [Step 7](#step-7-rotation-breakdown-and-team-clock-stamps): [Show a live minimum/recommended ER target per team member](https://github.com/Philipp-DI/WuWaSim/issues/68) — feature.
 - After [Step 7](#step-7-rotation-breakdown-and-team-clock-stamps): [Team timing: page subtracts freezes team-wide, engine per member. Which matches the game?](https://github.com/Philipp-DI/WuWaSim/issues/62) — also needs a game fact; UI number change.
 - After [Step 8](#step-8-one-enemy-timeline): [Denia Erosion Field / AFFLICTION_TRIGGERS and Aemeath S2.2 Tune Rupture: statusGrant values paid nowhere](https://github.com/Philipp-DI/WuWaSim/issues/21) — number change.

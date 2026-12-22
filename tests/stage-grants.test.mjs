@@ -235,5 +235,61 @@ const analyze = (rid, rotation) => analyzeRotation(rotation, {
     assert('reference rotations stay free of sequence warnings', sequenceTotal === 0);
 }
 
+// ── Intro → attack-chain stage grants stated in the Intro's own text (#77) ───
+// Each row quotes the game text in autoSkillMap.<id>.<intro>.desc. A grant is
+// keyed to the exact Intro variant that states it, so a sibling variant
+// without the sentence still warns.
+{
+    const introGrants = [
+        // "Clip It: Hard Cut … [Normal Attack] shortly after … [Basic Attack - Tracing Forms Stage 3]"
+        [1109, 'intro_hard_cut', 'liberation_tracing_forms_3'],
+        // "[Normal Attack] following Intro Skill [Try Focusing, Eh?] to cast [Mid-air Attack Stage 3]"
+        [1207, 'intro_skill_damage', 'midair_mid_air_attack_3'],
+        // "hold [Normal Attack] shortly after … [Basic Attack - Drink Soul Stage 2]" / "… Devil's Bane Stage 2"
+        [1212, 'intro', 'basic_drink_soul_2'],
+        [1212, 'intro', 'basic_devil_s_bane_2'],
+        // Answering Form: Stage 3 (Resonance Mode - Unison) / Stage 4 (Electro Flare); Manifold Unison → Stage 3
+        [1311, 'intro_answering_form_dmg_in_resonance_mode_unison', 'basic_answering_form_3'],
+        [1311, 'intro_answering_form_dmg_in_resonance_mode_electro_flare', 'basic_answering_form_4'],
+        [1311, 'intro_answering_form_manifold_unison', 'basic_answering_form_3'],
+        // Thunder Rending / Whirling Thunder (Unison) → "[Basic Attack - Unfurled Canopy: Whirling Thunder Stage 2]"
+        [1312, 'intro_unfurled_canopy_thunder_rending', 'basic_unfurled_canopy_whirling_thunder_2'],
+        [1312, 'intro_unfurled_canopy_whirling_thunder_unison', 'basic_unfurled_canopy_whirling_thunder_2'],
+        // Lucy: not in Algorithm Compaction → Basic Stage 2; in it → Thread Shredding Stage 2
+        [1511, 'intro_outdated_hallucination', 'basic_2'],
+        [1511, 'intro_outdated_hallucination', 'basic_thread_shredding_2'],
+        // Aemeath: Songs → NA → Aemeath Stage 3, → Form Switch → Mech Stage 3;
+        // Debut → NA → Mech Stage 3, → Form Switch → Aemeath Stage 3
+        [1210, 'intro_songs_across_the_universe', 'basic_aemeath_3'],
+        [1210, 'intro_songs_across_the_universe', 'skill_mech_3'],
+        [1210, 'intro_debut_of_meteoric_radiance', 'skill_mech_3'],
+        [1210, 'intro_debut_of_meteoric_radiance', 'basic_aemeath_3'],
+        // Cartethyia: Fleurdelys - Sword to Call for Freedom → "[Basic Attack - Fleurdelys Stage 2]"
+        [1409, 'intro_sword_to_call_for_freedom', 'forte_basic_2'],
+    ];
+    for (const [rid, intro, target] of introGrants) {
+        const result = analyze(rid, [intro, target]);
+        assert(`${rid}: ${intro} → ${target} is legal`,
+            !result.warnings.some(w => w.skillKey === target));
+        assert(`${rid}: ${intro} → ${target} shows an after-chip`,
+            result.chips.some(c => c.skillKey === target && c.kind === 'after'));
+    }
+
+    // Variants whose text states no such grant keep warning.
+    const notGranted = [
+        [1207, 'intro_nowhere_to_run', 'midair_mid_air_attack_3'],
+        [1311, 'intro_answering_form_dmg_in_resonance_mode_unison', 'basic_answering_form_4'],
+        [1109, 'intro_clip_it', 'liberation_tracing_forms_3'],
+        // Rebecca: the 3.5 data refresh (2bc11e0) dropped the "[Basic Attack -
+        // Guts] Stage 2" sentence from both the Skill and the Intro text.
+        [1308, 'intro_yo_it_s_big_boomin_time', 'basic_guts_2'],
+        [1308, 'skill_it_s_big_boomin_time', 'basic_guts_2'],
+    ];
+    for (const [rid, cast, target] of notGranted) {
+        assert(`${rid}: ${cast} → ${target} still warns (no grant in the text)`,
+            analyze(rid, [cast, target]).warnings.some(w => w.skillKey === target));
+    }
+}
+
 console.log(`\nstage-grants: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);
