@@ -363,12 +363,19 @@ export const STATE_DEFS = Object.freeze({
     // Guts's 15% target DEF ignore (verified unparsed: zero "Huntress mode" /
     // "Guts mode" effect entries in wuwa-data.json). Binding those two
     // clauses to this state is a separate follow-up, not done here.
+    // Her mode is the CHARACTER's, so it carries from segment to segment and
+    // picks the Intro she casts on swap-in ("When in the Huntress mode, upon
+    // casting Intro Skill …"; #33).
     1308: [
         { name: 'Huntress Mode',
           initiallyActive: true,
+          carriesAcrossSegments: true,
+          castsIntro: 'intro_yo_it_s_big_boomin_time',
           enter: { keys: ['skill_come_n_get_me', 'intro_hey_leadhead_come_n_get_me'] },
           exit:  { mode: 'consumedBy', keys: ['skill_it_s_big_boomin_time', 'intro_yo_it_s_big_boomin_time'] } },
         { name: 'Guts Mode',
+          carriesAcrossSegments: true,
+          castsIntro: 'intro_hey_leadhead_come_n_get_me',
           enter: { keys: ['skill_it_s_big_boomin_time', 'intro_yo_it_s_big_boomin_time'] },
           exit:  { mode: 'consumedBy', keys: ['skill_come_n_get_me', 'intro_hey_leadhead_come_n_get_me'] } },
     ],
@@ -622,8 +629,9 @@ export function stateDefsForResonator(resonatorId) {
 // and Creation's Zenith — are themselves airborne-capable but carry
 // `skillType: 'forte_heavy'`, not `'midair'`, so a chain reaching Conjuration
 // through one of THEM while airborne still falls through to the ground
-// default; a known, conservative approximation (no physics model exists to
-// do better), not a defect this table can close.
+// default. Whether she is still airborne after them depends on where the
+// Phantasmic Imprint sits, and no position model exists.
+// Simplification (CLAUDE.md, "Effects exact, timing within budget"): Conjuration after an airborne Stroke of Genius or Creation's Zenith takes the ground timing (1.180s, not 0.567s). Cost: 0 % on her reference rotation (it never casts Conjuration after either; maintainer accepted, 2026-12-22, #33).
 //
 // Lucy's Intro is the one verified `whenState` case (2026-10-02). Her kit
 // states the Intro behaves differently inside the state in its own text ("If
@@ -636,7 +644,7 @@ export function stateDefsForResonator(resonatorId) {
 // dodge-counter) and on nothing else — so `AM_Sp_SkillQte` (1.067s) is the
 // Compaction authoring of `AM_SkillQte` (0.733s), which is the default.
 //
-// THREE of the six needsStateModel resonators have no entry here, each for a
+// Brant and Camellya, flagged needsStateModel, have no entry here, each for a
 // measured reason rather than for want of effort (OPEN-ITEMS 22):
 // → Brant's four keys (midair_mid_air_attack_1..4): three have exactly one
 //   montage candidate in the export (nothing to select between) and the
@@ -648,11 +656,9 @@ export function stateDefsForResonator(resonatorId) {
 //   (1.863s) for the hold that casts Blazing Waltz. Blossom Mode is a
 //   CASTABILITY precondition for the whole Waltz chain, not a selector
 //   between those two authorings.
-// → Rebecca's two Intro keys: likewise already resolved, and by a
-//   `pinnedMontage` each (`AM_QTE_S` 1.533s for the Huntress intro,
-//   `AM_QTE_M_Start01` 1.158s for the Guts one). Her Huntress/Guts mode
-//   decides WHICH OF THE TWO KEYS is cast, which is an `introKeyFor`
-//   question, not a per-key variant one.
+// Rebecca's two Intro keys left that list (#33): each is settled by its own
+// `pinnedMontage`, and her carried mode picks WHICH key is cast
+// (`castsIntro` in STATE_DEFS[1308], read by team-segment.js's introKeyFor).
 export const TIMING_VARIANT_RULES = Object.freeze({
     1105: {
         forte_heavy_ha_conjuration: { whenPrevSkillType: 'midair', variantMontage: 'AM_Attack05_Air.uasset' },

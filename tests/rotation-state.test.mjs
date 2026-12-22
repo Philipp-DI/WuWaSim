@@ -372,5 +372,59 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     } else { passed += 7; }
 }
 
+// ── Rebecca: her mode carries from her Intro into her rotation, and picks her
+//    next Intro (#33). The team sim casts the Intro as its own segment, so
+//    without the carry her rotation restarted in Huntress after the Guts-entering
+//    "Yo, It's Big Boomin' Time!", giving her Guts basics the Huntress bonus.
+{
+    const { simulateTeamRotation } = await import('../src/core/team-sim.js');
+    const { createTeam, setTeamSlot } = await import('../src/core/team.js');
+    const target = { level: 90, atkLv: 90, resistances: {} };
+    const runTeam = (rebeccaRotation) => {
+        let team = createTeam();
+        const builds = new Map();
+        [1102, 1308].forEach((id, index) => {
+            const build = setChain(createBuild(d.resonators.find(resonator => resonator.id === id)), 0);
+            build.rotation = id === 1308 ? rebeccaRotation : ['basic_1'];
+            builds.set(build.id, build);
+            team = setTeamSlot(team, index, build.id);
+        });
+        return simulateTeamRotation({ team, resolveBuild: (id) => builds.get(id) ?? null, dataset: d, target, passCount: 2 });
+    };
+    const segmentsOf = (result, kind) => result.segments.filter(segment => segment.resonatorId === 1308 && segment.kind === kind);
+    const statesOf = (segment, key) => segment.steps.find(step => step.skillKey === key)?.states ?? [];
+
+    // Her reference loop: the Huntress Intro switches her to Guts.
+    const loop = ['intro_yo_it_s_big_boomin_time', 'basic_guts_1', 'basic_guts_2', 'basic_guts_3',
+        'skill_come_n_get_me', 'forte_heavy_rat_tat_tat_huntress'];
+    const rotation = segmentsOf(runTeam(loop), 'rotation')[0];
+    assert('Rebecca (team): Guts basics after her Huntress Intro read Guts Mode',
+        ['basic_guts_1', 'basic_guts_2', 'basic_guts_3'].every(key => statesOf(rotation, key).includes('guts mode')));
+    assert('Rebecca (team): …and not Huntress Mode',
+        !statesOf(rotation, 'basic_guts_1').includes('huntress mode'));
+    assert('Rebecca (team): Come \'n\' Get Me switches her back to Huntress',
+        statesOf(rotation, 'forte_heavy_rat_tat_tat_huntress').includes('huntress mode'));
+
+    // The CARRIED mode picks the Intro, over the one the rotation names
+    // (maintainer, 2026-12-22): she arrives in Huntress, so she casts the
+    // Huntress Intro even though this rotation names the Guts one.
+    const named = segmentsOf(runTeam(['intro_hey_leadhead_come_n_get_me', 'basic_guts_1']), 'intro');
+    assert('Rebecca (team): arriving in Huntress casts the Huntress Intro, not the named Guts one',
+        named[0]?.steps?.[0]?.skillKey === 'intro_yo_it_s_big_boomin_time');
+
+    // A turn that ends in Guts hands Guts to her next swap-in.
+    const endsInGuts = segmentsOf(runTeam(['intro_yo_it_s_big_boomin_time', 'basic_guts_1']), 'intro');
+    assert('Rebecca (team): a turn ending in Guts makes her next Intro the Guts one',
+        endsInGuts.length === 2 && endsInGuts[1].steps?.[0]?.skillKey === 'intro_hey_leadhead_come_n_get_me');
+
+    // A carried state brings no timer with it, so a timed one would never
+    // expire across a swap (that carry is #134's).
+    const { STATE_DEFS, TIME_INDEPENDENT_EXIT_MODES } = await import('../src/core/rotation-rules.js');
+    const timedCarried = Object.values(STATE_DEFS).flat()
+        .filter(def => def.carriesAcrossSegments && !TIME_INDEPENDENT_EXIT_MODES.includes(def.exit?.mode));
+    assert(`only time-independent states carry across segments (got ${timedCarried.map(def => def.name).join(',') || 'none'})`,
+        timedCarried.length === 0);
+}
+
 console.log(`\nrotation-state: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

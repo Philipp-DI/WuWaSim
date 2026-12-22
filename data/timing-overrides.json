@@ -45,10 +45,6 @@
       "midair_mid_air_attack_3": "3 candidates in the export, but all are variants of the SAME airborne bullet (布兰特-空中-III-环形 = 'Brant - Midair - Stage III - Ring'), not a ground/air split — an ordinary multi-candidate pick (like the pinnedMontage entries below), not a state dependency. Two of the three share the currently-pinned 0.34s duration; the third measures 0.7205s and was not selected — re-scoped 2026-09-21, unchanged pending a closer look at that discrepancy",
       "midair_mid_air_attack_4": "single montage candidate in the export — see midair_mid_air_attack_1"
     },
-    "1308": {
-      "intro_yo_it_s_big_boomin_time": "Huntress/Guts weapon mode — Rebecca switches freely between pistol (Huntress, her starting state) and shotgun (Guts); which intro fires is decided by the mode she swaps in with. RE-SCOPED 2026-10-02: this is NOT a per-key variant question and never was — the mode decides which of her TWO Intro KEYS is cast (an introKeyFor question), while each key's own montage is already settled by its own pinnedMontage below (AM_QTE_S for this one, AM_QTE_M_Start01 for the Guts one). Kept flagged because the key CHOICE is still unmodelled for an auto-injected team Intro, not because the timing is ambiguous",
-      "intro_hey_leadhead_come_n_get_me": "Huntress/Guts weapon mode — see above"
-    },
     "1511": {
       "intro_outdated_hallucination": "Algorithm Compaction — AM_SkillQte (0.733s) is the base cast, AM_Sp_SkillQte (1.067s) the enhanced one; every other AM_Sp_* montage of hers is an Algorithm Compaction move. WIRED 2026-10-02 via TIMING_VARIANT_RULES[1511] (rotation-rules.js), the one genuine state→variant selection of the six: verified that the AM_Sp_ prefix marks exactly the nine Compaction-replaced keys and nothing else, and her kit states the Intro's own in/out-of-Compaction split in its text"
     },

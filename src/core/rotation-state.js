@@ -44,9 +44,12 @@
  * @param {{start: number[], end: number[]}} [stepTimes] — per-step start/end
  *        time in seconds from rotation start; required for exit.mode 'seconds'
  *        to actually expire (omit only when timing doesn't matter — see below)
- * @returns {{ activeAt: Array<Set<string>>, states: string[] }}
+ * @param {Set<string>|null} [carriedStates] — the `carriesAcrossSegments`
+ *        states the previous segment ended in; null starts from defaults
+ * @returns {{ activeAt: Array<Set<string>>, states: string[], endStates: Set<string> }}
  *          activeAt[i] = Set of state names active at step i;
- *          states = the list of defined state names (lowercased)
+ *          states = the list of defined state names (lowercased);
+ *          endStates = the carried states active after the last step
  *
  * StateDef shape:
  *   {
@@ -56,6 +59,10 @@
  *                                      gates whose text names a state GROUP,
  *                                      e.g. Denia's "Entropy Shift states")
  *     initiallyActive?: boolean      — active from step 0 (default stances)
+ *     carriesAcrossSegments?: boolean — the next team segment starts in the
+ *                                      state this one ended in (time-independent
+ *                                      exits only; the rest reset, #134)
+ *     castsIntro?: string            — the Intro key cast on swap-in while in it
  *     enter:  { keys?: string[], types?: string[] }   — what activates it
  *     exit:   { mode: 'persist'|'consumedBy'|'duration'|'seconds'|'consumedByThenSeconds'|'secondsOrConsumedBy',
  *               keys?: string[], types?: string[], steps?: number, seconds?: number }
@@ -101,7 +108,7 @@ function recordActiveStates(runtime, active, expiresAt) {
     }
 }
 
-export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = null) {
+export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = null, carriedStates = null) {
     const rot = Array.isArray(rotation) ? rotation : [];
     const defs = Array.isArray(stateDefs) ? stateDefs : [];
     const activeAt = rot.map(() => new Set());
@@ -109,7 +116,7 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
     // a state that outlives the rotation (Lucilla's 30s grace after Letting It
     // Go) still ends at a known time, which the step-sampled set cannot show.
     const expiresAtByStep = rot.map(() => ({}));
-    if (defs.length === 0) return { activeAt, expiresAtByStep, states: [] };
+    if (defs.length === 0) return { activeAt, expiresAtByStep, states: [], endStates: new Set() };
     // stepTimes (optional): { start, end, gameStart?, gameEnd?: number[] }, one
     // entry per rotation step, in seconds from rotation start — needed for
     // exit.mode 'seconds' (a REAL elapsed-time expiry, e.g. Cantarella's Mirage
@@ -142,7 +149,7 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
     const runtime = new Map();
     for (const def of defs) {
         runtime.set(def.name.toLowerCase(), {
-            active: def.initiallyActive === true,
+            active: startsActive(def, carriedStates),
             stepsLeft: 0,
             expiresAt: null,   // for exit.mode === 'seconds' or 'consumedByThenSeconds'
             inGrace: false,    // 'consumedByThenSeconds': the consuming key has fired, counting down
@@ -241,7 +248,29 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
         }
     }
 
-    return { activeAt, expiresAtByStep, states: defs.map(def => def.name.toLowerCase()) };
+    // The carried states this rotation ENDS in, for the next segment (#33).
+    const endStates = new Set([...runtime].filter(([, state]) => state.active && state.def.carriesAcrossSegments)
+        .map(([name]) => name));
+    return { activeAt, expiresAtByStep, states: defs.map(def => def.name.toLowerCase()), endStates };
+}
+
+/**
+ * Whether a state is on at step 0. A `carriesAcrossSegments` state takes the
+ * previous segment's answer when there is one (`carriedStates`, null before the
+ * member's first segment); every other state starts from `initiallyActive`.
+ */
+function startsActive(def, carriedStates) {
+    if (def.carriesAcrossSegments && carriedStates) return carriedStates.has(def.name.toLowerCase());
+    return def.initiallyActive === true;
+}
+
+/**
+ * The Intro a resonator casts on swap-in, when a carried state decides it:
+ * the `castsIntro` of the carried state she arrives in, else null.
+ */
+export function introKeyForStates(stateDefs, carriedStates) {
+    const arrivesIn = (stateDefs ?? []).find(def => def.castsIntro && startsActive(def, carriedStates));
+    return arrivesIn?.castsIntro ?? null;
 }
 
 /**

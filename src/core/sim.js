@@ -429,7 +429,7 @@ export function deriveGameTimes(steps, timingMode = 'toa') {
 // The returned `freeze` array is the once-per-animation schedule (see
 // resolveFreezeSchedule) and is what the main walk stamps on each step, so the
 // pre-pass and the walk can never disagree about a step's freeze.
-function computeStepTimes(rotation, skillMap, dataset, timingMode = 'toa', liberationCost = null, echoStepDuration = 0, resonator = null) {
+function computeStepTimes(rotation, skillMap, dataset, timingMode = 'toa', liberationCost = null, echoStepDuration = 0, resonator = null, carryInStates = null) {
     const start = [], end = [], gameStart = [], gameEnd = [];
     const freeze = resolveFreezeSchedule(rotation, skillMap, dataset, liberationCost, resonator);
     const tuneBreakDuration = tuneBreakStepTimeOf(resonator);
@@ -442,7 +442,7 @@ function computeStepTimes(rotation, skillMap, dataset, timingMode = 'toa', liber
     // so the answer here and the one the main walk reads off the full timeline
     // are the same answer, not two.
     const statesForTiming = computeStateTimeline(
-        rotation, skillMap, stateDefsForResonator(resonator?.id)).activeAt;
+        rotation, skillMap, stateDefsForResonator(resonator?.id), null, carryInStates).activeAt;
     let time = 0, freezeSum = 0;
     for (let i = 0; i < rotation.length; i++) {
         const key = rotation[i];
@@ -571,8 +571,9 @@ function liberationCostOf(resonatorId, dataset) {
  * @param {'toa'|'open'} [args.timingMode]
  * @param {Map<string, number>|null} [args.carryInResources] — gauge levels held already
  * @param {Map<string, number>|null} [args.carryInResourceTicks] — tick clock run already
+ * @param {Set<string>|null} [args.carryInStates] — carried states held already (#33)
  */
-export function rotationWalkSetup({ build, dataset, rotation: authored = build?.rotation, timingMode, carryInResources, carryInResourceTicks }) {
+export function rotationWalkSetup({ build, dataset, rotation: authored = build?.rotation, timingMode, carryInResources, carryInResourceTicks, carryInStates = null }) {
     const resonatorId = build?.resonatorId;
     const chainLevel = build?.chain ?? 0;
     // A step can name a skill the build's chain level has not created — Lupa's
@@ -585,9 +586,9 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
     const resonator = dataset?.resonators?.find(entry => entry.id === resonatorId) ?? null;
     const liberationCost = liberationCostOf(resonatorId, dataset);
     const echoStepDuration = resolveEchoStepTime(build, dataset);
-    const stepTimes = computeStepTimes(rotation, skillMap, dataset, timingMode, liberationCost, echoStepDuration, resonator);
+    const stepTimes = computeStepTimes(rotation, skillMap, dataset, timingMode, liberationCost, echoStepDuration, resonator, carryInStates);
     const stateDefs = stateDefsForResonator(resonatorId);
-    const stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes);
+    const stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes, carryInStates);
     // Curated non-energy gauges (Changli's Enflamement, Sigrika's Full Stop).
     const resourceDefs = resourceDefsForResonator(resonatorId, dataset, chainLevel);
     // `carryInResources` is what these gauges already held — a member's turn is
@@ -696,7 +697,7 @@ function pointsScalingRowsAt(resourceDefs, resourceConsumed, stepIndex) {
  *     }],
  *   }
  */
-export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, tuneStrainAmplify = null, sharedEnemy }) {
+export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, carryInStates = null, tuneStrainAmplify = null, sharedEnemy }) {
     const stats = resolveTotalStats(build, dataset, enemyStatuses, teamBuffs);
 
     // Gear's per-hit amplify and target modifiers (static-hit-inputs.js): the
@@ -713,7 +714,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const {
         rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
         echoStepDuration, stepTimes, stateDefs, stateTimeline, resourceDefs, resourceContext, resourceLevels,
-    } = rotationWalkSetup({ build, dataset, timingMode, carryInResources, carryInResourceTicks });
+    } = rotationWalkSetup({ build, dataset, timingMode, carryInResources, carryInResourceTicks, carryInStates });
 
     // ── Tune Strain chain (src/core/tune-break.js) ───────────────────────────
     // A Tune Break on a target carrying Tune Strain - Shifting makes it
@@ -1236,6 +1237,9 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // The tick clock's counterpart: a gauge tick belongs to the FIGHT, so
         // without carrying this every segment re-fires the opening tick.
         resourceEndTickPhases: computeResourceTickPhases(rotation, resourceDefs, carryInResources, resourceContext),
+        // The carried states (Rebecca's mode) this rotation ends in: the
+        // character keeps her mode into her next segment (#33).
+        stateEndActive: stateTimeline.endStates,
         totals: {
             damage: totalDamage,
             skillDamage: cumulative,

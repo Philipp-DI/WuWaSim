@@ -6,7 +6,8 @@
 //   - the TEAM CONTEXT, read-only: the inputs the team supplies at this point
 //     of the fight (target, buff bundles, the team-buff timeline, ...);
 //   - the CROSS-SEGMENT CARRY, per member: the running state a character keeps
-//     from one segment to the next (trigger fires, gauge levels, gauge clocks),
+//     from one segment to the next (trigger fires, gauge levels, gauge clocks,
+//     and the `carriesAcrossSegments` states such as Rebecca's mode),
 //     passed in and returned updated.
 //
 // Which inputs and which carry a kind reads is stated in the two tables below.
@@ -15,6 +16,8 @@
 // `memberTeamBuffsAt`), scoped per hit like any other hit's.
 import { simulateRotation } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
+import { stateDefsForResonator } from './rotation-rules.js';
+import { introKeyForStates } from './rotation-state.js';
 
 export const SEGMENT_KIND = Object.freeze({
     INTRO: 'intro',
@@ -47,21 +50,21 @@ export const TEAM_INPUTS_READ = Object.freeze({
 
 /** The carry fields each kind reads in, and writes back when it produced a result. */
 export const CARRY_READ = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks'],
-    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks'],
+    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states'],
+    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states'],
     [SEGMENT_KIND.OFF_FIELD]: ['fires'],
     [SEGMENT_KIND.OUTRO]: [],
 });
 export const CARRY_WRITTEN = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks'],
-    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks'],
+    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states'],
+    [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states'],
     [SEGMENT_KIND.OFF_FIELD]: [],
     [SEGMENT_KIND.OUTRO]: [],
 });
 
 /** An empty carry for a member who has not played a segment yet. */
 export function emptyCarry() {
-    return { fires: null, resources: null, resourceTicks: null };
+    return { fires: null, resources: null, resourceTicks: null, states: null };
 }
 
 /**
@@ -91,6 +94,7 @@ function carryInParams(kind, carry, startTime) {
         if (field === 'fires') params.carryInFires = shiftFires(carry.fires, -startTime);
         if (field === 'resources') params.carryInResources = carry.resources;
         if (field === 'resourceTicks') params.carryInResourceTicks = carry.resourceTicks;
+        if (field === 'states') params.carryInStates = carry.states;
     }
     return params;
 }
@@ -102,6 +106,7 @@ function carryOut(kind, carry, result, startTime) {
         if (field === 'fires') next.fires = shiftFires(result.fires, startTime);
         if (field === 'resources') next.resources = result.resourceEndLevels;
         if (field === 'resourceTicks') next.resourceTicks = result.resourceEndTickPhases;
+        if (field === 'states') next.states = result.stateEndActive;
     }
     return next;
 }
@@ -112,9 +117,9 @@ function carryOut(kind, carry, result, startTime) {
  *
  * @returns {{ rotation: string[] } | { reason: string }}
  */
-function rotationFor(kind, build, dataset) {
+function rotationFor(kind, build, dataset, carry) {
     if (kind === SEGMENT_KIND.INTRO) {
-        const introKey = introKeyFor(dataset, build.resonatorId, build);
+        const introKey = introKeyFor(dataset, build.resonatorId, build, carry.states);
         return introKey ? { rotation: [introKey] } : { reason: SEGMENT_REASON.NO_INTRO_KEY };
     }
     if (kind === SEGMENT_KIND.OUTRO) {
@@ -144,7 +149,7 @@ function rotationFor(kind, build, dataset) {
  */
 export function runSegment(segmentKind, member, teamContext, carry) {
     const { dataset, timingMode, startTime } = teamContext;
-    const cast = rotationFor(segmentKind, member.build, dataset);
+    const cast = rotationFor(segmentKind, member.build, dataset, carry);
     if (cast.reason) return { result: null, carry, reason: cast.reason };
 
     const params = {
@@ -197,9 +202,15 @@ function outroKeyFor(dataset, resonatorId) {
 // a sequence its own validator calls illegal. `withoutAutoCastSteps` then
 // removed the authored step, leaving nothing to explain the swap. A rotation is
 // performed as authored, and that includes WHICH Intro it authored.
-function introKeyFor(dataset, resonatorId, build = null) {
+//
+// EXCEPT where the kit's own state decides: Rebecca's mode on swap-in picks her
+// Intro ("When in the Huntress mode, upon casting Intro Skill …"), and the
+// carried mode wins over the named one (maintainer, 2026-12-22, #33).
+function introKeyFor(dataset, resonatorId, build = null, carriedStates = null) {
     const skillMap = effectiveSkillMap(dataset, resonatorId);
     if (!skillMap) return null;
+    const byState = introKeyForStates(stateDefsForResonator(resonatorId), carriedStates);
+    if (byState && skillMap[byState]) return byState;
     const isIntro = (key) => !key.startsWith('_') && skillMap[key]?.skillType === 'intro';
     const authored = (build?.rotation ?? []).find(isIntro);
     if (authored) return authored;
