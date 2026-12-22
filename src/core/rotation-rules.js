@@ -1280,7 +1280,8 @@ export function swapInEntryForResonator(resonatorId) {
 // Minimal per-rotation resource tracking for gates the kit text quantifies
 // exactly. Deliberately simple: gains are per-cast constants, spendAll keys
 // zero the pool, `cap` clamps. This is validation/gating-grade tracking, not
-// full Phase-B gauge simulation (hit-count/off-field income is out of scope).
+// full Phase-B gauge simulation (off-field income is out of scope; a bullet
+// hit's grant is a per-cast constant too, `hitGains` from data/gauge-defs.json).
 //
 //   { name, channel?, unit?, cap, gains: { skillKey: amount }, spendAll: [skillKey] }
 //
@@ -1315,12 +1316,14 @@ export function swapInEntryForResonator(resonatorId) {
 // an Energy/SpecialEnergy channel, giving the exact per-cast delta for 50
 // resonators. Denia's entry below is filled entirely from it.
 //
-// The boundary that remains is the CAST: income earned on a HIT lives in
+// ~~The boundary that remains is the CAST: income earned on a HIT lives in
 // db_PassiveSkill behind ExtraEffect chains and is not modelled here, which is
-// why Changli's Enflamement (1 per True Sight hit) is still hand-written while
-// Denia's Intro grant is not. Cross-check a curated `gains` against the
-// extraction before trusting it; tests/gauge-income.test.mjs pins the ones the
-// game states.
+// why Changli's Enflamement (1 per True Sight hit) is still hand-written~~ —
+// a bullet hit's grant is read too (#18): `resourceDefsForResonator` merges the
+// channel's `hitGains` into the entry claiming it (CLAUDE.md, "Gauge income is
+// read on a CAST and on a BULLET HIT"). Cross-check a curated `gains` against
+// the extraction before trusting it; tests/gauge-income.test.mjs pins the ones
+// the game states.
 
 // The extractor (data/gauge-defs.json) gives every channel a gauge named
 // `SpecialEnergy{N}`; an entry here with that `channel` replaces it.
@@ -1338,12 +1341,35 @@ export const RESOURCE_DEFS = Object.freeze({
         name: 'Enflamement',
         channel: 1,       // SpecialEnergy1Max = 4 in the game's own baseproperty table
         cap: 4,
-        gains: {
-            skill_true_sight_conquest: 1,
-            skill_true_sight_charge: 1,
-            liberation: 4,
-        },
+        // +1 per True Sight Conquest/Charge is read from her bullets (hitGains,
+        // data/gauge-defs.json); the Liberation's +4 is on no lane read yet.
+        gains: { liberation: 4 },
         spendAll: ['forte_heavy_flaming_sacrifice'],
+    }],
+    // Camellya — "Camellya can hold up to 100 Crimson Pistils" (SpecialEnergy1Max
+    // 10000, so 100 per point; her Intro's buff 1603600001 adds 10000 = "recovers
+    // 100"). "Activating Forte Circuit's [Ephemeral] recovers 100" is kit text
+    // only. Her hits spend Pistils through each damage row's SpecialEnergy1
+    // (`hitEnergy`). "Consuming 10 Crimson Pistils ... obtains 1 Crimson Bud(s).
+    // Each bud lasts for 15s, stacking up to 10 times"; "When in [Budding Mode],
+    // Camellya cannot gain Crimson Buds"; "Casting [Ephemeral] consumes all
+    // Crimson Buds". The listeners' installer is not in the client data
+    // (unverified); 81603001004, a 10-Bud grant nothing references, is left out.
+    // Not wired: the +4 Concerto per 10 Pistils (1603906030), and "[Budding
+    // Mode] ends when all Crimson Pistils are consumed" (STATE_DEFS persists).
+    1603: [{
+        name: 'Crimson Pistil',
+        channel: 1,
+        unit: 100,
+        cap: 100,
+        gains: { intro: 100, forte_heavy_ephemeral: 100 },
+    }, {
+        name: 'Crimson Bud',
+        cap: 10,
+        fromConsumed: { gauge: 'Crimson Pistil', every: 10 },
+        stackSeconds: 15,
+        blockedInState: 'Budding Mode',
+        spendAll: ['forte_heavy_ephemeral'],
     }],
     // Jinhsi — "Jinhsi can hold up to 50 Incandescence" (SpecialEnergy1Max 50,
     // the bar on channel 1); Illuminous Epiphany "Consume[s] up to 50
@@ -1520,11 +1546,11 @@ export const RESOURCE_DEFS = Object.freeze({
     // move any damage number today, only what a future legality check or
     // `stackTrigger.resource` clause could read.
     //
-    // NOT MODELLED: HIT income ("Dealing damage with Basic Attack - Aemeath,
+    // ~~NOT MODELLED: HIT income~~ ("Dealing damage with Basic Attack - Aemeath,
     // Mid-air Attack, Dodge Counter, […] Sync Strike: Armament Merge and Sync
-    // Strike: Call of Dawn recovers Synchronization Rate") is out of the
-    // per-cast model by construction (CLAUDE.md, "Gauge income is readable ON
-    // A CAST, and only there"). A conditional Charged-II grant gated on being
+    // Strike: Call of Dawn recovers Synchronization Rate") is read from each
+    // damage row's SpecialEnergy2 (`hitEnergy`, CLAUDE.md, "Gauge income is read
+    // on a CAST and on a BULLET HIT"). A conditional Charged-II grant gated on being
     // in BOTH Instant Response and Heavenfall Edict: Unbound simultaneously is
     // also excluded — it needs a state gate this module does not evaluate.
     //
@@ -1612,10 +1638,11 @@ export const RESOURCE_DEFS = Object.freeze({
     // Stage 2 attacks with over 100 Imagination, she will... activate [Beyond
     // Imagination]" — which is what forte_heavy_1/2/3's needsStateModel entry
     // in data/timing-overrides.json is asking about) depends on Imagination
-    // regenerated by NORMAL ATTACK HITS during the combo, which is HIT income
-    // and out of this per-cast model by construction (CLAUDE.md, "Gauge
-    // income is readable ON A CAST, and only there"). So the sim's own
-    // tracked level after forte_heavy_1's spend reads LOW (understated, the
+    // regenerated by NORMAL ATTACK HITS during the combo. Hit income is read
+    // where a damage row carries it (`hitEnergy`: her Basic, Heavy, Mid-air and
+    // Dodge Counter rows; CLAUDE.md, "Gauge income is read on a CAST and on a
+    // BULLET HIT"), but forte_heavy_1/2/3's own rows carry none, so the
+    // tracked level after forte_heavy_1's spend may read LOW (understated, the
     // safe direction) rather than crediting a relaunch the model cannot see —
     // the timing-variant WIRING itself is not done here.
     // Luuk Herssen — "Endnotes on the Endgame" (2026-10-02, OPEN-ITEMS 2). The
@@ -1927,12 +1954,32 @@ export function resolveChainLockedRotation(rotation, resonatorId, chainLevel = 0
  */
 export function resourceDefsForResonator(resonatorId, dataset = null, chainLevel = 0) {
     const resonator = dataset?.resonators?.find(entry => entry.id === Number(resonatorId)) ?? null;
-    const curated = curatedResourceDefs(resonatorId, resonator?.specialEnergyCaps ?? null, chainLevel);
+    const gauges = resonator?.gauges ?? [];
+    const curated = curatedResourceDefs(resonatorId, resonator?.specialEnergyCaps ?? null, chainLevel)
+        .map(def => withHitGains(def, gauges.find(gauge => gauge.channel === def.channel), chainLevel));
     const claimed = new Set(curated.map(def => def.channel));
-    const extracted = (resonator?.gauges ?? [])
+    const extracted = gauges
         .filter(gauge => !claimed.has(gauge.channel) && resonator.specialEnergyCaps?.[gauge.channel] != null)
-        .map(gauge => ({ ...gauge, name: `SpecialEnergy${gauge.channel}`, cap: resonator.specialEnergyCaps[gauge.channel] }));
+        .map(gauge => withHitGains(
+            { ...gauge, name: `SpecialEnergy${gauge.channel}`, cap: resonator.specialEnergyCaps[gauge.channel] },
+            gauge, chainLevel));
     return extracted.length ? [...curated, ...extracted] : curated;
+}
+
+/**
+ * A bullet hit's per-cast grants on the def's channel (#18), unit-scaled, with
+ * each chain-gated set (`chainHitGains`, buff tag 共鸣.共鸣N) added from chain N.
+ */
+function withHitGains(def, gauge, chainLevel) {
+    const { chainHitGains: _byChain, hitGains: _ungated, ...rest } = def;
+    const sets = [gauge?.hitGains, ...Object.entries(gauge?.chainHitGains ?? {})
+        .filter(([minChain]) => Number(minChain) <= chainLevel).map(([, gains]) => gains)].filter(Boolean);
+    if (sets.length === 0) return rest;
+    const hitGains = {};
+    for (const gains of sets) {
+        for (const [key, amount] of Object.entries(gains)) hitGains[key] = (hitGains[key] ?? 0) + amount / (def.unit ?? 1);
+    }
+    return { ...rest, hitGains };
 }
 
 function curatedResourceDefs(resonatorId, caps, chainLevel) {

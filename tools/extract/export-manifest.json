@@ -196,6 +196,7 @@
       "pathPattern": "Content/Aki/Character/Role/<BodyType>/<CharacterDir>/",
       "notes": [
         "DT_SkillInfo lives at <CharacterDir>/Data/DT_SkillInfo.uasset (+ .uexp). Both halves are required -- the readers strip and re-append the extension.",
+        "extract_gauge_income.py reads every role's <CharacterDir>/Data/DT_ReBulletDataMain.uasset (+ .uexp) for the bullet-hit gauge lane.",
         "extract_outro_buffs.py reads EVERY role's DT_SkillInfo plus the Outro gameplay ability each one names (<CharacterDir>/Abilities/**/GA_*.uasset + .uexp, the row's SkillGA path) -- the int64 buff ids live in the GA bytecode. A missing GA fails the run loudly.",
         "Animations live at <CharacterDir>/CommonAnim/*.uasset (+ .uexp).",
         "data/timing-data.json records each covered resonator's own source_table path, so the <BodyType>/<CharacterDir> for an EXISTING resonator can be read straight out of the repo. A brand-new resonator is not in there yet -- find their directory by name under Content/Aki/Character/Role/.",
@@ -208,7 +209,7 @@
     "python tools/extract/extract_extra_effects.py <root>",
     "python tools/extract/extract_external_buffs.py <root>",
     "python tools/extract/extract_outro_buffs.py <root>       # needs the role DT_SkillInfo + Outro GA assets",
-    "python tools/extract/extract_gauge_income.py <root> -o data/gauge-income.json",
+    "python tools/extract/extract_gauge_income.py <root> -o data/gauge-income.json   # also reads every role's DT_ReBulletDataMain (bullet lane)",
     "python tools/extract/extract_status_damage.py <root>",
     "python tools/extract/extract_status_appliers.py <root>",
     "python tools/extract/extract_abnormal_damage.py <root>",
@@ -216,7 +217,7 @@
     "python tools/extract/extract_buff_facts.py <root>   # needs data/hit-map.json + data/bullet-timings.json",
     "node tools/extract/scan_notify_semantics.mjs <root> --json data/notify-semantics.json",
     "node tools/extract-forte.mjs                    # NO export needed: reads data/bindata/* + data/hit-map.json",
-    "python tools/extract/extract_gauge_defs.py <root>   # needs data/gauge-income.json, skill-join.json, forte-data.json",
+    "python tools/extract/extract_gauge_defs.py <root>   # needs data/gauge-income.json, skill-join.json, forte-data.json, hit-map.json, bullet-timings.json, bindata/damage.json",
     "node tools/preprocess.mjs && npm run meta       # re-bake, then re-rank"
   ],
   "notInExport": [

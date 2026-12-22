@@ -212,7 +212,7 @@ function stampGameCapsAndBoost(resonators, forteData) {
     return { capped, boosted };
 }
 
-/** Every SpecialEnergy channel the game shows or a cast moves (data/gauge-defs.json). */
+/** Every SpecialEnergy channel the game shows or a cast or bullet hit moves (data/gauge-defs.json). */
 function stampExtractedGauges(resonators) {
     const gaugePath = resolve(__dirname, '../data/gauge-defs.json');
     if (!existsSync(gaugePath)) {
@@ -224,11 +224,35 @@ function stampExtractedGauges(resonators) {
     for (const resonator of resonators) {
         const gauges = extracted[String(resonator.id)]?.gauges ?? [];
         if (gauges.length === 0) continue;
-        resonator.gauges = gauges.map(({ channel, gains, spend, spendAll }) =>
-            ({ channel, gains: gains ?? {}, ...(spend && { spend }), ...(spendAll && { spendAll }) }));
+        resonator.gauges = gauges.map(({ channel, gains, spend, spendAll, hitGains, chainHitGains }) =>
+            ({ channel, gains: gains ?? {}, ...(spend && { spend }), ...(spendAll && { spendAll }),
+                ...(hitGains && { hitGains }), ...(chainHitGains && { chainHitGains }) }));
         stamped += gauges.length;
     }
     process.stderr.write(`  gauge defs: ${stamped} extracted gauges stamped\n`);
+}
+
+/**
+ * Each damage instance's signed SpecialEnergy move (data/gauge-defs.json
+ * `damageEnergy`), as `hitEnergy` aligned to the key's hit-map instances: one
+ * `{ channel: amount }` (or null) per instance.
+ */
+function stampHitEnergy(autoSkillMap, hitMap) {
+    const gaugePath = resolve(__dirname, '../data/gauge-defs.json');
+    if (!existsSync(gaugePath)) return;
+    const extracted = JSON.parse(readFileSync(gaugePath, 'utf8')).resonators;
+    let stamped = 0;
+    for (const [resonatorId, keys] of Object.entries(hitMap)) {
+        const energy = extracted[resonatorId]?.damageEnergy ?? {};
+        for (const [key, ids] of Object.entries(keys)) {
+            const entry = autoSkillMap[resonatorId]?.[key];
+            const hitEnergy = ids.map(id => energy[id] ?? null);
+            if (!entry || !hitEnergy.some(Boolean)) continue;
+            entry.hitEnergy = hitEnergy;
+            stamped++;
+        }
+    }
+    process.stderr.write(`  hit energy: ${stamped} skills stamped\n`);
 }
 
 function stampTuneBreakTiming(resonator, entry) {
@@ -915,6 +939,7 @@ async function main() {
 
     const forte = stampForteOverlay(resonators, autoSkillMap);
     stampExtractedGauges(resonators);
+    stampHitEnergy(autoSkillMap, hitMap);
 
     // Affliction (negative-status) LevelModifier curve, straight from the game's
     // own AbnormalDamageConfig table (tools/extract/extract_abnormal_damage.py).
