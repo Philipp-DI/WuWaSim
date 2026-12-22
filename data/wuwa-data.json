@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-22T07:22:16.619Z",
+  "generatedAt": "2026-12-22T07:38:09.780Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -224795,7 +224795,15 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 1000
+        "forteGen": 1000,
+        "hitEnergy": [
+          {
+            "1": 500
+          },
+          {
+            "1": 500
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -224823,7 +224831,24 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "noHitTimes",
-        "forteGen": 1500
+        "forteGen": 1500,
+        "hitEnergy": [
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -224851,7 +224876,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 2500
+        "forteGen": 2500,
+        "hitEnergy": [
+          {
+            "1": 2500
+          }
+        ]
       },
       "basic_ha": {
         "label": "Basic Attack: HA",
@@ -224880,7 +224910,12 @@
         "chainStage": 1,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 1500
+        "forteGen": 1500,
+        "hitEnergy": [
+          {
+            "1": 1500
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -224935,7 +224970,27 @@
         "chainStage": 2,
         "timingSource": "extracted",
         "hitTimeReason": "noHitTimes",
-        "forteGen": 2500
+        "forteGen": 2500,
+        "hitEnergy": [
+          {
+            "1": 200
+          },
+          {
+            "1": 200
+          },
+          {
+            "1": 200
+          },
+          {
+            "1": 200
+          },
+          {
+            "1": 200
+          },
+          {
+            "1": 1500
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -224964,7 +225019,24 @@
         "chainStage": 2,
         "timingSource": "extracted",
         "hitTimeReason": "noHitTimes",
-        "forteGen": 1500
+        "forteGen": 1500,
+        "hitEnergy": [
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          }
+        ]
       },
       "skill_press": {
         "label": "Resonance Skill: Press",
@@ -225586,7 +225658,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1000
+        "forteGen": 1000,
+        "hitEnergy": [
+          {
+            "1": 1000
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -225623,7 +225700,15 @@
             "share": 0.649997
           }
         ],
-        "forteGen": 2200
+        "forteGen": 2200,
+        "hitEnergy": [
+          {
+            "1": 770
+          },
+          {
+            "1": 1430
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -225660,7 +225745,15 @@
             "share": 0.549984
           }
         ],
-        "forteGen": 2600
+        "forteGen": 2600,
+        "hitEnergy": [
+          {
+            "1": 1170
+          },
+          {
+            "1": 1430
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -225692,7 +225785,12 @@
             "share": 1
           }
         ],
-        "forteGen": 4200
+        "forteGen": 4200,
+        "hitEnergy": [
+          {
+            "1": 4200
+          }
+        ]
       },
       "heavy_frostfall": {
         "label": "Heavy Attack: Heavy Attack — Frostfall",
@@ -229586,6 +229684,11 @@
             "at": 0.1335,
             "share": 1
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 24
+          }
         ]
       },
       "basic_zephyr_stancestage_2": {
@@ -229621,6 +229724,14 @@
           {
             "at": 0.4955,
             "share": 0.5
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 23
+          },
+          {
+            "1": 23
           }
         ]
       },
@@ -229662,6 +229773,17 @@
             "at": 0.684,
             "share": 0.400008
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 16
+          },
+          {
+            "1": 16
+          },
+          {
+            "1": 21
+          }
         ]
       },
       "basic_zephyr_stance_4": {
@@ -229688,7 +229810,27 @@
         "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "hitTimeReason": "hitCountMismatch"
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 30
+          },
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          }
+        ]
       },
       "midair_zephyr_stance": {
         "label": "Basic Attack: Mid-air Attack — Zephyr Stance",
@@ -229785,6 +229927,17 @@
           {
             "at": 0.5045,
             "share": 0.399987
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 9
+          },
+          {
+            "1": 9
+          },
+          {
+            "1": 12
           }
         ]
       },
@@ -230382,7 +230535,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1
+        "forteGen": 1,
+        "hitEnergy": [
+          {
+            "2": 1
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -230419,7 +230577,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 2
+        "forteGen": 2,
+        "hitEnergy": [
+          {
+            "2": 1
+          },
+          {
+            "2": 1
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -230464,7 +230630,21 @@
             "share": 0.25
           }
         ],
-        "forteGen": 4
+        "forteGen": 4,
+        "hitEnergy": [
+          {
+            "2": 1
+          },
+          {
+            "2": 1
+          },
+          {
+            "2": 1
+          },
+          {
+            "2": 1
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -230496,7 +230676,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "2": 5
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -230519,7 +230704,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "noMontage",
-        "forteGen": 1
+        "forteGen": 1,
+        "hitEnergy": [
+          {
+            "2": 1
+          }
+        ]
       },
       "heavy_full_charge_heavy_attack": {
         "label": "Heavy Attack: Full Charge Heavy Attack",
@@ -230542,7 +230732,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "noMontage",
-        "forteGen": 2
+        "forteGen": 2,
+        "hitEnergy": [
+          {
+            "2": 2
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -230599,7 +230794,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1
+        "forteGen": 1,
+        "hitEnergy": [
+          {
+            "2": 1
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -230631,7 +230831,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "2": 5
+          }
+        ]
       },
       "skill": {
         "label": "Resonance Skill: Whizzing Fight Spirit",
@@ -231150,7 +231355,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 3
+        "forteGen": 3,
+        "hitEnergy": [
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -231178,7 +231388,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -231206,7 +231421,15 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -231234,7 +231457,21 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 4
+        "forteGen": 4,
+        "hitEnergy": [
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          }
+        ]
       },
       "basic_woolies_damage": {
         "label": "Basic Attack: Woolies Damage",
@@ -231267,7 +231504,12 @@
             "share": 1
           }
         ],
-        "forteGen": 25
+        "forteGen": 25,
+        "hitEnergy": [
+          {
+            "1": 25
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -231325,7 +231567,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -231353,7 +231600,15 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          }
+        ]
       },
       "skill_flaming_woolies_damage": {
         "label": "Resonance Skill: Flaming Woolies Damage",
@@ -231467,7 +231722,33 @@
             "share": 0.125
           }
         ],
-        "forteGen": 32
+        "forteGen": 32,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "skill_energetic_welcome_damage": {
         "label": "Resonance Skill: Energetic Welcome Damage",
@@ -231526,7 +231807,12 @@
             "share": 1
           }
         ],
-        "forteGen": 30
+        "forteGen": 30,
+        "hitEnergy": [
+          {
+            "1": 30
+          }
+        ]
       },
       "liberation_cosmos_frolicking_1": {
         "label": "Resonance Liberation: Cosmos — Frolicking Stage 1",
@@ -231670,7 +231956,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 8
+        "forteGen": 8,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "liberation_cosmos_frolicking_2": {
         "label": "Resonance Liberation: Cosmos — Frolicking Stage 2",
@@ -231712,7 +232006,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 12
+        "forteGen": 12,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "liberation_cosmos_frolicking_3": {
         "label": "Resonance Liberation: Cosmos — Frolicking Stage 3",
@@ -231758,7 +232063,21 @@
             "share": 0.25
           }
         ],
-        "forteGen": 16
+        "forteGen": 16,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "liberation_4": {
         "label": "Resonance Liberation: Stage 4",
@@ -231786,7 +232105,18 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 27
+        "forteGen": 27,
+        "hitEnergy": [
+          {
+            "1": 9
+          },
+          {
+            "1": 9
+          },
+          {
+            "1": 9
+          }
+        ]
       },
       "heavy_cosmos_heavy_attack": {
         "label": "Heavy Attack: Cosmos — Heavy Attack",
@@ -231845,7 +232175,12 @@
             "share": 1
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "1": 9
+          }
+        ]
       },
       "liberation_cosmos_rampage_damage": {
         "label": "Resonance Liberation: Cosmos Rampage Damage",
@@ -231902,7 +232237,21 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 28
+        "forteGen": 28,
+        "hitEnergy": [
+          {
+            "1": 7
+          },
+          {
+            "1": 7
+          },
+          {
+            "1": 7
+          },
+          {
+            "1": 7
+          }
+        ]
       },
       "liberation_cosmos_dodge_counter": {
         "label": "Resonance Liberation: Cosmos — Dodge Counter",
@@ -231948,7 +232297,21 @@
             "share": 0.25
           }
         ],
-        "forteGen": 16
+        "forteGen": 16,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "intro": {
         "label": "Intro Skill: Woolies Helpers",
@@ -232016,7 +232379,12 @@
             "share": 1
           }
         ],
-        "forteGen": 40
+        "forteGen": 40,
+        "hitEnergy": [
+          {
+            "1": 40
+          }
+        ]
       },
       "forte_heavy_cloudy_frenzy_damage": {
         "label": "Forte Circuit: Cloudy Frenzy Damage",
@@ -232189,7 +232557,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -232226,7 +232599,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -232259,7 +232640,12 @@
             "share": 1
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 10
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -232307,7 +232693,24 @@
             "share": 0.601579
           }
         ],
-        "forteGen": 25
+        "forteGen": 25,
+        "hitEnergy": [
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 17
+          }
+        ]
       },
       "basic_aimed_shot_damage": {
         "label": "Basic Attack: Aimed Shot Damage",
@@ -232338,7 +232741,12 @@
             "share": 1
           }
         ],
-        "forteGen": 7
+        "forteGen": 7,
+        "hitEnergy": [
+          {
+            "1": 7
+          }
+        ]
       },
       "basic_fully_charged_aimed_shot_damage": {
         "label": "Basic Attack: Fully Charged Aimed Shot Damage",
@@ -232369,7 +232777,12 @@
             "share": 1
           }
         ],
-        "forteGen": 13
+        "forteGen": 13,
+        "hitEnergy": [
+          {
+            "1": 13
+          }
+        ]
       },
       "midair_mid_air_attack_1": {
         "label": "Basic Attack: Mid-air Attack Stage 1",
@@ -232426,7 +232839,12 @@
             "share": 1
           }
         ],
-        "forteGen": 2
+        "forteGen": 2,
+        "hitEnergy": [
+          {
+            "1": 2
+          }
+        ]
       },
       "midair_mid_air_attack_2": {
         "label": "Basic Attack: Mid-air Attack Stage 2",
@@ -232483,7 +232901,12 @@
             "share": 1
           }
         ],
-        "forteGen": 2
+        "forteGen": 2,
+        "hitEnergy": [
+          {
+            "1": 2
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -232515,7 +232938,12 @@
             "share": 1
           }
         ],
-        "forteGen": 20
+        "forteGen": 20,
+        "hitEnergy": [
+          {
+            "1": 20
+          }
+        ]
       },
       "skill": {
         "label": "Resonance Skill: Passionate Variation",
@@ -232600,7 +233028,12 @@
             "share": 1
           }
         ],
-        "forteGen": 40
+        "forteGen": 40,
+        "hitEnergy": [
+          {
+            "1": 40
+          }
+        ]
       },
       "liberation_violent_finale_damage": {
         "label": "Resonance Liberation: Violent Finale Damage",
@@ -232822,7 +233255,12 @@
             "share": 1
           }
         ],
-        "forteGen": 60
+        "forteGen": 60,
+        "hitEnergy": [
+          {
+            "1": 60
+          }
+        ]
       },
       "forte_heavy_fury_fugue_damage": {
         "label": "Forte Circuit: Fury Fugue Damage",
@@ -238868,7 +239306,12 @@
             "share": 1
           }
         ],
-        "forteGen": 329
+        "forteGen": 329,
+        "hitEnergy": [
+          {
+            "2": 329
+          }
+        ]
       },
       "basic_aemeath_2": {
         "label": "Basic Attack: Aemeath Stage 2",
@@ -238909,7 +239352,18 @@
             "share": 0.5
           }
         ],
-        "forteGen": 644
+        "forteGen": 644,
+        "hitEnergy": [
+          {
+            "2": 129
+          },
+          {
+            "2": 193
+          },
+          {
+            "2": 322
+          }
+        ]
       },
       "basic_aemeath_3": {
         "label": "Basic Attack: Aemeath Stage 3",
@@ -238958,7 +239412,24 @@
             "share": 0.499912
           }
         ],
-        "forteGen": 1666
+        "forteGen": 1666,
+        "hitEnergy": [
+          {
+            "2": 167
+          },
+          {
+            "2": 167
+          },
+          {
+            "2": 167
+          },
+          {
+            "2": 333
+          },
+          {
+            "2": 832
+          }
+        ]
       },
       "basic_aemeath_4": {
         "label": "Basic Attack: Aemeath Stage 4",
@@ -238986,7 +239457,27 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 2331
+        "forteGen": 2331,
+        "hitEnergy": [
+          {
+            "2": 117
+          },
+          {
+            "2": 117
+          },
+          {
+            "2": 117
+          },
+          {
+            "2": 117
+          },
+          {
+            "2": 117
+          },
+          {
+            "2": 1746
+          }
+        ]
       },
       "heavy_aemeath_charged_i": {
         "label": "Heavy Attack: Aemeath Charged I",
@@ -239160,7 +239651,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1171
+        "forteGen": 1171,
+        "hitEnergy": [
+          {
+            "2": 1171
+          }
+        ]
       },
       "basic_dodge_counter_aemeath": {
         "label": "Basic Attack: Dodge Counter — Aemeath",
@@ -239209,7 +239705,24 @@
             "share": 0.499989
           }
         ],
-        "forteGen": 2899
+        "forteGen": 2899,
+        "hitEnergy": [
+          {
+            "2": 290
+          },
+          {
+            "2": 290
+          },
+          {
+            "2": 290
+          },
+          {
+            "2": 580
+          },
+          {
+            "2": 1449
+          }
+        ]
       },
       "skill_sync_strike_armament_merge": {
         "label": "Resonance Skill: Sync Strike — Armament Merge",
@@ -239279,7 +239792,18 @@
             "share": 0.3
           }
         ],
-        "forteGen": 1829
+        "forteGen": 1829,
+        "hitEnergy": [
+          {
+            "2": 366
+          },
+          {
+            "2": 549
+          },
+          {
+            "2": 914
+          }
+        ]
       },
       "skill_sync_strike_call_of_dawn": {
         "label": "Resonance Skill: Sync Strike — Call of Dawn",
@@ -239306,7 +239830,21 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 2218
+        "forteGen": 2218,
+        "hitEnergy": [
+          {
+            "2": 222
+          },
+          {
+            "2": 222
+          },
+          {
+            "2": 222
+          },
+          {
+            "2": 1552
+          }
+        ]
       },
       "skill_mech_1": {
         "label": "Basic Attack: Mech Stage 1",
@@ -239334,7 +239872,18 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 645
+        "forteGen": 645,
+        "hitEnergy": [
+          {
+            "2": 215
+          },
+          {
+            "2": 215
+          },
+          {
+            "2": 215
+          }
+        ]
       },
       "skill_mech_2": {
         "label": "Basic Attack: Mech Stage 2",
@@ -239371,7 +239920,15 @@
             "share": 0.8
           }
         ],
-        "forteGen": 960
+        "forteGen": 960,
+        "hitEnergy": [
+          {
+            "2": 192
+          },
+          {
+            "2": 768
+          }
+        ]
       },
       "skill_mech_3": {
         "label": "Basic Attack: Mech Stage 3",
@@ -239399,7 +239956,33 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 1988
+        "forteGen": 1988,
+        "hitEnergy": [
+          {
+            "2": 67
+          },
+          {
+            "2": 67
+          },
+          {
+            "2": 67
+          },
+          {
+            "2": 67
+          },
+          {
+            "2": 67
+          },
+          {
+            "2": 67
+          },
+          {
+            "2": 1387
+          },
+          {
+            "2": 199
+          }
+        ]
       },
       "skill_mech_4": {
         "label": "Basic Attack: Mech Stage 4",
@@ -239436,7 +240019,15 @@
             "share": 0.7
           }
         ],
-        "forteGen": 2328
+        "forteGen": 2328,
+        "hitEnergy": [
+          {
+            "2": 699
+          },
+          {
+            "2": 1629
+          }
+        ]
       },
       "heavy_mech_charged_i": {
         "label": "Heavy Attack: Mech Charged I",
@@ -239623,7 +240214,21 @@
             "share": 0.050035
           }
         ],
-        "forteGen": 1173
+        "forteGen": 1173,
+        "hitEnergy": [
+          {
+            "2": 996
+          },
+          {
+            "2": 59
+          },
+          {
+            "2": 59
+          },
+          {
+            "2": 59
+          }
+        ]
       },
       "skill_dodge_counter_mech": {
         "label": "Resonance Skill: Dodge Counter — Mech",
@@ -239651,7 +240256,33 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 3220
+        "forteGen": 3220,
+        "hitEnergy": [
+          {
+            "2": 108
+          },
+          {
+            "2": 108
+          },
+          {
+            "2": 108
+          },
+          {
+            "2": 108
+          },
+          {
+            "2": 108
+          },
+          {
+            "2": 108
+          },
+          {
+            "2": 2250
+          },
+          {
+            "2": 322
+          }
+        ]
       },
       "liberation_heavenfall_edict_overdrive": {
         "label": "Resonance Liberation: Heavenfall Edict — Overdrive",
@@ -240154,6 +240785,11 @@
             "at": 0.149,
             "share": 1
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 4
+          }
         ]
       },
       "basic_stagecraft_form_2": {
@@ -240190,6 +240826,14 @@
             "at": 0.396,
             "share": 0.5
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
         ]
       },
       "basic_stagecraft_form_3": {
@@ -240217,7 +240861,18 @@
         "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "hitTimeReason": "hitCountMismatch"
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_stagecraft_form_4": {
         "label": "Basic Attack: Stagecraft Form Stage 4",
@@ -240248,6 +240903,11 @@
           {
             "at": 0.8005,
             "share": 1
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 30
           }
         ]
       },
@@ -240311,6 +240971,14 @@
             "at": 0.9075,
             "share": 0.5
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 10
+          },
+          {
+            "1": 10
+          }
         ]
       },
       "midair_stagecraft_form": {
@@ -240362,7 +241030,15 @@
         "damageCount": 1,
         "damageBeforeNextAtt": 1,
         "timingSource": "extracted",
-        "hitTimeReason": "hitCountMismatch"
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 6
+          }
+        ]
       },
       "basic_dodge_counter_stagecraft_form": {
         "label": "Basic Attack: Dodge Counter — Stagecraft Form",
@@ -240389,7 +241065,18 @@
         "interruptLevel": 4,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "hitTimeReason": "hitCountMismatch"
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          }
+        ]
       },
       "basic_breakdown_form_1": {
         "label": "Basic Attack: Breakdown Form Stage 1",
@@ -240422,7 +241109,12 @@
             "share": 1
           }
         ],
-        "forteGen": 3
+        "forteGen": 3,
+        "hitEnergy": [
+          {
+            "3": 3
+          }
+        ]
       },
       "basic_breakdown_form_2": {
         "label": "Basic Attack: Breakdown Form Stage 2",
@@ -240450,7 +241142,24 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 12
+        "forteGen": 12,
+        "hitEnergy": [
+          {
+            "3": 4
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          }
+        ]
       },
       "basic_breakdown_form_3": {
         "label": "Basic Attack: Breakdown Form Stage 3",
@@ -240482,7 +241191,12 @@
             "share": 1
           }
         ],
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "3": 6
+          }
+        ]
       },
       "basic_breakdown_form_4": {
         "label": "Basic Attack: Breakdown Form Stage 4",
@@ -240510,7 +241224,15 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 11
+        "forteGen": 11,
+        "hitEnergy": [
+          {
+            "3": 3
+          },
+          {
+            "3": 8
+          }
+        ]
       },
       "heavy_breakdown_form": {
         "label": "Heavy Attack: Breakdown Form",
@@ -240594,7 +241316,12 @@
             "share": 1
           }
         ],
-        "forteGen": 13
+        "forteGen": 13,
+        "hitEnergy": [
+          {
+            "3": 13
+          }
+        ]
       },
       "midair_breakdown_form_1": {
         "label": "Basic Attack: Mid-air Attack — Breakdown Form Stage 1",
@@ -240627,7 +241354,12 @@
             "share": 1
           }
         ],
-        "forteGen": 3
+        "forteGen": 3,
+        "hitEnergy": [
+          {
+            "3": 3
+          }
+        ]
       },
       "midair_breakdown_form_2": {
         "label": "Basic Attack: Mid-air Attack — Breakdown Form Stage 2",
@@ -240655,7 +241387,24 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 12
+        "forteGen": 12,
+        "hitEnergy": [
+          {
+            "3": 4
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          }
+        ]
       },
       "midair_breakdown_form_3": {
         "label": "Basic Attack: Mid-air Attack — Breakdown Form Stage 3",
@@ -240687,7 +241436,12 @@
             "share": 1
           }
         ],
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "3": 6
+          }
+        ]
       },
       "midair_breakdown_form_4": {
         "label": "Basic Attack: Mid-air Attack — Breakdown Form Stage 4",
@@ -240715,7 +241469,15 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 11
+        "forteGen": 11,
+        "hitEnergy": [
+          {
+            "3": 3
+          },
+          {
+            "3": 8
+          }
+        ]
       },
       "heavy_mid_air_heavy_attack_breakdown_form": {
         "label": "Heavy Attack: Mid-air Heavy Attack — Breakdown Form",
@@ -240803,7 +241565,16 @@
             "share": 0.599985
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "3": 3
+          },
+          {
+            "1": -15,
+            "3": 6
+          }
+        ]
       },
       "basic_dodge_counter_breakdown_form": {
         "label": "Basic Attack: Dodge Counter — Breakdown Form",
@@ -240835,7 +241606,12 @@
             "share": 1
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "3": 10
+          }
+        ]
       },
       "skill_phantom_bubble_stagecraft_form": {
         "label": "Resonance Skill: Phantom Bubble — Stagecraft Form",
@@ -240946,7 +241722,27 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 13
+        "forteGen": 13,
+        "hitEnergy": [
+          {
+            "3": 3
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          },
+          {
+            "3": 2
+          }
+        ]
       },
       "skill_banish_breakdown_form_1": {
         "label": "Resonance Skill: Banish — Breakdown Form Stage 1",
@@ -246579,7 +247375,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 8
+        "forteGen": 8,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -246612,7 +247416,12 @@
             "share": 1
           }
         ],
-        "forteGen": 14
+        "forteGen": 14,
+        "hitEnergy": [
+          {
+            "1": 14
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -246653,7 +247462,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 15
+        "forteGen": 15,
+        "hitEnergy": [
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -246694,7 +247514,18 @@
             "share": 0.2
           }
         ],
-        "forteGen": 18
+        "forteGen": 18,
+        "hitEnergy": [
+          {
+            "1": 7
+          },
+          {
+            "1": 7
+          },
+          {
+            "1": 4
+          }
+        ]
       },
       "basic_5": {
         "label": "Basic Attack: Stage 5",
@@ -246727,7 +247558,12 @@
             "share": 1
           }
         ],
-        "forteGen": 20
+        "forteGen": 20,
+        "hitEnergy": [
+          {
+            "1": 20
+          }
+        ]
       },
       "basic_ha": {
         "label": "Basic Attack: HA",
@@ -246765,7 +247601,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 18
+        "forteGen": 18,
+        "hitEnergy": [
+          {
+            "1": 9
+          },
+          {
+            "1": 9
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -246824,7 +247668,12 @@
             "share": 1
           }
         ],
-        "forteGen": 13
+        "forteGen": 13,
+        "hitEnergy": [
+          {
+            "1": 13
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -246857,7 +247706,12 @@
             "share": 1
           }
         ],
-        "forteGen": 26
+        "forteGen": 26,
+        "hitEnergy": [
+          {
+            "1": 26
+          }
+        ]
       },
       "skill": {
         "label": "Resonance Skill: Deduction",
@@ -246945,7 +247799,12 @@
             "share": 1
           }
         ],
-        "forteGen": 40
+        "forteGen": 40,
+        "hitEnergy": [
+          {
+            "1": 40
+          }
+        ]
       },
       "liberation_cogitation_model": {
         "label": "Resonance Liberation: Cogitation Model",
@@ -247657,7 +248516,13 @@
             "share": 1
           }
         ],
-        "forteGen": 74
+        "forteGen": 74,
+        "hitEnergy": [
+          {
+            "1": 99,
+            "2": 74
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -247693,7 +248558,17 @@
             "share": 0.5
           }
         ],
-        "forteGen": 172
+        "forteGen": 172,
+        "hitEnergy": [
+          {
+            "1": 115,
+            "2": 86
+          },
+          {
+            "1": 115,
+            "2": 86
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -247734,7 +248609,21 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 252
+        "forteGen": 252,
+        "hitEnergy": [
+          {
+            "1": 112,
+            "2": 84
+          },
+          {
+            "1": 112,
+            "2": 84
+          },
+          {
+            "1": 112,
+            "2": 84
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -247775,7 +248664,21 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 249
+        "forteGen": 249,
+        "hitEnergy": [
+          {
+            "1": 111,
+            "2": 83
+          },
+          {
+            "1": 111,
+            "2": 83
+          },
+          {
+            "1": 111,
+            "2": 83
+          }
+        ]
       },
       "heavy_steelclash": {
         "label": "Heavy Attack: Heavy Attack — Steelclash",
@@ -247840,7 +248743,21 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 255
+        "forteGen": 255,
+        "hitEnergy": [
+          {
+            "1": 114,
+            "2": 85
+          },
+          {
+            "1": 114,
+            "2": 85
+          },
+          {
+            "1": 114,
+            "2": 85
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -247894,7 +248811,17 @@
         "staminaCost": 30,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 154
+        "forteGen": 154,
+        "hitEnergy": [
+          {
+            "1": 25,
+            "2": 77
+          },
+          {
+            "1": 25,
+            "2": 77
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -247956,7 +248883,17 @@
             "share": 0.5
           }
         ],
-        "forteGen": 172
+        "forteGen": 172,
+        "hitEnergy": [
+          {
+            "1": 115,
+            "2": 86
+          },
+          {
+            "1": 115,
+            "2": 86
+          }
+        ]
       },
       "midair_mid_air_dodge_counter": {
         "label": "Basic Attack: Mid-air Dodge Counter",
@@ -248010,7 +248947,17 @@
         "staminaCost": 30,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 154
+        "forteGen": 154,
+        "hitEnergy": [
+          {
+            "1": 25,
+            "2": 77
+          },
+          {
+            "1": 25,
+            "2": 77
+          }
+        ]
       },
       "heavy_thunderoar_backstep": {
         "label": "Heavy Attack: Thunderoar — Backstep",
@@ -248210,7 +249157,21 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 255
+        "forteGen": 255,
+        "hitEnergy": [
+          {
+            "1": 114,
+            "2": 85
+          },
+          {
+            "1": 114,
+            "2": 85
+          },
+          {
+            "1": 114,
+            "2": 85
+          }
+        ]
       },
       "basic_dodge_counter_thunderoar_backstep": {
         "label": "Basic Attack: Dodge Counter — Thunderoar — Backstep",
@@ -248328,6 +249289,17 @@
           {
             "at": 0.717,
             "share": 0.333333
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 220
+          },
+          {
+            "1": 220
+          },
+          {
+            "1": 220
           }
         ]
       },
@@ -249872,7 +250844,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 1168
+        "forteGen": 1168,
+        "hitEnergy": [
+          {
+            "1": 584
+          },
+          {
+            "1": 584
+          }
+        ]
       },
       "midair_huntress": {
         "label": "Basic Attack: Mid-air Attack — Huntress",
@@ -249931,7 +250911,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1305
+        "forteGen": 1305,
+        "hitEnergy": [
+          {
+            "1": 1305
+          }
+        ]
       },
       "basic_dodge_counter_huntress": {
         "label": "Basic Attack: Dodge Counter — Huntress",
@@ -250173,7 +251158,12 @@
         "staminaCost": 20,
         "timingSource": "extracted",
         "hitTimeReason": "multipleRows",
-        "forteGen": 1945
+        "forteGen": 1945,
+        "hitEnergy": [
+          {
+            "1": 1945
+          }
+        ]
       },
       "midair_guts": {
         "label": "Basic Attack: Mid-air Attack — Guts",
@@ -250232,7 +251222,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1005
+        "forteGen": 1005,
+        "hitEnergy": [
+          {
+            "1": 1005
+          }
+        ]
       },
       "basic_dodge_counter_guts": {
         "label": "Basic Attack: Dodge Counter — Guts",
@@ -250448,7 +251443,33 @@
             "share": 0.15
           }
         ],
-        "forteGen": 2272
+        "forteGen": 2272,
+        "hitEnergy": [
+          {
+            "1": 227
+          },
+          {
+            "1": 227
+          },
+          {
+            "1": 227
+          },
+          {
+            "1": 227
+          },
+          {
+            "1": 341
+          },
+          {
+            "1": 341
+          },
+          {
+            "1": 341
+          },
+          {
+            "1": 341
+          }
+        ]
       },
       "skill_come_n_get_me": {
         "label": "Resonance Skill: Come 'n' Get Me!",
@@ -250533,7 +251554,30 @@
             "share": 0.050002
           }
         ],
-        "forteGen": 2272
+        "forteGen": 2272,
+        "hitEnergy": [
+          {
+            "1": 227
+          },
+          {
+            "1": 46
+          },
+          {
+            "1": 227
+          },
+          {
+            "1": 227
+          },
+          {
+            "1": 1317
+          },
+          {
+            "1": 114
+          },
+          {
+            "1": 114
+          }
+        ]
       },
       "liberation_mk_31_hmg": {
         "label": "Resonance Liberation: Mk. 31 HMG",
@@ -251115,6 +252159,11 @@
             "at": 0.2335,
             "share": 1
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 612
+          }
         ]
       },
       "basic_2": {
@@ -251151,6 +252200,14 @@
             "at": 0.4,
             "share": 0.599983
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 312
+          },
+          {
+            "1": 468
+          }
         ]
       },
       "basic_3": {
@@ -251178,7 +252235,30 @@
         "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "hitTimeReason": "hitCountMismatch"
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 159
+          },
+          {
+            "1": 159
+          },
+          {
+            "1": 159
+          },
+          {
+            "1": 159
+          },
+          {
+            "1": 159
+          },
+          {
+            "1": 159
+          },
+          {
+            "1": 159
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -251214,6 +252294,14 @@
             "at": 0.3555,
             "share": 0.6
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 873
+          },
+          {
+            "1": 1309
+          }
         ]
       },
       "basic_riposte_strike": {
@@ -251246,6 +252334,11 @@
             "at": 0.23,
             "share": 1
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 670
+          }
         ]
       },
       "basic_riposte_strike_crumble": {
@@ -251277,6 +252370,11 @@
           {
             "at": 0.3015,
             "share": 1
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 712
           }
         ]
       },
@@ -251336,6 +252434,11 @@
             "at": 0.204,
             "share": 1
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 388
+          }
         ]
       },
       "midair_havoc_2": {
@@ -251393,6 +252496,11 @@
           {
             "at": 0.196,
             "share": 1
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 445
           }
         ]
       },
@@ -251460,6 +252568,17 @@
             "at": 0.5705,
             "share": 0.340013
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 450
+          },
+          {
+            "1": 450
+          },
+          {
+            "1": 464
+          }
         ]
       },
       "midair_mid_air_attack": {
@@ -251517,6 +252636,11 @@
           {
             "at": 0.067,
             "share": 1
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 1257
           }
         ]
       },
@@ -251580,6 +252704,14 @@
             "at": 0.4,
             "share": 0.5
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 890
+          },
+          {
+            "1": 890
+          }
         ]
       },
       "midair_mid_air_dodge_counter": {
@@ -251638,6 +252770,11 @@
             "at": 0.067,
             "share": 1
           }
+        ],
+        "hitEnergy": [
+          {
+            "1": 2257
+          }
         ]
       },
       "skill": {
@@ -251694,7 +252831,15 @@
         "interruptLevel": 4,
         "staminaCost": 0,
         "timingSource": "extracted",
-        "hitTimeReason": "slowedBullet"
+        "hitTimeReason": "slowedBullet",
+        "hitEnergy": [
+          {
+            "1": 445
+          },
+          {
+            "1": 445
+          }
+        ]
       },
       "skill_repel": {
         "label": "Basic Attack: Repel",
@@ -251729,6 +252874,14 @@
           {
             "at": 0.3555,
             "share": 0.6
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 672
+          },
+          {
+            "1": 1008
           }
         ]
       },
@@ -251912,6 +253065,17 @@
           {
             "at": 1.1335,
             "share": 0.599974
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 1060
+          },
+          {
+            "1": 1060
+          },
+          {
+            "1": 3180
           }
         ]
       },
@@ -257746,7 +258910,12 @@
             "share": 1
           }
         ],
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "1": 6
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -257787,7 +258956,18 @@
             "share": 0.599967
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 6
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -257832,7 +259012,21 @@
             "share": 0.25
           }
         ],
-        "forteGen": 12
+        "forteGen": 12,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -257864,7 +259058,12 @@
             "share": 1
           }
         ],
-        "forteGen": 12
+        "forteGen": 12,
+        "hitEnergy": [
+          {
+            "1": 12
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -257920,7 +259119,12 @@
             "share": 1
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "1": 9
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -257975,7 +259179,12 @@
             "share": 1
           }
         ],
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "1": 6
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -258017,7 +259226,18 @@
             "share": 0.666704
           }
         ],
-        "forteGen": 17
+        "forteGen": 17,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 11
+          }
+        ]
       },
       "skill_chi_counter_damage": {
         "label": "Resonance Skill: Chi Counter Damage",
@@ -258124,7 +259344,12 @@
             "share": 1
           }
         ],
-        "forteGen": 15
+        "forteGen": 15,
+        "hitEnergy": [
+          {
+            "1": 15
+          }
+        ]
       },
       "skill_chi_parry_damage": {
         "label": "Resonance Skill: Chi Parry Damage",
@@ -258180,7 +259405,12 @@
             "share": 1
           }
         ],
-        "forteGen": 15
+        "forteGen": 15,
+        "hitEnergy": [
+          {
+            "1": 15
+          }
+        ]
       },
       "liberation_resonance_liberation_continuous_damage": {
         "label": "Resonance Liberation: Continuous Damage",
@@ -258399,7 +259629,21 @@
         },
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 40
+        "forteGen": 40,
+        "hitEnergy": [
+          {
+            "1": 7
+          },
+          {
+            "1": 7
+          },
+          {
+            "1": 7
+          },
+          {
+            "1": 19
+          }
+        ]
       },
       "forte_heavy_pushing_punch_damage": {
         "label": "Forte Circuit: Pushing Punch Damage",
@@ -258829,7 +260073,37 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 10
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -259030,7 +260304,37 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 10
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -259063,7 +260367,12 @@
             "share": 1
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 10
+          }
+        ]
       },
       "skill_awakening_gale": {
         "label": "Resonance Skill: Awakening Gale",
@@ -259493,7 +260802,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 25
+        "forteGen": 25,
+        "hitEnergy": [
+          {
+            "1": 25
+          }
+        ]
       },
       "forte_heavy_cloudburst_dance_2": {
         "label": "Forte Circuit: Cloudburst Dance Stage 2",
@@ -259521,7 +260835,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 25
+        "forteGen": 25,
+        "hitEnergy": [
+          {
+            "1": 25
+          }
+        ]
       },
       "forte_heavy_unbound_flow_1": {
         "label": "Forte Circuit: Unbound Flow Stage 1",
@@ -265826,7 +267145,12 @@
             "share": 1
           }
         ],
-        "forteGen": 3
+        "forteGen": 3,
+        "hitEnergy": [
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -265859,7 +267183,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -265908,7 +267237,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -265940,7 +267286,12 @@
             "share": 1
           }
         ],
-        "forteGen": 7
+        "forteGen": 7,
+        "hitEnergy": [
+          {
+            "1": 7
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -266045,7 +267396,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          },
+          {
+            "1": 1
+          }
+        ]
       },
       "heavy_resonance": {
         "label": "Heavy Attack: Resonance",
@@ -266153,7 +267521,12 @@
             "share": 1
           }
         ],
-        "forteGen": 45
+        "forteGen": 45,
+        "hitEnergy": [
+          {
+            "1": 45
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -266210,7 +267583,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "skill": {
         "label": "Resonance Skill: Resonating Slashes",
@@ -267720,7 +269098,12 @@
             "share": 1
           }
         ],
-        "forteGen": 15
+        "forteGen": 15,
+        "hitEnergy": [
+          {
+            "2": 15
+          }
+        ]
       },
       "basic_red_light_basic_attack_2": {
         "label": "Basic Attack: Red Light — Basic Attack 2",
@@ -267773,7 +269156,27 @@
             "share": 0.100008
           }
         ],
-        "forteGen": 30
+        "forteGen": 30,
+        "hitEnergy": [
+          {
+            "2": 20
+          },
+          {
+            "2": 2
+          },
+          {
+            "2": 2
+          },
+          {
+            "2": 2
+          },
+          {
+            "2": 2
+          },
+          {
+            "2": 2
+          }
+        ]
       },
       "basic_red_light_basic_attack_3": {
         "label": "Basic Attack: Red Light — Basic Attack 3",
@@ -267810,7 +269213,15 @@
             "share": 0.699997
           }
         ],
-        "forteGen": 40
+        "forteGen": 40,
+        "hitEnergy": [
+          {
+            "2": 12
+          },
+          {
+            "2": 28
+          }
+        ]
       },
       "heavy_red_light_heavy_attack": {
         "label": "Heavy Attack: Red Light — Heavy Attack",
@@ -267864,7 +269275,15 @@
         "staminaCost": 25,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 20
+        "forteGen": 20,
+        "hitEnergy": [
+          {
+            "2": 10
+          },
+          {
+            "2": 10
+          }
+        ]
       },
       "basic_red_light_plunging_attack": {
         "label": "Basic Attack: Red Light — Plunging Attack",
@@ -267923,7 +269342,12 @@
             "share": 1
           }
         ],
-        "forteGen": 20
+        "forteGen": 20,
+        "hitEnergy": [
+          {
+            "2": 20
+          }
+        ]
       },
       "basic_red_light_dodge_counter": {
         "label": "Basic Attack: Red Light — Dodge Counter",
@@ -267976,7 +269400,27 @@
             "share": 0.100007
           }
         ],
-        "forteGen": 50
+        "forteGen": 50,
+        "hitEnergy": [
+          {
+            "2": 25
+          },
+          {
+            "2": 5
+          },
+          {
+            "2": 5
+          },
+          {
+            "2": 5
+          },
+          {
+            "2": 5
+          },
+          {
+            "2": 5
+          }
+        ]
       },
       "skill_pounce": {
         "label": "Resonance Skill: Pounce",
@@ -268309,7 +269753,12 @@
         "timingSource": "extracted",
         "timingProvisional": "loop",
         "timingIsLoop": true,
-        "hitTimeReason": "hitCountMismatch"
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 15
+          }
+        ]
       },
       "forte_basic_red_spotlight_basic_attack_1": {
         "label": "Forte Circuit: Red Spotlight — Basic Attack 1",
@@ -268340,7 +269789,12 @@
             "share": 1
           }
         ],
-        "forteGen": 18
+        "forteGen": 18,
+        "hitEnergy": [
+          {
+            "2": 18
+          }
+        ]
       },
       "forte_basic_red_spotlight_basic_attack_2": {
         "label": "Forte Circuit: Red Spotlight — Basic Attack 2",
@@ -268391,7 +269845,27 @@
             "share": 0.100008
           }
         ],
-        "forteGen": 39
+        "forteGen": 39,
+        "hitEnergy": [
+          {
+            "2": 24
+          },
+          {
+            "2": 3
+          },
+          {
+            "2": 3
+          },
+          {
+            "2": 3
+          },
+          {
+            "2": 3
+          },
+          {
+            "2": 3
+          }
+        ]
       },
       "forte_basic_red_spotlight_basic_attack_3": {
         "label": "Forte Circuit: Red Spotlight — Basic Attack 3",
@@ -268426,7 +269900,15 @@
             "share": 0.699998
           }
         ],
-        "forteGen": 50
+        "forteGen": 50,
+        "hitEnergy": [
+          {
+            "2": 15
+          },
+          {
+            "2": 35
+          }
+        ]
       },
       "forte_heavy_red_spotlight_heavy_attack": {
         "label": "Forte Circuit: Red Spotlight — Heavy Attack",
@@ -268452,7 +269934,15 @@
         "damageBeforeNextAtt": 1,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 28
+        "forteGen": 28,
+        "hitEnergy": [
+          {
+            "2": 14
+          },
+          {
+            "2": 14
+          }
+        ]
       },
       "forte_heavy_energized_pounce": {
         "label": "Forte Circuit: Energized Pounce",
@@ -268562,6 +270052,11 @@
           {
             "at": 0.436,
             "share": 1
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 10
           }
         ]
       },
@@ -271170,7 +272665,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 4
+        "forteGen": 4,
+        "hitEnergy": [
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -271211,7 +272714,18 @@
             "share": 0.699989
           }
         ],
-        "forteGen": 14
+        "forteGen": 14,
+        "hitEnergy": [
+          {
+            "1": 2
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 9
+          }
+        ]
       },
       "basic_death_snip": {
         "label": "Basic Attack: Death Snip",
@@ -271239,7 +272753,18 @@
         "damageBeforeNextAtt": 2,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 18
+        "forteGen": 18,
+        "hitEnergy": [
+          {
+            "1": 4
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 12
+          }
+        ]
       },
       "basic_death_snip_additional": {
         "label": "Basic Attack: Death Snip Additional",
@@ -271270,7 +272795,12 @@
             "share": 1
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "1": 9
+          }
+        ]
       },
       "basic_thread_withdrawn": {
         "label": "Basic Attack: Thread Withdrawn",
@@ -271298,7 +272828,18 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 16
+        "forteGen": 16,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 10
+          }
+        ]
       },
       "basic_rending_lunge": {
         "label": "Basic Attack: Rending Lunge",
@@ -271347,7 +272888,24 @@
             "share": 0.599956
           }
         ],
-        "forteGen": 20
+        "forteGen": 20,
+        "hitEnergy": [
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 2
+          },
+          {
+            "1": 12
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -271410,7 +272968,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -271469,7 +273035,12 @@
             "share": 1
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "1": 9
+          }
+        ]
       },
       "basic_severed_facet": {
         "label": "Basic Attack: Severed Facet",
@@ -271532,7 +273103,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 12
+        "forteGen": 12,
+        "hitEnergy": [
+          {
+            "1": 6
+          },
+          {
+            "1": 6
+          }
+        ]
       },
       "basic_hanging_finality": {
         "label": "Basic Attack: Hanging Finality",
@@ -271586,7 +273165,21 @@
         "staminaCost": 10,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 16
+        "forteGen": 16,
+        "hitEnergy": [
+          {
+            "1": 2
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 8
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -271627,7 +273220,18 @@
             "share": 0.699993
           }
         ],
-        "forteGen": 23
+        "forteGen": 23,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 5
+          },
+          {
+            "1": 15
+          }
+        ]
       },
       "basic_eye_of_unraveling_retraction": {
         "label": "Basic Attack: Eye of Unraveling — Retraction",
@@ -271660,7 +273264,12 @@
             "share": 1
           }
         ],
-        "forteGen": 14
+        "forteGen": 14,
+        "hitEnergy": [
+          {
+            "1": 14
+          }
+        ]
       },
       "skill_eye_of_unraveling": {
         "label": "Resonance Skill: Eye of Unraveling",
@@ -271721,7 +273330,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "skill_serrated_loop": {
         "label": "Resonance Skill: Serrated Loop",
@@ -273681,7 +275295,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 1200
+        "forteGen": 1200,
+        "hitEnergy": [
+          {
+            "1": 600
+          },
+          {
+            "1": 600
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -273718,7 +275340,15 @@
             "share": 0.599993
           }
         ],
-        "forteGen": 2225
+        "forteGen": 2225,
+        "hitEnergy": [
+          {
+            "1": 890
+          },
+          {
+            "1": 1335
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -273746,7 +275376,99 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 2250
+        "forteGen": 2250,
+        "hitEnergy": [
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          },
+          {
+            "1": 75
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -273769,7 +275491,12 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "noMontage",
-        "forteGen": 1425
+        "forteGen": 1425,
+        "hitEnergy": [
+          {
+            "1": 1425
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -273828,7 +275555,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1350
+        "forteGen": 1350,
+        "hitEnergy": [
+          {
+            "1": 1350
+          }
+        ]
       },
       "midair_mid_air_attack_1": {
         "label": "Basic Attack: Mid-air Attack Stage 1",
@@ -273861,7 +275593,12 @@
             "share": 1
           }
         ],
-        "forteGen": 850
+        "forteGen": 850,
+        "hitEnergy": [
+          {
+            "1": 850
+          }
+        ]
       },
       "midair_mid_air_attack_2_scythe_dissection": {
         "label": "Basic Attack: Mid-air Attack Stage 2 Scythe — Dissection",
@@ -273901,7 +275638,18 @@
             "share": 0.399965
           }
         ],
-        "forteGen": 1250
+        "forteGen": 1250,
+        "hitEnergy": [
+          {
+            "1": 375
+          },
+          {
+            "1": 375
+          },
+          {
+            "1": 500
+          }
+        ]
       },
       "midair_mid_air_attack_3_scythe_dissection": {
         "label": "Basic Attack: Mid-air Attack Stage 3 Scythe — Dissection",
@@ -273942,7 +275690,18 @@
             "share": 0.399992
           }
         ],
-        "forteGen": 1976
+        "forteGen": 1976,
+        "hitEnergy": [
+          {
+            "1": 593
+          },
+          {
+            "1": 593
+          },
+          {
+            "1": 790
+          }
+        ]
       },
       "midair_mid_air_attack_2_scythe_resction": {
         "label": "Basic Attack: Mid-air Attack Stage 2 Scythe — Resction",
@@ -273979,7 +275738,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 1350
+        "forteGen": 1350,
+        "hitEnergy": [
+          {
+            "1": 675
+          },
+          {
+            "1": 675
+          }
+        ]
       },
       "midair_mid_air_attack_3_scythe_resction": {
         "label": "Basic Attack: Mid-air Attack Stage 3 Scythe — Resction",
@@ -274016,7 +275783,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 2076
+        "forteGen": 2076,
+        "hitEnergy": [
+          {
+            "1": 1038
+          },
+          {
+            "1": 1038
+          }
+        ]
       },
       "midair_mid_air_attack_4": {
         "label": "Basic Attack: Mid-air Attack Stage 4",
@@ -274074,7 +275849,12 @@
             "share": 1
           }
         ],
-        "forteGen": 1550
+        "forteGen": 1550,
+        "hitEnergy": [
+          {
+            "1": 1550
+          }
+        ]
       },
       "basic_ground_dodge_counter": {
         "label": "Basic Attack: Ground Dodge Counter",
@@ -274111,7 +275891,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 2226
+        "forteGen": 2226,
+        "hitEnergy": [
+          {
+            "1": 1113
+          },
+          {
+            "1": 1113
+          }
+        ]
       },
       "midair_mid_air_dodge_counter": {
         "label": "Basic Attack: Mid-air Dodge Counter",
@@ -274144,7 +275932,12 @@
             "share": 1
           }
         ],
-        "forteGen": 2300
+        "forteGen": 2300,
+        "hitEnergy": [
+          {
+            "1": 2300
+          }
+        ]
       },
       "skill_golden_reflux": {
         "label": "Resonance Skill: Golden Reflux",
@@ -274227,7 +276020,27 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 3250
+        "forteGen": 3250,
+        "hitEnergy": [
+          {
+            "1": 390
+          },
+          {
+            "1": 390
+          },
+          {
+            "1": 390
+          },
+          {
+            "1": 390
+          },
+          {
+            "1": 390
+          },
+          {
+            "1": 1300
+          }
+        ]
       },
       "skill_aureole_of_execution_breach": {
         "label": "Resonance Skill: Aureole of Execution — Breach",
@@ -274268,7 +276081,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 3225
+        "forteGen": 3225,
+        "hitEnergy": [
+          {
+            "1": 1075
+          },
+          {
+            "1": 1075
+          },
+          {
+            "1": 1075
+          }
+        ]
       },
       "skill_aureole_of_execution_glare": {
         "label": "Resonance Skill: Aureole of Execution — Glare",
@@ -274296,7 +276120,12 @@
         "timingSource": "extracted",
         "timingProvisional": "phaseOnly",
         "hitTimeReason": "noHitTimes",
-        "forteGen": 2450
+        "forteGen": 2450,
+        "hitEnergy": [
+          {
+            "1": 2450
+          }
+        ]
       },
       "skill_golden_impale": {
         "label": "Basic Attack: Golden Impale",
@@ -274329,7 +276158,12 @@
             "share": 1
           }
         ],
-        "forteGen": 2300
+        "forteGen": 2300,
+        "hitEnergy": [
+          {
+            "1": 2300
+          }
+        ]
       },
       "skill_ichor_deposit": {
         "label": "Resonance Skill: Ichor Deposit",
@@ -274624,7 +276458,12 @@
             "share": 1
           }
         ],
-        "forteGen": 2525
+        "forteGen": 2525,
+        "hitEnergy": [
+          {
+            "1": 2525
+          }
+        ]
       },
       "forte_heavy_ichor_blade_dmg_per_0_15s": {
         "label": "Forte Circuit: Ichor Blade DMG (per 0.15s)",
@@ -274821,7 +276660,30 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "childBulletUntimed",
-        "forteGen": 1600
+        "forteGen": 1600,
+        "hitEnergy": [
+          {
+            "1": 160
+          },
+          {
+            "1": 160
+          },
+          {
+            "1": 160
+          },
+          {
+            "1": 160
+          },
+          {
+            "1": 160
+          },
+          {
+            "1": 160
+          },
+          {
+            "1": 640
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -274862,7 +276724,18 @@
             "share": 0.329995
           }
         ],
-        "forteGen": 1200
+        "forteGen": 1200,
+        "hitEnergy": [
+          {
+            "1": 408
+          },
+          {
+            "1": 396
+          },
+          {
+            "1": 396
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -274890,7 +276763,18 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 1800
+        "forteGen": 1800,
+        "hitEnergy": [
+          {
+            "1": 540
+          },
+          {
+            "1": 540
+          },
+          {
+            "1": 720
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -274918,7 +276802,27 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 2600
+        "forteGen": 2600,
+        "hitEnergy": [
+          {
+            "1": 520
+          },
+          {
+            "1": 260
+          },
+          {
+            "1": 260
+          },
+          {
+            "1": 260
+          },
+          {
+            "1": 650
+          },
+          {
+            "1": 650
+          }
+        ]
       },
       "heavy_1": {
         "label": "Heavy Attack: 1",
@@ -274959,7 +276863,18 @@
             "share": 0.399985
           }
         ],
-        "forteGen": 1000
+        "forteGen": 1000,
+        "hitEnergy": [
+          {
+            "1": 300
+          },
+          {
+            "1": 300
+          },
+          {
+            "1": 400
+          }
+        ]
       },
       "heavy_2": {
         "label": "Heavy Attack: 2",
@@ -274987,7 +276902,30 @@
         "staminaCost": 20,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 2002
+        "forteGen": 2002,
+        "hitEnergy": [
+          {
+            "1": 400
+          },
+          {
+            "1": 400
+          },
+          {
+            "1": 134
+          },
+          {
+            "1": 134
+          },
+          {
+            "1": 134
+          },
+          {
+            "1": 400
+          },
+          {
+            "1": 400
+          }
+        ]
       },
       "basic_plunging_attack": {
         "label": "Basic Attack: Plunging Attack",
@@ -275022,7 +276960,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 800
+        "forteGen": 800,
+        "hitEnergy": [
+          {
+            "1": 400
+          },
+          {
+            "1": 400
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -275050,7 +276996,18 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "lateHit",
-        "forteGen": 1200
+        "forteGen": 1200,
+        "hitEnergy": [
+          {
+            "1": 360
+          },
+          {
+            "1": 480
+          },
+          {
+            "1": 360
+          }
+        ]
       },
       "midair_algorithm_compaction": {
         "label": "Basic Attack: Mid-air Attack — Algorithm Compaction",
@@ -275136,7 +277093,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 3322
+        "forteGen": 3322,
+        "hitEnergy": [
+          {
+            "1": 1661
+          },
+          {
+            "1": 1661
+          }
+        ]
       },
       "basic_dodge_counter_algorithm_compaction": {
         "label": "Basic Attack: Dodge Counter — Algorithm Compaction",
@@ -275185,7 +277150,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 2955
+        "forteGen": 2955,
+        "hitEnergy": [
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          }
+        ]
       },
       "basic_thread_shredding_1": {
         "label": "Basic Attack: Thread Shredding Stage 1",
@@ -275230,7 +277212,21 @@
             "share": 0.25
           }
         ],
-        "forteGen": 1620
+        "forteGen": 1620,
+        "hitEnergy": [
+          {
+            "1": 405
+          },
+          {
+            "1": 405
+          },
+          {
+            "1": 405
+          },
+          {
+            "1": 405
+          }
+        ]
       },
       "basic_thread_shredding_2": {
         "label": "Basic Attack: Thread Shredding Stage 2",
@@ -275279,7 +277275,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 2955
+        "forteGen": 2955,
+        "hitEnergy": [
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          },
+          {
+            "1": 591
+          }
+        ]
       },
       "basic_thread_shredding_3": {
         "label": "Basic Attack: Thread Shredding Stage 3",
@@ -275328,7 +277341,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 3730
+        "forteGen": 3730,
+        "hitEnergy": [
+          {
+            "1": 746
+          },
+          {
+            "1": 746
+          },
+          {
+            "1": 746
+          },
+          {
+            "1": 746
+          },
+          {
+            "1": 746
+          }
+        ]
       },
       "basic_thread_shredding_4": {
         "label": "Basic Attack: Thread Shredding Stage 4",
@@ -275377,7 +277407,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 3325
+        "forteGen": 3325,
+        "hitEnergy": [
+          {
+            "1": 665
+          },
+          {
+            "1": 665
+          },
+          {
+            "1": 665
+          },
+          {
+            "1": 665
+          },
+          {
+            "1": 665
+          }
+        ]
       },
       "heavy_single_threading": {
         "label": "Heavy Attack: Single Threading",
@@ -275452,7 +277499,24 @@
             "share": 0.2
           }
         ],
-        "forteGen": 3100
+        "forteGen": 3100,
+        "hitEnergy": [
+          {
+            "1": 620
+          },
+          {
+            "1": 620
+          },
+          {
+            "1": 620
+          },
+          {
+            "1": 620
+          },
+          {
+            "1": 620
+          }
+        ]
       },
       "heavy_dual_threading": {
         "label": "Heavy Attack: Dual Threading",
@@ -275659,7 +277723,15 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 360
+        "forteGen": 360,
+        "hitEnergy": [
+          {
+            "1": 240
+          },
+          {
+            "1": 120
+          }
+        ]
       },
       "skill_payload_follow_up_attack": {
         "label": "Resonance Skill: Payload Follow-Up Attack",
@@ -275726,7 +277798,18 @@
             "share": 0.285737
           }
         ],
-        "forteGen": 840
+        "forteGen": 840,
+        "hitEnergy": [
+          {
+            "1": 480
+          },
+          {
+            "1": 120
+          },
+          {
+            "1": 240
+          }
+        ]
       },
       "skill_pulse_interference": {
         "label": "Resonance Skill: Pulse Interference",
@@ -275780,7 +277863,27 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": 1200
+        "forteGen": 1200,
+        "hitEnergy": [
+          {
+            "1": 120
+          },
+          {
+            "1": 120
+          },
+          {
+            "1": 240
+          },
+          {
+            "1": 240
+          },
+          {
+            "1": 240
+          },
+          {
+            "1": 240
+          }
+        ]
       },
       "skill_deadlock": {
         "label": "Resonance Skill: Deadlock",
@@ -278512,7 +280615,12 @@
             "share": 1
           }
         ],
-        "forteGen": -615
+        "forteGen": -615,
+        "hitEnergy": [
+          {
+            "1": -615
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: 2",
@@ -278549,7 +280657,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": -914
+        "forteGen": -914,
+        "hitEnergy": [
+          {
+            "1": -457
+          },
+          {
+            "1": -457
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: 3",
@@ -278590,7 +280706,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": -1494
+        "forteGen": -1494,
+        "hitEnergy": [
+          {
+            "1": -498
+          },
+          {
+            "1": -498
+          },
+          {
+            "1": -498
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: 4",
@@ -278626,7 +280753,69 @@
         },
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": -3600
+        "forteGen": -3600,
+        "hitEnergy": [
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          },
+          {
+            "1": -180
+          }
+        ]
       },
       "basic_5": {
         "label": "Basic Attack: 5",
@@ -278654,7 +280843,21 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": -1896
+        "forteGen": -1896,
+        "hitEnergy": [
+          {
+            "1": -474
+          },
+          {
+            "1": -474
+          },
+          {
+            "1": -474
+          },
+          {
+            "1": -474
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -278721,7 +280924,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": -2208
+        "forteGen": -2208,
+        "hitEnergy": [
+          {
+            "1": -736
+          },
+          {
+            "1": -736
+          },
+          {
+            "1": -736
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -278775,7 +280989,15 @@
         "staminaCost": 30,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": -1096
+        "forteGen": -1096,
+        "hitEnergy": [
+          {
+            "1": -548
+          },
+          {
+            "1": -548
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -278816,7 +281038,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": -2490
+        "forteGen": -2490,
+        "hitEnergy": [
+          {
+            "1": -830
+          },
+          {
+            "1": -830
+          },
+          {
+            "1": -830
+          }
+        ]
       },
       "skill_crimson_blossom": {
         "label": "Resonance Skill: Crimson Blossom",
@@ -278907,7 +281140,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": -2110
+        "forteGen": -2110,
+        "hitEnergy": [
+          {
+            "1": -1055
+          },
+          {
+            "1": -1055
+          }
+        ]
       },
       "skill_vining_waltz_1": {
         "label": "Resonance Skill: Vining Waltz 1",
@@ -278965,7 +281206,12 @@
             "share": 1
           }
         ],
-        "forteGen": -947
+        "forteGen": -947,
+        "hitEnergy": [
+          {
+            "1": -947
+          }
+        ]
       },
       "skill_vining_waltz_2": {
         "label": "Resonance Skill: Vining Waltz 2",
@@ -279027,7 +281273,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": -898
+        "forteGen": -898,
+        "hitEnergy": [
+          {
+            "1": -449
+          },
+          {
+            "1": -449
+          }
+        ]
       },
       "skill_vining_waltz_3": {
         "label": "Resonance Skill: Vining Waltz 3",
@@ -279095,7 +281349,27 @@
           }
         ],
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": -960
+        "forteGen": -960,
+        "hitEnergy": [
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          }
+        ]
       },
       "skill_vining_waltz_4": {
         "label": "Resonance Skill: Vining Waltz 4",
@@ -279148,7 +281422,18 @@
         "interruptLevel": 2,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": -1992
+        "forteGen": -1992,
+        "hitEnergy": [
+          {
+            "1": -664
+          },
+          {
+            "1": -664
+          },
+          {
+            "1": -664
+          }
+        ]
       },
       "skill_blazing_waltz": {
         "label": "Resonance Skill: Blazing Waltz",
@@ -279225,7 +281510,66 @@
         ],
         "timingIsLoop": true,
         "hitTimeReason": "lateHit",
-        "forteGen": -3040
+        "forteGen": -3040,
+        "hitEnergy": [
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          },
+          {
+            "1": -160
+          }
+        ]
       },
       "skill_floral_ravage": {
         "label": "Resonance Skill: Floral Ravage",
@@ -279279,7 +281623,24 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
-        "forteGen": -2445
+        "forteGen": -2445,
+        "hitEnergy": [
+          {
+            "1": -489
+          },
+          {
+            "1": -489
+          },
+          {
+            "1": -489
+          },
+          {
+            "1": -489
+          },
+          {
+            "1": -489
+          }
+        ]
       },
       "skill_vining_ronde": {
         "label": "Resonance Skill: Vining Ronde",
@@ -279346,7 +281707,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": -1563
+        "forteGen": -1563,
+        "hitEnergy": [
+          {
+            "1": -521
+          },
+          {
+            "1": -521
+          },
+          {
+            "1": -521
+          }
+        ]
       },
       "skill_atonement": {
         "label": "Resonance Skill: Atonement",
@@ -279383,7 +281755,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": -1894
+        "forteGen": -1894,
+        "hitEnergy": [
+          {
+            "1": -947
+          },
+          {
+            "1": -947
+          }
+        ]
       },
       "liberation": {
         "label": "Resonance Liberation: Fervor Efflorescent",
@@ -279703,7 +282083,12 @@
             "share": 1
           }
         ],
-        "forteGen": 3
+        "forteGen": 3,
+        "hitEnergy": [
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -279740,7 +282125,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 6
+        "forteGen": 6,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -279772,7 +282165,12 @@
             "share": 1
           }
         ],
-        "forteGen": 4
+        "forteGen": 4,
+        "hitEnergy": [
+          {
+            "1": 4
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -279813,7 +282211,18 @@
             "share": 0.333333
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          },
+          {
+            "1": 3
+          }
+        ]
       },
       "basic_5": {
         "label": "Basic Attack: Stage 5",
@@ -279849,7 +282258,15 @@
             "share": 0.5
           }
         ],
-        "forteGen": 10
+        "forteGen": 10,
+        "hitEnergy": [
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -279907,7 +282324,12 @@
             "share": 1
           }
         ],
-        "forteGen": 5
+        "forteGen": 5,
+        "hitEnergy": [
+          {
+            "1": 5
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -279964,7 +282386,12 @@
             "share": 1
           }
         ],
-        "forteGen": 9
+        "forteGen": 9,
+        "hitEnergy": [
+          {
+            "1": 9
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -279998,7 +282425,12 @@
             "share": 1
           }
         ],
-        "forteGen": 8
+        "forteGen": 8,
+        "hitEnergy": [
+          {
+            "1": 8
+          }
+        ]
       },
       "skill": {
         "label": "Resonance Skill: Wingblade",
@@ -280736,7 +283168,12 @@
             "share": 1
           }
         ],
-        "forteGen": 19
+        "forteGen": 19,
+        "hitEnergy": [
+          {
+            "1": 19
+          }
+        ]
       },
       "basic_2": {
         "label": "Basic Attack: Stage 2",
@@ -280764,7 +283201,18 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "noHitTimes",
-        "forteGen": 33
+        "forteGen": 33,
+        "hitEnergy": [
+          {
+            "1": 11
+          },
+          {
+            "1": 11
+          },
+          {
+            "1": 11
+          }
+        ]
       },
       "basic_3": {
         "label": "Basic Attack: Stage 3",
@@ -280805,7 +283253,18 @@
             "share": 0.6
           }
         ],
-        "forteGen": 49
+        "forteGen": 49,
+        "hitEnergy": [
+          {
+            "1": 10
+          },
+          {
+            "1": 10
+          },
+          {
+            "1": 29
+          }
+        ]
       },
       "basic_4": {
         "label": "Basic Attack: Stage 4",
@@ -280833,7 +283292,15 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet",
-        "forteGen": 100
+        "forteGen": 100,
+        "hitEnergy": [
+          {
+            "1": 50
+          },
+          {
+            "1": 50
+          }
+        ]
       },
       "heavy": {
         "label": "Heavy Attack",
@@ -280892,7 +283359,12 @@
             "share": 1
           }
         ],
-        "forteGen": 100
+        "forteGen": 100,
+        "hitEnergy": [
+          {
+            "1": 100
+          }
+        ]
       },
       "midair_mid_air_attack": {
         "label": "Basic Attack: Mid-air Attack",
@@ -280951,7 +283423,12 @@
             "share": 1
           }
         ],
-        "forteGen": 38
+        "forteGen": 38,
+        "hitEnergy": [
+          {
+            "1": 38
+          }
+        ]
       },
       "basic_dodge_counter": {
         "label": "Basic Attack: Dodge Counter",
@@ -280980,7 +283457,18 @@
         "chainStage": 2,
         "timingSource": "extracted",
         "hitTimeReason": "noHitTimes",
-        "forteGen": 39
+        "forteGen": 39,
+        "hitEnergy": [
+          {
+            "1": 13
+          },
+          {
+            "1": 13
+          },
+          {
+            "1": 13
+          }
+        ]
       },
       "skill": {
         "label": "Resonance Skill: Acrobatic Trick",

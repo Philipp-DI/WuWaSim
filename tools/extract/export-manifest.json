@@ -217,7 +217,7 @@
     "python tools/extract/extract_buff_facts.py <root>   # needs data/hit-map.json + data/bullet-timings.json",
     "node tools/extract/scan_notify_semantics.mjs <root> --json data/notify-semantics.json",
     "node tools/extract-forte.mjs                    # NO export needed: reads data/bindata/* + data/hit-map.json",
-    "python tools/extract/extract_gauge_defs.py <root>   # needs data/gauge-income.json, skill-join.json, forte-data.json, hit-map.json, bullet-timings.json",
+    "python tools/extract/extract_gauge_defs.py <root>   # needs data/gauge-income.json, skill-join.json, forte-data.json, hit-map.json, bullet-timings.json, bindata/damage.json",
     "node tools/preprocess.mjs && npm run meta       # re-bake, then re-rank"
   ],
   "notInExport": [

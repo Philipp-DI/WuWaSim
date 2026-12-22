@@ -85,6 +85,12 @@ The DamageTrigger lane held no Changli or Camellya row (24 of its 26 rows are Ji
 
 Condensed out of the row (now in `tools/extract/extract_gauge_defs.py`'s docstring): the join is one grant per hit of the bullet's own damage ids in the key's hit-map list, else, for a one-stage bullet with no damage id, the damage its montage's other bullets apply must name exactly one key that only montages firing it cast; a shared damage id, an ambiguous montage or a state-tag gate is refused with its reason; a buff gated on tag `…共鸣.共鸣N` counts from chain N (`chainHitGains`). `skill-join.json` row `1205005` names both True Sight keys.
 
+### 2026-12-22 — damage-table lane and Camellya's Crimson Bud wired (#18)
+
+The row before this change, verbatim:
+
+| Gauge income is read on a CAST and on a BULLET HIT | `data/gauge-income.json` (`extract_gauge_income.py`) reads three lanes. **Cast:** `DT_SkillInfo` `SkillBuff`/`SkillStartBuff`/`SkillEndBuff` → `db_buff.GameAttributeID` ∈ `Proto_(Special)Energy*`. **Bullet hit** (#18): `DT_ReBulletDataMain` `执行逻辑.能量恢复类GE数组的Id` applies each buff to the attacker once per bullet STAGE, however many targets (`AllowedAddEnergyBuff`); `命中后对攻击者应用GE的Id` once per victim per hit. Only SpecialEnergy rows count (Changli's S2 Crit. Rate `1205900201` shares the list). `extract_gauge_defs.py` joins bullets to keys by montage identity, never `skill-join.json`, and lists what it cannot join exactly under `hitRefused`; the walk pays `hitGains` per cast (negative = spend), merged into the curated entry claiming the channel. **Trigger:** `db_PassiveSkill`, wired only as a curated `onDamage` (Jinhsi, row `1304705001`; teammates' rows wait for #19). NOT read yet: damage-table `SpecialEnergy1..5` columns (Camellya) and montage/GA buffs (Changli's Liberation +4, curated). Magnitude by `CalculationPolicy` (`ActiveBuff.ModifyStateAttribute`): **0** flat add, **1** scale base (`-10000` ⇒ zeroed), **2/4/9** fraction of `policy[1]`, **3** override (`0` ⇒ zeroed). Draining by the gauge's own size is a flat `add` of `-cap`, NOT `spendAll`. History: `docs/history/rules/invariants-resources.md` |
+
 ## An extracted gauge is a CHANNEL; a curated entry NAMES it
 
 ### 2026-12-22 — a bullet hit also makes a channel a gauge (#18)

@@ -232,6 +232,29 @@ function stampExtractedGauges(resonators) {
     process.stderr.write(`  gauge defs: ${stamped} extracted gauges stamped\n`);
 }
 
+/**
+ * Each damage instance's signed SpecialEnergy move (data/gauge-defs.json
+ * `damageEnergy`), as `hitEnergy` aligned to the key's hit-map instances: one
+ * `{ channel: amount }` (or null) per instance.
+ */
+function stampHitEnergy(autoSkillMap, hitMap) {
+    const gaugePath = resolve(__dirname, '../data/gauge-defs.json');
+    if (!existsSync(gaugePath)) return;
+    const extracted = JSON.parse(readFileSync(gaugePath, 'utf8')).resonators;
+    let stamped = 0;
+    for (const [resonatorId, keys] of Object.entries(hitMap)) {
+        const energy = extracted[resonatorId]?.damageEnergy ?? {};
+        for (const [key, ids] of Object.entries(keys)) {
+            const entry = autoSkillMap[resonatorId]?.[key];
+            const hitEnergy = ids.map(id => energy[id] ?? null);
+            if (!entry || !hitEnergy.some(Boolean)) continue;
+            entry.hitEnergy = hitEnergy;
+            stamped++;
+        }
+    }
+    process.stderr.write(`  hit energy: ${stamped} skills stamped\n`);
+}
+
 function stampTuneBreakTiming(resonator, entry) {
     if (!resonator?.tuneBreak || !(entry.stepDuration > 0)) return false;
     Object.assign(resonator.tuneBreak, {
@@ -916,6 +939,7 @@ async function main() {
 
     const forte = stampForteOverlay(resonators, autoSkillMap);
     stampExtractedGauges(resonators);
+    stampHitEnergy(autoSkillMap, hitMap);
 
     // Affliction (negative-status) LevelModifier curve, straight from the game's
     // own AbnormalDamageConfig table (tools/extract/extract_abnormal_damage.py).

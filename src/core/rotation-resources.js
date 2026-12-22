@@ -66,11 +66,7 @@ import { stateActive } from './rotation-state.js';
  * @returns {Map<string, number[]>} lowercased resource name → level entering step i
  */
 export function computeResourceTimeline(rotation, resourceDefs, startLevels = null, context = null) {
-    const timeline = new Map();
-    for (const def of resourceDefs ?? []) {
-        timeline.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).levels);
-    }
-    return timeline;
+    return pick(walkAll(rotation, resourceDefs, startLevels, context), 'levels');
 }
 
 /**
@@ -170,6 +166,27 @@ function tickValue(tick, cap, activeStates) {
 }
 
 /**
+ * Every gauge's walk, keyed by lowercased name. A gauge fed by another gauge's
+ * spend (`fromConsumed`) walks after the gauge it reads.
+ */
+function walkAll(rotation, resourceDefs, startLevels, context) {
+    const walks = new Map();
+    const defs = resourceDefs ?? [];
+    for (const def of defs.filter(def => !def.fromConsumed)) {
+        walks.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context));
+    }
+    for (const def of defs.filter(def => def.fromConsumed)) {
+        const source = walks.get(def.fromConsumed.gauge.toLowerCase());
+        walks.set(def.name.toLowerCase(), walkConverted(rotation, def, source, context));
+    }
+    return walks;
+}
+
+function pick(walks, field) {
+    return new Map([...walks].map(([name, walk]) => [name, walk[field]]));
+}
+
+/**
  * One pass over the rotation for one gauge: the level ENTERING each step, the
  * amount that step CONSUMES, and where the gauge and its ticker END.
  *
@@ -215,6 +232,7 @@ function walkResource(rotation, def, startLevels = null, context = null) {
     let level = Math.min(cap, Math.max(0, carried));
     const levels = [];
     const consumed = [];
+    const spendEvents = [];   // a damage instance's spend: { step, at, amount }, for a gauge fed by it
 
     const clock = gaugeClock(def, cap, name, context);
     const stepEnds = context?.stepTimes?.gameEnd ?? context?.stepTimes?.end ?? null;
@@ -239,10 +257,17 @@ function walkResource(rotation, def, startLevels = null, context = null) {
             spent += taken;
             level -= taken;
         }
-        consumed.push(spent);
         const gain = (def.gains?.[steps[i]] ?? 0) + Math.max(0, hit);
         if (gain) level = Math.min(cap, level + gain);
         level = damageIncome.fireOnHits(level, context?.damageHits?.[i]);
+        for (const { at, energy } of context?.energyHits?.[i] ?? []) {
+            const move = def.channel != null ? (energy[def.channel] ?? 0) / (def.unit ?? 1) : 0;
+            if (!move) continue;
+            const after = Math.min(cap, Math.max(0, level + move));   // no debt (BaseDamageComponent clamps)
+            if (after < level) { spent += level - after; spendEvents.push({ step: i, at, amount: level - after }); }
+            level = after;
+        }
+        consumed.push(spent);
     }
 
     // Ticks between the last step's start and the segment's end still belong to
@@ -250,7 +275,44 @@ function walkResource(rotation, def, startLevels = null, context = null) {
     const ranFor = steps.length && Array.isArray(stepEnds) ? (stepEnds[steps.length - 1] ?? 0) : 0;
     level = clock.fireThrough(level, clock.phaseIn + ranFor, Math.max(0, steps.length - 1));
     const endTickPhase = def.onDamage ? damageIncome.sinceLastFiring(ranFor) : clock.phaseIn + ranFor;
-    return { levels, consumed, endLevel: level, endTickPhase };
+    return { levels, consumed, spendEvents, endLevel: level, endTickPhase };
+}
+
+/**
+ * A gauge fed by another gauge's spend, each stack on its own timer:
+ * `fromConsumed: { gauge, every }`, `stackSeconds`, `blockedInState`.
+ * Camellya's Crimson Bud: 1603906018 copies each Crimson Pistil spend into
+ * SpecialEnergy2 and listeners 1603906005-14 grant a 15s Bud per 1000 of it,
+ * blocked under tag 强化状态 (Budding Mode: hypothesis, unverified).
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): Buds and the unconverted
+ * remainder do not carry across a segment boundary (understates). Cost: 0.00% on every
+ * reference rotation (no effect reads Crimson Bud; measured 2026-12-22).
+ */
+function walkConverted(rotation, def, source, context) {
+    const steps = Array.isArray(rotation) ? rotation : [];
+    const starts = context?.stepTimes?.gameStart ?? context?.stepTimes?.start ?? null;
+    const { every } = def.fromConsumed;
+    let expiries = [];   // one entry per live stack: the gameTime it expires
+    let remainder = 0;
+    const live = (at) => { if (at != null) expiries = expiries.filter(expiry => expiry > at); return expiries.length; };
+    const levels = [];
+    const consumed = [];
+    for (let i = 0; i < steps.length; i++) {
+        levels.push(live(starts?.[i]));
+        let spent = 0;
+        if (def.spendAll?.includes(steps[i])) { spent = expiries.length; expiries = []; }
+        consumed.push(spent);
+        const blocked = def.blockedInState && stateActive(context?.activeStates?.[i], def.blockedInState);
+        for (const event of (source?.spendEvents ?? []).filter(event => event.step === i)) {
+            remainder += event.amount;
+            while (remainder >= every - 1e-9) {
+                remainder -= every;
+                if (!blocked && live(event.at) < def.cap) expiries.push(event.at + def.stackSeconds);
+            }
+        }
+    }
+    const end = context?.stepTimes?.gameEnd?.[steps.length - 1] ?? context?.stepTimes?.end?.[steps.length - 1];
+    return { levels, consumed, spendEvents: [], endLevel: live(end), endTickPhase: null };
 }
 
 /**
@@ -296,11 +358,7 @@ function damageIncomeOf(def, cap, carriedSince) {
  * @returns {Map<string, number[]>} lowercased resource name → amount consumed at step i
  */
 export function computeResourceConsumption(rotation, resourceDefs, startLevels = null, context = null) {
-    const consumption = new Map();
-    for (const def of resourceDefs ?? []) {
-        consumption.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).consumed);
-    }
-    return consumption;
+    return pick(walkAll(rotation, resourceDefs, startLevels, context), 'consumed');
 }
 
 /**
@@ -317,11 +375,7 @@ export function computeResourceConsumption(rotation, resourceDefs, startLevels =
  * @returns {Map<string, number>} lowercased resource name → level held at the end
  */
 export function computeResourceEndLevels(rotation, resourceDefs, startLevels = null, context = null) {
-    const ending = new Map();
-    for (const def of resourceDefs ?? []) {
-        ending.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).endLevel);
-    }
-    return ending;
+    return pick(walkAll(rotation, resourceDefs, startLevels, context), 'endLevel');
 }
 
 /**
@@ -344,11 +398,7 @@ export function computeResourceEndLevels(rotation, resourceDefs, startLevels = n
  * @returns {Map<string, number>} lowercased resource name → seconds the clock has run
  */
 export function computeResourceTickPhases(rotation, resourceDefs, startLevels = null, context = null) {
-    const phases = new Map();
-    for (const def of resourceDefs ?? []) {
-        phases.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).endTickPhase);
-    }
-    return phases;
+    return pick(walkAll(rotation, resourceDefs, startLevels, context), 'endTickPhase');
 }
 
 /**

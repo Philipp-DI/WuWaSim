@@ -93,8 +93,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         for (const def of defs) {
             assert(`RESOURCE_DEFS ${idString} '${def.name}': cap is a positive number`,
                 typeof def.cap === 'number' && def.cap > 0);
-            assert(`RESOURCE_DEFS ${idString} '${def.name}': has income (a cast gain, a tick or a hit)`,
-                Object.keys(def.gains ?? {}).length > 0 || def.tick?.period > 0 || !!def.onDamage);
+            assert(`RESOURCE_DEFS ${idString} '${def.name}': has income (a cast gain, a tick, a hit or another gauge's spend)`,
+                Object.keys(def.gains ?? {}).length > 0 || def.tick?.period > 0 || !!def.onDamage
+                || (!!def.fromConsumed && defs.some(source => source.name === def.fromConsumed.gauge)));
             for (const [key, amount] of Object.entries(def.gains ?? {})) {
                 // Two rotation steps are SYNTHETIC — the Echo cast and the Tune
                 // Break response are real steps with no `autoSkillMap` entry
@@ -208,6 +209,63 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         .find(gauge => gauge.channel === 1)?.hitGains?.skill_feral_fang;
     assert(`a chain-tagged hit grant is withheld below its chain (S0 ${feralFang(0)}, S6 ${feralFang(6)})`,
         feralFang(0) === undefined && feralFang(6) === 10000);
+}
+
+// ── Income on a damage instance (damage table SpecialEnergy1..5, #18) ──────
+{
+    // BaseDamageComponent: each bullet-sourced damage instance adds its row's
+    // signed SpecialEnergyN to the attacker, clamped to 0..cap (no debt).
+    const def = [{ name: 'Gauge', channel: 1, unit: 100, cap: 100, gains: { fill: 100 } }];
+    const context = { energyHits: [[], [{ at: 1, energy: { 1: -3000 } }, { at: 2, energy: { 1: -8000 } }], [{ at: 3, energy: { 2: 500 } }], []] };
+    const rotation = ['fill', 'spend', 'other', 'end'];
+    const levels = computeResourceTimeline(rotation, def, null, context).get('gauge');
+    const consumed = computeResourceConsumption(rotation, def, null, context).get('gauge');
+    assert(`a damage instance moves its own channel, in kit units, never below zero (${JSON.stringify(levels)})`,
+        JSON.stringify(levels) === JSON.stringify([0, 100, 0, 0]));
+    assert(`a hit's spend counts as consumed, up to what was held (${JSON.stringify(consumed)})`,
+        JSON.stringify(consumed) === JSON.stringify([0, 100, 0, 0]));
+
+    // The extraction keeps only bullet-sourced rows with no Condition.
+    const camellya = dataset.autoSkillMap['1603'];
+    const spent = (key) => (camellya[key]?.hitEnergy ?? []).reduce((sum, hit) => sum + (hit?.[1] ?? 0), 0);
+    assert(`Camellya: Crimson Blossom's two instances spend 2110 SpecialEnergy1 (damage.json 1603002001) (${spent('skill_crimson_blossom')})`,
+        spent('skill_crimson_blossom') === -2110 && camellya.skill_crimson_blossom.hitEnergy.length === 2);
+    assert('Roccia: Basic Attack 1 grants 19 SpecialEnergy1 (damage.json 1606001001)',
+        dataset.autoSkillMap['1606'].basic_1.hitEnergy?.[0]?.[1] === 19);
+}
+
+// ── A gauge fed by another gauge's spend, with per-stack expiry (#18) ───────
+{
+    // Camellya's Crimson Bud: every 10 Crimson Pistils consumed grants 1 Bud
+    // (1603906018 converts SE1 spends into SE2; listeners 1603906005-14 add a
+    // 15s Bud per 1000 SE2), cap 10, none while in Budding Mode.
+    const pistil = { name: 'Pistil', channel: 1, unit: 100, cap: 100, gains: { fill: 100 } };
+    const bud = { name: 'Bud', cap: 10, fromConsumed: { gauge: 'Pistil', every: 10 }, stackSeconds: 15,
+        blockedInState: 'mode', spendAll: ['dump'] };
+    const rotation = ['fill', 'hit', 'hit', 'wait', 'dump', 'hit', 'end'];
+    const stepTimes = { gameStart: [0, 1, 2, 3, 20, 21, 22], gameEnd: [1, 2, 3, 20, 21, 22, 23] };
+    const hit = (at) => [{ at, energy: { 1: -1500 } }];
+    const context = {
+        stepTimes, activeStates: [new Set(), new Set(), new Set(), new Set(), new Set(), new Set(['mode']), new Set(['mode'])],
+        energyHits: [[], hit(1.5), hit(2.5), [], [], hit(21.5), []],
+    };
+    const levels = computeResourceTimeline(rotation, [pistil, bud], null, context).get('bud');
+    assert(`1 Bud per 10 Pistils consumed, carrying the remainder (${JSON.stringify(levels)})`,
+        levels[2] === 1 && levels[3] === 3);
+    assert('each Bud expires 15s after it was gained', levels[4] === 0);
+    assert('no Bud is gained while the blocking state is live', levels[6] === 0);
+    const short = computeResourceTimeline(['fill', 'hit', 'hit', 'dump', 'end'], [pistil, bud], null, {
+        stepTimes: { gameStart: [0, 1, 2, 3, 4], gameEnd: [1, 2, 3, 4, 5] },
+        activeStates: [new Set(), new Set(), new Set(), new Set(), new Set()],
+        energyHits: [[], hit(1.5), hit(2.5), [], []],
+    }).get('bud');
+    assert(`a spendAll step empties the Buds (${JSON.stringify(short)})`, short[3] === 3 && short[4] === 0);
+
+    const camellya = resourceDefsForResonator(1603, dataset);
+    assert('Camellya: Crimson Pistil claims channel 1 at 100 per point (cap 10000 = "up to 100")',
+        camellya.find(def => def.name === 'Crimson Pistil')?.cap === 100);
+    assert('Camellya: Crimson Bud is defined, capped at 10, 15s per Bud',
+        camellya.find(def => def.name === 'Crimson Bud')?.cap === 10);
 }
 
 // ── Changli's Enflamement, end to end on her real reference rotation ────────
