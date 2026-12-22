@@ -28,7 +28,8 @@
 
 import { inflictsStatus } from './triggerability.js';
 import { computeResMult } from './formula.js';
-import { unlockedEffects } from './buffs.js';
+import { unlockedEffects, resolveChainInherentContext } from './buffs.js';
+import { targetModApplies } from './buffs/external-buffs.js';
 import { stateActive } from './rotation-state.js';
 
 const ELEMENT_ID_BY_NAME = Object.freeze({ glacio: 1, fusion: 2, electro: 3, aero: 4, spectro: 5, havoc: 6 });
@@ -1841,6 +1842,55 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
 }
 
 /**
+ * A status instance's damage type for scope matching. It is none of the
+ * regular attributions (Basic, Heavy, Skill, Liberation, Echo, ...), so a
+ * source scoped to one of those never reaches it; an unscoped or
+ * element-scoped one does.
+ */
+const STATUS_DMG_TYPE = 'negativeStatus';
+
+// The owner's step in force at `time`: its latest step starting at or before it.
+function ownerStepAt(steps, time) {
+    let found = null;
+    for (const step of steps ?? []) if ((step.startTime ?? 0) <= time + 1e-6) found = step;
+    return found;
+}
+
+/**
+ * The target one status instance meets: `target` (the enemy's shred and the
+ * team's per-member DEF ignore, from `targetAt`) plus every DEF-ignore and
+ * RES-shred source the owner's regular hits read, each by its own scope
+ * exactly as skill.js folds them: gear target modifiers
+ * (`step.targetContext`, targetModApplies) and the kit's own clauses active at
+ * that step (`step.targetEffects`, resolveChainInherentContext). Same
+ * Resistances as regular damage (maintainer, 2026-12-22, #71).
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): the kit
+ * clauses are those active at the owner's latest step starting at or before
+ * the instance, so a windowed clause holds while the owner is off-field.
+ * Cost: 0.00 % on every reference rotation (no status applier holds a windowed
+ * kit DEF-ignore or RES-shred clause today; Rebecca's [Guts] ignore is the only
+ * windowed one, and she inflicts no negative status).
+ */
+function withOwnerTargetMods(target, status, step) {
+    if (!step || !target) return target;
+    const element = ELEMENT_ID_BY_NAME[NEGATIVE_STATUS_DEFS[status]?.element];
+    let defIgnore = 0, resReduce = 0;
+    for (const mod of step.targetContext ?? []) {
+        if (!targetModApplies(mod, STATUS_DMG_TYPE, element)) continue;
+        defIgnore += mod.defIgnore ?? 0;
+        resReduce += mod.resReduce ?? 0;
+    }
+    const kit = resolveChainInherentContext(step.targetEffects ?? [], { element, skillType: STATUS_DMG_TYPE, skillKey: null });
+    defIgnore += kit.defIgnore;
+    resReduce += kit.resReduce;
+    if (!defIgnore && !resReduce) return target;
+    return { ...target,
+        ...(defIgnore ? { defIgnore: (target.defIgnore ?? 0) + defIgnore } : {}),
+        ...(resReduce ? { resistances: { ...target.resistances, [element]: (target.resistances?.[element] ?? 0) - resReduce } } : {}) };
+}
+
+/**
  * The ONE place negative-status damage is priced (roadmap step 8, #106;
  * decided in #63): every instance an enemy timeline produces, against one
  * target. A solo build calls it with a roster of one; team-sim calls it once,
@@ -1859,7 +1909,9 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
  * Every instance takes the regular damage's Resistances (wiki Negative Status
  * and Damage pages, client formula 1001; maintainer 2026-12-22, #71): the
  * enemy's DEF shred and its owner's DEF ignore AS IT LANDS, from
- * `targetAt(ownerId, time)`. The owner of a stack hit, tick or burst is the
+ * `targetAt(ownerId, time)`, plus the owner's own gear and kit DEF-ignore and
+ * RES-shred sources whose scope covers status damage, read off the owner's
+ * step in force (`withOwnerTargetMods`). The owner of a stack hit, tick or burst is the
  * member who created the status instance (`instanceOwnerAt`); an affliction's
  * is the caster. Reading them live and the first-applicator owner are
  * hypotheses, unverified: the server computes this damage.
@@ -1874,11 +1926,12 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
  * @param {StatusApplication[]} args.applications — in the order they were recorded
  * @param {Array<object>} args.capRaises — in the order they were recorded
  * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output, any member's
- * @param {Array<{build: object, steps: Array}>} args.roster — each member's build and steps
+ * @param {Array<{build: object, steps: Array}>} args.roster — each member's build and steps;
+ *        a step's `targetContext` / `targetEffects` (sim.js) feed its owner's instances
  * @param {object} args.target
  * @param {(applicatorId:number, time:number) => object} [args.targetAt] — the
  *        target as one member's instance meets it at one instant; defaults to
- *        `target` (solo: no shred, the build's ignore already on it)
+ *        `target` (solo: no shred)
  * @param {object} args.dataset
  * @param {number} args.endTime — where ticks stop
  * @returns {{ timeline: object, instances: Array<object> }} instances unsorted:
@@ -1887,6 +1940,9 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
 export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], roster, target, targetAt = () => target,
     dataset, endTime }) {
     const keepStacksOnTick = tickStackKeepers(roster.map(({ build }) => build));
+    const stepsByOwner = new Map(roster.map(({ build, steps }) => [build.resonatorId, steps ?? []]));
+    const instanceTarget = (status, ownerId, time) =>
+        withOwnerTargetMods(targetAt(ownerId, time), status, ownerStepAt(stepsByOwner.get(ownerId), time));
     const timeline = buildEnemyStatusTimeline(applications, capRaises, { keepStacksOnTick });
     const instances = [];
 
@@ -1899,7 +1955,7 @@ export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = 
         const stacks = stacksFrom.statusStacksAt(application.status, application.t);
         const owner = timeline.instanceOwnerAt(application.status, application.t) ?? application;
         const damage = computeNegativeStatusDamage({ status: application.status, stacks,
-            atkLv: owner.applicatorLevel, target: targetAt(owner.applicatorId, application.t), dataset,
+            atkLv: owner.applicatorLevel, target: instanceTarget(application.status, owner.applicatorId, application.t), dataset,
             amplify: statusAmplifyAt(amplifies, application.status, application.t) });
         if (damage > 0) {
             instances.push({ status: application.status, t: application.t, stacks, damage,
@@ -1912,13 +1968,13 @@ export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = 
         (statusBurstRules(build.resonatorId, build.resonanceMode ?? null) ?? []).map(rule => ({ ...rule,
             reseedBy: { applicatorId: build.resonatorId, applicatorLevel: build.level ?? 90 } })));
     instances.push(...resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv, time, ownerId) =>
-        computeNegativeStatusDamage({ status, stacks, atkLv, target: targetAt(ownerId, time), dataset,
+        computeNegativeStatusDamage({ status, stacks, atkLv, target: instanceTarget(status, ownerId, time), dataset,
             amplify: statusAmplifyAt(amplifies, status, time) }), dataset, burstRules));
 
     for (const { build, steps } of roster) {
         instances.push(...resolveAfflictionTriggers(timeline, steps, build, dataset,
             (status, multiplier, atkLv, time) => computeAfflictionDamage({ status, multiplier, atkLv,
-                target: targetAt(build.resonatorId, time), dataset }))
+                target: instanceTarget(status, build.resonatorId, time), dataset }))
             .map(instance => ({ ...instance, kind: 'affliction' })));
     }
     return { timeline, instances };

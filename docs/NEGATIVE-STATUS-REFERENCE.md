@@ -280,6 +280,15 @@ instance lands** (hypothesis, unverified: the client mirror copies stats per
 instance, but the server computes the damage). Before #71 only team stack hits
 saw them, sampled at their segment's start.
 
+~~The owner's DEF ignore is only its team grants (Chisa's Thread of Bane).~~
+**2026-12-22 (#71 follow-up):** every DEF-ignore and RES-shred source the
+owner's regular hits read reaches its instances too: weapon target modifiers
+(Lux & Umbra's unscoped 8 %; Solsworn Ciphers' Aero-only 10 % on Aero Erosion)
+and the kit's own clauses (Lupa's 3 % Fusion RES shred on Fusion Burst instances
+she owns), each by its own scope. A source scoped to a skill type (Liberation,
+Heavy, Skill) or to named skills does not reach status damage
+(`withOwnerTargetMods` in `enemy-status.js`).
+
 ### 2e. Bonuses — critical restriction
 
 **Generic Attribute DMG Amplify does NOT affect Negative Status DMG.** Only

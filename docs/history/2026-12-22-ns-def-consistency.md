@@ -17,7 +17,7 @@
 
 **[Residual Risks]**
 - Who owns an instance, and whether stats are read live, are server-side and unverified; an in-game test would settle them (`research-71-q2.md`, "What remains open").
-- Only `defIgnoreForMemberAt` grants (Thread of Bane) reach status damage. Other unscoped DEF-ignore sources on a member do not.
+- ~~Only `defIgnoreForMemberAt` grants (Thread of Bane) reach status damage. Other unscoped DEF-ignore sources on a member do not.~~ Fixed on this branch line: `docs/history/2026-12-22-ns-all-def-sources.md`.
 - The presence timeline does not clear Glacio Chafe at max, so its owner persists past a clear on overflow.
 
 **[Updated Docs]** `.claude/rules/invariants-status.md`, `docs/NEGATIVE-STATUS-REFERENCE.md`, `docs/specs/ROADMAP.md`.

@@ -28,6 +28,14 @@ Two quirks are kept on purpose (#106): a team stack hit is priced at the stack c
 
 Why it changed (`docs/history/2026-12-22-ns-def-consistency.md`): within one team run the same status was priced against two enemies. The maintainer settled that every instance takes the regular Resistances (DEF shred and the owner's DEF ignore) read when it lands, owned by the first applicator (2026-12-22).
 
+### 2026-12-22 — every DEF-ignore and RES-shred source the owner's hits see (#71 follow-up)
+
+The sentence replaced in the row's Detail, verbatim:
+
+Every instance meets the enemy AS IT LANDS (#71): `targetAt(ownerId, t)` gives the enemy's Havoc Bane shred and the owner's DEF ignore at that instant (team-sim's `memberTargetAt`; solo, the plain target).
+
+Why it changed (`docs/history/2026-12-22-ns-all-def-sources.md`): only the team's Thread of Bane grant reached status instances, while the settled rule is the regular hits' Resistances; weapon and kit DEF ignore and RES shred on the owner were dropped, team and solo (maintainer, 2026-12-22: fix on the #71 branch).
+
 ## A status-specific AMPLIFY is a window on the ENEMY, and it pays every member
 
 ### 2026-12-06 — the producer is built (#22)

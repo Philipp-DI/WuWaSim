@@ -1411,6 +1411,55 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const defMult = (target) => priceOf('glacio_chafe', 1, target);
     assert('an affliction reads the enemy and its caster at the cast',
         Math.abs(shreddedDuet.damage / plainDuet.damage - defMult(shredded) / defMult(DEFAULT_TARGET)) < 1e-9);
+
+    // Every DEF-ignore and RES-shred source the owner's regular hits see
+    // reaches its status instances too, each by its own scope: gear target
+    // modifiers (`step.targetContext`) and the kit's own clauses active at the
+    // owner's step (`step.targetEffects`). A status hit is no Liberation, Heavy
+    // or named skill, so only unscoped or element-matching sources apply
+    // (maintainer, 2026-12-22, #71 follow-up).
+    const ownerSteps = (targetContext, targetEffects) => [{ startTime: 0, endTime: 0.5, skillKey: 'basic_1', targetContext, targetEffects }];
+    const gear = [
+        { scope: null, defIgnore: 0.08 },                                                  // Lux & Umbra: unscoped
+        { scope: { skillTypes: ['liberation'], elementIds: null }, defIgnore: 0.36 },      // Moongazer's Sigil: Liberation only
+        { scope: { skillTypes: null, elementIds: [5] }, defIgnore: 0.1 },                  // Spectro DMG only: covers Frazzle
+        { scope: { skillTypes: null, elementIds: [4] }, defIgnore: 0.1 },                  // Aero DMG only: not Frazzle
+        { scope: { skillTypes: ['skill'], elementIds: null }, elementId: 5, resReduce: 0.1 }, // Skill-scoped shred: no
+    ];
+    const kit = [
+        { stat: 'resReduce', value: 0.03, element: 5 },                     // Spectro RES shred: yes
+        { stat: 'resReduce', value: 0.03, element: 2 },                     // Fusion RES shred: not on Spectro
+        { stat: 'defIgnore', value: 0.2, skillKeys: ['forte_heavy_x'] },    // named skills only: no
+        { stat: 'defIgnore', value: 0.15, skillType: null },                // unscoped kit ignore: yes
+    ];
+    const withSources = resolve71(frazzle, { targetAt, roster: [{ build: { resonatorId: 1506 }, steps: ownerSteps(gear, kit) }] });
+    const reached = (base) => ({ ...base, defIgnore: (base.defIgnore ?? 0) + 0.08 + 0.1 + 0.15,
+        resistances: { ...base.resistances, 5: (base.resistances?.[5] ?? 0) - 0.03 } });
+    assert("a tick reads the owner's unscoped and element-matching gear and kit DEF ignore and RES shred",
+        Math.abs(withSources[0].damage - priceOf('spectro_frazzle', withSources[0].stacks, reached(DEFAULT_TARGET))) < 1e-6);
+    assert('...on top of the enemy shred and team ignore it already read at that instant',
+        Math.abs(withSources[1].damage - priceOf('spectro_frazzle', withSources[1].stacks, reached(shredded))) < 1e-6);
+    const otherOwner = resolve71(frazzle, { targetAt, roster: [{ build: { resonatorId: 1102 }, steps: ownerSteps(gear, kit) }] });
+    assert("a teammate's sources do not reach the owner's instances",
+        Math.abs(otherOwner[0].damage - ticks[0].damage) < 1e-9);
+}
+
+// simulateRotation stamps each step with what its regular hits read as target
+// modifiers, so the status lane can fold them for the owner (#71 follow-up).
+{
+    const rotation = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'))['1506'].rotation.slice();
+    const lux = { ...createBuild(resoOf(1506)), rotation, weapon: { id: d.weapons.find(weapon => weapon.name === 'Lux & Umbra').id, rank: 1 } };
+    const run = simulateRotation({ build: lux, dataset: d, target: DEFAULT_TARGET });
+    const step = run.steps.find(candidate => !candidate.missing);
+    assert("a step carries its gear target modifiers (Lux & Umbra's unscoped 8 % DEF ignore)",
+        step?.targetContext?.some(mod => mod.scope == null && Math.abs((mod.defIgnore ?? 0) - 0.08) < 1e-9));
+    assert('...and its active kit DEF-ignore / RES-shred clauses as a list', Array.isArray(step?.targetEffects));
+    // Solo, the same Spectro Frazzle ticks priced with and without the weapon's ignore.
+    const soloTotal = (steps) => soloStatusDamage({ steps, build: lux, resonator: resoOf(1506), dataset: d, target: DEFAULT_TARGET }).total;
+    const withoutIgnore = soloTotal(run.steps.map(({ targetContext, ...rest }) => rest));
+    const withIgnore = soloTotal(run.steps);
+    assert("solo, Phoebe's Spectro Frazzle reads Lux & Umbra's unscoped DEF ignore",
+        withoutIgnore > 0 && withIgnore > withoutIgnore);
 }
 
 console.log(`\nenemy-status: ${passed} passed, ${failed} failed`);
