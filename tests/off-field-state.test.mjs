@@ -15,7 +15,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { computeOffFieldContribution, fieldHitTimes } from '../src/core/off-field.js';
+import { computeOffFieldContribution, fieldHitTimes, OUTRO_SWAP } from '../src/core/off-field.js';
 import { computeDamage } from '../src/core/formula.js';
 import { computeStateTimeline } from '../src/core/rotation-state.js';
 import { stateDefsForResonator } from '../src/core/rotation-rules.js';
@@ -201,6 +201,51 @@ const synBuild = { resonatorId: 9999, rotation: [] };
         assert('a recast after the field expired fires no extra hit',
             fieldHitTimes([spawnAt(0), spawnAt(40)], field, 0).length === 16);
         assert('other casts spawn nothing', fieldHitTimes([{ skillKey: 'basic_1', startTime: 0 }], field, 0).length === 0);
+    }
+}
+
+// ── Outro fields: Encore's Thermal Field and Rebecca's turret (#92) ─────────
+// Both are spawned by the Outro swap itself (spawnKey OUTRO_SWAP), never by a
+// step. Encore: bullet 1203601005 lives 6s and spawns its damaging child
+// 1203601006 at 0s, then every 1.5s; the child due at 6.0s falls on the
+// bullet's death frame and never spawns, so 4 ticks. Rebecca: the turret
+// entity 13080009 plays AM_Burst01_Sp, 70 shots of 13080009001 every 0.2s from
+// 0.2s; Lucy's Intro while it stands switches it to AM_Burst01_Sp02, 21 shots
+// of 13080009002 every 0.2s from 0s, and it leaves after 4s.
+{
+    const fieldOf = id => (patch.resonators ?? []).find(entry => entry.id === id)?.fieldSummons?.[0];
+    const near = (got, want) => got.length === want.length && got.every((value, i) => Math.abs(value - want[i]) < 1e-6);
+    const swapAt = start => ({ skillKey: OUTRO_SWAP, startTime: start });
+
+    const encore = fieldOf(1203);
+    assert('Encore\'s Thermal Field is an Outro field on its own tick row',
+        encore?.spawnKey === OUTRO_SWAP && d.autoSkillMap['1203']?.[encore.skillKey]?.formulaType === 'outro');
+    if (encore) {
+        assert('Thermal Field: 4 ticks at 0, 1.5, 3 and 4.5s after the swap',
+            near(fieldHitTimes([swapAt(20)], encore, 0).map(hit => hit.time), [20, 21.5, 23, 24.5]));
+        assert('a step spawns no Thermal Field', fieldHitTimes([{ skillKey: encore.skillKey, startTime: 0 }], encore, 0).length === 0);
+    }
+
+    const rebecca = fieldOf(1308);
+    assert('Rebecca\'s turret is an Outro field with a Lucy overload row',
+        rebecca?.spawnKey === OUTRO_SWAP && d.autoSkillMap['1308']?.[rebecca.skillKey]
+        && d.autoSkillMap['1308']?.[rebecca.overload?.skillKey]);
+    if (rebecca) {
+        const plain = fieldHitTimes([swapAt(10)], rebecca, 0);
+        assert(`turret: 70 shots every 0.2s from 0.2s (got ${plain.length})`,
+            near(plain.map(hit => hit.time), Array.from({ length: 70 }, (_, k) => 10.2 + 0.2 * k))
+            && plain.every(hit => (hit.skillKey ?? rebecca.skillKey) === rebecca.skillKey));
+        const lucyAtSwap = fieldHitTimes([swapAt(10)], rebecca, 0, [10]);
+        assert('Lucy\'s Intro at the swap: 21 overload shots every 0.2s from 0s, nothing else',
+            near(lucyAtSwap.map(hit => hit.time), Array.from({ length: 21 }, (_, k) => 10 + 0.2 * k))
+            && lucyAtSwap.every(hit => hit.skillKey === rebecca.overload.skillKey));
+        const lucyLater = fieldHitTimes([swapAt(10)], rebecca, 0, [15.1]);
+        assert('Lucy\'s Intro mid-turret: the shots before it, then 21 overload shots',
+            near(lucyLater.map(hit => hit.time), [...Array.from({ length: 25 }, (_, k) => 10.2 + 0.2 * k),
+                ...Array.from({ length: 21 }, (_, k) => 15.1 + 0.2 * k)])
+            && lucyLater.filter(hit => hit.skillKey === rebecca.overload.skillKey).length === 21);
+        assert('Lucy\'s Intro before the turret or after it left changes nothing',
+            fieldHitTimes([swapAt(10)], rebecca, 0, [5, 30]).length === 70);
     }
 }
 

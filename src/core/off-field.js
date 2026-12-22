@@ -217,26 +217,49 @@ export function computeOffFieldContribution({
  * field's clock is team (wall) time, so a teammate's Liberation freeze does not
  * pause it, and the spawn offset is the montage's own time. Cost: unmeasured.
  *
+ * A field whose `spawnKey` is OUTRO_SWAP is spawned by its owner's Outro (#92):
+ * the caller passes each Outro swap as a step with that key. Only a field with
+ * `recastHit` fires the extra hit on a recast (Denia's montage destroys hers
+ * with "spawn child bullets" set); any other field is simply cut.
+ *
+ * `overload` (Rebecca's turret, #92): a cast in `overloadTimes` while the field
+ * stands ends its own hits there and starts the overload's shape (own
+ * `skillKey`), after which the field is gone.
+ *
  * @param {Array<{skillKey: string, startTime: number}>} steps — the owner's casts, team time
  * @param {object} field — a `fieldSummons` entry
  * @param {number} chainLevel
- * @returns {Array<{time: number, recast: boolean}>} sorted by time
+ * @param {number[]} [overloadTimes] — team times of the casts that overload the field
+ * @returns {Array<{time: number, recast: boolean, skillKey?: string}>} sorted by time
  */
-export function fieldHitTimes(steps, field, chainLevel = 0) {
+export function fieldHitTimes(steps, field, chainLevel = 0, overloadTimes = []) {
     const levels = Object.keys(field.byChain ?? {}).map(Number).filter(level => level <= chainLevel);
     const shape = { ...field, ...(levels.length ? field.byChain[Math.max(...levels)] : {}) };
     const spawns = steps.filter(step => step.skillKey === field.spawnKey)
         .map(step => step.startTime).sort((left, right) => left - right);
     const hits = [];
+    const timed = (start, form, end, extra) => {
+        for (let hit = 0; hit < form.count; hit++) {
+            const time = start + form.firstHit + form.interval * hit;
+            if (time > start + form.duration + 1e-9 || time >= end - 1e-9) break;
+            hits.push({ time, recast: false, ...extra });
+        }
+    };
     spawns.forEach((castAt, index) => {
         const spawn = castAt + shape.spawnDelay;
         const nextCast = spawns[index + 1] ?? Infinity;
-        for (let hit = 0; hit < shape.count; hit++) {
-            const time = spawn + shape.firstHit + shape.interval * hit;
-            if (time > spawn + shape.duration || time >= nextCast) break;
-            hits.push({ time, recast: false });
+        const overloadAt = field.overload ? overloadTimes.find(time =>
+            time >= spawn && time <= spawn + shape.duration && time < nextCast) : undefined;
+        if (overloadAt !== undefined) {
+            timed(spawn, shape, overloadAt, {});
+            timed(overloadAt, field.overload, nextCast, { skillKey: field.overload.skillKey });
+            return;
         }
-        if (nextCast < spawn + shape.duration) hits.push({ time: nextCast, recast: true });
+        timed(spawn, shape, nextCast, {});
+        if (shape.recastHit && nextCast < spawn + shape.duration) hits.push({ time: nextCast, recast: true });
     });
-    return hits;
+    return hits.sort((left, right) => left.time - right.time);
 }
+
+/** The `spawnKey` of a field its owner's Outro swap spawns (#92). */
+export const OUTRO_SWAP = '@outroSwap';

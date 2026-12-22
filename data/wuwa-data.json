@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-22T15:01:20.120Z",
+  "generatedAt": "2026-12-22T15:24:34.081Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -101481,6 +101481,25 @@
         "type": 7,
         "relatedProp": 7,
         "mults": [
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
+          1.7676,
           1.7676
         ]
       },
@@ -140153,6 +140172,25 @@
         "type": 7,
         "relatedProp": 7,
         "mults": [
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
+          0.025,
           0.025
         ]
       },
@@ -140162,6 +140200,25 @@
         "type": 7,
         "relatedProp": 7,
         "mults": [
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
+          0.0875,
           0.0875
         ]
       },
@@ -232541,6 +232598,24 @@
             "share": 0.640027
           }
         ]
+      },
+      "outro_thermal_field": {
+        "label": "Outro Skill: Thermal Field DMG",
+        "skillType": "outro",
+        "formulaType": "outro",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          1203602001
+        ],
+        "supportIds": [],
+        "stepDuration": 1,
+        "desc": "",
+        "meta": [],
+        "energyGen": 0,
+        "concertoGen": 0,
+        "source": "bindata",
+        "hitTimeReason": "noEntry"
       }
     },
     "1204": {
@@ -252049,6 +252124,42 @@
             "share": 1
           }
         ]
+      },
+      "outro_preem_choom_turret": {
+        "label": "Outro Skill: Preem Choom Turret DMG",
+        "skillType": "outro",
+        "formulaType": "outro",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          13080009001
+        ],
+        "supportIds": [],
+        "stepDuration": 1,
+        "desc": "",
+        "meta": [],
+        "energyGen": 0,
+        "concertoGen": 0,
+        "source": "bindata",
+        "hitTimeReason": "noEntry"
+      },
+      "outro_preem_choom_turret_overload": {
+        "label": "Outro Skill: Preem Choom Turret DMG (Overload)",
+        "skillType": "outro",
+        "formulaType": "outro",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          13080009002
+        ],
+        "supportIds": [],
+        "stepDuration": 1,
+        "desc": "",
+        "meta": [],
+        "energyGen": 0,
+        "concertoGen": 0,
+        "source": "bindata",
+        "hitTimeReason": "noEntry"
       }
     },
     "1309": {

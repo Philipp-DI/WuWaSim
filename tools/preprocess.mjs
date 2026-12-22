@@ -53,6 +53,7 @@ import {
 } from './preprocess/echoes.mjs';
 import { projectSonata, projectNanokaSonatas } from './preprocess/sonatas.mjs';
 import { stampHitTimes } from './preprocess/hit-times.mjs';
+import { addOutroSummonRows } from './preprocess/outro-summon-rows.mjs';
 
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -722,6 +723,14 @@ async function main() {
                 }
             }
         }
+    }
+
+    // Summons an Outro spawns (#92): their rows have no kit entry to key them.
+    const unlinkedSummonRows = addOutroSummonRows({
+        autoSkillMap, damageTable, hitMap, stepDuration: ACTIONABLE_TIMES.outro,
+    });
+    if (unlinkedSummonRows.length) {
+        process.stderr.write(`  outro summon rows: not in BinData, not linked: ${unlinkedSummonRows.join(', ')}\n`);
     }
 
     // -- skill-node effects (2026-08-10) -------------------------------------

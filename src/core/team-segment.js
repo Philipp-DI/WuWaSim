@@ -16,6 +16,7 @@
 // `memberTeamBuffsAt`), scoped per hit like any other hit's.
 import { simulateRotation } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
+import { OUTRO_SWAP } from './off-field.js';
 import { stateDefsForResonator } from './rotation-rules.js';
 import { introKeyForStates } from './rotation-state.js';
 
@@ -33,8 +34,9 @@ export const SEGMENT_KIND = Object.freeze({
 export const SEGMENT_REASON = Object.freeze({
     NO_INTRO_KEY: 'noIntroKey',
     NO_OUTRO_KEY: 'noOutroKey',
-    // The Outro is paid by the off-field lane (an `outro`-triggered action):
-    // two paths, one cast (CLAUDE.md, "An Outro Skill has NO level curve").
+    // The Outro is paid by the off-field lane (an `outro`-triggered action, or
+    // a field its swap spawns, #92): two paths, one cast (CLAUDE.md, "An Outro
+    // Skill has NO level curve").
     OUTRO_PAID_OFF_FIELD: 'outroPaidOffField',
     MISSING_STEPS: 'missingSteps',
     THREW: 'threw',
@@ -141,7 +143,8 @@ function rotationFor(kind, build, dataset, carry) {
     }
     if (kind === SEGMENT_KIND.OUTRO) {
         const resonator = dataset.resonators?.find(entry => entry.id === build.resonatorId);
-        if (resonator?.offFieldActions?.some(action => action.trigger === 'outro')) {
+        if (resonator?.offFieldActions?.some(action => action.trigger === 'outro')
+            || resonator?.fieldSummons?.some(field => field.spawnKey === OUTRO_SWAP)) {
             return { reason: SEGMENT_REASON.OUTRO_PAID_OFF_FIELD };
         }
         const outroKey = outroKeyFor(dataset, build.resonatorId);
