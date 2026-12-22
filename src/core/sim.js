@@ -850,6 +850,8 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const lastFireEndByKey = new Map(carryInFires?.keys ?? []);
     const fireCountByKey = new Map();
     const condNamesByStep = [];   // conditional buff names active at each step index
+    // per step: the ACTIVE kit DEF-ignore / RES-shred clauses, for the status lane
+    const targetEffectsByStep = [];
     const effectKeysByStep = [];  // per step: Set of ACTIVE conditional effect slot keys (for effect windows)
 
     for (let i = 0; i < rotation.length; i++) {
@@ -880,6 +882,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 ? 'tuneBreak' : skillMap?.[skillKey]?.skillType),
         });
         const stepActiveEffects = stepDetailed.map(x => x.effect);
+        targetEffectsByStep[i] = stepActiveEffects.filter(effect => effect.stat === 'defIgnore' || effect.stat === 'resReduce');
         // The named states standing at this cast, carried on the step itself so
         // consumers outside the effect pipeline can gate on them — a status
         // APPLIER the kit scopes to a state (Aemeath's Heavy Attack, live only
@@ -1155,6 +1158,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
 
     // §3a — attach the display damage category to every step.
     for (const step of steps) Object.assign(step, { damageCategory: dmgCategoryFor(step.skillType), hitTimingReason: hitTimingReasonOf(step) });
+    // The target modifiers this step's regular hits read (gear, and the kit's
+    // active clauses), so the status lane prices this member's status
+    // instances against the same ones (enemy-status.js withOwnerTargetMods, #71).
+    for (const step of steps) Object.assign(step, { targetContext: externalTargetContext, targetEffects: targetEffectsByStep[step.index] ?? [] });
 
     // Two-clock model (docs/TIMING_MODEL.md): stamp step.gameStartTime/
     // gameEndTime NOW, before buff windows + cooldowns are computed, so sonata

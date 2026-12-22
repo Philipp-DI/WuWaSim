@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "3.8",
-  "generatedAt": "2026-12-22T16:45:20.287Z",
-  "engineHash": "420296b4f9e1ad89ee4fb79b12fb98434a55f0e1998c03e60aebb49b64c9b228",
+  "generatedAt": "2026-12-22T16:41:51.314Z",
+  "engineHash": "49cac9787328c76706ae8374ff34301bdba6d686d6ead98c522260bfbefaf78a",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -30408,7 +30408,7 @@
             1407,
             1409
           ],
-          "score": 0.933,
+          "score": 0.938,
           "roles": [
             [
               "healer",
@@ -30440,27 +30440,27 @@
               "recommended": 1.176
             }
           },
-          "teamDamage": 1219315,
+          "teamDamage": 1225794,
           "teamTime": 62.54,
-          "teamDps": 19495,
+          "teamDps": 19599,
           "passes": [
             {
               "pass": 1,
-              "damage": 1110365,
+              "damage": 1116084,
               "time": 61.64,
-              "dps": 18013
+              "dps": 18105
             },
             {
               "pass": 2,
-              "damage": 1274723,
+              "damage": 1281685,
               "time": 62.99,
-              "dps": 20236
+              "dps": 20346
             },
             {
               "pass": 3,
-              "damage": 1272858,
+              "damage": 1279613,
               "time": 62.99,
-              "dps": 20206
+              "dps": 20313
             }
           ],
           "perMember": [
@@ -30471,8 +30471,8 @@
             },
             {
               "id": 1407,
-              "damage": 472036,
-              "dps": 7547
+              "damage": 478515,
+              "dps": 7651
             },
             {
               "id": 1409,
@@ -30683,7 +30683,7 @@
             1410,
             1407
           ],
-          "score": 0.854,
+          "score": 0.857,
           "roles": [
             [
               "healer"
@@ -30715,27 +30715,27 @@
               "recommended": 1.341
             }
           },
-          "teamDamage": 1016693,
+          "teamDamage": 1020451,
           "teamTime": 56.99,
-          "teamDps": 17840,
+          "teamDps": 17906,
           "passes": [
             {
               "pass": 1,
-              "damage": 984960,
+              "damage": 988607,
               "time": 56.04,
-              "dps": 17578
+              "dps": 17643
             },
             {
               "pass": 2,
-              "damage": 1032560,
+              "damage": 1036372,
               "time": 57.47,
-              "dps": 17967
+              "dps": 18034
             },
             {
               "pass": 3,
-              "damage": 1032560,
+              "damage": 1036372,
               "time": 57.47,
-              "dps": 17967
+              "dps": 18034
             }
           ],
           "perMember": [
@@ -30751,8 +30751,8 @@
             },
             {
               "id": 1407,
-              "damage": 416998,
-              "dps": 7317
+              "damage": 420755,
+              "dps": 7383
             }
           ],
           "opener": {
@@ -50258,7 +50258,7 @@
             1410,
             1407
           ],
-          "score": 0.854
+          "score": 0.857
         },
         {
           "anchor": 1407,
@@ -50377,7 +50377,7 @@
             1407,
             1409
           ],
-          "score": 0.933
+          "score": 0.938
         }
       ],
       "1410": [
@@ -50820,7 +50820,7 @@
             1407,
             1409
           ],
-          "score": 0.933
+          "score": 0.938
         },
         {
           "anchor": 1407,
@@ -50829,7 +50829,7 @@
             1410,
             1407
           ],
-          "score": 0.854
+          "score": 0.857
         },
         {
           "anchor": 1409,
