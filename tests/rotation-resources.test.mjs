@@ -188,13 +188,35 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('offline, only the curated gauges resolve', resourceDefsForResonator(1405).length === 0);
 }
 
+// ── Income on a bullet HIT (gauge-defs `hitGains`, #18) ─────────────────────
+{
+    const def = [{ name: 'Gauge', cap: 4, gains: { cast: 1 }, hitGains: { cast: 1, swing: 2 }, spendAll: ['burn'] }];
+    const levels = computeResourceTimeline(['swing', 'cast', 'burn', 'cast'], def).get('gauge');
+    assert(`a hit grant pays on its cast beside the cast grant, under the cap (${JSON.stringify(levels)})`,
+        JSON.stringify(levels) === JSON.stringify([0, 2, 4, 0]));
+
+    // Changli's True Sight income is read from her bullets (1205005011/110 ->
+    // buff 1205104003, +1 SpecialEnergy1), not restated in RESOURCE_DEFS.
+    const enflamement = resourceDefsForResonator(1205, dataset)[0];
+    assert('Changli: the bullet lane gives +1 Enflamement per True Sight Conquest and Charge',
+        enflamement.hitGains?.skill_true_sight_conquest === 1 && enflamement.hitGains?.skill_true_sight_charge === 1);
+    assert('Changli: the curated gains no longer restate them (no double count)',
+        !('skill_true_sight_conquest' in (enflamement.gains ?? {})) && !('skill_true_sight_charge' in (enflamement.gains ?? {})));
+
+    // Lupa's bullet 120760201 grant is held behind tag 共鸣.共鸣6 (her S6).
+    const feralFang = (chain) => resourceDefsForResonator(1207, dataset, chain)
+        .find(gauge => gauge.channel === 1)?.hitGains?.skill_feral_fang;
+    assert(`a chain-tagged hit grant is withheld below its chain (S0 ${feralFang(0)}, S6 ${feralFang(6)})`,
+        feralFang(0) === undefined && feralFang(6) === 10000);
+}
+
 // ── Changli's Enflamement, end to end on her real reference rotation ────────
 {
     const CHANGLI = 1205;
     const rotation = rotationsById[String(CHANGLI)]?.rotation ?? [];
     assert('Changli has a reference rotation to check against', rotation.length > 0);
 
-    const timeline = computeResourceTimeline(rotation, resourceDefsForResonator(CHANGLI));
+    const timeline = computeResourceTimeline(rotation, resourceDefsForResonator(CHANGLI, dataset));
     const levels = timeline.get('enflamement');
     assert('Enflamement is defined for Changli', Array.isArray(levels));
 

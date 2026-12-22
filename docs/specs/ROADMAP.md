@@ -448,11 +448,21 @@ Why this order:
 
 - **In plain terms:** gauges the game fills when a hit lands are filled in the
   sim too.
-- **Goal:** wire the extracted `db_PassiveSkill` DamageTrigger gauge income
-  into the gauge walk.
+- **Goal:** ~~wire the extracted `db_PassiveSkill` DamageTrigger gauge income
+  into the gauge walk.~~ (wrong table: 24 of its 26 rows are Jinhsi's, none is
+  Changli's or Camellya's; maintainer rescope, 2026-12-21). Read the bullet
+  lane (`DT_ReBulletDataMain` → `能量恢复类GE数组的Id` / `命中后对攻击者应用GE的Id`
+  → SpecialEnergy buffs) with a `tools/` extractor, join each bullet to its
+  rotation keys by montage identity, and wire the per-cast grant into the gauge
+  walk. The damage-table `SpecialEnergy` lane and Camellya's Crimson Bud chain
+  are verified separately and are not part of this step.
 - **Depends on:** [Step 18: Gauge definitions for all resonators](#step-18-gauge-definitions-for-all-resonators).
 - **Closes:** this step's own issue, [Gauge income earned on a HIT (db_PassiveSkill DamageTrigger) is extracted but not wired](https://github.com/Philipp-DI/WuWaSim/issues/18).
-- **Proof:** number change. Size unmeasured.
+- **Proof:** number change. Size unmeasured. Measured 2026-12-22: zero teams
+  move (LOCK B: `generatedAt` and `engineHash` only). Changli's True Sight +1
+  is now read from her bullets and equals the curated value it replaces; every
+  other joined grant lands on an extracted channel no effect reads yet.
+- **Status:** bullet lane done 2026-12-22 ([history](../history/2026-12-22-step-19-bullet-gauge-income.md)): 418 of 678 bullet gauge moves joined, 260 refused with a reason. The damage-table lane and Camellya's Crimson Bud are still open.
 - **Decided in:** [Place each open issue on a roadmap step](https://github.com/Philipp-DI/WuWaSim/issues/84).
 
 ### Step 20: Jinhsi's Incandescence

@@ -212,7 +212,7 @@ function stampGameCapsAndBoost(resonators, forteData) {
     return { capped, boosted };
 }
 
-/** Every SpecialEnergy channel the game shows or a cast moves (data/gauge-defs.json). */
+/** Every SpecialEnergy channel the game shows or a cast or bullet hit moves (data/gauge-defs.json). */
 function stampExtractedGauges(resonators) {
     const gaugePath = resolve(__dirname, '../data/gauge-defs.json');
     if (!existsSync(gaugePath)) {
@@ -224,8 +224,9 @@ function stampExtractedGauges(resonators) {
     for (const resonator of resonators) {
         const gauges = extracted[String(resonator.id)]?.gauges ?? [];
         if (gauges.length === 0) continue;
-        resonator.gauges = gauges.map(({ channel, gains, spend, spendAll }) =>
-            ({ channel, gains: gains ?? {}, ...(spend && { spend }), ...(spendAll && { spendAll }) }));
+        resonator.gauges = gauges.map(({ channel, gains, spend, spendAll, hitGains, chainHitGains }) =>
+            ({ channel, gains: gains ?? {}, ...(spend && { spend }), ...(spendAll && { spendAll }),
+                ...(hitGains && { hitGains }), ...(chainHitGains && { chainHitGains }) }));
         stamped += gauges.length;
     }
     process.stderr.write(`  gauge defs: ${stamped} extracted gauges stamped\n`);

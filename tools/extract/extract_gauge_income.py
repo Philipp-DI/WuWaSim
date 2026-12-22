@@ -60,18 +60,20 @@ MAGNITUDE SEMANTICS ARE READ FROM THE CLIENT, NOT GUESSED
   `policy` + `magnitude`. A shape this file cannot name resolves to
   `{"kind": "unknown"}` rather than a guess.
 
-TWO LANES, AND ONLY ONE IS A CAST
+THREE LANES
   `cast`    — DT_SkillInfo rows: the gauge moves because a skill was cast.
               This is the lane RESOURCE_DEFS models (per-cast constants).
   `trigger` — db_PassiveSkill rows (`SkillAction: AddBuff`): the gauge moves
-              because something HAPPENED — a hit landed (`DamageTrigger`), a
-              timer elapsed, a tag was gained. These carry their own `CDTime`.
-              rotation-resources.js puts this lane explicitly out of scope
-              ("Gauge income from hit counts, off-field actions and real-time
-              ticks is out of scope"), so it is extracted and reported but NOT
-              wired. It is here because it is the reason some gauges look empty
-              in the cast lane: Changli's Enflamement and Camellya's Crimson Bud
-              are earned on hit, not on cast.
+              because something HAPPENED — a teammate's damage, a timer, a tag.
+              These carry their own `CDTime`. Wired only through a curated
+              `onDamage` entry (Jinhsi's Incandescence).
+  `bullet`  — DT_ReBulletDataMain rows: the gauge moves when a BULLET HITS.
+              `执行逻辑.能量恢复类GE数组的Id` (`EnergyRecoverGeIds`) applies each
+              buff to the attacker once per bullet stage, however many targets
+              it hits (`BulletCollisionSystem`, `AllowedAddEnergyBuff`);
+              `命中后对攻击者应用GE的Id` (`SendGeIdToAttacker`) once per victim
+              per hit. Changli's Enflamement is this lane (#18). Joined to
+              rotation keys by extract_gauge_defs.py.
 
 Generated file; do not hand-edit.
 """
@@ -102,6 +104,8 @@ GAUGE_ATTRIBUTES = {
 # Which SpecialEnergy channel an attribute is, so a caller can line a grant up
 # with `resonator.specialEnergyCaps` without re-deriving the mapping.
 CHANNEL_OF = {62: 1, 64: 2, 66: 3, 68: 4}
+# SpecialEnergy5 is attribute 45 (Protocol.js); no lane read here moves it
+# today, and admitting it would add Qingxiao's sprint gauge to the cast lane.
 MAX_CHANNEL_OF = {61: 1, 63: 2, 65: 3, 67: 4}
 # Every attribute that is a CEILING rather than a level. A grant against one of
 # these raises the cap; it is not income, and must never be summed as if it were.
@@ -122,6 +126,15 @@ SHORT_SKILL_ID_RE = re.compile(r'^(1[1-6]\d{2})(\d{1,2})$')
 # A leading '1' plus one of six element/role tiers — the shape every roster id
 # fits and no shared/monster id does.
 RESONATOR_ID_RE = re.compile(r'^1[1-6]\d{2}\d+$')
+
+# Bullet tables, as scan_bullet_timings.py reads them: an explicit allowlist,
+# so mode copies (_Rogue, _RoleTower) never overwrite combat rows.
+BULLET_TABLE_NAMES = {'DT_ReBulletDataMain.uasset', 'CDT_Bullet.uasset'}
+# Bullet fields that apply a buff to the ATTACKER on a hit, and how often.
+BULLET_GRANT_FIELDS = {
+    '能量恢复类GE数组的Id': 'perStage',      # EnergyRecoverGeIds
+    '命中后对攻击者应用GE的Id': 'perHit',     # SendGeIdToAttacker
+}
 
 # The client's 1/10000 fixed-point scale (CharacterAttributeTypes
 # DIVIDED_TEN_THOUSAND), used by every fractional policy.
@@ -177,6 +190,16 @@ def classify(policy, magnitude):
         return {'kind': 'spendAll', 'via': 'override-to-zero'} if value == 0 \
             else {'kind': 'set', 'value': value}
     return {'kind': 'unknown', 'why': f'CalculationPolicy[0]={kind}'}
+
+
+def buff_tag_requirements(db):
+    """buffId -> the tags a holder must carry for the buff to apply or stay."""
+    out = {}
+    for row in db.read('db_buff', 'Buff'):
+        tags = list(row.get('OngoingTagRequirements') or []) + list(row.get('ApplicationTagRequirements') or [])
+        if tags:
+            out[int(row['Id'])] = tags
+    return out
 
 
 def gauge_buffs(db):
@@ -253,6 +276,52 @@ def parse_all(tables, verbose):
         print(f'[parse] {len(parsed)} tables ok ({repaired} via skew repair), '
               f'{len(failures)} failed', file=sys.stderr)
     return parsed, repaired, failures
+
+
+def bullet_tables(root):
+    role_dir = os.path.join(root, 'Content', 'Aki', 'Character', 'Role')
+    found = []
+    for dirpath, dirs, files in os.walk(role_dir):
+        dirs[:] = [name for name in dirs if not name.endswith('_RoleTower')]
+        found += [os.path.join(dirpath, name) for name in files if name in BULLET_TABLE_NAMES]
+    return sorted(found)
+
+
+def bullet_lane(root, buffs, tag_requirements):
+    """bulletId -> the SpecialEnergy moves its hit applies to the attacker.
+
+    Only SpecialEnergy channels: the same fields also carry Resonance Energy and
+    combat buffs (Changli's 1205900201 is her S2 Crit. Rate), which are not
+    gauge income. Raw bullet facts travel with each row for the join."""
+    out, failures = {}, []
+    for table in bullet_tables(root):
+        try:
+            _pkg, _obj, _count, rows, _end = parse_datatable(table, table[:-len('.uasset')] + '.uexp')
+        except Exception as ex:
+            failures.append({'table': export_relative(table, root), 'error': str(ex)[:120]})
+            continue
+        for bullet_id, row in rows.items():
+            execution = row.get('执行逻辑') or {}
+            base = row.get('基础设置') or {}
+            for field, cadence in BULLET_GRANT_FIELDS.items():
+                for buff_id in execution.get(field) or []:
+                    move = buffs.get(int(buff_id))
+                    if not move or move['isCap'] or move['attributeId'] not in CHANNEL_OF:
+                        continue
+                    damage_ids = [str(base.get('伤害ID'))] if base.get('伤害ID') else []
+                    damage_ids += [str(x) for x in base.get('多伤害ID') or [] if x]
+                    out.setdefault(str(bullet_id), []).append({
+                        'bulletId': str(bullet_id),
+                        'bulletName': row.get('子弹名称'),
+                        'table': export_relative(table, root),
+                        'cadence': cadence,
+                        'damageIds': damage_ids,
+                        'interval': base.get('作用间隔'),
+                        'hitsPerTarget': base.get('每个单位总作用次数'),
+                        'tagRequirements': tag_requirements.get(int(buff_id), []),
+                        **move,
+                    })
+    return out, failures
 
 
 def export_relative(path, root):
@@ -347,6 +416,7 @@ def extract(root, verbose=True):
 
     casts = cast_lane(parsed, buffs, root)
     triggers, indirect = trigger_lane(db, buffs)
+    bullets, bullet_failures = bullet_lane(root, buffs, buff_tag_requirements(db))
 
     resonators = {}
     for resonator in sorted(set(casts) | set(triggers)):
@@ -361,8 +431,9 @@ def extract(root, verbose=True):
             'tables: DT_SkillInfo rows -> SkillBuff/SkillStartBuff/SkillEndBuff '
             '-> db_buff GameAttributeID (Aki.Protocol.Vks Energy / SpecialEnergy '
             'channels). `cast` moves happen because a skill was cast and are what '
-            'RESOURCE_DEFS models; `trigger` moves happen on a hit, a timer or a '
-            'tag and are out of the per-cast resource model\'s scope. `effect` '
+            'RESOURCE_DEFS models; `trigger` moves happen on an event (db_PassiveSkill); '
+            '`bullets` are SpecialEnergy moves a bullet hit applies to the attacker '
+            '(DT_ReBulletDataMain, keyed by bullet id). `effect` '
             'normalises CalculationPolicy per ActiveBuff.ModifyStateAttribute; '
             'raw policy+magnitude always travel with it. Generated by '
             'tools/extract/extract_gauge_income.py; do not hand-edit.'
@@ -377,8 +448,10 @@ def extract(root, verbose=True):
                        for failure in failures],
             'gaugeBuffs': len(buffs),
             'indirectTriggerParams': indirect,
+            'bulletTablesFailed': bullet_failures,
         },
         'resonators': resonators,
+        'bullets': dict(sorted(bullets.items())),
     }
 
 

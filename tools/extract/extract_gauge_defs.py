@@ -4,9 +4,22 @@ Gauge definitions for every resonator, from the game's own tables.
     python tools/extract/extract_gauge_defs.py <export-root> [-o data/gauge-defs.json]
 
 A gauge is one SpecialEnergy channel of a resonator. A channel is a gauge when
-the battle UI shows it (DT_SpecialEnergyBarInfo) or when a cast moves it
-(data/gauge-income.json). Casts are bound to rotation-step keys through
-data/skill-join.json; caps come from data/forte-data.json (SpecialEnergy{N}Max).
+the battle UI shows it (DT_SpecialEnergyBarInfo), when a cast moves it, or when
+a bullet hit moves it (data/gauge-income.json `cast` / `bullets`). Casts are
+bound to rotation-step keys through data/skill-join.json; caps come from
+data/forte-data.json (SpecialEnergy{N}Max).
+
+A bullet hit (`hitGains`, signed, per cast) is bound to a key by montage
+identity, never by skill-join.json (its 1205005 row names both True Sight keys):
+  damageId  the bullet's own damage ids: one grant per hit of them in the key's
+            hit-map list (one stage per hit against one target). Refused when
+            another bullet shares a damage id without the same buff.
+  montage   a bullet with no damage id (Changli's two energy bullets): the
+            damage ids its montage's other bullets apply must name exactly one
+            key, every montage of that key must fire it, and as often. Only a
+            one-stage bullet (每个单位总作用次数 1) is counted.
+A buff gated on tag `<role>.共鸣.共鸣N` is credited from chain N
+(`chainHitGains`); any other tag gate is refused.
 
 Bars reach a resonator three ways, each recorded as `via`:
   roleinfo  RoleInfo.SpecialEnergyBarId, the bar shown on swap-in
@@ -23,7 +36,9 @@ Generated file; do not hand-edit.
 import argparse
 import json
 import os
+import re
 import sys
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -128,10 +143,128 @@ def gauge_moves(resonator_id, gauge_income, skill_join, caps):
     return moves, refused
 
 
+CHAIN_TAG = re.compile(r'\.共鸣\.共鸣(\d)$')
+
+
+class BulletJoin:
+    """Joins a gauge-moving bullet to the rotation keys whose casts make it hit."""
+
+    def __init__(self, gauge_bullets, bullet_timings, hit_map):
+        self.gauge_bullets = gauge_bullets
+        self.timings = bullet_timings['bulletTimings']
+        self.damage_closure = bullet_timings['bulletDamageIds']
+        self.hit_map = hit_map
+        self.keys_of_damage = defaultdict(set)
+        for resonator_id, key_map in hit_map.items():
+            for key, damage_ids in key_map.items():
+                for damage_id in damage_ids:
+                    self.keys_of_damage[damage_id].add((resonator_id, key))
+        self.bullets_carrying = defaultdict(set)
+        for bullet_id, schedule in bullet_timings['bulletHitSchedules'].items():
+            for damage_id in [schedule.get('damageId'), *(schedule.get('multiDamageIds') or [])]:
+                if damage_id:
+                    self.bullets_carrying[str(damage_id)].add(bullet_id)
+        self.montage_bullets = defaultdict(set)
+        for bullet_id, fires in self.timings.items():
+            for fire in fires:
+                self.montage_bullets[fire['montage']].add(bullet_id)
+        self.montage_key = {}
+        for montage in self.montage_bullets:
+            keys = self.keys_fired_by(montage)
+            if len(keys) == 1:
+                self.montage_key[montage] = next(iter(keys))
+        self.montages_of_key = defaultdict(set)
+        for montage, key in self.montage_key.items():
+            self.montages_of_key[key].add(montage)
+
+    def keys_fired_by(self, montage):
+        keys = set()
+        for bullet_id in self.montage_bullets[montage]:
+            for damage_id in self.damage_closure.get(bullet_id, []):
+                keys |= self.keys_of_damage.get(damage_id, set())
+        return keys
+
+    def hits_per_cast(self, bullet_id, rows):
+        """{(resonatorId, key): grants per cast}, or (None, reason)."""
+        if rows[0]['damageIds']:
+            return self.by_damage_id(bullet_id, rows)
+        return self.by_montage(bullet_id, rows[0])
+
+    def by_damage_id(self, bullet_id, rows):
+        own_buffs = sorted(row['buffId'] for row in rows)
+        for damage_id in rows[0]['damageIds']:
+            for other in self.bullets_carrying.get(damage_id, ()):
+                other_buffs = sorted(row['buffId'] for row in self.gauge_bullets.get(other, []))
+                if other != bullet_id and other_buffs != own_buffs:
+                    return None, f'damage id {damage_id} is also applied by bullet {other}'
+        hits = {}
+        for resonator_id, key_map in self.hit_map.items():
+            for key, damage_ids in key_map.items():
+                count = sum(damage_ids.count(damage_id) for damage_id in rows[0]['damageIds'])
+                if count:
+                    hits[(resonator_id, key)] = count
+        return (hits, None) if hits else (None, 'damage id in no hit-map key')
+
+    def by_montage(self, bullet_id, row):
+        if row['hitsPerTarget'] != 1:
+            return None, 'no damage id and more than one stage'
+        fires = Counter(fire['montage'] for fire in self.timings.get(bullet_id, []))
+        if not fires:
+            return None, 'no damage id and no montage fires it'
+        hits = {}
+        for montage, count in fires.items():
+            key = self.montage_key.get(montage)
+            if key is None:
+                return None, f'{montage} fires damage of no single key'
+            if hits.get(key, count) != count:
+                return None, f'montages of {key[1]} fire it a different number of times'
+            if self.montages_of_key[key] - set(fires):
+                return None, f'{key[1]} is also cast by a montage that does not fire it'
+            hits[key] = count
+        return hits, None
+
+
+def chain_gate(rows):
+    """(minimum chain, None), or (None, reason) for a gate this file cannot model."""
+    tags = {tag for row in rows for tag in row['tagRequirements']}
+    chains = [CHAIN_TAG.search(tag) for tag in tags]
+    if not all(chains):
+        return None, f"tag gate {sorted(tags)}"
+    return max((int(match.group(1)) for match in chains), default=0), None
+
+
+def hit_moves(gauge_bullets, bullet_timings, hit_map):
+    """resonatorId -> ({channel: {'hitGains', 'chainHitGains'}}, refused rows)."""
+    join = BulletJoin(gauge_bullets, bullet_timings, hit_map)
+    moves = defaultdict(dict)
+    refused = defaultdict(list)
+    for bullet_id, rows in sorted(gauge_bullets.items()):
+        min_chain, reason = chain_gate(rows)
+        hits = None
+        if reason is None:
+            hits, reason = join.hits_per_cast(bullet_id, rows)
+        if reason is None and any(row['effect']['kind'] != 'add' for row in rows):
+            reason = 'effect is not a flat add'
+        if reason:
+            refused[bullet_id[:4]] += [{'channel': row['channel'], 'bulletId': bullet_id,
+                                        'buffId': row['buffId'], 'reason': reason} for row in rows]
+            continue
+        for (resonator_id, key), count in hits.items():
+            for row in rows:
+                gauge = moves[resonator_id].setdefault(row['channel'], {'hitGains': {}, 'chainHitGains': {}})
+                bucket = gauge['hitGains'] if min_chain == 0 \
+                    else gauge['chainHitGains'].setdefault(str(min_chain), {})
+                bucket[key] = bucket.get(key, 0) + row['effect']['amount'] * count
+    return moves, refused
+
+
 def extract(root):
     bar_rows = read_bar_table(root)
     roleinfo = {str(row['Id']): row for row in load_data('bindata/roleinfo.json')}
-    gauge_income = load_data('gauge-income.json')['resonators']
+    income = load_data('gauge-income.json')
+    gauge_income = income['resonators']
+    hits, hits_refused = hit_moves(income['bullets'], load_data('bullet-timings.json'),
+                                   load_data('hit-map.json')['map'])
     skill_join = load_data('skill-join.json')['resonators']
     all_caps = load_data('forte-data.json')['_specialEnergyCaps']
     roster = sorted(load_data('wuwa-data.json')['resonators'], key=lambda entry: entry['id'])
@@ -142,26 +275,34 @@ def extract(root):
         caps = all_caps.get(resonator_id, {})
         bars = bars_of(resonator_id, roleinfo.get(resonator_id, {}).get('SpecialEnergyBarId'), bar_rows)
         moves, refused = gauge_moves(resonator_id, gauge_income, skill_join, caps)
-        channels = {bar['channel'] for bar in bars if bar['channel']} | set(moves)
+        hit = hits.get(resonator_id, {})
+        channels = {bar['channel'] for bar in bars if bar['channel']} | set(moves) | set(hit)
         channels |= {row['channel'] for row in refused}
         gauges = []
         for channel in sorted(channels):
             gauge = {'channel': channel, 'cap': caps.get(str(channel)),
                      'bars': [bar['id'] for bar in bars if bar['channel'] == channel]}
-            for field, value in moves.get(channel, {}).items():
+            for field, value in {**moves.get(channel, {}), **hit.get(channel, {})}.items():
                 if value:
                     gauge[field] = sorted(value) if field == 'spendAll' else dict(sorted(value.items()))
             gauges.append(gauge)
-        resonators[resonator_id] = {'bars': bars, 'gauges': gauges, 'refused': refused}
+        resonators[resonator_id] = {'bars': bars, 'gauges': gauges, 'refused': refused,
+                                    'hitRefused': hits_refused.get(resonator_id, [])}
 
     return {
         '_doc': ('Per resonator: `bars` (DT_SpecialEnergyBarInfo rows it can show, `via` says '
                  'how each was reached), `gauges` (one per SpecialEnergy channel a bar shows or a '
-                 'cast moves; amounts in raw channel units, keys from skill-join.json) and '
-                 '`refused` (cast rows not stated exactly, with the reason). Generated by '
+                 'cast moves; amounts in raw channel units, keys from skill-join.json; '
+                 '`hitGains`/`chainHitGains` are signed per-cast bullet-hit grants joined by '
+                 'montage identity), `refused` (cast rows not stated exactly) and `hitRefused` '
+                 '(gauge-moving bullets not joined exactly), each with the reason. Generated by '
                  'tools/extract/extract_gauge_defs.py; do not hand-edit.'),
         'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'source': {'barRows': len(bar_rows)},
+        # Bullet rows whose id prefix is no roster resonator (male Rover twins).
+        'hitRefusedOutsideRoster': {prefix: rows for prefix, rows in sorted(hits_refused.items())
+                                    if prefix not in resonators},
+        'hitJoinedOutsideRoster': sorted(prefix for prefix in hits if prefix not in resonators),
         'resonators': resonators,
     }
 

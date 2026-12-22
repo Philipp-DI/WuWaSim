@@ -16,13 +16,17 @@
  * A TICK is a clock: ~~real-time ticks are out of scope, so a kit whose gauge
  * fills on a timer cannot be modelled here~~ they now are, on the gameTime axis,
  * because that is the axis the rest of the engine already runs its timers on.
- * Income earned on a HIT (a DamageTrigger row in db_PassiveSkill) is modelled
- * only where a curated entry states it as `onDamage` (Jinhsi's Incandescence).
+ * ~~Income earned on a HIT (a DamageTrigger row in db_PassiveSkill) is modelled
+ * only where a curated entry states it as `onDamage` (Jinhsi's Incandescence).~~
+ * Income earned on a HIT comes two ways: a bullet hit (`hitGains`, extracted
+ * per cast from DT_ReBulletDataMain: Changli's Enflamement), and a curated
+ * `onDamage` trigger row (Jinhsi's Incandescence).
  *
  * Definitions come from resourceDefsForResonator (rotation-rules.js): curated
  * RESOURCE_DEFS entries, plus one extracted gauge per SpecialEnergy channel no
  * curated entry claims (data/gauge-defs.json). Shape:
  *   { name, channel?, cap, start?, chainOverrides?, gains: { skillKey: amount },
+ *     hitGains?: { skillKey: amount },   — signed; a bullet hit's grant per cast
  *     spend?: { skillKey: amount }, spendAll?: [skillKey],
  *     tick?: { period, refillTo?, amount?, byState? },
  *     onDamage?: { element, amount, cooldown } }   — see damageIncomeOf
@@ -226,14 +230,17 @@ function walkResource(rotation, def, startLevels = null, context = null) {
         // Spends resolve before gains (see the "entering level" note above), so
         // a cast that both consumes and refills consumes what it ENTERED with.
         if (def.spendAll?.includes(steps[i])) { spent += level; level = 0; }
-        const spend = def.spend?.[steps[i]] ?? 0;
+        // A hit grant (`hitGains`, a bullet's EnergyRecoverGeIds) lands within
+        // the cast (Abilities always hit): a negative one is a spend.
+        const hit = def.hitGains?.[steps[i]] ?? 0;
+        const spend = (def.spend?.[steps[i]] ?? 0) + Math.max(0, -hit);
         if (spend) {
             const taken = Math.min(level, spend);   // never below zero
             spent += taken;
             level -= taken;
         }
         consumed.push(spent);
-        const gain = def.gains?.[steps[i]] ?? 0;
+        const gain = (def.gains?.[steps[i]] ?? 0) + Math.max(0, hit);
         if (gain) level = Math.min(cap, level + gain);
         level = damageIncome.fireOnHits(level, context?.damageHits?.[i]);
     }

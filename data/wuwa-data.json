@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-21T12:58:39.555Z",
+  "generatedAt": "2026-12-22T06:55:54.969Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -4478,6 +4478,13 @@
           "channel": 2,
           "gains": {
             "intro": 15
+          },
+          "hitGains": {
+            "basic_1": 2,
+            "basic_2": 8,
+            "basic_3": 48,
+            "intro": 8,
+            "skill": 16
           }
         }
       ],
@@ -5737,7 +5744,11 @@
       "gauges": [
         {
           "channel": 1,
-          "gains": {}
+          "gains": {},
+          "hitGains": {
+            "skill_true_sight_charge": 1,
+            "skill_true_sight_conquest": 1
+          }
         }
       ],
       "roles": [
@@ -6175,6 +6186,28 @@
           "gains": {},
           "spend": {
             "forte_heavy_returned_from_ashes": 99999
+          },
+          "hitGains": {
+            "basic_1": 260,
+            "basic_2": 524,
+            "basic_3": 682,
+            "basic_4": 724,
+            "basic_dodge_counter": 1676,
+            "heavy": 1450,
+            "heavy_rhapsodic_riff": 1240,
+            "intro": 2500,
+            "midair_mid_air_attack_1": 902,
+            "midair_mid_air_attack_1_charged_attack": 2446,
+            "midair_mid_air_attack_1_flip": 1024,
+            "midair_mid_air_attack_1_slash": 624,
+            "midair_mid_air_attack_2": 1248,
+            "midair_mid_air_attack_2_charged_attack": 2532,
+            "midair_mid_air_attack_2_flip": 1024,
+            "midair_mid_air_attack_3": 1860,
+            "midair_mid_air_attack_3_flip": 1024,
+            "midair_mid_air_attack_4": 1870,
+            "skill": 1576,
+            "skill_plunging_attack": 766
           }
         }
       ],
@@ -6746,6 +6779,11 @@
             "forte_heavy_dance_with_the_wolf": 10000,
             "forte_heavy_dance_with_the_wolf_climax": 10000,
             "liberation_foebreaker": 10000
+          },
+          "chainHitGains": {
+            "6": {
+              "skill_feral_fang": 10000
+            }
           }
         }
       ],
@@ -7418,6 +7456,18 @@
           "gains": {},
           "spend": {
             "skill_ascent_of_malice": 1000
+          },
+          "hitGains": {
+            "basic_1": 5,
+            "basic_2": 19,
+            "basic_3": 20,
+            "basic_4": 15,
+            "basic_dodge_counter_blood_for_blood": 13,
+            "heavy_volley_of_death_1": 10,
+            "heavy_volley_of_death_2": 28,
+            "heavy_volley_of_death_3": 64,
+            "intro_hellflare_overload": 10,
+            "midair_ashfall_barrage_plunging_attack": 10
           }
         },
         {
@@ -7821,6 +7871,9 @@
             "basic_4": 10000,
             "basic_dodge_counter": 2000,
             "heavy": 2000
+          },
+          "hitGains": {
+            "skill_optimal_solution": 10000
           }
         }
       ],
@@ -10722,7 +10775,16 @@
           },
           "spendAll": [
             "forte_heavy_chameleon_cipher_damage"
-          ]
+          ],
+          "hitGains": {
+            "basic_1": 200,
+            "basic_2": 400,
+            "basic_3": 700,
+            "basic_4": 800,
+            "basic_dodge_counter": 700,
+            "heavy": 2000,
+            "midair_mid_air_attack": 500
+          }
         }
       ],
       "roles": [
@@ -11045,7 +11107,10 @@
       "gauges": [
         {
           "channel": 1,
-          "gains": {}
+          "gains": {},
+          "hitGains": {
+            "skill_thunder_wedge_coordinated_attack": 5
+          }
         }
       ],
       "roles": [
@@ -11882,6 +11947,10 @@
             "forte_heavy_decipher": 5,
             "forte_heavy_law_of_reigns": 5,
             "liberation_cogitation_model": 5
+          },
+          "hitGains": {
+            "liberation_pivot_impale_2": 2,
+            "liberation_unfathomed": 2
           }
         }
       ],
@@ -14291,11 +14360,43 @@
             "intro_answering_form_dmg_in_resonance_mode_electro_flare": 6000,
             "intro_answering_form_dmg_in_resonance_mode_unison": 6000,
             "intro_answering_form_manifold_unison": 6000
+          },
+          "hitGains": {
+            "basic_answering_form_1": 1416,
+            "basic_answering_form_2": 3080,
+            "basic_answering_form_3": 1022,
+            "basic_answering_form_4": 5540,
+            "basic_dodge_counter_answering_form": 4572,
+            "heavy_answering_form": 2092,
+            "heavy_answering_form_reign_at_ease": 15300,
+            "intro_answering_form_dmg_in_resonance_mode_electro_flare": 7182,
+            "intro_answering_form_dmg_in_resonance_mode_unison": 1300,
+            "intro_answering_form_manifold_unison": 1560,
+            "midair_answering_form": 456,
+            "midair_answering_form_reign_at_ease": 456,
+            "skill_answering_form": 1704
           }
         },
         {
           "channel": 2,
-          "gains": {}
+          "gains": {},
+          "hitGains": {
+            "basic_dodge_counter_illumining_form": 17408,
+            "basic_dodge_counter_illumining_form_pillars_aligned": -13542,
+            "basic_illumining_form_1": 5710,
+            "basic_illumining_form_2": 6332,
+            "basic_illumining_form_3": 16560,
+            "basic_illumining_form_modular_heartlock": 3808,
+            "basic_illumining_form_pillars_aligned_1": -11832,
+            "basic_illumining_form_pillars_aligned_2": -15672,
+            "basic_illumining_form_pillars_aligned_3": -14590,
+            "basic_illumining_form_pillars_aligned_4": -22736,
+            "basic_upward_cut_illumining_form": 7968,
+            "heavy_illumining_form": 6332,
+            "intro_illumining_form_dmg_in_resonance_mode_electro_flare": 10392,
+            "midair_illumining_form": 2044,
+            "skill_illumining_form": 45792
+          }
         }
       ],
       "resonanceModes": [
@@ -15337,6 +15438,9 @@
           "channel": 1,
           "gains": {
             "intro": 1
+          },
+          "hitGains": {
+            "basic_4": 2
           }
         }
       ],
@@ -16207,7 +16311,22 @@
         },
         {
           "channel": 2,
-          "gains": {}
+          "gains": {},
+          "hitGains": {
+            "basic_1": 1,
+            "basic_2": 1,
+            "basic_3": 5,
+            "basic_4": 4,
+            "basic_5": 20,
+            "basic_abyssal_slash_damage": 8,
+            "basic_banner_of_triumph_damage": 3,
+            "basic_dodge_counter": 8,
+            "basic_windborne_strike_damage": 8,
+            "heavy": 6,
+            "intro": 60,
+            "midair_mid_air_attack": 7,
+            "midair_mid_air_attack_follow_up": 5
+          }
         }
       ],
       "roles": [
@@ -16521,6 +16640,13 @@
           "spend": {
             "basic_dodge_counter": 120,
             "forte_heavy_yielding_pull_damage": 120
+          },
+          "hitGains": {
+            "basic_1": 12,
+            "basic_2": 14,
+            "basic_3": 12,
+            "basic_4": 12,
+            "basic_dodge_counter": 7
           }
         }
       ],
@@ -17731,6 +17857,22 @@
           "gains": {},
           "spend": {
             "liberation_blade_of_howling_squall": 1000
+          },
+          "hitGains": {
+            "forte_basic_1": 8,
+            "forte_basic_2": 28,
+            "forte_basic_3": 28,
+            "forte_basic_4": 20,
+            "forte_basic_5": 40,
+            "forte_heavy": 16,
+            "forte_heavy_dodge_counter": 28,
+            "forte_heavy_enhanced_heavy_attack": 48,
+            "forte_heavy_may_tempest_break_the_tides": 92,
+            "forte_heavy_mid_air_attack_1": 12,
+            "forte_heavy_mid_air_attack_2": 30,
+            "forte_heavy_mid_air_attack_3": 20,
+            "forte_heavy_sword_to_answer_waves_call": 24,
+            "forte_heavy_upward_cut": 16
           }
         }
       ],
@@ -18163,6 +18305,11 @@
           "gains": {
             "intro": 40,
             "liberation": 60
+          },
+          "hitGains": {
+            "basic_moonring_basic_attack_1": 5,
+            "basic_moonring_basic_attack_2": 10,
+            "basic_moonring_basic_attack_3": 20
           }
         }
       ],
@@ -20624,6 +20771,9 @@
           "gains": {
             "intro": 1,
             "skill": 1
+          },
+          "hitGains": {
+            "basic_5": 1
           }
         }
       ],
@@ -21469,6 +21619,14 @@
           "gains": {},
           "spend": {
             "forte_heavy_illation": 5
+          },
+          "hitGains": {
+            "basic_1": 1,
+            "basic_2": 1,
+            "basic_3": 4,
+            "basic_4": 1,
+            "basic_dodge_counter": 1,
+            "basic_plunging_attack": 1
           }
         },
         {
@@ -22588,6 +22746,14 @@
           "channel": 1,
           "gains": {
             "skill_standard_defense_protocol": 20
+          },
+          "hitGains": {
+            "basic_1": 5,
+            "basic_2": 5,
+            "basic_3": 10,
+            "basic_4": 25,
+            "basic_breakthrough": 155,
+            "skill_pinpoint_strike": 35
           }
         },
         {
@@ -26003,6 +26169,11 @@
           "channel": 1,
           "gains": {
             "intro": 3
+          },
+          "hitGains": {
+            "forte_heavy_timed_counters_1": -1,
+            "forte_heavy_timed_counters_2": -1,
+            "forte_heavy_timed_counters_3": -1
           }
         }
       ],
