@@ -7,7 +7,8 @@
  *
  * Output per resonator, the shape team-sim reads:
  *   outroBuffs:        [{ scope: {type:'element', elementId|null} | {type:'skillType', skillType},
- *                         value, duration, maxStacks?, mode?, recipientRole? }]
+ *                         value, duration, maxStacks?, mode?, recipientRole?,
+ *                         teamWide?, excludesGiver? }]
  *   outroBuffRefusals: [{ label, kind, value, duration, reason, buffId }]  read, not credited
  *                      (kind: 'amplify' on the holder's hits, 'targetAmplify' on the
  *                      enemy, 'attribute' a stat or resource)
@@ -17,15 +18,24 @@
  * scope maps to a sim category and whose gates the sim can honour or treats as
  * satisfied. Every other grant is refused with a reason code, never widened.
  *
+ * WHO RECEIVES IT (#91). A grant reaches the incoming member, unless its row
+ * shares it with the team (`FormationPolicy` 1 or 5, CLAUDE.md, "`FormationPolicy`
+ * is an ENUM, and two values mean team-wide") and no holder tag ends a copy:
+ * `keptOnlyWithTags` (Rebecca's, kept only on the field) keeps it the incoming
+ * member's, and an `ignoredOnHolders` tag the giver's own kit grants drops only
+ * the giver's copy (`excludesGiver`: Aemeath's "except Aemeath"). An ignored tag
+ * the giver does not grant is a condition the sim cannot name, so that grant is
+ * not widened.
+ *
  * The firing conditions the Outro lane has always credited as an UPPER BOUND are
  * still credited: a gate on the ENEMY's state (Hiyuki's Glacio Chafe, Zani's
  * Heliacal Ember, Cartethyia's negative statuses) and a grant behind a trigger
  * (Rover: Electro's Electro Core, Lucy's Hack - Shifting, Yangyang: Xuanling's
- * Havoc Bane). The Outro lane models no expiry (#90) and no recipient (#91) yet,
- * and these conditions are the same kind of timing question.
+ * Havoc Bane). #126 defaults them off with a reason code; until then they are
+ * credited to every recipient above for the grant's whole duration.
  * // Simplification (CLAUDE.md, "Effects exact, timing within budget"): an
- * // enemy-state or trigger-gated Outro grant is live for the incoming member's
- * // whole turn. Cost: unmeasured.
+ * // enemy-state or trigger-gated Outro grant is live for its whole duration.
+ * // Cost: unmeasured.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -49,6 +59,7 @@ const ON_FIELD_TAG = '行为状态.逻辑状态.前台';
 // names ("While having Unison Boon, they also gain 25% …"), and the Unison role
 // tag marks the resonators who can hold it.
 const RECIPIENT_ROLE_BY_TAG = Object.freeze({ '角色.Common.c12d1817.c6472d76': 'unison' });
+const TEAM_FORMATION_POLICIES = new Set([1, 5]);
 
 /** data/outro-buffs.json — required: without it every Outro would silently grant nothing. */
 export function loadOutroBuffs(path = resolve(__dirname, '../../data/outro-buffs.json')) {
@@ -94,6 +105,15 @@ function refusalReason(grant, resonatorId) {
     return null;
 }
 
+/** { teamWide, excludesGiver? } when the row shares the grant with the team, else {}. */
+function recipientsOf(grant, ownTags) {
+    const ignored = grant.ignoredOnHolders ?? [];
+    const shared = TEAM_FORMATION_POLICIES.has(grant.formationPolicy) && !grant.keptOnlyWithTags
+        && ignored.every(tag => ownTags.includes(tag));
+    if (!shared) return {};
+    return { teamWide: true, ...(ignored.length ? { excludesGiver: true } : {}) };
+}
+
 function labelOf(grant) {
     const scope = Object.entries(grant.scope ?? {}).map(([key, value]) => `${key} ${JSON.stringify(value)}`);
     return `${grant.kind}${grant.attribute ? ` attribute ${grant.attribute}` : ''}${scope.length ? ` (${scope.join(', ')})` : ''}`;
@@ -118,6 +138,7 @@ export function outroBuffsFor(outroData, resonatorId) {
             duration,
             ...(grant.stackLimit > 1 ? { maxStacks: grant.stackLimit } : {}),
             ...honouredRoute(grant, resonatorId),
+            ...recipientsOf(grant, entry.ownTags ?? []),
         });
     }
     const out = {};

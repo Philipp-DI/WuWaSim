@@ -269,7 +269,10 @@ team-time axis:
 Intro/Outro segments are auto-injected at swap boundaries (~~`simulateIntro`~~
 `runSegment` in `team-segment.js`, `withoutAutoCastSteps`); slot 0 in the first team cycle gets no intro (nobody swapped in).
 The outgoing member's Outro produces an amplify context the incoming member's
-segments receive (path 7 above).
+segments receive (path 7 above). A grant whose row shares it with the team
+(`outroBuffs[*].teamWide`, #91) reaches every member's Intro and rotation
+segments that start before it runs out on the game clock, except its giver's
+when `excludesGiver` (team-sim `amplifyFor`).
 
 **Shared state across segments, in team time:**
 

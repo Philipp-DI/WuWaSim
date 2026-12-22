@@ -103,7 +103,8 @@ function outroText(id) {
     assert('Cartethyia: gated on the six negative statuses on the target',
         cartethyiaGrant?.gates?.[0]?.kind === 'targetTags' && cartethyiaGrant.gates[0].tags.length === 6);
     assert('Cartethyia: credited as Aero', JSON.stringify(resonatorOf(1409).outroBuffs)
-        === JSON.stringify([{ scope: { type: 'element', elementId: 4 }, value: 0.175, duration: 20 }]));
+        === JSON.stringify([{ scope: { type: 'element', elementId: 4 }, value: 0.175, duration: 20,
+            teamWide: true, excludesGiver: true }]));
 
     // Iuno: "The incoming Resonator gains [50%] Heavy Attack DMG Amplification for [14]s".
     const iuno = outroText(1410);
@@ -213,6 +214,31 @@ function outroText(id) {
     assert('Hsin: Electro 20% is Electro Flare\'s, All 20% is Unison\'s',
         hsin?.some(buff => buff.mode === 'electro_flare' && buff.scope.elementId === 3)
         && hsin?.some(buff => buff.mode === 'unison' && buff.scope.elementId === null));
+}
+
+// ── Recipients (#91): FormationPolicy 1 shares a grant with the whole team ───
+// The text is the witness: "Resonators in the team" for the whole team, "other
+// than X" / "except X" / "other Resonators" where the giver's own tag drops her
+// copy, and Rebecca's "incoming Resonator" whose copy ends on swap-out.
+{
+    const credited = (id) => resonatorOf(id).outroBuffs ?? [];
+    const excludesGiverInText = (id) => /other than|except|other Resonators/.test(outroText(id).desc);
+    const teamGivers = [1110, 1209, 1307, 1503, 1505, 1512, 1210, 1108, 1311, 1409, 1507];
+    for (const id of teamGivers) {
+        const name = resonatorOf(id).name;
+        const team = credited(id).filter(buff => buff.teamWide);
+        assert(`${name}: the Outro's amplify reaches the whole team`, team.length > 0);
+        assert(`${name}: the giver's own copy is ${excludesGiverInText(id) ? 'dropped' : 'kept'}, as the text says`,
+            team.every(buff => !!buff.excludesGiver === excludesGiverInText(id)));
+    }
+    assert('Rebecca: her grants reach the incoming member only (the copy ends when its holder leaves the field)',
+        credited(1308).length === 2 && credited(1308).every(buff => !buff.teamWide));
+    const teamWideIds = dataset.resonators.filter(resonator => (resonator.outroBuffs ?? []).some(buff => buff.teamWide))
+        .map(resonator => resonator.id).sort();
+    assert(`only those ${teamGivers.length} Outros grant the team (got ${teamWideIds.join(', ')})`,
+        JSON.stringify(teamWideIds) === JSON.stringify([...teamGivers].sort()));
+    assert('a policy-0 grant stays the incoming member\'s (Sanhua, Baizhi)',
+        [1102, 1103].every(id => credited(id).length > 0 && credited(id).every(buff => !buff.teamWide)));
 }
 
 // ── Damage tag 7 is the Outro Skill category ─────────────────────────────────
