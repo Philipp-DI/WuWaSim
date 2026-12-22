@@ -22,7 +22,7 @@
 - LOCK A: only the six resonators' `outroBuffs` / `outroBuffRefusals` changed.
 - Advance statement, written before LOCK B: no team rises. Zani and Lucy teams fall 0–8 %. Rover: Electro and Yangyang: Xuanling teams fall 0–8 % where the incoming member inflicts no listed status. Hiyuki and Cartethyia teams fall 0–1 %. Solo is unchanged.
 - LOCK B on roadmap-frontier 62f1d4b: 62 teams fall and none rise. The numbers match the earlier runs on a5d1ce9 and be9782a exactly. Solo `characters` didn't change.
-  - Worst: Iuno>Zani>Lucy −8.83 % (Lucy −13.68 %, Iuno −11.72 %). This is **outside the stated 0–8 %**.
+  - Worst: Iuno>Zani>Lucy −8.83 % (Lucy −13.68 %, Iuno −11.72 %). This is **outside the stated 0–8 %**; the maintainer accepted it on 2026-12-22.
   - Lucy>Camellya teams fall up to −5.39 %. Phoebe>Zani teams fall up to −4.56 % (Phoebe −6.3 to −8.2 %). Yangyang: Xuanling teams fall up to −2.19 % (Roccia and Danjin inflict no Havoc Bane).
   - Hiyuki and Cartethyia teams: 0.00 %. Rover: Electro is in no meta team.
   - Six suggested teams were replaced. In `sequenceEval`, the best teams for 1506 and 1608 changed.
