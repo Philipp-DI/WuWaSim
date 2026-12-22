@@ -67,7 +67,7 @@ BUFF_ADD_CALLS = ('AddBuffFromGA', '通过 ID给对象添加Buff')
 AMPLIFY_ON_HIT, AMPLIFY_ON_BE_HIT = 37, 38
 ADD_BUFF_TRIGGER, EXECUTE_BULLET_OR_BUFF, ADD_PASSIVE_SKILL = 2, 5, 35
 ADD_BUFF_TO_ADJACENT, ADD_BUFF_BY_STACK, PERIOD_ADD_TO_ADJACENT = 24, 28, 58
-GOAL_ADD_BUFF = 0
+GOAL_ADD_BUFF, GOAL_REMOVE_BUFF = 0, 2
 EXPIRY_EDGES = ('PrematureExpirationEffects', 'RoutineExpirationEffects', 'OverflowEffects')
 # A related row's effect/attribute config runs AS PART OF the holder buff
 # (BuffExtraEffectLibrary.vQo / WCC push the related configs beside the buff's
@@ -146,40 +146,84 @@ def _call_before(asset, code, start, offset):
     return None
 
 
+def trigger_of(passive):
+    """The passive's trigger, as the client hands it to `AddTrigger` (facts only)."""
+    return {'passiveId': int(passive['Id']), 'type': passive.get('TriggerType'),
+            'preset': list(passive.get('TriggerPreset') or []),
+            'formula': passive.get('TriggerFormula'), 'instigatorType': passive.get('InstigatorType')}
+
+
 class Walker:
     def __init__(self, buffs, passives, routing):
         self.buffs = buffs
         self.passives = passives
         self.routing = routing
+        # buff id -> the rows that REMOVE it (EE5 GoalType 2), and buff id -> the
+        # passives whose action adds it: a premature expiry fired by a removal is
+        # gated by whatever fires the remover (Rover: Electro's Electro Core).
+        self.removers = {}
+        for row in buffs.values():
+            params = row.get('ExtraEffectParameters') or []
+            if row.get('ExtraEffectID') == EXECUTE_BULLET_OR_BUFF and len(params) > 1 \
+                    and str(params[0]) == str(GOAL_REMOVE_BUFF):
+                for removed in _ids(params[1]):
+                    self.removers.setdefault(removed, []).append(int(row['Id']))
+        self.adders = {}
+        for group in passives.values():
+            for passive in group:
+                if passive.get('SkillAction') == 'AddBuff':
+                    for param in passive.get('SkillActionParams') or []:
+                        for added in _ids(param):
+                            self.adders.setdefault(added, []).append(passive)
+
+    def removal_triggers(self, row):
+        """What removes `row` early, as one condition: `anyOf` the triggers that
+        fire a remover row (passiveId None where no passive adds the remover),
+        with the row's own tag removals beside them so the preprocess can tell a
+        trigger-only removal from one a tag can also cause. [] when no row
+        removes it."""
+        causes = []
+        for remover in self.removers.get(int(row['Id']), []):
+            for passive in self.adders.get(remover, []) or [None]:
+                causes.append({'remover': remover, **(trigger_of(passive) if passive else {'passiveId': None})})
+        if not causes:
+            return []
+        return [{'via': 'removal', 'removedBuff': int(row['Id']),
+                 'removalTagRequirements': list(row.get('RemovalTagRequirements') or []),
+                 'removalTagIgnores': list(row.get('RemovalTagIgnores') or []), 'anyOf': causes}]
 
     def children(self, row):
-        """[(childId, edge)] the client adds from this row."""
-        out = [(child, field) for field in EXPIRY_EDGES + RELATED_EDGES
+        """[(childId, edge, conditions)] the client adds from this row. Each
+        condition is one passive trigger set (`anyOf`) that must fire for the
+        edge to be taken; a route's conditions all hold together."""
+        removal = self.removal_triggers(row)
+        out = [(child, field, removal if field == 'PrematureExpirationEffects' else [])
+               for field in EXPIRY_EDGES + RELATED_EDGES
                for child in (int(x) for x in row.get(field) or [])]
         effect = row.get('ExtraEffectID')
         params = row.get('ExtraEffectParameters') or []
         if effect == ADD_BUFF_TRIGGER and len(params) > 2:
-            out += [(child, 'trigger') for child in _ids(params[2])]
+            out += [(child, 'trigger', []) for child in _ids(params[2])]
         elif effect == EXECUTE_BULLET_OR_BUFF:
             if params and str(params[0]) == str(GOAL_ADD_BUFF):
-                out += [(child, 'execute') for child in _ids(params[1])]
+                out += [(child, 'execute', []) for child in _ids(params[1])]
         elif effect == ADD_BUFF_TO_ADJACENT:
             targets = _ids(params[2]) if len(params) > 2 else [int(row['Id'])]
-            out += [(child, 'adjacent') for child in targets if child != int(row['Id'])]
+            out += [(child, 'adjacent', []) for child in targets if child != int(row['Id'])]
         elif effect == PERIOD_ADD_TO_ADJACENT and len(params) > 1:
-            out += [(child, 'adjacent') for child in _ids(params[1])]
+            out += [(child, 'adjacent', []) for child in _ids(params[1])]
         elif effect == ADD_BUFF_BY_STACK:
-            out += [(child, 'byStack') for param in params for child in _ids(param)]
+            out += [(child, 'byStack', []) for param in params for child in _ids(param)]
         elif effect == ADD_PASSIVE_SKILL:
             for passive_id in (pid for param in params for pid in _ids(param)):
                 for passive in self.passives.get(passive_id, []):
                     if passive.get('SkillAction') == 'AddBuff':
-                        out += [(child, 'passive') for param in passive.get('SkillActionParams') or []
-                                for child in _ids(param)]
+                        out += [(child, 'passive', [{'via': 'passive', 'anyOf': [trigger_of(passive)]}])
+                                for param in passive.get('SkillActionParams') or [] for child in _ids(param)]
         elif effect in self.routing:
             raise AssertionError('buff %d routes through ExtraEffect %d, which this walk does not '
                                  'read' % (int(row['Id']), effect))
-        return [(child, edge) for child, edge in out if child in self.buffs]
+        return [entry for entry in out if entry[0] in self.buffs]
 
     def walk(self, seeds):
         """{buffId: [(path, edges)]} — EVERY acyclic route from a seed to each
@@ -188,13 +232,13 @@ class Walker:
         tagged branch and through the untagged 0.2 s ticker), so no route is
         dropped in favour of the first one found."""
         routes = {}
-        stack = [(seed, [seed], []) for seed in reversed(seeds)]
+        stack = [(seed, [seed], [], []) for seed in reversed(seeds)]
         while stack:
-            buff_id, path, edges = stack.pop()
-            routes.setdefault(buff_id, []).append((path, edges))
-            for child, edge in reversed(self.children(self.buffs[buff_id])):
+            buff_id, path, edges, triggers = stack.pop()
+            routes.setdefault(buff_id, []).append((path, edges, triggers))
+            for child, edge, edge_triggers in reversed(self.children(self.buffs[buff_id])):
                 if child not in path:
-                    stack.append((child, path + [child], edges + [edge]))
+                    stack.append((child, path + [child], edges + [edge], triggers + edge_triggers))
         return routes
 
 
@@ -218,7 +262,11 @@ def gates_of(row):
             gates.append({'kind': 'stack', 'buffId': buff, 'targetType': target,
                           'minStack': low, 'maxStack': high})
         elif requirement == REQUIREMENT_TARGET_TAGS:
-            gates.append({'kind': 'targetTags', 'tags': para.split('#')[2:]})
+            # ExtraEffectLibrary.js case 9: RequireTargetType#IsExist#tags…, and
+            # ExtraEffectBase.js case 9 passes when HasAnyTag(tags) === IsExist.
+            parts = para.split('#')
+            gates.append({'kind': 'targetTags', 'targetType': int(parts[0]) if parts[0].isdigit() else None,
+                          'isExist': parts[1] == '1' if len(parts) > 1 else None, 'tags': parts[2:]})
         else:
             gates.append({'kind': 'requirement', 'type': requirement, 'para': para})
     return scope, gates
@@ -238,8 +286,10 @@ def tags_of(rows):
     return receiver, source
 
 
-def route_of(path, edges, buffs):
+def route_of(path, edges, triggers, buffs):
     route = {'path': path, 'edges': edges}
+    if triggers:
+        route['triggers'] = triggers
     receiver, source = tags_of([buffs[step] for step in path])
     if receiver:
         route['receiverTags'] = receiver
@@ -283,9 +333,10 @@ def grant_of(row, routes, buffs):
     if row.get('RemovalTagIgnores'):
         grant['keptOnlyWithTags'] = list(row['RemovalTagIgnores'])
     # Least-gated route first; the preprocess credits the first one it can honour.
-    grant['routes'] = sorted((route_of(path, edges, buffs) for path, edges in routes),
+    grant['routes'] = sorted((route_of(path, edges, triggers, buffs) for path, edges, triggers in routes),
                              key=lambda route: (len(route.get('receiverTags', [])) +
-                                                len(route.get('sourceTags', [])), len(route['path'])))
+                                                len(route.get('sourceTags', [])) +
+                                                len(route.get('triggers', [])), len(route['path'])))
     return grant
 
 
@@ -323,6 +374,10 @@ def extract(export_root):
         reached = walker.walk(seeds)
         grants = [grant for buff_id, routes in reached.items()
                   if (grant := grant_of(buffs[buff_id], routes, buffs))]
+        for grant in grants:
+            for gate in grant.get('gates', []):
+                if gate['kind'] == 'targetTags':
+                    gate['grantedBy'] = {tag: tag_holders(tag, granters) for tag in gate['tags']}
         own = own_granted_tags(role, grants, granters)
         resonators[str(role)] = {'skillRows': skill_rows, 'seeds': seeds,
                                  'reached': sorted(reached), 'grants': grants,
@@ -337,6 +392,14 @@ def tag_granters(buffs):
         for tag in row.get('GrantedTags') or []:
             out.setdefault(tag, set()).add(buff_id)
     return out
+
+
+def tag_holders(tag, granters):
+    """The buffs whose GrantedTags match `tag` the way a gameplay-tag query does:
+    the tag itself or any child of it (Glacio Chafe's 10011000 grants
+    `…霜渐效应.霜渐效应`, a child of the `…霜渐效应` Cartethyia's gate names)."""
+    return sorted({buff_id for granted, ids in granters.items()
+                   if granted == tag or granted.startswith(tag + '.') for buff_id in ids})
 
 
 def own_granted_tags(role, grants, granters):

@@ -777,17 +777,49 @@ function isTeamGrant(buff) {
 /**
  * The Outro amplify a member's next on-field segment reads: the grants handed
  * to it as the incoming member, plus every teammate's team-wide grant still
- * live on the game clock. A grant marked `excludesGiver` skips its giver.
+ * live on the game clock. A grant marked `excludesGiver` skips its giver, and a
+ * gated grant (#126) pays only while its condition holds (`outroGateOpen`).
+ * `enemyStatuses` is what the enemy carries at the segment's start plus what
+ * this member inflicts (runRotationSegment's L2 set).
  */
-function amplifyFor(sim, turn) {
+function amplifyFor(sim, turn, enemyStatuses) {
     const team = sim.teamOutroGrants.flatMap((registered, giverIndex) => {
         if (!registered) return [];
         const buffs = registered.buffs.filter(buff => !(buff.excludesGiver && giverIndex === turn.memberIndex));
         return outroBuffsAfter(outroBuffsInMode(buffs, registered.mode, turn.resonator),
             sim.gameClock - registered.swapGameTime) ?? [];
     });
-    const live = [...(turn.amplifyContext ?? []), ...team];
+    const live = [...(turn.amplifyContext ?? []), ...team]
+        .filter(buff => outroGateOpen(buff, enemyStatuses, sim.memberInflicts[turn.memberIndex]));
     return live.length ? live : null;
+}
+
+/**
+ * Does a gated Outro grant pay this member's segment (#126; CLAUDE.md,
+ * "Conditional effects default OFF")? `enemyStatusGate`: one of its statuses is
+ * on the enemy. `inflictGate`: the member holding the grant inflicts one of its
+ * statuses (Rover: Electro's Electro Core, Yangyang: Xuanling's Havoc Bane).
+ * // Simplification (CLAUDE.md, "Effects exact, timing within budget"): both are
+ * // decided once per segment, at its start: an enemy status counts if present
+ * // then or inflicted by this member at any point of its segment, and an inflict
+ * // gate opens from the swap, not from the first inflict, its duration counted
+ * // from the swap. Cost: unmeasured.
+ */
+function outroGateOpen(buff, enemyStatuses, inflicts) {
+    if (buff.enemyStatusGate && !buff.enemyStatusGate.some(status => enemyStatuses.has(status))) return false;
+    if (buff.inflictGate && !buff.inflictGate.some(status => inflicts.has(status))) return false;
+    return true;
+}
+
+/** The statuses the enemy carries at `time` plus the ones this member inflicts (L2). */
+function enemyStatusesFor(sim, memberIndex, time, enemyTimeline) {
+    return new Set([...enemyTimeline.presentStatusesAt(time), ...sim.memberInflicts[memberIndex]]);
+}
+
+/** The team's one enemy timeline as it stands now. */
+function teamEnemyTimeline(sim) {
+    return buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises,
+        { keepStacksOnTick: tickStackKeepers(sim.occupied.map(slot => slot.build)) });
 }
 
 /**
@@ -832,9 +864,11 @@ function runIntroSegment(sim, turn) {
     // The returned carry hands the gauge on to the rotation segment of this same
     // turn — the Intro is a cast like any other and its income has to reach the
     // cast that spends it. A refused intro returns the carry unchanged.
+    const enemyTimeline = teamEnemyTimeline(sim);
     const { result: introResult, carry, reason } = runSegment(SEGMENT_KIND.INTRO, { build }, {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
-        target: memberTargetAt(sim, memberIndex, sim.cursor), amplifyContext: amplifyFor(sim, turn),
+        target: memberTargetAt(sim, memberIndex, sim.cursor),
+        amplifyContext: amplifyFor(sim, turn, enemyStatusesFor(sim, memberIndex, sim.cursor, enemyTimeline)),
         teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
@@ -906,10 +940,8 @@ function runRotationSegment(sim, turn) {
     // Team-aware status gating (L2): statuses present at this point in the
     // team rotation (from earlier members, persisting) PLUS the ones THIS
     // member inflicts during its own window.
-    const enemyTimeline = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises,
-        { keepStacksOnTick: tickStackKeepers(sim.occupied.map(slot => slot.build)) });
-    const present = enemyTimeline.presentStatusesAt(sim.cursor);
-    const enemyStatuses = new Set([...present, ...sim.memberInflicts[memberIndex]]);
+    const enemyTimeline = teamEnemyTimeline(sim);
+    const enemyStatuses = enemyStatusesFor(sim, memberIndex, sim.cursor, enemyTimeline);
     const { teamBuffs, prevIncoming } = memberTeamBuffsAt(sim, turn, sim.cursor);
 
     const memberTarget = memberTargetAt(sim, memberIndex, sim.cursor, enemyTimeline);
@@ -936,7 +968,7 @@ function runRotationSegment(sim, turn) {
     // local time — literal team-time overlap.
     const teamContext = {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
-        target: memberTarget, amplifyContext: amplifyFor(sim, turn), enemyStatuses, teamBuffs,
+        target: memberTarget, amplifyContext: amplifyFor(sim, turn, enemyStatuses), enemyStatuses, teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     };

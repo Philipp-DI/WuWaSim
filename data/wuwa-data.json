@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-22T15:24:34.081Z",
+  "generatedAt": "2026-12-22T17:20:43.050Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -3020,6 +3020,9 @@
           },
           "value": 0.2,
           "duration": 20,
+          "enemyStatusGate": [
+            "glacio_chafe"
+          ],
           "teamWide": true,
           "excludesGiver": true
         }
@@ -13607,7 +13610,15 @@
             "elementId": null
           },
           "value": 0.25,
-          "duration": 14
+          "duration": 14,
+          "inflictGate": [
+            "aero_erosion",
+            "electro_flare",
+            "fusion_burst",
+            "glacio_chafe",
+            "havoc_bane",
+            "spectro_frazzle"
+          ]
         }
       ],
       "outroBuffRefusals": [
@@ -17675,6 +17686,14 @@
           },
           "value": 0.175,
           "duration": 20,
+          "enemyStatusGate": [
+            "aero_erosion",
+            "electro_flare",
+            "fusion_burst",
+            "glacio_chafe",
+            "havoc_bane",
+            "spectro_frazzle"
+          ],
           "teamWide": true,
           "excludesGiver": true
         }
@@ -22586,16 +22605,14 @@
           ]
         }
       ],
-      "outroBuffs": [
+      "outroBuffRefusals": [
         {
-          "scope": {
-            "type": "element",
-            "elementId": 5
-          },
+          "label": "amplify (elementTypes [5])",
+          "kind": "amplify",
           "value": 0.2,
           "duration": 20,
-          "teamWide": true,
-          "excludesGiver": true
+          "reason": "outroEnemyStateUnmodelled",
+          "buffId": 2002203220
         }
       ],
       "statNodeBonuses": {
@@ -24911,17 +24928,17 @@
           },
           "value": 0.25,
           "duration": 14
-        },
-        {
-          "scope": {
-            "type": "element",
-            "elementId": null
-          },
-          "value": 0.2,
-          "duration": 25
         }
       ],
       "outroBuffRefusals": [
+        {
+          "label": "amplify",
+          "kind": "amplify",
+          "value": 0.2,
+          "duration": 25,
+          "reason": "outroTriggerUnmodelled",
+          "buffId": 1511910101
+        },
         {
           "label": "attribute attribute 16",
           "kind": "attribute",
@@ -29260,7 +29277,10 @@
             "elementId": 6
           },
           "value": 0.2,
-          "duration": null
+          "duration": null,
+          "inflictGate": [
+            "havoc_bane"
+          ]
         }
       ],
       "statNodeBonuses": {

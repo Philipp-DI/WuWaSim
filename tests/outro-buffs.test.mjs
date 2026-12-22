@@ -102,9 +102,9 @@ function outroText(id) {
         && JSON.stringify(cartethyiaGrant.scope) === '{"elementTypes":[4]}' && cartethyiaGrant.durationSeconds === 20);
     assert('Cartethyia: gated on the six negative statuses on the target',
         cartethyiaGrant?.gates?.[0]?.kind === 'targetTags' && cartethyiaGrant.gates[0].tags.length === 6);
-    assert('Cartethyia: credited as Aero', JSON.stringify(resonatorOf(1409).outroBuffs)
-        === JSON.stringify([{ scope: { type: 'element', elementId: 4 }, value: 0.175, duration: 20,
-            teamWide: true, excludesGiver: true }]));
+    assert('Cartethyia: credited as Aero', JSON.stringify({ ...resonatorOf(1409).outroBuffs?.[0], enemyStatusGate: undefined })
+        === JSON.stringify({ scope: { type: 'element', elementId: 4 }, value: 0.175, duration: 20,
+            teamWide: true, excludesGiver: true }) && resonatorOf(1409).outroBuffs.length === 1);
 
     // Iuno: "The incoming Resonator gains [50%] Heavy Attack DMG Amplification for [14]s".
     const iuno = outroText(1410);
@@ -223,7 +223,8 @@ function outroText(id) {
 {
     const credited = (id) => resonatorOf(id).outroBuffs ?? [];
     const excludesGiverInText = (id) => /other than|except|other Resonators/.test(outroText(id).desc);
-    const teamGivers = [1110, 1209, 1307, 1503, 1505, 1512, 1210, 1108, 1311, 1409, 1507];
+    // Zani (1507) shares hers too, but it is refused (#126, below).
+    const teamGivers = [1110, 1209, 1307, 1503, 1505, 1512, 1210, 1108, 1311, 1409];
     for (const id of teamGivers) {
         const name = resonatorOf(id).name;
         const team = credited(id).filter(buff => buff.teamWide);
@@ -239,6 +240,47 @@ function outroText(id) {
         JSON.stringify(teamWideIds) === JSON.stringify([...teamGivers].sort()));
     assert('a policy-0 grant stays the incoming member\'s (Sanhua, Baizhi)',
         [1102, 1103].every(id => credited(id).length > 0 && credited(id).every(buff => !buff.teamWide)));
+}
+
+// ── #126: a grant gated on the enemy's state or on an inflict carries the gate ─
+// The text is the witness for each condition; the data names the statuses.
+{
+    const credited = (id) => resonatorOf(id).outroBuffs ?? [];
+    const refused = (id) => resonatorOf(id).outroBuffRefusals ?? [];
+    const SIX = ['aero_erosion', 'electro_flare', 'fusion_burst', 'glacio_chafe', 'havoc_bane', 'spectro_frazzle'];
+    const sorted = (list) => JSON.stringify([...(list ?? [])].sort());
+
+    // Hiyuki: "… Glacio DMG dealt to targets with Glacio Chafe …" — stack gate on 10011000.
+    assert('Hiyuki\'s text names Glacio Chafe', /Glacio Chafe/.test(outroText(1108).desc));
+    assert('Hiyuki: her 20% Glacio needs Glacio Chafe on the target',
+        credited(1108).length === 1 && sorted(credited(1108)[0].enemyStatusGate) === '["glacio_chafe"]'
+        && !credited(1108)[0].inflictGate);
+    // Cartethyia: "to targets with Negative Statuses" — the six status tags.
+    assert('Cartethyia: her 17.5% Aero needs any of the six statuses on the target',
+        sorted(credited(1409)[0]?.enemyStatusGate) === JSON.stringify(SIX));
+    // Zani: Heliacal Ember (150721020) is no status the sim tracks, so it is refused.
+    assert('Zani\'s text names Heliacal Ember', /Heliacal Ember/.test(outroText(1507).desc));
+    assert('Zani: her 20% Spectro is refused (Heliacal Ember is not modelled)', credited(1507).length === 0
+        && refused(1507).some(refusal => refusal.buffId === 2002203220 && refusal.reason === 'outroEnemyStateUnmodelled'));
+
+    // Rover: Electro: the Electro Core is removed when its holder inflicts one of the six.
+    // (1310 is the female table's copy of the same rows; the dataset has 1309.)
+    const rover = credited(1309).find(buff => Math.abs(buff.value - 0.25) < 1e-9);
+    assert('Rover: Electro: the 25% needs the incoming member to inflict one of the six',
+        rover && sorted(rover.inflictGate) === JSON.stringify(SIX) && !rover.enemyStatusGate);
+    // Yangyang: Xuanling: "after inflicting Havoc Bane" — passive 2002205003 on 10061000.
+    assert('Yangyang: Xuanling\'s text names Havoc Bane', /Havoc Bane/.test(outroText(1610).desc));
+    assert('Yangyang: Xuanling: her 20% Havoc needs the incoming member to inflict Havoc Bane',
+        credited(1610).length === 1 && sorted(credited(1610)[0].inflictGate) === '["havoc_bane"]');
+    // Lucy: Hack - Shifting (3180) is no status the sim tracks, and its trigger has a tag formula.
+    assert('Lucy: her 20% is refused (Hack - Shifting is not modelled)', credited(1511).every(buff => buff.value !== 0.2)
+        && refused(1511).some(refusal => refusal.buffId === 1511910101 && refusal.reason === 'outroTriggerUnmodelled'));
+
+    // No other grant on the roster carries a gate.
+    const gated = dataset.resonators.filter(resonator => credited(resonator.id)
+        .some(buff => buff.enemyStatusGate || buff.inflictGate)).map(resonator => resonator.id).sort();
+    assert(`only Hiyuki, Cartethyia, Rover: Electro and Yangyang: Xuanling carry a gate (got ${gated.join(', ')})`,
+        JSON.stringify(gated) === '[1108,1309,1409,1610]');
 }
 
 // ── Damage tag 7 is the Outro Skill category ─────────────────────────────────

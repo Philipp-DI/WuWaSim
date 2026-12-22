@@ -275,7 +275,10 @@ The outgoing member's Outro produces an amplify context the incoming member's
 segments receive (path 7 above). A grant whose row shares it with the team
 (`outroBuffs[*].teamWide`, #91) reaches every member's Intro and rotation
 segments that start before it runs out on the game clock, except its giver's
-when `excludesGiver` (team-sim `amplifyFor`).
+when `excludesGiver` (team-sim `amplifyFor`). A gated grant (#126) pays a
+segment only when its condition holds at the segment's start:
+`enemyStatusGate` (one of the statuses on the enemy, or inflicted by the
+member) or `inflictGate` (the member inflicts one of them).
 
 **Shared state across segments, in team time:**
 

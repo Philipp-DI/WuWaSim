@@ -49,16 +49,17 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert(`Youhu's Outro node carries no skill-node effects (got ${outroNodeEffects.length})`,
         outroNodeEffects.length === 0);
 
-    // Roster-wide: every refusal carries a reason the UI can word. Four AMPLIFY
+    // Roster-wide: every refusal carries a reason the UI can word. Six AMPLIFY
     // grants are refused today: Youhu's (no Coordinated Attack category, #116),
     // Aemeath's 20% and Denia's 40% (the upgrade a holder gets only after
-    // inflicting Tune Rupture/Tune Strain - Shifting, unmodelled), and Lynae's
-    // 25% (gated on a source tag the sim cannot name).
+    // inflicting Tune Rupture/Tune Strain - Shifting, unmodelled), Lynae's
+    // 25% (gated on a source tag the sim cannot name), Zani's 20% (gated on
+    // Heliacal Ember, #126) and Lucy's 20% (gated on inflicting Hack - Shifting, #126).
     const refusing = dataset.resonators.filter(resonator =>
         resonator.outroBuffRefusals?.some(refusal => refusal.kind === 'amplify'))
         .map(resonator => resonator.id).sort();
-    assert(`the resonators refusing an amplify are Youhu, Aemeath, Denia and Lynae (got ${refusing})`,
-        JSON.stringify(refusing) === '[1106,1210,1211,1509]');
+    assert(`the resonators refusing an amplify are Youhu, Aemeath, Denia, Zani, Lynae and Lucy (got ${refusing})`,
+        JSON.stringify(refusing) === '[1106,1210,1211,1507,1509,1511]');
     for (const resonator of dataset.resonators) {
         for (const refused of resonator.outroBuffRefusals ?? []) {
             assert(`${resonator.name}: every refusal carries a reason`, typeof refused.reason === 'string');

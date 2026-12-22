@@ -8,7 +8,7 @@
  * Output per resonator, the shape team-sim reads:
  *   outroBuffs:        [{ scope: {type:'element', elementId|null} | {type:'skillType', skillType},
  *                         value, duration, maxStacks?, mode?, recipientRole?,
- *                         teamWide?, excludesGiver? }]
+ *                         teamWide?, excludesGiver?, enemyStatusGate?, inflictGate? }]
  *   outroBuffRefusals: [{ label, kind, value, duration, reason, buffId }]  read, not credited
  *                      (kind: 'amplify' on the holder's hits, 'targetAmplify' on the
  *                      enemy, 'attribute' a stat or resource)
@@ -27,15 +27,16 @@
  * the giver does not grant is a condition the sim cannot name, so that grant is
  * not widened.
  *
- * The firing conditions the Outro lane has always credited as an UPPER BOUND are
- * still credited: a gate on the ENEMY's state (Hiyuki's Glacio Chafe, Zani's
- * Heliacal Ember, Cartethyia's negative statuses) and a grant behind a trigger
- * (Rover: Electro's Electro Core, Lucy's Hack - Shifting, Yangyang: Xuanling's
- * Havoc Bane). #126 defaults them off with a reason code; until then they are
- * credited to every recipient above for the grant's whole duration.
- * // Simplification (CLAUDE.md, "Effects exact, timing within budget"): an
- * // enemy-state or trigger-gated Outro grant is live for its whole duration.
- * // Cost: unmeasured.
+ * CONDITIONS (#126, CLAUDE.md, "Conditional effects default OFF"). A grant gated
+ * on the ENEMY's state carries `enemyStatusGate`: the statuses, any of which on
+ * the target pays it (Hiyuki's stack gate on Glacio Chafe 10011000, Cartethyia's
+ * six status tags). A grant reached only through an INFLICT trigger carries
+ * `inflictGate`: the statuses, any of which its holder must inflict (Rover:
+ * Electro's Electro Core, removed when its holder inflicts one of the six;
+ * Yangyang: Xuanling's passive on Havoc Bane). Status ids are read against
+ * data/status-damage.json, the system buff that IS each status. A gate on
+ * anything else (Zani's Heliacal Ember, Lucy's Hack - Shifting) is refused with
+ * a reason code: the sim has no timeline for it.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -60,6 +61,20 @@ const ON_FIELD_TAG = '行为状态.逻辑状态.前台';
 // tag marks the resonators who can hold it.
 const RECIPIENT_ROLE_BY_TAG = Object.freeze({ '角色.Common.c12d1817.c6472d76': 'unison' });
 const TEAM_FORMATION_POLICIES = new Set([1, 5]);
+// The two trigger types that fire on APPLYING a status buff (extract_external_buffs.py,
+// INFLICT_TRIGGER_TYPES): BuffInstigatorTrigger on applying it, BuffAddFailureTrigger
+// on an application that fails (at its stack cap).
+const INFLICT_TRIGGER_TYPES = new Set(['BuffInstigatorTrigger', 'BuffAddFailureTrigger']);
+// TriggerPreset[0] '0': only the passive's owner fires it; with InstigatorType
+// 'Owner' the owner also receives what it adds (extract_external_buffs.py).
+const OWNER_FIRES = '0';
+
+/** buff id -> engine status key, from data/status-damage.json (required). */
+const STATUSES = JSON.parse(readFileSync(resolve(__dirname, '../../data/status-damage.json'), 'utf8')).statuses;
+const STATUS_KEY_BY_BUFF = new Map(Object.entries(STATUSES).map(([key, status]) => [status.buffId, key]));
+// A stack gate is a presence gate only when its upper bound is past every stack
+// count a status can reach (its table runs past the base cap for cap raises).
+const MAX_STATUS_STACKS = Math.max(...Object.values(STATUSES).flatMap(status => Object.keys(status.byStacks).map(Number)));
 
 /** data/outro-buffs.json — required: without it every Outro would silently grant nothing. */
 export function loadOutroBuffs(path = resolve(__dirname, '../../data/outro-buffs.json')) {
@@ -78,21 +93,83 @@ function scopeOf(scope) {
     return { type: 'element', elementId: null };
 }
 
-/** The first route whose tags the sim can honour, as { mode?, recipientRole? }, or null. */
+// Requirement 14's / 9's RequireTargetType for the TARGET (see STACK_GATE_ON_HOLDER).
+const GATE_ON_TARGET = 1;
+
+/** The statuses one passive trigger fires on, or null when the sim cannot honour
+ * it: an inflict by the holder itself, on status buffs the sim tracks, with no
+ * further formula. */
+function inflictStatusesOf(trigger) {
+    if (!INFLICT_TRIGGER_TYPES.has(trigger.type) || trigger.instigatorType !== 'Owner'
+        || trigger.preset?.[0] !== OWNER_FIRES || trigger.formula !== 'TRUE') return null;
+    const keys = String(trigger.preset[1] ?? '').split('#').filter(Boolean).map(id => STATUS_KEY_BY_BUFF.get(Number(id)));
+    return keys.length && keys.every(Boolean) ? keys : null;
+}
+
+/** A route's trigger conditions as `inflictGate` statuses ([] when it has none), or
+ * null when one cannot be honoured. A removal condition also expires its row when
+ * the holder loses a kept-only tag; that expiry pays nothing only when the grant
+ * itself is kept on the same tags (Rover: Electro's Electro Core and its 25%,
+ * both kept only on the field). */
+function inflictGateOf(route, grant) {
+    const conditions = route.triggers ?? [];
+    if (conditions.length > 1) return null;
+    if (!conditions.length) return [];
+    const [condition] = conditions;
+    if (condition.via === 'removal' && (condition.removalTagRequirements.length
+        || !condition.removalTagIgnores.every(tag => (grant.keptOnlyWithTags ?? []).includes(tag)))) return null;
+    const statuses = condition.anyOf.map(inflictStatusesOf);
+    return statuses.every(Boolean) ? [...new Set(statuses.flat())].sort() : null;
+}
+
+/** A route's receiver and source tags as { mode?, recipientRole? }, or null when the sim cannot honour them. */
+function honouredTags(route, modeTags) {
+    const roles = [];
+    const receiverOk = (route.receiverTags ?? []).every(tag => {
+        if (tag === ON_FIELD_TAG) return true;
+        if (RECIPIENT_ROLE_BY_TAG[tag]) { roles.push(RECIPIENT_ROLE_BY_TAG[tag]); return true; }
+        return false;
+    });
+    const modes = (route.sourceTags ?? []).map(tag => modeTags[tag]);
+    if (!receiverOk || modes.some(mode => !mode) || modes.length > 1 || roles.length > 1) return null;
+    return { ...(modes.length ? { mode: modeKey(modes[0]) } : {}), ...(roles.length ? { recipientRole: roles[0] } : {}) };
+}
+
+/** The first route whose tags and triggers the sim can honour, as
+ * { mode?, recipientRole?, inflictGate? }, or null. */
 function honouredRoute(grant, resonatorId) {
     const modeTags = RESONANCE_MODE_TAGS[resonatorId] ?? {};
     for (const route of grant.routes) {
-        const roles = [];
-        const receiverOk = (route.receiverTags ?? []).every(tag => {
-            if (tag === ON_FIELD_TAG) return true;
-            if (RECIPIENT_ROLE_BY_TAG[tag]) { roles.push(RECIPIENT_ROLE_BY_TAG[tag]); return true; }
-            return false;
-        });
-        const modes = (route.sourceTags ?? []).map(tag => modeTags[tag]);
-        if (!receiverOk || modes.some(mode => !mode) || modes.length > 1 || roles.length > 1) continue;
-        return { ...(modes.length ? { mode: modeKey(modes[0]) } : {}), ...(roles.length ? { recipientRole: roles[0] } : {}) };
+        const tags = honouredTags(route, modeTags);
+        const inflictGate = inflictGateOf(route, grant);
+        if (tags && inflictGate) return { ...tags, ...(inflictGate.length ? { inflictGate } : {}) };
     }
     return null;
+}
+
+/** The statuses a gate on the TARGET asks for, any of which pays (null: not a
+ * target-state gate, false: one the sim cannot honour). Stack gates read the
+ * status buff's total stacks (ExtraEffectBase.js case 14); a tag gate matches a
+ * status whose system buff grants the tag or a child of it (case 9, HasAnyTag). */
+function enemyStatusesOf(gate) {
+    if (gate.kind === 'stack' && gate.targetType === GATE_ON_TARGET && gate.minStack > 0) {
+        const key = STATUS_KEY_BY_BUFF.get(gate.buffId);
+        return key && gate.minStack === 1 && gate.maxStack >= MAX_STATUS_STACKS ? [key] : false;
+    }
+    if (gate.kind === 'targetTags') {
+        if (gate.targetType !== GATE_ON_TARGET || gate.isExist !== true) return false;
+        const perTag = gate.tags.map(tag => (gate.grantedBy?.[tag] ?? [])
+            .map(id => STATUS_KEY_BY_BUFF.get(id)).filter(Boolean));
+        return perTag.every(keys => keys.length) ? [...new Set(perTag.flat())].sort() : false;
+    }
+    return null;
+}
+
+/** `enemyStatusGate` statuses ([] when ungated), or false when a target gate cannot be honoured. */
+function enemyStatusGateOf(grant) {
+    const gates = (grant.gates ?? []).map(enemyStatusesOf).filter(statuses => statuses !== null);
+    if (gates.some(statuses => statuses === false) || gates.length > 1) return false;
+    return gates[0] ?? [];
 }
 
 function refusalReason(grant, resonatorId) {
@@ -101,7 +178,11 @@ function refusalReason(grant, resonatorId) {
     const unmodelled = (grant.gates ?? []).some(gate => gate.kind === 'requirement'
         || (gate.kind === 'stack' && gate.targetType === STACK_GATE_ON_HOLDER && gate.minStack > 0));
     if (unmodelled) return 'outroConditionUnmodelled';
-    if (!honouredRoute(grant, resonatorId)) return 'outroGateUnmapped';
+    if (enemyStatusGateOf(grant) === false) return 'outroEnemyStateUnmodelled';
+    if (!honouredRoute(grant, resonatorId)) {
+        const tagsAlone = honouredRoute({ ...grant, routes: grant.routes.map(({ triggers, ...route }) => route) }, resonatorId);
+        return tagsAlone ? 'outroTriggerUnmodelled' : 'outroGateUnmapped';
+    }
     return null;
 }
 
@@ -138,6 +219,7 @@ export function outroBuffsFor(outroData, resonatorId) {
             duration,
             ...(grant.stackLimit > 1 ? { maxStacks: grant.stackLimit } : {}),
             ...honouredRoute(grant, resonatorId),
+            ...(enemyStatusGateOf(grant).length ? { enemyStatusGate: enemyStatusGateOf(grant) } : {}),
             ...recipientsOf(grant, entry.ownTags ?? []),
         });
     }

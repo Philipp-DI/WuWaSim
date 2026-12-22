@@ -385,5 +385,33 @@ function runTeam(names, rotations = {}, passCount = 1) {
         Math.abs(ratio(aemeathBack, rotationOf(withoutGrant('Aemeath', duo('Aemeath')), 1210, 1)) - 1) < 1e-9);
 }
 
+// ── A gated Outro grant pays only when its condition holds (#126) ────────────
+// Baizhi's 15% for 6s, given each gate in turn: `enemyStatusGate` needs one of
+// the statuses on the enemy (or inflicted by the member reading it),
+// `inflictGate` needs the member reading it to inflict one. Sanhua and Baizhi
+// inflict nothing; Hiyuki inflicts Glacio Chafe.
+{
+    const baizhi = byName('Baizhi');
+    const grant = baizhi.outroBuffs[0];
+    const rotationOf = (result, id) => result.segments.find(segment => segment.kind === 'rotation' && segment.resonatorId === id);
+    const withGrant = (extra, run) => {
+        baizhi.outroBuffs = extra === null ? [] : [{ ...grant, ...extra }];
+        try { return run(); } finally { baizhi.outroBuffs = [grant]; }
+    };
+    const damageOf = (names, id, extra) => withGrant(extra, () => rotationOf(runTeam(names,
+        { Baizhi: ['basic_1'], Sanhua: ['basic_1', 'basic_2'], Hiyuki: ['forte_basic_iai'] }), id).damage);
+    const pays = (names, id, extra) => damageOf(names, id, extra) / damageOf(names, id, null);
+
+    assert('control: the ungated grant pays Sanhua', pays(['Baizhi', 'Sanhua'], 1102, {}) > 1.01);
+    assert('an enemy-status gate with no such status on the enemy pays nothing',
+        pays(['Baizhi', 'Sanhua'], 1102, { enemyStatusGate: ['glacio_chafe'] }) === 1);
+    assert('…and pays when a teammate left the status on the enemy (Hiyuki\'s Glacio Chafe)',
+        pays(['Hiyuki', 'Baizhi', 'Sanhua'], 1102, { enemyStatusGate: ['glacio_chafe'] }) > 1.01);
+    assert('an inflict gate pays nothing to a member who inflicts none of its statuses',
+        pays(['Baizhi', 'Sanhua'], 1102, { inflictGate: ['glacio_chafe'] }) === 1);
+    assert('…and pays a member who does (Hiyuki inflicts Glacio Chafe)',
+        pays(['Baizhi', 'Hiyuki'], 1108, { inflictGate: ['glacio_chafe'] }) > 1.01);
+}
+
 console.log(`outro: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

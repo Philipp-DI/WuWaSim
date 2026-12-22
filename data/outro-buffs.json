@@ -2158,6 +2158,40 @@
        "edges": [
         "PrematureExpirationEffects",
         "PrematureExpirationEffects"
+       ],
+       "triggers": [
+        {
+         "via": "removal",
+         "removedBuff": 1309800010,
+         "removalTagRequirements": [],
+         "removalTagIgnores": [
+          "行为状态.逻辑状态.前台"
+         ],
+         "anyOf": [
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204802,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          },
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204803,
+           "type": "BuffAddFailureTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       },
       {
@@ -2169,6 +2203,40 @@
        "edges": [
         "RoutineExpirationEffects",
         "PrematureExpirationEffects"
+       ],
+       "triggers": [
+        {
+         "via": "removal",
+         "removedBuff": 1309800010,
+         "removalTagRequirements": [],
+         "removalTagIgnores": [
+          "行为状态.逻辑状态.前台"
+         ],
+         "anyOf": [
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204802,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          },
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204803,
+           "type": "BuffAddFailureTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -2249,6 +2317,40 @@
        "edges": [
         "PrematureExpirationEffects",
         "PrematureExpirationEffects"
+       ],
+       "triggers": [
+        {
+         "via": "removal",
+         "removedBuff": 1309800010,
+         "removalTagRequirements": [],
+         "removalTagIgnores": [
+          "行为状态.逻辑状态.前台"
+         ],
+         "anyOf": [
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204802,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          },
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204803,
+           "type": "BuffAddFailureTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       },
       {
@@ -2260,6 +2362,40 @@
        "edges": [
         "RoutineExpirationEffects",
         "PrematureExpirationEffects"
+       ],
+       "triggers": [
+        {
+         "via": "removal",
+         "removedBuff": 1309800010,
+         "removalTagRequirements": [],
+         "removalTagIgnores": [
+          "行为状态.逻辑状态.前台"
+         ],
+         "anyOf": [
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204802,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          },
+          {
+           "remover": 2002204804,
+           "passiveId": 2002204803,
+           "type": "BuffAddFailureTrigger",
+           "preset": [
+            "0",
+            "10011000#10021000#10031000#10041000#10051000#10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -3078,6 +3214,8 @@
      "gates": [
       {
        "kind": "targetTags",
+       "targetType": 1,
+       "isExist": true,
        "tags": [
         "战斗状态.异常状态.基础元素异常.霜渐效应",
         "战斗状态.异常状态.基础元素异常.聚爆效应",
@@ -3085,7 +3223,40 @@
         "战斗状态.异常状态.基础元素异常.风蚀效应",
         "战斗状态.异常状态.基础元素异常.光噪效应",
         "战斗状态.异常状态.基础元素异常.虚湮效应"
-       ]
+       ],
+       "grantedBy": {
+        "战斗状态.异常状态.基础元素异常.霜渐效应": [
+         10010000,
+         10010001,
+         10011000,
+         10011001,
+         10011100,
+         633169910,
+         633169912
+        ],
+        "战斗状态.异常状态.基础元素异常.聚爆效应": [
+         10020000,
+         10021000
+        ],
+        "战斗状态.异常状态.基础元素异常.电磁效应": [
+         10030000,
+         10031000,
+         10034000,
+         10035000
+        ],
+        "战斗状态.异常状态.基础元素异常.风蚀效应": [
+         10040000,
+         10041000
+        ],
+        "战斗状态.异常状态.基础元素异常.光噪效应": [
+         10050000,
+         10051000
+        ],
+        "战斗状态.异常状态.基础元素异常.虚湮效应": [
+         10060000,
+         10061000
+        ]
+       }
       }
      ],
      "ignoredOnHolders": [
@@ -4303,6 +4474,24 @@
        "edges": [
         "PrematureExpirationEffects",
         "passive"
+       ],
+       "triggers": [
+        {
+         "via": "passive",
+         "anyOf": [
+          {
+           "passiveId": 1511800401,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "3180",
+            "0"
+           ],
+           "formula": "!MatchAnyTag(Owner,CheckOwnerTags)",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       },
       {
@@ -4314,6 +4503,24 @@
        "edges": [
         "RoutineExpirationEffects",
         "passive"
+       ],
+       "triggers": [
+        {
+         "via": "passive",
+         "anyOf": [
+          {
+           "passiveId": 1511800401,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "3180",
+            "0"
+           ],
+           "formula": "!MatchAnyTag(Owner,CheckOwnerTags)",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -4337,6 +4544,23 @@
        "edges": [
         "PrematureExpirationEffects",
         "passive"
+       ],
+       "triggers": [
+        {
+         "via": "passive",
+         "anyOf": [
+          {
+           "passiveId": 1511910011,
+           "type": "BeDamageTrigger",
+           "preset": [
+            "1",
+            "0"
+           ],
+           "formula": "DamageValue>=1\nAND\n!MatchAnyTag(Owner,CheckOwnerTags)",
+           "instigatorType": "Victim"
+          }
+         ]
+        }
        ]
       },
       {
@@ -4348,6 +4572,23 @@
        "edges": [
         "RoutineExpirationEffects",
         "passive"
+       ],
+       "triggers": [
+        {
+         "via": "passive",
+         "anyOf": [
+          {
+           "passiveId": 1511910011,
+           "type": "BeDamageTrigger",
+           "preset": [
+            "1",
+            "0"
+           ],
+           "formula": "DamageValue>=1\nAND\n!MatchAnyTag(Owner,CheckOwnerTags)",
+           "instigatorType": "Victim"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -5031,6 +5272,23 @@
        "edges": [
         "PrematureExpirationEffects",
         "passive"
+       ],
+       "triggers": [
+        {
+         "via": "passive",
+         "anyOf": [
+          {
+           "passiveId": 2002205003,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       },
       {
@@ -5042,6 +5300,23 @@
        "edges": [
         "RoutineExpirationEffects",
         "passive"
+       ],
+       "triggers": [
+        {
+         "via": "passive",
+         "anyOf": [
+          {
+           "passiveId": 2002205003,
+           "type": "BuffInstigatorTrigger",
+           "preset": [
+            "0",
+            "10061000"
+           ],
+           "formula": "TRUE",
+           "instigatorType": "Owner"
+          }
+         ]
+        }
        ]
       }
      ]
