@@ -1300,15 +1300,18 @@ export const RESOURCE_DEFS = Object.freeze({
     // Incandescence, with each point […] granting bonus DMG Multiplier to
     // [Stella Glamor]". `scalesDamageRows`: Stella Glamor's row carries that
     // per-point value (`perPointMults`), paid on what the step consumes.
-    // Income: trigger row 1304705001, +1 SpecialEnergy1 when a Spectro
-    // Resonator deals damage, CD 3s. Within her own segment that is her own
-    // damage; the other elements, Coordinated Attacks (+2) and her Outro's 1s
-    // rate are teammates' income and wait for team-wide income (#19).
+    // Income ([Eras in Unity], team-wide, #19): 24 DamageTrigger rows
+    // 13047{element}00{n}, one set per element, each with its own cooldown.
+    // n=1: +1 on any damage, CD 3s; n=3: +2 when the hit's DamageSubType holds 0,
+    // which the kit calls a Coordinated Attack (hypothesis, unverified: the kit
+    // text is the only witness for the sub-type's meaning); n=2/n=4: the same
+    // at CD 1s, her Outro's "1 time(s) every 1s for 20s" (Temporal Bender).
     1304: [{
         name: 'Incandescence',
         channel: 1,
         cap: 50,
-        onDamage: { element: 5, amount: 1, cooldown: 3 },
+        onDamage: [{ amount: 1, cooldown: 3 }, { amount: 2, cooldown: 3, coordinated: true }],
+        fastAfterOutro: { cooldown: 1, duration: 20 },
         spendAll: ['forte_heavy_illuminous_epiphany_stella_glamor'],
         scalesDamageRows: true,
     }],
@@ -1517,6 +1520,24 @@ export const RESOURCE_DEFS = Object.freeze({
             forte_heavy_runic_soliskin: 50,
         },
         spendAll: ['forte_heavy_forte_circuit_learn_my_true_name'],
+    }, {
+        // "When any nearby Resonators in the team cast Echo Skill, Sigrika gains
+        // 10 of [Soliskin Vitality], up to 60. Echoes with the same name can only
+        // trigger this effect once. Casting [Outro Skill] resets the record."
+        // Channel 3 is the only one of hers reading 60; trigger row 1412999995
+        // pays +10 on it. A second row, 1412003994, pays +60 on the same listener
+        // and is unexplained (it is not modelled). Every Schemata cast "consume[s]
+        // 30" while she holds 30, else "all": a spend of 30 clamped at the level.
+        name: 'Soliskin Vitality',
+        channel: 3,
+        cap: 60,
+        onEchoCast: { amount: 10, resetOn: 'outro' },
+        spend: {
+            forte_heavy_schemata_of_runes: 30,
+            forte_heavy_runic_chain_whip: 30,
+            forte_heavy_runic_outburst: 30,
+            forte_heavy_runic_soliskin: 30,
+        },
     }],
 
     // Roccia — "Roccia can hold up to 300 Imagination." (2026-09-21,
@@ -1611,11 +1632,8 @@ export const RESOURCE_DEFS = Object.freeze({
     // casting a different Echo Skill" — Lucilla; Roccia's "considered Echo
     // Skill"), and neither is hers.
     //
-    // UNDERSTATES BY CONSTRUCTION, and this is the important caveat: the income
-    // is ANY team member's Echo Skill cast, while `rotation-resources.js` walks
-    // one member's own rotation. So only HER echo grants, which is 8 of 40 —
-    // a real team fills this far faster and the sim cannot see it. Team-wide
-    // gauge income is its own feature.
+    // The income is ANY team member's Echo Skill cast: her own in her walk, the
+    // teammates' through team-gauge-income.js (#19).
     //
     // NOT MODELLED, each for a stated reason: the [Threshold State] gate on the
     // income and the "All [Afterflame] is removed upon exiting [Demon
@@ -1641,9 +1659,10 @@ export const RESOURCE_DEFS = Object.freeze({
         // 3-pass team sim held 24 and her own damage rose 34.67% where one pass
         // is 6.74% — five times the effect actually being modelled.
         clearedOnSwap: true,
-        gains: {
-            __echo__: 8,
-        },
+        // Trigger row 1208003101 (listens to the team's echo casts): +8, once per
+        // echo name; "This effect resets when Galbrena exits [Demon Hypostasis]",
+        // which `clearedOnSwap` places at her swap-out.
+        onEchoCast: { amount: 8, resetOn: 'swap' },
         chainOverrides: { 6: { spendAll: ['skill_ascent_of_malice'] } },
     }],
 

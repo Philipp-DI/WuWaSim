@@ -38,17 +38,17 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 // ── 1. What each kind reads ──────────────────────────────────────────────────
 {
     assert('the rotation reads every team input', same(TEAM_INPUTS_READ.rotation,
-        ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
+        ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'teamHits']));
     assert('the Intro reads team buffs, not enemy statuses',
         same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('the Outro reads team buffs, not enemy statuses or the incoming amplify',
         same(TEAM_INPUTS_READ.outro, ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('off-field reads all but the incoming amplify',
         same(TEAM_INPUTS_READ.offField, ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('carry: rotation reads and writes all three', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks'])
-        && same(CARRY_WRITTEN.rotation, ['fires', 'resources', 'resourceTicks']));
-    assert('carry: the Intro carries the gauges, not the fires', same(CARRY_READ.intro, ['resources', 'resourceTicks'])
-        && same(CARRY_WRITTEN.intro, ['resources', 'resourceTicks']));
+    assert('carry: rotation reads and writes all four', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks', 'incomeLedgers'])
+        && same(CARRY_WRITTEN.rotation, ['fires', 'resources', 'resourceTicks', 'incomeLedgers']));
+    assert('carry: the Intro carries the gauges, not the fires', same(CARRY_READ.intro, ['resources', 'resourceTicks', 'incomeLedgers'])
+        && same(CARRY_WRITTEN.intro, ['resources', 'resourceTicks', 'incomeLedgers']));
     assert('carry: off-field reads the fires and writes nothing', same(CARRY_READ.offField, ['fires'])
         && same(CARRY_WRITTEN.offField, []));
     assert('carry: the Outro neither reads nor writes', same(CARRY_READ.outro, []) && same(CARRY_WRITTEN.outro, []));
@@ -114,6 +114,16 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     const lastFire = Math.max(...rotation.carry.fires.keys.map(([, time]) => time));
     assert(`fires come back on the team clock (last ${lastFire.toFixed(2)}s, segment ${rotation.result.totals.time.toFixed(2)}s from 40s)`,
         lastFire > 40 && lastFire <= 40 + rotation.result.totals.time + 1e-9);
+
+    // Team-wide income's ledger (#19) crosses the clock like the fires do.
+    const jinhsi = runSegment(SEGMENT_KIND.ROTATION, { build: buildOf(1304) }, context({ startTime: 40 }), emptyCarry());
+    const paidAt = Object.values(jinhsi.carry.incomeLedgers.get('incandescence').lastFiring);
+    assert(`Jinhsi's income ledger comes back on the team clock (${paidAt.map(time => time.toFixed(2))})`,
+        paidAt.length > 0 && paidAt.every(time => time >= 40 && time <= 40 + jinhsi.result.totals.time + 1e-9));
+    const resumed = runSegment(SEGMENT_KIND.ROTATION, { build: buildOf(1304) }, context({ startTime: 40 }),
+        { ...emptyCarry(), incomeLedgers: new Map([['incandescence', { lastFiring: { '0:5': 39 }, fastUntil: null, echoNames: [] }]]) });
+    assert('…and goes in on the segment clock: a payment 1s before the segment delays the first one',
+        resumed.result.resourceLevels.get('incandescence').join() !== jinhsi.result.resourceLevels.get('incandescence').join());
 
     const offField = runSegment(SEGMENT_KIND.OFF_FIELD, { build: denia }, context({ startTime: 80 }), rotation.carry);
     assert('an off-field segment writes no carry', offField.carry.fires === rotation.carry.fires

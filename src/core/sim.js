@@ -27,7 +27,7 @@ import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
 import { unlockedEffects, effectsActiveAtStepDetailed, manualStacksFrom } from './buffs.js';
 import { isActiveOnHit } from './hit-modifier.js';
 import { computeTargetStackTimeline } from './target-stacks.js';
-import { computeResourceConsumption, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt } from './rotation-resources.js';
+import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt } from './rotation-resources.js';
 
 import {
     computeBuffWindows, applyBuffsToSteps, windowStacksAtStep,
@@ -568,8 +568,10 @@ function liberationCostOf(resonatorId, dataset) {
  * @param {'toa'|'open'} [args.timingMode]
  * @param {Map<string, number>|null} [args.carryInResources] — gauge levels held already
  * @param {Map<string, number>|null} [args.carryInResourceTicks] — tick clock run already
+ * @param {Map<string, object>|null} [args.carryInIncomeLedgers] — team-wide income ledgers (rotation-resources.js)
+ * @param {Array<object>|null} [args.teamHits] — teammates' hits over this rotation, segment clock (team-sim)
  */
-export function rotationWalkSetup({ build, dataset, rotation: authored = build?.rotation, timingMode, carryInResources, carryInResourceTicks }) {
+export function rotationWalkSetup({ build, dataset, rotation: authored = build?.rotation, timingMode, carryInResources, carryInResourceTicks, carryInIncomeLedgers, teamHits = null }) {
     const resonatorId = build?.resonatorId;
     const chainLevel = build?.chain ?? 0;
     // A step can name a skill the build's chain level has not created — Lupa's
@@ -598,7 +600,9 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
         stepTimes,
         activeStates: stateTimeline.activeAt,
         tickPhases: carryInResourceTicks,
-        damageHits: damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes),
+        incomeLedgers: carryInIncomeLedgers,
+        ownEchoName: equippedEchoName(build, dataset),
+        damageHits: withTeamHits(damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes), teamHits, stepTimes),
     };
     return {
         rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
@@ -643,6 +647,28 @@ function damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes) {
             ? skillMap[key].hitTimes.map(hit => hit.at) : [skillMap[key].firstDamageAt ?? 0];
         return rows.flatMap(row => offsets.map(offset => ({ at: Math.min(start + offset, latest), element: row.element })));
     });
+}
+
+/**
+ * Teammates' hits (segment clock) added to the step they land during, at that
+ * step's gameTime start, ahead of the step's own hits.
+ */
+function withTeamHits(damageHits, teamHits, stepTimes) {
+    if (!teamHits?.length || !damageHits.length) return damageHits;
+    const merged = damageHits.map(hits => [...hits]);
+    for (const hit of teamHits) {
+        let index = 0;
+        while (index + 1 < merged.length && stepTimes.start[index + 1] <= hit.at) index++;
+        merged[index].unshift({ ...hit, at: stepTimes.gameStart[index] });
+    }
+    return merged;
+}
+
+/** The name of the echo an `__echo__` step casts (slot 0), or null when the step casts nothing (resolveEchoSkill). */
+function equippedEchoName(build, dataset) {
+    const slot0 = build?.echoes?.[0];
+    const echoDef = slot0 ? dataset?.echoes?.find(echo => echo.id === slot0.id) : null;
+    return echoDef?.activeSkill?.rateByLevel?.length ? echoDef.name : null;
 }
 
 /** Gauge points step i consumed from a gauge whose spend scales its damage rows (`perPointMults`). */
@@ -693,7 +719,7 @@ function pointsScalingRowsAt(resourceDefs, resourceConsumed, stepIndex) {
  *     }],
  *   }
  */
-export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, tuneStrainAmplify = null, sharedEnemy }) {
+export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, carryInIncomeLedgers = null, teamHits = null, tuneStrainAmplify = null, sharedEnemy }) {
     const stats = resolveTotalStats(build, dataset, enemyStatuses, teamBuffs);
 
     // Gear's per-hit amplify and target modifiers (static-hit-inputs.js): the
@@ -710,7 +736,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const {
         rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
         echoStepDuration, stepTimes, stateDefs, stateTimeline, resourceDefs, resourceContext, resourceLevels,
-    } = rotationWalkSetup({ build, dataset, timingMode, carryInResources, carryInResourceTicks });
+    } = rotationWalkSetup({ build, dataset, timingMode, carryInResources, carryInResourceTicks, carryInIncomeLedgers, teamHits });
 
     // ── Tune Strain chain (src/core/tune-break.js) ───────────────────────────
     // A Tune Break on a target carrying Tune Strain - Shifting makes it
@@ -1233,6 +1259,8 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // The tick clock's counterpart: a gauge tick belongs to the FIGHT, so
         // without carrying this every segment re-fires the opening tick.
         resourceEndTickPhases: computeResourceTickPhases(rotation, resourceDefs, carryInResources, resourceContext),
+        // Team-wide income's ledger (when each rule last paid, echo names paid), segment clock.
+        resourceEndLedgers: computeResourceEndLedgers(rotation, resourceDefs, carryInResources, resourceContext),
         totals: {
             damage: totalDamage,
             skillDamage: cumulative,

@@ -75,6 +75,7 @@ import { DERIVED_SOURCE } from './buffs/external-buffs.js';
 import { resolveTotalStats } from './stats.js';
 import { resolveTeamSlots } from './team.js';
 import { runSegment, SEGMENT_KIND, emptyCarry } from './team-segment.js';
+import { creditTeamGaugeIncome, offFieldActionEvents, outroCastGauges, swapOutGauges, teamIncomeDefsOf } from './team-gauge-income.js';
 import { computeOffFieldContribution, offFieldActionIsSimulable, fieldHitTimes } from './off-field.js';
 import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
@@ -256,6 +257,9 @@ export function simulateTeamRotation({
         // Each segment kind reads and writes the subset `CARRY_READ` /
         // `CARRY_WRITTEN` name; `runSegment` returns the updated carry.
         memberCarry: occupied.map(() => emptyCarry()),
+        // Per member, the gauges filled by the whole team's hits and casts
+        // (team-gauge-income.js, #19); credited into `memberCarry` per segment.
+        teamIncomeDefs: occupied.map(slot => teamIncomeDefsOf(slot.build, dataset)),
         segments: [],
         cursor: 0,
         concertoGauge: occupied.map(() => initialConcerto),
@@ -830,6 +834,7 @@ function runIntroSegment(sim, turn) {
         reason,
     };
     sim.segments.push(segment);
+    creditTeamGaugeIncome(sim, segment);
     accrueSegmentWindowsToTimeline(sim.timeline, segment, turn.name);
     accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
     accum.introDamage += introDmg;
@@ -885,12 +890,20 @@ function runRotationSegment(sim, turn) {
     // externalBuffWindows: team-wide buff windows already live on the
     // team-buff timeline (earlier members/passes), shifted to this segment's
     // local time — literal team-time overlap.
-    const { result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild }, {
+    const teamContext = {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
         target: memberTarget, amplifyContext: turn.amplifyContext, enemyStatuses, teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
-    }, sim.memberCarry[memberIndex]);
+    };
+    let { result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild }, teamContext, sim.memberCarry[memberIndex]);
+    // The window's length is known only once the segment has run; a gauge level
+    // never moves a step's timing, so the rerun keeps the same window.
+    const teamHits = teammateHitsInWindow(sim, memberIndex, simResult.totals.time, memberTarget);
+    if (teamHits.length) {
+        ({ result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild },
+            { ...teamContext, teamHits }, sim.memberCarry[memberIndex]));
+    }
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
     const rotTime = simResult.totals.time;
@@ -938,6 +951,7 @@ function runRotationSegment(sim, turn) {
         ...(energy ? { energyShortfalls: energy.shortfalls } : {}),
     };
     sim.segments.push(segment);
+    creditTeamGaugeIncome(sim, segment);
     accrueSegmentWindowsToTimeline(sim.timeline, segment, turn.name);
     accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
     if (prevIncoming) attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, rotTime);
@@ -1096,6 +1110,51 @@ function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, rot
 }
 
 /**
+ * What one benched member's off-field actions land over an on-field window of
+ * `rotTime` seconds (computeOffFieldContribution), or null when its kit has none.
+ */
+function offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget) {
+    const offSlot = sim.occupied[offMemberIndex];
+    const offReso = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
+    if (!offReso?.offFieldActions?.length) return null;
+
+    // Compute states ever active in the off-field member's rotation,
+    // used to gate requiresState actions (P10-2).
+    const offStateDefs = stateDefsForResonator(offSlot.build.resonatorId);
+    let offMemberStates = null;
+    if (offStateDefs.length > 0) {
+        const offSkillMap = effectiveSkillMap(sim.dataset, offSlot.build.resonatorId) ?? {};
+        const timeline = computeStateTimeline(offSlot.build.rotation ?? [], offSkillMap, offStateDefs);
+        offMemberStates = new Set();
+        for (const stateSet of timeline.activeAt) for (const stateName of stateSet) offMemberStates.add(stateName);
+    }
+    return computeOffFieldContribution({
+        build:         offSlot.build,
+        dataset:       sim.dataset,
+        stats:         sim.memberStats[offMemberIndex].stats,
+        windowSeconds: rotTime,
+        target:        memberTarget,   // shares the window's Havoc Bane DEF shred
+        computeDamage,
+        memberStates:  offMemberStates,
+        firedTriggers: sim.firedTriggers[offMemberIndex],
+    });
+}
+
+/**
+ * The benched teammates' off-field hits over the on-field member's own window,
+ * on the segment clock, for a member whose gauge fills on any member's damage
+ * (Jinhsi): her walk takes them, so a Stella Glamor late in her turn sees them.
+ */
+function teammateHitsInWindow(sim, memberIndex, rotTime, memberTarget) {
+    if (!sim.teamIncomeDefs[memberIndex].some(def => def.onDamage)) return [];
+    return sim.occupied.flatMap((_, offMemberIndex) => {
+        if (offMemberIndex === memberIndex) return [];
+        const contrib = offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget);
+        return contrib ? offFieldActionEvents(contrib.actions, 0, rotTime) : [];
+    });
+}
+
+/**
  * Stage: every OTHER occupied member's off-field damage while the current
  * member was on-field (turrets, coordinated attacks, companion summons, …),
  * computed from each off-field member's pre-resolved stats + offFieldActions.
@@ -1113,31 +1172,9 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
     for (let offMemberIndex = 0; offMemberIndex < sim.occupied.length; offMemberIndex++) {
         if (offMemberIndex === turn.memberIndex) continue;   // skip the on-field member
         const offSlot  = sim.occupied[offMemberIndex];
-        const offStats = sim.memberStats[offMemberIndex].stats;
         const offReso  = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
-        if (!offReso?.offFieldActions?.length) continue;
-
-        // Compute states ever active in the off-field member's rotation,
-        // used to gate requiresState actions (P10-2).
-        const offStateDefs = stateDefsForResonator(offSlot.build.resonatorId);
-        let offMemberStates = null;
-        if (offStateDefs.length > 0) {
-            const offSkillMap = effectiveSkillMap(sim.dataset, offSlot.build.resonatorId) ?? {};
-            const timeline = computeStateTimeline(offSlot.build.rotation ?? [], offSkillMap, offStateDefs);
-            offMemberStates = new Set();
-            for (const stateSet of timeline.activeAt) for (const stateName of stateSet) offMemberStates.add(stateName);
-        }
-
-        const contrib = computeOffFieldContribution({
-            build:         offSlot.build,
-            dataset:       sim.dataset,
-            stats:         offStats,
-            windowSeconds: rotTime,
-            target:        memberTarget,   // shares the window's Havoc Bane DEF shred
-            computeDamage,
-            memberStates:  offMemberStates,
-            firedTriggers: sim.firedTriggers[offMemberIndex],
-        });
+        const contrib = offFieldContributionOf(sim, offMemberIndex, rotTime, memberTarget);
+        if (!contrib) continue;
 
         // Re-price every action the pipeline CAN resolve (one with a real
         // skillKey) through the ordinary damage lane, so it takes the owner's
@@ -1161,6 +1198,8 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
                 buildId:       offSlot.build.id,
                 kind:          'offField',
                 pass:          turn.pass,
+                // The on-field member's walk already took these hits (teammateHitsInWindow).
+                onFieldResonatorId: turn.build.resonatorId,
                 startTime:     sim.cursor - rotTime,
                 endTime:       sim.cursor,
                 damage:        totalDamage,
@@ -1169,6 +1208,7 @@ function applyOffFieldContributions(sim, turn, { rotTime, memberTarget }) {
                 simResult:     null,
             };
             sim.segments.push(segment);
+            creditTeamGaugeIncome(sim, segment);
             // Real steps mean real status applications: an Erosion Field tick is
             // a damaging instance from its owner, so it builds Fusion Burst the
             // same way her on-field casts do — which is most of why the lane
@@ -1186,6 +1226,7 @@ function endTurn(sim, turn, onFieldWindow) {
     if (onFieldWindow) applyOffFieldContributions(sim, turn, onFieldWindow);
     runFieldSummons(sim, turn.pass);
     recordOutroSwap(sim, turn);
+    swapOutGauges(sim, turn.memberIndex);
 }
 
 /**
@@ -1245,7 +1286,7 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
     }
     sim.memberAcc[memberIndex].offFieldDmg += damage;
     sim.memberAcc[memberIndex].damage      += damage;
-    sim.segments.push({
+    const segment = {
         slotIndex:     sim.occupied[memberIndex].slotIndex,
         resonatorId:   build.resonatorId,
         resonatorName: resonator?.name ?? `Resonator ${build.resonatorId}`,
@@ -1258,7 +1299,9 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
         steps,
         offFieldActions: [],
         simResult:     null,
-    });
+    };
+    sim.segments.push(segment);
+    creditTeamGaugeIncome(sim, segment);
 }
 
 /**
@@ -1393,8 +1436,10 @@ function recordOutroSwap(sim, turn) {
             reason,
         };
         sim.segments.push(segment);
+        creditTeamGaugeIncome(sim, segment);
         accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
         sim.firedTriggers[memberIndex].add('outro');
+        outroCastGauges(sim, memberIndex, sim.cursor);
         // A cap raise the kit hangs on the OUTRO (Chisa's Resonant Thread of
         // Closure) opens its gate here — the swap is the cast, and it is never a
         // step. Pushed before the next member's rotation segment consumes gates.

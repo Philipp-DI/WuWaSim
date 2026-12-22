@@ -8,6 +8,10 @@ The row's full Detail text before condensation, verbatim (it holds the supersede
 
 `chainOverrides` merged only cap/start/tick, so a curated chain-gated `spendAll` was SILENTLY IGNORED — the entry looked right and did nothing. It now merges `spendAll`/`spend` too, REPLACED rather than merged, because a spender list is a complete statement of who drains a gauge. Galbrena's Afterflame needs it: only her S6 says Ascent of Malice consumes it (\"for every 1 point of Afterflame consumed\"), while her base kit's own uses read the level HELD, so an unconditional spend would silently zero them. **THE INCOME IS A MECHANICAL CAST, NOT AN ATTRIBUTION.** \"Galbrena recovers 8 points of [Afterflame] when Resonators in the nearby team cast Echo Skill\" — her Basic Attack Stage 4 DEALS Echo Skill DMG (`dmgTypes: [\"echo\"]`) and grants nothing, because the bucket is not a cast; solo she gains 8, not 16 (maintainer, 2026-10-04). Exactly 2 kits convert a CAST (Lucilla's \"Each cast of [Oblivion] is considered as casting a different Echo Skill\", Roccia's \"considered Echo Skill\") and the synthetic `__echo__` step is a legal `gains` key even though it has no `autoSkillMap` entry. UNDERSTATES BY CONSTRUCTION: the income is ANY member's cast while `rotation-resources.js` walks one member's own rotation, so Galbrena reads 8 of 40 and Sigrika's Soliskin Vitality never reaches its 30 threshold — team-wide gauge income is one feature with two concrete consumers
 
+### 2026-12-22 — team-wide gauge income (#19)
+
+Superseded sentence, verbatim: "UNDERSTATES BY CONSTRUCTION: the income is ANY member's cast while `rotation-resources.js` walks one member's own rotation: Galbrena's Afterflame counts only her own echo cast, and Sigrika's Soliskin Vitality, fed the same way, has no gauge until team-wide gauge income exists."
+
 ## A gauge does not necessarily START empty, and a chain node moves start and cap TOGETHER
 
 ### 2026-10-07 — condensed to current truth
@@ -48,6 +52,10 @@ The row's full Detail text before condensation, verbatim (it holds the supersede
 
 Superseded sentence, verbatim: "The trigger lane is extracted but NOT wired — `rotation-resources.js` is per-cast by construction."
 
+### 2026-12-22 — teammates' rows wired (#19)
+
+Superseded text, verbatim: "Jinhsi's Incandescence, from her own Spectro hits within her segment (row `1304705001`); teammates' rows wait for team-wide income (#19)."
+
 ## A missing STATE is not one missing clause, and an aggregate is not a cause
 
 ### 2026-10-07 — condensed to current truth
@@ -55,6 +63,10 @@ Superseded sentence, verbatim: "The trigger lane is extracted but NOT wired — 
 The row's full Detail text before condensation, verbatim (it holds the superseded and struck-through text, measurements, dated corrections and discovery narrative that left the row):
 
 A kit gated on a named state resolves OFF entirely without a `STATE_DEFS` entry, so the cost of not modelling one is EVERY clause that names it — and the total then looks like a single effect's worth. Galbrena's [Demon Hypostasis] was held back because enabling it raised her own damage **30.66%** in her geared meta team, which I read as "the Afterflame gauge must be sitting at its cap of 40" and refused to ship. INSTRUMENTED (a trace on `computeResourceTimeline` across every segment of that team's scoring run): the gauge peaks at **8 in 1,673 of 1,682 segments and 0 in the other 9**, never once higher — `clearedOnSwap` plus one member's own income cannot reach more. The inference was unfounded and the hold was withholding kit. DECOMPOSED by stripping each effect in turn, which is the measurement that should have come first: SN0.0's flat **+85% DMG Multiplier** on four named Forte moves is **+26.62%**, the Afterflame clause **+2.18%**, both +30.66%. 87% of the number had nothing to do with the gauge I was worried about. The ENTRY is derived, because her text never states it: her S1 node grants, "when casting Resonance Skill - Ascent of Malice", a buff "removed upon exiting Demon Hypostasis", and a cast whose grant dies with the state starts it. The Liberation is NOT an entry though it carries the 85% — its own node says "While in [Demon Hypostasis], cast [Seraphic Execution Stage 2] instead", presupposing the state. EXIT takes the kit's 50s rather than `persist`; the real limiter is Purging Flame depleting, which is unmodelled, so 50s is the longer bound and overstates where a fight ends the state early — it cannot bite today (her rotation is 12.16s and re-enters every pass). A clause stating BOTH a duration and a state ("for 14s while in [Demon Hypostasis]") keeps only the state half in the parser, measured as a non-difference: `stateBound`, a 14s window on the Liberation cast, and that window with no state gate all score her at 527,185 to the digit. Measured roster-wide: **7 of 315 meta teams moved, all 7 containing her, all up, zero without her**
+
+### 2026-12-22 — Afterflame clears at the swap-out (#19)
+
+Superseded sentence, verbatim: "In her shipped rotation Afterflame never exceeds one echo cast's worth (`clearedOnSwap` plus one member's income)." `clearedOnSwap` was read in `walkResource` as "ignore the carried level"; it is now applied by team-sim at her swap-out, so teammates' income while she is benched carries in.
 
 ## A fight starts on a FULL Resonance meter, and a curated rotation is performed AS AUTHORED
 
@@ -73,4 +85,12 @@ Maintainer-directed 2026-08-14, modelled on the Tower of Adversity start state (
 ```
   - "src/core/{opener,cooldowns,off-field,triggerability,team-energy,team-er,sim,team-sim}.js"
   - "tests/{rotation-resources,rotation-state,rotation-triggers,rotation-validation,gauge-income,energy-per-hit,energy-trace,team-energy,team-er,opener,cooldowns,off-field-state,stage-grants,resonance-mode,triggerability,timing-model}.test.mjs"
+```
+
+### 2026-12-22 — `team-gauge-income` added to the globs (#19)
+
+The source glob before the change, verbatim:
+
+```
+  - "src/core/{opener,cooldowns,off-field,triggerability,team-energy,sim,team-sim}.js"
 ```

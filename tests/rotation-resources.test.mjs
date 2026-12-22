@@ -16,12 +16,15 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { computeResourceConsumption, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt, resourceLevelAt } from '../src/core/rotation-resources.js';
+import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, creditGaugeIncome, resourceConsumedAt, resourceLevelAt } from '../src/core/rotation-resources.js';
 import { RESOURCE_DEFS, resourceDefsForResonator } from '../src/core/rotation-rules.js';
 import { effectsActiveAtStepDetailed, unlockedEffects } from '../src/core/buffs.js';
 import { createBuild, setChain } from '../src/core/build.js';
 import { ECHO_STEP_KEY, phraseTypesForStep, simulateRotation, TUNE_BREAK_STEP_KEY } from '../src/core/sim.js';
 import { DEFAULT_TARGET } from '../src/core/target.js';
+import { simulateTeamRotation } from '../src/core/team-sim.js';
+import { createTeam, setTeamSlot } from '../src/core/team.js';
+import { representativeMemberBuild } from '../tools/optimize/team-rank.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -93,8 +96,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         for (const def of defs) {
             assert(`RESOURCE_DEFS ${idString} '${def.name}': cap is a positive number`,
                 typeof def.cap === 'number' && def.cap > 0);
-            assert(`RESOURCE_DEFS ${idString} '${def.name}': has income (a cast gain, a tick or a hit)`,
-                Object.keys(def.gains ?? {}).length > 0 || def.tick?.period > 0 || !!def.onDamage);
+            assert(`RESOURCE_DEFS ${idString} '${def.name}': has income (a cast gain, a tick, a hit or an echo cast)`,
+                Object.keys(def.gains ?? {}).length > 0 || def.tick?.period > 0 || !!def.onDamage || !!def.onEchoCast);
             for (const [key, amount] of Object.entries(def.gains ?? {})) {
                 // Two rotation steps are SYNTHETIC — the Echo cast and the Tune
                 // Break response are real steps with no `autoSkillMap` entry
@@ -784,11 +787,15 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const caps = dataset.resonators.find(entry => entry.id === GALBRENA)?.specialEnergyCaps ?? {};
     assert('exactly one of her channels reads 40, which is what lets it be claimed',
         Object.values(caps).filter(value => value === 40).length === 1);
-    assert('the income is the ECHO STEP, +8', base.gains?.__echo__ === 8);
-    assert('and nothing else grants it', Object.keys(base.gains).length === 1);
+    // Trigger row 1208003101 (VisionTrigger, "listens to the team's echo casts") → buff 1208003100, +8 SpecialEnergy2.
+    const echoRow = JSON.parse(readFileSync(resolve(__dirname, '../data/gauge-income.json'), 'utf8'))
+        .resonators[String(GALBRENA)].trigger.find(row => row.passiveId === '1208003101');
+    assert('the income is an ECHO SKILL CAST, +8 (the game\'s trigger row)',
+        base.onEchoCast?.amount === 8 && echoRow?.effect.amount === 8 && echoRow.channel === base.channel);
+    assert('and no cast grants it by key', Object.keys(base.gains ?? {}).length === 0);
     // Her echo-ATTRIBUTED basic must not be an income source.
     assert('Basic Attack Stage 4 grants nothing, though its DMG is echo-attributed',
-        base.gains.basic_4 === undefined);
+        base.gains?.basic_4 === undefined);
     const stage4 = (dataset.damageTable[String(GALBRENA)] ?? [])
         .find(row => (dataset.autoSkillMap[String(GALBRENA)].basic_4.damageIds ?? []).includes(row.id));
     assert('…and that row really is echo-attributed, so the distinction is live',
@@ -799,7 +806,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('S6 adds Ascent of Malice as the spender',
         JSON.stringify(atSix.spendAll) === JSON.stringify(['skill_ascent_of_malice']));
     assert('and S6 keeps the cap and the income unchanged',
-        atSix.cap === 40 && atSix.gains.__echo__ === 8);
+        atSix.cap === 40 && atSix.onEchoCast?.amount === 8);
 
     // Her rotation casts the echo AFTER Ascent of Malice, which is why the
     // consumed half reads zero and the held half pays only the later steps.
@@ -807,28 +814,34 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const ascentAt = rotation.indexOf('skill_ascent_of_malice');
     assert('her rotation casts Ascent of Malice BEFORE her Echo Skill',
         ascentAt >= 0 && echoAt > ascentAt);
-    const levels = computeResourceTimeline(rotation, resourceDefsForResonator(GALBRENA, dataset, 1))
+    const ownEcho = { ownEchoName: 'Some Echo' };
+    const levels = computeResourceTimeline(rotation, resourceDefsForResonator(GALBRENA, dataset, 1), null, ownEcho)
         .get('afterflame');
     assert('she holds nothing through Ascent of Malice', levels[ascentAt] === 0);
     assert('the echo grants 8, visible from the next step', levels[echoAt + 1] === 8);
     assert('and it never exceeds the cap', levels.every(level => level <= 40));
-    const spent = computeResourceConsumption(rotation, resourceDefsForResonator(GALBRENA, dataset, 6))
+    const spent = computeResourceConsumption(rotation, resourceDefsForResonator(GALBRENA, dataset, 6), null, ownEcho)
         .get('afterflame');
-    assert('so at S6 Ascent of Malice consumes ZERO — nothing is banked yet',
+    assert('so solo at S6 Ascent of Malice consumes ZERO — nothing is banked yet',
         resourceConsumedAt(new Map([['afterflame', spent]]), 'Afterflame', ascentAt) === 0);
+    assert('a step with no echo equipped is no cast, and grants nothing',
+        computeResourceTimeline(rotation, resourceDefsForResonator(GALBRENA, dataset, 1), null, { ownEchoName: null })
+            .get('afterflame').every(level => level === 0));
 
-    // clearedOnSwap: the gauge does NOT carry between segments, which is the
-    // stated exception to "a gauge belongs to the CHARACTER". Measured without it:
-    // she banked 8 per pass and never spent, so a 3-pass team sim held 24 and her
-    // own damage rose 34.67% where one pass is 6.74% — five times the effect.
+    // clearedOnSwap: the gauge empties when she swaps OUT (team-sim), which is
+    // the stated exception to "a gauge belongs to the CHARACTER". What teammates
+    // feed it while she is benched is then carried IN (#19).
     assert('Afterflame is cleared on a swap', base.clearedOnSwap === true);
-    const carried = new Map([['afterflame', 24]]);
+    const carried = new Map([['afterflame', 16]]);
     const withCarry = computeResourceTimeline(rotation, resourceDefsForResonator(GALBRENA, dataset, 1),
-        carried).get('afterflame');
-    assert('a carried-in level is IGNORED for it, so a later pass opens empty',
-        withCarry[0] === 0);
-    assert('…while the echo still grants its 8 within the pass',
-        withCarry[echoAt + 1] === 8);
+        carried, ownEcho).get('afterflame');
+    assert('a carried-in level (teammates\' echoes while benched) is read', withCarry[0] === 16);
+    assert('…and her own echo adds its 8 on top', withCarry[echoAt + 1] === 24);
+    const recorded = computeResourceTimeline(rotation, resourceDefsForResonator(GALBRENA, dataset, 1), carried,
+        { ...ownEcho, incomeLedgers: new Map([['afterflame', { lastFiring: {}, fastUntil: null, echoNames: ['Some Echo'] }]]) })
+        .get('afterflame');
+    assert('an echo name a teammate already triggered this cycle grants nothing ("same name only once")',
+        recorded[echoAt + 1] === 16);
     // The rule it is an exception TO must still hold for a gauge that carries.
     const denia = computeResourceTimeline(['intro_knock_knock'],
         resourceDefsForResonator(1211, dataset, 0), new Map([['dark core', 3]])).get('dark core');
@@ -854,17 +867,39 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 
 // ── Income on a HIT, rate-limited by a cooldown (DamageTrigger rows) ─────────
 {
-    const def = [{ name: 'G', cap: 50, onDamage: { element: 5, amount: 1, cooldown: 3 }, spendAll: ['burn'] }];
+    const def = [{ name: 'G', cap: 50, onDamage: [{ amount: 1, cooldown: 3 }], spendAll: ['burn'] }];
     const hits = (...times) => times.map(time => ({ at: time, element: 5 }));
     const context = { damageHits: [hits(0, 1), hits(2.5), [{ at: 3.2, element: 2 }], hits(3.5, 7), []] };
     const rotation = ['a', 'b', 'c', 'd', 'burn'];
     assert('a hit pays once its cooldown has run, and later steps see it',
-        JSON.stringify(computeResourceTimeline(rotation, def, null, context).get('g')) === JSON.stringify([0, 1, 1, 1, 3]));
-    assert('a hit of another element pays nothing', computeResourceConsumption(rotation, def, null, context).get('g')[4] === 3);
-    const since = computeResourceTickPhases(['a'], def, null, { ...context, stepTimes: { gameStart: [0], gameEnd: [2] } }).get('g');
-    assert('the carried phase is the seconds since it last paid', since === 2);
-    const carried = computeResourceTimeline(['a', 'b'], def, null, { damageHits: [hits(0.5), []], tickPhases: new Map([['g', 2]]) }).get('g');
+        JSON.stringify(computeResourceTimeline(rotation, def, null, context).get('g')) === JSON.stringify([0, 1, 1, 2, 4]));
+    assert('each element runs its OWN cooldown ("damage of the same Attribute")',
+        computeResourceConsumption(rotation, def, null, context).get('g')[4] === 4);
+    const ledger = computeResourceEndLedgers(['a'], def, null, { damageHits: [hits(0, 1)] }).get('g');
+    assert('the carried ledger holds when each element last paid, on the segment clock',
+        ledger.lastFiring['0:5'] === 0);
+    const carried = computeResourceTimeline(['a', 'b'], def, null,
+        { damageHits: [hits(0.5), []], incomeLedgers: new Map([['g', { lastFiring: { '0:5': -2 }, fastUntil: null, echoNames: [] }]]) }).get('g');
     assert('a carried cooldown still blocks a hit 2.5s after the last payment', carried[1] === 0);
+}
+
+// ── Team-wide income (#19): coordinated hits, a fast window, echo casts ──────
+{
+    const def = { name: 'G', cap: 50, onDamage: [{ amount: 1, cooldown: 3 }, { amount: 2, cooldown: 3, coordinated: true }],
+        fastAfterOutro: { cooldown: 1, duration: 20 } };
+    const empty = { lastFiring: {}, fastUntil: null, echoNames: [] };
+    const credited = creditGaugeIncome(def, 0, empty, [
+        { at: 0, element: 1 }, { at: 0.5, element: 1, coordinated: true }, { at: 4, element: 1, coordinated: true }]);
+    assert('a coordinated hit pays BOTH effects, each on its own cooldown (+1, +2, then +1 +2)',
+        credited.level === 6);
+    const fast = creditGaugeIncome(def, 0, { ...empty, fastUntil: 2.5 }, [0, 1, 2, 3, 4].map(at => ({ at, element: 3 })));
+    assert('inside the fast window the cooldown is 1s; after it, 3s again (0, 1, 2 pay; 3, 4 do not)', fast.level === 3);
+    assert('the cap still holds', creditGaugeIncome(def, 49, empty, [{ at: 0, element: 2, coordinated: true }]).level === 50);
+
+    const echoDef = { name: 'E', cap: 40, onEchoCast: { amount: 8 } };
+    const echoes = creditGaugeIncome(echoDef, 0, empty, [{ at: 0, echoName: 'A' }, { at: 1, echoName: 'B' }, { at: 2, echoName: 'A' }]);
+    assert('each distinct echo NAME pays once', echoes.level === 16);
+    assert('…and the record is carried', JSON.stringify(echoes.ledger.echoNames) === JSON.stringify(['A', 'B']));
 }
 
 // ── Jinhsi's Incandescence: a per-point multiplier on the damage ROW (#95) ───
@@ -881,14 +916,23 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const JINHSI = 1304;
     const STELLA = 'forte_heavy_illuminous_epiphany_stella_glamor';
     const incandescence = resourceDefsForResonator(JINHSI, dataset).find(def => def.name === 'Incandescence');
-    const spectroRow = JSON.parse(readFileSync(resolve(__dirname, '../data/gauge-income.json'), 'utf8'))
-        .resonators[String(JINHSI)].trigger.find(row => row.passiveId === '1304705001');
+    const triggerRows = JSON.parse(readFileSync(resolve(__dirname, '../data/gauge-income.json'), 'utf8'))
+        .resonators[String(JINHSI)].trigger;
     assert('Jinhsi has an Incandescence gauge on channel 1, cap 50 (the game\'s SpecialEnergy1Max)',
         incandescence?.channel === 1 && incandescence.cap === 50);
-    assert('it fills from her own Spectro damage at the trigger row\'s rate (+1 per 3s)',
-        incandescence?.onDamage?.amount === spectroRow.effect.amount
-        && incandescence.onDamage.cooldown === spectroRow.cooldownSeconds
-        && incandescence.onDamage.element === dataset.resonators.find(entry => entry.id === JINHSI).element);
+    // 24 DamageTrigger rows 13047{element}00{n}: n=1 +1/3s, n=2 +1/1s, n=3 +2/3s, n=4 +2/1s (n=3,4 gated
+    // on a damage sub-type, the kit's Coordinated Attack). The 1s rows are her Outro's 20s window.
+    const ruleOf = (suffix) => triggerRows.filter(row => row.passiveId.endsWith(suffix));
+    const agrees = (rows, amount, cooldown) => rows.length === 6
+        && rows.every(row => row.effect.amount === amount && row.cooldownSeconds === cooldown && row.channel === 1);
+    const [anyHit, coordinated] = incandescence?.onDamage ?? [];
+    assert('every element\'s damage pays +1 per 3s (rows 13047x001)',
+        agrees(ruleOf('001'), anyHit?.amount, anyHit?.cooldown) && !anyHit.coordinated && anyHit.element === undefined);
+    assert('every element\'s Coordinated Attack pays +2 per 3s (rows 13047x003)',
+        agrees(ruleOf('003'), coordinated?.amount, coordinated?.cooldown) && coordinated.coordinated === true);
+    assert('her Outro\'s window runs both at the 1s rows\' rate for 20s (Temporal Bender)',
+        agrees(ruleOf('002'), 1, incandescence.fastAfterOutro?.cooldown) && agrees(ruleOf('004'), 2, 1)
+        && incandescence.fastAfterOutro.duration === 20);
     assert('Stella Glamor consumes all of it', incandescence?.spendAll?.includes(STELLA));
 
     // The per-point value, against the kit's own table (an independent source).
@@ -924,6 +968,62 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const scaledRows = dataset.damageTable[String(JINHSI)].filter(row => row.perPointMults);
     assert(`Stella Glamor is her only row with a per-point multiplier (${scaledRows.length})`,
         scaledRows.length === 1 && scaledRows[0] === stellaRow);
+}
+
+// ── Sigrika's Soliskin Vitality: a gauge fed only by the team's echo casts ────
+// "When any nearby Resonators in the team cast Echo Skill, Sigrika gains 10 of
+// [Soliskin Vitality], up to 60. Echoes with the same name can only trigger this
+// effect once. Casting [Outro Skill] resets the record." Spent by each Schemata
+// of Runes cast: 30 if she holds 30, else all of it.
+{
+    const SIGRIKA = 1412;
+    const vitality = resourceDefsForResonator(SIGRIKA, dataset).find(def => def.name === 'Soliskin Vitality');
+    const caps = dataset.resonators.find(entry => entry.id === SIGRIKA).specialEnergyCaps;
+    const echoRow = JSON.parse(readFileSync(resolve(__dirname, '../data/gauge-income.json'), 'utf8'))
+        .resonators[String(SIGRIKA)].trigger.find(row => row.passiveId === '1412999995');
+    assert('Soliskin Vitality claims channel 3, the only one of hers that reads 60',
+        vitality?.channel === 3 && vitality.cap === 60 && Object.values(caps).filter(cap => cap === 60).length === 1);
+    assert('+10 per echo cast, the trigger row\'s amount on that channel',
+        vitality?.onEchoCast?.amount === 10 && echoRow?.effect.amount === 10 && echoRow.channel === 3);
+    assert('her Outro resets the record', vitality?.onEchoCast?.resetOn === 'outro');
+    const levels = computeResourceConsumption(['forte_heavy_runic_outburst', 'forte_heavy_runic_chain_whip'], [vitality],
+        new Map([['soliskin vitality', 50]])).get('soliskin vitality');
+    assert('a Runic cast takes 30 while she holds 30, then all that is left', JSON.stringify(levels) === '[30,20]');
+}
+
+// ── In a team, the gauges fill from teammates' casts and hits (#19) ──────────
+{
+    const buildOf = (id) => representativeMemberBuild(dataset.resonators.find(entry => entry.id === id), dataset);
+    const runTeam = (ids, passCount) => {
+        let team = createTeam();
+        ids.forEach((id, index) => { team = setTeamSlot(team, index, String(id)); });
+        const builds = new Map(ids.map(id => [String(id), buildOf(id)]));
+        return simulateTeamRotation({ team, resolveBuild: (id) => builds.get(id) ?? null, dataset, target: DEFAULT_TARGET, passCount });
+    };
+    const enteringLevel = (result, resonatorId, gauge, pass) => result.segments
+        .find(segment => segment.resonatorId === resonatorId && segment.pass === pass && segment.simResult
+            && (segment.kind === 'intro' || segment.kind === 'rotation'))
+        ?.simResult.resourceLevels.get(gauge)?.[0];
+    const teammateEchoNames = (result, resonatorId, pass) => new Set(result.segments
+        .filter(segment => segment.resonatorId !== resonatorId && segment.pass === pass && segment.kind === 'rotation')
+        .flatMap(segment => segment.steps.filter(step => step.skillKey === ECHO_STEP_KEY && step.resolved)
+            .map(step => step.resolved.echoName)));
+
+    const galbrenaTeam = runTeam([1410, 1411, 1208], 2);
+    const names = teammateEchoNames(galbrenaTeam, 1208, 0);
+    assert(`Galbrena enters her first turn holding 8 per distinct teammate echo (${names.size} names)`,
+        names.size > 0 && enteringLevel(galbrenaTeam, 1208, 'afterflame', 0) === 8 * names.size);
+    assert('her swap-out clears what she held, so her second turn opens on the teammates\' income again',
+        enteringLevel(galbrenaTeam, 1208, 'afterflame', 1) === 8 * teammateEchoNames(galbrenaTeam, 1208, 1).size);
+
+    const sigrikaTeam = runTeam([1410, 1411, 1412], 1);
+    assert('Sigrika enters holding 10 per distinct teammate echo',
+        enteringLevel(sigrikaTeam, 1412, 'soliskin vitality', 0) === 10 * teammateEchoNames(sigrikaTeam, 1412, 0).size);
+
+    const jinhsiTeam = runTeam([1204, 1206, 1304], 1);
+    const jinhsiEntering = enteringLevel(jinhsiTeam, 1304, 'incandescence', 0);
+    assert(`Jinhsi enters holding Incandescence from her teammates' damage (${jinhsiEntering})`,
+        jinhsiEntering > 0 && jinhsiEntering <= 50);
 }
 
 console.log(`rotation-resources: ${passed} passed, ${failed} failed`);
