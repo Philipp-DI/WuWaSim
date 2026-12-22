@@ -33,7 +33,9 @@ effect met on the walk fails the run: an unknown edge is never guessed past.
 
 WHAT IS EMITTED. Facts, not verdicts. A grant carries its raw scope
 (ElementTypes / DamageTypes / DamageSubTypes requirements), its gates (stack
-gates, target tags, receiver and source tags) and the path that reached it.
+gates, target tags, receiver and source tags), the holder tags that drop or end
+a copy (`ignoredOnHolders`, `keptOnlyWithTags`) and the path that reached it. A
+role's `ownTags` are those holder tags a buff in its own id range grants.
 `tools/preprocess/outro-buffs.mjs` decides what the sim credits.
 
     python tools/extract/extract_outro_buffs.py <export-root>
@@ -271,6 +273,15 @@ def grant_of(row, routes, buffs):
         grant['attribute'] = attribute
     if gates:
         grant['gates'] = gates
+    # Tags on the HOLDER that drop or end its copy: a holder carrying an
+    # `ignoredOnHolders` tag gets no effect (OngoingTagIgnores) or loses the buff
+    # (RemovalTagRequirements); one lacking a `keptOnlyWithTags` tag loses it
+    # (RemovalTagIgnores). They decide which copies of a shared grant pay.
+    ignored = (row.get('OngoingTagIgnores') or []) + (row.get('RemovalTagRequirements') or [])
+    if ignored:
+        grant['ignoredOnHolders'] = list(dict.fromkeys(ignored))
+    if row.get('RemovalTagIgnores'):
+        grant['keptOnlyWithTags'] = list(row['RemovalTagIgnores'])
     # Least-gated route first; the preprocess credits the first one it can honour.
     grant['routes'] = sorted((route_of(path, edges, buffs) for path, edges in routes),
                              key=lambda route: (len(route.get('receiverTags', [])) +
@@ -287,6 +298,7 @@ def extract(export_root):
     with open(os.path.join(ROOT, 'data', 'extra-effects.json'), encoding='utf-8') as handle:
         routing = {int(effect) for effect in json.load(handle)['routing']}
     walker = Walker(buffs, passives, routing)
+    granters = tag_granters(buffs)
 
     resonators = {}
     for role, rows in sorted(outro_rows(export_root).items()):
@@ -311,9 +323,29 @@ def extract(export_root):
         reached = walker.walk(seeds)
         grants = [grant for buff_id, routes in reached.items()
                   if (grant := grant_of(buffs[buff_id], routes, buffs))]
+        own = own_granted_tags(role, grants, granters)
         resonators[str(role)] = {'skillRows': skill_rows, 'seeds': seeds,
-                                 'reached': sorted(reached), 'grants': grants}
+                                 'reached': sorted(reached), 'grants': grants,
+                                 **({'ownTags': own} if own else {})}
     return resonators, unreached_family(buffs, resonators)
+
+
+def tag_granters(buffs):
+    """tag -> ids of the buffs whose GrantedTags carry it."""
+    out = {}
+    for buff_id, row in buffs.items():
+        for tag in row.get('GrantedTags') or []:
+            out.setdefault(tag, set()).add(buff_id)
+    return out
+
+
+def own_granted_tags(role, grants, granters):
+    """The holder tags this role's grants name that a buff in the role's OWN id
+    range grants (Aemeath's 1210011030 grants the tag her Outro amplify ignores).
+    Hypothesis, unverified beyond the roster: such a tag marks the giver herself."""
+    named = [tag for grant in grants for tag in grant.get('ignoredOnHolders', []) + grant.get('keptOnlyWithTags', [])]
+    return sorted({tag for tag in named
+                   if any(str(buff_id).startswith(str(role)) for buff_id in granters.get(tag, ()))})
 
 
 def unreached_family(buffs, resonators):

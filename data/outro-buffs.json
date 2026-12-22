@@ -47,6 +47,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -263,6 +266,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -296,6 +302,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -491,6 +500,9 @@
        "maxStack": 99
       }
      ],
+     "ignoredOnHolders": [
+      "角色.40663597.9108ea6e.e16d822a"
+     ],
      "routes": [
       {
        "path": [
@@ -534,6 +546,9 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.40663597.9108ea6e.e16d822a"
    ]
   },
   "1109": {
@@ -576,6 +591,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -836,6 +854,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -906,6 +927,9 @@
      "durationSeconds": 10.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -939,6 +963,9 @@
      "durationSeconds": 10.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1003,6 +1030,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1036,6 +1066,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1097,6 +1130,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1130,6 +1166,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1283,6 +1322,9 @@
        "maxStack": 0
       }
      ],
+     "ignoredOnHolders": [
+      "角色.2f8a917e.状态.13472ead"
+     ],
      "routes": [
       {
        "path": [
@@ -1321,6 +1363,9 @@
        "maxStack": 1
       }
      ],
+     "ignoredOnHolders": [
+      "角色.2f8a917e.状态.13472ead"
+     ],
      "routes": [
       {
        "path": [
@@ -1342,6 +1387,9 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.2f8a917e.状态.13472ead"
    ]
   },
   "1211": {
@@ -1394,6 +1442,9 @@
        "maxStack": 0
       }
      ],
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1437,6 +1488,9 @@
        "minStack": 1,
        "maxStack": 1
       }
+     ],
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
      ],
      "routes": [
       {
@@ -1606,6 +1660,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1639,6 +1696,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1804,6 +1864,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1948,6 +2011,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 1,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -1981,6 +2047,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 70,
      "formationPolicy": 1,
+     "keptOnlyWithTags": [
+      "角色.3130d70d.84f17612.c70d4b60"
+     ],
      "routes": [
       {
        "path": [
@@ -2076,6 +2145,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2164,6 +2236,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2258,6 +2333,9 @@
      "durationSeconds": 20.0,
      "stackLimit": 1,
      "formationPolicy": 1,
+     "ignoredOnHolders": [
+      "角色.cec104b0.0a1346cb.dcc925ef"
+     ],
      "routes": [
       {
        "path": [
@@ -2293,6 +2371,9 @@
      "durationSeconds": 30.0,
      "stackLimit": 1,
      "formationPolicy": 1,
+     "ignoredOnHolders": [
+      "角色.cec104b0.0a1346cb.dcc925ef"
+     ],
      "routes": [
       {
        "path": [
@@ -2320,6 +2401,9 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.cec104b0.0a1346cb.dcc925ef"
    ]
   },
   "1312": {
@@ -2405,6 +2489,9 @@
      "stackLimit": 1,
      "formationPolicy": 0,
      "attribute": 24,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2472,6 +2559,9 @@
      "durationSeconds": 8.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2505,6 +2595,9 @@
      "durationSeconds": 8.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2541,6 +2634,9 @@
      "stackLimit": 1,
      "formationPolicy": 0,
      "attribute": 9,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2683,6 +2779,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2789,6 +2888,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -2986,6 +3088,10 @@
        ]
       }
      ],
+     "ignoredOnHolders": [
+      "角色.f9591474.8befda05.状态.f22752f8",
+      "角色.f9591474.状态.a546b5c3"
+     ],
      "routes": [
       {
        "path": [
@@ -3013,6 +3119,10 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.f9591474.8befda05.状态.f22752f8",
+    "角色.f9591474.状态.a546b5c3"
    ]
   },
   "1410": {
@@ -3057,6 +3167,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -3117,6 +3230,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -3419,6 +3535,9 @@
      "durationSeconds": 10.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -3824,6 +3943,9 @@
        "maxStack": 99
       }
      ],
+     "ignoredOnHolders": [
+      "角色.53770a07.ede64f4f.b0baaf55"
+     ],
      "routes": [
       {
        "path": [
@@ -3867,6 +3989,9 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.53770a07.ede64f4f.b0baaf55"
    ]
   },
   "1508": {
@@ -3939,6 +4064,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -3972,6 +4100,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4001,6 +4132,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4120,6 +4254,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4149,6 +4286,13 @@
      "durationSeconds": 25.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "ignoredOnHolders": [
+      "功能.逻辑状态标识.409dc176.f6f404d7",
+      "角色.7d47aa54.0993f9a2.23242a49"
+     ],
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4208,6 +4352,9 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.7d47aa54.0993f9a2.23242a49"
    ]
   },
   "1512": {
@@ -4312,6 +4459,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4381,6 +4531,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4555,6 +4708,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4588,6 +4744,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4649,6 +4808,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4682,6 +4844,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4748,6 +4913,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4781,6 +4949,9 @@
      "durationSeconds": 14.0,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
      "routes": [
       {
        "path": [
@@ -4847,6 +5018,9 @@
      "durationSeconds": null,
      "stackLimit": 1,
      "formationPolicy": 0,
+     "ignoredOnHolders": [
+      "角色.dc4175dc.b88d8ca6.fe27da00"
+     ],
      "routes": [
       {
        "path": [
@@ -4872,6 +5046,9 @@
       }
      ]
     }
+   ],
+   "ownTags": [
+    "角色.dc4175dc.b88d8ca6.fe27da00"
    ]
   }
  },

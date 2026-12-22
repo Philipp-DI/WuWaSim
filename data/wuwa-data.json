@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-22T07:17:51.881Z",
+  "generatedAt": "2026-12-22T07:47:22.092Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -3019,7 +3019,9 @@
             "elementId": 1
           },
           "value": 0.2,
-          "duration": 20
+          "duration": 20,
+          "teamWide": true,
+          "excludesGiver": true
         }
       ],
       "statNodeBonuses": {
@@ -3950,7 +3952,8 @@
             "elementId": null
           },
           "value": 0.25,
-          "duration": 30
+          "duration": 30,
+          "teamWide": true
         }
       ],
       "outroBuffRefusals": [
@@ -7638,7 +7641,8 @@
             "elementId": null
           },
           "value": 0.25,
-          "duration": 30
+          "duration": 30,
+          "teamWide": true
         }
       ],
       "statNodeBonuses": {
@@ -8448,7 +8452,9 @@
             "elementId": null
           },
           "value": 0.1,
-          "duration": 20
+          "duration": 20,
+          "teamWide": true,
+          "excludesGiver": true
         }
       ],
       "outroBuffRefusals": [
@@ -12533,7 +12539,8 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 30
+          "duration": 30,
+          "teamWide": true
         }
       ],
       "statNodeBonuses": {
@@ -14149,7 +14156,9 @@
           },
           "value": 0.2,
           "duration": 20,
-          "mode": "electro_flare"
+          "mode": "electro_flare",
+          "teamWide": true,
+          "excludesGiver": true
         },
         {
           "scope": {
@@ -14158,7 +14167,9 @@
           },
           "value": 0.2,
           "duration": 30,
-          "mode": "unison"
+          "mode": "unison",
+          "teamWide": true,
+          "excludesGiver": true
         }
       ],
       "statNodeBonuses": {
@@ -17537,7 +17548,9 @@
             "elementId": 4
           },
           "value": 0.175,
-          "duration": 20
+          "duration": 20,
+          "teamWide": true,
+          "excludesGiver": true
         }
       ],
       "statNodeBonuses": {
@@ -20480,7 +20493,8 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 30
+          "duration": 30,
+          "teamWide": true
         }
       ],
       "offFieldActions": [
@@ -21291,7 +21305,8 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 30
+          "duration": 30,
+          "teamWide": true
         }
       ],
       "statNodeBonuses": {
@@ -22420,7 +22435,9 @@
             "elementId": 5
           },
           "value": 0.2,
-          "duration": 20
+          "duration": 20,
+          "teamWide": true,
+          "excludesGiver": true
         }
       ],
       "statNodeBonuses": {
@@ -25277,7 +25294,8 @@
             "elementId": null
           },
           "value": 0.25,
-          "duration": 30
+          "duration": 30,
+          "teamWide": true
         }
       ],
       "statNodeBonuses": {

@@ -258,6 +258,11 @@ export function simulateTeamRotation({
         memberCarry: occupied.map(() => emptyCarry()),
         segments: [],
         cursor: 0,
+        // The game clock (it pauses in a freeze), advanced by every on-field
+        // segment; team-wide Outro grants run out on it.
+        gameClock: 0,
+        // Per giver, the team-wide grants of their last Outro (#91).
+        teamOutroGrants: occupied.map(() => null),
         concertoGauge: occupied.map(() => initialConcerto),
         concertoSwaps: [],
         prevSwapReady: true,
@@ -728,21 +733,48 @@ function beginTurn(sim, pass, memberIndex) {
         ? sim.dataset.resonators.find(resonator => resonator.id === prevBuild.resonatorId)
         : null;
     const handoffFired = !isFirst && (!sim.enforceConcerto || sim.prevSwapReady);
+    const prevOutro = handoffFired ? (prevReso?.outroBuffs ?? []) : [];
+    if (prevOutro.some(isTeamGrant)) {
+        const giverIndex = (memberIndex - 1 + sim.occupied.length) % sim.occupied.length;
+        sim.teamOutroGrants[giverIndex] = { buffs: prevOutro.filter(isTeamGrant),
+            mode: prevBuild?.resonanceMode ?? null, swapGameTime: sim.gameClock };
+    }
     return {
         pass, memberIndex, slot, build, resonator,
         name: resonator?.name ?? `Resonator ${build.resonatorId}`,
         accum: sim.memberAcc[memberIndex],
         isFirst, prevBuild, prevReso, handoffFired,
-        // Outro buffs from the PREVIOUS member that are still active, filtered to
+        // The PREVIOUS member's Outro grants to the incoming member alone (team-wide
+        // ones are read through `amplifyFor`), filtered to
         // the Resonance Mode that member is actually in. Four outros are a MENU
         // keyed by mode (`outroBuffs[*].mode`), and only one branch of a menu can
         // be live — Denia's Tune Strain grant was reaching Fusion Burst teams.
         // Each grant's `activeUntil` is on the Intro's game clock; runIntroSegment
         // moves it onto the rotation's.
-        amplifyContext: (handoffFired && prevReso?.outroBuffs?.length)
-            ? outroBuffsInMode(prevReso.outroBuffs, prevBuild?.resonanceMode ?? null, resonator)
-            : null,
+        amplifyContext: outroBuffsInMode(prevOutro.filter(buff => !isTeamGrant(buff)),
+            prevBuild?.resonanceMode ?? null, resonator),
     };
+}
+
+/** A grant the game shares with the whole team for a set time (#91). */
+function isTeamGrant(buff) {
+    return buff.teamWide === true && buff.duration > 0;
+}
+
+/**
+ * The Outro amplify a member's next on-field segment reads: the grants handed
+ * to it as the incoming member, plus every teammate's team-wide grant still
+ * live on the game clock. A grant marked `excludesGiver` skips its giver.
+ */
+function amplifyFor(sim, turn) {
+    const team = sim.teamOutroGrants.flatMap((registered, giverIndex) => {
+        if (!registered) return [];
+        const buffs = registered.buffs.filter(buff => !(buff.excludesGiver && giverIndex === turn.memberIndex));
+        return outroBuffsAfter(outroBuffsInMode(buffs, registered.mode, turn.resonator),
+            sim.gameClock - registered.swapGameTime) ?? [];
+    });
+    const live = [...(turn.amplifyContext ?? []), ...team];
+    return live.length ? live : null;
 }
 
 /**
@@ -789,14 +821,16 @@ function runIntroSegment(sim, turn) {
     // cast that spends it. A refused intro returns the carry unchanged.
     const { result: introResult, carry, reason } = runSegment(SEGMENT_KIND.INTRO, { build }, {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
-        target: memberTargetAt(sim, memberIndex, sim.cursor), amplifyContext: turn.amplifyContext,
+        target: memberTargetAt(sim, memberIndex, sim.cursor), amplifyContext: amplifyFor(sim, turn),
         teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
     sim.memberCarry[memberIndex] = carry;
     const introTime = introResult?.totals.time ?? OUTRO_CAST_TIME;
-    turn.amplifyContext = outroBuffsAfter(turn.amplifyContext, introResult?.totals.gameTime ?? introTime);
+    const introGameTime = introResult?.totals.gameTime ?? introTime;
+    turn.amplifyContext = outroBuffsAfter(turn.amplifyContext, introGameTime);
+    sim.gameClock += introGameTime;
     // SKILL damage only — see the note on rotDmg below.
     const introDmg  = introResult?.totals.skillDamage ?? 0;
     sim.concertoGauge[memberIndex] = Math.min(CONCERTO_MAX, sim.concertoGauge[memberIndex] + concertoGainOf(introResult));
@@ -888,13 +922,14 @@ function runRotationSegment(sim, turn) {
     // local time — literal team-time overlap.
     const { result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild }, {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
-        target: memberTarget, amplifyContext: turn.amplifyContext, enemyStatuses, teamBuffs,
+        target: memberTarget, amplifyContext: amplifyFor(sim, turn), enemyStatuses, teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
     const rotTime = simResult.totals.time;
+    sim.gameClock += simResult.totals.gameTime;
     // A segment prices no status damage (`sharedEnemy`): the team's enemy
     // timeline does, once, when the run ends.
     const rotDmg  = simResult.totals.skillDamage;

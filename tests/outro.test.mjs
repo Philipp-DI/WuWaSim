@@ -79,7 +79,7 @@ const outroEntry = (id) => Object.entries(d.autoSkillMap[String(id)] ?? {})
 
 // ── The team sim casts them, credits the outgoing member, and refuses the
 //    double count ─────────────────────────────────────────────────────────────
-function runTeam(names, rotations = {}) {
+function runTeam(names, rotations = {}, passCount = 1) {
     let team = createTeam();
     const builds = new Map();
     names.forEach((name, index) => {
@@ -90,7 +90,7 @@ function runTeam(names, rotations = {}) {
         builds.set(build.id, build);
         team = setTeamSlot(team, index, build.id);
     });
-    return simulateTeamRotation({ team, resolveBuild: (id) => builds.get(id) ?? null, dataset: d, target, passCount: 1 });
+    return simulateTeamRotation({ team, resolveBuild: (id) => builds.get(id) ?? null, dataset: d, target, passCount });
 }
 
 {
@@ -344,6 +344,43 @@ function runTeam(names, rotations = {}) {
         expired.every(step => close(step.stepDamage, none[step.index].stepDamage)));
     assert('…while a permanent grant would still have paid it',
         expired.every(step => permanent[step.index].stepDamage > none[step.index].stepDamage));
+}
+
+// ── A team-wide Outro grant reaches every member inside its window (#91) ─────
+// Mornye: "Resonators in the team gain 25% All DMG Amplification for 30s".
+// Aemeath: "all Resonators in the team except Aemeath gain 10% … for 20s".
+// Each run is compared against the same team with the giver's grant removed.
+{
+    const withoutGrant = (name, run) => {
+        const resonator = byName(name);
+        const saved = resonator.outroBuffs;
+        resonator.outroBuffs = [];
+        try { return run(); } finally { resonator.outroBuffs = saved; }
+    };
+    const rotationOf = (result, id, pass) => result.segments
+        .find(segment => segment.kind === 'rotation' && segment.resonatorId === id && segment.pass === pass);
+    const ratio = (paid, unpaid) => paid.damage / unpaid.damage;
+
+    const short = { Mornye: ['basic_1'], Sanhua: ['basic_1'], Baizhi: ['basic_1', 'basic_2'] };
+    const trio = () => runTeam(['Mornye', 'Sanhua', 'Baizhi'], short);
+    const granted = trio();
+    const bare = withoutGrant('Mornye', trio);
+    const baizhi = rotationOf(granted, 1103, 0);
+    assert('the third member plays inside Mornye\'s 30s (so the check is not vacuous)',
+        baizhi.endTime - rotationOf(granted, 1209, 0).endTime < 30);
+    assert('Mornye\'s grant reaches the THIRD member, not just the incoming one',
+        ratio(baizhi, rotationOf(bare, 1103, 0)) > 1.01);
+    assert('…and still reaches the incoming member',
+        ratio(rotationOf(granted, 1102, 0), rotationOf(bare, 1102, 0)) > 1.01);
+
+    const duo = (name) => () => runTeam([name, 'Sanhua'],
+        { [name]: [Object.keys(d.autoSkillMap[String(byName(name).id)])[1]], Sanhua: ['basic_1'] }, 2);
+    const mornyeBack = rotationOf(duo('Mornye')(), 1209, 1);
+    assert('Mornye\'s own copy pays her next turn inside the 30s ("Resonators in the team")',
+        ratio(mornyeBack, rotationOf(withoutGrant('Mornye', duo('Mornye')), 1209, 1)) > 1.01);
+    const aemeathBack = rotationOf(duo('Aemeath')(), 1210, 1);
+    assert('Aemeath\'s grant skips Aemeath ("except Aemeath")',
+        Math.abs(ratio(aemeathBack, rotationOf(withoutGrant('Aemeath', duo('Aemeath')), 1210, 1)) - 1) < 1e-9);
 }
 
 console.log(`outro: ${passed} passed, ${failed} failed`);

@@ -89,6 +89,10 @@
  * Targeted (NOT team-wide): the Outro→Intro incoming-resonator transfer —
  *   buffs/conditional-buffs.js incomingResonatorContribution, applied flat to
  *   the receiving member's segment only.
+ *
+ * Outro amplify grants (`resonator.outroBuffs`) are their own lane, outside the
+ *   three: team-sim `amplifyFor` hands the incoming member its grants and every
+ *   member the `teamWide` ones still live (#91), as `amplifyContext`.
  */
 
 import { isActiveOnHit } from './hit-modifier.js';
