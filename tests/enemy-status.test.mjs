@@ -492,6 +492,38 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('every damaging status is modelled now — no gaps left',
         statusDamageGaps(burstTimeline, d).length === 0);
 
+    // Electro Flare (#36): the game's own tick handler (client
+    // `ExtraEffectAbnormal.js`, class AbnormalThunder, buff 10031000 params
+    // 5000/10000/10035000) deals the damage, THEN removes ceil(stacks × 0.5)
+    // Flare stacks and ceil(rage × 1.0) Electro Rage stacks; a stack landing
+    // past the Flare cap overflows into Electro Rage (buff 10035000, cap 10).
+    // Expected values worked by hand from those rules, on the existing 15s
+    // one-stack decay: 12 quick stacks → 10 Flare + 2 Rage.
+    const flareAt = (time) => ({ status: 'electro_flare', t: time, applicatorId: 1307, applicatorLevel: 90 });
+    const flare = [...Array.from({ length: 12 }, (_, i) => flareAt(i * 0.1)), flareAt(26)];
+    const flareTicks = resolveStatusOverTimeDamage(buildEnemyStatusTimeline(flare), 32, damageOf, d);
+    assert('Electro Flare loses half its stacks (rounded up) with each tick: 10 → 5 → 2 → 1 → gone',
+        JSON.stringify(flareTicks.map(tick => [tick.t, tick.stacks])) === JSON.stringify([[5, 10], [10, 5], [15, 2], [31, 1]]));
+    assert('the overflow past the cap is Electro Rage, consumed whole by the next tick',
+        JSON.stringify(flareTicks.map(tick => tick.overflow)) === JSON.stringify([2, 0, 0, 0]));
+    assert('the presence curve shows the loss too', buildEnemyStatusTimeline(flare).statusStacksAt('electro_flare', 11) === 2);
+    assert('a target emptied by the loss restarts its tick clock on the next application',
+        flareTicks[flareTicks.length - 1].t === 31);
+    const rageCapped = resolveStatusOverTimeDamage(buildEnemyStatusTimeline(
+        Array.from({ length: 25 }, (_, i) => flareAt(i * 0.1))), 6, damageOf, d);
+    assert('Electro Rage stacks to 10 by default', rageCapped[0].overflow === 10);
+    assert('a cap raise lifts Electro Rage with Electro Flare (Suisui, Chisa: "Electro Flare and Electro Rage")',
+        resolveStatusOverTimeDamage(buildEnemyStatusTimeline(Array.from({ length: 30 }, (_, i) => flareAt(i * 0.1)),
+            [{ status: 'electro_flare', amount: 3, start: 0, end: 15, source: 'suisui' }]), 6, damageOf, d)[0].overflow === 13);
+    // Hsin, Resonance Mode - Electro Flare: "targets within a certain range do
+    // not lose [Electro Flare] stacks when it's triggered" (the tag the handler
+    // checks before removing). Her Rage is still consumed by the tick.
+    const hsinTicks = resolveEnemyStatusDamage({ applications: flare.slice(0, 12), capRaises: [],
+        roster: [{ build: { resonatorId: 1311, resonanceMode: 'electro_flare' }, steps: [] }],
+        target, dataset: d, endTime: 11 }).instances.filter(instance => instance.kind === 'tick');
+    assert('with Hsin in Electro Flare mode on the team, a tick keeps its stacks',
+        JSON.stringify(hsinTicks.map(tick => [tick.stacks, tick.overflow])) === JSON.stringify([[10, 2], [10, 0]]));
+
     // The gap machinery still guards the next unmodelled status: without a
     // dataset only Glacio Chafe's calibrated fallback exists, so Fusion Burst
     // reports rather than silently contributing zero.
@@ -1001,6 +1033,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
             Math.abs(def.stackDecayS - info.stackSeconds) < 1e-6);
         assert(`${status}: tick interval matches the game`,
             (def.tickIntervalS ?? null) === (info.tickIntervalS ?? null));
+        assert(`${status}: stack loss per tick and its overflow match the game`,
+            (def.tickStackLoss ?? null) === (info.tickStackLoss ?? null)
+            && JSON.stringify(def.overflow ?? null) === JSON.stringify(info.overflow ?? null));
     }
 
     // Without a dataset only the calibrated fallback exists — never a guess.
