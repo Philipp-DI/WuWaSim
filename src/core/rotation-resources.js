@@ -294,7 +294,7 @@ function walkConverted(rotation, def, source, context) {
     const { every } = def.fromConsumed;
     let expiries = [];   // one entry per live stack: the gameTime it expires
     let remainder = 0;
-    const live = (at) => { if (at != null) expiries = expiries.filter(expiry => expiry > at); return expiries.length; };
+    const live = (time) => { if (time != null) expiries = expiries.filter(expiry => expiry > time); return expiries.length; };
     const levels = [];
     const consumed = [];
     for (let i = 0; i < steps.length; i++) {
