@@ -780,5 +780,21 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     assert('an untimed step carries noPerHitTime', perStep.hitTimingReason === 'noPerHitTime');
 }
 
+// A step's hit count is the game's hits, not its damage rows (#94). Sanhua's
+// basic 3 is one row whose kit parameter reads "10.85%*4"; her Detonate is one
+// untimed row of 2. Lingyang's Outro matched no game instance, so its count is
+// unknown (null), never the row count.
+{
+    const sanhua = createBuild(d.resonators.find(resonator => resonator.id === 1102));
+    sanhua.rotation = ['basic_3', 'forte_heavy_detonate_damage'];
+    const [basic3, detonate] = simulateRotation({ build: sanhua, dataset: d, target }).steps;
+    assert('Sanhua basic 3 counts 4 hits from 1 row', basic3.resolved.hits.length === 1 && basic3.hitCount === 4);
+    assert('an untimed row counts its game hits too (Detonate: 2)', detonate.hitCount === 2);
+    const lingyang = createBuild(d.resonators.find(resonator => resonator.id === 1104));
+    lingyang.rotation = ['outro_frosty_marks'];
+    const [outro] = simulateRotation({ build: lingyang, dataset: d, target }).steps;
+    assert('a row with no matched game hits has an unknown count', outro.stepDamage > 0 && outro.hitCount === null);
+}
+
 console.log(`timing-model: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

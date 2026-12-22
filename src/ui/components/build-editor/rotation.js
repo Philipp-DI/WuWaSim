@@ -8,7 +8,7 @@ import { checkRotation } from "../../../core/rotation-check.js";
 import { api } from "./state.js";
 import { appendRotationStep, moveRotationStep } from "../../../core/build.js";
 import { esc } from "../../dom.js";
-import { extractSkillSection, formatTimingFacts, formatHitTiming } from "../../tip-format.js";
+import { extractSkillSection, formatTimingFacts, formatHitTiming, formatHitCount, hitBreakdown } from "../../tip-format.js";
 import { fmtPctTrim, renderTrackBoard, stackBandsFromSamples } from "../buff-bar.js";
 import { listRotationPresets } from "../../../data/storage.js";
 import { proposeTriggeredInsert } from "../../../core/rotation-triggers.js";
@@ -273,16 +273,14 @@ export function renderRotationSequence(sim, grantChipByIndex = new Map()) {
           // rather than as the mechanic.
           step.skillType === "tuneBreak" ?
             "1 hit · cannot crit — no ATK scaling and no gear stat reaches it"
-          : step.hitCount ?
-            `${step.hitCount} hit${step.hitCount === 1 ? "" : "s"} · Crit ${formatNumber(step.stepCrit ?? 0)} / Non-crit ${formatNumber(step.stepNonCrit ?? 0)}`
           : "",
           // What this cast started: a Tune Break on a Tune Strain - Shifting
           // target makes it Interfered, and a responder's Tune Break Boost then
           // pays out per stack. Shown on the cast that CAUSED it, since the
           // damage itself lands on every later step.
           step.skillType === "tuneBreak" ? tuneStrainNote(sim) : "",
-          step.skillType !== "tuneBreak" && step.hitCount ?
-            `${step.hitCount} hit${step.hitCount === 1 ? "" : "s"} · Crit ${formatNumber(step.stepCrit ?? 0)} / Non-crit ${formatNumber(step.stepNonCrit ?? 0)}`
+          step.skillType !== "tuneBreak" && step.hitCount !== 0 ?
+            `${formatHitCount(step.hitCount)} · Crit ${formatNumber(step.stepCrit ?? 0)} / Non-crit ${formatNumber(step.stepNonCrit ?? 0)}`
           : "",
           `Step DMG ${formatNumber(step.stepDamage ?? 0)}${step.buffed ? " (buffed)" : ""} · Running total ${formatNumber(step.cumulativeDamage ?? 0)}`,
         ].filter(Boolean);
@@ -311,9 +309,9 @@ export function renderRotationSequence(sim, grantChipByIndex = new Map()) {
         `<span data-tip-title="Cooldown not ready" data-tip-desc="${esc(`Re-cast ${step.cd.deficit.toFixed(1)}s before the ${step.cd.cooldown}s cooldown is ready (blocked until ${fmtTime(step.cd.blockedUntil)}).`)}" style="font-size:10px;line-height:1;color:var(--warn);flex:none;cursor:default;">⏱</span>`
       : "";
     // §9b — collapsible hit breakdown toggle, only when there's more than
-    // one hit to break down (single-hit steps don't need expansion).
+    // one line to break down (single-hit steps don't need expansion).
     const expandBtn =
-      (step.hitCount ?? 0) > 1 ?
+      hitBreakdown(step.resolved?.hits ?? []).length > 1 ?
         `<button data-act="toggle-rot-hits" data-index="${step.index}" title="Show hit breakdown" aria-expanded="${api.rotStepExpanded === step.index}" style="width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:var(--faint);cursor:pointer;font-size:10px;padding:0;transform:rotate(${api.rotStepExpanded === step.index ? 180 : 0}deg);transition:transform .14s;">▾</button>`
       : "";
     return `<div class="rot2-chip" data-index="${step.index}" draggable="true" data-tip-title="${esc(step.label)}" data-tip-desc="${esc(descLines.join("\n\n"))}" style="display:flex;flex-direction:column;gap:6px;border-radius:10px;padding:9px 11px;border:1.5px solid ${autoInserted ? "color-mix(in srgb, var(--tip-gold) 50%, transparent)" : "var(--bd)"};background:var(--inp);min-width:76px;cursor:grab;">
@@ -347,17 +345,15 @@ export function renderRotationSequence(sim, grantChipByIndex = new Map()) {
 export function renderRotStepDetail(sim) {
   if (api.rotStepExpanded == null) return "";
   const step = sim.steps.find((candidate) => candidate.index === api.rotStepExpanded);
-  const hits = step?.resolved?.hits;
-  if (!hits?.length || hits.length <= 1) return "";
-  const hitsHtml = hits
-    .map((hit, i) => {
-      const result = hit.result,
-        breakdown = result.breakdown;
+  const lines = hitBreakdown(step?.resolved?.hits ?? []);
+  if (lines.length <= 1) return "";
+  const hitsHtml = lines
+    .map((line, i) => {
       return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-family:var(--font-body);font-size:10.5px;${i ? "border-top:1px solid var(--bd);" : ""}">
-          <span style="color:var(--faint);">Hit ${i + 1} · ${(breakdown.multiplier * 100).toFixed(1)}% ATK</span>
-          <span style="color:var(--dim);">non-crit ${esc(formatNumber(result.nonCrit))}</span>
-          <span style="color:var(--acc);">crit ${esc(formatNumber(result.crit))}</span>
-          <span style="color:var(--txt);font-weight:600;">avg ${esc(formatNumber(result.expected))}</span>
+          <span style="color:var(--faint);">${esc(line.label)} · ${(line.multiplier * 100).toFixed(1)}% ATK</span>
+          <span style="color:var(--dim);">non-crit ${esc(formatNumber(line.nonCrit))}</span>
+          <span style="color:var(--acc);">crit ${esc(formatNumber(line.crit))}</span>
+          <span style="color:var(--txt);font-weight:600;">avg ${esc(formatNumber(line.expected))}</span>
         </div>`;
     })
     .join("");

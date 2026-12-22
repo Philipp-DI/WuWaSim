@@ -2,8 +2,9 @@
 // Split from the monolithic build-editor-v2.js (Simplification Plan S4.2).
 import { api } from "./state.js";
 import { kitView } from "../../../core/kit-view.js";
+import { gameHitCount } from "../../../core/skill.js";
 import { esc } from "../../dom.js";
-import { extractSkillSection, formatTimingFacts } from "../../tip-format.js";
+import { extractSkillSection, formatTimingFacts, formatHitCount, hitBreakdown } from "../../tip-format.js";
 import { formatNumber, makeDmgTarget, resonatorOf, simBuild } from "./shared.js";
 
 // Hover-box body for one ability: the measured timing facts first, then the
@@ -35,15 +36,13 @@ export function renderAbilityDamageRow(key, def, computed) {
         .reduce((total, row) => total + row.value, 0)
     : 0;
 
-  const hitsHtml = computed.hits
-    .map((hit, i) => {
-      const result = hit.result,
-        breakdown = result.breakdown;
+  const hitsHtml = hitBreakdown(computed.hits)
+    .map((line) => {
       return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-family:var(--font-body);font-size:10.5px;">
-          <span style="color:var(--faint);">Hit ${i + 1} · ${(breakdown.multiplier * 100).toFixed(1)}% ATK</span>
-          <span style="color:var(--dim);">non-crit ${esc(formatNumber(result.nonCrit))}</span>
-          <span style="color:var(--acc);">crit ${esc(formatNumber(result.crit))}</span>
-          <span style="color:var(--txt);font-weight:600;">avg ${esc(formatNumber(result.expected))}</span>
+          <span style="color:var(--faint);">${esc(line.label)} · ${(line.multiplier * 100).toFixed(1)}% ATK</span>
+          <span style="color:var(--dim);">non-crit ${esc(formatNumber(line.nonCrit))}</span>
+          <span style="color:var(--acc);">crit ${esc(formatNumber(line.crit))}</span>
+          <span style="color:var(--txt);font-weight:600;">avg ${esc(formatNumber(line.expected))}</span>
         </div>`;
     })
     .join("");
@@ -66,7 +65,7 @@ export function renderAbilityDamageRow(key, def, computed) {
       <div data-act="toggle-dmg-row" data-key="${esc(key)}" data-tip-title="${esc(def.label)}" data-tip-desc="${esc(abilityTipDesc(key, def))}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;cursor:pointer;">
         <div>
           <div style="font-family:var(--font-body);font-weight:700;font-size:12.5px;color:var(--txt);">${esc(def.label)}</div>
-          <div style="font-family:var(--font-display);font-size:9px;letter-spacing:.6px;color:var(--faint);">LV ${computed.skillLv} · ${computed.hits.length} HIT${computed.hits.length === 1 ? "" : "S"}</div>
+          <div style="font-family:var(--font-display);font-size:9px;letter-spacing:.6px;color:var(--faint);">LV ${computed.skillLv} · ${esc(formatHitCount(gameHitCount(computed)).toUpperCase())}</div>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
           ${supportHtml}

@@ -19,7 +19,7 @@
 - Tests first: 4 of the 5 Rebecca asserts were red before the change; 109/109 pass after.
 - Advance statement (before LOCK B, from a solo probe of her rotation with and without the Intro): only Rebecca teams move, up. Her Guts steps gain the DEF ignore (+8.1%) and lose the Crit. DMG (about +7.6% at her meta crit), so her own damage rises by about +0.1% and the team by about +0.01% (ungeared upper bound +1% own).
 - LOCK A: only 1308's two Intro keys lose `timingProvisional: 'state'` and `variants`.
-- LOCK B (against the merged tip `6607516`): 11 of 351 teams move, all with Rebecca, all up, no reorder; `characters` identical. Rebecca's own damage rose +0.027–0.127 %. The 5 largest team moves: 1308/1209/1511 +0.0195 %, 1307/1308/1306 +0.0169 %, 1308/1209/1108 +0.0131 %, 1206/1308/1306 +0.0118 %, 1206/1308/1511 +0.0102 %. Top team 1308/1410/1306 +0.0075 %. `sequenceEval` moved only for anchors 1306/1308/1410/1511, whose teams include her. Three teams' relative `score` moved by 0.001.
+- LOCK B (against the merged tip `feed633`; identical against `6607516`): 11 of 351 teams move, all with Rebecca, all up, no reorder; `characters` identical. Rebecca's own damage rose +0.027–0.127 %. The 5 largest team moves: 1308/1209/1511 +0.0195 %, 1307/1308/1306 +0.0169 %, 1308/1209/1108 +0.0131 %, 1206/1308/1306 +0.0118 %, 1206/1308/1511 +0.0102 %. Top team 1308/1410/1306 +0.0075 %. `sequenceEval` moved only for anchors 1306/1308/1410/1511, whose teams include her. Three teams' relative `score` moved by 0.001.
 
 **[Residual Risks]**
 - As slot 0 in team cycle 1 she has no Intro, so she casts Guts basics in Huntress. That is mode-incoherent, unchanged, and a separate opener question.
