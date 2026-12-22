@@ -161,18 +161,20 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('null/undefined input is safe', formatTimingFacts(null) === '' && formatTimingFacts(undefined) === '');
 
     const full = formatTimingFacts(measured);
-    assert('reports first damage, full resolve with its hit count, and the queue point',
-        full.includes('First DMG at 0.24s') && full.includes('Fully resolves at 2.28s (20 hits)')
+    assert('reports first damage, full resolve with its volley count, and the queue point',
+        full.includes('First DMG at 0.24s') && full.includes('Fully resolves at 2.28s (20 bullet volleys)')
         && full.includes('Next action at 0.80s'));
     assert('states the cancel COST, not just the timestamp',
-        full.includes('lands only 5 of 20 hits'));
+        full.includes('lands only 5 of 20 bullet volleys'));
     assert('a zero stamina cost is not printed as a row', !full.includes('STA cost'));
-    assert('a single-hit ability does not print a hit count',
-        !formatTimingFacts({ ...measured, damageCount: 1, damageBeforeNextAtt: 1 }).includes('hits)'));
+    assert('a single-volley ability does not print a volley count',
+        !formatTimingFacts({ ...measured, damageCount: 1, damageBeforeNextAtt: 1 }).includes('volley'));
     assert('no warning when every hit lands before the queue point',
         !formatTimingFacts({ ...measured, damageBeforeNextAtt: 20 }).includes('⚠'));
     assert('total loss is worded as such, not as "0 of N"',
-        formatTimingFacts({ ...measured, damageBeforeNextAtt: 0 }).includes('loses all 20 hits'));
+        formatTimingFacts({ ...measured, damageBeforeNextAtt: 0 }).includes('loses all 20 bullet volleys'));
+    assert('one volley is singular', formatTimingFacts({ ...measured, damageCount: 1, damageBeforeNextAtt: 0 })
+        .includes('loses its 1 bullet volley'));
     assert('a real stamina cost is printed',
         formatTimingFacts({ ...measured, staminaCost: 25 }).includes('STA cost 25'));
 
@@ -251,6 +253,16 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 
     const unknown = hitBreakdown([{ hitCount: null, result: result(50, 0.5) }, { hitCount: 2, result: result(90, 0.9) }]);
     assert('with any count unknown, lines are rows, not hits', unknown.map(line => line.label).join() === 'Row 1,Row 2');
+}
+
+// The hover box's count is bullet volleys (distinct fire instants), not game
+// hits (#94): Sanhua's Heavy Attack lands 5 hits in 2 volleys.
+{
+    const dataset = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
+    const heavy = dataset.autoSkillMap['1102'].heavy;
+    const block = formatTimingFacts(heavy);
+    assert('Sanhua heavy: 2 volleys, named as volleys', heavy.damageCount === 2
+        && block.includes('(2 bullet volleys)') && !/\bhits?\b/.test(block));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
