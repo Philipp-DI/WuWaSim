@@ -1344,6 +1344,25 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const atS1 = hiyukiStatus(1), atS2 = hiyukiStatus(2);
     assert(`Hiyuki's Glacio Chafe is amplified by Lucilla S2 in a team (S1 ${atS1.toFixed(1)} → S2 ${atS2.toFixed(1)})`,
         atS1 > 0 && atS2 > atS1);
+
+    // Fine Snow (#121): alone she holds 1 Snow Rust, so her on-field Glacio
+    // Bite DMG is amplified by 30%. Her rotation lands 9 stacks, 1 to 9.
+    const teamOfOne = simulateTeamRotation({ team: { slots: [1108] }, resolveBuild: () => hiyuki, dataset: d, target: DEFAULT_TARGET });
+    const unamplified = [1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((sum, stacks) => sum
+        + computeNegativeStatusDamage({ status: 'glacio_chafe', stacks, target: DEFAULT_TARGET, dataset: d }), 0);
+    assert('Fine Snow amplifies the status damage on the shared enemy (x1.3 at 1 Snow Rust)',
+        unamplified > 0 && Math.abs(teamOfOne.memberTotals[0].statusDmg / unamplified - 1.3) < 1e-9);
+
+    // "When Hiyuki is the active Resonator": the window closes at her swap-out,
+    // so Lucilla's first cast after her, at that same instant (no Intro between:
+    // the swap has no Concerto), is not amplified.
+    const chafeFirst = { ...lucillaAt(0, 'glacio_chafe'), id: 1109, rotation: ['skill_spotlight'] };
+    const silentHiyuki = { ...hiyuki, rotation: ['basic_present_1'] };
+    const afterHer = simulateTeamRotation({ team: { slots: [1108, 1109] },
+        resolveBuild: (id) => ({ 1108: silentHiyuki, 1109: chafeFirst })[id], dataset: d, target: DEFAULT_TARGET, enforceConcerto: true });
+    const lucillaSolo = simulateRotation({ build: chafeFirst, dataset: d, target: DEFAULT_TARGET }).totals.statusDamage;
+    assert("a teammate's Glacio Chafe after her swap-out is not amplified", lucillaSolo > 0
+        && Math.abs(afterHer.memberTotals.find(member => member.resonatorId === 1109).statusDmg / lucillaSolo - 1) < 1e-9);
 }
 
 // ── #71: every status instance reads the enemy and its owner AS IT LANDS ────

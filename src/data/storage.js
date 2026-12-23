@@ -18,6 +18,7 @@
 
 import { normalizeBuild } from '../core/build.js';
 import { normalizeTeam } from '../core/team.js';
+import { DEFAULT_ENEMY_LEVEL } from '../core/target.js';
 
 const STORAGE_NAMESPACE = 'wuwa-sim:';
 const META_KEY = STORAGE_NAMESPACE + 'meta';
@@ -257,6 +258,30 @@ export function writeCompareSlots(state) {
         buildSlots: state.buildSlots ?? Array(6).fill(null),
         teamSlots: state.teamSlots ?? Array(3).fill(null),
     });
+}
+
+// =============================================================================
+// Enemy level preference — the level last entered in the build page's enemy
+// panel. It only seeds that panel; sims take their level from the target.
+//   wuwa-sim:enemyLevel -> number
+// =============================================================================
+
+const ENEMY_LEVEL_KEY = STORAGE_NAMESPACE + 'enemyLevel';
+
+/** Whether `level` is one the enemy panel accepts. */
+export function isValidEnemyLevel(level) {
+    return typeof level === 'number' && level >= 1 && level <= 120;
+}
+
+/** The last-used enemy level, or the default when none (or a corrupt one) is stored. */
+export function readEnemyLevel() {
+    const level = readJson(ENEMY_LEVEL_KEY);
+    return isValidEnemyLevel(level) ? level : DEFAULT_ENEMY_LEVEL;
+}
+
+/** Remember the last-used enemy level. */
+export function writeEnemyLevel(level) {
+    return writeJson(ENEMY_LEVEL_KEY, level);
 }
 
 /** Remove orphan `build:*` rows not referenced by the index. */

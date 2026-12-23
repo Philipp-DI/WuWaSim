@@ -25,7 +25,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { splitClauses } from '../tools/preprocess/effects.mjs';
-import { targetNamesInClause, subjectNamesInClause, bulletNamesInClause, resolveNameToKeys }
+import { bindSkillScopes, targetNamesInClause, subjectNamesInClause, bulletNamesInClause, resolveNameToKeys }
     from '../tools/preprocess/skill-scope.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -178,6 +178,27 @@ function effectsOf(resonator) {
     assert('"Mid-Attack" is read as the category Mid-air Attack',
         resolveNameToKeys('the next Mid-Attack - Gavel of Earthshaker', luuk).join('|')
             === 'forte_heavy_gavel_of_earthshaker');
+}
+
+// ── "this attack's" is the attack its section describes (#123) ───────────────
+{
+    const lucy = dataset.resonators.find(entry => entry.name === 'Lucy');
+    const skillMap = dataset.autoSkillMap[String(lucy.id)];
+    assert('a name of only noise words is refused, not matched on its possessive "s"',
+        resolveNameToKeys("in   attack's", Object.keys(skillMap)).length === 0);
+
+    const unbound = structuredClone(lucy);
+    const multipliers = unbound.skillNodeEffects.flatMap(node => node.effects)
+        .filter(effect => effect.stat === 'multiplierUp');
+    for (const effect of multipliers) delete effect.skillKeys;
+    bindSkillScopes(unbound, skillMap);
+    const [consumesSql, restatement] = multipliers;
+    assert('Lucy’s "270% increase in this attack\'s DMG Multiplier" binds to Multi-threading alone',
+        consumesSql.skillKeys?.join('|') === 'heavy_multithreading');
+    // Her Forte repeats the grant under "## Algorithm Compaction", where "this
+    // attack" is the cast the clause names, not the section.
+    assert('…and the Forte restatement is not bound to its section’s keys',
+        multipliers.length === 2 && restatement.skillKeys === undefined);
 }
 
 // ── Guard 1: no always-on multiplierUp may be scoped to nothing ──────────────

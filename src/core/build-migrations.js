@@ -13,7 +13,6 @@
  * node, and now keeps its slot. The "from" keys are those tombstones.
  */
 export const EFFECT_SLOT_MOVES = Object.freeze({
-    1108: Object.freeze({ 'IH0.0': 'IH0.3' }),   // Hiyuki: IH0.0–0.2 suppressed
     1210: Object.freeze({ 'IH1.1': 'IH1.2' }),   // Aemeath: IH1.1 and IH1.3 suppressed
 });
 

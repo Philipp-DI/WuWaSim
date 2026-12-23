@@ -81,10 +81,10 @@ import { computeDamage } from './formula.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
 import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnemyStatusTimeline, distinctApplicators, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
-    statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, NEGATIVE_STATUS_DEFS, tickStackKeepers,
+    statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, JUST_BEFORE_SECONDS, NEGATIVE_STATUS_DEFS, tickStackKeepers,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
-import { incomingResonatorContribution, distinctApplicatorTierContribution, inflicterGrantBundle, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
+import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, teammateInflicterGrantBundle, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
 import { deriveEnergyShortfalls } from './opener.js';
@@ -181,13 +181,17 @@ export function simulateTeamRotation({
     // is resolved from the gate rather than from realised applications.
     const defIgnoreGates = [];
     // A teammate's inflicter-gated grants (Kumokiri, Forged Dwarf Star) reach
-    // this member only if this member inflicts one of their statuses (#93).
+    // this member only if this member inflicts one of their statuses (#93),
+    // and each such buff only once, from whoever was on field last (#127).
     const externalTeamBuffs = (memberIndex) => {
         const others = memberStats.map((_, j) => j).filter(j => j !== memberIndex);
+        const latestFirst = [...others.filter(j => j < memberIndex).reverse(), ...others.filter(j => j > memberIndex).reverse()];
         return mergeTeamBundles([
             ...others.map(j => memberTeamWide[j]),
-            ...others.map(j => inflicterGrantBundle(
-                memberStats[j]?.stats?.inflicterGatedTeamWide, memberInflicts[memberIndex])),
+            teammateInflicterGrantBundle(
+                latestFirst.map(j => memberStats[j]?.stats?.inflicterGatedTeamWide),
+                memberStats[memberIndex]?.stats?.inflicterGatedTeamWide,
+                memberInflicts[memberIndex]),
         ]);
     };
 
@@ -1011,6 +1015,7 @@ function runRotationSegment(sim, turn) {
     sim.statusCapRaises.push(...capRaiseWindowsFromSteps(
         offsetSteps, build.resonatorId, build.chain ?? 0));
 
+    sim.statusAmplifies.push(...applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration));
     appendToEnemyTimeline(sim, offsetSteps, memberIndex, simResult.stateWindows);
 
     const segment = {
@@ -1074,21 +1079,26 @@ function memberTeamBuffsAt(sim, turn, time) {
     };
     const prevIncoming = (turn.handoffFired && turn.prevReso)
         ? incomingResonatorContribution(turn.prevBuild, sim.dataset, turn.prevReso, incomingSources) : null;
-    // Distinct-applicator tier (Snow Rust-style): how many distinct teammates
-    // have, by this point, inflicted a qualifying status — counting earlier
-    // members from the shared timeline PLUS this member itself if its own kit
-    // inflicts one (same "assume this member's own inflicts apply for its
-    // whole window" approximation as runRotationSegment's enemyStatuses).
-    const countDistinct = (statuses) => {
-        const set = distinctApplicators(sim.statusApplications, statuses, time);
-        if (statuses.some(status => sim.memberInflicts[memberIndex].has(status))) set.add(build.resonatorId);
-        return set;
-    };
     const ownTier = distinctApplicatorTierContribution(
-        build.resonatorId, build.resonanceMode ?? null, countDistinct, build.chain ?? 0);
+        build.resonatorId, build.resonanceMode ?? null, distinctApplicatorCounter(sim, memberIndex, time), build.chain ?? 0);
     const teamBuffs = mergeTeamBundles([sim.externalTeamBuffs(memberIndex), prevIncoming, ownTier]);
 
     return { teamBuffs, prevIncoming };
+}
+
+// Distinct-applicator tier (Snow Rust-style): how many distinct teammates
+// have, by this point, inflicted a qualifying status — counting earlier
+// members from the shared timeline PLUS this member itself if its own kit
+// inflicts one (same "assume this member's own inflicts apply for its
+// whole window" approximation as runRotationSegment's enemyStatuses).
+function distinctApplicatorCounter(sim, memberIndex, time) {
+    return (statuses) => {
+        const applicatorIds = distinctApplicators(sim.statusApplications, statuses, time);
+        if (statuses.some(status => sim.memberInflicts[memberIndex].has(status))) {
+            applicatorIds.add(sim.occupied[memberIndex].build.resonatorId);
+        }
+        return applicatorIds;
+    };
 }
 
 /**
@@ -1122,6 +1132,19 @@ function memberTargetAt(sim, memberIndex, time,
     return { ...sim.target,
         ...(havocStacks > 0 ? { defShred: havocStacks * HAVOC_BANE_PER_STACK } : {}),
         ...(memberDefIgnore > 0 ? { defIgnore: (sim.target.defIgnore ?? 0) + memberDefIgnore } : {}) };
+}
+
+/**
+ * The status amplifies this member's applicator tiers hold while it is the
+ * active Resonator: this rotation segment, up to but not including its
+ * swap-out instant, which belongs to the next member. Intro casts put no status on the timeline.
+ */
+function applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration) {
+    const { build } = sim.occupied[memberIndex];
+    const beforeSwapOut = sim.cursor + segmentDuration - JUST_BEFORE_SECONDS;
+    return distinctApplicatorStatusAmplifies(build.resonatorId, build.resonanceMode ?? null,
+        distinctApplicatorCounter(sim, memberIndex, sim.cursor), build.chain ?? 0)
+        .map(amplify => ({ ...amplify, start: sim.cursor, end: beforeSwapOut }));
 }
 
 /**

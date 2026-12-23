@@ -23,7 +23,7 @@
 
 import { api, setApi } from "./state.js";
 import { createHistory } from "../../history.js";
-import { DEFAULT_ENEMY_LEVEL, DEFAULT_ENEMY_RES } from "../../../core/target.js";
+import { DEFAULT_ENEMY_RES } from "../../../core/target.js";
 import { applyFix, computeFixTarget, groupPaletteEntries, renderRotation } from "./rotation.js";
 import { applySuggestion, defaultFreshBuild, isEmptyBuild, renderSuggestedTeamsPanel } from "./suggested-teams-panel.js";
 import { bind } from "./bind.js";
@@ -32,6 +32,7 @@ import { dominantSonataId, renderEchoes } from "./echoes.js";
 import { esc, html, raw, render } from "../../dom.js";
 import { formatTipDesc } from "../../tip-format.js";
 import { getV2Theme, renderV2Header } from "../v2-header.js";
+import { readEnemyLevel } from "../../../data/storage.js";
 import { renderAbilityDamageOverview } from "./ability-overview.js";
 import { renderResonatorCard, renderSkillLevels } from "./resonator-card.js";
 import { renderBottomStrip, renderTopStrip } from "./strips.js";
@@ -80,7 +81,7 @@ export function mount(
     sonataOverride: null,
     statMode: "balanced", // P12 Stat Priority panel: solo mode toggle
     dmgExpanded: new Set(),
-    dmgTarget: { level: DEFAULT_ENEMY_LEVEL, res: DEFAULT_ENEMY_RES },
+    dmgTarget: { level: readEnemyLevel(), res: DEFAULT_ENEMY_RES },
     autoInsertNotice: null,
     rotStepExpanded: null,
     toast: null,
@@ -89,17 +90,17 @@ export function mount(
     rotLoadMenuAnchor: null,
     rotLoadMenuClickHandler: null,
     rotLoadMenuOutsideHandler: null,
-    rotLoadMenuKeyHandler: null,
+    rotLoadMenuNavigation: null,
     echoLoadMenuEl: null,
     echoLoadMenuAnchor: null,
     echoLoadMenuClickHandler: null,
     echoLoadMenuOutsideHandler: null,
-    echoLoadMenuKeyHandler: null,
+    echoLoadMenuNavigation: null,
     resetMenuEl: null,
     resetMenuAnchor: null,
     resetMenuClickHandler: null,
     resetMenuOutsideHandler: null,
-    resetMenuKeyHandler: null,
+    resetMenuNavigation: null,
     saveDialogEl: null,
     saveDialogKeyHandler: null,
   });

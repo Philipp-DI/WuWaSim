@@ -24,6 +24,7 @@
 import { esc } from '../dom.js';
 import { iconHtml, dynamicIconHtml } from '../icons.js';
 import { formatTipDesc } from '../tip-format.js';
+import { startListNavigation } from '../list-navigation.js';
 
 // Fixed game enum (id → label + final handoff colour). Element ids 1–6.
 const ELEMENTS = {
@@ -38,6 +39,7 @@ const ELEMENTS = {
 const ELEMENT_ORDER = [4, 3, 2, 1, 5, 6];
 
 let host = null;     // body-appended overlay root
+let navigation = null; // keyboard navigation of the card grid, while open
 let state = null;    // { slotIndex, items, sonatas, sonataById, onPick, search, costF, elemF, sonataF, theme }
 
 function ensureHost() {
@@ -183,7 +185,7 @@ function renderCard(it) {
     // Hover-box = the echo's active skill only (handoff fix). Generic
     // data-tip-* so it shares the picker's single tooltip + §I highlighting.
     return `
-      <button class="bv2-ep-card" data-ep="pick" data-id="${esc(String(it.id))}"
+      <button class="bv2-ep-card" role="option" data-ep="pick" data-id="${esc(String(it.id))}"
               data-tip-title="${esc(it.skill || it.name)}" data-tip-desc="${esc(it.desc || '')}"
               style="display:flex;flex-direction:row;align-items:stretch;min-height:62px;background:var(--inp);border:1px solid var(--bd);border-radius:10px;cursor:pointer;overflow:hidden;padding:0;text-align:left;font:inherit;">
         <div style="width:62px;height:62px;flex:none;border-right:1px solid var(--bd);overflow:hidden;${art}display:flex;align-items:center;justify-content:center;position:relative;">
@@ -219,6 +221,7 @@ function refreshResults() {
     const count = host.querySelector('[data-region="ep-count"]');
     if (grid) grid.innerHTML = renderGridInner(filtered);
     if (count) count.innerHTML = countHtml(filtered.length);
+    navigation?.clearHighlight();
 }
 
 function renderPanel() {
@@ -231,13 +234,13 @@ function renderPanel() {
             <span style="font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1.5px;color:var(--txt);">SELECT ECHO</span>
             <span style="font-family:var(--font-display);font-size:10px;letter-spacing:.5px;color:var(--faint);">· Slot ${state.slotIndex + 1}</span>
             <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
-              <input data-ep="search" type="text" value="${esc(state.search)}" placeholder="Search…" autocomplete="off" spellcheck="false"
+              <input data-ep="search" type="text" role="combobox" aria-label="Search echoes" aria-expanded="true" aria-autocomplete="list" aria-controls="echo-picker-options" value="${esc(state.search)}" placeholder="Search…" autocomplete="off" spellcheck="false"
                      style="height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--bd);background:var(--inp);font-family:var(--font-body);font-size:12px;color:var(--txt);width:150px;outline:none;">
               <button data-ep="close" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;background:var(--inp);border:1px solid var(--bd);border-radius:8px;color:var(--dim);cursor:pointer;font-size:15px;">✕</button>
             </div>
           </div>
           ${renderFilterBar()}
-          <div class="bv2-ep-grid" data-region="ep-grid" style="flex:1;overflow-y:auto;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:5px;align-content:start;">
+          <div class="bv2-ep-grid" id="echo-picker-options" role="listbox" aria-label="Echoes" data-region="ep-grid" style="flex:1;overflow-y:auto;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:5px;align-content:start;">
             ${renderGridInner(filtered)}
           </div>
         </div>
@@ -324,16 +327,11 @@ function bindOnce() {
         const el = e.target.closest('[data-tip-title]');
         if (el && !el.contains(e.relatedTarget)) hideTip();
     });
-
-    host.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    // Escape works even when focus is outside the input (host isn't focusable
-    // by default, so also listen at document level while open).
-    host.__keyHandler = (e) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('keydown', host.__keyHandler, true);
 }
 
 export function open({ slotIndex, theme = 'dark', items, sonatas, onPick }) {
     ensureHost();
+    navigation?.stop();
     host.className = 'bv2 bv2-echo-picker';
     host.dataset.theme = theme;
     const sonataById = new Map((sonatas ?? []).map(s => [s.id, s]));
@@ -343,11 +341,18 @@ export function open({ slotIndex, theme = 'dark', items, sonatas, onPick }) {
     };
     paint();
     bindOnce();
-    requestAnimationFrame(() => host.querySelector('[data-ep="search"]')?.focus());
+    navigation = startListNavigation({
+        container: host,
+        optionSelector: '[data-ep="pick"]',
+        getFocusOwner: () => host.querySelector('[data-ep="search"]'),
+        onEscape: close,
+    });
 }
 
 export function close() {
     if (!host) return;
+    navigation?.stop();
+    navigation = null;
     hideTip();
     host.innerHTML = '';
     host.__tip = null;

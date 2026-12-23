@@ -14,7 +14,7 @@ import { commit, paint, redo, setSonataOverride, showToast, undo } from "./index
 import { normalizeSonataOverride } from "../../../core/sonata-override.js";
 import { echoActiveSkillDesc, pct1to10, pct1to90, referenceRotationFor, resonatorOf, setAllSkillNodes, sonataElementId, sonataTooltipDesc, tier } from "./shared.js";
 import { esc, on } from "../../dom.js";
-import { listBuilds, listEchoPresets, listRotationPresets, saveEchoPreset, saveRotationPreset } from "../../../data/storage.js";
+import { isValidEnemyLevel, listBuilds, listEchoPresets, listRotationPresets, saveEchoPreset, saveRotationPreset, writeEnemyLevel } from "../../../data/storage.js";
 import { mainStatValueFor, mainStatsForCost, possibleRollsFor, snapLevel, unlockedSubStatCount } from "../../../core/echo-rules.js";
 import { openWeaponPicker as openWeaponPickerModal } from "../weapon-picker.js";
 import { suggestedBuildFor } from "../../../data/meta-loader.js";
@@ -487,8 +487,9 @@ export function bind() {
   // build-name field above.
   on(root, "change", '[data-act="dmg-enemy-level"]', (event, el) => {
     const value = Number(el.value);
-    if (Number.isFinite(value) && value >= 1 && value <= 120) {
+    if (isValidEnemyLevel(value)) {
       api.dmgTarget.level = value;
+      writeEnemyLevel(value);
       paint();
     }
   });

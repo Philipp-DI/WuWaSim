@@ -36,7 +36,7 @@ import { DEFAULT_ENEMY_LEVEL, DEFAULT_RESONATOR_LEVEL } from './target.js';
 // Two event times within this tolerance are the same instant.
 const SAME_TIME_TOLERANCE = 1e-9;
 // How far before an instant "just before it" is read.
-const JUST_BEFORE_SECONDS = 1e-6;
+export const JUST_BEFORE_SECONDS = 1e-6;
 
 const ELEMENT_ID_BY_NAME = Object.freeze({ glacio: 1, fusion: 2, electro: 3, aero: 4, spectro: 5, havoc: 6 });
 

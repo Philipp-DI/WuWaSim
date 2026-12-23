@@ -208,14 +208,16 @@ body.v2-mode main {
    it down mid-click. Interactive, unlike the tooltip, so pointer-events
    stay enabled. */
 .bv2-sonata-menu {
-    position:fixed; z-index:9999; min-width:180px;
+    outline:none; position:fixed; z-index:9999; min-width:180px;
     background:var(--popover-bg); border:1px solid var(--popover-border);
     border-radius:10px; padding:6px;
     box-shadow:var(--shadow-pop);
     display:none;
 }
 .bv2-sonata-menu.is-open { display:block; }
-.bv2-sonata-menu__opt:hover { background:color-mix(in srgb, var(--accent) 10%, transparent) !important; }
+.bv2-sonata-menu__opt:hover,
+.bv2-sonata-menu__opt.is-highlighted,
+[data-preset-row]:has(> .is-highlighted) { background:color-mix(in srgb, var(--accent) 10%, transparent) !important; }
 
 /* ── Echo picker (v2) ───────────────────────────────────────────────────
    docs/design_handoff_wuwa_sim/echo picker. Body-appended overlay carrying
@@ -227,7 +229,8 @@ body.v2-mode main {
 .bv2-ep-grid::-webkit-scrollbar-track { background:transparent; }
 .bv2-ep-grid::-webkit-scrollbar-thumb { background:var(--bd2); border-radius:99px; }
 .bv2-ep-grid::-webkit-scrollbar-thumb:hover { background:var(--acc); }
-.bv2-ep-card:hover { border-color:var(--acc) !important; background:var(--hov) !important; }
+.bv2-ep-card:hover,
+.bv2-ep-card.is-highlighted { border-color:var(--acc) !important; background:var(--hov) !important; }
 .bv2-ep-art { width:100%; height:100%; object-fit:cover; }
 img.bv2-ep-art { display:block; }
 /* Cost badge. Flex-centred, but Chakra Petch's numerals sit high in the line

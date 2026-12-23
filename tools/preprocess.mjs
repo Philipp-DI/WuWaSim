@@ -54,6 +54,7 @@ import {
 import { projectSonata, projectNanokaSonatas } from './preprocess/sonatas.mjs';
 import { stampHitTimes } from './preprocess/hit-times.mjs';
 import { addOutroSummonRows } from './preprocess/outro-summon-rows.mjs';
+import { keepOneRoverPerElement } from './rover-ids.mjs';
 
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -335,35 +336,27 @@ async function main() {
     const propDict = buildPropertyDict(raw.propertyIndex, resolveText);
 
     // ── Resonators: Dimbreath (primary, full stats) + nanoka (new chars only) ──
-    // Deduplicate: Rover exists as male and female variants with different ids
-    // but identical names and stats. Keep the first (lower id) per name.
-    const seen = new Set();
-    const dimbreathResonators = raw.roleInfo
+    const playableResonators = raw.roleInfo
         .filter(isPlayable)
         .map(role => projectResonator(role, resolveText))
-        .sort((resonatorA, resonatorB) => resonatorA.id - resonatorB.id)
-        .filter(resonator => {
-            if (seen.has(resonator.name)) return false;
-            seen.add(resonator.name);
-            return true;
-        });
+        .sort((resonatorA, resonatorB) => resonatorA.id - resonatorB.id);
 
     // Merge new characters from nanoka that aren't in Dimbreath yet.
     // Dimbreath IDs always win — we only add IDs not already covered.
     const nanoka = loadNanokaData();
     const CHAR_DIR = resolve(__dirname, '../data/extracted-nanoka/characters');
-    const dimbreathIds = new Set(dimbreathResonators.map(resonator => resonator.id));
+    const playableIds = new Set(playableResonators.map(resonator => resonator.id));
+    const nanokaOnly = Object.entries(nanoka.characters)
+        .map(([key, entry]) => ({ id: Number(key), name: entry.en, entry }))
+        .filter(({ id, name }) => name && !playableIds.has(id));
 
-    const nanokaChars = Object.entries(nanoka.characters)
-        .map(([k, entry]) => [Number(k), entry])
-        .filter(([id, entry]) => {
-            if (dimbreathIds.has(id)) return false;
-            if (!entry.en) return false;
-            if (seen.has(entry.en)) return false;
-            return true;
-        })
-        .map(([id, entry]) => {
-            seen.add(entry.en);
+    const rosterIds = new Set(keepOneRoverPerElement([...playableResonators, ...nanokaOnly])
+        .map(resonator => resonator.id));
+    const dimbreathResonators = playableResonators.filter(resonator => rosterIds.has(resonator.id));
+
+    const nanokaChars = nanokaOnly
+        .filter(({ id }) => rosterIds.has(id))
+        .map(({ id, entry }) => {
             // If a full character JSON was staged and installed (update-game-version/), use it.
             const fullPath = resolve(CHAR_DIR, `${id}.json`);
             if (existsSync(fullPath)) {

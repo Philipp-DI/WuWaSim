@@ -134,6 +134,11 @@ const BULLET_LIST_STAT = new RegExp(TARGET_STAT, 'i');
 // four forms above already read every sentence that states one properly.
 const STAT_PREFIX_FORM = /([A-Za-z][\w'’:!-]*(?:\s+[A-Za-z][\w'’:!-]*){0,2})\s+DMG\s*Multipliers?/i;
 
+// "…a 270% increase in this attack's DMG Multiplier" (Lucy): the clause names no
+// skill, its own section does.
+const THIS_ATTACK_FORM = new RegExp(String.raw`\bthis\s+attack['’]s\s+${TARGET_STAT}`, 'i');
+const SECTION_HEADING = /^##\s+(.+)$/;
+
 // A leading owner ("Rover's Basic Attack Resonating Echoes") — the possessive is
 // noise the skill KEY never carries, and `keyMatchesName` needs every
 // distinctive token to match, so leaving it in fails every such name.
@@ -222,6 +227,11 @@ const isBareCategory = (name) => {
     return tokens.length > 0 && tokens.every(token => CATEGORY_TOKENS.has(token));
 };
 
+// "in this attack's" leaves only the possessive "s" as a token, which nearly
+// every key contains.
+const isOnlyNoise = (name) =>
+    nameTokens(name.replace(NAME_NOISE, ' ').replace(/['’]s\b/g, ''), { stripCategory: false }).length === 0;
+
 // Where the name ends and the sentence resumes. The game continues talking
 // straight past the skill it named — "of Jolt triggered by Cantarella", "of
 // Scarlet Coda by 75%", "of Forte Circuit's Sweet Dream is additionally",
@@ -250,6 +260,7 @@ const trimNameTail = (name) => String(name ?? '').replace(NAME_TAIL, '').trim();
  * ever resolve a name the four narrower forms already gave up on.
  */
 export function resolveNameToKeys(name, keys) {
+    if (isOnlyNoise(name)) return [];
     const owned = name.replace(POSSESSIVE_OWNER, '').trim();
     const bare = owned.replace(NAME_NOISE, ' ').replace(PROSE_CATEGORY, ' ').trim();
     const attempts = [
@@ -455,6 +466,23 @@ function namesInClause(clauseRun, stat, keys, isOwnerName) {
 }
 
 /**
+ * The keys of the attack a skill-node clause calls "this attack", or [].
+ *
+ * One node describes several moves (Lucy's Normal Attack node holds 17 keys), so
+ * the attack is the one its `## Heading` names, not the whole node. A clause that
+ * already states a category is left alone, as in `scopeStateGatedSkillNodeMultipliers`.
+ */
+function thisAttackKeys(effect, clause, clauses, node) {
+    const clauseIndex = clauses.indexOf(clause);
+    if (!node.skillKeys || clauseIndex < 0) return [];
+    if (effect.skillType != null || !THIS_ATTACK_FORM.test(clause)) return [];
+    const headingLine = clauses.slice(0, clauseIndex).findLast(line => SECTION_HEADING.test(line));
+    if (!headingLine) return node.skillKeys.slice();
+    const heading = SECTION_HEADING.exec(headingLine)[1];
+    return isBareCategory(heading) ? [] : resolveNameToKeys(heading, node.skillKeys);
+}
+
+/**
  * Resolve every effect on a resonator to the skill keys its own clause names,
  * and to the state its clause gates it behind. Mutates the effects in place and
  * returns how many were bound, for the preprocess log.
@@ -501,7 +529,8 @@ export function bindSkillScopes(resonator, skillMap) {
             const clauseRun = clauseRunFor(effect);
             const clause = clauseRun[0];
 
-            const matched = namesInClause(clauseRun, effect.stat, keys, isOwnerName);
+            const named = namesInClause(clauseRun, effect.stat, keys, isOwnerName);
+            const matched = named.length ? named : thisAttackKeys(effect, clause, clauses, node);
             // A scope the GAME stated (buff-facts.mjs, ExtraEffectRequirements
             // type 1) is never overwritten by a name match: it is an explicit
             // skill-id list, where this is inference, and it is routinely more

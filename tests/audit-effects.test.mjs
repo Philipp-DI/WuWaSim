@@ -116,21 +116,20 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 {
     const overridesDoc = JSON.parse(readFileSync(resolve(__dirname, '../data/effect-overrides.json'), 'utf8'));
     const hiyukiDeferred = overridesDoc.deferred?.['1108'] ?? {};
-    // IH0.0/.1/.2 (the base Snow Rust tiers) were resolved 2026-06-28 via
-    // distinctApplicatorTierContribution (conditional-buffs.js) and moved to
-    // overrides.1108.* (suppress:true) — only the chain-level (S3.1/S6.0/S6.1)
-    // modifications remain deferred (chains stay display-only per CLAUDE.md).
-    // IH0.0 rejoined the deferred list 2026-08-07: the buff-coverage pass made
-    // the 3-stack tier PARSE for the first time, so the slot now holds a real
-    // effect that the suppression removes — the gate has to see that decision.
+    // Every IH0 slot is a Snow Rust tier owned by conditional-buffs.js
+    // (or, for the 2-stack hit, deliberately unmodelled): all four are
+    // suppressed, and only the chain-level S3.1/S6.1 stay deferred (#121).
+    const fineSnow = d.resonators.find(resonator => resonator.id === 1108).inherentSkills[0].effects;
+    assert('all four Fine Snow slots are suppressed, none ships live beside the tier table',
+        fineSnow.length === 4 && fineSnow.every(effect => effect.tombstone === true));
     // S6.2 dropped 2026-09-21: it was deferring a SPURIOUS duplicate (a
     // splitClauses bug fused the S6.1 clause onto the sentence before it,
     // which then also matched a second, wrong pattern) — fixing the split
     // removed the duplicate effect outright, so there is no slot left to defer.
-    assert('Hiyuki Snow Rust deferral is registered (3 slots)', Object.keys(hiyukiDeferred).length === 3);
+    assert('Hiyuki Snow Rust deferral is registered (2 slots)', Object.keys(hiyukiDeferred).length === 2);
     const report = buildAuditReport(d, { deepAuditIds: [1108], deferred: overridesDoc.deferred ?? {} });
     assert('Hiyuki contributes zero undecided ⚠ to the gate once deferred', report.deepAuditWarnings === 0);
-    assert('Hiyuki contributes 3 deferred entries to the gate tally', report.deepAuditDeferred === 3);
+    assert('Hiyuki contributes 2 deferred entries to the gate tally', report.deepAuditDeferred === 2);
 }
 
 // ── docs/history/archive/PRE-P12-DATA-QUALITY.md §6 exit criterion: the gate is CLEAR ──────────────

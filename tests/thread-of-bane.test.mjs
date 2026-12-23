@@ -14,7 +14,7 @@ import { computeDamage } from '../src/core/formula.js';
 import { applyPatch } from '../src/data/loader.js';
 import { createBuild, setChain, setEcho, setWeapon } from '../src/core/build.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
-import { distinctApplicatorTierContribution } from '../src/core/buffs/conditional-buffs.js';
+import { distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies } from '../src/core/buffs/conditional-buffs.js';
 import { templateStats } from '../tools/optimize/reference-build.js';
 
 // patch.json is a RUNTIME overlay — Denia's Erosion Field lives there, so the
@@ -307,6 +307,18 @@ function memberBuild(resonatorId, weaponId, sonataId, mode) {
     const hiyuki = (chain) => distinctApplicatorTierContribution(1108, null, applicators(3), chain);
     assert('an entry without maxChain is not gated by chain level',
         Math.abs(hiyuki(0).critDmg - hiyuki(6).critDmg) < 1e-9 && hiyuki(6).critDmg > 0);
+
+    // Fine Snow amplifies "Glacio Bite DMG", the status's own damage: db_buff
+    // 1108501122 / 1108501142 (3000 each) are gated on DamageSubType 1007, which
+    // no hit of hers carries (#121). It must never reach her Glacio hits.
+    assert('Fine Snow amplifies none of her own hits', Object.keys(hiyuki(0).amplifyByElement).length === 0
+        && Object.keys(hiyuki(0).amplifyByType).length === 0 && hiyuki(0).amplifyAll === 0);
+    const statusAmplifyOf = (count) => distinctApplicatorStatusAmplifies(1108, null, applicators(count), 0);
+    const totalOf = (amplifies) => amplifies.reduce((sum, one) => sum + one.amount, 0);
+    assert('Fine Snow amplifies Glacio Chafe DMG by 0 / 30 / 30 / 60 % at 0 / 1 / 2 / 3 Snow Rust',
+        [0, 1, 2, 3].every((count, i) => Math.abs(totalOf(statusAmplifyOf(count)) - [0, 0.3, 0.3, 0.6][i]) < 1e-9)
+        && statusAmplifyOf(3).every(one => one.status === 'glacio_chafe')
+        && new Set(statusAmplifyOf(3).map(one => one.source)).size === 2);
 }
 
 console.log(`thread-of-bane: ${failed === 0 ? 'all passed' : failed + ' failed'}`);

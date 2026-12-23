@@ -58,10 +58,10 @@ docs/reports/meta-validation.md                   ← generated QA report (local
 
 **Why the source holds more characters than the dataset.** Rover ships as
 male *and* female variants — different ids, identical names and stats — so the
-projection sorts by id and keeps the FIRST per name (`preprocess.mjs`, the
-`seen` filter). That drops the four higher ids (1310, 1408, 1502, 1605) and keeps
-the lower ones (1309, 1406, 1501 — the male source — and 1604, female). The
-kept id is only a key: gender is cosmetic, and timings come from the female
+projection ~~sorts by id and keeps the FIRST per name (`preprocess.mjs`, the
+`seen` filter)~~ keeps the id pinned per element in `tools/rover-ids.mjs`.
+That drops 1310, 1408, 1502 and 1605 and keeps 1309, 1406, 1501 (the male
+source) and 1604 (female). The kept id is only a key: gender is cosmetic, and timings come from the female
 build (`.claude/rules/invariant-rover.md`, ADR 0003). A source directory that counts four higher than
 `dataset.counts.resonators` is therefore CORRECT, not stale — verify a
 suspected data gap by re-running `npm run data` and reading LOCK A, never by
@@ -364,7 +364,7 @@ to team damage** — as it does in-game.
 | --- | --- |
 | `loader.js` | Fetch + deep-merge `wuwa-data.json` and `patch.json` |
 | `meta-loader.js` | Fetch + validate `wuwa-meta.json`; suggested-build/team lookups |
-| `storage.js` | localStorage persistence: builds, teams, rotation/echo presets |
+| `storage.js` | localStorage persistence: builds, teams, rotation/echo presets, last-used enemy level |
 | `build-codec.js` | Build ↔ URL-safe share string |
 
 ### `src/ui/` — rendering only
@@ -373,6 +373,7 @@ to team damage** — as it does in-game.
 | --- | --- |
 | `app.js` | Boot + hash routing (`#roster`, `#new/<id>`, `#edit2/<id>`, `#party`, `#compare`, `#mybuilds`) |
 | `dom.js` | Tiny `html`/`render`/`on` template helpers (no virtual DOM) |
+| `list-navigation.js` | Arrow/Enter/Escape navigation shared by the build page's menus and the echo picker |
 | `icons.js`, `tooltip.js`, `tip-format.js` | Icon resolution, shared hover box, description formatting |
 | `components/build-editor/` | THE build page: `index.js` mount/paint + panel modules (state, shared, menus, resonator-card, echoes, rotation, ability-overview, stat-priority, suggested-teams-panel, stats-panel, bind) |
 | `components/team-editor-v2.js` | Team simulator page (timeline, buff lanes, energy chart) |

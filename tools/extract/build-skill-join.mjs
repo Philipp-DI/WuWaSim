@@ -19,9 +19,9 @@
  * THREE ROUTES, in precedence order. Each is exact identity, not similarity:
  *
  * 1. `damageId` — the key's own raw hit ids (data/hit-map.json) resolved to a
- *    row by longest exact prefix match (tools/extract/skill-row-id.mjs, the
- *    same primitive map-timings.mjs uses). Strongest: it is id identity at
- *    both ends.
+ *    row by exact prefix match (tools/extract/skill-row-id.mjs, the same
+ *    primitive map-timings.mjs uses). Strongest: it is id identity at both
+ *    ends; the row's genre only breaks a tie between several prefix rows.
  *
  * 2. `montage` — the row's animation asset matched against the animation
  *    data/actionable-times.json chose for a key. Accepted ONLY when it lands
@@ -53,7 +53,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveSkillId } from './skill-row-id.mjs';
+import { genreByRowIdOf, resolveSkillId } from './skill-row-id.mjs';
 import { GENRE_CATEGORY, genreCategoryOf } from './skill-genre.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -94,7 +94,7 @@ const rosterIds = Object.values(dataset.resonators).map(resonator => String(reso
  * The DT_SkillInfo rid that OWNS a dataset id's damage ids.
  *
  * Usually the dataset id itself. Not for Spectro Rover: the dataset ships 1501
- * (the male-bodied id, which won `preprocess.mjs`'s dedupe) while every one of
+ * (the male-bodied id, pinned in `tools/rover-ids.mjs`) while every one of
  * her 17 hit ids is 1502-prefixed, because the damage table the game files for
  * Spectro lives under the FEMALE id. Resolving those against 1501's rows
  * matched 0 of 17 where 1502's rows match 14, so route 1 — the strongest, the
@@ -119,11 +119,12 @@ function rowSourceRidOf(rid) {
 
 // Route 1 — every key's raw hit ids, resolved to their owning DT_SkillInfo row.
 function rowKeysByDamageId(rid, sourceRid = rid) {
-    const knownRowIds = new Set(Object.keys(timingResonators[sourceRid]?.skills ?? {}));
+    const genreByRowId = genreByRowIdOf(timingResonators[sourceRid]?.skills ?? {});
     const index = {};
     for (const [key, hitIds] of Object.entries(hitMap[rid] ?? {})) {
+        const formulaType = dataset.autoSkillMap?.[rid]?.[key]?.formulaType;
         for (const hitId of hitIds) {
-            const rowId = resolveSkillId(String(hitId), knownRowIds);
+            const rowId = resolveSkillId(String(hitId), genreByRowId, formulaType);
             if (rowId) (index[rowId] ??= new Set()).add(key);
         }
     }
@@ -336,9 +337,10 @@ const coverage = {
 
 const output = {
     _doc: 'DT_SkillInfo skill id -> sim rotation-step key(s), per resonator. `route` records how ' +
-        'the join was made: "damageId" = the key\'s own raw hit ids resolve to this row by longest ' +
-        'exact prefix (strongest); "montage" = the row\'s animation is the one actionable-times ' +
-        'measured for exactly one key; "genreSingleton" = an Intro/Liberation row forced onto the ' +
+        'the join was made: "damageId" = the key\'s own raw hit ids resolve to this row by exact ' +
+        'prefix, a tie going to the row whose genre is the key\'s damage type (strongest); ' +
+        '"montage" = the row\'s animation is the one actionable-times measured for exactly one ' +
+        'key; "genreSingleton" = an Intro/Liberation row forced onto the ' +
         'resonator\'s only unclaimed key of that type (weakest — it reasons from a category). ' +
         '`keys` may hold several: one skill row can produce several display rows. `genre` is ' +
         'DT_SkillInfo\'s own SkillGenre, recorded as provenance and NEVER used as a skillType — ' +

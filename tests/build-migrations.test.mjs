@@ -36,7 +36,6 @@ const slotEffect = (resonator, key) => {
 // The clause each moved slot held before the suppressions became tombstones,
 // read from the step-1 persisted pins (tests/fixtures/effect-slot-pins.json at ca524a4).
 const CLAUSE_BEFORE_SHIFT = {
-    1108: { 'IH0.0': '3 stacks of Snow Rust: When Hiyuki is the active' },
     1210: { 'IH1.1': 'In Resonance Mode - Fusion Burst, when Resonators' },
 };
 

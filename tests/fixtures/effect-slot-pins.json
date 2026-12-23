@@ -13,7 +13,8 @@
     "1108": {
       "IH0.0": "7f8485ae8c amplify · Based on Hiyuki's current stacks of Snow Rust, t",
       "IH0.1": "a9ffe4666f critDmg · Hiyuki's Crit. DMG is increased by 40%.",
-      "IH0.2": "898171e162 multiplierUp · 2 stacks of Snow Rust: When Hiyuki is the active"
+      "IH0.2": "898171e162 multiplierUp · 2 stacks of Snow Rust: When Hiyuki is the active",
+      "IH0.3": "c9644d99d7 amplify · 3 stacks of Snow Rust: When Hiyuki is the active"
     },
     "1109": {
       "S4.0": "8eddf2f977 atkRatio · While casting Oblivion, Lucilla's ATK is increas",
@@ -149,7 +150,7 @@
       "IH0.0": "tombstone",
       "IH0.1": "tombstone",
       "IH0.2": "tombstone",
-      "IH0.3": "c9644d99d7 amplify · 3 stacks of Snow Rust: When Hiyuki is the active"
+      "IH0.3": "tombstone"
     },
     "1109": {
       "S1.0": "8b4c80b150 critRate · Lucilla's Crit. Rate increases by 20% for 10s wh",

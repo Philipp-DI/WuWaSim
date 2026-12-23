@@ -45,3 +45,9 @@ The row was titled "A status-specific AMPLIFY has a consumer and no producer". I
 `computeNegativeStatusDamage({ amplify })` exists and its docblock is explicit that generic DMG bonus/amplify must not flow in — but **no caller passes it**, in `enemy-status.js` or `team-sim.js`, so it is always 0. The mirror image of "DEF-ignore and RES-shred had no consumer". That is where a kit clause amplifying a STATUS'S OWN damage belongs: Lucilla S2.0's "Glacio Chafe DMG … is Amplified by 80%" is not a wielder buff and not a scoping bug, it is a grant with nowhere to go. Before building the producer, settle whether such a clause amplifies the status inflicted by ANY member (the enemy lane is shared) or only the granter's own — it decides whether the value lives on the member or on the shared timeline
 
 Why it changed (`docs/history/2026-12-06-status-amplify-lucilla.md`): `statusAmplifyWindows` now produces the amplify and `resolveEnemyStatusDamage` passes it, so the row stated a gap that no longer exists. The design question it posed was settled by the maintainer on 2026-10-03 (the shared timeline).
+
+### 2026-12-23: Fine Snow's tiers join the lane (#121)
+
+The sentence before this change, verbatim: "Only a STATE-bound grant is produced: Cartethyia SK0.0's Aero Erosion amplify is gated on Mandate of Divinity, which is not modelled, and stays unpaid until it is (maintainer, 2026-12-06)."
+
+Why it changed (`docs/history/2026-12-23-frontier-batch.md`): the applicator-tier table paid Hiyuki's 30 % + 30 % on all her Glacio hits, while the kit text and buffs 1108501122 / 1108501142 name Glacio Bite DMG only.

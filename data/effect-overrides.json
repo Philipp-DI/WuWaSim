@@ -58,7 +58,7 @@
     "1108": {
       "IH0.0": {
         "suppress": true,
-        "_resolvedVia": "distinctApplicatorTierContribution (conditional-buffs.js) — Snow Rust 1-stack tier, now team-aware-gated instead of a manual toggle. 2026-06-28."
+        "_resolvedVia": "conditional-buffs.js DISTINCT_APPLICATOR_TIERS — Snow Rust 1-stack tier, now team-aware-gated instead of a manual toggle. 2026-06-28. Its Glacio Bite amplify is paid on the enemy timeline (distinctApplicatorStatusAmplifies), never on her hits. #121."
       },
       "IH0.1": {
         "suppress": true,
@@ -66,7 +66,11 @@
       },
       "IH0.2": {
         "suppress": true,
-        "_resolvedVia": "Same as IH0.0 — Snow Rust 3-stack tier."
+        "_resolvedVia": "Snow Rust 2-stack tier: 'each time she applies Glacio Chafe, she additionally deals an instance of Glacio Bite DMG with a fixed DMG Multiplier of 102%'. The parser reads the instance's own multiplier as a multiplierUp of 1.02, which would raise her other hits. An extra damage instance, deliberately not modelled (conditional-buffs.js). Until #121 this note described the 3-stack tier, which the 2026-08-07 buff-coverage pass moved to IH0.3."
+      },
+      "IH0.3": {
+        "suppress": true,
+        "_resolvedVia": "Same as IH0.0 — Snow Rust 3-stack tier, Glacio Bite DMG (the status's own damage) amplified by a further 30%, paid by distinctApplicatorStatusAmplifies (conditional-buffs.js). #121."
       }
     },
     "1109": {
@@ -631,7 +635,6 @@
       "S3.0": "\"Sanhua's damage dealt is increased by 35% against targets with HP below 70%.\" Gated on the TARGET's remaining HP, which the sim does not model at all — there is no enemy HP pool, only a damage total. Resolves OFF via the situational classifier, which is the honest read; a fight-long +35% would be the alternative. Deferred 2026-08-07 by the buff-coverage pass, which is what made the clause parse at all."
     },
     "1108": {
-      "IH0.3": "Snow Rust 3-stack tier, newly parsed by the 2026-08-07 buff-coverage pass (\"Glacio Bite DMG is Amplified by 30%\"). Already SUPPRESSED via overrides.1108.IH0.0 — distinctApplicatorTierContribution (conditional-buffs.js) owns the whole tier ladder — so the effect exists in the dataset for display but must never be applied twice. Deferred here so the audit gate sees the decision rather than an undecided flag.",
       "S3.1": "Snow Rust tiered unlock (chain modification of IH0's tiered unlock) — chain effects stay display-only per CLAUDE.md (bespoke per character, not mechanically applied), unlike IH0 itself which is now resolved via distinctApplicatorTierContribution (conditional-buffs.js), see overrides.1108.IH0.*. Deferred 2026-06-27; resolution scope narrowed 2026-06-28.",
       "S6.1": "Same Snow Rust mechanic (chain modification of IH0's tiered unlock). Deferred 2026-06-27, same reason as S3.1. Renumbered from S6.0 on 2026-08-07: S6 gained a leading effect once the +500% Crit. DMG clause became readable (the game scopes it by BulletIds, see data/buff-facts.json), which shifted every slot below it by one."
     },

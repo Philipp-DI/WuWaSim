@@ -16,8 +16,8 @@
  *    so it lands on the ONE animation that produces this exact damage instance.
  *
  * 2. THE SKILL ROW (data/timing-data.json, extract_timings.py). Recovers a
- *    DT_SkillInfo row by longest exact prefix match of the damage id against
- *    that resonator's known row ids, then reads the montages that row
+ *    DT_SkillInfo row by exact prefix match of the damage id against that
+ *    resonator's row ids (skill-row-id.mjs), then reads the montages that row
  *    references.
  *
  * Route 1 wins because route 2 is systematically COARSER: distinct abilities
@@ -36,11 +36,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveSkillId } from './skill-row-id.mjs';
+import { genreByRowIdOf, resolveSkillId } from './skill-row-id.mjs';
 import { hitMapHash } from './hit-map-hash.mjs';
 import { dispatchTargetsById, withDispatchTargets } from './damage-dispatch.mjs';
 import { genreCategoryOf } from './skill-genre.mjs';
 import { mapStepToWorldTime, recordDamageHits } from './hit-stop.mjs';
+import { ROVER_IDS } from '../rover-ids.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -476,9 +477,10 @@ function rawRidOf(hitIds, rid) {
 // (`1408101 重击`: stamina -2500, interrupt 2), so this recovers the property
 // rather than changing it; the fallback below still catches anything neither
 // rid can answer.
-const ROVER_MIRROR_RID = Object.freeze({ 1309: 1310, 1406: 1408, 1501: 1502, 1604: 1605 });
+const ROVER_MIRROR_RID = Object.fromEntries(
+    Object.values(ROVER_IDS).map(({ datasetId, twinId }) => [datasetId, twinId]));
 
-function rowsForKey(rawRid, hitIds, chosenMontage) {
+function rowsForKey(rawRid, hitIds, chosenMontage, formulaType) {
     if (chosenMontage) {
         const asset = assetNameOf(chosenMontage);
         const rids = [rawRid, ROVER_MIRROR_RID[Number(rawRid)]].filter(Boolean);
@@ -489,9 +491,9 @@ function rowsForKey(rawRid, hitIds, chosenMontage) {
     }
     for (const hitId of hitIds) {
         const idRid = hitId.slice(0, 4);
-        const knownRowIds = knownRowIdsFor(idRid);
-        if (!knownRowIds) continue;
-        const rowId = resolveSkillId(hitId, knownRowIds);
+        const genreByRowId = rowGenresFor(idRid);
+        if (!genreByRowId) continue;
+        const rowId = resolveSkillId(hitId, genreByRowId, formulaType);
         if (rowId) return { rows: [{ rowId, ...timingData.resonators[idRid].skills[rowId] }], via: 'hitId' };
     }
     return { rows: [], via: null };
@@ -621,13 +623,18 @@ for (const [rid, keys] of Object.entries(hitMap)) {
 // encodes which one). Deriving the raw table from the hit id itself, instead of
 // assuming it equals the outer rid, makes that join automatic instead of needing
 // a hardcoded per-character remap table.
-const knownRowIdsByRawRid = new Map();
-function knownRowIdsFor(rawRid) {
-    if (!knownRowIdsByRawRid.has(rawRid)) {
+const rowGenresByRawRid = new Map();
+function rowGenresFor(rawRid) {
+    if (!rowGenresByRawRid.has(rawRid)) {
         const resTiming = timingData.resonators[rawRid];
-        knownRowIdsByRawRid.set(rawRid, resTiming ? new Set(Object.keys(resTiming.skills)) : null);
+        rowGenresByRawRid.set(rawRid, resTiming ? genreByRowIdOf(resTiming.skills) : null);
     }
-    return knownRowIdsByRawRid.get(rawRid);
+    return rowGenresByRawRid.get(rawRid);
+}
+
+/** The key's damage type, which settles a tie between several prefix rows. */
+function formulaTypeOf(rid, skillKey) {
+    return dataset.autoSkillMap?.[rid]?.[skillKey]?.formulaType;
 }
 
 /**
@@ -686,13 +693,13 @@ function leadInPhase(chosen, candidates) {
  * one. This is the row route's one genuine advantage over the chain, so the two
  * are combined rather than ranked.
  */
-function rowMontageAssets(hitIds) {
+function rowMontageAssets(hitIds, formulaType) {
     const assets = new Set();
     for (const hitId of hitIds) {
         const rawRid = hitId.slice(0, 4);
-        const knownRowIds = knownRowIdsFor(rawRid);
-        if (!knownRowIds) continue;
-        const rowId = resolveSkillId(hitId, knownRowIds);
+        const genreByRowId = rowGenresFor(rawRid);
+        if (!genreByRowId) continue;
+        const rowId = resolveSkillId(hitId, genreByRowId, formulaType);
         if (!rowId) continue;
         for (const montage of timingData.resonators[rawRid].skills[rowId].montages ?? []) {
             if (montage.asset) assets.add(montage.asset);
@@ -819,7 +826,8 @@ function bulletChainEntry(hitIds, rid, skillKey) {
     for (const hitId of hitIds) candidates.push(...montagesForDamageId(hitId));
     const usable = candidates.filter(source => animationDurationFromTiming(toTiming(source)) != null);
     if (!usable.length) return null;
-    const rowAssets = rowMontageAssets(hitIds);
+    const formulaType = formulaTypeOf(rid, skillKey);
+    const rowAssets = rowMontageAssets(hitIds, formulaType);
 
     const byMontage = new Map();
     for (const candidate of usable) {
@@ -834,7 +842,7 @@ function bulletChainEntry(hitIds, rid, skillKey) {
     const times = distinct.map(source => animationDurationFromTiming(toTiming(source)));
     const leadIn = leadInPhase(chosen, all);
     const damageAt = damageInstants(candidates, chosen);
-    const { rows } = rowsForKey(rawRidOf(hitIds, rid), hitIds, chosen.montage);
+    const { rows } = rowsForKey(rawRidOf(hitIds, rid), hitIds, chosen.montage, formulaType);
     const montageFields = { ...leadInFields(timing, leadIn), ...timingFields(timing, chosen, damageAt) };
     const mapped = withHitStop(montageFields, chosen.montage);
 
@@ -984,13 +992,14 @@ function rowEntry(row, rowId, rawRid, rid, skillKey) {
     };
 }
 
-/** Route 2 — the DT_SkillInfo row recovered by longest exact prefix match. */
+/** Route 2 — the DT_SkillInfo row recovered by exact prefix match. */
 function skillRowEntry(hitIds, rid, skillKey) {
+    const formulaType = formulaTypeOf(rid, skillKey);
     for (const hitId of hitIds) {
         const rawRid = hitId.slice(0, 4);
-        const knownRowIds = knownRowIdsFor(rawRid);
-        if (!knownRowIds) continue;
-        const rowId = resolveSkillId(hitId, knownRowIds);
+        const genreByRowId = rowGenresFor(rawRid);
+        if (!genreByRowId) continue;
+        const rowId = resolveSkillId(hitId, genreByRowId, formulaType);
         if (!rowId) continue;
         const row = timingData.resonators[rawRid].skills[rowId];
         if (!row.timing || animationDurationFromTiming(row.timing) == null) continue;
@@ -1227,7 +1236,8 @@ const result = {
             'that bullet. Exact id identity at every hop, and it resolves to the ONE animation ' +
             'producing this exact damage instance. route="skillRow": the older DT_SkillInfo join -- ' +
             'raw resonator id from the hit id\'s own leading 4 digits (not assumed equal to rid, see ' +
-            'Rover), longest exact-prefix match against that resonator\'s row ids, then the row\'s ' +
+            'Rover), exact-prefix match against that resonator\'s row ids (a tie goes to the row whose ' +
+            'genre is the key\'s damage type, else it is refused), then the row\'s ' +
             'merged montages. Coarser (distinct abilities often share one row, so they share one ' +
             'number), so it is only the fallback. sourceResonatorId is present on a skillRow entry ' +
             'only when it differs from the dataset\'s own rid.',

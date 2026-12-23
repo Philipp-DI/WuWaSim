@@ -518,8 +518,36 @@ def extract_weapons(db, resolver, names):
                 for (buff_id, _team), grant in sorted(grants.items())
             ]
         if ranks:
+            mark_exclusions(ranks, resolver.buffs)
             out[str(item_id)] = {'resonId': reson_id, 'ranks': ranks}
     return out
+
+
+def mark_exclusions(ranks, buffs):
+    """State, on a weapon's own grants, which of them never pay together.
+
+    `inhibitedBy`: same-rank buffs of the same attribute whose GrantedTags this
+    buff lists in OngoingTagIgnores, so it is off while they hold (#119).
+    `exclusiveGroup`: same-attribute buffs of DIFFERENT ranks that remove one
+    another on application (RemoveBuffWithTags), so a target holds one (#127).
+    """
+    def names_tag_of(grant, field, other):
+        named = buffs[grant['buffId']].get(field) or []
+        granted = buffs[other['buffId']].get('GrantedTags') or []
+        return grant['attribute'] == other['attribute'] and bool(set(named) & set(granted))
+
+    for rank, grants in ranks.items():
+        other_ranks = [grant for level, others in ranks.items() if level != rank for grant in others]
+        for grant in grants:
+            inhibitors = [other['buffId'] for other in grants
+                          if other is not grant and names_tag_of(grant, 'OngoingTagIgnores', other)]
+            if inhibitors:
+                grant['inhibitedBy'] = inhibitors
+            rivals = [other['buffId'] for other in other_ranks
+                      if names_tag_of(grant, 'RemoveBuffWithTags', other)
+                      and names_tag_of(other, 'RemoveBuffWithTags', grant)]
+            if rivals:
+                grant['exclusiveGroup'] = min(rivals + [grant['buffId']])
 
 
 def extract_sonatas(db, resolver, names):

@@ -211,6 +211,21 @@ const FORMULA_BY_DAMAGE_TYPE = Object.freeze({
     0: 'basic', 1: 'heavy', 2: 'liberation', 3: 'intro', 4: 'skill', 5: 'echo', 7: 'outro',
 });
 
+/**
+ * `inhibitedBy` names the grants that switch this one off while they hold, so
+ * the pair pays its larger side, never the sum (Moongazer's Sigil, #119).
+ */
+function withoutInhibitedPairs(grants, sources) {
+    const dropped = new Set();
+    for (const inhibited of grants.filter(grant => grant?.inhibitedBy)) {
+        for (const inhibitor of grants.filter(grant => inhibited.inhibitedBy.includes(grant?.buffId))) {
+            const inhibitorIsLarger = grantValue(inhibitor, sources) > grantValue(inhibited, sources);
+            dropped.add(inhibitorIsLarger ? inhibited : inhibitor);
+        }
+    }
+    return grants.filter(grant => !dropped.has(grant));
+}
+
 function emptyBuckets() {
     return {
         atkRatio: 0, defRatio: 0, critRate: 0, critDmg: 0, energyRegen: 0,
@@ -357,7 +372,7 @@ function placeableScopedAmplify(grants) {
  */
 export function foldExternalGrants(grants, into = emptyExternal(), sources = {}) {
     const placeable = placeableScopedAmplify(grants);
-    for (const grant of grants ?? []) {
+    for (const grant of withoutInhibitedPairs(grants ?? [], sources)) {
         const route = bucketForAttribute(grant?.attribute);
         if (!route) continue;
         const value = grantValue(grant, sources);

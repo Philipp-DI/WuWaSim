@@ -691,5 +691,17 @@ const names = dataset.externalBuffs?.attributeNames ?? {};
         (equip(DENIA, 'Sigillum').dmgBonusBySkillType.liberation ?? 0) === 0);
 }
 
+// ── Moongazer's Sigil: two routes to ONE DEF ignore (#119) ───────────────────
+// Five Shield stacks of 7.2 % and the Intro's immediate 36 % are never paid
+// together: the Shield buff is inhibited while the Intro buff's tag is held.
+{
+    const sigil = dataset.weapons.find(weapon => weapon.name === "Moongazer's Sigil").id;
+    [0.36, 0.42, 0.48, 0.54, 0.60].forEach((cap, index) => {
+        const ignores = foldExternalGrants(weaponExternalGrants(dataset, sigil, index + 1)).targetMods
+            .reduce((sum, mod) => sum + (mod.defIgnore ?? 0), 0);
+        assert(`Moongazer's Sigil R${index + 1} ignores ${cap * 100} % DEF, once (got ${ignores})`, Math.abs(ignores - cap) < 1e-9);
+    });
+}
+
 console.log(`external-buffs: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

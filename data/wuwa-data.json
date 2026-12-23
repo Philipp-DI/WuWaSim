@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-22T17:20:43.050Z",
+  "generatedAt": "2026-12-23T08:47:03.183Z",
   "source": "Arikatsu/WutheringWaves_Data@3.8 + nanoka.cc",
   "gameVersion": "3.8",
   "sourceRefPinned": true,
@@ -2767,22 +2767,7 @@
               "tombstone": true
             },
             {
-              "stat": "amplify",
-              "value": 0.3,
-              "element": 1,
-              "skillType": null,
-              "teamWide": false,
-              "condition": "3 stacks of Snow Rust: When Hiyuki is the active Resonator in the team, Glacio Bite DMG is additionally Amplified by 30%",
-              "conditionKind": "situational",
-              "structuralTrigger": null,
-              "defaultAssume": false,
-              "defaultActive": false,
-              "trigger": {
-                "type": "unknown"
-              },
-              "window": {
-                "type": "persist"
-              }
+              "tombstone": true
             }
           ]
         },
@@ -20084,13 +20069,19 @@
           "channel": 1,
           "gains": {
             "skill_judgement": 3000
-          }
+          },
+          "spendAll": [
+            "forte_heavy_heaven_s_reckoning_ephemeral_transcendence"
+          ]
         },
         {
           "channel": 2,
           "gains": {
             "intro": 3000
-          }
+          },
+          "spendAll": [
+            "forte_heavy_heaven_s_reckoning_ephemeral_transcendence"
+          ]
         },
         {
           "channel": 3,
@@ -25124,26 +25115,7 @@
                 "type": "persist"
               },
               "skillKeys": [
-                "basic_1",
-                "basic_2",
-                "basic_3",
-                "basic_4",
-                "basic_plunging_attack",
-                "basic_dodge_counter",
-                "basic_dodge_counter_algorithm_compaction",
-                "basic_thread_shredding_1",
-                "basic_thread_shredding_2",
-                "basic_thread_shredding_3",
-                "basic_thread_shredding_4",
-                "heavy_single_threading",
-                "skill_payload_charge",
-                "skill_payload_follow_up_attack",
-                "skill_pulse_interference",
-                "skill_deadlock",
-                "liberation_spoofing_program_ping",
-                "liberation_spoofing_program_synapse_burnout",
-                "liberation_spoofing_program_cripple_movement",
-                "forte_heavy_hack_response_data_crash"
+                "heavy_multithreading"
               ]
             }
           ]
@@ -278495,15 +278467,15 @@
           15120001003
         ],
         "supportIds": [],
-        "stepDuration": 0.4333,
+        "stepDuration": 0.6,
         "desc": "## Basic Attack\n repeatedly or hold [Normal Attack] to perform up to 4 consecutive attacks, dealing Spectro DMG.\n\n## Mid-air Attack\nConsume STA to perform a Plunging Attack, dealing Spectro DMG.\n\n## Dodge Counter\n [Normal Attack] shortly after a successful Dodge to attack the target, dealing Spectro DMG. [Normal Attack] shortly after casting this skill to cast Basic Attack Stage 4.",
         "meta": [],
         "energyGen": 1.5,
         "concertoGen": 3.9,
         "source": "nanoka",
         "stepDurationRule": "nextAtt",
-        "nextAttAt": 0.4333,
-        "interruptLevel": 7,
+        "nextAttAt": 0.6,
+        "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "noMontage"
@@ -289542,7 +289514,8 @@
               ],
               "buffId": 110036109,
               "attributeName": "Proto_DamageChangeElement1",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036109
             },
             {
               "durationSeconds": 15,
@@ -289561,7 +289534,8 @@
               ],
               "buffId": 110036110,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036110
             },
             {
               "durationSeconds": 15,
@@ -289580,7 +289554,8 @@
               ],
               "buffId": 110036111,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036111
             },
             {
               "durationSeconds": 15,
@@ -289599,7 +289574,8 @@
               ],
               "buffId": 110036112,
               "attributeName": "Proto_DamageChangeElement4",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036112
             },
             {
               "durationSeconds": 15,
@@ -289618,7 +289594,8 @@
               ],
               "buffId": 110036113,
               "attributeName": "Proto_DamageChangeElement5",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036113
             },
             {
               "durationSeconds": 15,
@@ -289637,7 +289614,8 @@
               ],
               "buffId": 110036114,
               "attributeName": "Proto_DamageChangeElement6",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036114
             }
           ],
           "2": [
@@ -289673,7 +289651,8 @@
               ],
               "buffId": 110036209,
               "attributeName": "Proto_DamageChangeElement1",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036109
             },
             {
               "durationSeconds": 15,
@@ -289692,7 +289671,8 @@
               ],
               "buffId": 110036210,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036110
             },
             {
               "durationSeconds": 15,
@@ -289711,7 +289691,8 @@
               ],
               "buffId": 110036211,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036111
             },
             {
               "durationSeconds": 15,
@@ -289730,7 +289711,8 @@
               ],
               "buffId": 110036212,
               "attributeName": "Proto_DamageChangeElement4",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036112
             },
             {
               "durationSeconds": 15,
@@ -289749,7 +289731,8 @@
               ],
               "buffId": 110036213,
               "attributeName": "Proto_DamageChangeElement5",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036113
             },
             {
               "durationSeconds": 15,
@@ -289768,7 +289751,8 @@
               ],
               "buffId": 110036214,
               "attributeName": "Proto_DamageChangeElement6",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036114
             }
           ],
           "3": [
@@ -289804,7 +289788,8 @@
               ],
               "buffId": 110036309,
               "attributeName": "Proto_DamageChangeElement1",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036109
             },
             {
               "durationSeconds": 15,
@@ -289823,7 +289808,8 @@
               ],
               "buffId": 110036310,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036110
             },
             {
               "durationSeconds": 15,
@@ -289842,7 +289828,8 @@
               ],
               "buffId": 110036311,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036111
             },
             {
               "durationSeconds": 15,
@@ -289861,7 +289848,8 @@
               ],
               "buffId": 110036312,
               "attributeName": "Proto_DamageChangeElement4",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036112
             },
             {
               "durationSeconds": 15,
@@ -289880,7 +289868,8 @@
               ],
               "buffId": 110036313,
               "attributeName": "Proto_DamageChangeElement5",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036113
             },
             {
               "durationSeconds": 15,
@@ -289899,7 +289888,8 @@
               ],
               "buffId": 110036314,
               "attributeName": "Proto_DamageChangeElement6",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036114
             }
           ],
           "4": [
@@ -289935,7 +289925,8 @@
               ],
               "buffId": 110036409,
               "attributeName": "Proto_DamageChangeElement1",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036109
             },
             {
               "durationSeconds": 15,
@@ -289954,7 +289945,8 @@
               ],
               "buffId": 110036410,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036110
             },
             {
               "durationSeconds": 15,
@@ -289973,7 +289965,8 @@
               ],
               "buffId": 110036411,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036111
             },
             {
               "durationSeconds": 15,
@@ -289992,7 +289985,8 @@
               ],
               "buffId": 110036412,
               "attributeName": "Proto_DamageChangeElement4",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036112
             },
             {
               "durationSeconds": 15,
@@ -290011,7 +290005,8 @@
               ],
               "buffId": 110036413,
               "attributeName": "Proto_DamageChangeElement5",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036113
             },
             {
               "durationSeconds": 15,
@@ -290030,7 +290025,8 @@
               ],
               "buffId": 110036414,
               "attributeName": "Proto_DamageChangeElement6",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036114
             }
           ],
           "5": [
@@ -290066,7 +290062,8 @@
               ],
               "buffId": 110036509,
               "attributeName": "Proto_DamageChangeElement1",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036109
             },
             {
               "durationSeconds": 15,
@@ -290085,7 +290082,8 @@
               ],
               "buffId": 110036510,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036110
             },
             {
               "durationSeconds": 15,
@@ -290104,7 +290102,8 @@
               ],
               "buffId": 110036511,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036111
             },
             {
               "durationSeconds": 15,
@@ -290123,7 +290122,8 @@
               ],
               "buffId": 110036512,
               "attributeName": "Proto_DamageChangeElement4",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036112
             },
             {
               "durationSeconds": 15,
@@ -290142,7 +290142,8 @@
               ],
               "buffId": 110036513,
               "attributeName": "Proto_DamageChangeElement5",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036113
             },
             {
               "durationSeconds": 15,
@@ -290161,7 +290162,8 @@
               ],
               "buffId": 110036514,
               "attributeName": "Proto_DamageChangeElement6",
-              "triggerType": "BuffAddFailureTrigger"
+              "triggerType": "BuffAddFailureTrigger",
+              "exclusiveGroup": 110036114
             }
           ]
         }
@@ -290304,7 +290306,8 @@
               "teamWide": true,
               "buffId": 110038111,
               "attributeName": "Proto_CritDamage",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110038111
             },
             {
               "durationSeconds": null,
@@ -290332,7 +290335,8 @@
               "teamWide": true,
               "buffId": 110038121,
               "attributeName": "Proto_CritDamage",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110038111
             },
             {
               "durationSeconds": null,
@@ -290360,7 +290364,8 @@
               "teamWide": true,
               "buffId": 110038131,
               "attributeName": "Proto_CritDamage",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110038111
             },
             {
               "durationSeconds": null,
@@ -290388,7 +290393,8 @@
               "teamWide": true,
               "buffId": 110038141,
               "attributeName": "Proto_CritDamage",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110038111
             },
             {
               "durationSeconds": null,
@@ -290416,7 +290422,8 @@
               "teamWide": true,
               "buffId": 110038151,
               "attributeName": "Proto_CritDamage",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110038111
             },
             {
               "durationSeconds": null,
@@ -292124,7 +292131,8 @@
               "teamWide": false,
               "buffId": 110019011,
               "attributeName": "Proto_DamageChangeNormalSkill",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110019011
             },
             {
               "durationSeconds": 30,
@@ -292140,7 +292148,8 @@
               "teamWide": true,
               "buffId": 110019013,
               "attributeName": "Proto_SpecialDamageChange",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110019013
             }
           ],
           "2": [
@@ -292153,7 +292162,8 @@
               "teamWide": false,
               "buffId": 110019021,
               "attributeName": "Proto_DamageChangeNormalSkill",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110019011
             },
             {
               "durationSeconds": 30,
@@ -292169,7 +292179,8 @@
               "teamWide": true,
               "buffId": 110019023,
               "attributeName": "Proto_SpecialDamageChange",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110019013
             }
           ],
           "3": [
@@ -292182,7 +292193,8 @@
               "teamWide": false,
               "buffId": 110019031,
               "attributeName": "Proto_DamageChangeNormalSkill",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110019011
             },
             {
               "durationSeconds": 30,
@@ -292198,7 +292210,8 @@
               "teamWide": true,
               "buffId": 110019033,
               "attributeName": "Proto_SpecialDamageChange",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110019013
             }
           ],
           "4": [
@@ -292211,7 +292224,8 @@
               "teamWide": false,
               "buffId": 110019041,
               "attributeName": "Proto_DamageChangeNormalSkill",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110019011
             },
             {
               "durationSeconds": 30,
@@ -292227,7 +292241,8 @@
               "teamWide": true,
               "buffId": 110019043,
               "attributeName": "Proto_SpecialDamageChange",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110019013
             }
           ],
           "5": [
@@ -292240,7 +292255,8 @@
               "teamWide": false,
               "buffId": 110019051,
               "attributeName": "Proto_DamageChangeNormalSkill",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110019011
             },
             {
               "durationSeconds": 30,
@@ -292256,7 +292272,8 @@
               "teamWide": true,
               "buffId": 110019053,
               "attributeName": "Proto_SpecialDamageChange",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110019013
             }
           ]
         }
@@ -292539,7 +292556,8 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
-              ]
+              ],
+              "exclusiveGroup": 110034015
             }
           ],
           "2": [
@@ -292567,7 +292585,8 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
-              ]
+              ],
+              "exclusiveGroup": 110034015
             }
           ],
           "3": [
@@ -292595,7 +292614,8 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
-              ]
+              ],
+              "exclusiveGroup": 110034015
             }
           ],
           "4": [
@@ -292623,7 +292643,8 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
-              ]
+              ],
+              "exclusiveGroup": 110034015
             }
           ],
           "5": [
@@ -292651,7 +292672,8 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
-              ]
+              ],
+              "exclusiveGroup": 110034015
             }
           ]
         }
@@ -293820,7 +293842,8 @@
               "teamWide": true,
               "buffId": 110059103,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "TagTrigger"
+              "triggerType": "TagTrigger",
+              "exclusiveGroup": 110059103
             },
             {
               "durationSeconds": 14,
@@ -293831,7 +293854,8 @@
               "teamWide": false,
               "buffId": 110059105,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "AttributeChangedTrigger"
+              "triggerType": "AttributeChangedTrigger",
+              "exclusiveGroup": 110059105
             }
           ],
           "2": [
@@ -293855,7 +293879,8 @@
               "teamWide": true,
               "buffId": 110059203,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "TagTrigger"
+              "triggerType": "TagTrigger",
+              "exclusiveGroup": 110059103
             },
             {
               "durationSeconds": 14,
@@ -293866,7 +293891,8 @@
               "teamWide": false,
               "buffId": 110059205,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "AttributeChangedTrigger"
+              "triggerType": "AttributeChangedTrigger",
+              "exclusiveGroup": 110059103
             }
           ],
           "3": [
@@ -293890,7 +293916,8 @@
               "teamWide": true,
               "buffId": 110059303,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "TagTrigger"
+              "triggerType": "TagTrigger",
+              "exclusiveGroup": 110059103
             },
             {
               "durationSeconds": 14,
@@ -293901,7 +293928,8 @@
               "teamWide": false,
               "buffId": 110059305,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "AttributeChangedTrigger"
+              "triggerType": "AttributeChangedTrigger",
+              "exclusiveGroup": 110059103
             }
           ],
           "4": [
@@ -293925,7 +293953,8 @@
               "teamWide": true,
               "buffId": 110059403,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "TagTrigger"
+              "triggerType": "TagTrigger",
+              "exclusiveGroup": 110059103
             },
             {
               "durationSeconds": 14,
@@ -293936,7 +293965,8 @@
               "teamWide": false,
               "buffId": 110059405,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "AttributeChangedTrigger"
+              "triggerType": "AttributeChangedTrigger",
+              "exclusiveGroup": 110059103
             }
           ],
           "5": [
@@ -293960,7 +293990,8 @@
               "teamWide": true,
               "buffId": 110059503,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "TagTrigger"
+              "triggerType": "TagTrigger",
+              "exclusiveGroup": 110059103
             },
             {
               "durationSeconds": 14,
@@ -293971,7 +294002,8 @@
               "teamWide": false,
               "buffId": 110059505,
               "attributeName": "Proto_DamageChangeElement3",
-              "triggerType": "AttributeChangedTrigger"
+              "triggerType": "AttributeChangedTrigger",
+              "exclusiveGroup": 110059103
             }
           ]
         }
@@ -294325,7 +294357,8 @@
               "teamWide": false,
               "buffId": 110023013,
               "attributeName": "Proto_DamageResistanceElement4",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110023013
             }
           ],
           "2": [
@@ -294349,7 +294382,8 @@
               "teamWide": false,
               "buffId": 110023023,
               "attributeName": "Proto_DamageResistanceElement4",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110023013
             }
           ],
           "3": [
@@ -294373,7 +294407,8 @@
               "teamWide": false,
               "buffId": 110023033,
               "attributeName": "Proto_DamageResistanceElement4",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110023013
             }
           ],
           "4": [
@@ -294397,7 +294432,8 @@
               "teamWide": false,
               "buffId": 110023043,
               "attributeName": "Proto_DamageResistanceElement4",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110023013
             }
           ],
           "5": [
@@ -294421,7 +294457,8 @@
               "teamWide": false,
               "buffId": 110023053,
               "attributeName": "Proto_DamageResistanceElement4",
-              "triggerType": null
+              "triggerType": null,
+              "exclusiveGroup": 110023013
             }
           ]
         }
@@ -295700,7 +295737,8 @@
               "teamWide": true,
               "buffId": 110051221,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110051221
             }
           ],
           "2": [
@@ -295739,7 +295777,8 @@
               "teamWide": true,
               "buffId": 110051222,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110051221
             }
           ],
           "3": [
@@ -295778,7 +295817,8 @@
               "teamWide": true,
               "buffId": 110051223,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110051221
             }
           ],
           "4": [
@@ -295817,7 +295857,8 @@
               "teamWide": true,
               "buffId": 110051224,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110051221
             }
           ],
           "5": [
@@ -295856,7 +295897,8 @@
               "teamWide": true,
               "buffId": 110051225,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110051221
             }
           ]
         }
@@ -297529,7 +297571,10 @@
               "teamWide": false,
               "buffId": 110028026,
               "attributeName": "Proto_IgnoreDefRate",
-              "triggerType": null
+              "triggerType": null,
+              "inhibitedBy": [
+                110028036
+              ]
             },
             {
               "durationSeconds": 3,
@@ -297581,7 +297626,10 @@
               "teamWide": false,
               "buffId": 110028027,
               "attributeName": "Proto_IgnoreDefRate",
-              "triggerType": null
+              "triggerType": null,
+              "inhibitedBy": [
+                110028037
+              ]
             },
             {
               "durationSeconds": 3,
@@ -297633,7 +297681,10 @@
               "teamWide": false,
               "buffId": 110028028,
               "attributeName": "Proto_IgnoreDefRate",
-              "triggerType": null
+              "triggerType": null,
+              "inhibitedBy": [
+                110028038
+              ]
             },
             {
               "durationSeconds": 3,
@@ -297685,7 +297736,10 @@
               "teamWide": false,
               "buffId": 110028029,
               "attributeName": "Proto_IgnoreDefRate",
-              "triggerType": null
+              "triggerType": null,
+              "inhibitedBy": [
+                110028039
+              ]
             },
             {
               "durationSeconds": 3,
@@ -297737,7 +297791,10 @@
               "teamWide": false,
               "buffId": 110028030,
               "attributeName": "Proto_IgnoreDefRate",
-              "triggerType": null
+              "triggerType": null,
+              "inhibitedBy": [
+                110028040
+              ]
             },
             {
               "durationSeconds": 3,
@@ -299569,7 +299626,8 @@
               "teamWide": true,
               "buffId": 110009006,
               "attributeName": "Proto_Atk",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110009006
             }
           ],
           "2": [
@@ -299597,7 +299655,8 @@
               "teamWide": true,
               "buffId": 110009009,
               "attributeName": "Proto_Atk",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110009006
             }
           ],
           "3": [
@@ -299625,7 +299684,8 @@
               "teamWide": true,
               "buffId": 110009012,
               "attributeName": "Proto_Atk",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110009006
             }
           ],
           "4": [
@@ -299653,7 +299713,8 @@
               "teamWide": true,
               "buffId": 110009015,
               "attributeName": "Proto_Atk",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110009006
             }
           ],
           "5": [
@@ -299681,7 +299742,8 @@
               "teamWide": true,
               "buffId": 110009018,
               "attributeName": "Proto_Atk",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "exclusiveGroup": 110009006
             }
           ]
         }
@@ -300614,7 +300676,8 @@
               ],
               "buffId": 110049104,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110049104
             }
           ],
           "2": [
@@ -300642,7 +300705,8 @@
               ],
               "buffId": 110049204,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110049104
             }
           ],
           "3": [
@@ -300670,7 +300734,8 @@
               ],
               "buffId": 110049304,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110049104
             }
           ],
           "4": [
@@ -300698,7 +300763,8 @@
               ],
               "buffId": 110049404,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110049104
             }
           ],
           "5": [
@@ -300726,7 +300792,8 @@
               ],
               "buffId": 110049504,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110049104
             }
           ]
         }
@@ -300920,7 +300987,8 @@
               "teamWide": true,
               "buffId": 110050121,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110050121
             }
           ],
           "2": [
@@ -300944,7 +301012,8 @@
               "teamWide": true,
               "buffId": 110050122,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110050121
             }
           ],
           "3": [
@@ -300968,7 +301037,8 @@
               "teamWide": true,
               "buffId": 110050123,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110050121
             }
           ],
           "4": [
@@ -300992,7 +301062,8 @@
               "teamWide": true,
               "buffId": 110050124,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110050121
             }
           ],
           "5": [
@@ -301016,7 +301087,8 @@
               "teamWide": true,
               "buffId": 110050125,
               "attributeName": "Proto_Atk",
-              "triggerType": "BuffInstigatorTrigger"
+              "triggerType": "BuffInstigatorTrigger",
+              "exclusiveGroup": 110050121
             }
           ]
         }

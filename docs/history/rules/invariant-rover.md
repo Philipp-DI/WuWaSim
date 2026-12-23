@@ -4,6 +4,12 @@
 
 Titled "Rover is FEMALE by IDENTITY, not by path" until 2026-10-07.
 
+### 2026-12-23 — dataset ids pinned explicitly (#41)
+
+The superseded DATASET ID clause, verbatim:
+
+DATASET ID: a key only, the lower id from `preprocess.mjs`'s dedupe (1309/1406/1501 male, 1604 female); presets (`src/data/storage.js`) and curated Rover entries rely on it (no migration; OPEN-ITEMS 43).
+
 ### 2026-10-07 — rewritten around the three gender layers (dataset id, damage table, timings)
 
 Source of the rewrite: the maintainer's handover of 2026-10-07. Gender is cosmetic in-game; of the three gender layers only the timings are a decision (the female build, 2026-07-29); male animations may be slightly faster (recalled, unmeasured: OPEN-ITEMS 42).

@@ -74,6 +74,12 @@ for (const [rid, rows] of Object.entries(join.resonators))
     assert('1207612 -> dance_with_the_wolf (NOT swapped)',
         keyOf('1207', '1207612').join() === 'forte_heavy_dance_with_the_wolf');
 
+    // Qingxiao: two rows prefix her Basic 1 ids; the genre picks the owner (#128).
+    assert('1413010 -> basic_stringblade_1 by damage id',
+        keyOf('1413', '1413010').join() === 'basic_stringblade_1' && routeOf('1413', '1413010') === 'damageId');
+    assert('14130100 -> her Heavy Attack 2 key alone',
+        keyOf('1413', '14130100').join() === 'forte_heavy_heaven_s_reckoning_ephemeral_transcendence');
+
     // Denia's two forms have their own Intro each — a skillType is a KIND, not
     // a KEY, and the join must not collapse them onto one.
     assert('1211061 (form 1 QTE) -> intro_it_s_been_a_while', keyOf('1211', '1211061').join() === 'intro_it_s_been_a_while');
@@ -106,11 +112,19 @@ for (const [rid, rows] of Object.entries(join.resonators))
 
 // ── The shared id primitive ────────────────────────────────────────────────
 {
-    const rows = new Set(['1508404', '1508500', '120201']);
-    assert('longest prefix wins over a shorter one', resolveSkillId('15084040010', rows) === '1508404');
-    assert('a damage id with no owning row is refused', resolveSkillId('1508008001', rows) === null);
+    const rows = new Map([['1508404', 'heavy'], ['1508500', 'liberation'], ['120201', 'basic']]);
+    assert('the one row that prefixes the id owns it, whatever its genre', resolveSkillId('15084040010', rows, 'skill') === '1508404');
+    assert('a damage id with no owning row is refused', resolveSkillId('1508008001', rows, 'intro') === null);
     // Chixia files her rows with a bare, unpadded skill index.
-    assert('the de-zero-padded retry recovers Chixia-shaped ids', resolveSkillId('1202001001', rows) === '120201');
+    assert('the de-zero-padded retry recovers Chixia-shaped ids', resolveSkillId('1202001001', rows, 'basic') === '120201');
+
+    // Qingxiao's Basic 1 and Heavy Attack 2 rows both prefix both keys' ids (#128).
+    const tied = new Map([['1413010', 'basic'], ['14130100', 'heavy']]);
+    assert('a tie goes to the shorter row when its genre is the key\'s type', resolveSkillId('1413010010', tied, 'basic') === '1413010');
+    assert('a tie goes to the longer row when its genre is the key\'s type', resolveSkillId('14130100010', tied, 'heavy') === '14130100');
+    assert('a tie no row\'s genre settles is refused', resolveSkillId('1413010010', tied, 'liberation') === null);
+    assert('a tie two rows\' genres agree on is refused',
+        resolveSkillId('1413010010', new Map([['1413010', 'basic'], ['14130100', 'basic']]), 'basic') === null);
 }
 
 // ── Coverage ratchet ───────────────────────────────────────────────────────

@@ -1,5 +1,6 @@
 /**
  * Rover's timings come from the pinned FEMALE build, and nothing else is forced to be.
+ * Rover's dataset ids are pinned too, and preprocess refuses any other duplicate name.
  *
  *   node tests/rover-gender.test.mjs
  *
@@ -14,6 +15,7 @@
  * `bullet-timings.json`, which are gitignored and absent in CI.
  */
 import { readFileSync } from 'node:fs';
+import { keepOneRoverPerElement } from '../tools/rover-ids.mjs';
 
 const load = name => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
 const dataset = load('wuwa-data.json');
@@ -79,6 +81,34 @@ for (const rid of MALE_CHARACTERS) {
     assert(`${nameById.get(rid)} (${rid}) is male and keeps male assets (${male.length} of ${keys.length} keys)`,
         male.length > 0);
 }
+
+// DATASET IDS. Saved presets and curated Rover entries are keyed by these ids
+// with no migration, so the literal ids are the contract.
+const PINNED = { 'Rover: Electro': 1309, 'Rover: Aero': 1406, 'Rover: Spectro': 1501, 'Rover: Havoc': 1604 };
+const shippedRovers = dataset.resonators.filter(resonator => resonator.name.startsWith('Rover'));
+for (const [name, id] of Object.entries(PINNED)) {
+    assert(`the dataset ships ${name} as ${id}`,
+        shippedRovers.filter(rover => rover.name === name).map(rover => rover.id).join() === String(id));
+}
+
+const upstream = JSON.parse(readFileSync(new URL('../data/extracted-nanoka/character.json', import.meta.url), 'utf8'));
+const upstreamRoster = Object.entries(upstream).map(([id, entry]) => ({ id: Number(id), name: entry.en }));
+const keptIds = roster => keepOneRoverPerElement(roster).map(entry => entry.id).sort().join();
+const datasetIds = dataset.resonators.map(resonator => resonator.id).sort().join();
+assert('the pins reduce the upstream roster to exactly the dataset', keptIds(upstreamRoster) === datasetIds);
+assert('the pins decide, not the upstream order', keptIds([...upstreamRoster].reverse()) === datasetIds);
+
+function refusalOf(roster) {
+    try { keepOneRoverPerElement(roster); return null; } catch (error) { return error.message; }
+}
+const withEntry = (id, name) => [...upstreamRoster.filter(entry => entry.id !== id), { id, name }];
+const withoutId = id => upstreamRoster.filter(entry => entry.id !== id);
+assert('a new Rover element without a pin is refused', /Rover: Glacio.*1199/.test(refusalOf(withEntry(1199, 'Rover: Glacio'))));
+assert('a third id for a pinned Rover is refused', /Rover: Aero.*1499/.test(refusalOf(withEntry(1499, 'Rover: Aero'))));
+assert('a duplicate name outside Rover is refused', /Sanhua.*1199/.test(refusalOf(withEntry(1199, 'Sanhua'))));
+assert('a pinned id that vanished upstream is refused, not swapped for its twin', /1406/.test(refusalOf(withoutId(1406))));
+assert('a twin id reused for another resonator is refused, not dropped',
+    /1408/.test(refusalOf(withEntry(1408, 'Somebody Else'))));
 
 console.log(`\nrover-gender: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

@@ -2,6 +2,7 @@
  * P13 §1d — suggested-team "template" builds/teams: hidden from
  * listBuilds()/listTeams() by default (never auto-saved as real user data),
  * selectable when includeTemplates:true is passed (the Compare page picker).
+ * Also the remembered enemy level (#28), the one page preference stored here.
  *
  *   node tests/storage-templates.test.mjs
  */
@@ -17,7 +18,8 @@ globalThis.localStorage = {
     removeItem: k => ls.delete(k),
 };
 
-const { saveBuild, listBuilds, saveTeam, listTeams } = await import('../src/data/storage.js');
+const { saveBuild, listBuilds, saveTeam, listTeams, isValidEnemyLevel, readEnemyLevel, writeEnemyLevel } = await import('../src/data/storage.js');
+const { DEFAULT_ENEMY_LEVEL } = await import('../src/core/target.js');
 const { createBuild } = await import('../src/core/build.js');
 const { createTeam, setTeamSlot } = await import('../src/core/team.js');
 
@@ -62,6 +64,21 @@ const carlotta = d.resonators.find(r => r.id === 1107);
 
     const withTemplates = listTeams({ includeTemplates: true });
     assert('includeTemplates:true reveals the template team', withTemplates.some(t => t.id === templateTeam.id));
+}
+
+// ── Remembered enemy level (#28) ─────────────────────────────────────────────
+{
+    const ENEMY_LEVEL_KEY = 'wuwa-sim:enemyLevel';
+    assert('no stored enemy level reads as the default', readEnemyLevel() === DEFAULT_ENEMY_LEVEL);
+
+    writeEnemyLevel(100);
+    assert('a stored enemy level is read back', ls.has(ENEMY_LEVEL_KEY) && readEnemyLevel() === 100);
+
+    for (const corrupt of ['{not json', 'null', '"100"', '0', '121', '-5', '1e999', '{"level":100}', '[100]']) {
+        ls.set(ENEMY_LEVEL_KEY, corrupt);
+        assert(`stored ${corrupt} falls back to the default`, readEnemyLevel() === DEFAULT_ENEMY_LEVEL);
+    }
+    assert('the panel bounds 1 and 120 are valid', isValidEnemyLevel(1) && isValidEnemyLevel(120));
 }
 
 console.log(`\nstorage-templates: ${passed} passed, ${failed} failed`);

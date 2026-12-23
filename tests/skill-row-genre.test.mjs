@@ -48,8 +48,6 @@ const EXCEPTIONS = {
     '1202.heavy': UNVERIFIED + ' (120207 技能-移动射击强化退出, reached by the de-zero-pad fallback; damage Type 1 is heavy)',
     '1202.heavy_full_charge_heavy_attack': UNVERIFIED + ' (120207 技能-移动射击强化退出, as 1202.heavy)',
     '1412.forte_heavy_runic_outburst': UNVERIFIED + ' (1412202 强化重击; its damage is fired from AM_Attack03, rows 1412003/14120031)',
-    // Lily's damage 151240032 is Stage 3 by its rate (48%, the kit's Stage 3; the 120% Dodge Counter is 151240031).
-    '1512.basic_3': UNVERIFIED + ' (151240032 闪反普通攻击3, dodge-counter basic 3, genre 5; her plain Stage 3 row is 15124003 普通攻击3, genre 0)',
 };
 
 const mismatches = new Set();

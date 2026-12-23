@@ -7,12 +7,15 @@
  * completeness, plus a render smoke test that drives `open()` against a fake
  * DOM with items mapped from the real wuwa-data.json (same mapping the build
  * page uses), asserting key handoff markup is produced without throwing.
+ * Also the keyboard navigation the picker shares with the build page's menus
+ * (src/ui/list-navigation.js, #29).
  */
 
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { __test__, open, close } from '../src/ui/components/echo-picker-v2.js';
+import { startListNavigation } from '../src/ui/list-navigation.js';
 
 const { filterEchoes, ELEMENTS, ELEMENT_ORDER } = __test__;
 
@@ -134,6 +137,100 @@ const items = d.echoes.filter(e => e.name).map(e => ({
 
     close();
     assert('close() clears markup', lastHTML === '');
+}
+
+// ── Keyboard navigation shared by the popovers (#29) ─────────────────────────
+{
+    const keydownHandlers = new Set();
+    const body = { name: 'body' };
+    const element = (name) => ({
+        name, isConnected: true, attributes: {}, classes: new Set(), clicks: 0, scrolls: 0,
+        classList: null,
+        setAttribute(key, value) { this.attributes[key] = value; },
+        removeAttribute(key) { delete this.attributes[key]; },
+        focus() { document.activeElement = this; },
+        click() { this.clicks++; },
+        scrollIntoView() { this.scrolls++; },
+    });
+    const option = (name) => {
+        const node = element(name);
+        node.classList = { add: value => node.classes.add(value), remove: value => node.classes.delete(value) };
+        return node;
+    };
+    globalThis.document = {
+        activeElement: body, body,
+        addEventListener: (type, handler) => { if (type === 'keydown') keydownHandlers.add(handler); },
+        removeEventListener: (type, handler) => { if (type === 'keydown') keydownHandlers.delete(handler); },
+    };
+    const opener = element('opener');
+    const search = element('search');
+    const filterChip = element('chip');
+    const outsideInput = element('outside');
+    let options = [option('first'), option('second'), option('third')];
+    const container = {
+        isConnected: true,
+        contains: node => [search, filterChip, ...options].includes(node),
+        querySelectorAll: () => options,
+    };
+    const press = (key, modifiers = {}) => {
+        const event = { key, prevented: false, preventDefault() { this.prevented = true; }, ...modifiers };
+        for (const handler of [...keydownHandlers]) handler(event);
+        return event;
+    };
+    const highlighted = () => options.filter(node => node.classes.has('is-highlighted')).map(node => node.name).join();
+    let escapes = 0;
+    const start = () => startListNavigation({
+        container, optionSelector: '.option', getFocusOwner: () => search, onEscape: () => { escapes++; },
+    });
+
+    opener.focus();
+    let navigation = start();
+    assert('opening moves focus to the focus owner', document.activeElement === search);
+    assert('Enter without a highlight is left alone', !press('Enter').prevented && options.every(node => node.clicks === 0));
+    assert('typing keys are left to the search field', !press('a').prevented && highlighted() === '');
+
+    assert('ArrowDown is consumed and highlights the first option', press('ArrowDown').prevented && highlighted() === 'first');
+    assert('the focus owner points at the highlighted option', search.attributes['aria-activedescendant'] === options[0].id && !!options[0].id);
+    assert('focus stays in the search field', document.activeElement === search);
+    press('ArrowDown');
+    assert('only one option is highlighted at a time', highlighted() === 'second');
+    assert('the highlighted option is scrolled into view', options[1].scrolls === 1);
+    press('ArrowUp'); press('ArrowUp');
+    assert('ArrowUp wraps from the first option to the last', highlighted() === 'third');
+    press('ArrowDown');
+    assert('ArrowDown wraps from the last option to the first', highlighted() === 'first');
+    assert('arrows with a modifier are left alone', !press('ArrowDown', { shiftKey: true }).prevented && highlighted() === 'first');
+    assert('Enter picks the highlighted option', press('Enter').prevented && options[0].clicks === 1);
+
+    filterChip.focus();
+    assert('Enter on another focused control does not pick', !press('Enter').prevented && options[0].clicks === 1);
+    outsideInput.focus();
+    assert('arrows in a field outside the popover are left alone', !press('ArrowDown').prevented && highlighted() === 'first');
+    search.focus();
+
+    options = [option('fourth'), option('fifth')];
+    assert('Enter does not pick an option the list no longer shows', !press('Enter').prevented);
+    navigation.clearHighlight();
+    assert('clearHighlight drops the stale aria reference', !('aria-activedescendant' in search.attributes));
+    press('ArrowDown');
+    assert('a rebuilt list starts from its first option', highlighted() === 'fourth');
+
+    options = [];
+    assert('an empty list ignores arrows', !press('ArrowDown').prevented);
+
+    press('Escape');
+    assert('Escape calls onEscape', escapes === 1);
+    navigation.stop();
+    assert('stop() removes the key listener and returns focus to the opener', keydownHandlers.size === 0 && document.activeElement === opener);
+
+    navigation = start();
+    outsideInput.focus();
+    navigation.stop();
+    assert('stop() does not steal focus from outside the popover', document.activeElement === outsideInput);
+
+    start();
+    container.isConnected = false;
+    assert('a popover removed by page navigation stops listening on the next key', !press('ArrowDown').prevented && keydownHandlers.size === 0);
 }
 
 console.log(`\necho-picker-v2: ${passed} passed, ${failed} failed`);

@@ -16,7 +16,7 @@ import { readFileSync } from 'fs';
 import { createBuild } from '../src/core/build.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { weaponExternalGrants } from '../src/core/buffs/external-buffs.js';
-import { weaponConditionalContribution } from '../src/core/buffs/conditional-buffs.js';
+import { weaponConditionalContribution, teammateInflicterGrantBundle } from '../src/core/buffs/conditional-buffs.js';
 import { teamMemberBuildFor } from '../src/data/meta-loader.js';
 import { applyTeamRecipe } from '../src/ui/components/build-editor/suggested-teams-panel.js';
 
@@ -136,6 +136,39 @@ function compareTeam(label, slots, builds) {
     const team = compareTeam('Denia(Forged Dwarf Star)/Luuk/Baizhi', slots, slots.map(id => memberBuild(id, id === DENIA ? FORGED_DWARF_STAR : null)));
     team.gains(LUUK);
     team.unchanged(BAIZHI);
+}
+
+// ── "Effects of the same name cannot be stacked" (#127) ─────────────────────
+// A second Kumokiri wielder adds nothing for a member who already holds the
+// buff: Chisa, inflicting and wielding her own, deals the same with or without
+// Hiyuki also on Kumokiri. Hiyuki still gains (her own copy is new to her).
+{
+    const slots = [ZHEZHI, CHISA, HIYUKI];
+    const oneWielder = slots.map(id => memberBuild(id, id === CHISA ? KUMOKIRI : null));
+    const twoWielders = slots.map(id => memberBuild(id, id === CHISA || id === HIYUKI ? KUMOKIRI : null));
+    const one = memberDamage(slots, oneWielder, dataset);
+    const two = memberDamage(slots, twoWielders, dataset);
+    assert(`#127: a second Kumokiri wielder does not stack onto Chisa (${one.get(CHISA)} vs ${two.get(CHISA)})`,
+        one.get(CHISA) > 0 && one.get(CHISA) === two.get(CHISA));
+}
+{
+    const rank1 = (weaponExternalGrants(dataset, KUMOKIRI, 1) ?? []).filter(grant => grant.recipientInflicts);
+    const rank2 = (weaponExternalGrants(dataset, KUMOKIRI, 2) ?? []).filter(grant => grant.recipientInflicts);
+    const inflicts = new Set(['glacio_chafe']);
+    const glacio = (bundle) => Object.values(bundle.dmgByElement ?? {}).reduce((sum, value) => sum + value, 0);
+    assert('#127: two teammates with the same buff ids pay one copy',
+        glacio(teammateInflicterGrantBundle([rank1, rank1], [], inflicts)) === glacio(teammateInflicterGrantBundle([rank1], [], inflicts)));
+    assert('#127: a teammate copy the member already holds pays nothing',
+        glacio(teammateInflicterGrantBundle([rank1], rank1, inflicts)) === 0);
+    // Each rank's buff removes the other ranks' (RemoveBuffWithTags), so the last
+    // one applied is held: the lists arrive latest first, and an own copy is latest.
+    const only = (grants) => glacio(teammateInflicterGrantBundle([grants], [], inflicts));
+    assert('#127: of two ranks, the last applied is held, not the sum and not the larger',
+        only(rank2) > only(rank1)
+        && glacio(teammateInflicterGrantBundle([rank1, rank2], [], inflicts)) === only(rank1)
+        && glacio(teammateInflicterGrantBundle([rank2, rank1], [], inflicts)) === only(rank2));
+    assert('#127: a teammate copy at another rank does not add to the member\'s own',
+        glacio(teammateInflicterGrantBundle([rank2], rank1, inflicts)) === 0);
 }
 
 console.log(`\ninflicter-team-grant: ${failed === 0 ? 'all passed' : `${failed} failed`}`);
