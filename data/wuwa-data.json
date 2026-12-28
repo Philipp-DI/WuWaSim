@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-28T20:30:45.523Z",
+  "generatedAt": "2026-12-28T21:32:39.736Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -831,13 +831,16 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillType": "skill",
+                "phrase": "Resonance Skill (drops Euphonia)"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 20
               },
-              "durationSeconds": 20
+              "durationSeconds": 20,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1103411001 (20 s). Baizhi is taken to pick up her own Euphonia."
             }
           ]
         },
@@ -956,13 +959,16 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillType": "skill",
+                "phrase": "Resonance Skill (drops Euphonia)"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 20
               },
-              "durationSeconds": 20
+              "durationSeconds": 20,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1103426000 (20 s, team)."
             }
           ]
         }
@@ -2113,20 +2119,27 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill_chime",
+                  "skill_ruyi",
+                  "skill_ding",
+                  "skill_mask"
+                ],
+                "phrase": "Antique Appraisal"
               },
               "window": {
-                "type": "persist"
+                "type": "seconds",
+                "seconds": 7
               },
               "stackable": true,
               "perStack": 0.15,
               "maxStacks": 4,
               "stackTrigger": {
-                "type": "castMatch",
-                "skillType": "skill",
-                "phrase": null
+                "type": "unknown"
               },
-              "stackSeconds": 7
+              "stackSeconds": 7,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1106000081 (7 s). Scroll Divination is a Resonance Skill too but grants no stack, so a by-type count would be wrong: one stack, reported as unknown."
             }
           ]
         }
@@ -4515,7 +4528,7 @@
           ],
           "effects": [
             {
-              "stat": "multiplierUp",
+              "stat": "dmgBonus",
               "value": 0.1,
               "element": null,
               "skillType": null,
@@ -4526,11 +4539,23 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "liberation_cosmos_frolicking_1",
+                  "liberation_cosmos_frolicking_2",
+                  "liberation_cosmos_frolicking_3",
+                  "liberation_4",
+                  "heavy_cosmos_heavy_attack",
+                  "liberation_cosmos_rampage_damage",
+                  "liberation_cosmos_dodge_counter",
+                  "forte_heavy_cosmos_rupture_damage"
+                ],
+                "phrase": "a Cosmos Rave move"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "thisCast"
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1203802003 raises attribute 15 (additive DMG Bonus). Enemy attacks are not modelled, so HP stays above 70%."
             }
           ]
         },
@@ -5395,15 +5420,22 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "forte_heavy_flaming_sacrifice",
+                  "liberation"
+                ],
+                "phrase": "Flaming Sacrifice / Radiance of Fealty"
               },
               "window": {
-                "type": "persist"
+                "type": "thisCast"
               },
               "skillKeys": [
+                "forte_heavy_flaming_sacrifice",
                 "liberation"
               ],
-              "scopeSource": "configdb"
+              "scopeSource": "configdb",
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1205301002, scoped to both skills. The same sentence's 15% DEF ignore (1205301003) has no slot."
             }
           ]
         }
@@ -5719,11 +5751,23 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillType": "liberation",
+                "phrase": "Radiance of Fealty grants Fiery Feather"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "untilConsumed",
+                "consumedBy": {
+                  "skillKeys": [
+                    "forte_heavy_flaming_sacrifice"
+                  ]
+                },
+                "seconds": 10
+              },
+              "skillKeys": [
+                "forte_heavy_flaming_sacrifice"
+              ],
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1205301001: 10 s, scoped to Flaming Sacrifice, removed by it."
             }
           ]
         }
@@ -5817,11 +5861,12 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "always"
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1206000700 has no duration and needs only the inherent's own unlock tag; \"during Mid-air Attacks\" describes the interruption resistance."
             }
           ]
         }
@@ -5909,10 +5954,23 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "forte_heavy_returned_from_ashes",
+                  "midair_mid_air_attack_1",
+                  "midair_mid_air_attack_1_charged_attack",
+                  "midair_mid_air_attack_1_flip",
+                  "midair_mid_air_attack_1_slash",
+                  "midair_mid_air_attack_2",
+                  "midair_mid_air_attack_2_charged_attack",
+                  "midair_mid_air_attack_2_flip",
+                  "midair_mid_air_attack_3",
+                  "midair_mid_air_attack_3_flip"
+                ],
+                "phrase": "Mid-air Attack / Returned from Ashes"
               },
               "window": {
-                "type": "persist"
+                "type": "thisCast"
               },
               "skillKeys": [
                 "forte_heavy_returned_from_ashes",
@@ -5926,7 +5984,8 @@
                 "midair_mid_air_attack_3",
                 "midair_mid_air_attack_3_flip"
               ],
-              "scopeSource": "configdb"
+              "scopeSource": "configdb",
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1206999021."
             }
           ]
         },
@@ -6659,36 +6718,48 @@
               "value": 0.1,
               "element": 2,
               "skillType": null,
-              "teamWide": false,
+              "teamWide": true,
               "condition": "Resonators with [Pack Hunt] gain a 6% ATK increase, and 10% Fusion DMG Bonus when they attack Overlord Class or Calamity",
               "conditionKind": "situational",
               "structuralTrigger": null,
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "liberation_skill_damage"
+                ],
+                "phrase": "Fire-Kissed Glory grants Pack Hunt"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "seconds",
+                "seconds": 35
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 12079000111/12079000140: 35 s, whole team. The sim's target is a boss, so the Overlord/Calamity condition holds."
             },
             {
               "stat": "atkRatio",
               "value": 0.06,
               "element": null,
               "skillType": null,
-              "teamWide": false,
+              "teamWide": true,
               "condition": "Resonators with [Pack Hunt] gain a 6% ATK increase, and 10% Fusion DMG Bonus when they attack Overlord Class or Calamity",
               "conditionKind": "situational",
               "structuralTrigger": null,
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "liberation_skill_damage"
+                ],
+                "phrase": "Fire-Kissed Glory grants Pack Hunt"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "seconds",
+                "seconds": 35
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 12079000111/12079000140: 35 s, whole team."
             },
             {
               "stat": "elementBonus",
@@ -6748,13 +6819,24 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill_feral_fang",
+                  "heavy_wolf_s_gnawing",
+                  "heavy_wolf_s_claw",
+                  "midair_firestrike",
+                  "liberation_skill_damage",
+                  "forte_heavy_dance_with_the_wolf",
+                  "forte_heavy_dance_with_the_wolf_climax"
+                ],
+                "phrase": "the listed Wildfire Banner actions"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 8
               },
-              "durationSeconds": 8
+              "durationSeconds": 8,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 12071200102 (8 s)."
             }
           ]
         }
@@ -7055,13 +7137,18 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "__echo__"
+                ],
+                "phrase": "Echo Skill"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 20
               },
-              "durationSeconds": 20
+              "durationSeconds": 20,
+              "_resolvedVia": "2026-12-28 (#31): Kit: any member's Echo Skill, 20 s. Only Galbrena's own cast is a trigger here; teammates' casts are not seen."
             }
           ]
         },
@@ -11068,10 +11155,10 @@
           ],
           "effects": [
             {
-              "stat": "multiplierUp",
+              "stat": "dmgBonus",
               "value": 0.1,
               "element": null,
-              "skillType": "skill",
+              "skillType": null,
               "teamWide": false,
               "condition": "The damage of Resonance Skill Lightning Execution is increased by 10% when hitting targets marked with Sinner's Mark, an",
               "conditionKind": "situational",
@@ -11079,16 +11166,25 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "intro",
+                  "liberation",
+                  "basic_1",
+                  "basic_2",
+                  "basic_3",
+                  "basic_4"
+                ],
+                "phrase": "applies Sinner's Mark"
               },
               "window": {
-                "type": "seconds",
-                "seconds": 4
+                "type": "persist"
               },
               "durationSeconds": 4,
               "skillKeys": [
                 "skill_lightning_execution_damage"
-              ]
+              ],
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1302912010 raises attribute 15 (additive DMG Bonus) against either mark, so Chameleon Cipher swapping Sinner's Mark for Punishment Mark does not end it."
             },
             {
               "stat": "atkRatio",
@@ -11102,16 +11198,20 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill_lightning_execution_damage"
+                ],
+                "phrase": "Lightning Execution on a Sinner's Mark"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 4
               },
               "durationSeconds": 4,
-              "skillKeys": [
-                "skill_lightning_execution_damage"
-              ]
+              "skillKeys": null,
+              "scopeSource": "configdb",
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1302912020: ATK for 4 s. The row has no skill scope: Lightning Execution is the trigger."
             }
           ]
         }
@@ -11598,11 +11698,23 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill"
+                ],
+                "phrase": "Thunder Wedge placed"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "untilConsumed",
+                "consumedBy": {
+                  "skillKeys": [
+                    "liberation",
+                    "skill_rumbling_spark_damage"
+                  ]
+                },
+                "seconds": 12
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1303700115, granted by the Liberation itself. The Wedge lasts 12 s; the Liberation and Rumbling Spark detonate it."
             }
           ]
         },
@@ -13152,14 +13264,19 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "forte_heavy_flashing_thunder_spell_harmony"
+                ],
+                "phrase": "Flashing Thunder Spell: Harmony"
               },
               "window": {
-                "type": "persist"
+                "type": "thisCast"
               },
               "skillKeys": [
                 "forte_heavy_flashing_thunder_spell_harmony"
-              ]
+              ],
+              "_resolvedVia": "2026-12-28 (#31): db_buff 13078000201, scoped to that skill."
             }
           ]
         },
@@ -16568,13 +16685,35 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "basic_1",
+                  "basic_2",
+                  "basic_3",
+                  "basic_4",
+                  "basic_5",
+                  "heavy",
+                  "basic_windborne_strike_damage",
+                  "basic_abyssal_slash_damage",
+                  "midair_mid_air_attack",
+                  "basic_banner_of_triumph_damage",
+                  "midair_mid_air_attack_follow_up",
+                  "basic_dodge_counter",
+                  "skill",
+                  "liberation_lance_of_qingloong_1",
+                  "liberation_lance_of_qingloong_2",
+                  "liberation_lance_of_qingloong_3",
+                  "intro",
+                  "forte_heavy_emerald_storm_finale_damage"
+                ],
+                "phrase": "any of Jiyan's attacks"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 8
               },
-              "durationSeconds": 8
+              "durationSeconds": 8,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1404802002 (8 s)."
             }
           ]
         }
@@ -16809,20 +16948,27 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "forte_heavy_emerald_storm_finale_damage"
+                ],
+                "phrase": "Emerald Storm: Finale"
               },
               "window": {
-                "type": "persist"
+                "type": "thisCast"
               },
               "stackable": true,
               "perStack": 1.2,
               "maxStacks": 2,
               "stackTrigger": {
-                "type": "unknown"
+                "type": "resource",
+                "resource": "Momentum",
+                "consumed": true
               },
               "skillKeys": [
                 "forte_heavy_emerald_storm_finale_damage"
-              ]
+              ],
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1404910008 (+120% per stack); Momentum is a gauge in RESOURCE_DEFS."
             }
           ]
         }
@@ -18671,11 +18817,14 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "stateEnter",
+                "state": "lunar cycle"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "stateBound",
+                "state": "lunar cycle"
+              },
+              "_resolvedVia": "2026-12-28 (#31): Lunar Cycle is a state in STATE_DEFS (db_buff tag row 1410100002, 15 s)."
             }
           ]
         },
@@ -18728,10 +18877,12 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "stateEnter",
+                "state": "lunar cycle"
               },
               "window": {
-                "type": "persist"
+                "type": "stateBound",
+                "state": "lunar cycle"
               },
               "skillKeys": [
                 "basic_moonbow_basic_attack_1",
@@ -18744,7 +18895,8 @@
                 "forte_heavy_enhanced_arc_beyond_the_edge",
                 "skill_arc_beyond_the_edge"
               ],
-              "scopeSource": "configdb"
+              "scopeSource": "configdb",
+              "_resolvedVia": "2026-12-28 (#31): Lunar Cycle is a state in STATE_DEFS (db_buff tag row 1410100002, 15 s)."
             }
           ]
         },
@@ -22139,16 +22291,21 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "intro_discernment"
+                ],
+                "phrase": "Discernment"
               },
               "window": {
-                "type": "persist"
+                "type": "thisCast"
               },
               "skillKeys": [
                 "intro_discernment",
                 "intro_enlightenment"
               ],
-              "scopeSource": "configdb"
+              "scopeSource": "configdb",
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1505402142. Only Discernment triggers it; skill-join.json also maps the row's skill to Enlightenment."
             }
           ]
         }
@@ -23075,13 +23232,19 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill_targeted_action",
+                  "skill_forcible_riposte"
+                ],
+                "phrase": "Targeted Action / Forcible Riposte"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 14
               },
-              "durationSeconds": 14
+              "durationSeconds": 14,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 150723102 (14 s)."
             }
           ]
         },
@@ -25881,13 +26044,18 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill_deadlock"
+                ],
+                "phrase": "Deadlock"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 8
               },
-              "durationSeconds": 8
+              "durationSeconds": 8,
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1511200008 (8 s)."
             },
             {
               "stat": "multiplierUp",
@@ -27555,7 +27723,7 @@
           ],
           "effects": [
             {
-              "stat": "multiplierUp",
+              "stat": "dmgBonus",
               "value": 0.2,
               "element": null,
               "skillType": null,
@@ -27566,11 +27734,17 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "skill_crimson_erosion_2"
+                ],
+                "phrase": "Crimson Erosion 2 applies Incinerating Will"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "seconds",
+                "seconds": 12
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1602310301 raises attribute 15 (additive DMG Bonus); the mark lasts 12 s."
             }
           ]
         },
@@ -27653,11 +27827,12 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "always"
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1602310604: the first 15% is permanent. The second needs HP below 60% and stays unpaid."
             }
           ]
         },
@@ -29210,7 +29385,14 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "__echo__",
+                  "skill_flickering_reverie",
+                  "forte_heavy_perception_drain",
+                  "liberation_flowing_suffocation"
+                ],
+                "phrase": "Echo Skill"
               },
               "window": {
                 "type": "seconds",
@@ -29223,7 +29405,8 @@
               "stackTrigger": {
                 "type": "unknown"
               },
-              "stackSeconds": 10
+              "stackSeconds": 10,
+              "_resolvedVia": "2026-12-28 (#31): Flickering Reverie, Perception Drain and Flowing Suffocation are considered Echo Skill casts. One stack, reported as unknown."
             }
           ]
         }
@@ -29887,13 +30070,19 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "__echo__",
+                  "basic_scarlet_coda"
+                ],
+                "phrase": "Echo Skill"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 30
               },
-              "durationSeconds": 30
+              "durationSeconds": 30,
+              "_resolvedVia": "2026-12-28 (#31): Scarlet Coda is considered an Echo Skill cast."
             }
           ]
         },
@@ -30443,11 +30632,22 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "intro_skybound_feather",
+                  "basic_azure_sword_stance_4",
+                  "basic_feather_sword_stance_4",
+                  "forte_heavy_azure_sword_stance",
+                  "forte_heavy_feather_sword_stance",
+                  "liberation_hush_of_a_thousand_voices"
+                ],
+                "phrase": "inflicts Havoc Bane"
               },
               "window": {
-                "type": "persist"
-              }
+                "type": "seconds",
+                "seconds": 30
+              },
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1610007607 (30 s)."
             }
           ]
         }
@@ -30611,22 +30811,19 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "forte_heavy_azure_sword_stance"
+                ],
+                "phrase": "Heavy Attack - Azure Sword Stance"
               },
               "window": {
-                "type": "persist"
+                "type": "thisCast"
               },
               "skillKeys": [
-                "basic_azure_sword_stance_1",
-                "basic_azure_sword_stance_2",
-                "basic_azure_sword_stance_3",
-                "basic_azure_sword_stance_4",
-                "midair_azure_sword_stance",
-                "basic_dodge_counter_azure_sword_stance",
-                "skill_sword_stance_switch_azure",
-                "forte_heavy_sword_stance_flow_azure",
                 "forte_heavy_azure_sword_stance"
-              ]
+              ],
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1610006021, scoped to that heavy. Its 25 s cooldown is not modelled."
             },
             {
               "stat": "critDmg",
@@ -30640,12 +30837,25 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "forte_heavy_feather_sword_stance"
+                ],
+                "phrase": "Heavy Attack - Feather Sword Stance"
               },
               "window": {
-                "type": "persist"
+                "type": "untilConsumed",
+                "consumedBy": {
+                  "skillKeys": [
+                    "forte_basic_havoc_in_bloom_3",
+                    "forte_heavy_dodge_counter_havoc_in_bloom_3"
+                  ]
+                },
+                "seconds": 15,
+                "includesTriggerCast": true
               },
               "skillKeys": [
+                "forte_heavy_feather_sword_stance",
                 "forte_heavy_feather_sword_stance_feather_fall",
                 "forte_basic_havoc_in_bloom_1",
                 "forte_basic_havoc_in_bloom_2",
@@ -30653,7 +30863,8 @@
                 "forte_heavy_dodge_counter_havoc_in_bloom_1",
                 "forte_heavy_dodge_counter_havoc_in_bloom_2",
                 "forte_heavy_dodge_counter_havoc_in_bloom_3"
-              ]
+              ],
+              "_resolvedVia": "2026-12-28 (#31): db_buff 1610006023 (15 s), whose skill scope includes the heavy itself. Its 25 s cooldown is not modelled."
             },
             {
               "stat": "critDmg",

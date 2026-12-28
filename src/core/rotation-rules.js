@@ -224,6 +224,13 @@ export const STATE_DEFS = Object.freeze({
           exit:  { mode: 'consumedBy', keys: ['liberation_inward_vision', 'liberation_blade_liberation'] } },
     ],
 
+    // Iuno (#31): the Lunar Cycle tag lasts 15 s (db_buff 1410100002); Absolute Fullness ends it.
+    1410: [
+        { name: 'Lunar Cycle',
+          enter: { keys: ['liberation', 'skill_closing_refrain'] },
+          exit:  { mode: 'secondsOrConsumedBy', seconds: 15, keys: ['forte_heavy_absolute_fullness'] } },
+    ],
+
     // Jinhsi — Incarnation state is entered via Liberation / the empowered skill
     // and powers the Incarnation basic/heavy chains.
     1304: [
@@ -1342,6 +1349,17 @@ export const RESOURCE_DEFS = Object.freeze({
         gains: { liberation: 4 },
         spendAll: ['forte_heavy_flaming_sacrifice'],
     }],
+    // Jiyan S6 (#31): "Every time Heavy Attack, Intro Skill Tactical Strike or Resonance
+    // Skill Windqueller is used" (db_buff 1404906001). Each Lance of Qingloong is a Heavy
+    // Attack by its skill genre, so it counts. No channel holds the stacks.
+    1404: [{
+        name: 'Momentum',
+        minChain: 6,
+        cap: 2,
+        gains: { heavy: 1, intro: 1, skill: 1,
+            liberation_lance_of_qingloong_1: 1, liberation_lance_of_qingloong_2: 1, liberation_lance_of_qingloong_3: 1 },
+        spendAll: ['forte_heavy_emerald_storm_finale_damage'],
+    }],
     // Camellya (#18): the Ephemeral +100 Pistils is kit text only; her hits spend them (`hitEnergy`).
     // Not wired: +4 Concerto per 10 Pistils (1603906030); Budding Mode ending on an empty Pistil gauge.
     1603: [{
@@ -1952,7 +1970,7 @@ function withHitGains(def, gauge, chainLevel) {
 }
 
 function curatedResourceDefs(resonatorId, caps, chainLevel) {
-    const defs = RESOURCE_DEFS[Number(resonatorId)] ?? [];
+    const defs = (RESOURCE_DEFS[Number(resonatorId)] ?? []).filter(def => (def.minChain ?? 0) <= chainLevel);
     if (defs.length === 0) return defs;
     return defs.map(def => {
         const chained = chainOverrideFor(def.chainOverrides, chainLevel);

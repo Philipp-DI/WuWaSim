@@ -1118,5 +1118,24 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         jinhsiEntering > 0 && jinhsiEntering <= 50);
 }
 
+// ── Jiyan S6 Momentum (#31): the Finale pays 120% per stack it consumes ──────
+{
+    const jiyan = dataset.resonators.find(resonator => resonator.id === 1404);
+    const finale = 'forte_heavy_emerald_storm_finale_damage';
+    const finaleDamage = (chain, casts) => {
+        const rotation = [...casts, finale];
+        const build = { ...setChain(createBuild(jiyan), chain), rotation };
+        return simulateRotation({ build, dataset, target: DEFAULT_TARGET }).steps.at(-1).stepNonCrit;
+    };
+    const perStack = casts => finaleDamage(6, casts) / finaleDamage(6, []);
+    assert('one Resonance Skill cast is one stack', Math.abs(perStack(['skill']) - 2.2) < 1e-6);
+    assert('a Lance of Qingloong is a Heavy Attack, so it is one stack too',
+        Math.abs(perStack(['liberation_lance_of_qingloong_1']) - 2.2) < 1e-6);
+    assert('stacks stop at two', Math.abs(perStack(['skill', 'skill', 'skill']) - 3.4) < 1e-6);
+    assert('a Finale spends every stack', finaleDamage(6, ['skill', finale]) === finaleDamage(6, [finale]));
+    assert('below S6 the gauge does not exist',
+        !resourceDefsForResonator(1404, dataset, 5).some(def => def.name === 'Momentum'));
+}
+
 console.log(`rotation-resources: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

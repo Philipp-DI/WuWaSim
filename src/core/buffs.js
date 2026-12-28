@@ -509,9 +509,13 @@ function isEffectOnAtStep(effect, ctx) {
             // the same identifier shape as triggers ({skillKeys} or
             // {skillType}); re-triggering after consumption re-arms the buff.
             // Authored via data/effect-overrides.json (2026-07-05).
+            // `seconds` also ends it that long after the fire;
+            // `includesTriggerCast` turns it on for the triggering cast itself.
             if (trig.type !== 'castMatch' || (trig.skillKeys == null && trig.skillType == null)) return false;
+            if (win.includesTriggerCast && castMatchIsThisStep(trig, ctx)) return true;
             const tEnd = mostRecentFireEnd(trig, ctx);
             if (tEnd == null) return false;
+            if (win.seconds != null && ctx.startTime >= tEnd + win.seconds) return false;
             const cEnd = win.consumedBy ? mostRecentFireEnd(win.consumedBy, ctx) : null;
             return cEnd == null || cEnd < tEnd;
         }

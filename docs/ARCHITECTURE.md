@@ -188,6 +188,9 @@ Key mechanics shared by the windowed paths (4–6):
   `formulaType` —, `stateEnter`, `modeMatch`, or `stepHeal > 0` for
   heal-triggered sets) and stays live for its window (`seconds`, `persist`,
   `stateBound`, `untilConsumed`, `always`, `thisCast`).
+  `untilConsumed` takes two optional fields: `seconds` (it also expires that long
+  after the fire) and `includesTriggerCast` (it is on for the triggering cast too).
+  An Echo Skill cast has no phrase type: a trigger names it as `skillKeys: ['__echo__']`.
   `thisCast` is the odd one: ON only for the triggering cast ITSELF, for a buff
   phrased "when casting X, that cast gains …" (Changli's Secret Strategist).
   `persist` cannot express it — its castMatch check reads strictly EARLIER

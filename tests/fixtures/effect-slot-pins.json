@@ -3,9 +3,16 @@
     "1102": {
       "S6.0": "f08ee92eb6 atkRatio · After an Ice Prism or a Glacier is detonated, al"
     },
+    "1103": {
+      "IH0.0": "ee24e2392e atkRatio · Euphonia ATK of the Resonators who pick up Eupho",
+      "S6.0": "f9eef580a0 elementBonus · When Euphonia is picked up, increase the Glacio "
+    },
     "1104": {
       "S3.0": "c0f816ad2d skillTypeBonus · During Resonance Liberation Lion's Vigor, Lingya",
       "S6.0": "ba494b3ae7 skillTypeBonus · In the Forte Circuit Striding Lion state, during"
+    },
+    "1106": {
+      "S6.0": "5ff039602c critDmg · Each stack increases Youhu's Crit. DMG by 15%."
     },
     "1107": {
       "S1.0": "4bdc425c09 critRate · When Carlotta deals DMG to a target inflicted wi"
@@ -21,19 +28,32 @@
       "S2.0": "e99071c017 amplify · While casting Resonance Liberation - Clear As Da"
     },
     "1203": {
-      "S1.0": "c15a9c1186 elementBonus · When Basic Attack hits a target, Encore's Fusion"
+      "S1.0": "c15a9c1186 elementBonus · When Basic Attack hits a target, Encore's Fusion",
+      "IH0.0": "9eb4ce0f9b multiplierUp · During the Resonance Liberation Cosmos Rave, whe"
     },
     "1204": {
       "S3.0": "0c8379b6f1 critDmg · During Resonance Liberation Burning Rhapsody, th"
     },
     "1205": {
       "S2.0": "60bb9fd812 critRate · Enflamement increases Changli's Crit. Rate by 25",
-      "IH0.0": "93832d4136 elementBonus · When casting Basic Attack: True Sight - Conquest"
+      "IH0.0": "93832d4136 elementBonus · When casting Basic Attack: True Sight - Conquest",
+      "SK0.0": "86ef4f1106 atkRatio · When Changli releases Heavy Attack [Flaming Sacr",
+      "IH1.0": "c5c033ab5c elementBonus · Casting Heavy Attack Flaming Sacrifice or Resona"
+    },
+    "1206": {
+      "S2.0": "e698acd379 critRate · Casting Mid-air Attack and Returned from Ashes i",
+      "IH1.0": "e7a7c0713d elementBonus · Brant's resistance to interruption is increased "
+    },
+    "1207": {
+      "SK1.0": "12d7923f80 atkRatio · Lupa's ATK is increased by 12% for 8s when perfo",
+      "SK0.0": "7b8991fcd2 elementBonus · Resonators with [Pack Hunt] gain a 6% ATK increa",
+      "SK0.1": "71a64814f5 atkRatio · Resonators with [Pack Hunt] gain a 6% ATK increa"
     },
     "1208": {
       "S1.0": "dcb6df7fee critDmg · When casting Resonance Skill - Ascent of Malice,",
       "S6.1": "70e950f2af amplify · When casting Resonance Skill - Ascent of Malice,",
-      "IH0.0": "67251f7d29 amplify · Each stack Amplifies the DMG directly dealt by G"
+      "IH0.0": "67251f7d29 amplify · Each stack Amplifies the DMG directly dealt by G",
+      "S4.0": "6da9633722 dmgBonus · When Resonators in the team cast Echo Skill, all"
     },
     "1210": {
       "IH1.1": "553803130a amplify · With 3 stacks, Resonance Liberation Heavenfall E",
@@ -51,13 +71,21 @@
       "S3.0": "28088d1b62 elementBonus · During the Resonance Liberation Deathblade Gear "
     },
     "1302": {
-      "S4.0": "cf445577b6 atkRatio · When Forte Circuit Judgment Strike hits a target"
+      "S4.0": "cf445577b6 atkRatio · When Forte Circuit Judgment Strike hits a target",
+      "IH1.0": "94a586879a multiplierUp · The damage of Resonance Skill Lightning Executio",
+      "IH1.1": "8838d48aa7 atkRatio · The damage of Resonance Skill Lightning Executio"
+    },
+    "1303": {
+      "S5.0": "04b884af49 skillTypeBonus · When Resonance Skill Thunder Wedge is on the fie"
     },
     "1304": {
       "S3.0": "f449f15d90 atkRatio · Each stack of Immortal's Descendancy increases J"
     },
     "1306": {
       "S2.0": "bcec74dba2 critRate · - Crown of Wills provides additional effects: Ea"
+    },
+    "1307": {
+      "S1.0": "4882baf9f6 critRate · The Crit. Rate of Resonance Liberation - Flashin"
     },
     "1311": {
       "IH0.0": "4061ea4904 atkRatio · While in Resonance Mode - Unison, when Hsin cast",
@@ -66,12 +94,23 @@
     "1402": {
       "S6.0": "0d9d6f24ab atkRatio · After casting Mid-air Attack Feather Release, th"
     },
+    "1404": {
+      "IH1.0": "b2a4b5bf8d critDmg · When Jiyan's attacks hit a target, Jiyan's Crit.",
+      "S6.0": "1ac5dc504b multiplierUp · Resonance Liberation Emerald Storm: Finale will "
+    },
+    "1410": {
+      "S1.0": "635cc27acd atkRatio · When Iuno is in Lunar Cycle, her ATK is increase",
+      "S3.0": "e4455260e9 amplify · When Iuno is in Lunar Cycle, DMG dealt by Moonbo"
+    },
     "1412": {
       "S6.1": "936543c327 amplify · Innate Gift? gains following effects: - Each sta",
       "S6.2": "008709eebd defIgnore · - Each stack causes Runic Outburst, Runic Chain "
     },
     "1504": {
       "IH1.0": "9332dedf5a atkRatio · Casting Energized Pounce or Energized Rebound in"
+    },
+    "1505": {
+      "S6.1": "f37733213c critDmg · Casting Intro Skill Discernment increases Shorek"
     },
     "1506": {
       "S1.0": "aca8fb7ec5 multiplierUp · When in Absolution, Resonance Liberation Dawn of",
@@ -81,8 +120,14 @@
       "S3.1": "5bc6b64d8d multiplierUp · When in Confession, the DMG Multiplier of Heavy ",
       "IH1.0": "6186af98d7 elementBonus · When in the Absolution status and Confession sta"
     },
+    "1507": {
+      "S1.0": "147a7a0bd7 elementBonus · Casting Targeted Action or Forcible Riposte give"
+    },
     "1510": {
       "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional"
+    },
+    "1511": {
+      "SK2.0": "a4fd387669 elementBonus · Lucy's Spectro DMG Bonus is increased by 65% for"
     },
     "1513": {
       "S4.0": "7e63006229 multiplierUp · The DMG Multiplier of the Tune Rupture DMG added"
@@ -91,20 +136,29 @@
       "S5.0": "9279f01fac multiplierUp · The damage of Forte Circuit Power Shift is incre",
       "S6.0": "a71d9e76d1 multiplierUp · The damage of Taoqi's Basic Attack and Heavy Att"
     },
+    "1602": {
+      "S2.0": "8ea17f4bd5 multiplierUp · When Danjin attacks a target with Resonance Skil",
+      "S5.0": "e797fd8fe8 elementBonus · Danjin's Havoc DMG Bonus is increased by 15%, an"
+    },
     "1603": {
       "S3.1": "a1b08654db atkRatio · When in Budding Mode, Camellya's ATK is increase",
       "S6.0": "ba1e035bfa multiplierUp · The DMG Multiplier of Forte Circuit's Sweet Drea"
     },
     "1607": {
-      "S4.0": "e0855ef014 healingBonus · When in Mirage, Healing Bonus is increased by 25"
+      "S4.0": "e0855ef014 healingBonus · When in Mirage, Healing Bonus is increased by 25",
+      "IH1.0": "9e7839e25c elementBonus · Casting Echo Skill gives 6% Havoc DMG Bonus for "
     },
     "1608": {
       "S2.1": "b793958efe multiplierUp · Aftersound now additionally increases the DMG Mu",
-      "S3.1": "893d4a7266 atkRatio · Targets hit by Enhanced Attack - Hecate: Cadenza"
+      "S3.1": "893d4a7266 atkRatio · Targets hit by Enhanced Attack - Hecate: Cadenza",
+      "S4.0": "564af832d7 dmgBonus · Casting Echo Skill grants 20% Attribute DMG Bonu"
     },
     "1610": {
       "IH0.0": "35608125dd amplify · When a target has 1 to 3 stacks of Havoc Bane, e",
-      "IH0.1": "07fe2ffa69 amplify · When a target has 4 to 6 stacks of Havoc Bane, e"
+      "IH0.1": "07fe2ffa69 amplify · When a target has 4 to 6 stacks of Havoc Bane, e",
+      "SK0.0": "07f05299a0 critDmg · When casting [Heavy Attack - Azure Sword Stance]",
+      "SK0.1": "88b56a61c1 critDmg · While Yangyang: Xuanling is the active Resonator",
+      "S6.0": "546ca7de9c amplify · While Voice Flux is active, targets take 40% mor"
     }
   },
   "persisted": {
@@ -194,7 +248,7 @@
       "S4.0": "0de504e8ef elementBonus · Heavy Attack Cosmos Rupture increases the Fusion",
       "S5.0": "30d19786c0 skillTypeBonus · Resonance Skill DMG Bonus is increased by 35%.",
       "S6.0": "a414ecac5a atkRatio · During Resonance Liberation Cosmos Rave, Encore ",
-      "IH0.0": "9eb4ce0f9b multiplierUp · During the Resonance Liberation Cosmos Rave, whe",
+      "IH0.0": "5efff71a17 dmgBonus · During the Resonance Liberation Cosmos Rave, whe",
       "IH1.0": "315bfa807c elementBonus · When Resonance Skill Flaming Woolies or Resonanc"
     },
     "1204": {
@@ -330,7 +384,7 @@
       "S3.0": "ec3491c05f multiplierUp · Forte Circuit Judgment Strike's DMG multiplier i",
       "S4.0": "cf445577b6 atkRatio · When Forte Circuit Judgment Strike hits a target",
       "IH0.0": "67a3175956 critRate · After using Resonance Skill Magnetic Roar, Yinli",
-      "IH1.0": "94a586879a multiplierUp · The damage of Resonance Skill Lightning Executio",
+      "IH1.0": "ee0cef349d dmgBonus · The damage of Resonance Skill Lightning Executio",
       "IH1.1": "8838d48aa7 atkRatio · The damage of Resonance Skill Lightning Executio"
     },
     "1303": {
@@ -668,7 +722,7 @@
     },
     "1602": {
       "S1.0": "2441ec8fcf atkRatio · When Danjin attacks a target with Resonance Skil",
-      "S2.0": "8ea17f4bd5 multiplierUp · When Danjin attacks a target with Resonance Skil",
+      "S2.0": "1ecac709ea dmgBonus · When Danjin attacks a target with Resonance Skil",
       "S3.0": "5d2ece2862 skillTypeBonus · Resonance Liberation DMG Bonus is increased by 3",
       "S4.0": "3bfdc137be critRate · When Danjin has more than 60 \"Ruby Blossom\", her",
       "S5.0": "e797fd8fe8 elementBonus · Danjin's Havoc DMG Bonus is increased by 15%, an",

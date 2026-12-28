@@ -15,6 +15,24 @@
         }
       }
     },
+    "1103": {
+      "IH0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillType": "skill",
+          "phrase": "Resonance Skill (drops Euphonia)"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1103411001 (20 s). Baizhi is taken to pick up her own Euphonia."
+      },
+      "S6.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillType": "skill",
+          "phrase": "Resonance Skill (drops Euphonia)"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1103426000 (20 s, team)."
+      }
+    },
     "1104": {
       "S3.0": {
         "trigger": {
@@ -40,6 +58,28 @@
           "seconds": 3
         },
         "_resolvedVia": "2026-08-01 state-tracker pass: \"In the Forte Circuit Striding Lion state, during the first 3s after every Resonance Skill Mountain Roamer, the Basic Attack DMG Bonus for Lingyang's next Basic Attack is increased by 100%.\" Two conditions, one expressible window: the 3s-after-cast is the tighter, and Mountain Roamer is a Striding Lion skill so the state is implied by the cast rather than dropped."
+      }
+    },
+    "1106": {
+      "S6.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_chime",
+            "skill_ruyi",
+            "skill_ding",
+            "skill_mask"
+          ],
+          "phrase": "Antique Appraisal"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 7
+        },
+        "stackTrigger": {
+          "type": "unknown"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1106000081 (7 s). Scroll Divination is a Resonance Skill too but grants no stack, so a by-type count would be wrong: one stack, reported as unknown."
       }
     },
     "1107": {
@@ -108,6 +148,27 @@
           "skillType": "basic"
         },
         "_resolvedVia": "2026-07-05 Tier-1 override batch: 'When Basic Attack hits a target, Encore's Fusion DMG Bonus is increased by 3%, stacking up to 4 time(s) for 6s.' — clean castMatch(basic) with a resolvable stack trigger (same event stacks and refreshes)."
+      },
+      "IH0.0": {
+        "stat": "dmgBonus",
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_cosmos_frolicking_1",
+            "liberation_cosmos_frolicking_2",
+            "liberation_cosmos_frolicking_3",
+            "liberation_4",
+            "heavy_cosmos_heavy_attack",
+            "liberation_cosmos_rampage_damage",
+            "liberation_cosmos_dodge_counter",
+            "forte_heavy_cosmos_rupture_damage"
+          ],
+          "phrase": "a Cosmos Rave move"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1203802003 raises attribute 15 (additive DMG Bonus). Enemy attacks are not modelled, so HP stays above 70%."
       }
     },
     "1204": {
@@ -154,6 +215,125 @@
         "window": {
           "type": "thisCast"
         }
+      },
+      "SK0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillType": "liberation",
+          "phrase": "Radiance of Fealty grants Fiery Feather"
+        },
+        "window": {
+          "type": "untilConsumed",
+          "consumedBy": {
+            "skillKeys": [
+              "forte_heavy_flaming_sacrifice"
+            ]
+          },
+          "seconds": 10
+        },
+        "skillKeys": [
+          "forte_heavy_flaming_sacrifice"
+        ],
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1205301001: 10 s, scoped to Flaming Sacrifice, removed by it."
+      },
+      "IH1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_flaming_sacrifice",
+            "liberation"
+          ],
+          "phrase": "Flaming Sacrifice / Radiance of Fealty"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "skillKeys": [
+          "forte_heavy_flaming_sacrifice",
+          "liberation"
+        ],
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1205301002, scoped to both skills. The same sentence's 15% DEF ignore (1205301003) has no slot."
+      }
+    },
+    "1206": {
+      "S2.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_returned_from_ashes",
+            "midair_mid_air_attack_1",
+            "midair_mid_air_attack_1_charged_attack",
+            "midair_mid_air_attack_1_flip",
+            "midair_mid_air_attack_1_slash",
+            "midair_mid_air_attack_2",
+            "midair_mid_air_attack_2_charged_attack",
+            "midair_mid_air_attack_2_flip",
+            "midair_mid_air_attack_3",
+            "midair_mid_air_attack_3_flip"
+          ],
+          "phrase": "Mid-air Attack / Returned from Ashes"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1206999021."
+      },
+      "IH1.0": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1206000700 has no duration and needs only the inherent's own unlock tag; \"during Mid-air Attacks\" describes the interruption resistance."
+      }
+    },
+    "1207": {
+      "SK1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_feral_fang",
+            "heavy_wolf_s_gnawing",
+            "heavy_wolf_s_claw",
+            "midair_firestrike",
+            "liberation_skill_damage",
+            "forte_heavy_dance_with_the_wolf",
+            "forte_heavy_dance_with_the_wolf_climax"
+          ],
+          "phrase": "the listed Wildfire Banner actions"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 12071200102 (8 s)."
+      },
+      "SK0.0": {
+        "teamWide": true,
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_skill_damage"
+          ],
+          "phrase": "Fire-Kissed Glory grants Pack Hunt"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 35
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 12079000111/12079000140: 35 s, whole team. The sim's target is a boss, so the Overlord/Calamity condition holds."
+      },
+      "SK0.1": {
+        "teamWide": true,
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_skill_damage"
+          ],
+          "phrase": "Fire-Kissed Glory grants Pack Hunt"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 35
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 12079000111/12079000140: 35 s, whole team."
       }
     },
     "1208": {
@@ -281,6 +461,16 @@
           "stack": "Fated End"
         },
         "_resolvedVia": "2026-10-03 (OPEN-ITEMS 2, the \"ICD-gated enemy debuff\"): Oathbound Hunt had trigger AND stackTrigger both 'unknown' and a scope of skillType 'skill' that NO hit of hers can read, so it was dead three times over. The VALUES were already right from the parser (perStack 0.05, maxStacks 4, stackSeconds 5.5) — only the stack SOURCE and the scope were missing. SCOPE: \"Each stack Amplifies the DMG directly dealt by Galbrena's Normal Attack, Resonance Skill, Forte Circuit, Resonance Liberation, Intro Skill, and Outro Skill\" is a MECHANICAL list of inputs, not a list of damage buckets, and the game's own ROW LABELS are what resolve it: the leading category of a label is the move's KIND and a trailing · Forte Circuit is provenance. Read as buckets the clause would be nearly inert — her kit reads only heavy/echo/intro/outro, so four of the six named categories have no hit at all. Read by label it omits exactly ONE category, Heavy Attack, excluding all six Heavy keys (plain Volley of Death AND Forte Flamewing Verdict) and admitting the other 21. That is why the list is written instead of \"all her damage\", and why \"Forte Circuit\" is in it rather than redundant: it is the catch-all for Hellstride and Hellsent Barrage, whose labels lead with Forte Circuit rather than another category. Both Heavy Attacks TRIGGER the stack and do not benefit from it, which is coherent. STACKS: TARGET_STACK_DEFS[1208] 'Fated End' — the ICD is per LISTED SKILL, not per category (maintainer-confirmed: \"each same skill may only apply 1 stack every 5 secs; using different skills in succession builds the stacks much quicker\"). The kit's closing sentence proves it: Encroach and Ravage are both mechanically Resonance Skills reading the Heavy bucket, so \"considered the same type of skill\" says NOTHING under a per-category reading and real work under a per-skill one. WINDOW kept as parsed ('seconds' 5.5, the stack lifetime) and armed by the applying casts: a stack applied by the last listed cast expires exactly when the window does, and a cast whose group is still on ICD opens the window while the count is 0, which pays 0. The count is what gates this effect, exactly as Denia's per-Dark-Core multiplier is gated by arithmetic."
+      },
+      "S4.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "__echo__"
+          ],
+          "phrase": "Echo Skill"
+        },
+        "_resolvedVia": "2026-12-28 (#31): Kit: any member's Echo Skill, 20 s. Only Galbrena's own cast is a trigger here; teammates' casts are not seen."
       }
     },
     "1210": {
@@ -316,6 +506,60 @@
           "phrase": "Forte Circuit Judgment Strike hits a target"
         },
         "_resolvedVia": "2026-07-05 Tier-1 override batch: 'When Forte Circuit Judgment Strike hits a target, the ATK of all team members is increased by 20% for 12s.' Team-wide propagation is handled separately by the existing TEAM_RECIPIENT_RE text match in buffs.js."
+      },
+      "IH1.0": {
+        "stat": "dmgBonus",
+        "skillType": null,
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro",
+            "liberation",
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4"
+          ],
+          "phrase": "applies Sinner's Mark"
+        },
+        "window": {
+          "type": "persist"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1302912010 raises attribute 15 (additive DMG Bonus) against either mark, so Chameleon Cipher swapping Sinner's Mark for Punishment Mark does not end it."
+      },
+      "IH1.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_lightning_execution_damage"
+          ],
+          "phrase": "Lightning Execution on a Sinner's Mark"
+        },
+        "skillKeys": null,
+        "scopeSource": "configdb",
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1302912020: ATK for 4 s. The row has no skill scope: Lightning Execution is the trigger."
+      }
+    },
+    "1303": {
+      "S5.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill"
+          ],
+          "phrase": "Thunder Wedge placed"
+        },
+        "window": {
+          "type": "untilConsumed",
+          "consumedBy": {
+            "skillKeys": [
+              "liberation",
+              "skill_rumbling_spark_damage"
+            ]
+          },
+          "seconds": 12
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1303700115, granted by the Liberation itself. The Wedge lasts 12 s; the Liberation and Rumbling Spark detonate it."
       }
     },
     "1304": {
@@ -331,6 +575,21 @@
       "S2.0": {
         "maxStacks": 2,
         "_resolvedVia": "2026-07-31 gauge-engine increment 1: 'Crown of Wills provides additional effects: Each stack increases Augusta's Crit. Rate by 20%.' states no cap because the cap is declared on the SIBLING node S1 ('The max stack of Crown of Wills is increased to 2'). Chain levels are cumulative, so at S2 the cap IS 2. Cross-NODE cap references are out of descStackCap's reach by design (it reads one description)."
+      }
+    },
+    "1307": {
+      "S1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_flashing_thunder_spell_harmony"
+          ],
+          "phrase": "Flashing Thunder Spell: Harmony"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 13078000201, scoped to that skill."
       }
     },
     "1311": {
@@ -365,6 +624,77 @@
         }
       }
     },
+    "1404": {
+      "IH1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4",
+            "basic_5",
+            "heavy",
+            "basic_windborne_strike_damage",
+            "basic_abyssal_slash_damage",
+            "midair_mid_air_attack",
+            "basic_banner_of_triumph_damage",
+            "midair_mid_air_attack_follow_up",
+            "basic_dodge_counter",
+            "skill",
+            "liberation_lance_of_qingloong_1",
+            "liberation_lance_of_qingloong_2",
+            "liberation_lance_of_qingloong_3",
+            "intro",
+            "forte_heavy_emerald_storm_finale_damage"
+          ],
+          "phrase": "any of Jiyan's attacks"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1404802002 (8 s)."
+      },
+      "S6.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_emerald_storm_finale_damage"
+          ],
+          "phrase": "Emerald Storm: Finale"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Momentum",
+          "consumed": true
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1404910008 (+120% per stack); Momentum is a gauge in RESOURCE_DEFS."
+      }
+    },
+    "1410": {
+      "S1.0": {
+        "trigger": {
+          "type": "stateEnter",
+          "state": "lunar cycle"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "lunar cycle"
+        },
+        "_resolvedVia": "2026-12-28 (#31): Lunar Cycle is a state in STATE_DEFS (db_buff tag row 1410100002, 15 s)."
+      },
+      "S3.0": {
+        "trigger": {
+          "type": "stateEnter",
+          "state": "lunar cycle"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "lunar cycle"
+        },
+        "_resolvedVia": "2026-12-28 (#31): Lunar Cycle is a state in STATE_DEFS (db_buff tag row 1410100002, 15 s)."
+      }
+    },
     "1504": {
       "IH1.0": {
         "trigger": {
@@ -376,6 +706,21 @@
           "phrase": "Casting Energized Pounce or Energized Rebound"
         },
         "_resolvedVia": "2026-07-05 Tier-1 override batch: 'Casting Energized Pounce or Energized Rebound increases ATK by 10% for 5s.' Both casts grant the same buff (OR)."
+      }
+    },
+    "1505": {
+      "S6.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro_discernment"
+          ],
+          "phrase": "Discernment"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1505402142. Only Discernment triggers it; skill-join.json also maps the row's skill to Enlightenment."
       }
     },
     "1506": {
@@ -468,6 +813,19 @@
         "_resolvedVia": "MAINTAINER-DIRECTED 2026-10-04: model the DESCRIPTION. The text names FOUR skills — Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name — while ConfigDB (buff-facts.json) scopes this node's own values to TWO, Runic Outburst and Runic Soliskin. The maintainer cannot verify in game (no S6 Sigrika) but judges the description unambiguous and a 2-vs-4 error too large to have gone unnoticed, so the text wins and the disagreement is FLAGGED rather than resolved. Two framing corrections from the same review: this is a FORTE CIRCUIT question, not an S6 one — [Innate Gift?] is declared in her Forte and S6 only modifies it — and S3 raises its max stacks from 2 to 4, which S6 requires. That independently confirms `maxStacks: 4` here: both ceilings the kit states divide to it, 60%/15% and 30%/7.5%. STILL OFF: the stack source is [Innate Gift?], obtained on a Schemata of Runes cast only while [Soliskin Vitality] is at least 30, and Soliskin Vitality is gained 10 at a time \"when any nearby Resonators in the team cast Echo Skill\" — so SOLO she cannot reach the threshold from one echo cast, and the income is team-composition dependent in the lane rotation-resources.js cannot see. The same blocker as Galbrena's Afterflame. This override therefore fixes the SCOPE only; `scaleEffect` still reports the count as underivable. Additionally for THIS bullet: the 2-key scope it previously carried came from ConfigDB and was stamped `scopeSource: configdb` by applyBuffFacts, so this override deliberately REPLACES a data-derived scope with the text's — the one place in the project where that direction is taken, and only on the maintainer's explicit instruction."
       }
     },
+    "1507": {
+      "S1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_targeted_action",
+            "skill_forcible_riposte"
+          ],
+          "phrase": "Targeted Action / Forcible Riposte"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 150723102 (14 s)."
+      }
+    },
     "1510": {
       "S6.1": {
         "perStack": 0.4,
@@ -496,6 +854,44 @@
         "_wiredVia": "2026-10-02 (OPEN-ITEMS 2): the blocker recorded in _resolvedVia below was wrong on BOTH halves — the stack source is neither Tune Break nor unresolvable, and the #7 wiring it waited on is not needed. His Forte Circuit states the whole gauge in its own section: 'Casting any form of [Aureole of Execution] grants 1 of [Endnotes on the Endgame]', 'stacking up to 3 times', 'Casting [Rewritten in Winter’s Margins] or switching to another Resonator removes all stacks' — now RESOURCE_DEFS[1510]. MEASURED BEFORE THE FIX: this effect was entirely OFF (trigger 'unknown' resolves to no application), so an S6 build's Liberation dealt EXACTLY the same damage as an S2 one — perStack/maxStacks were corrected in 2026-07-31's increment 1 and nothing could ever read them. The trigger names the three Aureole FORMS and only those: Golden Reflux is the base Resonance Skill that Aureole REPLACES, while Golden Impale and Ichor Deposit are follow-ups a form spawns, not forms of it. Window 'persist' is safe BECAUSE the count is the gauge — the Liberation's own spendAll zeroes it, so the effect self-scopes to zero on every step after, exactly as Denia's per-Dark-Core multiplier does.",
         "_resolvedVia": "2026-07-31 gauge-engine increment 1: 'Each stack of Endnotes on the Endgame additionally grants Resonance Liberation Rewritten in Winter's Margins 40% DMG Bonus, up to 120%.' pctNear() reads the first % AFTER the 'DMG Bonus' keyword and so captured the 120% CEILING as the per-stack value (1.20). The kit states 40% per stack to a 120% ceiling = 3 stacks. Stack source is Tune Break DMG dealt by teammates — unresolvable until OPEN-ITEMS #7 wires computeTuneBreakDamage.",
         "_reslotted": "2026-08-08 was S6.0. The node's FIRST clause ('all forms of Resonance Skill Aureole of Execution, Ichor Deposit, and Mid-air Attack - Gavel of Earthshaker deal 30% more DMG') is a needsScope amplify that used to be DROPPED as unscopable and is now bound to those five keys, so it occupies S6.0 and Endnotes moved down one. The slot is positional by design (CLAUDE.md) — an effect COUNT change re-slots everything after it."
+      }
+    },
+    "1511": {
+      "SK2.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_deadlock"
+          ],
+          "phrase": "Deadlock"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1511200008 (8 s)."
+      }
+    },
+    "1602": {
+      "S2.0": {
+        "stat": "dmgBonus",
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_crimson_erosion_2"
+          ],
+          "phrase": "Crimson Erosion 2 applies Incinerating Will"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 12
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1602310301 raises attribute 15 (additive DMG Bonus); the mark lasts 12 s."
+      },
+      "S5.0": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1602310604: the first 15% is permanent. The second needs HP below 60% and stays unpaid."
       }
     },
     "1603": {
@@ -580,6 +976,19 @@
           "type": "stateBound",
           "state": "mirage"
         }
+      },
+      "IH1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "__echo__",
+            "skill_flickering_reverie",
+            "forte_heavy_perception_drain",
+            "liberation_flowing_suffocation"
+          ],
+          "phrase": "Echo Skill"
+        },
+        "_resolvedVia": "2026-12-28 (#31): Flickering Reverie, Perception Drain and Flowing Suffocation are considered Echo Skill casts. One stack, reported as unknown."
       }
     },
     "1608": {
@@ -598,6 +1007,17 @@
       "S3.1": {
         "suppress": true,
         "_resolvedVia": "2026-07-05: misparse, not a self-buff at all. Full text: 'Targets hit by Enhanced Attack - Hecate: Cadenza will have their ATK reduced by 20% for 15s.' — an ENEMY ATK debuff, parsed as a self atkRatio buff. This engine doesn't model incoming-damage-taken (enemy ATK is not a resonator stat), so the effect is out of scope, not a fixable trigger/window — suppressed rather than misapplied as a +20% self ATK buff."
+      },
+      "S4.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "__echo__",
+            "basic_scarlet_coda"
+          ],
+          "phrase": "Echo Skill"
+        },
+        "_resolvedVia": "2026-12-28 (#31): Scarlet Coda is considered an Echo Skill cast."
       }
     },
     "1610": {
@@ -630,6 +1050,72 @@
           "type": "none",
           "phrase": "target holds Havoc Bane in this band"
         }
+      },
+      "SK0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_azure_sword_stance"
+          ],
+          "phrase": "Heavy Attack - Azure Sword Stance"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "skillKeys": [
+          "forte_heavy_azure_sword_stance"
+        ],
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1610006021, scoped to that heavy. Its 25 s cooldown is not modelled."
+      },
+      "SK0.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_feather_sword_stance"
+          ],
+          "phrase": "Heavy Attack - Feather Sword Stance"
+        },
+        "window": {
+          "type": "untilConsumed",
+          "consumedBy": {
+            "skillKeys": [
+              "forte_basic_havoc_in_bloom_3",
+              "forte_heavy_dodge_counter_havoc_in_bloom_3"
+            ]
+          },
+          "seconds": 15,
+          "includesTriggerCast": true
+        },
+        "skillKeys": [
+          "forte_heavy_feather_sword_stance",
+          "forte_heavy_feather_sword_stance_feather_fall",
+          "forte_basic_havoc_in_bloom_1",
+          "forte_basic_havoc_in_bloom_2",
+          "forte_basic_havoc_in_bloom_3",
+          "forte_heavy_dodge_counter_havoc_in_bloom_1",
+          "forte_heavy_dodge_counter_havoc_in_bloom_2",
+          "forte_heavy_dodge_counter_havoc_in_bloom_3"
+        ],
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1610006023 (15 s), whose skill scope includes the heavy itself. Its 25 s cooldown is not modelled."
+      },
+      "S6.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro_skybound_feather",
+            "basic_azure_sword_stance_4",
+            "basic_feather_sword_stance_4",
+            "forte_heavy_azure_sword_stance",
+            "forte_heavy_feather_sword_stance",
+            "liberation_hush_of_a_thousand_voices"
+          ],
+          "phrase": "inflicts Havoc Bane"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 30
+        },
+        "_resolvedVia": "2026-12-28 (#31): db_buff 1610007607 (30 s)."
       }
     },
     "1213": {
@@ -704,18 +1190,11 @@
       "S3.1": "Snow Rust tiered unlock (chain modification of IH0's tiered unlock) — chain effects stay display-only per CLAUDE.md (bespoke per character, not mechanically applied), unlike IH0 itself which is now resolved via distinctApplicatorTierContribution (conditional-buffs.js), see overrides.1108.IH0.*. Deferred 2026-06-27; resolution scope narrowed 2026-06-28.",
       "S6.1": "Same Snow Rust mechanic (chain modification of IH0's tiered unlock). Deferred 2026-06-27, same reason as S3.1. Renumbered from S6.0 on 2026-08-07: S6 gained a leading effect once the +500% Crit. DMG clause became readable (the game scopes it by BulletIds, see data/buff-facts.json), which shifted every slot below it by one."
     },
-    "1205": {
-      "IH0.0": "Fusion DMG Bonus (5%/stack of Enflamement, correctly extracted, but maxStacks not captured — should be 4, matching Enflamement's own cap) only applies to the SAME True Sight Conquest/Charge cast that's currently active, scaled by Enflamement at that moment — not a time-windowed buff. Per maintainer 2026-06-27: 'elementBonus is always global, never skill-specific — for that, skill-type-specific buffs exist', but the current schema has no 'instantaneous, scoped to the exact step that fired it, stack-scaled' bonus kind either (skillTypeBonus is duration/window-based once active, same as everything else). Needs a new resolution kind: apply only to the damage instance of the triggering cast itself. Maintainer flagged the source text as 'a bit murky' on exactly how it composes with simultaneous DMG instances. Deferred 2026-06-27.",
-      "IH1.0": "Same instantaneous/non-windowed gap as IH0.0 (applies only to the same Heavy Attack Flaming Sacrifice / Liberation cast that fires it, not a duration buff). ADDITIONALLY: the extracted value (0.15) is WRONG — pctNear() grabbed the trailing '15%' from '...ignores 15% of the target's DEF' instead of the actual '20% Fusion DMG Bonus' earlier in the same sentence (DMG Bonus keyword match position is between the two numbers; pctNear only scans forward). The DEF-ignore 15% is also an entirely separate, currently unextracted effect (a defShred-type bonus, not elementBonus) bundled in the same source sentence. Do not reuse 0.15 as the Fusion DMG Bonus value when this is eventually built — it should be 0.20, plus a new sibling DEF-ignore effect at 0.15. Deferred 2026-06-27."
-    },
     "1211": {
       "S3.1": "\"When the number of Dark Cores reaches the limit, casting Basic Attack - Stagecraft Form Stage 4 or Resonance Skill Phantom Bubble - Stagecraft Form consumes all Dark Cores and increases the DMG Multiplier of this skill by 1200%.\" Two things block it: Dark Cores are a resource gauge the sim does not track, and \"this skill\" names neither of the two casts it could be, so skill-scope.mjs has nothing to bind. Resolves OFF. Deferred 2026-08-07."
     },
     "1506": {
       "S2.1": "\"When in Confession, Silent Prayer grants 120% more DMG Amplification for Spectro Frazzle.\" The amplify lands on the STATUS's damage, not on Phoebe's hits — a different formula entirely (enemy-status.js has no crit and no gear stat). Applying it as a Spectro amplify on her skills would be a 120% error in her favour. Belongs to the affliction-damage lane. Deferred 2026-08-07."
-    },
-    "1607": {
-      "IH1.0": "\"Casting Echo Skill gives 6% Havoc DMG Bonus for 10s, stacking up to 2 times.\" The trigger is a real cast, but an Echo Skill emits no phrase type — phraseTypesForStep (sim.js) has no 'echo' branch, so no castMatch trigger can ever see one. Resolving it needs the echo cast wired into the trigger vocabulary, which is its own change. Deferred 2026-08-07."
     },
     "1509": {
       "S3.1": "Premixed Hue stacks are driven by a continuous 'Lumiflow' resource gauge (gain 1 stack/1s in combat or /0.5s out of combat while Lumiflow >= 120, lose stacks below that threshold, reset to 0 when Additive Color ends, max 25) — no time-based threshold-gated resource gauge exists in the engine. Different in kind from a discrete castMatch trigger; needs the same class of new infra as Hiyuki's Snow Rust (a continuous-resource accumulator), not a one-line override. Deferred 2026-06-27."

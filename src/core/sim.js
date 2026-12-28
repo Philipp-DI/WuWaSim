@@ -849,6 +849,18 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const firedKeys = new Set();
     const lastFireEndByKey = new Map(carryInFires?.keys ?? []);
     const fireCountByKey = new Map();
+    // Records a cast so LATER steps' triggers see it. `endTime` is the freeze-aware
+    // gameEnd, so a 'seconds' window decays on the in-game clock.
+    const registerFire = (skillKey, phraseTypes, endTime) => {
+        for (const phraseType of phraseTypes) {
+            firedTypes.add(phraseType);
+            lastFireEndByType.set(phraseType, endTime);
+            fireCountByType.set(phraseType, (fireCountByType.get(phraseType) ?? 0) + 1);
+        }
+        firedKeys.add(skillKey);
+        lastFireEndByKey.set(skillKey, endTime);
+        fireCountByKey.set(skillKey, (fireCountByKey.get(skillKey) ?? 0) + 1);
+    };
     const condNamesByStep = [];   // conditional buff names active at each step index
     // per step: the ACTIVE kit DEF-ignore / RES-shred clauses, for the status lane
     const targetEffectsByStep = [];
@@ -939,17 +951,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             // Herssen S4, the only team-wide buff a Tune Break grants). Uses
             // gameEnd like every other fire, so the window decays on the same
             // clock this step just stopped.
-            {
-                const endT = stepTimes.gameEnd[i];
-                for (const phraseType of phraseTypesForStep('tuneBreak')) {
-                    firedTypes.add(phraseType);
-                    lastFireEndByType.set(phraseType, endT);
-                    fireCountByType.set(phraseType, (fireCountByType.get(phraseType) ?? 0) + 1);
-                }
-                firedKeys.add(skillKey);
-                lastFireEndByKey.set(skillKey, endT);
-                fireCountByKey.set(skillKey, (fireCountByKey.get(skillKey) ?? 0) + 1);
-            }
+            registerFire(skillKey, phraseTypesForStep('tuneBreak'), stepTimes.gameEnd[i]);
             cursor += stepDuration;
             continue;
         }
@@ -983,6 +985,9 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
                 cursor += stepDuration;
                 continue;
             }
+
+            // An Echo Skill has no phrase type, so a trigger names it by step key.
+            registerFire(skillKey, [], stepTimes.gameEnd[i]);
 
             const stepDamage = resolved.totalExpected ?? 0;
             totalCrit += resolved.totalCrit ?? 0;
@@ -1142,15 +1147,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // Register this step's trigger fires so LATER steps can see them. Uses
         // gameEnd (freeze-aware) so a cast's 'seconds' window decays against the
         // in-game clock — matching the gameTime ctx.startTime above.
-        const endT = stepTimes.gameEnd[i];
-        for (const phraseType of phraseTypesForStep(skillDef.skillType)) {
-            firedTypes.add(phraseType);
-            lastFireEndByType.set(phraseType, endT);
-            fireCountByType.set(phraseType, (fireCountByType.get(phraseType) ?? 0) + 1);
-        }
-        firedKeys.add(skillKey);
-        lastFireEndByKey.set(skillKey, endT);
-        fireCountByKey.set(skillKey, (fireCountByKey.get(skillKey) ?? 0) + 1);
+        registerFire(skillKey, phraseTypesForStep(skillDef.skillType), stepTimes.gameEnd[i]);
         cursor += stepDuration;
     }
 

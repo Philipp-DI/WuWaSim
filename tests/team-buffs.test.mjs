@@ -197,10 +197,15 @@ function build(id, sonataId, rot = null, chain = 0) {
         (r.memberStackedBuffWindows.get(1102) ?? []).some(w => w.teamWide && /\+10% ATK/.test(w.name)));
     assert('a following Carlotta receives it in-window',
         (r.memberSteps.get(1107) ?? []).some(step => (step.activeBuffNames ?? []).some(n => /\+10% ATK · Sanhua/.test(n))));
-    // Baizhi S6 ("when Euphonia is PICKED UP" — a player action, not a cast)
-    // has no honest cast trigger → stays flat, exactly as before.
-    const baizhi = teamWideContribution(build(1103, 1, null, 6), resonatorOf(1103));
-    assert('Baizhi S6 (pickup-triggered) honestly stays in the flat bundle', Math.abs((baizhi.dmgByElement[1] ?? 0) - 0.12) < 1e-9);
+    // Baizhi S6: only her Resonance Skill drops Euphonia, and the buff lasts 20 s from
+    // the pickup (#31), so it is a window. Lucy S4 waits on a status no cast names: flat.
+    const baizhiBuild = build(1103, 1, null, 6);
+    assert('Baizhi S6 opens a 20 s window on her Resonance Skill',
+        teamWideWindowSpecs(baizhiBuild, resonatorOf(1103)).some(spec => spec.key === 'S6.0'
+            && spec.triggerSkillType === 'skill' && spec.seconds === 20));
+    assert('…and is not also paid flat', !teamWideContribution(baizhiBuild, resonatorOf(1103)).dmgByElement[1]);
+    assert('Lucy S4 (no cast trigger) honestly stays in the flat bundle',
+        Math.abs(teamWideContribution(build(1511, 1, null, 4), resonatorOf(1511)).dmgAll - 0.2) < 1e-9);
 }
 
 // ── a STACKING team window counts its own trigger's fires (#20): Lupa S2 ─────

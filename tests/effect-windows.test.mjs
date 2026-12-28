@@ -52,6 +52,17 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('untilConsumed: no consumedBy spec → stays on after trigger',
         effectsActiveAtStep([{ effect: { ...eff, window: { type: 'untilConsumed' } }, key: 'S1.0' }],
             ctx({ heavy: 2.0, skill: 3.0 })).length === 1);
+
+    const timed = [{ effect: { ...eff, window: { ...eff.window, seconds: 10 } }, key: 'S1.0' }];
+    assert('untilConsumed with seconds: ON inside the timer',
+        effectsActiveAtStep(timed, { ...ctx({ heavy: 95.0 }) }).length === 1);
+    assert('untilConsumed with seconds: OFF once the timer runs out unconsumed',
+        effectsActiveAtStep(timed, ctx({ heavy: 85.0 })).length === 0);
+    const self = [{ effect: { ...eff, window: { ...eff.window, includesTriggerCast: true } }, key: 'S1.0' }];
+    assert('untilConsumed with includesTriggerCast: ON for the triggering cast itself',
+        effectsActiveAtStep(self, { ...ctx({}), stepKey: 'heavy', stepTypes: ['heavy'] }).length === 1);
+    assert('untilConsumed without includesTriggerCast: OFF on the triggering cast',
+        effectsActiveAtStep(unlocked, { ...ctx({}), stepKey: 'heavy', stepTypes: ['heavy'] }).length === 0);
 }
 
 // ── Live: Denia S6 window + stance/state windows with consumers ──────────────
@@ -93,6 +104,38 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('Breakdown Form names the cast that entered it',
         brk?.enteredBy === 'liberation_final_act_stagecraft_form');
     assert('a stance on from step 0 names no entering cast', stag?.enteredBy === null);
+}
+
+// ── Live: curated triggers put each effect on exactly the casts the kit names (#31) ──
+{
+    const target = { level: 90, atkLv: 90, resistances: { 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.1, 5: 0.1, 6: 0.1 } };
+    // The steps of `rotation` during which the effect in `slot` is on.
+    const stepsOn = (resonatorId, chain, slot, rotation, equip = build => build) => {
+        const resonator = d.resonators.find(entry => entry.id === resonatorId);
+        const build = equip({ ...setChain(createBuild(resonator), chain), rotation });
+        const sim = simulateRotation({ build, dataset: d, target });
+        return sim.effectWindows.filter(effectWindow => effectWindow.key === slot)
+            .flatMap(({ startStep, endStep }) => rotation.map((_, i) => i).filter(i => i >= startStep && i <= endStep)).join(',');
+    };
+    const onSteps = (name, expected, ...args) => {
+        const actual = stepsOn(...args);
+        assert(`${name}: expected steps [${expected}], got [${actual}]`, actual === expected);
+    };
+
+    onSteps('Changli: only the first Flaming Sacrifice after the Liberation has Fiery Feather', '1',
+        1205, 0, 'SK0.0', ['liberation', 'forte_heavy_flaming_sacrifice', 'forte_heavy_flaming_sacrifice']);
+    onSteps('Iuno: Lunar Cycle runs from the Liberation until Absolute Fullness', '1,2',
+        1410, 1, 'S1.0', ['intro', 'liberation', 'forte_heavy_flux_moonbow', 'forte_heavy_absolute_fullness']);
+    onSteps('Xuanling: Streaming Storm covers its own Heavy to Havoc in Bloom 3', '1,2,3,4,5',
+        1610, 0, 'SK0.1', ['basic_feather_sword_stance_4', 'forte_heavy_feather_sword_stance',
+            'forte_heavy_feather_sword_stance_feather_fall', 'forte_basic_havoc_in_bloom_1',
+            'forte_basic_havoc_in_bloom_2', 'forte_basic_havoc_in_bloom_3', 'forte_basic_havoc_in_bloom_1']);
+    const anyEcho = d.echoes.find(echo => echo.activeSkill?.energyGain > 0);
+    onSteps('Phrolova S4: her own Echo Skill cast fires the trigger', '1',
+        1608, 4, 'S4.0', ['__echo__', 'basic_1'],
+        build => ({ ...build, echoes: [{ ...build.echoes?.[0], id: anyEcho.id }, ...(build.echoes ?? []).slice(1)] }));
+    onSteps('Phrolova S4: an __echo__ step with no echo equipped casts nothing', '',
+        1608, 4, 'S4.0', ['__echo__', 'basic_1'], build => ({ ...build, echoes: [] }));
 }
 
 // ── A state window names its entering cast, not just its closer ──────────────

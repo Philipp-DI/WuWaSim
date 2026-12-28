@@ -186,7 +186,7 @@ for (const resonator of dataset.resonators) {
 
     // Each entry below was hand-checked against the kit text in wuwa-data.json.
     const expected = {
-        '1106 S6.0':  { max: 4,    perStack: 0.15,  trigger: 'skill' },   // Youhu — Sky Blue
+        '1106 S6.0':  { max: 4,    perStack: 0.15,  trigger: null    },   // Youhu — Sky Blue: Antique Appraisal only, never Scroll Divination (#31)
         '1203 S1.0':  { max: 4,    perStack: 0.03,  trigger: 'basic' },   // Encore — curated override
         '1203 S6.0':  { max: 5,    perStack: 0.05,  trigger: null    },   // Encore — Lost Lamb (hit-count in a state)
         '1205 IH0.0': { max: 4,    perStack: 0.05,  trigger: null    },   // Changli — Enflamement (resource gauge; cap + gauge curated)
