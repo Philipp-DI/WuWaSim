@@ -278,6 +278,46 @@ export function resolveNameToKeys(name, keys) {
     return [];
 }
 
+const nameWords = (name) => String(name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Same words in the same order, whole words only. */
+const containsWords = (words, part) => ` ${words} `.includes(` ${part} `);
+
+/**
+ * Skill (node) name → the keys of its DEFAULT version. A move the node's text
+ * gives its own `## Heading` is a separate skill (maintainer, 2026-12-21); a
+ * node whose every move has one names no default and is left out.
+ *
+ * @param {Array<{ skillName: string, name: string, key: string, desc: string }>} rows — projected damage rows
+ * @returns {Map<string, string[]>}
+ */
+export function defaultKeysBySkillName(rows) {
+    const keysByName = new Map();
+    for (const row of rows ?? []) {
+        const skillWords = nameWords(row.skillName);
+        const rowWords = nameWords(row.name.replace(/\b(?:DMG|Damage)\b/gi, ''));
+        const isVariant = (row.desc ?? '').split('\n')
+            .map(line => SECTION_HEADING.exec(line)?.[1])
+            .filter(heading => heading && nameWords(heading) !== skillWords)
+            .map(heading => nameWords(heading.replace(PROSE_CATEGORY_LEAD, '')).replace(`${skillWords} `, ''))
+            .some(heading => heading && rowWords
+                && (containsWords(rowWords, heading) || containsWords(heading, rowWords)));
+        if (!skillWords || isVariant) continue;
+        const keys = keysByName.get(skillWords) ?? [];
+        if (!keys.includes(row.key)) keys.push(row.key);
+        keysByName.set(skillWords, keys);
+    }
+    return keysByName;
+}
+
+/** The default keys of the skill a clause names in full ("Resonance Skill Art of Violence"), or []. */
+function keysOfNamedSkill(name, skillNameKeys) {
+    const owned = name.replace(POSSESSIVE_OWNER, '').trim();
+    return skillNameKeys.get(nameWords(owned))
+        ?? skillNameKeys.get(nameWords(owned.replace(PROSE_CATEGORY_LEAD, '')))
+        ?? [];
+}
+
 /** Split a "<name> and <name>" / "<name>, <name>" run into its names. */
 function splitNames(raw) {
     return String(raw ?? '').split(/\s+and\s+|,\s*/i).map(part => part.trim()).filter(Boolean);
@@ -444,11 +484,14 @@ export function stateInClause(clause, stateNames) {
  * game scopes a Crit. DMG or plain-DMG grant too, and restricting the form to
  * one stat left those unscoped.
  */
-function namesInClause(clauseRun, stat, keys, isOwnerName) {
+function namesInClause(clauseRun, stat, keys, skillNameKeys, isOwnerName) {
     const [clause, ...continuations] = clauseRun;
     const resolveNames = (names) => names
         .filter(name => !isOwnerName(name))
-        .flatMap(name => resolveNameToKeys(name, keys));
+        .flatMap(name => {
+            const matched = resolveNameToKeys(name, keys);
+            return matched.length ? matched : keysOfNamedSkill(name, skillNameKeys);
+        });
 
     const fromBullets = resolveNames(bulletNamesInClause(clause, continuations, keys));
     if (fromBullets.length) return fromBullets;
@@ -489,8 +532,9 @@ function thisAttackKeys(effect, clause, clauses, node) {
  *
  * @param {object} resonator — projected resonator (resonanceChain + inherentSkills)
  * @param {object} skillMap  — autoSkillMap[resonatorId]
+ * @param {Map<string, string[]>} [skillNameKeys] — `defaultKeysBySkillName`
  */
-export function bindSkillScopes(resonator, skillMap) {
+export function bindSkillScopes(resonator, skillMap, skillNameKeys = new Map()) {
     const keys = Object.keys(skillMap ?? {});
     if (!keys.length) return { bound: 0, dropped: 0 };
     const stateNames = stateDefsForResonator(resonator.id).map(def => def.name.toLowerCase());
@@ -529,7 +573,7 @@ export function bindSkillScopes(resonator, skillMap) {
             const clauseRun = clauseRunFor(effect);
             const clause = clauseRun[0];
 
-            const named = namesInClause(clauseRun, effect.stat, keys, isOwnerName);
+            const named = namesInClause(clauseRun, effect.stat, keys, skillNameKeys, isOwnerName);
             const matched = named.length ? named : thisAttackKeys(effect, clause, clauses, node);
             // A scope the GAME stated (buff-facts.mjs, ExtraEffectRequirements
             // type 1) is never overwritten by a name match: it is an explicit

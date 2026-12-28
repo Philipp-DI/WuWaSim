@@ -250,6 +250,7 @@
       "S2.0": "e266e85659 critDmg · All nearby Resonators in the team gain Crit. DMG",
       "S5.0": "6166323049 multiplierUp · The DMG Multiplier of Resonance Liberation - Cri",
       "S5.1": "ee74653114 multiplierUp · The DMG Multiplier of Tune Rupture Response - Pa",
+      "S6.0": "9315c865d9 skillTypeBonus · Resonance Liberation - Critical Protocol deals 4",
       "SK0.0": "fabec6de4d critRate · For every 1% of Mornye's Energy Regen exceeding ",
       "SK0.1": "1c02ddd9aa critDmg · For every 1% of Mornye's Energy Regen exceeding "
     },

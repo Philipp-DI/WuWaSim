@@ -34,6 +34,7 @@ import {
 } from './preprocess/skill-rows.mjs';
 import { applyResonatorRoles } from './preprocess/effects.mjs';
 import { addSkillNodeEffects } from './preprocess/skill-node-effects.mjs';
+import { defaultKeysBySkillName } from './preprocess/skill-scope.mjs';
 import { buildStatusApplyRules } from './preprocess/status-apply.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
 import { loadOutroBuffs, outroBuffsFor } from './preprocess/outro-buffs.mjs';
@@ -686,6 +687,8 @@ async function main() {
     }
 
     addSkillNodeEffects(resonators, autoSkillMap);
+    const skillNameKeys = Object.fromEntries(charsToProcess.map(character =>
+        [character.id, defaultKeysBySkillName(character.skillDamage)]));
 
     // -- measured animation timings (docs/TIMING_MODEL.md) -------------------
     // data/actionable-times.json carries a real, extracted stepDuration per
@@ -977,7 +980,7 @@ async function main() {
     // supersession). The fingerprint replay calls the same function, so the two
     // cannot drift (CLAUDE.md, "Effect-slot keys are FROZEN before anything
     // reads them"; preprocess/effect-phases.mjs).
-    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts() });
+    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts(), skillNameKeys });
     process.stderr.write(`  buff facts: ${effectTally.moved} effects rebucketed, ${effectTally.scoped} scoped by the game's own skill ids\n`);
     process.stderr.write(`  skill scopes: ${effectTally.bound} effects bound to a named skill`
         + `${effectTally.dropped ? `, ${effectTally.dropped} dropped as unscopable` : ''}\n`);

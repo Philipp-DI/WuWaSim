@@ -511,15 +511,18 @@ const isUncond = e => e.window ? e.window.type === 'always' : (e.conditionKind =
     // "ignore" — the game states a DEF ignore in the same target sentences it
     // states a bonus in. Both are chain-gated, so neither can appear in the meta
     // (team-rank.js builds every member at chain 0) and both were measured on
-    // the build page instead: Lupa S6 +9.98%, Lumi S2 +3.73%.
+    // the build page instead: Lupa S6 +9.98% (before her Liberation bound, #144),
+    // Lumi S2 +3.73%.
     const scopedIgnore = (resonatorId, level) => (d.resonators.find(entry => entry.id === resonatorId)
         ?.resonanceChain?.find(node => node.level === level)?.effects ?? [])
         .find(effect => effect.stat === 'defIgnore');
     const lupaIgnore = scopedIgnore(1207, 6);
-    assert('Lupa S6 DEF ignore binds the skills it names', lupaIgnore?.skillKeys?.length === 2);
-    assert('...to her Climax and her named Intro, and nothing else',
+    assert('Lupa S6 DEF ignore binds the skills it names', lupaIgnore?.skillKeys?.length === 3);
+    // The game's list for buff 12070006002: skills 1207612, 1207801 and 1207901.
+    assert('...to her Climax, her named Intro and her Liberation, and nothing else',
         lupaIgnore.skillKeys.includes('forte_heavy_dance_with_the_wolf_climax')
-        && lupaIgnore.skillKeys.includes('intro_nowhere_to_run'));
+        && lupaIgnore.skillKeys.includes('intro_nowhere_to_run')
+        && lupaIgnore.skillKeys.includes('liberation_skill_damage'));
     const lumiIgnore = scopedIgnore(1504, 2);
     assert('Lumi S2 DEF ignore binds both Energized skills',
         lumiIgnore?.skillKeys?.length === 2

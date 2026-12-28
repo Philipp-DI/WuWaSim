@@ -25,7 +25,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { splitClauses } from '../tools/preprocess/effects.mjs';
-import { bindSkillScopes, targetNamesInClause, subjectNamesInClause, bulletNamesInClause, resolveNameToKeys }
+import { bindSkillScopes, defaultKeysBySkillName, targetNamesInClause, subjectNamesInClause, bulletNamesInClause, resolveNameToKeys }
     from '../tools/preprocess/skill-scope.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -198,6 +198,35 @@ function effectsOf(resonator) {
     // attack" is the cast the clause names, not the section.
     assert('…and the Forte restatement is not bound to its section’s keys',
         multipliers.length === 2 && restatement.skillKeys === undefined);
+}
+
+// ── A skill's own name scopes to its default version (#144) ──────────────────
+{
+    const scopeOf = (name, slot) => {
+        const resonator = dataset.resonators.find(entry => entry.name === name);
+        const skillNodes = (resonator.skillNodeEffects ?? []).flatMap((node, nodeIndex) =>
+            node.effects.map((effect, index) => [`SK${nodeIndex}.${index}`, effect]));
+        const [, effect] = [...effectsOf(resonator), ...skillNodes].find(([key]) => key === slot);
+        return [...(effect.skillKeys ?? [])].sort().join('|');
+    };
+    const expected = [
+        ['Carlotta', 'S3.0', 'skill|skill_chromatic_splendor'],
+        ['Carlotta', 'SK0.0', 'liberation|liberation_death_knell|liberation_fatal_finale'],
+        ['Rebecca', 'S3.0', 'liberation_boom_fireworks|liberation_mk_31_hmg'
+            + '|liberation_mk_31_hmg_1st_enhancement|liberation_mk_31_hmg_2nd_enhancement'],
+        // Foebreaker has its own heading in the Liberation's text: a separate skill.
+        ['Lupa', 'S6.0', 'forte_heavy_dance_with_the_wolf_climax|intro_nowhere_to_run|liberation_skill_damage'],
+        ['Jianxin', 'IH0.0', 'liberation_resonance_liberation_continuous_damage'
+            + '|liberation_resonance_liberation_explosion_damage'],
+        ['Luuk Herssen', 'S5.0', 'intro|outro_bow_to_the_last_light'],
+    ];
+    for (const [name, slot, keys] of expected) {
+        assert(`${name} ${slot} is scoped to ${keys} (got ${scopeOf(name, slot)})`, scopeOf(name, slot) === keys);
+    }
+
+    const row = (name, key) => ({ skillName: 'Edge', name, key, desc: '## Encroach\nText.\n## Malice\nText.' });
+    assert('a skill whose every move has its own heading names no default',
+        defaultKeysBySkillName([row('Encroach DMG', 'skill_encroach'), row('Malice DMG', 'skill_malice')]).size === 0);
 }
 
 // ── Guard 1: no always-on multiplierUp may be scoped to nothing ──────────────

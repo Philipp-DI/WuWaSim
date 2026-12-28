@@ -28,6 +28,7 @@ import { projectNanokaCharacterFull } from './preprocess/resonators.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
 import { addSkillNodeEffects } from './preprocess/skill-node-effects.mjs';
+import { defaultKeysBySkillName } from './preprocess/skill-scope.mjs';
 import { effectSlot } from './effect-overrides.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -63,11 +64,15 @@ export function persistedSlots(resonator) {
     return slots;
 }
 
+/** One dataset resonator's kit projected from its nanoka source, or null when it has none. */
+function projectKit(resonatorId) {
+    const path = resolve(ROOT, `data/extracted-nanoka/characters/${resonatorId}.json`);
+    return existsSync(path) ? projectNanokaCharacterFull(JSON.parse(readFileSync(path, 'utf8'))) : null;
+}
+
 /** The nanoka projection of one dataset resonator's chain and inherents (its Outro facts carried over), or null when no kit source exists. */
-function projectResonator(datasetResonator) {
-    const path = resolve(ROOT, `data/extracted-nanoka/characters/${datasetResonator.id}.json`);
-    if (!existsSync(path)) return null;
-    const projected = projectNanokaCharacterFull(JSON.parse(readFileSync(path, 'utf8')));
+function projectResonator(datasetResonator, projected) {
+    if (!projected) return null;
     return {
         id: datasetResonator.id,
         name: datasetResonator.name,
@@ -86,9 +91,13 @@ function projectResonator(datasetResonator) {
  * read their slots; the default runs to the end, which must equal the dataset.
  */
 function replay(dataset, until, buffFacts = loadBuffFacts()) {
-    const resonators = dataset.resonators.map(projectResonator).filter(Boolean);
+    const kits = new Map(dataset.resonators.map(resonator => [resonator.id, projectKit(resonator.id)]));
+    const resonators = dataset.resonators
+        .map(resonator => projectResonator(resonator, kits.get(resonator.id))).filter(Boolean);
+    const skillNameKeys = Object.fromEntries([...kits].map(([id, kit]) =>
+        [id, defaultKeysBySkillName(kit?.skillDamage)]));
     addSkillNodeEffects(resonators, dataset.autoSkillMap);
-    runEffectPhases(resonators, { autoSkillMap: dataset.autoSkillMap, buffFacts }, { until });
+    runEffectPhases(resonators, { autoSkillMap: dataset.autoSkillMap, buffFacts, skillNameKeys }, { until });
     return resonators;
 }
 

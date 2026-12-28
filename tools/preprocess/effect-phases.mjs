@@ -82,11 +82,11 @@ function dropUnscopedSkillNodeMultipliers(resonator) {
  * tool pins override targets there).
  *
  * @param {Array<object>} resonators — projected resonators, mutated in place
- * @param {{ autoSkillMap: object, buffFacts: object }} inputs
+ * @param {{ autoSkillMap: object, buffFacts: object, skillNameKeys: Object<string, Map<string, string[]>> }} inputs
  * @param {{ until?: 'freeze'|'end' }} [options]
  * @returns {{ frozen: import('./effect-freeze.mjs').FrozenEffectTable, tally: object }}
  */
-export function runEffectPhases(resonators, { autoSkillMap, buffFacts }, { until = 'end' } = {}) {
+export function runEffectPhases(resonators, { autoSkillMap, buffFacts, skillNameKeys }, { until = 'end' } = {}) {
     const tally = { moved: 0, scoped: 0, bound: 0, dropped: 0, unscopedDropped: 0, superseded: 0 };
 
     // ── Phase 1: count-changing ──────────────────────────────────────────────
@@ -100,7 +100,8 @@ export function runEffectPhases(resonators, { autoSkillMap, buffFacts }, { until
         tally.scoped += scoped;
     }
     for (const resonator of resonators) {
-        const { bound, dropped } = bindSkillScopes(resonator, autoSkillMap?.[String(resonator.id)]);
+        const { bound, dropped } = bindSkillScopes(
+            resonator, autoSkillMap?.[String(resonator.id)], skillNameKeys[String(resonator.id)]);
         tally.bound += bound;
         tally.dropped += dropped;
     }

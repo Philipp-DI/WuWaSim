@@ -78,6 +78,10 @@ Superseded phrase, verbatim: "it is not an attribution tag (the game ships exact
 
 Why it changed: rows whose every instance carries game type 12 (Tune Rupture DMG: Mornye's, Lynae's and Aemeath's responses, and Aemeath's Seraphic Duet extra instances) are attributed `tune_rupture`, which reads no attack-type bucket (`tools/preprocess/skill-rows.mjs resolveInstanceFormula`).
 
+### 2026-12-28 — A skill's own name resolves through its node (#144)
+
+Superseded phrase, verbatim: "The binder cannot reach the key and that is ROSTER-WIDE: **30 resonators key their main Liberation as bare `liberation`** though its row label carries the skill's own name, so such a name has no token to match and `resolveNameToKeys` is structurally blind to all 30. Renaming the key is not the fix — it is the persisted `build.rotation` format."
+
 ## A mode-gated outro is a MENU, not one grant (4.0)
 
 4.0 (2026-12-28) showed a second place for the gate, `BuffAction`, and that

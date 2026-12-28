@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-28T19:38:14.909Z",
+  "generatedAt": "2026-12-28T20:30:45.523Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -2438,6 +2438,7 @@
                 "type": "always"
               },
               "skillKeys": [
+                "skill",
                 "skill_chromatic_splendor"
               ]
             }
@@ -2685,6 +2686,7 @@
                 "type": "persist"
               },
               "skillKeys": [
+                "liberation",
                 "liberation_death_knell",
                 "liberation_fatal_finale"
               ]
@@ -6503,6 +6505,7 @@
               },
               "skillKeys": [
                 "forte_heavy_dance_with_the_wolf_climax",
+                "liberation_skill_damage",
                 "intro_nowhere_to_run"
               ]
             }
@@ -7642,7 +7645,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             },
             {
               "stat": "multiplierUp",
@@ -7678,7 +7684,30 @@
             "2",
             "0.2"
           ],
-          "effects": []
+          "effects": [
+            {
+              "stat": "skillTypeBonus",
+              "value": 4,
+              "element": null,
+              "skillType": "liberation",
+              "teamWide": false,
+              "condition": "Resonance Liberation - Critical Protocol deals 400% more DMG.",
+              "conditionKind": "unconditional",
+              "structuralTrigger": null,
+              "defaultAssume": true,
+              "defaultActive": true,
+              "trigger": {
+                "type": "none"
+              },
+              "window": {
+                "type": "always"
+              },
+              "bucketSource": "configdb",
+              "skillKeys": [
+                "liberation"
+              ]
+            }
+          ]
         }
       ],
       "outroBuffs": [
@@ -10191,7 +10220,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -11825,7 +11857,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "intro"
+              ]
             }
           ]
         }
@@ -11965,7 +12000,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -13642,7 +13680,10 @@
                 "type": "always"
               },
               "skillKeys": [
-                "liberation_boom_fireworks"
+                "liberation_boom_fireworks",
+                "liberation_mk_31_hmg",
+                "liberation_mk_31_hmg_1st_enhancement",
+                "liberation_mk_31_hmg_2nd_enhancement"
               ]
             }
           ]
@@ -14128,7 +14169,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -15886,7 +15930,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -16920,7 +16967,10 @@
               },
               "window": {
                 "type": "persist"
-              }
+              },
+              "skillKeys": [
+                "skill"
+              ]
             }
           ]
         }
@@ -17020,7 +17070,11 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation_resonance_liberation_continuous_damage",
+                "liberation_resonance_liberation_explosion_damage"
+              ]
             }
           ]
         },
@@ -17485,7 +17539,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -19170,7 +19227,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             },
             {
               "stat": "multiplierUp",
@@ -19762,7 +19822,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -21611,7 +21674,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -24672,7 +24738,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             },
             {
               "stat": "amplify",
@@ -24815,6 +24884,7 @@
                 "type": "always"
               },
               "skillKeys": [
+                "intro",
                 "outro_bow_to_the_last_light"
               ]
             },
@@ -25087,7 +25157,10 @@
               "stackTrigger": {
                 "type": "resource",
                 "resource": "Endnotes on the Endgame"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         },
@@ -26641,7 +26714,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             },
             {
               "stat": "critDmg",
@@ -26659,7 +26735,10 @@
               },
               "window": {
                 "type": "persist"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             }
           ]
         }
@@ -27944,7 +28023,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "liberation"
+              ]
             },
             {
               "stat": "atkRatio",
@@ -28026,7 +28108,10 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "intro"
+              ]
             }
           ]
         },
