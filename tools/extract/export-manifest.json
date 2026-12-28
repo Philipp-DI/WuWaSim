@@ -3,7 +3,7 @@
   "exportRootExample": "<export root>",
   "groups": {
     "configdb": {
-      "why": "SQLite tables of (Id, BinData) FlatBuffers blobs. Each needs its JS accessor from the `accessors` group to be readable at all — configdb.py pairs db_<X>.db with Define/Config/<Accessor>.js and reads the field offsets out of the JavaScript, so the schema is never guessed. The last two are read only by reconcile_effects.py, which writes a QA report (docs/effect-reconciliation.md) rather than committed data -- skip them if you are not running it.",
+      "why": "SQLite tables of (Id, BinData) FlatBuffers blobs. configdb.py reads each field's offset and type from client-schema.json, so the schema is never guessed. The last two are read only by reconcile_effects.py, which writes a QA report (docs/effect-reconciliation.md) rather than committed data -- skip them if you are not running it.",
       "paths": [
         {
           "path": "Content/Aki/ConfigDB/db_buff.db",
@@ -87,106 +87,91 @@
         }
       ]
     },
-    "accessors": {
-      "why": "The client's own schema for the tables above (Content/Aki/JavaScript/Core/Define/Config). Small, but an extraction silently cannot start without them.",
+    "clientScripts": {
+      "why": "The client's own C# scripts: the schema of every table above, the attribute enum, the ExtraEffect dispatch and the notify classes. tools/client-schema reads them into client-schema.json, which is what the extractors open. Up to 3.8 the client also shipped them as JavaScript.",
       "paths": [
         {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/Buff.js",
+          "path": "Content/Aki/ScriptAssemblies/Aki.Generated.dll",
           "neededBy": [
-            "db_buff"
-          ]
+            "client-schema"
+          ],
+          "note": "the table accessors (Aki.Config)"
         },
         {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/PassiveSkill.js",
+          "path": "Content/Aki/ScriptAssemblies/Aki.Game.dll",
           "neededBy": [
-            "db_PassiveSkill"
-          ]
+            "client-schema"
+          ],
+          "note": "ExtraEffectDefine, BuffEffectBase, the Ts* notifies"
         },
         {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/WeaponConf.js",
+          "path": "Content/Aki/ScriptAssemblies/Aki.Protocol.dll",
           "neededBy": [
-            "db_weapon"
-          ]
+            "client-schema"
+          ],
+          "note": "EAttributeType"
         },
         {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/WeaponReson.js",
+          "path": "client-schema.json",
           "neededBy": [
-            "db_weapon"
-          ]
-        },
-        {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/PhantomFetter.js",
-          "neededBy": [
-            "db_phantom"
-          ]
-        },
-        {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/PhantomSkill.js",
-          "neededBy": [
-            "db_phantom"
-          ]
-        },
-        {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/Damage.js",
-          "neededBy": [
-            "db_damage"
-          ]
-        },
-        {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/AbnormalDamageConfig.js",
-          "neededBy": [
-            "db_AbnormalDamage"
-          ]
-        },
-        {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/PropertyIndex.js",
-          "neededBy": [
-            "db_property"
-          ]
-        },
-        {
-          "path": "Content/Aki/JavaScript/Core/Define/Config/ResonantChain.js",
-          "neededBy": [
-            "db_resonate_chain"
-          ]
+            "configdb.py",
+            "extract_extra_effects.py",
+            "extract_external_buffs.py",
+            "scan_notify_semantics.mjs"
+          ],
+          "note": "written by tools/export-game.mjs, not exported"
         }
       ]
     },
-    "clientLogic": {
-      "why": "Client source read as TEXT, not as data. These change only when the game's own logic changes, so they can be skipped on a pure content patch.",
+    "hitStopCurves": {
+      "why": "CurveFloat assets a resonator's bullet names as its hit-stop curve but that live outside Character/Role, so no asset directory selects them. Without one the hit stop falls back to its flat value: scan_bullet_timings.py lists it under _meta hit_stop_curves_undecoded, which must be empty. A new one there belongs in this list.",
       "paths": [
         {
-          "path": "Content/Aki/JavaScript/Core/Define/Net/Protocol.js",
+          "path": "Content/Aki/Character/ControlMonster/Lord/ML1Linren/Data/Curves/Time.uasset",
           "neededBy": [
-            "extract_external_buffs.py"
-          ],
-          "note": "Aki.Protocol.Vks attribute-id enum"
-        },
-        {
-          "path": "Content/Aki/JavaScript/Game/NewWorld/Character/Common/Component/Abilities/ExtraEffect/ExtraEffectDefine.js",
-          "neededBy": [
-            "extract_extra_effects.py"
+            "scan_bullet_timings.py"
           ]
         },
         {
-          "path": "Content/Aki/JavaScript/Game/NewWorld/Character/Common/Component/Abilities/ExtraEffect/ExtraEffectBase.js",
+          "path": "Content/Aki/Character/ControlMonster/Lord/ML1Linren/Data/Curves/Time.uexp",
           "neededBy": [
-            "extract_extra_effects.py"
-          ],
-          "required": false
-        },
-        {
-          "path": "Content/Aki/JavaScript/Game/AnimNotify",
-          "kind": "dir",
-          "neededBy": [
-            "scan_notify_semantics.mjs"
+            "scan_bullet_timings.py"
           ]
         },
         {
-          "path": "Content/Aki/JavaScript/Game/AnimNotifyState",
-          "kind": "dir",
+          "path": "Content/Aki/Character/Monster/Boss/MB1FuludelisiMd00411/Data/Curve_Chujue.uasset",
           "neededBy": [
-            "scan_notify_semantics.mjs"
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Boss/MB1FuludelisiMd00411/Data/Curve_Chujue.uexp",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Boss/MB1Wuguanzhe00601/Data/Curves/Time_UP.uasset",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Boss/MB1Wuguanzhe00601/Data/Curves/Time_UP.uexp",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Summon/R2T1BailianMD10011_Pet/Data/Curves/Time.uasset",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Summon/R2T1BailianMD10011_Pet/Data/Curves/Time.uexp",
+          "neededBy": [
+            "scan_bullet_timings.py"
           ]
         }
       ]

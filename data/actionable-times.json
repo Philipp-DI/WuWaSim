@@ -2,13 +2,13 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-12-23T08:46:57.089Z",
-    "hitMapHash": "21c743e14ba68ffb667ab05498cc3efd94f72728b3cf1761fe02e755fadff0df",
+    "generatedAt": "2026-12-28T17:27:47.282Z",
+    "hitMapHash": "acd760bf497d13bbae1a4f84558ad4e87c5d67b4829fd8d85da9b63b48c27360",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), exact-prefix match against that resonator's row ids (a tie goes to the row whose genre is the key's damage type, else it is refused), then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
-      "bulletChain": 1105,
+      "bulletChain": 1141,
       "skillRow": 39,
-      "breakWeakness": 61
+      "breakWeakness": 63
     },
     "stepDurationRule": "stepDuration is the montage-derived length of the step, and stepDurationRule NAMES the marker it came from: \"nextAtt\" (TsAnimNotifyStateNextAtt opening -- the only rung that is a measurement of when the player may act), then \"skillEnd\" (TsAnimNotifyEndSkill), \"idleReturn\" (TsAnimNotifyFightStand), and finally \"sequenceLength\", the montage's authored length INCLUDING the idle-return tail, which is not a duration at all and is only defensible for a phase montage that has no tail. The rule ships beside the number because the previous single name (actionableAt) made the weakest rung indistinguishable from the strongest. Negative raw offsets clamp to 0. Damage is NOT part of this: see damageAt / resolvesAt.",
     "freezeTimeNote": "The TsAnimNotifyStateTimeStopRequest window ONLY. The shipped client JavaScript names that notify \"instance timer and all combat units buffs + skill cooldowns freeze\" -- exactly the freeze the sim models. The other freeze notify, TsAnimNotifyStateAbsoluteTimeStop, is named \"animation and bullet freeze\": it holds the animation without stopping any clock, so it is EXCLUDED and reported separately as freezeAnimationTime. Supersedes the HARDCODED_FREEZE_FRACTIONS estimate in sim.js for entries present here.",
@@ -19,9 +19,9 @@
     "sequenceLengthNote": "sequenceLength is the montage's full authored length, generally NOT the skill's effective duration -- WuWa follows every action with an idle-return tail (the TsAnimNotifyFightStand notify marks where it starts) when nothing cancels it, so the gap between skillEndAt/stepDuration and sequenceLength is that return-to-idle animation, not a measurement error. Kept for provenance; reachable as a duration only via stepDurationRule=\"sequenceLength\", which says so.",
     "abilityFieldsNote": "staminaCost (positive STA; the source is negative and x100) and interruptLevel are DT_SkillInfo ROW properties, and one animation is regularly reached from several rows. Both are null unless every such row agrees -- Camellya ships every Form B basic as a ground row (0 STA) and an air row (5 STA) pointing at the SAME montage, confirmed in-game as free on the ground. chainStage is the game's own 普攻N tag. switchBehavior holds WINDOWS, not flags: 切人结束技能 (\"switching ends the skill\") and 不能切人 (\"cannot switch out\") are timed AddTag states. isLoop is convention-based (asset _Loop / row 循环) because the montage carries no loop signal at all -- it flags that the measured times are per-ITERATION and must not be read as the whole action.",
     "coverage": {
-      "totalSkillMapKeys": 1179,
-      "resolved": 1144,
-      "resolvedPct": 97
+      "totalSkillMapKeys": 1220,
+      "resolved": 1180,
+      "resolvedPct": 96.7
     },
     "resonatorsInDatasetNotInExtraction": []
   },
@@ -6098,7 +6098,7 @@
         "disambiguatedBySkillRow": true,
         "sourceBulletId": "1108131001",
         "sourceMontage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst02.uasset",
-        "montageCandidates": 3,
+        "montageCandidates": 4,
         "stepDurationSpread": 0,
         "variants": [
           {
@@ -6128,6 +6128,18 @@
           },
           {
             "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst02_Zhuxian.uasset",
+            "stepDuration": 6,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 6,
+            "freezeTime": 6,
+            "hitTimes": null,
+            "bulletId": "1108131001",
+            "bulletName": "绯雪神刀大招收刀-劈屏幕-0豆",
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst02_Zhuxian_20011.uasset",
             "stepDuration": 6,
             "nextAttAt": null,
             "nextAttDuration": null,
@@ -20813,6 +20825,1127 @@
         "weaponMatched": true
       }
     },
+    "1213": {
+      "basic_thornrose_prelude_1": {
+        "stepDuration": 0.321,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.321,
+        "nextAttDuration": 0.6667,
+        "skillEndAt": 0.6877,
+        "idleReturnAt": 5.49,
+        "sequenceLength": 5.6,
+        "hitTimes": [
+          0.1333
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.1333
+        ],
+        "resolvesAt": 0.1333,
+        "firstDamageAt": 0.1333,
+        "hitStopSeconds": 0.021,
+        "montageTimes": {
+          "stepDuration": 0.3,
+          "nextAttAt": 0.3,
+          "resolvesAt": 0.1333
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213001001",
+            "at": 0.1335
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213001001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Attack01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_thornrose_prelude_2": {
+        "stepDuration": 1.0134,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.0134,
+        "nextAttDuration": 1,
+        "skillEndAt": 1.5634,
+        "idleReturnAt": 7.12,
+        "sequenceLength": 7.23,
+        "hitTimes": [
+          0.2667,
+          0.5214
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.2667,
+          0.5214
+        ],
+        "resolvesAt": 0.5214,
+        "firstDamageAt": 0.2667,
+        "hitStopSeconds": 0.0634,
+        "montageTimes": {
+          "stepDuration": 0.95,
+          "nextAttAt": 0.95,
+          "resolvesAt": 0.5
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213002001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1213002002",
+            "at": 0.5215
+          },
+          {
+            "damageId": "1213002002",
+            "at": 0.6415
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213002001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Attack02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_thornrose_prelude_3": {
+        "stepDuration": 0.7806,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.7806,
+        "nextAttDuration": 6.88,
+        "skillEndAt": 1.0306,
+        "idleReturnAt": null,
+        "sequenceLength": 7.63,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.1667
+        ],
+        "resolvesAt": 0.1667,
+        "firstDamageAt": 0.1667,
+        "hitStopSeconds": 0.0306,
+        "montageTimes": {
+          "stepDuration": 0.75,
+          "nextAttAt": 0.75,
+          "resolvesAt": 0.1667
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "lateHit",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213003001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Attack03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_thornrose_prelude_efflorescent": {
+        "stepDuration": 1.221,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.221,
+        "nextAttDuration": 0.5212,
+        "skillEndAt": 1.221,
+        "idleReturnAt": null,
+        "sequenceLength": 11.033334,
+        "hitTimes": [
+          0.0667,
+          0.8
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.0667,
+          0.8
+        ],
+        "resolvesAt": 0.8,
+        "firstDamageAt": 0.0667,
+        "hitStopSeconds": 0.021,
+        "montageTimes": {
+          "stepDuration": 1.2,
+          "nextAttAt": 1.2,
+          "resolvesAt": 0.8
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213004001",
+            "at": 0.067
+          },
+          {
+            "damageId": "1213004001",
+            "at": 0.167
+          },
+          {
+            "damageId": "1213004001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1213004001",
+            "at": 0.367
+          },
+          {
+            "damageId": "1213004002",
+            "at": 0.8
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1213004001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Attack04.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_Attack04.uasset",
+            "stepDuration": 1.221,
+            "nextAttAt": 1.221,
+            "nextAttDuration": 0.5212,
+            "skillEndAt": 1.221,
+            "freezeTime": null,
+            "hitTimes": [
+              0.0667,
+              0.8
+            ],
+            "bulletId": "1213004001",
+            "bulletName": "安娜普攻4剜心-1-掠夺",
+            "chosen": true,
+            "hitStopSeconds": 0.021
+          },
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_Attack04_Return.uasset",
+            "stepDuration": 1.221,
+            "nextAttAt": 1.221,
+            "nextAttDuration": 0.5212,
+            "skillEndAt": 1.221,
+            "freezeTime": null,
+            "hitTimes": [
+              0.067,
+              0.8
+            ],
+            "bulletId": "1213004001",
+            "bulletName": "安娜普攻4剜心-1-掠夺",
+            "hitStopSeconds": 0.021
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_crescent_moon_waltz_1": {
+        "stepDuration": 0.495,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.495,
+        "nextAttDuration": 0.8368,
+        "skillEndAt": 0.7117,
+        "idleReturnAt": null,
+        "sequenceLength": 6,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.3012
+        ],
+        "resolvesAt": 0.3012,
+        "firstDamageAt": 0.3012,
+        "hitStopSeconds": 0.045,
+        "montageTimes": {
+          "stepDuration": 0.45,
+          "nextAttAt": 0.45,
+          "resolvesAt": 0.3012
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213101001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_crescent_moon_waltz_2": {
+        "stepDuration": 1.0859,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.0859,
+        "nextAttDuration": 1.5,
+        "skillEndAt": 1.6295,
+        "idleReturnAt": null,
+        "sequenceLength": 7.333333,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.1,
+          0.4071,
+          0.6281
+        ],
+        "resolvesAt": 0.6281,
+        "firstDamageAt": 0.1,
+        "hitStopSeconds": 0.1159,
+        "montageTimes": {
+          "stepDuration": 0.97,
+          "nextAttAt": 0.97,
+          "resolvesAt": 0.5667
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1213102001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter02.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter02.uasset",
+            "stepDuration": 1.0859,
+            "nextAttAt": 1.0859,
+            "nextAttDuration": 1.5,
+            "skillEndAt": 1.6295,
+            "freezeTime": null,
+            "hitTimes": null,
+            "bulletId": "1213102001",
+            "bulletName": "安娜渴血普攻2-1",
+            "chosen": true,
+            "hitStopSeconds": 0.1159
+          },
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter02_RefuseDeath.uasset",
+            "stepDuration": 1.0859,
+            "nextAttAt": 1.0859,
+            "nextAttDuration": 1.5,
+            "skillEndAt": 1.6295,
+            "freezeTime": null,
+            "hitTimes": null,
+            "bulletId": "1213102001",
+            "bulletName": "安娜渴血普攻2-1",
+            "hitStopSeconds": 0.1159
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_crescent_moon_waltz_3": {
+        "stepDuration": 0.735,
+        "stepDurationRule": "sequenceLength",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": null,
+        "nextAttDuration": null,
+        "skillEndAt": null,
+        "idleReturnAt": null,
+        "sequenceLength": 0.63,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.1,
+          0.241,
+          0.382,
+          0.523,
+          0.664
+        ],
+        "resolvesAt": 0.664,
+        "firstDamageAt": 0.1,
+        "hitStopSeconds": 0.105,
+        "montageTimes": {
+          "stepDuration": 0.63,
+          "nextAttAt": null,
+          "resolvesAt": 0.58
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "isPhaseOnly": true,
+        "sourceBulletId": "1213104001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter04_1.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_crescent_moon_waltz_4": {
+        "stepDuration": 1.605,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.605,
+        "nextAttDuration": 0.3458,
+        "skillEndAt": 1.605,
+        "idleReturnAt": null,
+        "sequenceLength": 9.366667,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.0667,
+          0.984
+        ],
+        "resolvesAt": 0.984,
+        "firstDamageAt": 0.0667,
+        "hitStopSeconds": 0.105,
+        "montageTimes": {
+          "stepDuration": 1.5,
+          "nextAttAt": 1.5,
+          "resolvesAt": 0.9
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213105001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter05.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_crescent_moon_waltz_overture": {
+        "stepDuration": 1.0967,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.0967,
+        "nextAttDuration": 1,
+        "skillEndAt": 1.2934,
+        "idleReturnAt": null,
+        "sequenceLength": 7.333333,
+        "hitTimes": [
+          0.3,
+          0.9057
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.3,
+          0.9057
+        ],
+        "resolvesAt": 0.9057,
+        "firstDamageAt": 0.3,
+        "hitStopSeconds": 0.1267,
+        "montageTimes": {
+          "stepDuration": 0.97,
+          "nextAttAt": 0.97,
+          "resolvesAt": 0.8
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213103001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_crescent_moon_waltz_finale": {
+        "stepDuration": 2.099,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 2.099,
+        "nextAttDuration": 0.3458,
+        "skillEndAt": 2.099,
+        "idleReturnAt": null,
+        "sequenceLength": 10.2,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.2,
+          0.5603,
+          1.3873
+        ],
+        "resolvesAt": 1.3873,
+        "firstDamageAt": 0.2,
+        "hitStopSeconds": 0.099,
+        "montageTimes": {
+          "stepDuration": 2,
+          "nextAttAt": 2,
+          "resolvesAt": 1.3333
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1213106001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter05_EX.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "midair_rosed_silverthorn": {
+        "stepDuration": 0.321,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.321,
+        "nextAttDuration": 0.3333,
+        "skillEndAt": 0.4543,
+        "idleReturnAt": null,
+        "sequenceLength": 5,
+        "hitTimes": [
+          0.04
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.04
+        ],
+        "resolvesAt": 0.04,
+        "firstDamageAt": 0.04,
+        "hitStopSeconds": 0.021,
+        "montageTimes": {
+          "stepDuration": 0.3,
+          "nextAttAt": 0.3,
+          "resolvesAt": 0.04
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213005001",
+            "at": 0.04
+          }
+        ],
+        "staminaCost": 30,
+        "interruptLevel": 6,
+        "sourceBulletId": "1213005001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AirAttack_End.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_dodge_counter_rosed_silverthorn": {
+        "stepDuration": 1.0134,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.0134,
+        "nextAttDuration": 1,
+        "skillEndAt": 1.5634,
+        "idleReturnAt": 7.12,
+        "sequenceLength": 7.233333,
+        "hitTimes": [
+          0.2667,
+          0.5214
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.2667,
+          0.5214
+        ],
+        "resolvesAt": 0.5214,
+        "firstDamageAt": 0.2667,
+        "hitStopSeconds": 0.0634,
+        "montageTimes": {
+          "stepDuration": 0.95,
+          "nextAttAt": 0.95,
+          "resolvesAt": 0.5
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213009001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1213009002",
+            "at": 0.5215
+          },
+          {
+            "damageId": "1213009002",
+            "at": 0.6415
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 8,
+        "sourceBulletId": "1213009001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Attack02_LimitDodge.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "midair_eclipse_phantom": {
+        "stepDuration": 0.521,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.521,
+        "nextAttDuration": 0.3333,
+        "skillEndAt": 0.521,
+        "idleReturnAt": null,
+        "sequenceLength": 5.266667,
+        "hitTimes": [
+          0.04
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.04
+        ],
+        "resolvesAt": 0.04,
+        "firstDamageAt": 0.04,
+        "hitStopSeconds": 0.021,
+        "montageTimes": {
+          "stepDuration": 0.5,
+          "nextAttAt": 0.5,
+          "resolvesAt": 0.04
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213107001",
+            "at": 0.04
+          }
+        ],
+        "staminaCost": 30,
+        "interruptLevel": 6,
+        "sourceBulletId": "1213107001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AirAttack01_End.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_dodge_counter_eclipse_phantom": {
+        "stepDuration": 1.0859,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.0859,
+        "nextAttDuration": 1.5,
+        "skillEndAt": 1.6295,
+        "idleReturnAt": null,
+        "sequenceLength": 7.333333,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.1,
+          0.4071,
+          0.6281
+        ],
+        "resolvesAt": 0.6281,
+        "firstDamageAt": 0.1,
+        "hitStopSeconds": 0.1159,
+        "montageTimes": {
+          "stepDuration": 0.97,
+          "nextAttAt": 0.97,
+          "resolvesAt": 0.5667
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213109001",
+            "at": 0.1
+          },
+          {
+            "damageId": "1213109002",
+            "at": 0.4075
+          },
+          {
+            "damageId": "1213109003",
+            "at": 0.6285
+          },
+          {
+            "damageId": "1213109003",
+            "at": 0.7185
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 8,
+        "sourceBulletId": "1213109001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter02_LimitDodge.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "skill_rosette_voracity": {
+        "stepDuration": 0.9756,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.9756,
+        "nextAttDuration": 0.7817,
+        "skillEndAt": 1.8987,
+        "idleReturnAt": null,
+        "sequenceLength": 7.4,
+        "hitTimes": [
+          0.1686,
+          0.7306
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.1686,
+          0.7306
+        ],
+        "resolvesAt": 0.7306,
+        "firstDamageAt": 0.1686,
+        "hitStopSeconds": 0.0756,
+        "montageTimes": {
+          "stepDuration": 0.9,
+          "nextAttAt": 0.9,
+          "resolvesAt": 0.7
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213011001",
+            "at": 0.169
+          },
+          {
+            "damageId": "1213011003",
+            "at": 0.731
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "sourceBulletId": "1213011001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Skill01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "skill_voracity_thorncage": {
+        "stepDuration": 0.914,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.914,
+        "nextAttDuration": 1.5,
+        "skillEndAt": 1.2507,
+        "idleReturnAt": null,
+        "sequenceLength": 3.93,
+        "hitTimes": [
+          0.11,
+          0.7348
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.11,
+          0.7348
+        ],
+        "resolvesAt": 0.7348,
+        "firstDamageAt": 0.11,
+        "hitStopSeconds": 0.084,
+        "montageTimes": {
+          "stepDuration": 0.83,
+          "nextAttAt": 0.83,
+          "resolvesAt": 0.6718
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213111001",
+            "at": 0.11
+          },
+          {
+            "damageId": "1213111001",
+            "at": 0.21
+          },
+          {
+            "damageId": "1213111001",
+            "at": 0.31
+          },
+          {
+            "damageId": "1213111002",
+            "at": 0.735
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "sourceBulletId": "1213111001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_SkillAlter01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "liberation": {
+        "stepDuration": 4.8,
+        "stepDurationRule": "skillEnd",
+        "freezeTime": 4.8,
+        "freezeAnimationTime": 4.8,
+        "nextAttAt": null,
+        "nextAttDuration": null,
+        "skillEndAt": 4.8,
+        "idleReturnAt": null,
+        "sequenceLength": 8.033334,
+        "hitTimes": [
+          4
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          4
+        ],
+        "resolvesAt": 4,
+        "firstDamageAt": 4,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 4.8,
+          "nextAttAt": null,
+          "resolvesAt": 4
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 10,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1213031001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Burst01.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_Burst01.uasset",
+            "stepDuration": 4.8,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 4.8,
+            "freezeTime": 4.8,
+            "hitTimes": [
+              4
+            ],
+            "bulletId": "1213031001",
+            "bulletName": "安娜共鸣解放-吸血穿刺",
+            "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_Burst02.uasset",
+            "stepDuration": 4.8,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 4.8,
+            "freezeTime": 4.8,
+            "hitTimes": [
+              4
+            ],
+            "bulletId": "1213031001",
+            "bulletName": "安娜共鸣解放-吸血穿刺",
+            "hitStopSeconds": 0
+          }
+        ],
+        "freezeClass": "major",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "intro": {
+        "stepDuration": 1.0707,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": 0.8,
+        "nextAttAt": 1.0707,
+        "nextAttDuration": 0.5212,
+        "skillEndAt": 1.0707,
+        "idleReturnAt": null,
+        "sequenceLength": 11.033334,
+        "hitTimes": [
+          0.067,
+          0.8
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.067,
+          0.8
+        ],
+        "resolvesAt": 0.8,
+        "firstDamageAt": 0.067,
+        "hitStopSeconds": 0.0207,
+        "montageTimes": {
+          "stepDuration": 1.05,
+          "nextAttAt": 1.05,
+          "resolvesAt": 0.8
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213201001",
+            "at": 0.067
+          },
+          {
+            "damageId": "1213201001",
+            "at": 0.167
+          },
+          {
+            "damageId": "1213201001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1213201001",
+            "at": 0.367
+          },
+          {
+            "damageId": "1213201002",
+            "at": 0.8
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0.0001,
+              "duration": 1.05
+            }
+          ]
+        },
+        "sourceBulletId": "1213201001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_SkillQTE.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_pyre_of_desire": {
+        "stepDuration": 1.8,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.8,
+        "nextAttDuration": 0.4833,
+        "skillEndAt": 1.8,
+        "idleReturnAt": null,
+        "sequenceLength": 7.2,
+        "hitTimes": [
+          0.0001,
+          0.3333,
+          0.6,
+          1.5
+        ],
+        "hitCount": 4,
+        "damageAt": [
+          0.3333,
+          0.6,
+          1.5
+        ],
+        "resolvesAt": 1.5,
+        "firstDamageAt": 0.3333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 1.8,
+          "nextAttAt": 1.8,
+          "resolvesAt": 1.5
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1213012001",
+            "at": 0.3335
+          },
+          {
+            "damageId": "1213012002",
+            "at": 0.6
+          },
+          {
+            "damageId": "1213012002",
+            "at": 0.7
+          },
+          {
+            "damageId": "1213012002",
+            "at": 0.8
+          },
+          {
+            "damageId": "1213012002",
+            "at": 0.9
+          },
+          {
+            "damageId": "1213012002",
+            "at": 1
+          },
+          {
+            "damageId": "1213012002",
+            "at": 1.1
+          },
+          {
+            "damageId": "1213012002",
+            "at": 1.2
+          },
+          {
+            "damageId": "1213012003",
+            "at": 1.5
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0.0001,
+              "duration": 1.8
+            }
+          ]
+        },
+        "sourceBulletId": "1213012001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_Skill01Pro.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_voracity_eclipse": {
+        "stepDuration": 2.8,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 2.8,
+        "freezeAnimationTime": 2.8,
+        "nextAttAt": 2.8,
+        "nextAttDuration": 2.2633,
+        "skillEndAt": 3,
+        "idleReturnAt": null,
+        "sequenceLength": 6.9,
+        "hitTimes": [
+          0.97,
+          2.17,
+          2.6
+        ],
+        "hitCount": 3,
+        "damageAt": [
+          0.97,
+          2.17,
+          2.6
+        ],
+        "resolvesAt": 2.6,
+        "firstDamageAt": 0.97,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 2.8,
+          "nextAttAt": 2.8,
+          "resolvesAt": 2.6
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1213112001",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter06pro.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter06pro.uasset",
+            "stepDuration": 2.8,
+            "nextAttAt": 2.8,
+            "nextAttDuration": 2.2633,
+            "skillEndAt": 3,
+            "freezeTime": 2.8,
+            "hitTimes": [
+              0.97,
+              2.17,
+              2.6
+            ],
+            "bulletId": "1213112001",
+            "bulletName": "安娜渴血强化共鸣技能1-1-升龙",
+            "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter06pro_QTE.uasset",
+            "stepDuration": 2.8,
+            "nextAttAt": 2.8,
+            "nextAttDuration": 2.2633,
+            "skillEndAt": 3,
+            "freezeTime": 2.8,
+            "hitTimes": [
+              0.97,
+              2.17,
+              2.5057,
+              2.6
+            ],
+            "bulletId": "1213112001",
+            "bulletName": "安娜渴血强化共鸣技能1-1-升龙",
+            "hitStopSeconds": 0
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_voracity_evernight": {
+        "stepDuration": 2.8,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 2.8,
+        "freezeAnimationTime": 2.8,
+        "nextAttAt": 2.8,
+        "nextAttDuration": 2.2633,
+        "skillEndAt": 3,
+        "idleReturnAt": null,
+        "sequenceLength": 6.9,
+        "hitTimes": [
+          0.97,
+          2.17,
+          2.6
+        ],
+        "hitCount": 3,
+        "damageAt": [
+          0.97,
+          2.17,
+          2.6
+        ],
+        "resolvesAt": 2.6,
+        "firstDamageAt": 0.97,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 2.8,
+          "nextAttAt": 2.8,
+          "resolvesAt": 2.6
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 6,
+        "sourceBulletId": "1213112101",
+        "sourceMontage": "FemaleXL/Anna/CommonAnim/AM_AttackAlter06pro_Low.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "__tunebreak__": {
+        "stepDuration": 1.5,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 1.5,
+        "nextAttAt": 1.5,
+        "nextAttDuration": 0.4797,
+        "skillEndAt": 1.5,
+        "idleReturnAt": null,
+        "sequenceLength": 4.53,
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0.0001,
+              "duration": 1.5
+            }
+          ]
+        },
+        "hitTimes": [
+          1.2667
+        ],
+        "hitCount": 1,
+        "sourceSkillId": "1213901",
+        "sourceSkillName": "音感仪破弱",
+        "sourceSkillGenre": "tuneBreak",
+        "freezeClass": "major",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "breakWeakness",
+        "provenance": "extracted",
+        "weaponMatched": true
+      }
+    },
     "1301": {
       "basic_1": {
         "stepDuration": 0.46,
@@ -21225,7 +22358,43 @@
         "interruptLevel": 6,
         "sourceBulletId": "1301011005",
         "sourceMontage": "MaleXL/Kakaluo/CommonAnim/AM_Skill03_New.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 1.0971,
+        "variants": [
+          {
+            "montage": "MaleXL/Kakaluo/CommonAnim/AM_Skill03_New.uasset",
+            "stepDuration": 1.1583,
+            "nextAttAt": 1.1583,
+            "nextAttDuration": 0.4,
+            "skillEndAt": 1.3305,
+            "freezeTime": null,
+            "hitTimes": [
+              0.04,
+              0.43,
+              0.905
+            ],
+            "bulletId": "1301011005",
+            "bulletName": "卡卡罗E技能3段-5",
+            "chosen": true,
+            "hitStopSeconds": 0.225
+          },
+          {
+            "montage": "MaleXL/Kakaluo/CommonAnim/AM_TeleportSkill.uasset",
+            "stepDuration": 2.2109,
+            "nextAttAt": 2.2109,
+            "nextAttDuration": 0.6232,
+            "skillEndAt": 2.828,
+            "freezeTime": null,
+            "hitTimes": [
+              1.4381,
+              1.9185,
+              1.9193
+            ],
+            "bulletId": "1301011005",
+            "bulletName": "卡卡罗E技能3段-5",
+            "hitStopSeconds": 0.1805
+          }
+        ],
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -34534,12 +35703,45 @@
             }
           ]
         },
+        "pinnedByOverride": true,
         "sourceBulletId": "1402601001",
         "sourceMontage": "FemaleM/Yangyang/CommonAnim/AM_SkillQte.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleM/Aimisi/CommonAnim/AM_SkillQte.uasset",
+            "stepDuration": 0.9,
+            "nextAttAt": 0.9,
+            "nextAttDuration": 0.5075,
+            "skillEndAt": 1.2,
+            "freezeTime": null,
+            "hitTimes": [
+              0.6333
+            ],
+            "bulletId": "1402601001",
+            "bulletName": "QTE",
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleM/Yangyang/CommonAnim/AM_SkillQte.uasset",
+            "stepDuration": 0.9,
+            "nextAttAt": 0.9,
+            "nextAttDuration": 0.5075,
+            "skillEndAt": 1.2,
+            "freezeTime": null,
+            "hitTimes": [
+              0.6333
+            ],
+            "bulletId": "1402601001",
+            "bulletName": "QTE",
+            "chosen": true,
+            "hitStopSeconds": 0
+          }
+        ],
         "freezeClass": "minor",
         "route": "bulletChain",
-        "provenance": "extracted"
+        "provenance": "curated"
       },
       "forte_heavy_stormy_strike_damage": {
         "stepDuration": 0.5014,
@@ -38930,7 +40132,40 @@
         "interruptLevel": 4,
         "sourceBulletId": "140901101",
         "sourceMontage": "FemaleMS/Katixiya/CommonAnim/AM_Skill1.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0.0272,
+        "variants": [
+          {
+            "montage": "FemaleMS/Katixiya/CommonAnim/AM_Skill1.uasset",
+            "stepDuration": 0.972,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 0.972,
+            "freezeTime": null,
+            "hitTimes": [
+              0.0638
+            ],
+            "bulletId": "140901101",
+            "bulletName": "技能-1",
+            "chosen": true,
+            "hitStopSeconds": 0.072
+          },
+          {
+            "montage": "FemaleMS/Katixiya/CommonAnim/AM_SkillQTE.uasset",
+            "stepDuration": 1.0532,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": 1.0532,
+            "freezeTime": null,
+            "hitTimes": [
+              0.0668,
+              0.8063
+            ],
+            "bulletId": "140901101",
+            "bulletName": "技能-1",
+            "hitStopSeconds": 0.126
+          }
+        ],
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -49474,12 +50709,65 @@
             }
           ]
         },
+        "pinnedByOverride": true,
         "sourceBulletId": "150710201",
         "sourceMontage": "FemaleXL/Zanni/CommonAnim/AM_AttackSP1_2.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0.1,
+        "variants": [
+          {
+            "montage": "FemaleXL/Zanni/CommonAnim/AM_SkillQTE.uasset",
+            "stepDuration": 1.4,
+            "nextAttAt": 1.4,
+            "nextAttDuration": 1.1,
+            "skillEndAt": 2.7667,
+            "freezeTime": null,
+            "hitTimes": [
+              0.2,
+              0.2,
+              0.3,
+              0.3,
+              0.4,
+              0.4,
+              0.5,
+              0.5,
+              0.6,
+              0.6,
+              0.7,
+              0.7,
+              0.8,
+              0.8,
+              0.9,
+              0.9,
+              1,
+              1,
+              1.3
+            ],
+            "bulletId": "150710201",
+            "bulletName": "脱力斩2_1",
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleXL/Zanni/CommonAnim/AM_AttackSP1_2.uasset",
+            "stepDuration": 1.5,
+            "nextAttAt": 1.5,
+            "nextAttDuration": 1.1674,
+            "skillEndAt": 1.6333,
+            "freezeTime": null,
+            "hitTimes": [
+              0.3297,
+              0.3297,
+              1.3
+            ],
+            "bulletId": "150710201",
+            "bulletName": "脱力斩2_1",
+            "chosen": true,
+            "hitStopSeconds": 0
+          }
+        ],
         "freezeClass": "minor",
         "route": "bulletChain",
-        "provenance": "extracted"
+        "provenance": "curated"
       },
       "__tunebreak__": {
         "stepDuration": 1.5667,
@@ -56727,6 +58015,961 @@
         ],
         "hitCount": 1,
         "sourceSkillId": "151210001",
+        "sourceSkillName": "手枪破弱",
+        "sourceSkillGenre": "tuneBreak",
+        "freezeClass": "major",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "breakWeakness",
+        "provenance": "extracted",
+        "weaponMatched": true
+      }
+    },
+    "1513": {
+      "basic_rod_technique_1": {
+        "stepDuration": 0.498,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.498,
+        "nextAttDuration": 1.0152,
+        "skillEndAt": 0.9474,
+        "idleReturnAt": 3.3667,
+        "sequenceLength": 3.566667,
+        "hitTimes": [
+          0.25,
+          0.3813
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.25,
+          0.3813
+        ],
+        "resolvesAt": 0.3813,
+        "firstDamageAt": 0.25,
+        "hitStopSeconds": 0.0313,
+        "montageTimes": {
+          "stepDuration": 0.4667,
+          "nextAttAt": 0.4667,
+          "resolvesAt": 0.35
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513001001",
+            "at": 0.25
+          },
+          {
+            "damageId": "1513001002",
+            "at": 0.3815
+          },
+          {
+            "damageId": "1513001002",
+            "at": 0.4815
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1513001001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_rod_technique_2": {
+        "stepDuration": 7.9615,
+        "stepDurationRule": "idleReturn",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": null,
+        "nextAttDuration": null,
+        "skillEndAt": null,
+        "idleReturnAt": 7.9,
+        "sequenceLength": 8.1,
+        "hitTimes": [
+          0.2667,
+          0.3969,
+          0.5302,
+          0.6215
+        ],
+        "hitCount": 4,
+        "damageAt": [
+          0.2667,
+          0.3969,
+          0.5302,
+          0.6215
+        ],
+        "resolvesAt": 0.6215,
+        "firstDamageAt": 0.2667,
+        "hitStopSeconds": 0.0615,
+        "montageTimes": {
+          "stepDuration": 7.9,
+          "nextAttAt": null,
+          "resolvesAt": 0.56
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513002001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1513002002",
+            "at": 0.397
+          },
+          {
+            "damageId": "1513002003",
+            "at": 0.5305
+          },
+          {
+            "damageId": "1513002004",
+            "at": 0.6215
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "isPhaseOnly": true,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1513002001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack02.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0.2,
+        "variants": [
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack02.uasset",
+            "stepDuration": 7.9615,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": null,
+            "freezeTime": null,
+            "hitTimes": [
+              0.2667,
+              0.3969,
+              0.5302,
+              0.6215
+            ],
+            "bulletId": "1513002001",
+            "bulletName": "钓鱼普攻2首伤卡肉1",
+            "chosen": true,
+            "hitStopSeconds": 0.0615
+          },
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack02_2.uasset",
+            "stepDuration": 8.1615,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": null,
+            "freezeTime": null,
+            "hitTimes": [
+              0.2667,
+              0.3969,
+              0.5302,
+              0.6215
+            ],
+            "bulletId": "1513002001",
+            "bulletName": "钓鱼普攻2首伤卡肉1",
+            "hitStopSeconds": 0.0615
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_rod_technique_3": {
+        "stepDuration": 1.7348,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.7348,
+        "nextAttDuration": 0.3417,
+        "skillEndAt": 1.8848,
+        "idleReturnAt": 3.7,
+        "sequenceLength": 3.9,
+        "hitTimes": [
+          0.1667,
+          0.9365
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.1667,
+          0.9365
+        ],
+        "resolvesAt": 0.9365,
+        "firstDamageAt": 0.1667,
+        "hitStopSeconds": 0.0765,
+        "montageTimes": {
+          "stepDuration": 1.6583,
+          "nextAttAt": 1.6583,
+          "resolvesAt": 0.9
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513003001",
+            "at": 0.167
+          },
+          {
+            "damageId": "1513003001",
+            "at": 0.297
+          },
+          {
+            "damageId": "1513003001",
+            "at": 0.427
+          },
+          {
+            "damageId": "1513003001",
+            "at": 0.557
+          },
+          {
+            "damageId": "1513003002",
+            "at": 0.9365
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "1513003001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_quick_draw_flash": {
+        "stepDuration": 0.8664,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.8664,
+        "nextAttDuration": 0.8582,
+        "skillEndAt": 0.9332,
+        "idleReturnAt": 8.6619,
+        "sequenceLength": 8.829167,
+        "hitTimes": [
+          0.301
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.301
+        ],
+        "resolvesAt": 0.301,
+        "firstDamageAt": 0.301,
+        "hitStopSeconds": 0.0637,
+        "montageTimes": {
+          "stepDuration": 0.8027,
+          "nextAttAt": 0.8027,
+          "resolvesAt": 0.301
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513201001",
+            "at": 0.301
+          }
+        ],
+        "perHitTimesCollapsed": true,
+        "staminaCost": 20,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513201001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0.3306,
+        "variants": [
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End.uasset",
+            "stepDuration": 0.8664,
+            "nextAttAt": 0.8664,
+            "nextAttDuration": 0.8582,
+            "skillEndAt": 0.9332,
+            "freezeTime": null,
+            "hitTimes": [
+              0.301
+            ],
+            "bulletId": "1513201001",
+            "bulletName": "[逻辑]左轮重击1子弹重弹道",
+            "chosen": true,
+            "hitStopSeconds": 0.0637
+          },
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End02.uasset",
+            "stepDuration": 1.289,
+            "nextAttAt": 1.289,
+            "nextAttDuration": 0.8582,
+            "skillEndAt": 1.3557,
+            "freezeTime": null,
+            "hitTimes": [
+              0.1333,
+              0.2517,
+              0.3701,
+              0.4885,
+              0.6069,
+              0.7253
+            ],
+            "bulletId": "1513201001",
+            "bulletName": "[逻辑]左轮重击1子弹重弹道",
+            "hitStopSeconds": 0.1557
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_quick_draw_perfect": {
+        "stepDuration": 1.2903,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.2903,
+        "nextAttDuration": 0.8582,
+        "skillEndAt": 1.357,
+        "idleReturnAt": 8.9667,
+        "sequenceLength": 9.166667,
+        "hitTimes": [
+          0.1333,
+          0.2513,
+          0.3693,
+          0.4873,
+          0.6053,
+          0.7233
+        ],
+        "hitCount": 6,
+        "damageAt": [
+          0.1333,
+          0.2513,
+          0.3693,
+          0.4873,
+          0.6053,
+          0.7233
+        ],
+        "resolvesAt": 0.7233,
+        "firstDamageAt": 0.1333,
+        "hitStopSeconds": 0.157,
+        "montageTimes": {
+          "stepDuration": 1.1333,
+          "nextAttAt": 1.1333,
+          "resolvesAt": 0.6333
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513201004",
+            "at": 0.1335
+          },
+          {
+            "damageId": "1513201004",
+            "at": 0.2515
+          },
+          {
+            "damageId": "1513201004",
+            "at": 0.3695
+          },
+          {
+            "damageId": "1513201004",
+            "at": 0.4875
+          },
+          {
+            "damageId": "1513201004",
+            "at": 0.6055
+          },
+          {
+            "damageId": "1513201003",
+            "at": 0.7235
+          }
+        ],
+        "perHitTimesCollapsed": true,
+        "staminaCost": 20,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513201004",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End03.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_quick_draw_overcharge": {
+        "stepDuration": 0.8664,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.8664,
+        "nextAttDuration": 0.8582,
+        "skillEndAt": 0.9332,
+        "idleReturnAt": 8.6619,
+        "sequenceLength": 8.829167,
+        "hitTimes": [
+          0.301
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.301
+        ],
+        "resolvesAt": 0.301,
+        "firstDamageAt": 0.301,
+        "hitStopSeconds": 0.0637,
+        "montageTimes": {
+          "stepDuration": 0.8027,
+          "nextAttAt": 0.8027,
+          "resolvesAt": 0.301
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 20,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513201001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0.3306,
+        "variants": [
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End.uasset",
+            "stepDuration": 0.8664,
+            "nextAttAt": 0.8664,
+            "nextAttDuration": 0.8582,
+            "skillEndAt": 0.9332,
+            "freezeTime": null,
+            "hitTimes": [
+              0.301
+            ],
+            "bulletId": "1513201001",
+            "bulletName": "[逻辑]左轮重击1子弹重弹道",
+            "chosen": true,
+            "hitStopSeconds": 0.0637
+          },
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End02.uasset",
+            "stepDuration": 1.289,
+            "nextAttAt": 1.289,
+            "nextAttDuration": 0.8582,
+            "skillEndAt": 1.3557,
+            "freezeTime": null,
+            "hitTimes": [
+              0.1333,
+              0.2517,
+              0.3701,
+              0.4885,
+              0.6069,
+              0.7253
+            ],
+            "bulletId": "1513201001",
+            "bulletName": "[逻辑]左轮重击1子弹重弹道",
+            "hitStopSeconds": 0.1557
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "midair_rod_technique": {
+        "stepDuration": 0.4436,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.4436,
+        "nextAttDuration": 1.0002,
+        "skillEndAt": 0.4637,
+        "idleReturnAt": 3.6,
+        "sequenceLength": 3.8,
+        "hitTimes": [
+          0.0667
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.0667
+        ],
+        "resolvesAt": 0.0667,
+        "firstDamageAt": 0.0667,
+        "hitStopSeconds": 0.0637,
+        "montageTimes": {
+          "stepDuration": 0.3799,
+          "nextAttAt": 0.3799,
+          "resolvesAt": 0.0667
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513601001",
+            "at": 0.067
+          }
+        ],
+        "staminaCost": 30,
+        "interruptLevel": 5,
+        "sourceBulletId": "1513601001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_DownAttack_End.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "basic_dodge_counter_rod_technique": {
+        "stepDuration": 7.9948,
+        "stepDurationRule": "idleReturn",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": null,
+        "nextAttDuration": null,
+        "skillEndAt": null,
+        "idleReturnAt": 7.9333,
+        "sequenceLength": 8.1,
+        "hitTimes": [
+          0.2667,
+          0.3969,
+          0.5302,
+          0.6215
+        ],
+        "hitCount": 4,
+        "damageAt": [
+          0.2667,
+          0.3969,
+          0.5302,
+          0.6215
+        ],
+        "resolvesAt": 0.6215,
+        "firstDamageAt": 0.2667,
+        "hitStopSeconds": 0.0615,
+        "montageTimes": {
+          "stepDuration": 7.9333,
+          "nextAttAt": null,
+          "resolvesAt": 0.56
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513012001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1513012002",
+            "at": 0.397
+          },
+          {
+            "damageId": "1513012003",
+            "at": 0.5305
+          },
+          {
+            "damageId": "1513012004",
+            "at": 0.6215
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 8,
+        "isPhaseOnly": true,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1513012001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_LinitAttack.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0.2,
+        "variants": [
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_LinitAttack.uasset",
+            "stepDuration": 7.9948,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": null,
+            "freezeTime": null,
+            "hitTimes": [
+              0.2667,
+              0.3969,
+              0.5302,
+              0.6215
+            ],
+            "bulletId": "1513012001",
+            "bulletName": "闪反_钓鱼普攻2首伤卡肉1",
+            "chosen": true,
+            "hitStopSeconds": 0.0615
+          },
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_LimitAttack_2.uasset",
+            "stepDuration": 8.1948,
+            "nextAttAt": null,
+            "nextAttDuration": null,
+            "skillEndAt": null,
+            "freezeTime": null,
+            "hitTimes": [
+              0.2667,
+              0.3969,
+              0.5302,
+              0.6215
+            ],
+            "bulletId": "1513012001",
+            "bulletName": "闪反_钓鱼普攻2首伤卡肉1",
+            "hitStopSeconds": 0.0615
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "skill_rod_technique": {
+        "stepDuration": 1.7262,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.7262,
+        "nextAttDuration": 1.0917,
+        "skillEndAt": 2.3363,
+        "idleReturnAt": 6.4667,
+        "sequenceLength": 6.666667,
+        "hitTimes": [
+          0.1667,
+          0.4599,
+          0.8202,
+          1.2626
+        ],
+        "hitCount": 4,
+        "damageAt": [
+          0.1667,
+          0.4599,
+          0.8202,
+          1.2626
+        ],
+        "resolvesAt": 1.2626,
+        "firstDamageAt": 0.1667,
+        "hitStopSeconds": 0.1595,
+        "montageTimes": {
+          "stepDuration": 1.5667,
+          "nextAttAt": 1.5667,
+          "resolvesAt": 1.1667
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513301001",
+            "at": 0.167
+          },
+          {
+            "damageId": "1513301001",
+            "at": 0.267
+          },
+          {
+            "damageId": "1513301001",
+            "at": 0.46
+          },
+          {
+            "damageId": "1513301001",
+            "at": 0.56
+          },
+          {
+            "damageId": "1513301001",
+            "at": 0.66
+          },
+          {
+            "damageId": "1513301001",
+            "at": 0.8205
+          },
+          {
+            "damageId": "1513301002",
+            "at": 1.263
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513301001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Skill01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "liberation": {
+        "stepDuration": 4.3333,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 4.3333,
+        "freezeAnimationTime": 4.3334,
+        "nextAttAt": 4.3333,
+        "nextAttDuration": 1.7093,
+        "skillEndAt": 4.7042,
+        "idleReturnAt": 6.7333,
+        "sequenceLength": 6.933333,
+        "hitTimes": [
+          1.4,
+          2.3333,
+          3.2667
+        ],
+        "hitCount": 3,
+        "damageAt": [
+          2.3333,
+          3.2667
+        ],
+        "resolvesAt": 3.2667,
+        "firstDamageAt": 2.3333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 4.3333,
+          "nextAttAt": 4.3333,
+          "resolvesAt": 3.2667
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 10,
+        "sourceBulletId": "1513401001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Burst01.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "major",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "intro": {
+        "stepDuration": 1.3333,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 0.8,
+        "freezeAnimationTime": 1.3333,
+        "nextAttAt": 1.3333,
+        "nextAttDuration": 1.3993,
+        "skillEndAt": 1.6,
+        "idleReturnAt": 3.8,
+        "sequenceLength": 4,
+        "hitTimes": [
+          1,
+          1.1
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          1,
+          1.1
+        ],
+        "resolvesAt": 1.1,
+        "firstDamageAt": 1,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 1.3333,
+          "nextAttAt": 1.3333,
+          "resolvesAt": 1.1
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513501001",
+            "at": 1
+          },
+          {
+            "damageId": "1513501002",
+            "at": 1.1
+          },
+          {
+            "damageId": "1513501002",
+            "at": 1.2
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "sourceBulletId": "1513501001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Skill_QTE.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_basic_wave_chaser_1": {
+        "stepDuration": 0.7324,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.7324,
+        "nextAttDuration": 1.1333,
+        "skillEndAt": 1.8657,
+        "idleReturnAt": null,
+        "sequenceLength": 2.466667,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.2
+        ],
+        "resolvesAt": 0.2,
+        "firstDamageAt": 0.2,
+        "hitStopSeconds": 0.0324,
+        "montageTimes": {
+          "stepDuration": 0.7,
+          "nextAttAt": 0.7,
+          "resolvesAt": 0.2
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1513103001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack03_Sp.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack06.uasset",
+            "stepDuration": 0.7324,
+            "nextAttAt": 0.7324,
+            "nextAttDuration": 1.1333,
+            "skillEndAt": 1.8657,
+            "freezeTime": null,
+            "hitTimes": null,
+            "bulletId": "1513103001",
+            "bulletName": "沧龙普攻3_SP海浪",
+            "hitStopSeconds": 0.0324
+          },
+          {
+            "montage": "FemaleMS/Luxier/CommonAnim/AM_Attack03_Sp.uasset",
+            "stepDuration": 0.7324,
+            "nextAttAt": 0.7324,
+            "nextAttDuration": 1.1333,
+            "skillEndAt": 1.8657,
+            "freezeTime": null,
+            "hitTimes": null,
+            "bulletId": "1513103001",
+            "bulletName": "沧龙普攻3_SP海浪",
+            "chosen": true,
+            "hitStopSeconds": 0.0324
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_basic_wave_chaser_2": {
+        "stepDuration": 0.9657,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.9657,
+        "nextAttDuration": 1.3333,
+        "skillEndAt": 1.8991,
+        "idleReturnAt": null,
+        "sequenceLength": 3.066667,
+        "hitTimes": [
+          0.5
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.5
+        ],
+        "resolvesAt": 0.5,
+        "firstDamageAt": 0.5,
+        "hitStopSeconds": 0.0324,
+        "montageTimes": {
+          "stepDuration": 0.9333,
+          "nextAttAt": 0.9333,
+          "resolvesAt": 0.5
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513104001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack04.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_basic_wave_chaser_3": {
+        "stepDuration": 1.8913,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1.8913,
+        "nextAttDuration": 0.4333,
+        "skillEndAt": 2.1965,
+        "idleReturnAt": null,
+        "sequenceLength": 2.266667,
+        "hitTimes": [
+          0.3325,
+          1.1
+        ],
+        "hitCount": 2,
+        "damageAt": [
+          0.3325,
+          1.1
+        ],
+        "resolvesAt": 1.1,
+        "firstDamageAt": 0.3325,
+        "hitStopSeconds": 0.058,
+        "montageTimes": {
+          "stepDuration": 1.8333,
+          "nextAttAt": 1.8333,
+          "resolvesAt": 1.1
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513105001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack05.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_basic_moby_jr_s_shock": {
+        "stepDuration": 0.7528,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 0.7528,
+        "nextAttDuration": 0.1044,
+        "skillEndAt": null,
+        "idleReturnAt": null,
+        "sequenceLength": 0.7,
+        "hitTimes": [
+          0.0295
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.0295
+        ],
+        "resolvesAt": 0.0295,
+        "firstDamageAt": 0.0295,
+        "hitStopSeconds": 0.1572,
+        "montageTimes": {
+          "stepDuration": 0.5956,
+          "nextAttAt": 0.5956,
+          "resolvesAt": 0.0295
+        },
+        "perHitTimes": [
+          {
+            "damageId": "1513304001",
+            "at": 0.0295
+          },
+          {
+            "damageId": "1513304001",
+            "at": 0.1495
+          },
+          {
+            "damageId": "1513304001",
+            "at": 0.2695
+          },
+          {
+            "damageId": "1513304001",
+            "at": 0.3895
+          },
+          {
+            "damageId": "1513304001",
+            "at": 0.5095
+          }
+        ],
+        "staminaCost": 0,
+        "interruptLevel": 4,
+        "sourceBulletId": "1513304001",
+        "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Skill03_Start.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "__tunebreak__": {
+        "stepDuration": 1.6,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": 1.6,
+        "nextAttAt": 1.6,
+        "nextAttDuration": 0.4797,
+        "skillEndAt": 1.6,
+        "idleReturnAt": null,
+        "sequenceLength": 3.666667,
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0.0001,
+              "duration": 1.6
+            }
+          ]
+        },
+        "hitTimes": [
+          1.2
+        ],
+        "hitCount": 1,
+        "sourceSkillId": "1513801",
         "sourceSkillName": "手枪破弱",
         "sourceSkillGenre": "tuneBreak",
         "freezeClass": "major",

@@ -1,0 +1,89 @@
+{
+  "id": 6000240,
+  "code": "R79-",
+  "name": "Iron Roar: Fractured",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32078_UI.T_IconMonsterHead_32078_UI",
+  "skill": {
+    "desc": "Transform into an Iron Roar: Fractured and slam heavily into enemies, dealing {0} Spectro DMG.\nCD: {1}s",
+    "simple_desc": "Transform into an Iron Roar: Fractured to deal Spectro DMG.",
+    "param": [
+      [
+        "149.00%",
+        "15"
+      ],
+      [
+        "178.80%",
+        "15"
+      ],
+      [
+        "208.60%",
+        "15"
+      ],
+      [
+        "238.40%",
+        "15"
+      ],
+      [
+        "268.20%",
+        "15"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_32078_UI.T_MstSkil_32078_UI",
+    "damage": {
+      "20016901": {
+        "element": 5,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          14900,
+          17880,
+          20860,
+          23840,
+          26820
+        ],
+        "energy": 372,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 14900,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "Vow for Tomorrow",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Healing + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "When the Resonator heals Resonators in the team, they gain Dusk for {0}s. Each time they deduct their HP, they gain Dawn for {0}s. When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain {2} All-Attribute DMG Bonus for every {1} Energy Regen the Resonator has, up to {3}. This effect lasts for {4}s.",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 1,
+  "monster_info": 320000780
+}

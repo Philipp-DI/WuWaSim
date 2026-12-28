@@ -48,7 +48,7 @@ They diverge only during a freeze. Scope: the split applies to timed benchmark c
 
 ## Rule: the game's own labels are the authority
 
-The client ships every notify class as JavaScript under `Content/Aki/JavaScript/Game/AnimNotify{,State}/`, and each implements `GetNotifyName()` returning the designer-facing label. **`tools/extract/scan_notify_semantics.mjs` → `data/notify-semantics.json`** captures all **202** classes: label, declared properties, and which of those the body actually *reads*.
+~~The client ships every notify class as JavaScript under `Content/Aki/JavaScript/Game/AnimNotify{,State}/`~~ (gone in 4.0). The client ships every notify class in its C# scripts (`Aki.Game.dll`, read by `tools/client-schema`), and each implements `GetNotifyName()` returning the designer-facing label. **`tools/extract/scan_notify_semantics.mjs` → `data/notify-semantics.json`** captures all **202** classes: label, declared properties, and which of those the body actually *reads*.
 
 Inferring semantics from a class name has produced three wrong models, so don't:
 
@@ -193,7 +193,7 @@ Bullet ids are **not** damage ids (they coincide often enough that a naive scan 
 
 ## The freeze model
 
-**Two freezes, and only one is ours.** Settled from the shipped JavaScript:
+**Two freezes, and only one is ours.** Settled from the client's JavaScript, shipped until 3.8:
 
 | notify | `GetNotifyName()` | sim freeze? |
 | --- | --- | --- |

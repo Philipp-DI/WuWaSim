@@ -2337,6 +2337,7 @@
     ],
     "en": "Shadow Stepper",
     "intensity": 0,
+    "phantom": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_31084_UI.T_IconMonsterGoods_SG_31084_UI",
     "ko": "쉐도우 스태퍼",
     "zh": "影烁者",
     "ja": "シャドウステッパー"
@@ -2871,6 +2872,404 @@
     "ko": "공명의 메아리 · 태초의 여우의 별자리 · 천연",
     "zh": "共鸣回响·天演溯心",
     "ja": "響き渡る共鳴・天演溯心"
+  },
+  "6000226": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31106_UI.T_IconMonsterHead_31106_UI",
+    "code": "H32-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Deep Digger",
+    "intensity": 0,
+    "ko": "딥 디거",
+    "zh": "深掘者",
+    "ja": "ディープディガー"
+  },
+  "6000227": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31107_UI.T_IconMonsterHead_31107_UI",
+    "code": "W42-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Mirabelle MBD-01",
+    "intensity": 0,
+    "ko": "미라벨 MBD-01",
+    "zh": "米拉波MBD-01",
+    "ja": "ミラベルMBD-01"
+  },
+  "6000228": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31108_UI.T_IconMonsterHead_31108_UI",
+    "code": "W44-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Scavenging Miner",
+    "intensity": 0,
+    "ko": "떠도는 광부",
+    "zh": "巡掘矿工",
+    "ja": "スカベンジング・マイナー"
+  },
+  "6000229": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31109_UI.T_IconMonsterHead_31109_UI",
+    "code": "W45-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Scavenging Miner: Fractured",
+    "intensity": 0,
+    "ko": "떠도는 광부 · 파손",
+    "zh": "巡掘矿工·破损",
+    "ja": "スカベンジング・マイナー・破損"
+  },
+  "6000230": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31110_UI.T_IconMonsterHead_31110_UI",
+    "code": "R26-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "R8-DIO LDR600",
+    "intensity": 0,
+    "ko": "R8-DIO LDR600",
+    "zh": "雷迪欧LDR600",
+    "ja": "R8-DIO LDR600"
+  },
+  "6000231": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31111_UI.T_IconMonsterHead_31111_UI",
+    "code": "R27-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "R8-DIO LDR600: Fractured",
+    "intensity": 0,
+    "ko": "R8-DIO LDR600 · 파손",
+    "zh": "雷迪欧LDR600·破损",
+    "ja": "R8-DIO LDR600・破損"
+  },
+  "6000232": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31112_UI.T_IconMonsterHead_31112_UI",
+    "code": "R28-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Boomie Zoomie",
+    "intensity": 0,
+    "ko": "부미 주미",
+    "zh": "爆爆飞弹犬",
+    "ja": "ミサイヌ"
+  },
+  "6000233": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31113_UI.T_IconMonsterHead_31113_UI",
+    "code": "R29-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Boomie Zoomie: Fractured",
+    "intensity": 0,
+    "ko": "부미 주미 · 파손",
+    "zh": "爆爆飞弹犬·破损",
+    "ja": "ミサイヌ・破損"
+  },
+  "6000234": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32072_UI.T_IconMonsterHead_32072_UI",
+    "code": "N51-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Wreckborn Siren",
+    "intensity": 1,
+    "phantom": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_32072_UI.T_IconMonsterGoods_SG_32072_UI",
+    "ko": "렉본 사이렌",
+    "zh": "沉舰圣女",
+    "ja": "船骸のセイレーン"
+  },
+  "6000235": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32073_UI.T_IconMonsterHead_32073_UI",
+    "code": "N52-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Wreckborn Siren: Fractured",
+    "intensity": 1,
+    "ko": "렉본 사이렌 · 파손",
+    "zh": "沉舰圣女·破损",
+    "ja": "船骸のセイレーン・破損"
+  },
+  "6000236": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32074_UI.T_IconMonsterHead_32074_UI",
+    "code": "R75-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Wreck Shark",
+    "intensity": 1,
+    "phantom": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_32074_UI.T_IconMonsterGoods_SG_32074_UI",
+    "ko": "렉 샤크",
+    "zh": "失航机鲨",
+    "ja": "無航のエアザメ"
+  },
+  "6000237": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32075_UI.T_IconMonsterHead_32075_UI",
+    "code": "R76-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Wreck Shark: Blast",
+    "intensity": 1,
+    "ko": "렉 샤크 · 폭파",
+    "zh": "失航机鲨·爆破",
+    "ja": "無航のエアザメ・爆破"
+  },
+  "6000238": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32076_UI.T_IconMonsterHead_32076_UI",
+    "code": "R77-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Wreck Shark: Swift",
+    "intensity": 1,
+    "ko": "렉 샤크 · 질주",
+    "zh": "失航机鲨·疾速",
+    "ja": "無航のエアザメ・爆速"
+  },
+  "6000239": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32077_UI.T_IconMonsterHead_32077_UI",
+    "code": "R78-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Iron Roar",
+    "intensity": 1,
+    "ko": "아이언 로어",
+    "zh": "铁吼",
+    "ja": "アイアンロア"
+  },
+  "6000240": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32078_UI.T_IconMonsterHead_32078_UI",
+    "code": "R79-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Iron Roar: Fractured",
+    "intensity": 1,
+    "ko": "아이언 로어 · 파손",
+    "zh": "铁吼·破损",
+    "ja": "アイアンロア・破損"
+  },
+  "6000241": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32079_UI.T_IconMonsterHead_32079_UI",
+    "code": "R80-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Ibar V2: Laser",
+    "intensity": 1,
+    "ko": "아이바르V2 · 레이저",
+    "zh": "埃巴尔V2·激光",
+    "ja": "アイバルV2・レーザー"
+  },
+  "6000242": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32080_UI.T_IconMonsterHead_32080_UI",
+    "code": "R81-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Ibar V2: Blast",
+    "intensity": 1,
+    "ko": "아이바르V2 · 폭파",
+    "zh": "埃巴尔V2·爆破",
+    "ja": "アイバルV2・爆破"
+  },
+  "6000243": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34034_UI.T_IconMonsterHead_34034_UI",
+    "code": "H83-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Ceto",
+    "intensity": 2,
+    "ko": "케토",
+    "zh": "刻托",
+    "ja": "ケートー"
+  },
+  "6000244": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34035_UI.T_IconMonsterHead_34035_UI",
+    "code": "R72-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Polemos",
+    "intensity": 2,
+    "ko": "폴레모스",
+    "zh": "波莱莫斯",
+    "ja": "ポレモス"
+  },
+  "6000245": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34038_UI.T_IconMonsterHead_34038_UI",
+    "code": "Z08-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Reminiscence: Satoris",
+    "intensity": 3,
+    "ko": "공명의 메아리 · 사토리스",
+    "zh": "共鸣回响·沙多里斯",
+    "ja": "響き渡る共鳴・サトリス"
+  },
+  "6000246": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31114_UI.T_IconMonsterHead_31114_UI",
+    "code": "W43-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      39
+    ],
+    "en": "Mirabelle MBD-01: Fractured",
+    "intensity": 0,
+    "ko": "미라벨 MBD-01 · 파손",
+    "zh": "米拉波MBD-01·破损",
+    "ja": "ミラベルMBD-01・破損"
+  },
+  "6000252": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32081_UI.T_IconMonsterHead_32081_UI",
+    "code": "S57-",
+    "rank": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "group": [
+      40
+    ],
+    "en": "Spiny Saucer",
+    "intensity": 1,
+    "ko": "스파이니 소서",
+    "zh": "沙星棘盘",
+    "ja": "スパイニーソーサー"
   },
   "390070051": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_011_UI.T_IconMonsterGoods_011_UI",

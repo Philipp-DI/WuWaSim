@@ -68,16 +68,18 @@ for (const resonator of dataset.resonators) {
 }
 // Incoming grants that are NOT in outroBuffs, so nothing pays them yet.
 const DISTINCT_GRANTS = {
+    '1213 S6.0': 'S6 "that Resonator gains 25% All DMG Amplification for 16s" (db_buff 1213604012) — chain-gated, '
+        + 'and outroBuffs has no chain gate.',
     '1312 S2.1': 'S2 "Casting Outro Skill increases the incoming Resonator\'s Crit. DMG by 10%, plus an additional '
         + '6% for each stack of Unison Boon" — chain-gated, and outroBuffs has no chain gate.',
     '1312 IH1.0': 'Sunken Seal, Forged Lock: the 30% Electro DMG Bonus to the incoming Resonator needs Aligned '
         + 'Seals, which needs Unison; the Unison system is not modelled.',
 };
 {
-    assert(`exactly three clauses on the roster name the incoming Resonator (found ${marked.length})`,
-        marked.length === 3);
-    assert('they belong to Suoming and Lynae',
-        JSON.stringify([...new Set(marked.map(entry => entry.resonator.id))].sort()) === '[1312,1509]');
+    assert(`exactly four clauses on the roster name the incoming Resonator (found ${marked.length})`,
+        marked.length === 4);
+    assert('they belong to Anna, Suoming and Lynae',
+        JSON.stringify([...new Set(marked.map(entry => entry.resonator.id))].sort()) === '[1213,1312,1509]');
     // The Outro node's own SN copy is gone wherever outroBuffs carries the grant.
     const outroCopies = dataset.resonators.filter(resonator => resonator.outroBuffs?.length
         && (resonator.skillNodeEffects ?? []).some(node => node.skillKeys.some(key => key.startsWith('outro'))));
@@ -98,7 +100,11 @@ const DISTINCT_GRANTS = {
         const twin = (resonator.outroBuffs ?? []).find(buff =>
             Math.abs(buff.value - effect.value) < 1e-9 && buff.duration === effect.durationSeconds);
         if (DISTINCT_GRANTS[`${resonator.id} ${slot}`]) {
-            assert(`${resonator.id} ${slot} is listed as distinct and really has no twin`, !twin);
+            // Anna's Outro also ships a 25% / 16s grant, but on Basic Attack DMG only
+            // (Tune Concord); her S6.0 is All DMG. Same numbers, another grant.
+            const sameNumbers = resonator.id === 1213 && slot === 'S6.0'
+                && twin?.scope.skillType === 'basic' && /All DMG/.test(effect.condition);
+            assert(`${resonator.id} ${slot} is listed as distinct and really has no twin`, !twin || sameNumbers);
             continue;
         }
         duplicates.push(entry);

@@ -530,6 +530,40 @@
     "bucket": "additive"
    }
   },
+  "1213": {
+   "0.01": {
+    "bucket": "additive"
+   },
+   "0.02": {
+    "bucket": "additive",
+    "scopeByFamily": {
+     "damage": [
+      "forte_heavy_voracity_eclipse",
+      "forte_heavy_voracity_evernight"
+     ]
+    }
+   },
+   "0.25": {
+    "bucket": "amplify"
+   },
+   "0.4": {
+    "bucket": "additive"
+   },
+   "3": {
+    "scopeByFamily": {
+     "critDmg": [
+      "basic_crescent_moon_waltz_1",
+      "basic_crescent_moon_waltz_2",
+      "basic_crescent_moon_waltz_3",
+      "basic_crescent_moon_waltz_4",
+      "basic_crescent_moon_waltz_finale",
+      "basic_crescent_moon_waltz_overture",
+      "forte_heavy_voracity_eclipse",
+      "forte_heavy_voracity_evernight"
+     ]
+    }
+   }
+  },
   "1301": {
    "0.1": {
     "bucket": "additive"
@@ -1264,6 +1298,28 @@
    },
    "7": {
     "bucket": "additive"
+   }
+  },
+  "1513": {
+   "0.25": {
+    "bucket": "additive",
+    "scopeByFamily": {
+     "damage": [
+      "forte_basic_wave_chaser_1",
+      "forte_basic_wave_chaser_2",
+      "forte_basic_wave_chaser_3"
+     ]
+    }
+   },
+   "0.75": {
+    "bucket": "additive"
+   },
+   "3.125": {
+    "scopeByFamily": {
+     "critDmg": [
+      "liberation"
+     ]
+    }
    }
   },
   "1601": {

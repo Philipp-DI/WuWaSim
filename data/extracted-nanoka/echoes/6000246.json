@@ -1,0 +1,110 @@
+{
+  "id": 6000246,
+  "code": "W43-",
+  "name": "Mirabelle MBD-01: Fractured",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31114_UI.T_IconMonsterHead_31114_UI",
+  "skill": {
+    "desc": "Summon a Mirabelle MBD-01: Fractured to continuously attack enemies, dealing up to 2 instances of {0} and 4 instances of {1} Spectro DMG.\nCD: {2}s",
+    "simple_desc": "Summon a Mirabelle MBD-01: Fractured to deal Spectro DMG.",
+    "param": [
+      [
+        "21.40%",
+        "16.05%",
+        "15"
+      ],
+      [
+        "25.68%",
+        "19.26%",
+        "15"
+      ],
+      [
+        "29.96%",
+        "22.47%",
+        "15"
+      ],
+      [
+        "34.24%",
+        "25.68%",
+        "15"
+      ],
+      [
+        "38.52%",
+        "28.89%",
+        "15"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_31114_UI.T_MstSkil_31114_UI",
+    "damage": {
+      "20017201": {
+        "element": 5,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          2140,
+          2568,
+          2996,
+          3424,
+          3852
+        ],
+        "energy": 53,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 2140,
+        "weakness_lvl": 0
+      },
+      "20017202": {
+        "element": 5,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          1605,
+          1926,
+          2247,
+          2568,
+          2889
+        ],
+        "energy": 40,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 1605,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "Thorns of Ambition",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Fusion DMG + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "The Resonator gains Truce for {0}s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for {1}s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by {2} for {3}s or until they are switched out.",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 0,
+  "monster_info": 310001140
+}

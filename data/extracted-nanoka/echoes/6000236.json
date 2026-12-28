@@ -1,0 +1,115 @@
+{
+  "id": 6000236,
+  "code": "R75-",
+  "name": "Wreck Shark",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32074_UI.T_IconMonsterHead_32074_UI",
+  "skill": {
+    "desc": "Summon a Wreck Shark to attack enemies from a distance, dealing up to 8 instances of {0} Fusion DMG, and then dive at enemies to deal {1} Fusion DMG.\nCD: {2}s",
+    "simple_desc": "Summon a Wreck Shark to deal Fusion DMG.",
+    "param": [
+      [
+        "13.37%",
+        "25.01%",
+        "20"
+      ],
+      [
+        "16.04%",
+        "30.01%",
+        "20"
+      ],
+      [
+        "18.71%",
+        "35.01%",
+        "20"
+      ],
+      [
+        "21.39%",
+        "40.01%",
+        "20"
+      ],
+      [
+        "24.06%",
+        "45.01%",
+        "20"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_32074_UI.T_MstSkil_32074_UI",
+    "damage": {
+      "20016501": {
+        "element": 2,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          1337,
+          1604,
+          1871,
+          2139,
+          2406
+        ],
+        "energy": 33,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 1337,
+        "weakness_lvl": 0
+      },
+      "20016502": {
+        "element": 2,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          2501,
+          3001,
+          3501,
+          4001,
+          4501
+        ],
+        "energy": 62,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 2501,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "Vow for Tomorrow",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Healing + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "When the Resonator heals Resonators in the team, they gain Dusk for {0}s. Each time they deduct their HP, they gain Dawn for {0}s. When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain {2} All-Attribute DMG Bonus for every {1} Energy Regen the Resonator has, up to {3}. This effect lasts for {4}s.",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 1,
+  "monster_info": 320000740,
+  "phantom": {
+    "name": "Phantom: Wreck Shark",
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_32074_UI.T_IconMonsterGoods_SG_32074_UI"
+  }
+}

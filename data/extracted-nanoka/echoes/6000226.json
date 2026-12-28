@@ -1,0 +1,89 @@
+{
+  "id": 6000226,
+  "code": "H32-",
+  "name": "Deep Digger",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31106_UI.T_IconMonsterHead_31106_UI",
+  "skill": {
+    "desc": "Transform into a Deep Digger and charge at enemies, dealing {0} Glacio DMG. Directions can be adjusted while charging.\nCD: {1}s",
+    "simple_desc": "Transform into a Deep Digger to deal Glacio DMG.",
+    "param": [
+      [
+        "114.00%",
+        "8"
+      ],
+      [
+        "136.80%",
+        "8"
+      ],
+      [
+        "159.60%",
+        "8"
+      ],
+      [
+        "182.40%",
+        "8"
+      ],
+      [
+        "205.20%",
+        "8"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_31106_UI.T_MstSkil_31106_UI",
+    "damage": {
+      "20015501": {
+        "element": 1,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          11400,
+          13680,
+          15960,
+          18240,
+          20520
+        ],
+        "energy": 285,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 11400,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "Vow for Tomorrow",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Healing + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "When the Resonator heals Resonators in the team, they gain Dusk for {0}s. Each time they deduct their HP, they gain Dawn for {0}s. When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain {2} All-Attribute DMG Bonus for every {1} Energy Regen the Resonator has, up to {3}. This effect lasts for {4}s.",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 0,
+  "monster_info": 310001060
+}

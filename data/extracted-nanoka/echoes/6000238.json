@@ -1,0 +1,110 @@
+{
+  "id": 6000238,
+  "code": "R77-",
+  "name": "Wreck Shark: Swift",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32076_UI.T_IconMonsterHead_32076_UI",
+  "skill": {
+    "desc": "Transform into a Wreck Shark: Swift to burst out of the ground, dealing {0} Fusion DMG, and then plunge to deal 3 instances of {1} Fusion DMG to enemies.\nCD: {2}s",
+    "simple_desc": "Transform into a Wreck Shark: Swift to deal Fusion DMG.",
+    "param": [
+      [
+        "59.60%",
+        "29.80%",
+        "15"
+      ],
+      [
+        "71.52%",
+        "35.76%",
+        "15"
+      ],
+      [
+        "83.44%",
+        "41.72%",
+        "15"
+      ],
+      [
+        "95.36%",
+        "47.68%",
+        "15"
+      ],
+      [
+        "107.28%",
+        "53.64%",
+        "15"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_32076_UI.T_MstSkil_32076_UI",
+    "damage": {
+      "20016701": {
+        "element": 2,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          5960,
+          7152,
+          8344,
+          9536,
+          10728
+        ],
+        "energy": 149,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 5960,
+        "weakness_lvl": 0
+      },
+      "20016702": {
+        "element": 2,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          2980,
+          3576,
+          4172,
+          4768,
+          5364
+        ],
+        "energy": 74,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 2980,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "Thorns of Ambition",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Fusion DMG + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "The Resonator gains Truce for {0}s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for {1}s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by {2} for {3}s or until they are switched out.",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 1,
+  "monster_info": 320000760
+}

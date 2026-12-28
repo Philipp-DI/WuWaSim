@@ -1,0 +1,10 @@
+{
+  "id": 80080010,
+  "rarity": 5,
+  "type": 5,
+  "name": "Projection: Yesterday No More",
+  "desc": "A projection that reshapes the Rectifier.\nIts shape seems to be modeled on a lighthouse from the Old Federation. But the bright light that once crowned it is long gone, and in its place drifts a mirage of fish, a shoal adrift in the storm.\nMuch like other entities from the Endstate Matrix, a familiar weapon has been digitally warped into something entirely unprecedented.",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon80080010_UI.T_IconWeapon80080010_UI",
+  "model": "/Game/Aki/Character/Weapon/Device/R5Device512/R5Device512Md20001/Model/R5Device512Md20001.R5Device512Md20001",
+  "skin": true
+}

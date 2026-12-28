@@ -139,6 +139,18 @@
    "icdSeconds": null,
    "requirement": null
   },
+  "640060101": {
+   "status": "electro_flare",
+   "stacks": 6,
+   "icdSeconds": null,
+   "requirement": null
+  },
+  "640060102": {
+   "status": "electro_flare",
+   "stacks": 3,
+   "icdSeconds": null,
+   "requirement": null
+  },
   "643166003": {
    "status": "electro_flare",
    "stacks": 10,

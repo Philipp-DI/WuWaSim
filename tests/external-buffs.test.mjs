@@ -383,8 +383,15 @@ const names = dataset.externalBuffs?.attributeNames ?? {};
         noSource.unplaced.length === 2 && noSource.atkRatio === 0);
 
     // Roster-wide: every derived grant must be a shape this formula can read.
+    // Vow for Tomorrow (40) is the exception: mode 2 (a flat add), and it needs a
+    // wearer who heals the team AND deducts their own HP, which the sim does not
+    // check. It must stay unplaced, or every wearer would be paid 10%+ ungated.
+    const vow = sonatas['40'].tiers['5'].grants;
+    assert('Vow for Tomorrow is refused, not credited ungated', vow.length === 6
+        && vow.every(grant => grant.calculationPolicy[0] === 2
+            && derivedGrantValue(grant, { [DERIVED_SOURCE.ENERGY_REGEN]: 10000 }) === null));
     const unreadable = [];
-    for (const [id, entry] of Object.entries(sonatas)) {
+    for (const [id, entry] of Object.entries(sonatas).filter(([sonataId]) => sonataId !== '40')) {
         for (const [pieces, tier] of Object.entries(entry.tiers ?? {})) {
             for (const grant of (tier.grants ?? []).filter(one => one.derived)) {
                 const value = derivedGrantValue(grant, {
@@ -614,7 +621,9 @@ const names = dataset.externalBuffs?.attributeNames ?? {};
     const withMain = dataset.echoes.filter(echo => echo.activeSkill?.mainSlotBuffs);
     // 32 since 3.7: Reminiscence: Suhsin the Inevitable (+10% Electro DMG Bonus)
     // and Formrender (+10% Energy Regen), both through the value cross-check.
-    assert(`32 echoes carry a main-slot passive (got ${withMain.length})`, withMain.length === 32);
+    // 36 since 4.0 (each through the value cross-check): Ceto, Reminiscence: Satoris, and
+    // both Wreckborn Sirens.
+    assert(`36 echoes carry a main-slot passive (got ${withMain.length})`, withMain.length === 36);
 
     // THE CROSS-CHECK, RE-DERIVED HERE. The extractor supplies values and the
     // description supplies the gate; the warrant for crediting either is that

@@ -22,6 +22,10 @@
       "liberation": {
         "montage": "FemaleM/Yangyang/CommonAnim/AM_Burst01.uasset",
         "why": "The Liberation cast. AM_R_QTE fires the same '大招特效' bullet but has NO freeze; AM_Burst01 freezes 2.2124s across essentially its whole 2.2093s length, the standard Liberation cinematic lock. Without this pin her Liberation extracts no freezeTime and silently falls back to HARDCODED_FREEZE_FRACTIONS. Her intro is separately and correctly on AM_SkillQte."
+      },
+      "intro": {
+        "montage": "FemaleM/Yangyang/CommonAnim/AM_SkillQte.uasset",
+        "why": "Her Intro row (DT_SkillInfo 1402601) plays this montage. Aemeath's folder holds a copy that fires the same bullet 1402601001 with identical timings; no skill row names it."
       }
     },
     "1604": {
@@ -32,6 +36,12 @@
       "forte_heavy_umbra_thwackblade_damage": {
         "montage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_Skill01_02.uasset",
         "why": "Thwackblade is the Heavy Attack follow-up after Enhanced Heavy Attack, matching the '强化重击-第二段' (enhanced heavy attack, stage 2) bullet. Pinned so it stays put now that Lifetaker has moved off this montage."
+      }
+    },
+    "1507": {
+      "intro": {
+        "montage": "FemaleXL/Zanni/CommonAnim/AM_AttackSP1_2.uasset",
+        "why": "Her Intro row (DT_SkillInfo 1507901, tag QTE) plays this montage. AM_SkillQTE fires the same bullets, the first of them nine times, but no skill row names it."
       }
     }
   },

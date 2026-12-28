@@ -43,19 +43,10 @@ for (const [table, users] of referenced) {
 }
 assert('the manifest found some tables to check at all', referenced.size > 0);
 
-// Every listed table needs its JS accessor, or configdb.py cannot type it.
-const accessors = new Set(manifest.groups.accessors.paths.map(entry => entry.path.split('/').pop()));
-const ACCESSOR_FOR = {
-    db_buff: ['Buff.js'], db_PassiveSkill: ['PassiveSkill.js'],
-    db_weapon: ['WeaponConf.js', 'WeaponReson.js'],
-    db_phantom: ['PhantomFetter.js', 'PhantomSkill.js'],
-    db_damage: ['Damage.js'], db_AbnormalDamage: ['AbnormalDamageConfig.js'],
-    db_property: ['PropertyIndex.js'], db_resonate_chain: ['ResonantChain.js'],
-};
-for (const table of listed) {
-    for (const accessor of ACCESSOR_FOR[table] ?? []) {
-        assert(`${table} has its accessor ${accessor} listed`, accessors.has(accessor));
-    }
+// Every table is typed by client-schema.json, which needs these assemblies.
+const scripts = new Set(manifest.groups.clientScripts.paths.map(entry => entry.path.split('/').pop()));
+for (const file of ['Aki.Generated.dll', 'Aki.Game.dll', 'Aki.Protocol.dll', 'client-schema.json']) {
+    assert(`the manifest lists ${file}`, scripts.has(file));
 }
 
 // The run order must mention every extractor that writes a committed data file,
@@ -86,17 +77,16 @@ assert('the manifest records what needs no export at all',
     const pattern = new RegExp(selectionRegex(manifest, assetDirs), 'i');
     const entries = Object.values(manifest.groups).flatMap(group => group.paths ?? []);
     for (const entry of entries) {
-        const sample = entry.kind === 'dir' ? `${entry.path}/AN_Example.js` : entry.path;
-        assert(`the selection regex matches ${sample}`, pattern.test(`Client/${sample}`));
+        assert(`the selection regex matches ${entry.path}`, pattern.test(`Client/${entry.path}`));
     }
     for (const dir of assetDirs) {
         assert(`it matches files under the asset dir ${dir}`,
             pattern.test(`Client/Content/Aki/Character/Role/${dir}/Animation/AM_Attack01.uasset`));
     }
     for (const neighbour of ['Content/Aki/ConfigDB/db_buffeffect.db', 'Content/Aki/ConfigDB/db_damage_text.db',
-        'Content/Aki/ConfigDB/db_weapon_visible.db', 'Content/Aki/JavaScript/Game/AnimNotifyEvents/X.js',
+        'Content/Aki/ConfigDB/db_weapon_visible.db', 'Content/Aki/ScriptAssemblies/System.dll',
         'Content/Aki/Character/Role/FemaleXL/XinyuehuShen/AM_Attack01.uasset',
-        'Content/Aki/JavaScript/Core/Define/Config/BuffEffect.js']) {
+        'Content/Aki/ScriptAssemblies/Aki.Generated.dll.bak']) {
         assert(`it does not match the neighbour ${neighbour}`, !pattern.test(`Client/${neighbour}`));
     }
     assert('a second asset dir is its own entry, not a prefix match',

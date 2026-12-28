@@ -1,10 +1,10 @@
 {
  "_doc": "External buff grants read from the game ConfigDB — see tools/extract/extract_external_buffs.py. Values are fractions (0.32 = 32%). `durationSeconds` null = lasts as long as its source. A grant reachable from several trigger paths appears ONCE, keyed by its buff id.",
- "generatedAt": "2026-12-23T08:45:49+00:00",
+ "generatedAt": "2026-12-28T17:37:16+00:00",
  "attributeNames": {
-  "0": "Proto_EAttributeType_None",
+  "0": "Proto_None",
   "1": "Proto_Lv",
-  "2": "Proto_BStateComplete",
+  "2": "Proto_LifeMax",
   "3": "Proto_Life",
   "4": "Proto_Sheild",
   "5": "Proto_SheildDamageChange",
@@ -62,6 +62,7 @@
   "57": "Proto_ReactionChange14",
   "58": "Proto_ReactionChange15",
   "59": "Proto_EnergyMax",
+  "60": "Proto_Energy",
   "61": "Proto_SpecialEnergy1Max",
   "62": "Proto_SpecialEnergy1",
   "63": "Proto_SpecialEnergy2Max",
@@ -114,6 +115,7 @@
   "110": "Proto_Mass",
   "111": "Proto_BrakingFrictionFactor",
   "112": "Proto_GravityScale",
+  "113": "Proto_SpeedRatio",
   "114": "Proto_DamageChangePhantom",
   "115": "Proto_AutoAttackSpeed",
   "116": "Proto_CastAttackSpeed",
@@ -134,6 +136,7 @@
   "131": "Proto_RageChange",
   "132": "Proto_RageReduce",
   "133": "Proto_ToughRecoverDelayTime",
+  "134": "Proto_Jump",
   "135": "Proto_ParalysisTimeMax",
   "136": "Proto_ParalysisTime",
   "137": "Proto_ParalysisTimeRecover",
@@ -141,7 +144,62 @@
   "139": "Proto_WeaknessBuildUpMax",
   "140": "Proto_WeaknessTotalBonus",
   "141": "Proto_BreakWeaknessRatio",
-  "142": "Proto_WeaknessMastery"
+  "142": "Proto_WeaknessMastery",
+  "143": "Proto_RealDamageReduce",
+  "144": "Proto_DamageChangeAir",
+  "145": "Proto_DamageChangeDodgeCounter",
+  "146": "Proto_ServerSpecialEnergy1Max",
+  "147": "Proto_ServerSpecialEnergy1",
+  "148": "Proto_NormalMax",
+  "400": "Proto_AbnormalBase",
+  "401": "Proto_AbnormalAtkIce",
+  "402": "Proto_AbnormalAtkFire",
+  "403": "Proto_AbnormalAtkThunder",
+  "404": "Proto_AbnormalAtkWind",
+  "405": "Proto_AbnormalAtkLight",
+  "406": "Proto_AbnormalAtkDark",
+  "407": "Proto_AbnormalCurIce",
+  "408": "Proto_AbnormalCurFire",
+  "409": "Proto_AbnormalCurThunder",
+  "410": "Proto_AbnormalCurWind",
+  "411": "Proto_AbnormalCurLight",
+  "412": "Proto_AbnormalCurDark",
+  "413": "Proto_AbnormalMaxIce",
+  "414": "Proto_AbnormalMaxFire",
+  "415": "Proto_AbnormalMaxThunder",
+  "416": "Proto_AbnormalMaxWind",
+  "417": "Proto_AbnormalMaxLight",
+  "418": "Proto_AbnormalMaxDark",
+  "419": "Proto_AbnormalResistIce",
+  "420": "Proto_AbnormalResistFire",
+  "421": "Proto_AbnormalResistThunder",
+  "422": "Proto_AbnormalResistWind",
+  "423": "Proto_AbnormalResistLight",
+  "424": "Proto_AbnormalResistDark",
+  "425": "Proto_AbnormalRecoverIce",
+  "426": "Proto_AbnormalRecoverFire",
+  "427": "Proto_AbnormalRecoverThunder",
+  "428": "Proto_AbnormalRecoverWind",
+  "429": "Proto_AbnormalRecoverLight",
+  "430": "Proto_AbnormalRecoverDark",
+  "431": "Proto_AbnormalEfficiency",
+  "432": "Proto_AbnormalRate",
+  "433": "Proto_AbnormalSegMax",
+  "500": "Proto_DarkTideBase",
+  "501": "Proto_DarkTideAtkElement1",
+  "502": "Proto_DarkTideAtkElement2",
+  "503": "Proto_DarkTideAtkElement3",
+  "504": "Proto_DarkTideAtkElement4",
+  "505": "Proto_DarkTideAtkElement5",
+  "506": "Proto_DarkTideAtkElement6",
+  "507": "Proto_DyingProp",
+  "508": "Proto_DyingPropMax",
+  "509": "Proto_DyingPropRecover",
+  "510": "Proto_DeadTimeout",
+  "511": "Proto_DeadTimeoutMax",
+  "512": "Proto_DeadTimeoutRecover",
+  "513": "Proto_DarkTideMax",
+  "514": "Proto_Max"
  },
  "weapons": {
   "21010074": {
@@ -2012,7 +2070,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110004011,
-      "attributeName": "Proto_BStateComplete",
+      "attributeName": "Proto_LifeMax",
       "triggerType": null
      }
     ],
@@ -2036,7 +2094,7 @@
       "value": 0.125,
       "teamWide": false,
       "buffId": 110004012,
-      "attributeName": "Proto_BStateComplete",
+      "attributeName": "Proto_LifeMax",
       "triggerType": null
      }
     ],
@@ -2060,7 +2118,7 @@
       "value": 0.15,
       "teamWide": false,
       "buffId": 110004013,
-      "attributeName": "Proto_BStateComplete",
+      "attributeName": "Proto_LifeMax",
       "triggerType": null
      }
     ],
@@ -2084,7 +2142,7 @@
       "value": 0.175,
       "teamWide": false,
       "buffId": 110004014,
-      "attributeName": "Proto_BStateComplete",
+      "attributeName": "Proto_LifeMax",
       "triggerType": null
      }
     ],
@@ -2108,7 +2166,7 @@
       "value": 0.2,
       "teamWide": false,
       "buffId": 110004015,
-      "attributeName": "Proto_BStateComplete",
+      "attributeName": "Proto_LifeMax",
       "triggerType": null
      }
     ]
@@ -2126,7 +2184,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2143,7 +2201,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2160,7 +2218,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2177,7 +2235,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2194,7 +2252,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2216,7 +2274,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2233,7 +2291,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2250,7 +2308,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2267,7 +2325,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2284,7 +2342,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2306,7 +2364,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2323,7 +2381,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2340,7 +2398,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2357,7 +2415,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2374,7 +2432,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2396,7 +2454,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2413,7 +2471,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2430,7 +2488,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2447,7 +2505,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2464,7 +2522,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2486,7 +2544,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110005106,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2503,7 +2561,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110005107,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2520,7 +2578,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110005108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2537,7 +2595,7 @@
       "value": 0.11,
       "teamWide": false,
       "buffId": 110005109,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -2554,7 +2612,7 @@
       "value": 0.12,
       "teamWide": false,
       "buffId": 110005110,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -3901,7 +3959,7 @@
       "value": 0.04,
       "teamWide": false,
       "buffId": 110006713,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null
      },
      {
@@ -3925,7 +3983,7 @@
       "value": 0.05,
       "teamWide": false,
       "buffId": 110006714,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null
      },
      {
@@ -3949,7 +4007,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110006715,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null
      },
      {
@@ -3973,7 +4031,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110006716,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null
      },
      {
@@ -3997,7 +4055,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110006717,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null
      },
      {
@@ -4411,7 +4469,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4443,7 +4501,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4475,7 +4533,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4507,7 +4565,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4539,7 +4597,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4576,7 +4634,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4608,7 +4666,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4640,7 +4698,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4672,7 +4730,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4704,7 +4762,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4741,7 +4799,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4773,7 +4831,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4805,7 +4863,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4837,7 +4895,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4869,7 +4927,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4906,7 +4964,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4938,7 +4996,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -4970,7 +5028,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5002,7 +5060,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5034,7 +5092,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5071,7 +5129,7 @@
       "value": 0.06,
       "teamWide": false,
       "buffId": 110007102,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5103,7 +5161,7 @@
       "value": 0.07,
       "teamWide": false,
       "buffId": 110007105,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5135,7 +5193,7 @@
       "value": 0.08,
       "teamWide": false,
       "buffId": 110007108,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5167,7 +5225,7 @@
       "value": 0.09,
       "teamWide": false,
       "buffId": 110007111,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -5199,7 +5257,7 @@
       "value": 0.1,
       "teamWide": false,
       "buffId": 110007114,
-      "attributeName": null,
+      "attributeName": "Proto_Energy",
       "triggerType": null,
       "triggerEvent": 2,
       "triggerSkillGenres": [
@@ -13423,6 +13481,461 @@
      }
     ]
    }
+  },
+  "21010114": {
+   "resonId": 21010114,
+   "ranks": {
+    "1": [
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 3,
+      "scope": {
+       "damageTypes": [
+        2
+       ]
+      },
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7"
+      ],
+      "attribute": 9,
+      "value": 0.12,
+      "teamWide": false,
+      "buffId": 110063201,
+      "attributeName": "Proto_CritDamage",
+      "triggerType": null
+     },
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7",
+       "关卡.道具.389fe908.aae26fa1"
+      ],
+      "attribute": 8,
+      "value": 1.0,
+      "teamWide": false,
+      "buffId": 110063301,
+      "attributeName": "Proto_Crit",
+      "triggerType": null
+     }
+    ],
+    "2": [
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 3,
+      "scope": {
+       "damageTypes": [
+        2
+       ]
+      },
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7"
+      ],
+      "attribute": 9,
+      "value": 0.15,
+      "teamWide": false,
+      "buffId": 110063202,
+      "attributeName": "Proto_CritDamage",
+      "triggerType": null
+     },
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7",
+       "关卡.道具.389fe908.aae26fa1"
+      ],
+      "attribute": 8,
+      "value": 1.0,
+      "teamWide": false,
+      "buffId": 110063302,
+      "attributeName": "Proto_Crit",
+      "triggerType": null
+     }
+    ],
+    "3": [
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 3,
+      "scope": {
+       "damageTypes": [
+        2
+       ]
+      },
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7"
+      ],
+      "attribute": 9,
+      "value": 0.18,
+      "teamWide": false,
+      "buffId": 110063203,
+      "attributeName": "Proto_CritDamage",
+      "triggerType": null
+     },
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7",
+       "关卡.道具.389fe908.aae26fa1"
+      ],
+      "attribute": 8,
+      "value": 1.0,
+      "teamWide": false,
+      "buffId": 110063303,
+      "attributeName": "Proto_Crit",
+      "triggerType": null
+     }
+    ],
+    "4": [
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 3,
+      "scope": {
+       "damageTypes": [
+        2
+       ]
+      },
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7"
+      ],
+      "attribute": 9,
+      "value": 0.21,
+      "teamWide": false,
+      "buffId": 110063204,
+      "attributeName": "Proto_CritDamage",
+      "triggerType": null
+     },
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7",
+       "关卡.道具.389fe908.aae26fa1"
+      ],
+      "attribute": 8,
+      "value": 1.0,
+      "teamWide": false,
+      "buffId": 110063304,
+      "attributeName": "Proto_Crit",
+      "triggerType": null
+     }
+    ],
+    "5": [
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 3,
+      "scope": {
+       "damageTypes": [
+        2
+       ]
+      },
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7"
+      ],
+      "attribute": 9,
+      "value": 0.24,
+      "teamWide": false,
+      "buffId": 110063205,
+      "attributeName": "Proto_CritDamage",
+      "triggerType": null
+     },
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "holderTags": [
+       "角色.R2T1KakaluoMd10011.2383bea1.5dba06d7",
+       "关卡.道具.389fe908.aae26fa1"
+      ],
+      "attribute": 8,
+      "value": 1.0,
+      "teamWide": false,
+      "buffId": 110063305,
+      "attributeName": "Proto_Crit",
+      "triggerType": null
+     }
+    ]
+   }
+  },
+  "21030086": {
+   "resonId": 21030086,
+   "ranks": {
+    "1": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.08,
+      "teamWide": false,
+      "buffId": 110062171,
+      "attributeName": "Proto_ElementEnergy",
+      "triggerType": "SkillTrigger"
+     }
+    ],
+    "2": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.1,
+      "teamWide": false,
+      "buffId": 110062172,
+      "attributeName": "Proto_ElementEnergy",
+      "triggerType": "SkillTrigger"
+     }
+    ],
+    "3": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.12,
+      "teamWide": false,
+      "buffId": 110062173,
+      "attributeName": "Proto_ElementEnergy",
+      "triggerType": "SkillTrigger"
+     }
+    ],
+    "4": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.14,
+      "teamWide": false,
+      "buffId": 110062174,
+      "attributeName": "Proto_ElementEnergy",
+      "triggerType": "SkillTrigger"
+     }
+    ],
+    "5": [
+     {
+      "durationSeconds": null,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 77,
+      "value": 0.16,
+      "teamWide": false,
+      "buffId": 110062175,
+      "attributeName": "Proto_ElementEnergy",
+      "triggerType": "SkillTrigger"
+     }
+    ]
+   }
+  },
+  "21050126": {
+   "resonId": 21050126,
+   "ranks": {
+    "1": [
+     {
+      "durationSeconds": 8.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 17,
+      "value": 0.12,
+      "teamWide": false,
+      "buffId": 110061111,
+      "attributeName": "Proto_DamageChangeAuto",
+      "triggerType": null,
+      "triggerEvent": 2,
+      "triggerSkillGenres": [
+       2
+      ]
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 23,
+      "value": 0.24,
+      "teamWide": false,
+      "buffId": 110061211,
+      "attributeName": "Proto_DamageChangeElement2",
+      "triggerType": "BuffInstigatorTrigger"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 15,
+      "value": 0.24,
+      "teamWide": true,
+      "buffId": 110061221,
+      "attributeName": "Proto_DamageChange",
+      "triggerType": "BuffInstigatorTrigger",
+      "exclusiveGroup": 110061221
+     }
+    ],
+    "2": [
+     {
+      "durationSeconds": 8.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 17,
+      "value": 0.15,
+      "teamWide": false,
+      "buffId": 110061112,
+      "attributeName": "Proto_DamageChangeAuto",
+      "triggerType": null,
+      "triggerEvent": 2,
+      "triggerSkillGenres": [
+       2
+      ]
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 23,
+      "value": 0.3,
+      "teamWide": false,
+      "buffId": 110061212,
+      "attributeName": "Proto_DamageChangeElement2",
+      "triggerType": "BuffInstigatorTrigger"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 15,
+      "value": 0.3,
+      "teamWide": true,
+      "buffId": 110061222,
+      "attributeName": "Proto_DamageChange",
+      "triggerType": "BuffInstigatorTrigger",
+      "exclusiveGroup": 110061221
+     }
+    ],
+    "3": [
+     {
+      "durationSeconds": 8.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 17,
+      "value": 0.18,
+      "teamWide": false,
+      "buffId": 110061113,
+      "attributeName": "Proto_DamageChangeAuto",
+      "triggerType": null,
+      "triggerEvent": 2,
+      "triggerSkillGenres": [
+       2
+      ]
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 23,
+      "value": 0.36,
+      "teamWide": false,
+      "buffId": 110061213,
+      "attributeName": "Proto_DamageChangeElement2",
+      "triggerType": "BuffInstigatorTrigger"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 15,
+      "value": 0.36,
+      "teamWide": true,
+      "buffId": 110061223,
+      "attributeName": "Proto_DamageChange",
+      "triggerType": "BuffInstigatorTrigger",
+      "exclusiveGroup": 110061221
+     }
+    ],
+    "4": [
+     {
+      "durationSeconds": 8.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 17,
+      "value": 0.21,
+      "teamWide": false,
+      "buffId": 110061114,
+      "attributeName": "Proto_DamageChangeAuto",
+      "triggerType": null,
+      "triggerEvent": 2,
+      "triggerSkillGenres": [
+       2
+      ]
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 23,
+      "value": 0.42,
+      "teamWide": false,
+      "buffId": 110061214,
+      "attributeName": "Proto_DamageChangeElement2",
+      "triggerType": "BuffInstigatorTrigger"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 15,
+      "value": 0.42,
+      "teamWide": true,
+      "buffId": 110061224,
+      "attributeName": "Proto_DamageChange",
+      "triggerType": "BuffInstigatorTrigger",
+      "exclusiveGroup": 110061221
+     }
+    ],
+    "5": [
+     {
+      "durationSeconds": 8.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 17,
+      "value": 0.24,
+      "teamWide": false,
+      "buffId": 110061115,
+      "attributeName": "Proto_DamageChangeAuto",
+      "triggerType": null,
+      "triggerEvent": 2,
+      "triggerSkillGenres": [
+       2
+      ]
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 23,
+      "value": 0.48,
+      "teamWide": false,
+      "buffId": 110061215,
+      "attributeName": "Proto_DamageChangeElement2",
+      "triggerType": "BuffInstigatorTrigger"
+     },
+     {
+      "durationSeconds": 30.0,
+      "stackLimit": 1,
+      "scope": null,
+      "attribute": 15,
+      "value": 0.48,
+      "teamWide": true,
+      "buffId": 110061225,
+      "attributeName": "Proto_DamageChange",
+      "triggerType": "BuffInstigatorTrigger",
+      "exclusiveGroup": 110061221
+     }
+    ]
+   }
   }
  },
  "sonatas": {
@@ -14800,6 +15313,181 @@
      ]
     }
    }
+  },
+  "39": {
+   "tiers": {
+    "5": {
+     "fetterId": 395,
+     "params": [
+      "10",
+      "10",
+      "40%",
+      "15"
+     ],
+     "grants": [
+      {
+       "durationSeconds": 15.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 7,
+       "value": 0.4,
+       "teamWide": false,
+       "buffId": 31000039003,
+       "attributeName": "Proto_Atk",
+       "triggerType": null,
+       "recipient": "incoming"
+      }
+     ]
+    }
+   }
+  },
+  "40": {
+   "tiers": {
+    "5": {
+     "fetterId": 405,
+     "params": [
+      "3",
+      "0.1%",
+      "0.01%",
+      "25%",
+      "30"
+     ],
+     "grants": [
+      {
+       "durationSeconds": 30.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 22,
+       "value": 1.0,
+       "derived": true,
+       "calculationPolicy": [
+        2,
+        11,
+        1,
+        1,
+        1,
+        0,
+        10,
+        2500
+       ],
+       "teamWide": true,
+       "buffId": 31000040006,
+       "attributeName": "Proto_DamageChangeElement1",
+       "triggerType": "TagTrigger"
+      },
+      {
+       "durationSeconds": 30.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 23,
+       "value": 1.0,
+       "derived": true,
+       "calculationPolicy": [
+        2,
+        11,
+        1,
+        1,
+        1,
+        0,
+        10,
+        2500
+       ],
+       "teamWide": true,
+       "buffId": 31000040007,
+       "attributeName": "Proto_DamageChangeElement2",
+       "triggerType": "TagTrigger"
+      },
+      {
+       "durationSeconds": 30.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 24,
+       "value": 1.0,
+       "derived": true,
+       "calculationPolicy": [
+        2,
+        11,
+        1,
+        1,
+        1,
+        0,
+        10,
+        2500
+       ],
+       "teamWide": true,
+       "buffId": 31000040008,
+       "attributeName": "Proto_DamageChangeElement3",
+       "triggerType": "TagTrigger"
+      },
+      {
+       "durationSeconds": 30.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 25,
+       "value": 1.0,
+       "derived": true,
+       "calculationPolicy": [
+        2,
+        11,
+        1,
+        1,
+        1,
+        0,
+        10,
+        2500
+       ],
+       "teamWide": true,
+       "buffId": 31000040009,
+       "attributeName": "Proto_DamageChangeElement4",
+       "triggerType": "TagTrigger"
+      },
+      {
+       "durationSeconds": 30.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 26,
+       "value": 1.0,
+       "derived": true,
+       "calculationPolicy": [
+        2,
+        11,
+        1,
+        1,
+        1,
+        0,
+        10,
+        2500
+       ],
+       "teamWide": true,
+       "buffId": 31000040010,
+       "attributeName": "Proto_DamageChangeElement5",
+       "triggerType": "TagTrigger"
+      },
+      {
+       "durationSeconds": 30.0,
+       "stackLimit": 1,
+       "scope": null,
+       "attribute": 27,
+       "value": 1.0,
+       "derived": true,
+       "calculationPolicy": [
+        2,
+        11,
+        1,
+        1,
+        1,
+        0,
+        10,
+        2500
+       ],
+       "teamWide": true,
+       "buffId": 31000040011,
+       "attributeName": "Proto_DamageChangeElement6",
+       "triggerType": "TagTrigger"
+      }
+     ]
+    }
+   }
   }
  },
  "echoes": {
@@ -15835,6 +16523,118 @@
      "buffId": 280045001,
      "attribute": 24,
      "attributeName": "Proto_DamageChangeElement3",
+     "value": 0.1,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "20016301": {
+   "phantomSkillId": 200163,
+   "grants": [
+    {
+     "buffId": 290001004,
+     "attribute": 25,
+     "attributeName": "Proto_DamageChangeElement4",
+     "value": 0.12,
+     "stackLimit": 1
+    },
+    {
+     "buffId": 290001011,
+     "attribute": 17,
+     "attributeName": "Proto_DamageChangeAuto",
+     "value": 0.12,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "20016302": {
+   "phantomSkillId": 200163,
+   "grants": [
+    {
+     "buffId": 290001004,
+     "attribute": 25,
+     "attributeName": "Proto_DamageChangeElement4",
+     "value": 0.12,
+     "stackLimit": 1
+    },
+    {
+     "buffId": 290001011,
+     "attribute": 17,
+     "attributeName": "Proto_DamageChangeAuto",
+     "value": 0.12,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "20016401": {
+   "phantomSkillId": 200164,
+   "grants": [
+    {
+     "buffId": 290001004,
+     "attribute": 25,
+     "attributeName": "Proto_DamageChangeElement4",
+     "value": 0.12,
+     "stackLimit": 1
+    },
+    {
+     "buffId": 290001011,
+     "attribute": 17,
+     "attributeName": "Proto_DamageChangeAuto",
+     "value": 0.12,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "20016402": {
+   "phantomSkillId": 200164,
+   "grants": [
+    {
+     "buffId": 290001004,
+     "attribute": 25,
+     "attributeName": "Proto_DamageChangeElement4",
+     "value": 0.12,
+     "stackLimit": 1
+    },
+    {
+     "buffId": 290001011,
+     "attribute": 17,
+     "attributeName": "Proto_DamageChangeAuto",
+     "value": 0.12,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "28004601": {
+   "phantomSkillId": 280046,
+   "grants": [
+    {
+     "buffId": 290001005,
+     "attribute": 26,
+     "attributeName": "Proto_DamageChangeElement5",
+     "value": 0.12,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "28004801": {
+   "phantomSkillId": 280048,
+   "grants": [
+    {
+     "buffId": 290001034,
+     "attribute": 11,
+     "attributeName": "Proto_EnergyEfficiency",
+     "value": 0.1,
+     "stackLimit": 1
+    }
+   ]
+  },
+  "28004802": {
+   "phantomSkillId": 280048,
+   "grants": [
+    {
+     "buffId": 290001034,
+     "attribute": 11,
+     "attributeName": "Proto_EnergyEfficiency",
      "value": 0.1,
      "stackLimit": 1
     }

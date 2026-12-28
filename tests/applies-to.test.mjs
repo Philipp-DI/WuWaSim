@@ -49,7 +49,8 @@ function allEffects(resonator) {
     }
     assert(`every effect's appliesTo matches its markers (${disagreements.join(', ') || 'none'})`,
         disagreements.length === 0);
-    assert(`three effects go to the incoming Resonator (found ${stamped.incoming})`, stamped.incoming === 3);
+    // Four since 4.0: Anna S6 (25% amplify to the Bloodbathed Resonator).
+    assert(`four effects go to the incoming Resonator (found ${stamped.incoming})`, stamped.incoming === 4);
     assert(`ten effects go to a status's own damage (found ${stamped.status})`, stamped.status === 10);
 }
 

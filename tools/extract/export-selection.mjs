@@ -11,13 +11,13 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
  * @param {object} manifest   tools/extract/export-manifest.json
  * @param {string[]} assetDirs character asset dirs as "<BodyType>/<Dir>", e.g. "FemaleS/Suoming"
- * @returns {string} a pattern (case-insensitive use intended): a FILE entry must
- *   match whole, a DIR entry or asset dir matches as a prefix ending in "/".
+ * @returns {string} a pattern (case-insensitive use intended): a manifest entry must
+ *   match whole, an asset dir matches as a prefix ending in "/".
  */
 export function selectionRegex(manifest, assetDirs = []) {
     const entries = Object.values(manifest.groups).flatMap(group => group.paths ?? []);
     const alternatives = [
-        ...entries.map(entry => escape(entry.path) + (entry.kind === 'dir' ? '/' : '$')),
+        ...entries.map(entry => escape(entry.path) + '$'),
         ...assetDirs.map(dir => `${escape(`Content/Aki/Character/Role/${dir}`)}/`),
     ];
     return `(?:^|/)(?:${alternatives.join('|')})`;

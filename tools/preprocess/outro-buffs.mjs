@@ -122,15 +122,17 @@ function inflictGateOf(route, grant) {
     return statuses.every(Boolean) ? [...new Set(statuses.flat())].sort() : null;
 }
 
-/** A route's receiver and source tags as { mode?, recipientRole? }, or null when the sim cannot honour them. */
-function honouredTags(route, modeTags) {
+/** A route's receiver and source tags, with the mode tags the giver must keep, as
+ * { mode?, recipientRole? }, or null when the sim cannot honour them. */
+function honouredTags(route, modeTags, giverTags) {
     const roles = [];
     const receiverOk = (route.receiverTags ?? []).every(tag => {
         if (tag === ON_FIELD_TAG) return true;
         if (RECIPIENT_ROLE_BY_TAG[tag]) { roles.push(RECIPIENT_ROLE_BY_TAG[tag]); return true; }
         return false;
     });
-    const modes = (route.sourceTags ?? []).map(tag => modeTags[tag]);
+    const keptModes = giverTags.map(tag => modeTags[tag]).filter(Boolean);
+    const modes = [...new Set([...(route.sourceTags ?? []).map(tag => modeTags[tag]), ...keptModes])];
     if (!receiverOk || modes.some(mode => !mode) || modes.length > 1 || roles.length > 1) return null;
     return { ...(modes.length ? { mode: modeKey(modes[0]) } : {}), ...(roles.length ? { recipientRole: roles[0] } : {}) };
 }
@@ -140,7 +142,7 @@ function honouredTags(route, modeTags) {
 function honouredRoute(grant, resonatorId) {
     const modeTags = RESONANCE_MODE_TAGS[resonatorId] ?? {};
     for (const route of grant.routes) {
-        const tags = honouredTags(route, modeTags);
+        const tags = honouredTags(route, modeTags, grant.keptOnlyWithGiverTags ?? []);
         const inflictGate = inflictGateOf(route, grant);
         if (tags && inflictGate) return { ...tags, ...(inflictGate.length ? { inflictGate } : {}) };
     }

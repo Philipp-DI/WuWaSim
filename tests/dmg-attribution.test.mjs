@@ -157,8 +157,9 @@ const rowsOfKey = (resonatorId, key) => {
             if (row.dmgTypes?.includes('tune_rupture')) tuneRupture.push(`${resonator.name}: ${row.name}`);
         }
     }
-    assert(`the Tune Rupture rows are Mornye's, Lynae's and Aemeath's (${tuneRupture.join(', ')})`,
-        tuneRupture.length > 0 && tuneRupture.every(entry => /^(Mornye|Lynae|Aemeath):/.test(entry)));
+    // Anna's Bloom of Voracity and Lucielle's Chambered Round since 4.0.
+    assert(`the Tune Rupture rows are Mornye's, Lynae's, Aemeath's, Anna's and Lucielle's (${tuneRupture.join(', ')})`,
+        tuneRupture.length > 0 && tuneRupture.every(entry => /^(Mornye|Lynae|Aemeath|Anna|Lucielle):/.test(entry)));
     assert("Aemeath's Seraphic Duet extra instance is one of them",
         rowsOfKey(1210, 'forte_heavy_seraphic_duet_bonus_dmg_per_instance')[0]?.dmgTypes?.[0] === 'tune_rupture');
 

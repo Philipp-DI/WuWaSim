@@ -1,0 +1,110 @@
+{
+  "id": 6000232,
+  "code": "R28-",
+  "name": "Boomie Zoomie",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31112_UI.T_IconMonsterHead_31112_UI",
+  "skill": {
+    "desc": "Summon a Boomie Zoomie to ram enemies, dealing {0} Fusion DMG, followed by 6 instances of {1} Fusion DMG.\nCD: {2}s",
+    "simple_desc": "Summon a Boomie Zoomie to deal Fusion DMG.",
+    "param": [
+      [
+        "68.48%",
+        "6.42%",
+        "15"
+      ],
+      [
+        "82.17%",
+        "7.70%",
+        "15"
+      ],
+      [
+        "95.87%",
+        "8.98%",
+        "15"
+      ],
+      [
+        "109.56%",
+        "10.27%",
+        "15"
+      ],
+      [
+        "123.26%",
+        "11.55%",
+        "15"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_31112_UI.T_MstSkil_31112_UI",
+    "damage": {
+      "20016101": {
+        "element": 2,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          6848,
+          8217,
+          9587,
+          10956,
+          12326
+        ],
+        "energy": 171,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 6848,
+        "weakness_lvl": 0
+      },
+      "20016102": {
+        "element": 2,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          642,
+          770,
+          898,
+          1027,
+          1155
+        ],
+        "energy": 16,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 642,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "Thorns of Ambition",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Fusion DMG + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "The Resonator gains Truce for {0}s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for {1}s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by {2} for {3}s or until they are switched out.",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 0,
+  "monster_info": 310001120
+}

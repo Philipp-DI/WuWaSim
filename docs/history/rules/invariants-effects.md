@@ -77,3 +77,11 @@ The Outro parser's Pattern D reads a bare "DMG Amplified by X%" as All DMG, and 
 Superseded phrase, verbatim: "it is not an attribution tag (the game ships exactly basic/heavy/liberation/intro/skill/echo)"
 
 Why it changed: rows whose every instance carries game type 12 (Tune Rupture DMG: Mornye's, Lynae's and Aemeath's responses, and Aemeath's Seraphic Duet extra instances) are attributed `tune_rupture`, which reads no attack-type bucket (`tools/preprocess/skill-rows.mjs resolveInstanceFormula`).
+
+## A mode-gated outro is a MENU, not one grant (4.0)
+
+4.0 (2026-12-28) showed a second place for the gate, `BuffAction`, and that
+Lucilla's row carries one. The sentences before, verbatim:
+
+    In the game's rows a branch is a SOURCE-TAG gate: the grant requires one of two shared mode tags on its holder (`角色.Common.6b6d870a.8b3e624b` / `…2ad9d3e9`), and which mode
+    Lucilla's Echo 50% carries NO mode gate in the rows although her text gates it on Echo mode; the data is followed (#113).

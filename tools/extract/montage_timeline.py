@@ -98,7 +98,7 @@ def norm(name):
 #           and the Tune Break trigger ("Execute") animations.
 #   minor - enemy actions/movement only, very brief; the player's own clock keeps
 #           running. Intro Skills.
-# WHICH NOTIFY IS WHICH -- settled from the game's own shipped JavaScript
+# WHICH NOTIFY IS WHICH -- settled from the game's own JavaScript (shipped until 3.8)
 # (Content/Aki/JavaScript/Game/AnimNotifyState/*.js in a full client export).
 # Each notify's GetNotifyName() states its effect outright:
 #

@@ -1,0 +1,124 @@
+{
+  "id": 6000234,
+  "code": "N51-",
+  "name": "Wreckborn Siren",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32072_UI.T_IconMonsterHead_32072_UI",
+  "skill": {
+    "desc": "Summon a Wreckborn Siren to attack enemies, dealing {0} Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains {2} Aero DMG Bonus and {3} Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren, dealing {1} Aero DMG to enemies.\nCD: {4}s",
+    "simple_desc": "Summon a Wreckborn Siren to attack enemies, dealing Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains Aero and Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren, dealing Aero DMG to enemies.",
+    "param": [
+      [
+        "121.60%",
+        "30.40%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "145.92%",
+        "36.48%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "170.24%",
+        "42.56%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "194.56%",
+        "48.64%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "218.88%",
+        "54.72%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_32072_UI.T_MstSkil_32072_UI",
+    "damage": {
+      "20016301": {
+        "element": 4,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          12160,
+          14592,
+          17024,
+          19456,
+          21888
+        ],
+        "energy": 304,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 12160,
+        "weakness_lvl": 0
+      },
+      "20016302": {
+        "element": 4,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          3040,
+          3648,
+          4256,
+          4864,
+          5472
+        ],
+        "energy": 76,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 3040,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "Thorns of Ambition",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Fusion DMG + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "The Resonator gains Truce for {0}s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for {1}s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by {2} for {3}s or until they are switched out.",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 1,
+  "monster_info": 320000720,
+  "phantom": {
+    "name": "Phantom: Wreckborn Siren",
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_32072_UI.T_IconMonsterGoods_SG_32072_UI"
+  }
+}

@@ -54,6 +54,8 @@ const SONATA_SLUGS = new Set([
     'windward-pilgrimage', 'wishes-of-quiet-snowfall',
     // 3.7 — from the nanoka CDN (the wiki refused the fetch); same 76x76 webp.
     'heart-of-sworn-vigil', 'flash-of-electric-reflection', 'flower-of-tinged-yearning',
+    // 4.0 — decoded from the game's own UHD paks (nanoka had neither yet).
+    'thorns-of-ambition', 'vow-for-tomorrow',
 ]);
 
 // Per-kind config: asset subdirectory, whether it's a tintable monochrome mask,

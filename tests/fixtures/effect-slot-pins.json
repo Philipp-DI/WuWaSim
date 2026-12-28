@@ -39,6 +39,14 @@
       "IH1.1": "553803130a amplify · With 3 stacks, Resonance Liberation Heavenfall E",
       "IH1.3": "b06f0bee81 amplify · With 2 stacks, Resonance Liberation Heavenfall E"
     },
+    "1213": {
+      "S2.0": "c7c1bdad5c skillTypeBonus · - While Anna is in Resonance Mode - Tune Rupture",
+      "S6.1": "0cc662d56f skillTypeBonus · For every 1 of Bloodthirst consumed when casting",
+      "S6.2": "de8e2c4e8c critDmg · When Anna casts Resonance Skill - Pyre of Desire",
+      "IH0.0": "ab296ce296 skillTypeBonus · When Anna casts Resonance Liberation - Moonlit K",
+      "IH0.1": "ecdb5ccea0 skillTypeBonus · - If Anna is in the Eclipse Phantom form, she ga",
+      "SK0.0": "847a75fdf1 skillTypeBonus · - Casting [Resonance Skill - Voracity: Eclipse] "
+    },
     "1301": {
       "S3.0": "28088d1b62 elementBonus · During the Resonance Liberation Deathblade Gear "
     },
@@ -75,6 +83,9 @@
     },
     "1510": {
       "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional"
+    },
+    "1513": {
+      "S4.0": "7e63006229 multiplierUp · The DMG Multiplier of the Tune Rupture DMG added"
     },
     "1601": {
       "S5.0": "9279f01fac multiplierUp · The damage of Forte Circuit Power Shift is incre",
@@ -292,6 +303,19 @@
       "SK0.0": "2d13912e0a elementBonus · Each stack of [Fortune in Disguise] grants addit",
       "SK1.0": "5bc63fe273 healingBonus · - Jingran gains Incoming Healing Bonus based on ",
       "SK1.1": "71899e068e elementBonus · - Jingran gains Fusion DMG Bonus based on Max HP"
+    },
+    "1213": {
+      "S1.0": "6db23421d3 multiplierUp · The DMG Multiplier of Basic Attack - Crescent Mo",
+      "S2.0": "tombstone",
+      "S3.0": "2ec9d3caa6 multiplierUp · The DMG Multipliers of Resonance Skill - Voracit",
+      "S4.0": "86989b5de9 atkRatio · Anna's ATK is increased by 20%.",
+      "S5.0": "6ae606d65e multiplierUp · The DMG Multiplier of Resonance Liberation - Moo",
+      "S6.0": "f3353d23b3 amplify · When Anna casts Outro Skill and grants Bloodbath",
+      "S6.1": "0cc662d56f skillTypeBonus · For every 1 of Bloodthirst consumed when casting",
+      "S6.2": "de8e2c4e8c critDmg · When Anna casts Resonance Skill - Pyre of Desire",
+      "IH0.0": "ab296ce296 skillTypeBonus · When Anna casts Resonance Liberation - Moonlit K",
+      "IH0.1": "tombstone",
+      "SK0.0": "847a75fdf1 skillTypeBonus · - Casting [Resonance Skill - Voracity: Eclipse] "
     },
     "1301": {
       "S2.0": "5ddbe5cbfb skillTypeBonus · After Calcharo casts Intro Skill Wanted Criminal",
@@ -623,6 +647,17 @@
       "SK2.4": "ffe22757f5 atkRatio · When the Resonator with this effect is the activ",
       "SK2.5": "d422e548b1 critRate · For every 0.7% of Lily's Energy Regen exceeding ",
       "SK2.6": "15760297e6 critDmg · For every 0.7% of Lily's Energy Regen exceeding "
+    },
+    "1513": {
+      "S2.0": "65c5392671 critDmg · When a Resonator has both Reel-In Ready and Hear",
+      "S4.0": "tombstone",
+      "S5.0": "4ee7833fb0 critRate · Every 1% of Lucielle's Energy Regen exceeding 10",
+      "S6.0": "b7cb939be8 multiplierUp · The DMG Multiplier of Resonance Liberation - Ree",
+      "S6.1": "f6f9a59c73 critDmg · The Crit. DMG of Resonance Liberation - Reel in ",
+      "SK0.0": "34a20e2f91 healingBonus · She also activates the energy of the Tacetite he",
+      "SK1.0": "1692e30eaa critRate · For every 1% of Lucielle's Energy Regen exceedin",
+      "SK2.0": "f3f9e682ec atkRatio · When the Resonator has [Reel-In Ready], their AT",
+      "SK2.1": "f3f9e682ec atkRatio · When the Resonator has [Reel-In Ready], their AT"
     },
     "1601": {
       "S2.0": "84bbfdea8e critRate · The Crit. Rate and Crit. DMG of Resonance Libera",

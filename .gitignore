@@ -51,6 +51,8 @@ docs/history/archive/
 # Oodle library it downloads next to its binary.
 tools/ue-export/bin/
 tools/ue-export/obj/
+tools/client-schema/bin/
+tools/client-schema/obj/
 
 # Full game-file export (node tools/export-game.mjs --all): tens of GB,
 # regenerable from the install, so never tracked.

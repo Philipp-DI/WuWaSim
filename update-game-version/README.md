@@ -114,8 +114,12 @@ USER, maintainer's machine (the game must be installed). Needed for the id-keyed
    `--dir` per new or changed resonator (the game's internal names; 3.7:
    `FemaleXL/Xinyuehu`, `FemaleXL/XinyuehuShen`, `FemaleS/Suoming`). It mounts
    the install's base paks and newest hotfix lane headlessly, writes the
-   manifest's files to `exportRoot` (each `_P` copy wins), and runs
-   `check-export.mjs`. `--all` exports every file instead.
+   manifest's files to `exportRoot` (each `_P` copy wins), reads the client's
+   C# scripts into `client-schema.json` (`tools/client-schema`), and runs
+   `check-export.mjs`. The two asset scanners read every resonator's folder, so
+   before `extract` export each body type once (`--dir FemaleM --dir FemaleXL
+   …`; a body type alone selects all its folders): folders left from an older
+   version give old timings without an error. `--all` exports every file instead.
 2. A pak printed NOT MOUNTED means the AES keys are stale: refresh them in
    FModel (its `AppSettings.json` is where the exporter reads them) or pass
    `--keys <json>`.
@@ -149,7 +153,9 @@ root they read monster and summon skill tables too (3.7: 138 entries instead
 of 64), and they write paths in a form the curated `timing-overrides.json` pins
 do not match, so `map-timings` stops. At 3.7 `extract_extra_effects` wrote an
 empty `requirement` map (the minifier renamed the client's variable); a
-smaller output there is exactly what the stop rule exists for.
+smaller output there is exactly what the stop rule exists for. Afterwards
+`_meta.hit_stop_curves_undecoded` in `bullet-timings.json` must be empty; a curve
+listed there belongs in the manifest group `hitStopCurves`.
 
 ### compile
 
@@ -163,7 +169,10 @@ Phase 3: not automated yet. Icons for new resonators, weapons and echoes;
 `tests/icons.test.mjs` reports what is missing. At 3.7, by hand: echo icons
 from each echo's baked nanoka `iconUrl` into the path `dynamicIconPath` derives;
 sonata crests from the nanoka group icon (the Fandom wiki, the 3.5 source,
-answered 403), with the slug added to `SONATA_SLUGS` in `src/ui/icons.js`.
+answered 403), with the slug added to `SONATA_SLUGS` in `src/ui/icons.js`. When
+nanoka has no file yet (4.0), the game does: UI textures are in the paks under
+`Client/Content/UHD` (`Common/Image/IconElementAttri/`, BC7, 76x76), which
+`export-game.mjs` does not mount; CUE4Parse-Conversion decodes them.
 
 ### verify
 

@@ -166,7 +166,7 @@ properties and returns ~40 bytes for a DataTable. Use `parse_datatable`.
 
 ### Attribute enum
 
-`Aki.Protocol.Vks` in `Content/Aki/JavaScript/Core/Define/Net/Protocol.js`
+`Aki.Protocol.Vks` in `Content/Aki/JavaScript/Core/Define/Net/Protocol.js` (3.8 and earlier; since 4.0 `EAttributeType` in `Aki.Protocol.dll`)
 (144 entries) — the authority. **Do not derive it from `BaseProperty.js` getter
 order.** Landmarks: `15 Proto_DamageChange`, `59–68` Energy/SpecialEnergy
 channels, `99 Proto_IgnoreDefRate`.

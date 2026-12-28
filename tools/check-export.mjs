@@ -3,8 +3,7 @@
  * Verify a game-file export before running any ConfigDB extractor.
  *
  * A FULL Client export is ~1 GB of ConfigDB alone (486 `db_*.db`). The
- * extractors read SIX of them plus a handful of small JavaScript files — about
- * 16 MB. So a version bump does not need the whole client re-exported; it needs
+ * extractors read a few of them plus the client's C# scripts — about 100 MB. So a version bump does not need the whole client re-exported; it needs
  * this list. `tools/extract/export-manifest.json` is that list, and this script
  * is what proves an export satisfies it.
  *
@@ -45,7 +44,7 @@ if (!root && !listOnly) {
     process.exit(2);
 }
 
-const groups = ['configdb', 'accessors', 'clientLogic'];
+const groups = Object.keys(manifest.groups).filter(name => manifest.groups[name].paths);
 const wanted = [];
 for (const name of groups) {
     for (const entry of manifest.groups[name].paths) {
@@ -85,23 +84,14 @@ const report = [];
 const modifiedAt = new Map();
 for (const entry of wanted) {
     const full = join(root, entry.path);
-    const isDir = entry.kind === 'dir';
     if (!existsSync(full)) {
         report.push([entry.required ? 'MISSING' : 'absent', entry.path, entry.required ? '' : '(optional)']);
         if (entry.required) missing++;
         continue;
     }
-    let size;
-    if (isDir) {
-        const files = readdirSync(full).filter(name => name.endsWith('.js'));
-        if (!files.length) { report.push(['EMPTY', entry.path, 'directory has no .js files']); empty++; continue; }
-        size = files.reduce((sum, name) => sum + statSync(join(full, name)).size, 0);
-        modifiedAt.set(entry.path, Math.max(...files.map(name => statSync(join(full, name)).mtimeMs)));
-    } else {
-        size = statSync(full).size;
-        if (size === 0) { report.push(['EMPTY', entry.path, 'zero bytes — re-export this one']); empty++; continue; }
-        modifiedAt.set(entry.path, statSync(full).mtimeMs);
-    }
+    const { size, mtimeMs } = statSync(full);
+    if (size === 0) { report.push(['EMPTY', entry.path, 'zero bytes — re-export this one']); empty++; continue; }
+    modifiedAt.set(entry.path, mtimeMs);
     bytes += size;
     report.push(['ok', entry.path, `${(size / 1024).toFixed(0)} KB`]);
 }

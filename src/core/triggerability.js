@@ -30,6 +30,15 @@ const STATUS_NAMES = Object.freeze([
     'havoc bane',
 ]);
 
+// Named by 4.0 gear, but no engine path inflicts it yet (#164): a condition that
+// names only this one is satisfied by nobody.
+const UNMODELLED_STATUS_NAME = 'tune concord';
+
+// "loses HP equal to at least 10% of their Max HP": the wielder's own kit must
+// state a loss that large. A share of CURRENT HP (Lucy) is not one of Max HP.
+const NEEDS_OWN_HP_LOSS = /loses hp equal to at least ([\d.]+)% of their max hp/i;
+const OWN_HP_LOSS = /loses hp equal to ([\d.]+)% of (?:her|his|their) max hp/gi;
+
 /** Statuses named in a condition string (the ones a buff is gated on). */
 export function statusesInText(text) {
     const lowered = (text || '').toLowerCase();
@@ -99,8 +108,15 @@ export function inflictsStatus(resonator, dataset, statusName) {
  * @returns {boolean}
  */
 export function canSatisfyCondition(resonator, dataset, conditionText, teamStatuses = null) {
+    const neededLoss = String(conditionText ?? '').match(NEEDS_OWN_HP_LOSS);
+    if (neededLoss) {
+        const losses = [...resonatorKitText(resonator, dataset).matchAll(OWN_HP_LOSS)].map(match => Number(match[1]));
+        if (!losses.some(loss => loss >= Number(neededLoss[1]))) return false;
+    }
     const required = statusesInText(conditionText);
-    if (required.length === 0) return true;                 // not a status gate → don't restrict
+    if (required.length === 0) {                            // not a status gate → don't restrict
+        return !String(conditionText ?? '').toLowerCase().includes(UNMODELLED_STATUS_NAME);
+    }
     const kit = resonatorKitText(resonator, dataset);
     // A teammate can satisfy the gate ONLY for enemy-state / team-inflict
     // phrasing — never a SELF-inflict clause (the wielder must inflict it). Status

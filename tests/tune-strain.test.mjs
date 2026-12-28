@@ -122,9 +122,9 @@ const member = (id, chain = 0, mode = null, rotation = []) =>
     // stat look like it had no base at all.
     const withBase = d.resonators.filter(entry => entry.tuneBreakBoostBase > 0);
     // Eight since 3.6: Qingxiao is the eighth Tune-family responder and ships
-    // the same base of 10.
-    assert('exactly eight resonators ship a Tune Break Boost base',
-        withBase.length === 8 && withBase.every(entry => entry.tuneBreakBoostBase === 10));
+    // the same base of 10. Ten since 4.0: Anna and Lucielle.
+    assert('exactly ten resonators ship a Tune Break Boost base',
+        withBase.length === 10 && withBase.every(entry => entry.tuneBreakBoostBase === 10));
     assert('...and every one of them responds to a Tune family',
         withBase.every(entry => entry.tuneBreak != null));
 

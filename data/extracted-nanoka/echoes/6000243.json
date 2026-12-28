@@ -1,0 +1,94 @@
+{
+  "id": 6000243,
+  "code": "H83-",
+  "name": "Ceto",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34034_UI.T_IconMonsterHead_34034_UI",
+  "skill": {
+    "desc": "Summon Ceto to attack enemies, dealing {0} Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains {1} Spectro DMG Bonus.\nCD: {2}s",
+    "simple_desc": "Summon Ceto to deal Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains Spectro DMG Bonus.",
+    "param": [
+      [
+        "152.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "182.40%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "212.80%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "243.20%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "273.60%",
+        "12.00%",
+        "20"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_34034_UI.T_MstSkil_34034_UI",
+    "damage": {
+      "28004601": {
+        "element": 5,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          15200,
+          18240,
+          21280,
+          24320,
+          27360
+        ],
+        "energy": 380,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 15200,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "Vow for Tomorrow",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Healing + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "When the Resonator heals Resonators in the team, they gain Dusk for {0}s. Each time they deduct their HP, they gain Dawn for {0}s. When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain {2} All-Attribute DMG Bonus for every {1} Energy Regen the Resonator has, up to {3}. This effect lasts for {4}s.",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 2,
+  "monster_info": 340000340
+}

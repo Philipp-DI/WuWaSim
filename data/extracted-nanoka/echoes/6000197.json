@@ -137,5 +137,9 @@
     5
   ],
   "intensity_code": 0,
-  "monster_info": 310000840
+  "monster_info": 310000840,
+  "phantom": {
+    "name": "Phantom: Shadow Stepper",
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_SG_31084_UI.T_IconMonsterGoods_SG_31084_UI"
+  }
 }

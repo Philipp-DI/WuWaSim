@@ -259,6 +259,19 @@
     "zh": "景燃",
     "ja": "景燃"
   },
+  "1213": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_78_UI.T_IconRoleHead256_78_UI",
+    "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Anna_UI.T_IconRole_Pile_Anna_UI",
+    "rank": 5,
+    "weapon": 5,
+    "element": 2,
+    "en": "Anna",
+    "nickname": "",
+    "desc": "Mistress of Old Eden. A figure of gray who walks between black and white.",
+    "ko": "안나",
+    "zh": "安娜",
+    "ja": "アンナ"
+  },
   "1301": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_18_UI.T_IconRoleHead256_18_UI",
     "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_kakaluo_UI.T_IconRole_Pile_kakaluo_UI",
@@ -726,6 +739,19 @@
     "ko": "릴리",
     "zh": "莉莉",
     "ja": "リリー"
+  },
+  "1513": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.T_IconRoleHead256_79_UI",
+    "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_LuXiEr_UI.T_IconRole_Pile_LuXiEr_UI",
+    "rank": 5,
+    "weapon": 3,
+    "element": 5,
+    "en": "Lucielle",
+    "nickname": "",
+    "desc": "A cat-eared Goldrunner from Buffalo Rock, striving to be a leader everyone can depend on.",
+    "ko": "루시엘",
+    "zh": "露希尔",
+    "ja": "ルシェル"
   },
   "1601": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_9_UI.T_IconRoleHead256_9_UI",

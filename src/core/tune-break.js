@@ -102,6 +102,11 @@ export const TUNE_BREAK_BOOST_GRANTS = Object.freeze({
           quote: 'When a Resonator in the team inflicts Hack - Shifting, their Tune Break Boost '
               + 'is increased by 30 for 30s.' },
     ],
+    // Anna, inherent "Abloom": her own, from her Liberation (db_buff 1213603002).
+    1213: [
+        { points: 40, teamWide: false, requiresKey: 'liberation',
+          quote: 'She gains 40 Tune Break Boost for 30s and 40% Basic Attack DMG Bonus for 8s.' },
+    ],
 });
 
 /**

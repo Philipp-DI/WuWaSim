@@ -83,11 +83,11 @@ function comparePinSets(label, actual, pinned) {
     const differing = [];
     for (const resonator of replayShipped(dataset)) {
         const shipped = dataset.resonators.find(entry => entry.id === resonator.id);
-        for (const field of ['resonanceChain', 'inherentSkills']) {
+        for (const field of ['resonanceChain', 'inherentSkills', 'skillNodeEffects']) {
             if (canonical(resonator[field]) !== canonical(shipped[field])) differing.push(`${resonator.name} ${field}`);
         }
     }
-    assert(`replayed chain/inherent effects equal the dataset (differ: ${differing.join(', ') || 'none'}). Either a pass `
+    assert(`replayed chain/inherent/skill-node effects equal the dataset (differ: ${differing.join(', ') || 'none'}). Either a pass `
         + 'in preprocess.mjs main() was reordered or added, or tools/effect-slot-pins.mjs no longer mirrors it', differing.length === 0);
 }
 

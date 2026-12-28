@@ -150,3 +150,16 @@ export function projectWeaponGrowthCurves(weaponGrowth) {
     }
     return curves;
 }
+
+// The tag Old Fang's rows require of their holder. The tag's leaves are hashed in
+// the client; the weapon's text is the witness: "When Calcharo is the wielder".
+const WIELDER_BY_TAG = Object.freeze({ '角色.R2T1KakaluoMd10011.2383bea1.5dba06d7': 1301 });
+
+/** Turn a weapon grant's `holderTags` into the wielder it needs, in place. A tag
+ * the sim cannot name (a level zone) marks the grant as paid to nobody. */
+export function gateByHolderTags(grant) {
+    if (!grant.holderTags) return;
+    const wielders = grant.holderTags.map(tag => WIELDER_BY_TAG[tag]);
+    if (wielders.every(Boolean)) grant.wielderId = wielders[0];
+    else grant.unmodelledHolderGate = true;
+}

@@ -627,6 +627,68 @@
           "phrase": "target holds Havoc Bane in this band"
         }
       }
+    },
+    "1213": {
+      "S2.0": {
+        "suppress": true,
+        "_resolvedVia": "4.0: the 1% DMG Bonus per Bloodthirst goes to the incoming Resonator holding Bloodbathed (db_buff 1213604004, attribute 15), not to Anna, and Bloodthirst is not modelled. The base kit's twin of it (1213602017) is not parsed either, so both understate the receiver."
+      },
+      "S6.1": {
+        "skillKeys": [
+          "forte_heavy_voracity_eclipse"
+        ],
+        "_resolvedVia": "4.0: the clause names Voracity: Eclipse only; the skill-id scope also reached Evernight, which shares its montage family. Stays OFF: Bloodthirst is not modelled."
+      },
+      "S6.2": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_pyre_of_desire"
+          ],
+          "phrase": "Resonance Skill - Pyre of Desire"
+        },
+        "skillKeys": [
+          "basic_crescent_moon_waltz_1",
+          "basic_crescent_moon_waltz_2",
+          "basic_crescent_moon_waltz_3",
+          "basic_crescent_moon_waltz_4",
+          "basic_crescent_moon_waltz_finale",
+          "basic_crescent_moon_waltz_overture",
+          "forte_heavy_voracity_eclipse"
+        ],
+        "_resolvedVia": "4.0: \"When Anna casts Resonance Skill - Pyre of Desire … For 8s\". The parser read the trigger as any Basic Attack, off the clause's target, and the skill-id scope reached Evernight (skill 1213113), which the clause does not name. The 25s limit is not modelled: it equals Moonlit Kiss's cooldown, and Pyre needs a full Gluttony bar."
+      },
+      "IH0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation"
+          ],
+          "phrase": "Resonance Liberation - Moonlit Kiss"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 8
+        },
+        "durationSeconds": 8,
+        "_resolvedVia": "4.0: 40% Basic Attack DMG Bonus lasts 8s (db_buff 1213603001, DurationMagnitude 8); the 30s in the sentence is the Tune Break Boost half (1213603002, tune-break.js). The trigger is the Liberation. Simplification (CLAUDE.md, \"Effects exact, timing within budget\"): cast in Rosed Silverthorn the 8s start when she enters Eclipse Phantom, here they start at the Liberation. Cost: unmeasured (no reference rotation yet)."
+      },
+      "IH0.1": {
+        "suppress": true,
+        "_resolvedVia": "4.0: the second way to gain the same buff; \"Buffs obtained through the above two ways do not stack.\" IH0.0 carries it."
+      },
+      "SK0.0": {
+        "skillKeys": [
+          "forte_heavy_voracity_eclipse"
+        ],
+        "_resolvedVia": "4.0: \"each stack of Bloodthirst consumed grants that skill 2% DMG Bonus\" names Voracity: Eclipse, whose hits are Basic Attack DMG, so skillType 'skill' matched nothing of hers. Stays OFF: Bloodthirst is not modelled."
+      }
+    },
+    "1513": {
+      "S4.0": {
+        "suppress": true,
+        "_resolvedVia": "4.0: raises only the 1450% Tune Rupture hit that S1 adds to Quick Draw - Perfect once per 4s out of combat. The sim has no such hit, so there is nothing for it to raise."
+      }
     }
   },
   "_deferredDoc": "Read by tools/effect-audit.js only (NOT merged by preprocess.mjs — these effects stay unresolved/OFF in the sim). Tracks ⚠ entries that are explicitly accepted as deferred rather than fixed, so the audit gate stays honest about what's deliberately postponed vs. what still needs a decision. Keyed deferred.<resonatorId>.<slotKey> -> reason string.",

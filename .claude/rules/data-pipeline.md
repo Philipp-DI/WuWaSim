@@ -13,7 +13,7 @@ paths:
 
 
 ```text
-data/extracted-nanoka/characters/*.json   ← source (64 files → 60 resonators, schema v9)
+data/extracted-nanoka/characters/*.json   ← source (67 files → 63 resonators, schema v9)
 data/patch.json                           ← manual overrides (hand-edit OK)
 data/reference-rotations.json             ← curated reference rotations (hand-edit OK)
 data/effect-overrides.json                ← curated effect triggers/windows (hand-edit OK)
@@ -34,7 +34,7 @@ Re-run `npm run data` (preprocess) whenever source data or a curated input
 changes, then `npm run meta` (optimize) to refresh the meta.
 
 **The upstream version is PINNED** (`data/game-version.json`, read by
-`tools/preprocess.mjs` as `PINNED_REF`; currently `3.8`, adopted 2026-12-20 through `update-game-version/`). `resolveRef()` asks GitHub for the default branch, which
+`tools/preprocess.mjs` as `PINNED_REF`; currently `4.0`, adopted 2026-12-28 through `update-game-version/`). `resolveRef()` asks GitHub for the default branch, which
 tracks the LIVE game — so a bare `npm run data` used to be a function of the
 calendar, not of the checkout, and it silently rewrote 63,091 lines when
 upstream moved to 3.6 during an unrelated engine change. That is
@@ -45,7 +45,8 @@ so probing costs nothing: `node tools/preprocess.mjs --ref 3.6 --out /tmp/x.json
 <BodyType>/<Dir>` add a resonator's assets, `--all` exports every file):
 `tools/ue-export` (C#, CUE4Parse; .NET 10+ SDK) mounts the install's
 `Client/Content/Paks` plus the newest `Client/Saved/Resources/<v>/Resource/<hotfix>/`
-lane, writes raw files to `exportRoot`, and runs `check-export.mjs`. **The base
+lane, writes raw files to `exportRoot`, reads the client's C# scripts into
+`client-schema.json` there (below), and runs `check-export.mjs`. **The base
 paks are not the live game**: they are the client as installed, every hotfix is
 a `_P` pak in that lane, and a path both ship is written once, from the `_P`
 copy (higher read order). AES keys are read from FModel's `AppSettings.json` at
@@ -54,7 +55,16 @@ MOUNTED means stale keys. Measured 2026-12-20 on 3.8.17: the manifest selection
 is 235 files / 25.9 MB in 7 s, peak 816 MB; `--all` is 1,333,347 files /
 58.4 GB in 90 min, peak 6.5 GB (two 1.4 GB shader archives are read whole).
 A full Client export is ~1 GB of ConfigDB alone (486 `db_*.db`); the extractors
-read **8 of them plus a handful of small JavaScript files — ~22 MB**.
+read **8 of them plus three C# script assemblies**. The client ships no
+JavaScript since 4.0: `tools/client-schema` (C#) reads `Aki.Generated.dll`,
+`Aki.Game.dll` and `Aki.Protocol.dll` for every table's field offsets, the
+attribute enum, the ExtraEffect dispatch and the notify classes, and fails on a
+shape it does not know. A client `.js` file or function named in a rule was read
+at 3.8 or earlier. The asset scanners need EVERY resonator's folder, so an
+extraction export passes each body type (`--dir FemaleM --dir MaleXL …`; a body
+type alone selects all its folders). Four hit-stop curves live outside
+`Character/Role` and are listed as the manifest group `hitStopCurves`;
+`_meta.hit_stop_curves_undecoded` in `bullet-timings.json` must stay empty.
 `tools/extract/export-manifest.json` is the list and
 `node tools/check-export.mjs <root>` proves an export satisfies it
 (`--list` prints the selection, `--for <id>` adds one resonator's asset

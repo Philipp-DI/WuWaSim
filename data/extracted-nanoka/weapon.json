@@ -287,6 +287,18 @@
     "zh": "金穹",
     "ja": "金の天穹"
   },
+  "21010114": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21010114_UI.T_IconWeapon21010114_UI",
+    "rank": 4,
+    "type": 1,
+    "en": "Old Fang",
+    "desc": "Sand has long buried the old fang of the young cur.\nIt belonged to Calcharo in his younger days. The inner hilt of the sword bears newly carved words: \"An eye for an eye.\"",
+    "atk": 462,
+    "sub": "Crit. Rate",
+    "ko": "낡은 송곳니",
+    "zh": "旧齿",
+    "ja": "オールド・ファング"
+  },
   "21020011": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21020011_UI.T_IconWeapon21020011_UI",
     "rank": 1,
@@ -874,6 +886,18 @@
     "ko": "역설의 격류",
     "zh": "悖论喷流",
     "ja": "悖理を説く宇宙ジェット"
+  },
+  "21030086": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21030086_UI.T_IconWeapon21030086_UI",
+    "rank": 5,
+    "type": 3,
+    "en": "Meow",
+    "desc": "Everyone is just figuring out life as they go, so why not take it easy? Leave your worries to the wheel and tomorrow.\nIt's alright to stop and shed a few tears. When you wake from your dreams, just stretch out beneath the sunshine like a cat, long and leisurely.",
+    "atk": 412,
+    "sub": "Energy Regen",
+    "ko": "미야오",
+    "zh": "喵呜",
+    "ja": "ミァウ"
   },
   "21030094": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21030094_UI.T_IconWeapon21030094_UI",
@@ -1499,6 +1523,18 @@
     "zh": "玉阙玄华",
     "ja": "玉殿に咲き満ちる玄華"
   },
+  "21050126": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21050126_UI.T_IconWeapon21050126_UI",
+    "rank": 5,
+    "type": 5,
+    "en": "Nightmare's Desire",
+    "desc": "Smoke clears easily, but the gulf of desire is hard to fill.\nShe steps into the mire, beyond the divide between good and evil, and in the name of blooming, hastens toward her destined withering.",
+    "atk": 588,
+    "sub": "Crit. Rate",
+    "ko": "악몽의 욕망",
+    "zh": "魇欲",
+    "ja": "ナイトメア・デザイアー"
+  },
   "80080001": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon21020019_UI.T_IconWeapon21020019_UI",
     "rank": 4,
@@ -1588,5 +1624,15 @@
     "ko": "투영 · 수천의 기예가 벼린 칼날",
     "zh": "投影·千技成锋",
     "ja": "投影・千技の鋭鋒"
+  },
+  "80080010": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconWeapon/T_IconWeapon80080010_UI.T_IconWeapon80080010_UI",
+    "rank": 5,
+    "type": 5,
+    "en": "Projection: Yesterday No More",
+    "desc": "A projection that reshapes the Rectifier.\nIts shape seems to be modeled on a lighthouse from the Old Federation. But the bright light that once crowned it is long gone, and in its place drifts a mirage of fish, a shoal adrift in the storm.\nMuch like other entities from the Endstate Matrix, a familiar weapon has been digitally warped into something entirely unprecedented.",
+    "ko": "투영 · 돌아갈 수 없는 지난날",
+    "zh": "投影·不复往昔",
+    "ja": "投影・往時は帰らず"
   }
 }

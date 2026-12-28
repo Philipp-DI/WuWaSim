@@ -1,0 +1,4875 @@
+{
+  "id": 1513,
+  "rarity": 5,
+  "weapon": 3,
+  "element": 5,
+  "tag": {
+    "1": {
+      "name": "Support and Healer",
+      "desc": "Improves team survivability",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelA1.SP_RoleLabelA1",
+      "color": "77ffb7"
+    },
+    "13": {
+      "name": "DMG Amplification",
+      "desc": "Provides DMG Amplification for a specific Resonator in the team",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelC7.SP_RoleLabelC7",
+      "color": "ff7777"
+    },
+    "33": {
+      "name": "Tune Rupture Response",
+      "desc": "Deals Tune Rupture DMG to targets",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelI2.SP_RoleLabelI2",
+      "color": "ff7777"
+    },
+    "35": {
+      "name": "Off-Tune Buildup Efficiency",
+      "desc": "Boosts the Off-Tune Buildup Rate for a specific Resonator in the team",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelG1.SP_RoleLabelG1",
+      "color": "ff7777"
+    },
+    "40": {
+      "name": "Tune Concord Response",
+      "desc": "Deals Tune Concord DMG to targets that ignores their DEF",
+      "icon": "/Game/Aki/UI/UIResources/Common/Atlas/RoleLabel/SP_RoleLabelI11.SP_RoleLabelI11",
+      "color": "ff7777"
+    }
+  },
+  "name": "Lucielle",
+  "nick_name": "",
+  "desc": "A cat-eared Goldrunner from Buffalo Rock, striving to be a leader everyone can depend on.",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_79_UI.T_IconRoleHead256_79_UI",
+  "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_LuXiEr_UI.T_IconRole_Pile_LuXiEr_UI",
+  "background_stand": "/Game/Aki/UI/UIResources/UiActivity/Image/RoleHalfBody/T_ActivityRoleOntrialHalfBodyLuXiEr.T_ActivityRoleOntrialHalfBodyLuXiEr",
+  "chara_info": {
+    "birth": "Unknown",
+    "sex": "Female",
+    "country": "New Federation",
+    "influence": "Goldrunner",
+    "info": "A cat-eared Goldrunner from Buffalo Rock, striving to be a leader everyone can depend on.",
+    "talent_name": "Tacetite Shaping",
+    "talent_doc": "[██ Family Member Archive - Voided]\nName: Lucielle ██\nForte Examination Report: RA1027-G\nForte Overview: Tests reveal a <te href=850067>Rabelle's Curve</te> with a pronounced periodic waveform. Lucielle is classified as a <te href=850068>Congenital Resonator</te>. Her <te href=850072>Tacet Mark</te> is located at the tip of her tail.\nFamily member Lucielle ██ is one of the family's rare Congenital Resonators. Her very existence, including both her status as a Resonator and her abnormal appearance, poses a substantial threat to the prestige of the ██ and ███ families. To determine whether her continued existence was warranted, and following deliberation, her Forte was assessed at the age of five with the approval of Supervisor ██.\nTest results indicate that Lucielle ██ has a considerably high affinity for Tacetite. Under certain conditions, her Resonance Abilities can affect Tacetite within a one-meter radius, reshaping it into different forms according to her will. However, due to her heart condition, Lucielle ██ can currently sustain her Forte for only sixty seconds and therefore offers no practical return to the ██ family. A Tacetite heart replacement could theoretically amplify her Forte, but the expected yield is extremely low. Her parents have deemed the surgery unnecessary.\n\n████.██. Day 13: Following an internal family resolution, Lucielle has been assessed unfit to serve as heir. With her parents' consent, she has been disposed of.\nExecuted by: ██\n\n<i>\"Papa, who's this girl in the picture? I've never seen her before. She looks just like me...\"</i>\n<i>\"You two are alike, but you are not the same. She is a stain this family must erase. You are the hope that will take her place.\"</i>",
+    "talent_certification": "Rabelle's Waveform test sample analysis shows elliptical fluctuations and a stable Time Domain. While a long-standing tendency toward abnormal fluctuations was previously observed, the waveform has since stabilized. Examination results are determined to be within normal parameters.\n\nConclusion: Resonant Criticality is within normal range. Subject stability remains robust. No present risk of <te href=850073>Overclocking</te>.\n\nResonator Lucielle has a prior history of Overclocking. Maximum severity rating: Moderate.\nTo pass the ██ family trials, the subject deliberately induced brief Overclocking on several occasions, causing irreversible damage to multiple organs throughout her body. She remains in long-term treatment.\n\nPsychological counseling is currently deemed unnecessary.\n\n<i>\"...For the sake of this child's health, I would advise against letting her use her Resonance Abilities any further.\"</i>\n<i>\"Just focus on treating your patient. The rest is none of your concern.\"</i>",
+    "cv_name_cn": "Pan Danni",
+    "cv_name_jp": "Takahashi Karin",
+    "cv_name_ko": "PARK I SEO",
+    "cv_name_en": "Brittany Cox"
+  },
+  "stories": [
+    {
+      "title": "The Fish and the Shackles",
+      "content": "While other children her age drifted off to bedtime stories with their parents beside them, Lucielle had to stand in the corner and recite the family precepts before she was allowed to go to bed.\nIt was a punishment. It was a lesson. Lucielle was the stain on the ██ name, and she had been told for as long as she could remember: her birth was the source of every misfortune that had befallen the family. Because Lucielle was a Resonator, and because she had been born looking the way she did, the ██ family had suffered humiliation after humiliation in the New Federation, until their rivals finally crushed them... Lucielle was still too young to understand what her appearance had to do with her family's downfall, but to her, every word from her parents was the truth.\nTo prove her worth, and to spare the ██ family further shame, her parents confined her to the house and ordered her to devote herself to improving her Forte. But a congenital heart condition kept Lucielle from ever controlling it freely. Time and again she pictured the shapes she wanted the Tacetite to take in her mind, yet only earned failure and further scolding. On her fifth birthday, her parents took her to the family hospital for yet another examination. Lucielle never got to see the results, but she could never forget the disappointment on their faces.\n\"Come to think of it, I haven't seen Papa and Mama since we got back from the hospital...\"\nLucielle murmured to herself and urged the Tacetite on her desk to move. Once again, it crumbled into sand. She shook out her hand and blew softly on her singed, aching fingertips. The piercing pain in her chest reminded her that she had only one attempt left for today. Lucielle took a deep breath and got ready to pour her power into the Tacetite once more—\nBOOM!\nThe sudden noise made her hunch over in fright, her fluffy tail puffing up into a spiked ball. On instinct, Lucielle snatched the plushie from her bed and held it up like a shield, trembling as she looked toward the lightning that had lit up the window. Then she saw it... a transparent flying fish? No, fish can't fly. As the thought raced through her head, she reached out toward the hazy figure. Only when Tacetite dust traced its outline along her fingertips did she realize this was no dream. The flying fish swam lightly around her, brushing against her tail with its body. Lucielle carefully gathered it into her arms and felt its frequency thrumming beneath the Tacetite shell.\n\"If I show this fish to Papa and Mama, will they be happy?\"\nWith that thought, Lucielle held it close and, through the sharp, stabbing pain in her heart, sank into a deep sleep."
+    },
+    {
+      "title": "Out in the Rain",
+      "content": "When Lucielle opened her eyes again, she found herself somewhere in an unfamiliar wilderness. The fish she had been holding so tightly was gone. Her pajamas had been taken too, and in their place was a long, filthy rag.\nHer little mind struggled to make sense of it. Only when her throat went hoarse from crying did she finally connect her situation with the abandoned children in her storybooks.\n\"Mama... Papa... I promise I'll be a good girl.\"\n\"...Please don't leave me.\"\nUnmoved by her pleas, the rain pattered down mercilessly. She tried to make her way toward some ruins nearby for shelter. She walked and walked, but every breath burned her heart and lungs like fire. Her fever spiked until her legs gave out, sending her collapsing hard into the mud. In her daze, Lucielle faintly sensed someone approaching from behind. The faint smell of tobacco they carried stirred a memory. She suddenly recalled reading in a book that these ruins belonged to the Dust Plains, the turf of those wicked Goldrunners. Normally, she would do as her parents had told her: get up and run. Being taken hostage by the Goldrunners would disgrace the entire ██ family.\nBut... none of that mattered anymore. She was a dead girl anyway. Whatever became of tomorrow, or of the family, she no longer cared.\n\"It... hurts...\"\nThe onset of chest pains pulled a muffled groan from Lucielle. Then she felt herself being lifted into someone's arms. She opened her eyes and looked up in confusion at the man in front of her. He was smiling, yet tears kept spilling from the corners of his eyes.\n\"Who... are you?\"\n\"Satoris. Satoris the Goldrunner.\"\n\"I'm gonna get you out of here... Will you trust me?\"\n\"...Mm.\"\nReaching up with cold fingers, she brushed a tear from the corner of his eye and did her best to squeeze out a smile.\nIf a lie could save someone in the final moments of her life, then... she would tell one, just this once."
+    },
+    {
+      "title": "A Notebook, a Dream, and a Teary-Eyed Little Cat",
+      "content": "\"...You want to know more about Satoris?\"\nIn the study, Anna frowned slightly and set her work aside.\n\"Uh-huh.\"\nLucielle rolled over on the rug, shut her book, and hopped onto the chair beside Anna.\n\"Pops' birthday's comin' up, ain't it? I wanna get him a present, but he says he don't need nothin'.\"\nShe hugged her tail, stroking it back and forth uneasily.\n\"So I figured I'd come ask you, Auntie Ann... I mean, Anna. See if you got any pointers.\"\n\"...Are you still beating yourself up over his arm?\"\nLucielle hesitated for a moment, then gave a heavy nod.\n\"What am I going to do with you...\"\nAnna took off her glasses, rose, and pulled a battered old notebook from the bookshelf.\n\"This belonged to one of his old comrades. Now it's yours.\"\n\"How come you have it, Anna?\"\n\"...That's a secret. Another word and you're not getting it.\"\nLucielle quickly clapped a hand over her mouth, nodding as she carefully accepted the notebook from Anna. Back home, she locked herself in her room for a whole day. By the time Satoris saw her again, her eyes were red and puffy, and her tail fur had lost much of its shine.\n\"What's the matter, kiddo? You sick? C'mon, let's get you to a doc—\"\nBefore Satoris could finish, Lucielle threw herself at his legs, burying her face in his cloak, and burst into tears.\n\"Pops, I-I... I'm gonna stay right here with you! I ain't goin' nowhere!\"\nSatoris had questions on his tongue, but when he saw the notebook wrapped tight in Lucielle's tail, he swallowed every one of them.\n\"...You silly Little Cat.\"\nHe dropped to one knee and gently patted her head.\n\"Truth is, I'd rather you go and see the world.\"\n\"I'm gettin' old. My head can't keep up with the times, and my legs ain't as quick as they used to be. Once you're a bit older, I want you to go out there in my place. Learn anythin' you can, see stuff. Then come back and tell me all about it, and help me make life better for the Goldrunners.\"\n\"That's my dream. Lucielle, can I trust you with it?\"\n\"Waaah! Y-yes, you can! I-I promise! Pops!\"\n\"Sheesh... Don't go blowin' your nose on my coat now.\""
+    },
+    {
+      "title": "The Adventures of Little Cat",
+      "content": "Lucielle's years of studying abroad went nowhere near as smoothly as she had imagined.\nOn an impulse, Lucielle donated her entire travel fund to the poor of the Lawless Zone and set out with nothing but the pocket money she had saved. And to make things worse, she had overlooked just how far <te href=850091>Jinzhou</te> was from the New Federation, and she ran out of money barely halfway there. For the rest of the journey, she slept on the streets and worked odd jobs in exchange for cold leftovers. Luckily, the kindhearted owner of Panhua's Restaurant took pity on her. She not only took Lucielle in, but also gave her a job washing dishes in the kitchen. Grateful, Lucielle worked harder than anyone.\nIn her spare time, she would sprawl by the restaurant window with a book, frantically flipping through a dictionary and agonizing over <te href=850093>Huanglong</te> characters that all looked practically identical to her. Fortunately, Changli stepped in just in time to free her from the slow grind, and Lucielle began studying Huanglong's culture and knowledge properly under her guidance.\nWith her studies complete, Lucielle packed up and left Jinzhou. On Changli's advice, she took a boat to Septimont to hone her combat skills. But once again, her naivety left her penniless. She handed every bit of her hard-earned savings to a swindler at the docks who claimed to have a sick family member. By the time she came to her senses, the swindler had long since vanished into the crowd. With no other choice, Lucielle went back to traveling on a shoestring. Thankfully, when she passed out from hunger by the roadside, Lupa took her home, sparing her a miserable death on the streets.\n<i>\"Someday, I'm gonna lead everyone and become a Goldrunner just as great as Pops!\"</i>\n<i>\"Not bad! That's the spirit!\"</i>\n<i>\"By the way, you still owe me fifty push-ups. Come on! Better pick up the pace or your grilled fish is mine for dinner!\"</i>\n<i>\"...Wh-what?! That ain't fair!\"</i>"
+    },
+    {
+      "title": "No Time for Tears",
+      "content": "It was Lucielle's first time back at the house since Satoris passed away.\nShe lifted her tail, hesitated for a moment, then knocked three times on the door.\n\"I'm comin' in.\"\nLucielle pushed open the door. The evening breeze slipped into the little wooden cabin, setting the wind chimes tinkling and the rocking chair creaking.\nEverything was the way she remembered it.\nThe half-finished glass of whiskey still sat on the table, catching the setting sun and casting a few rainbow streaks on the wall. Stacks of CoLynch newspapers sat neatly in the corner, coated with a thin layer of dust. The fishing rod beside them, on the other hand, was gleaming. Clearly, someone had been sneaking it out while she was away...\nAt the thought, she scratched her head in exasperation.\n\"Really, Pops...?\"\nLucielle went into the storage room, intending to grab a broom and give the place a proper cleaning. But the moment she opened the door, she froze. On a little shelf sat stacks of letters Satoris had written but never sent. She opened one, and her fingers trembled. The familiar handwriting swam before her eyes. The letters held nothing but everyday chatter, yet every word landed in her heart and sent ripples through it.\nSuddenly, a glint caught her eye from the back of the shelf. She reached in, took it out, and brought it over to the light by the window. It took her a moment to make out what she was holding: the pair of broken reading glasses that Pops had accidentally sat on, the birthday present she had given him when she was seven. Lucielle had always assumed they were lost in some forgotten corner of her memories. She never imagined Pops had kept them safe all this time. Her eyes began to sting. She slid slowly down the wall and buried her head deep between her knees.\n\"Meow.\"\nLucielle looked up. Crouched in front of her was a cat with similar patterns to her. Only then did she remember what Pops had entrusted her with in the Dream Pathway. She smiled and greeted her new family member.\n\"You're Kitty, right? C'mere.\"\n\"Meow.\"\nKitty obliged and came closer. Her fluffy tail swept across Lucielle's cheek and, without meaning to, brushed away a stray tear before it could fall.\n\"Wanna have grilled fish tonight?\"\n\"Meow.\"\n\"Nah, it won't be bad! I'm a way better cook than Pops ever was... I think.\"\n\"Meow.\"\n\"Aw, c'mon, you'll know once you try it! And if it's really that bad... we can always go out and eat!\""
+    }
+  ],
+  "voices": [
+    {
+      "type": 1,
+      "title": "Thoughts: I",
+      "content": "I've always dreamed of studyin' at <te href=851069>Startorch Academy</te>. Took the entrance exam four whole times, but every time... Heh. Funny thing is, I answered every question exactly how Pops and Aunt Larabel taught me, so why'd the examiners mark 'em all wrong...? Hm? You graduated from there? No way! Th-then... do you know Fleet Snowfluff? I'm her number-one fan! I've listened to her songs so many times I've lost count, even splurged on custom cat-ear headphones. Hehe, so, uh... if it's not too much trouble, d'you think you could get me her autograph? Pleeeease?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_toplayer01.play_favor_word_luxier_sys_toplayer01"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: II",
+      "content": "When I left the New Fed to travel, Anna slipped me some money for the road. But as an adult, I couldn't very well take her cash for nothin', right? So I wrote her an IOU, donated the whole sum, and set off happy as a clam with the savings I'd squirreled away for years... But turns out dreams are fat and reality's all skin and bones. I was flat broke by the time I hit <te href=850091>Jinzhou</te>. Thank goodness the lady who runs Panhua's Restaurant was as nice as she was pretty. She took one look at sorry lil' me and set a steamin' bowl of noodles in front of me... I stuck around workin' for her after that. Saved up a bit, soaked up the local color... Heh, all in all? One heck of an adventure!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_toplayer02.play_favor_word_luxier_sys_toplayer02"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: III",
+      "content": "Y'know, I heard all kinds of stories about you while I was travelin'. But that first meetin'? I never would've guessed you were the big hero from the stories... I mean, c'mon. A living legend, ridin' the same boat as me? No way that adds up! Then you went and intercepted that missile, and my brain went \"duh!\" And just like that, all the stories suddenly had a face! And once I caught your name, that settled it—Yep, it really was you! So... hehe, truth is, the whole time we were talkin', I was bitin' my tongue to keep from bombardin' you with questions!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_toplayer03.play_favor_word_luxier_sys_toplayer03"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: IV",
+      "content": "Between you and me, I can understand what cats are sayin'! Well, not exactly. Strictly speakin', I can read their mood based on the little changes in their meows, and guess what they're after. Take Kitty. Some days she can't be bothered to \"talk,\" so she just meows to show how she's feelin'. One meow means \"I'm hungry.\" Two means \"Come play with me.\" And three meows... Um, that's just her way of grumblin' at me. Hah, if only people were as easy to read as cats... Huh? You wanna know what Kitty is sayin' right now? Oh, she says thanks for the canned food and for always takin' good care of me... Huh? Hang on. Since when did Kitty start acting like some kind of worried parent?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_toplayer04.play_favor_word_luxier_sys_toplayer04"
+    },
+    {
+      "type": 1,
+      "title": "Thoughts: V",
+      "content": "When I was little, I saw the whole world in black and white. Goldrunners were the good guys, and the enforcers breathin' down our necks were the bad guys. Simple as that. But as I got older, I realized I was wrong. I've seen a sorry Goldrunner sell out their own crew for a sack of coins. And I've seen a kindhearted enforcer give his last scrap of food to an orphan... Their side has good folks, too. But everyone's just so blinded by hate, they can't see the light in 'em. I wanna smooth things over between the two sides... Don't matter how long it takes.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_toplayer05.play_favor_word_luxier_sys_toplayer05"
+    },
+    {
+      "type": 1,
+      "title": "Lucielle's Hobby",
+      "content": "Oh, I LOVE fishin'! Any day I got nothin' goin' on, I grab my trusty ol' rod and head out to my secret fishin' spot. Bait the water, pitch a lil' tent, and just fish the day away... You wanna know where I go? Hehe, tell you what. Next time, I'll take you there myself!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_taste.play_favor_word_luxier_sys_taste"
+    },
+    {
+      "type": 1,
+      "title": "Lucielle's Trouble",
+      "content": "'Cause of my fur, sometimes when I touch somethin', I'll get ZAPPED! Static shock. It'll shoot through me head to toe, all tingly... Ugh. It really smarts...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_worry.play_favor_word_luxier_sys_worry"
+    },
+    {
+      "type": 1,
+      "title": "Favorite Food",
+      "content": "...Pops' cookin'.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_foodlike.play_favor_word_luxier_sys_foodlike"
+    },
+    {
+      "type": 1,
+      "title": "Disliked Food",
+      "content": "Anything that tastes like you're eatin' leaves. But Pops always said vegetables are good for me, so... Hmph. Yeah, I hate 'em, but I eat 'em anyway.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_foodhate.play_favor_word_luxier_sys_foodhate"
+    },
+    {
+      "type": 1,
+      "title": "Ideals",
+      "content": "I want kids to keep smilin'... never frettin' when their next meal's comin', never bein' scared of tomorrow. Every one of 'em, free to dream about the future, driftin' off safe and sound in their parents' arms. I know how childish that sounds, but... it's my dream.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_dream.play_favor_word_luxier_sys_dream"
+    },
+    {
+      "type": 1,
+      "title": "Chat: I",
+      "content": "Ain't this Glaucoros stuffed animal cute? Hehe, I sewed it myself to look just like Moby Jr., right before I left the New Fed! I ain't really cut out for craftwork, though. See the hidden stitches and hemming? Learned all that from Aunt Larabel right before I left. She had magic hands. A real way with fabric. When anyone's hat got torn or worn out, they'd bring it to her to patch up. And now... that job's mine. Mm, I'll do my best to fill her shoes!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_storyobj.play_favor_word_luxier_sys_storyobj"
+    },
+    {
+      "type": 1,
+      "title": "Chat: II",
+      "content": "Now that I think about it, my travel route lined up real close to yours! Timing was just a little off. But I'm actually glad it was. 'Cause of that, I got to see what those places became after you left. <te href=850091>Jinzhou</te>, <te href=850096>Rinascita</te>... folks there all had smiles on their faces, livin' each day with hope for tomorrow... That kinda life? Ah, I really envy it. Buffalo Rock ain't anywhere near that yet. But just you wait! One day, I'll turn it into a little slice of heaven that ain't one bit less than Jinzhou or Rinascita!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_storyexp.play_favor_word_luxier_sys_storyexp"
+    },
+    {
+      "type": 1,
+      "title": "About Anna",
+      "content": "Anna's tough on me, but deep down, she's one of the best people I know. See, when Pops first took me in, my heart was givin' out. He managed to get his hands on a Tacetite heart, but bein' who he was, he couldn't find a single surgeon willin' to do the transplant. In the end, it was Anna who stepped up. Did the whole surgery herself in her chamber.\nAfter that, I'd go see her regularly for checkups and meds. Used to spend half the day in her study, messin' about until Aunt Larabel came to get me. When I got a little older, I started goin' on my own. And every time Anna finished treatin' me, I'd sneak off to Eden East for a lil' fun. Shh! You can NEVER let her know, okay?!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_about_anna.play_favor_word_luxier_sys_about_anna"
+    },
+    {
+      "type": 1,
+      "title": "About Changli",
+      "content": "I first met Changli at Panhua's Restaurant. I wasn't very good at the <te href=850093>Huanglong</te> language back then. I couldn't get through a single page without flippin' through a dictionary every two seconds. But Changli was so patient. She'd sit right there beside me, helpin' me through every line... She left before long, but I still got everything she taught me in my head! Hehe, if I ever get the chance, I wanna go back to Huanglong and thank her in person!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_about_changli.play_favor_word_luxier_sys_about_changli"
+    },
+    {
+      "type": 1,
+      "title": "About Lupa",
+      "content": "Lupa gives the warmest hugs! When I first got to Septimont, I had already spent every last coin I had. Keeled over from hunger right there on the street. Lupa scooped me up, fed me, then dragged me onto her team for the Gladiator's Agon. Thanks to her, I earned myself a tidy little sum. Her trainin' was tough, but it made me stronger. Left me wrung out like a wet rag. Some days, my legs just quit, and she'd toss me over her shoulder and haul me home like a sack of potatoes... Hah. Real embarrassin' lookin' back.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_about_lupa.play_favor_word_luxier_sys_about_lupa"
+    },
+    {
+      "type": 1,
+      "title": "About Elaine",
+      "content": "Elaine? She's this mysterious pink-haired lady who calls herself a \"witch\"! A month or so back, a kid went missin'. We combed the Saltcoral Springs for ages, but nothin' turned up. Totally stumped, we finally went beggin' Lady Elaine for help. And you know what she did? She just asked the kid's parents for a hot meal and a bed for the night, then mumbled a few words I couldn't make heads or tails of, and just like that, she knew where the kid was! Hmm... how did she do it...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_about_yileiyin.play_favor_word_luxier_sys_about_yileiyin"
+    },
+    {
+      "type": 1,
+      "title": "About Gordia",
+      "content": "Hehe, we go way back! Sure, on paper we're on opposite sides, so I gotta call her \"Detective.\" But behind closed doors? First names only! See, Gordia is Federal Bureau of Special Affairs through and through, but she knows exactly where to draw the line. A straight shooter from day one. I've only seen her go after the real crooks. Never kicked up any dust on Goldrunner turf. That's why she's well regarded among the Doves, and nobody doubts what she can do! 'Course, a few mercs short on brain cells figured they'd test her once. Got a real thrashin' for it and ran off with their tails between their legs... Serves 'em right, I say. Hope they learned their lesson!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_about_geerdai.play_favor_word_luxier_sys_about_geerdai"
+    },
+    {
+      "type": 1,
+      "title": "Birthday Wishes",
+      "content": "If you're happy and you know it, meow-meow-meow. If you... Oops. Wrong song. I was s'posed to sing you \"Happy Birthday\"... A-anyway! Before they bring the cake out, lemme give you the gift I got you. Here! It's a fanny pack: five pockets, four buckles, and the strap adjusts to three different lengths. Useful, right? Plus, it'll hold up through anything. So, whaddaya think? Like it?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_birthcele.play_favor_word_luxier_sys_birthcele"
+    },
+    {
+      "type": 1,
+      "title": "Idle: I",
+      "content": "... Hey! Bang!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_idle_idle01.play_favor_word_luxier_idle_idle01"
+    },
+    {
+      "type": 1,
+      "title": "Idle: II",
+      "content": "Don't fret. I'm alright.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_idle_idle02.play_favor_word_luxier_idle_idle02"
+    },
+    {
+      "type": 1,
+      "title": "Idle: III",
+      "content": "(Effort Sound)",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_idle_idle03.play_favor_word_luxier_idle_idle03"
+    },
+    {
+      "type": 1,
+      "title": "Self-Introduction",
+      "content": "Goldrunner Lucielle, reportin' in! Whatever you need, I'm your gal.",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_introduction.play_favor_word_luxier_sys_introduction"
+    },
+    {
+      "type": 1,
+      "title": "Greeting",
+      "content": "Meow? Meow, meow, meow?!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_gacha.play_favor_word_luxier_sys_gacha"
+    },
+    {
+      "type": 1,
+      "title": "Join Team: I",
+      "content": "Hehe. Watch me work, y'all!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_jointeam_01.play_favor_word_luxier_sys_jointeam_01"
+    },
+    {
+      "type": 1,
+      "title": "Join Team: II",
+      "content": "Moby Jr. and I are rarin' to go!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_jointeam_02.play_favor_word_luxier_sys_jointeam_02"
+    },
+    {
+      "type": 1,
+      "title": "Join Team: III",
+      "content": "Meow?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_jointeam_03.play_favor_word_luxier_sys_jointeam_03"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: I",
+      "content": "My fishin'... Oops, I mean, my fightin' skills just got a whole lot sharper!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_rankup01.play_favor_word_luxier_sys_rankup01"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: II",
+      "content": "Moby Jr. says thanks too!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_rankup02.play_favor_word_luxier_sys_rankup02"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: III",
+      "content": "Relax! From here on out, leave it all to me!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_rankup03.play_favor_word_luxier_sys_rankup03"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: IV",
+      "content": "Hehe, standin' before you now is Lucielle in her Muscle-Kitty form... Pfft, just kiddin'! C'mon, it's not like I can actually transform!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_rankup04.play_favor_word_luxier_sys_rankup04"
+    },
+    {
+      "type": 1,
+      "title": "Ascension: V",
+      "content": "That complicated stuff goes right over my head. Schemin', tradin' favors... I just don't think that way. But what I do know is this—you chose me. You stood by me while I grew stronger... And I ain't about to forget the favor. I'll find a way to live up to what you think I can be! Just you wait, one day I'll be a leader as great as Pops was. And I'll always be on your side!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_sys_rankup05.play_favor_word_luxier_sys_rankup05"
+    },
+    {
+      "type": 2,
+      "title": "Basic Attack: I",
+      "content": "Sic 'em, Moby Jr.!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_atk01_sp_02.play_favor_word_luxier_atk_atk01_sp_02"
+    },
+    {
+      "type": 2,
+      "title": "Basic Attack: II",
+      "content": "Gold rush!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_atk01_sp_03.play_favor_word_luxier_atk_atk01_sp_03"
+    },
+    {
+      "type": 2,
+      "title": "Basic Attack: III",
+      "content": "Starlight... fall!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_atk03_sp_01.play_favor_word_luxier_atk_atk03_sp_01"
+    },
+    {
+      "type": 2,
+      "title": "Basic Attack: IV",
+      "content": "Try this!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_atk03_sp_02.play_favor_word_luxier_atk_atk03_sp_02"
+    },
+    {
+      "type": 2,
+      "title": "Basic Attack: V",
+      "content": "<te href=850076>Remnant</te>... detonate!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_atk03_sp_03.play_favor_word_luxier_atk_atk03_sp_03"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: I",
+      "content": "Draw!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_heavyatk01_start_01.play_favor_word_luxier_atk_heavyatk01_start_01"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: II",
+      "content": "It's high noon!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_heavyatk01_start_02.play_favor_word_luxier_atk_heavyatk01_start_02"
+    },
+    {
+      "type": 2,
+      "title": "Heavy Attack: III",
+      "content": "You want a countdown?",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_atk_heavyatk01_start_03.play_favor_word_luxier_atk_heavyatk01_start_03"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: I",
+      "content": "You're gonna get scratched!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_skill_skill01_02.play_favor_word_luxier_skill_skill01_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: II",
+      "content": "Time to sharpen these claws!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_skill_skill01_03.play_favor_word_luxier_skill_skill01_03"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: III",
+      "content": "Up and away, Moby Jr.!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_skill_skill02_start_01.play_favor_word_luxier_skill_skill02_start_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: IV",
+      "content": "Toot-toot!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_skill_skill02_start_02.play_favor_word_luxier_skill_skill02_start_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Skill: V",
+      "content": "Charge, charge!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_skill_skill02_start_03.play_favor_word_luxier_skill_skill02_start_03"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: I",
+      "content": "Reforge! Rock dragon, rise and bite!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_burst_burst01_01.play_favor_word_luxier_burst_burst01_01"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: II",
+      "content": "Watch this! Tacetite take shape!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_burst_burst01_02.play_favor_word_luxier_burst_burst01_02"
+    },
+    {
+      "type": 2,
+      "title": "Resonance Liberation: III",
+      "content": "Yeehaw, here comes the big one!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_burst_burst01_03.play_favor_word_luxier_burst_burst01_03"
+    },
+    {
+      "type": 2,
+      "title": "Intro Skill",
+      "content": "Big Shot, comin' through!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_skill_qte_a.play_favor_word_luxier_skill_qte_a"
+    },
+    {
+      "type": 2,
+      "title": "Dodge",
+      "content": "Can't touch me!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_limitdodge_01.play_favor_word_luxier_com_limitdodge_01"
+    },
+    {
+      "type": 2,
+      "title": "Hit: I",
+      "content": "Meowch!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_behitfly_02.play_favor_word_luxier_com_behitfly_02"
+    },
+    {
+      "type": 2,
+      "title": "Hit: II",
+      "content": "Ow-ow-ow!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_behitfly_03.play_favor_word_luxier_com_behitfly_03"
+    },
+    {
+      "type": 2,
+      "title": "Injured: I",
+      "content": "This lil' scratch? I'll lick it better!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_hpdown01.play_favor_word_luxier_com_hpdown01"
+    },
+    {
+      "type": 2,
+      "title": "Injured: II",
+      "content": "I'm okay... I can still fight...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_hpdown02.play_favor_word_luxier_com_hpdown02"
+    },
+    {
+      "type": 2,
+      "title": "Injured: III",
+      "content": "Can't... keep this up...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_hpdown03.play_favor_word_luxier_com_hpdown03"
+    },
+    {
+      "type": 2,
+      "title": "Fallen: I",
+      "content": "Sorry... just need a quick nap...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_die_01.play_favor_word_luxier_com_die_01"
+    },
+    {
+      "type": 2,
+      "title": "Fallen: II",
+      "content": "My heart... It hurts...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_die_02.play_favor_word_luxier_com_die_02"
+    },
+    {
+      "type": 2,
+      "title": "Fallen: III",
+      "content": "Lights out... meow...",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_die_03.play_favor_word_luxier_com_die_03"
+    },
+    {
+      "type": 2,
+      "title": "Echo Summon",
+      "content": "Friend of justice!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_hxsummon.play_favor_word_luxier_com_hxsummon"
+    },
+    {
+      "type": 2,
+      "title": "Echo Transform",
+      "content": "Showtime!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_hxchange.play_favor_word_luxier_com_hxchange"
+    },
+    {
+      "type": 2,
+      "title": "Enemies Near",
+      "content": "Chief, trouble ahead!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_engage.play_favor_word_luxier_com_engage"
+    },
+    {
+      "type": 2,
+      "title": "Glider",
+      "content": "Meow-hoo! Off we go!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_fly_01.play_favor_word_luxier_com_fly_01"
+    },
+    {
+      "type": 2,
+      "title": "Sensor",
+      "content": "I smell treasure!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_scan.play_favor_word_luxier_com_scan"
+    },
+    {
+      "type": 2,
+      "title": "Dash",
+      "content": "I got this!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_accelerate.play_favor_word_luxier_com_accelerate"
+    },
+    {
+      "type": 2,
+      "title": "Supply Chest: I",
+      "content": "Bet this'll sell for a pretty penny!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_openbox_01.play_favor_word_luxier_com_openbox_01"
+    },
+    {
+      "type": 2,
+      "title": "Supply Chest: II",
+      "content": "Hehe, jackpot!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_openbox_02.play_favor_word_luxier_com_openbox_02"
+    },
+    {
+      "type": 2,
+      "title": "Supply Chest: III",
+      "content": "Shiny, shiny! That's pretty!",
+      "voice": "/Game/Aki/WwiseAudio/Events/play_favor_word_luxier_com_openbox_03.play_favor_word_luxier_com_openbox_03"
+    }
+  ],
+  "goods": [
+    {
+      "title": "Pops' Hat",
+      "content": "The cowboy hat Satoris left behind for Lucielle. As a little girl, she would sneak it away to try it on more times than she could count, dreaming of the day she could wear it proudly under the bright sunlight. Yet when that day finally came, all she could do was cry and wish the dream had stayed a dream forever.",
+      "icon": "/Game/Aki/UI/UIResources/UiRole/Image/Treasure/T_Treasure179_UI.T_Treasure179_UI"
+    },
+    {
+      "title": "The Very First Birthday Gift",
+      "content": "A birthday present Larabel gave Lucielle when she turned ten. It's an inexpensive little accessory, but Lucielle has always treasured it and keeps it pinned close to her heart.",
+      "icon": "/Game/Aki/UI/UIResources/UiRole/Image/Treasure/T_Treasure180_UI.T_Treasure180_UI"
+    },
+    {
+      "title": "\"My\" Harmonica",
+      "content": "The harmonica Satoris left for Lucielle. A gift he never got the chance to deliver, yet one that gave her the courage to keep living. Lucielle plays it often, remembering all the little moments she shared with Pops.",
+      "icon": "/Game/Aki/UI/UIResources/UiRole/Image/Treasure/T_Treasure181_UI.T_Treasure181_UI"
+    }
+  ],
+  "special_cook": {
+    "id": 80001099,
+    "name": "Moo-Moo Scorched Punch",
+    "desc": "Increases Tune Break Boost of all Resonators in the team by 12 for 30m. Only effective on your own Resonators in Co-op Mode.",
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconCook/T_IconCook_SP_35_UI.T_IconCook_SP_35_UI",
+    "rarity": 3
+  },
+  "stats": {
+    "0": {
+      "1": {
+        "life": 1337,
+        "atk": 23,
+        "def": 90
+      },
+      "2": {
+        "life": 1449.5754,
+        "atk": 24.9366,
+        "def": 97.407
+      },
+      "3": {
+        "life": 1562.2845,
+        "atk": 26.8755,
+        "def": 104.823
+      },
+      "4": {
+        "life": 1674.9936,
+        "atk": 28.8144,
+        "def": 112.239
+      },
+      "5": {
+        "life": 1787.569,
+        "atk": 30.751,
+        "def": 119.655
+      },
+      "6": {
+        "life": 1900.2781,
+        "atk": 32.6899,
+        "def": 127.071
+      },
+      "7": {
+        "life": 2012.9872,
+        "atk": 34.6288,
+        "def": 134.487
+      },
+      "8": {
+        "life": 2125.5626,
+        "atk": 36.5654,
+        "def": 141.903
+      },
+      "9": {
+        "life": 2238.2717,
+        "atk": 38.5043,
+        "def": 149.319
+      },
+      "10": {
+        "life": 2350.9808,
+        "atk": 40.4432,
+        "def": 156.735
+      },
+      "11": {
+        "life": 2463.5562,
+        "atk": 42.3798,
+        "def": 164.151
+      },
+      "12": {
+        "life": 2576.2653,
+        "atk": 44.3187,
+        "def": 171.567
+      },
+      "13": {
+        "life": 2688.9744,
+        "atk": 46.2576,
+        "def": 178.983
+      },
+      "14": {
+        "life": 2801.6835,
+        "atk": 48.1965,
+        "def": 186.399
+      },
+      "15": {
+        "life": 2914.2589,
+        "atk": 50.1331,
+        "def": 193.815
+      },
+      "16": {
+        "life": 3026.968,
+        "atk": 52.072,
+        "def": 201.231
+      },
+      "17": {
+        "life": 3139.6771,
+        "atk": 54.0109,
+        "def": 208.647
+      },
+      "18": {
+        "life": 3252.2525,
+        "atk": 55.9475,
+        "def": 216.063
+      },
+      "19": {
+        "life": 3364.9616,
+        "atk": 57.8864,
+        "def": 223.479
+      },
+      "20": {
+        "life": 3477.6707,
+        "atk": 59.8253,
+        "def": 230.895
+      }
+    },
+    "1": {
+      "20": {
+        "life": 4368.9149,
+        "atk": 77.0753,
+        "def": 289.224
+      },
+      "21": {
+        "life": 4481.624,
+        "atk": 79.0119,
+        "def": 296.64
+      },
+      "22": {
+        "life": 4594.3331,
+        "atk": 80.9508,
+        "def": 304.056
+      },
+      "23": {
+        "life": 4706.9085,
+        "atk": 82.8897,
+        "def": 311.472
+      },
+      "24": {
+        "life": 4819.6176,
+        "atk": 84.8286,
+        "def": 318.888
+      },
+      "25": {
+        "life": 4932.3267,
+        "atk": 86.7652,
+        "def": 326.304
+      },
+      "26": {
+        "life": 5045.0358,
+        "atk": 88.7041,
+        "def": 333.72
+      },
+      "27": {
+        "life": 5157.6112,
+        "atk": 90.643,
+        "def": 341.136
+      },
+      "28": {
+        "life": 5270.3203,
+        "atk": 92.5796,
+        "def": 348.552
+      },
+      "29": {
+        "life": 5383.0294,
+        "atk": 94.5185,
+        "def": 355.968
+      },
+      "30": {
+        "life": 5495.6048,
+        "atk": 96.4574,
+        "def": 363.384
+      },
+      "31": {
+        "life": 5608.3139,
+        "atk": 98.394,
+        "def": 370.8
+      },
+      "32": {
+        "life": 5721.023,
+        "atk": 100.3329,
+        "def": 378.216
+      },
+      "33": {
+        "life": 5833.5984,
+        "atk": 102.2718,
+        "def": 385.632
+      },
+      "34": {
+        "life": 5946.3075,
+        "atk": 104.2084,
+        "def": 393.048
+      },
+      "35": {
+        "life": 6059.0166,
+        "atk": 106.1473,
+        "def": 400.464
+      },
+      "36": {
+        "life": 6171.7257,
+        "atk": 108.0862,
+        "def": 407.88
+      },
+      "37": {
+        "life": 6284.3011,
+        "atk": 110.0251,
+        "def": 415.296
+      },
+      "38": {
+        "life": 6397.0102,
+        "atk": 111.9617,
+        "def": 422.712
+      },
+      "39": {
+        "life": 6509.7193,
+        "atk": 113.9006,
+        "def": 430.128
+      },
+      "40": {
+        "life": 6622.2947,
+        "atk": 115.8395,
+        "def": 437.544
+      }
+    },
+    "2": {
+      "40": {
+        "life": 7513.6726,
+        "atk": 133.0895,
+        "def": 495.873
+      },
+      "41": {
+        "life": 7626.3817,
+        "atk": 135.0261,
+        "def": 503.289
+      },
+      "42": {
+        "life": 7738.9571,
+        "atk": 136.965,
+        "def": 510.705
+      },
+      "43": {
+        "life": 7851.6662,
+        "atk": 138.9039,
+        "def": 518.121
+      },
+      "44": {
+        "life": 7964.3753,
+        "atk": 140.8405,
+        "def": 525.537
+      },
+      "45": {
+        "life": 8076.9507,
+        "atk": 142.7794,
+        "def": 532.953
+      },
+      "46": {
+        "life": 8189.6598,
+        "atk": 144.7183,
+        "def": 540.369
+      },
+      "47": {
+        "life": 8302.3689,
+        "atk": 146.6572,
+        "def": 547.785
+      },
+      "48": {
+        "life": 8415.078,
+        "atk": 148.5938,
+        "def": 555.201
+      },
+      "49": {
+        "life": 8527.6534,
+        "atk": 150.5327,
+        "def": 562.617
+      },
+      "50": {
+        "life": 8640.3625,
+        "atk": 152.4716,
+        "def": 570.033
+      }
+    },
+    "3": {
+      "50": {
+        "life": 9531.7404,
+        "atk": 169.7216,
+        "def": 628.362
+      },
+      "51": {
+        "life": 9644.3158,
+        "atk": 171.6582,
+        "def": 635.778
+      },
+      "52": {
+        "life": 9757.0249,
+        "atk": 173.5971,
+        "def": 643.194
+      },
+      "53": {
+        "life": 9869.734,
+        "atk": 175.536,
+        "def": 650.61
+      },
+      "54": {
+        "life": 9982.3094,
+        "atk": 177.4726,
+        "def": 658.026
+      },
+      "55": {
+        "life": 10095.0185,
+        "atk": 179.4115,
+        "def": 665.442
+      },
+      "56": {
+        "life": 10207.7276,
+        "atk": 181.3504,
+        "def": 672.858
+      },
+      "57": {
+        "life": 10320.4367,
+        "atk": 183.2893,
+        "def": 680.274
+      },
+      "58": {
+        "life": 10433.0121,
+        "atk": 185.2259,
+        "def": 687.69
+      },
+      "59": {
+        "life": 10545.7212,
+        "atk": 187.1648,
+        "def": 695.106
+      },
+      "60": {
+        "life": 10658.4303,
+        "atk": 189.1037,
+        "def": 702.522
+      }
+    },
+    "4": {
+      "60": {
+        "life": 11549.6745,
+        "atk": 206.3537,
+        "def": 760.86
+      },
+      "61": {
+        "life": 11662.3836,
+        "atk": 208.2903,
+        "def": 768.276
+      },
+      "62": {
+        "life": 11775.0927,
+        "atk": 210.2292,
+        "def": 775.692
+      },
+      "63": {
+        "life": 11887.6681,
+        "atk": 212.1681,
+        "def": 783.108
+      },
+      "64": {
+        "life": 12000.3772,
+        "atk": 214.1047,
+        "def": 790.524
+      },
+      "65": {
+        "life": 12113.0863,
+        "atk": 216.0436,
+        "def": 797.94
+      },
+      "66": {
+        "life": 12225.6617,
+        "atk": 217.9825,
+        "def": 805.347
+      },
+      "67": {
+        "life": 12338.3708,
+        "atk": 219.9191,
+        "def": 812.763
+      },
+      "68": {
+        "life": 12451.0799,
+        "atk": 221.858,
+        "def": 820.179
+      },
+      "69": {
+        "life": 12563.789,
+        "atk": 223.7969,
+        "def": 827.595
+      },
+      "70": {
+        "life": 12676.3644,
+        "atk": 225.7358,
+        "def": 835.011
+      }
+    },
+    "5": {
+      "70": {
+        "life": 13567.7423,
+        "atk": 237.2358,
+        "def": 893.349
+      },
+      "71": {
+        "life": 13680.4514,
+        "atk": 239.1724,
+        "def": 900.765
+      },
+      "72": {
+        "life": 13793.0268,
+        "atk": 241.1113,
+        "def": 908.181
+      },
+      "73": {
+        "life": 13905.7359,
+        "atk": 243.0502,
+        "def": 915.597
+      },
+      "74": {
+        "life": 14018.445,
+        "atk": 244.9868,
+        "def": 923.013
+      },
+      "75": {
+        "life": 14131.0204,
+        "atk": 246.9257,
+        "def": 930.429
+      },
+      "76": {
+        "life": 14243.7295,
+        "atk": 248.8646,
+        "def": 937.845
+      },
+      "77": {
+        "life": 14356.4386,
+        "atk": 250.8012,
+        "def": 945.261
+      },
+      "78": {
+        "life": 14469.014,
+        "atk": 252.7401,
+        "def": 952.677
+      },
+      "79": {
+        "life": 14581.7231,
+        "atk": 254.679,
+        "def": 960.093
+      },
+      "80": {
+        "life": 14694.4322,
+        "atk": 256.6179,
+        "def": 967.509
+      }
+    },
+    "6": {
+      "80": {
+        "life": 15585.8101,
+        "atk": 268.1179,
+        "def": 1025.838
+      },
+      "81": {
+        "life": 15698.3855,
+        "atk": 270.0545,
+        "def": 1033.254
+      },
+      "82": {
+        "life": 15811.0946,
+        "atk": 271.9934,
+        "def": 1040.67
+      },
+      "83": {
+        "life": 15923.8037,
+        "atk": 273.9323,
+        "def": 1048.086
+      },
+      "84": {
+        "life": 16036.3791,
+        "atk": 275.8689,
+        "def": 1055.502
+      },
+      "85": {
+        "life": 16149.0882,
+        "atk": 277.8078,
+        "def": 1062.918
+      },
+      "86": {
+        "life": 16261.7973,
+        "atk": 279.7467,
+        "def": 1070.334
+      },
+      "87": {
+        "life": 16374.3727,
+        "atk": 281.6833,
+        "def": 1077.75
+      },
+      "88": {
+        "life": 16487.0818,
+        "atk": 283.6222,
+        "def": 1085.166
+      },
+      "89": {
+        "life": 16599.7909,
+        "atk": 285.5611,
+        "def": 1092.582
+      },
+      "90": {
+        "life": 16712.5,
+        "atk": 287.5,
+        "def": 1099.998
+      }
+    }
+  },
+  "stats_weakness": {
+    "weakness_build_up": 0,
+    "weakness_build_up_max": 10000,
+    "weakness_total_bonus": 0,
+    "break_weakness_ratio": 10000,
+    "weakness_mastery": 10
+  },
+  "level_exp": [
+    0,
+    400,
+    400,
+    500,
+    600,
+    700,
+    900,
+    1000,
+    1200,
+    1300,
+    1500,
+    1700,
+    2000,
+    2200,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4300,
+    4600,
+    5000,
+    5400,
+    5800,
+    6300,
+    6700,
+    7200,
+    7700,
+    8200,
+    8700,
+    9300,
+    9800,
+    10400,
+    11000,
+    11700,
+    12300,
+    13000,
+    13700,
+    14400,
+    15100,
+    15900,
+    16700,
+    17500,
+    18300,
+    19200,
+    20000,
+    20900,
+    21900,
+    22800,
+    23800,
+    24800,
+    25800,
+    26900,
+    28000,
+    29100,
+    30300,
+    31400,
+    32600,
+    33900,
+    35100,
+    36400,
+    37700,
+    39100,
+    40500,
+    41900,
+    43300,
+    44800,
+    46300,
+    47900,
+    49500,
+    51100,
+    52800,
+    54500,
+    56200,
+    58000,
+    59800,
+    61600,
+    63500,
+    65400,
+    67400,
+    69400,
+    71400,
+    73500,
+    75600,
+    77800,
+    80000,
+    82300,
+    84600,
+    86900,
+    105600,
+    107400,
+    110000,
+    113600,
+    118600,
+    125500,
+    134900,
+    147300,
+    163600,
+    184500
+  ],
+  "skill_trees": {
+    "1": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Take the Bait",
+        "desc": "<size=40><color=Title>Basic Attack - Rod Technique</color></size>\nUse the Tacetite Fishing Rod to perform up to 3 consecutive attacks, dealing <color=Light>Spectro DMG</color>.\nWhen casting <color=Highlight>Basic Attack - Rod Technique Stage 3</color>, Lucielle restores HP for all nearby Resonators in the team.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Rod Technique</color></size>\nHold <color=Highlight>Normal Attack</color>. Lucielle consumes STA to enter the Charging stance. Release <color=Highlight>Normal Attack</color> to trigger one of the following effects based on the charge duration:\n- Release within a certain period: Triggers <color=Highlight>Quick Draw - Flash</color>, dealing <color=Light>Spectro DMG</color>.\n- Release after a certain period: Triggers <color=Highlight>Quick Draw - Perfect</color>, dealing <color=Light>Spectro DMG</color>.\n- Release after charging beyond a certain period: Triggers <color=Highlight>Quick Draw - Overcharge</color>, dealing <color=Light>Spectro DMG</color>.\nIf charged for too long, Lucielle automatically triggers <color=Highlight>Quick Draw - Overcharge</color>.\n<size=10></size>\n<size=40><color=Title>Mid-air Attack - Rod Technique</color></size>\nConsume STA to perform a Plunging Attack, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Dodge Counter - Rod Technique</color></size>\nShortly after a successful Dodge, {Cus:Ipt,Touch=tap PC=press Gamepad=press} <color=Highlight>Normal Attack</color> to attack the target, dealing <color=Light>Spectro DMG</color>.\n{Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Normal Attack</color> within a certain period after casting this skill to cast <color=Highlight>Basic Attack - Rod Technique Stage 3</color>.",
+        "param": [],
+        "simple_desc": "<size=40><color=Title>Basic Attack - Rod Technique</color></size>\nUse the Tacetite Fishing Rod to perform up to 3 consecutive attacks, dealing <color=Light>Spectro DMG</color>.\nWhen casting <color=Highlight>Basic Attack - Rod Technique Stage 3</color>, Lucielle restores HP for all nearby Resonators in the team.\n<size=10></size>\n<size=40><color=Title>Heavy Attack - Rod Technique</color></size>\nHold <color=Highlight>Normal Attack</color> to charge. Release <color=Highlight>Normal Attack</color> to trigger <color=Highlight>Quick Draw - Flash</color>, <color=Highlight>Quick Draw - Perfect</color>, or <color=Highlight>Quick Draw - Overcharge</color> based on the charge duration, dealing <color=Light>Spectro DMG</color>.\nIf charged for too long, <color=Highlight>Quick Draw - Overcharge</color> is automatically triggered.\n<size=10></size>\n<size=40><color=Title>Mid-air Attack - Rod Technique</color></size>\nConsume STA to perform a Plunging Attack, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Dodge Counter - Rod Technique</color></size>\nShortly after a successful Dodge, {Cus:Ipt,Touch=tap PC=press Gamepad=press} <color=Highlight>Normal Attack</color> to deal <color=Light>Spectro DMG</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorGun.SP_IconNorGun",
+        "type": "Normal Attack",
+        "level": {
+          "1": {
+            "name": "Basic Attack - Rod Technique Stage 1 DMG",
+            "param": [
+              [
+                "19.67%+9.84%*2",
+                "21.29%+10.65%*2",
+                "22.90%+11.45%*2",
+                "25.16%+12.58%*2",
+                "26.77%+13.39%*2",
+                "28.63%+14.32%*2",
+                "31.21%+15.61%*2",
+                "33.79%+16.90%*2",
+                "36.37%+18.19%*2",
+                "39.11%+19.56%*2",
+                "42.34%+21.17%*2",
+                "45.56%+22.78%*2",
+                "48.79%+24.40%*2",
+                "52.01%+26.01%*2",
+                "55.24%+27.62%*2",
+                "58.47%+29.24%*2",
+                "61.69%+30.85%*2",
+                "64.92%+32.46%*2",
+                "68.14%+34.07%*2",
+                "71.37%+35.69%*2"
+              ]
+            ],
+            "format": null
+          },
+          "2": {
+            "name": "Basic Attack - Rod Technique Stage 2 DMG",
+            "param": [
+              [
+                "13.90%+13.90%+13.90%+13.90%",
+                "15.04%+15.04%+15.04%+15.04%",
+                "16.18%+16.18%+16.18%+16.18%",
+                "17.78%+17.78%+17.78%+17.78%",
+                "18.91%+18.91%+18.91%+18.91%",
+                "20.22%+20.22%+20.22%+20.22%",
+                "22.05%+22.05%+22.05%+22.05%",
+                "23.87%+23.87%+23.87%+23.87%",
+                "25.69%+25.69%+25.69%+25.69%",
+                "27.63%+27.63%+27.63%+27.63%",
+                "29.91%+29.91%+29.91%+29.91%",
+                "32.19%+32.19%+32.19%+32.19%",
+                "34.47%+34.47%+34.47%+34.47%",
+                "36.75%+36.75%+36.75%+36.75%",
+                "39.03%+39.03%+39.03%+39.03%",
+                "41.30%+41.30%+41.30%+41.30%",
+                "43.58%+43.58%+43.58%+43.58%",
+                "45.86%+45.86%+45.86%+45.86%",
+                "48.14%+48.14%+48.14%+48.14%",
+                "50.42%+50.42%+50.42%+50.42%"
+              ]
+            ],
+            "format": null
+          },
+          "3": {
+            "name": "Basic Attack - Rod Technique Stage 3 DMG",
+            "param": [
+              [
+                "8.54%*4+34.16%",
+                "9.25%*4+36.97%",
+                "9.95%*4+39.77%",
+                "10.93%*4+43.69%",
+                "11.63%*4+46.49%",
+                "12.43%*4+49.71%",
+                "13.55%*4+54.19%",
+                "14.67%*4+58.67%",
+                "15.79%*4+63.16%",
+                "16.98%*4+67.92%",
+                "18.38%*4+73.52%",
+                "19.78%*4+79.12%",
+                "21.19%*4+84.73%",
+                "22.59%*4+90.33%",
+                "23.99%*4+95.93%",
+                "25.39%*4+101.53%",
+                "26.79%*4+107.13%",
+                "28.19%*4+112.74%",
+                "29.59%*4+118.34%",
+                "30.99%*4+123.94%"
+              ]
+            ],
+            "format": null
+          },
+          "4": {
+            "name": "Quick Draw - Flash DMG",
+            "param": [
+              [
+                "61.60%",
+                "66.66%",
+                "71.71%",
+                "78.78%",
+                "83.83%",
+                "89.64%",
+                "97.72%",
+                "105.80%",
+                "113.88%",
+                "122.47%",
+                "132.57%",
+                "142.68%",
+                "152.78%",
+                "162.88%",
+                "172.98%",
+                "183.09%",
+                "193.19%",
+                "203.29%",
+                "213.39%",
+                "223.50%"
+              ]
+            ],
+            "format": null
+          },
+          "5": {
+            "name": "Quick Draw - Perfect DMG",
+            "param": [
+              [
+                "123.20%+36.96%*5",
+                "133.31%+40.00%*5",
+                "143.41%+43.03%*5",
+                "157.55%+47.27%*5",
+                "167.66%+50.30%*5",
+                "179.27%+53.79%*5",
+                "195.44%+58.63%*5",
+                "211.60%+63.48%*5",
+                "227.76%+68.33%*5",
+                "244.94%+73.49%*5",
+                "265.14%+79.55%*5",
+                "285.35%+85.61%*5",
+                "305.55%+91.67%*5",
+                "325.76%+97.73%*5",
+                "345.96%+103.79%*5",
+                "366.17%+109.85%*5",
+                "386.37%+115.92%*5",
+                "406.58%+121.98%*5",
+                "426.78%+128.04%*5",
+                "446.99%+134.10%*5"
+              ]
+            ],
+            "format": null
+          },
+          "6": {
+            "name": "Quick Draw - Overcharge DMG",
+            "param": [
+              [
+                "61.60%+18.48%*5",
+                "66.66%+20.00%*5",
+                "71.71%+21.52%*5",
+                "78.78%+23.64%*5",
+                "83.83%+25.15%*5",
+                "89.64%+26.90%*5",
+                "97.72%+29.32%*5",
+                "105.80%+31.74%*5",
+                "113.88%+34.17%*5",
+                "122.47%+36.75%*5",
+                "132.57%+39.78%*5",
+                "142.68%+42.81%*5",
+                "152.78%+45.84%*5",
+                "162.88%+48.87%*5",
+                "172.98%+51.90%*5",
+                "183.09%+54.93%*5",
+                "193.19%+57.96%*5",
+                "203.29%+60.99%*5",
+                "213.39%+64.02%*5",
+                "223.50%+67.05%*5"
+              ]
+            ],
+            "format": null
+          },
+          "7": {
+            "name": "Mid-air Attack - Rod Technique DMG",
+            "param": [
+              [
+                "44.71%",
+                "48.37%",
+                "52.04%",
+                "57.17%",
+                "60.84%",
+                "65.05%",
+                "70.92%",
+                "76.78%",
+                "82.65%",
+                "88.88%",
+                "96.21%",
+                "103.54%",
+                "110.87%",
+                "118.20%",
+                "125.53%",
+                "132.86%",
+                "140.19%",
+                "147.53%",
+                "154.86%",
+                "162.19%"
+              ]
+            ],
+            "format": null
+          },
+          "8": {
+            "name": "Dodge Counter - Rod Technique DMG",
+            "param": [
+              [
+                "24.40%+24.40%+24.40%+24.40%",
+                "26.40%+26.40%+26.40%+26.40%",
+                "28.40%+28.40%+28.40%+28.40%",
+                "31.20%+31.20%+31.20%+31.20%",
+                "33.20%+33.20%+33.20%+33.20%",
+                "35.50%+35.50%+35.50%+35.50%",
+                "38.70%+38.70%+38.70%+38.70%",
+                "41.90%+41.90%+41.90%+41.90%",
+                "45.11%+45.11%+45.11%+45.11%",
+                "48.51%+48.51%+48.51%+48.51%",
+                "52.51%+52.51%+52.51%+52.51%",
+                "56.51%+56.51%+56.51%+56.51%",
+                "60.51%+60.51%+60.51%+60.51%",
+                "64.51%+64.51%+64.51%+64.51%",
+                "68.51%+68.51%+68.51%+68.51%",
+                "72.51%+72.51%+72.51%+72.51%",
+                "76.51%+76.51%+76.51%+76.51%",
+                "80.51%+80.51%+80.51%+80.51%",
+                "84.51%+84.51%+84.51%+84.51%",
+                "88.52%+88.52%+88.52%+88.52%"
+              ]
+            ],
+            "format": null
+          },
+          "9": {
+            "name": "Heavy Attack - Rod Technique STA Cost",
+            "param": [
+              [
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20"
+              ]
+            ],
+            "format": null
+          },
+          "11": {
+            "name": "Mid-air Attack - Rod Technique STA Cost",
+            "param": [
+              [
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30"
+              ]
+            ],
+            "format": null
+          },
+          "12": {
+            "name": "Basic Attack - Rod Technique Stage 3 Healing",
+            "param": [
+              [
+                "55+0.27%",
+                "61+0.28%",
+                "68+0.29%",
+                "77+0.30%",
+                "86+0.33%",
+                "96+0.35%",
+                "97+0.39%",
+                "100+0.43%",
+                "101+0.48%",
+                "104+0.57%",
+                "113+0.61%",
+                "121+0.66%",
+                "130+0.71%",
+                "139+0.75%",
+                "147+0.80%",
+                "156+0.85%",
+                "164+0.89%",
+                "173+0.94%",
+                "182+0.99%",
+                "190+1.04%"
+              ]
+            ],
+            "format": "{0} HP"
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43022021,
+              "value": 2
+            },
+            {
+              "key": 41100111,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43022021,
+              "value": 3
+            },
+            {
+              "key": 41100111,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43022022,
+              "value": 2
+            },
+            {
+              "key": 41100112,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43022022,
+              "value": 3
+            },
+            {
+              "key": 41100112,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43022023,
+              "value": 3
+            },
+            {
+              "key": 41100113,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43022023,
+              "value": 5
+            },
+            {
+              "key": 41100113,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43022024,
+              "value": 2
+            },
+            {
+              "key": 41100114,
+              "value": 2
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43022024,
+              "value": 3
+            },
+            {
+              "key": 41100114,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43022024,
+              "value": 6
+            },
+            {
+              "key": 41100114,
+              "value": 4
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "1513001001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1967,
+              2129,
+              2290,
+              2516,
+              2677,
+              2863,
+              3121,
+              3379,
+              3637,
+              3911,
+              4234,
+              4556,
+              4879,
+              5201,
+              5524,
+              5847,
+              6169,
+              6492,
+              6814,
+              7137
+            ],
+            "energy": 71,
+            "element_power": 225,
+            "hardness_lv": 10000,
+            "tough_lv": 2248,
+            "weakness_lvl": 2248
+          },
+          "1513001002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              984,
+              1065,
+              1145,
+              1258,
+              1339,
+              1432,
+              1561,
+              1690,
+              1819,
+              1956,
+              2117,
+              2278,
+              2440,
+              2601,
+              2762,
+              2924,
+              3085,
+              3246,
+              3407,
+              3569
+            ],
+            "energy": 36,
+            "element_power": 113,
+            "hardness_lv": 10000,
+            "tough_lv": 1124,
+            "weakness_lvl": 1124
+          },
+          "1513002001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1390,
+              1504,
+              1618,
+              1778,
+              1891,
+              2022,
+              2205,
+              2387,
+              2569,
+              2763,
+              2991,
+              3219,
+              3447,
+              3675,
+              3903,
+              4130,
+              4358,
+              4586,
+              4814,
+              5042
+            ],
+            "energy": 50,
+            "element_power": 159,
+            "hardness_lv": 10000,
+            "tough_lv": 1589,
+            "weakness_lvl": 1589
+          },
+          "1513002002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1390,
+              1504,
+              1618,
+              1778,
+              1891,
+              2022,
+              2205,
+              2387,
+              2569,
+              2763,
+              2991,
+              3219,
+              3447,
+              3675,
+              3903,
+              4130,
+              4358,
+              4586,
+              4814,
+              5042
+            ],
+            "energy": 50,
+            "element_power": 159,
+            "hardness_lv": 10000,
+            "tough_lv": 1589,
+            "weakness_lvl": 1589
+          },
+          "1513002003": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1390,
+              1504,
+              1618,
+              1778,
+              1891,
+              2022,
+              2205,
+              2387,
+              2569,
+              2763,
+              2991,
+              3219,
+              3447,
+              3675,
+              3903,
+              4130,
+              4358,
+              4586,
+              4814,
+              5042
+            ],
+            "energy": 50,
+            "element_power": 159,
+            "hardness_lv": 10000,
+            "tough_lv": 1589,
+            "weakness_lvl": 1589
+          },
+          "1513002004": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              1390,
+              1504,
+              1618,
+              1778,
+              1891,
+              2022,
+              2205,
+              2387,
+              2569,
+              2763,
+              2991,
+              3219,
+              3447,
+              3675,
+              3903,
+              4130,
+              4358,
+              4586,
+              4814,
+              5042
+            ],
+            "energy": 50,
+            "element_power": 159,
+            "hardness_lv": 10000,
+            "tough_lv": 1589,
+            "weakness_lvl": 1589
+          },
+          "1513003001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              854,
+              925,
+              995,
+              1093,
+              1163,
+              1243,
+              1355,
+              1467,
+              1579,
+              1698,
+              1838,
+              1978,
+              2119,
+              2259,
+              2399,
+              2539,
+              2679,
+              2819,
+              2959,
+              3099
+            ],
+            "energy": 31,
+            "element_power": 98,
+            "hardness_lv": 10000,
+            "tough_lv": 976,
+            "weakness_lvl": 976
+          },
+          "1513003002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              3416,
+              3697,
+              3977,
+              4369,
+              4649,
+              4971,
+              5419,
+              5867,
+              6316,
+              6792,
+              7352,
+              7912,
+              8473,
+              9033,
+              9593,
+              10153,
+              10713,
+              11274,
+              11834,
+              12394
+            ],
+            "energy": 122,
+            "element_power": 391,
+            "hardness_lv": 10000,
+            "tough_lv": 3904,
+            "weakness_lvl": 3904
+          },
+          "1513012001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              2440,
+              2640,
+              2840,
+              3120,
+              3320,
+              3550,
+              3870,
+              4190,
+              4511,
+              4851,
+              5251,
+              5651,
+              6051,
+              6451,
+              6851,
+              7251,
+              7651,
+              8051,
+              8451,
+              8852
+            ],
+            "energy": 88,
+            "element_power": 279,
+            "hardness_lv": 10000,
+            "tough_lv": 3750,
+            "weakness_lvl": 2789
+          },
+          "1513012002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              2440,
+              2640,
+              2840,
+              3120,
+              3320,
+              3550,
+              3870,
+              4190,
+              4511,
+              4851,
+              5251,
+              5651,
+              6051,
+              6451,
+              6851,
+              7251,
+              7651,
+              8051,
+              8451,
+              8852
+            ],
+            "energy": 88,
+            "element_power": 279,
+            "hardness_lv": 10000,
+            "tough_lv": 3750,
+            "weakness_lvl": 2789
+          },
+          "1513012003": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              2440,
+              2640,
+              2840,
+              3120,
+              3320,
+              3550,
+              3870,
+              4190,
+              4511,
+              4851,
+              5251,
+              5651,
+              6051,
+              6451,
+              6851,
+              7251,
+              7651,
+              8051,
+              8451,
+              8852
+            ],
+            "energy": 88,
+            "element_power": 279,
+            "hardness_lv": 10000,
+            "tough_lv": 3750,
+            "weakness_lvl": 2789
+          },
+          "1513012004": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              2440,
+              2640,
+              2840,
+              3120,
+              3320,
+              3550,
+              3870,
+              4190,
+              4511,
+              4851,
+              5251,
+              5651,
+              6051,
+              6451,
+              6851,
+              7251,
+              7651,
+              8051,
+              8451,
+              8852
+            ],
+            "energy": 88,
+            "element_power": 279,
+            "hardness_lv": 10000,
+            "tough_lv": 3750,
+            "weakness_lvl": 2789
+          },
+          "1513201001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              6160,
+              6666,
+              7171,
+              7878,
+              8383,
+              8964,
+              9772,
+              10580,
+              11388,
+              12247,
+              13257,
+              14268,
+              15278,
+              16288,
+              17298,
+              18309,
+              19319,
+              20329,
+              21339,
+              22350
+            ],
+            "energy": 220,
+            "element_power": 704,
+            "hardness_lv": 10000,
+            "tough_lv": 7040,
+            "weakness_lvl": 7040
+          },
+          "1513201002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              1848,
+              2000,
+              2152,
+              2364,
+              2515,
+              2690,
+              2932,
+              3174,
+              3417,
+              3675,
+              3978,
+              4281,
+              4584,
+              4887,
+              5190,
+              5493,
+              5796,
+              6099,
+              6402,
+              6705
+            ],
+            "energy": 66,
+            "element_power": 212,
+            "hardness_lv": 10000,
+            "tough_lv": 2112,
+            "weakness_lvl": 2112
+          },
+          "1513201003": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              12320,
+              13331,
+              14341,
+              15755,
+              16766,
+              17927,
+              19544,
+              21160,
+              22776,
+              24494,
+              26514,
+              28535,
+              30555,
+              32576,
+              34596,
+              36617,
+              38637,
+              40658,
+              42678,
+              44699
+            ],
+            "energy": 220,
+            "element_power": 704,
+            "hardness_lv": 10000,
+            "tough_lv": 7040,
+            "weakness_lvl": 7040
+          },
+          "1513201004": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 1,
+            "rate_lv": [
+              3696,
+              4000,
+              4303,
+              4727,
+              5030,
+              5379,
+              5863,
+              6348,
+              6833,
+              7349,
+              7955,
+              8561,
+              9167,
+              9773,
+              10379,
+              10985,
+              11592,
+              12198,
+              12804,
+              13410
+            ],
+            "energy": 66,
+            "element_power": 212,
+            "hardness_lv": 10000,
+            "tough_lv": 2112,
+            "weakness_lvl": 2112
+          },
+          "1513601001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              4471,
+              4837,
+              5204,
+              5717,
+              6084,
+              6505,
+              7092,
+              7678,
+              8265,
+              8888,
+              9621,
+              10354,
+              11087,
+              11820,
+              12553,
+              13286,
+              14019,
+              14753,
+              15486,
+              16219
+            ],
+            "energy": 160,
+            "element_power": 511,
+            "hardness_lv": 10000,
+            "tough_lv": 15000,
+            "weakness_lvl": 5109
+          },
+          "1513666005": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              27,
+              28,
+              29,
+              30,
+              33,
+              35,
+              39,
+              43,
+              48,
+              57,
+              61,
+              66,
+              71,
+              75,
+              80,
+              85,
+              89,
+              94,
+              99,
+              104
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 2,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Duel Technique",
+        "desc": "<size=40><color=Title>Resonance Skill - Rod Technique</color></size>\nLucielle claws forward, dealing <color=Light>Spectro DMG</color>. She also activates the energy of the Tacetite heart, restoring HP equal to {0} of her Max HP (not affected by Healing Bonus) and healing all nearby Resonators in the team.\nFor a certain period after casting <color=Highlight>Resonance Skill - Rod Technique</color>, if Lucielle's <color=Highlight>Simulated Storm Season</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> to cast <color=Highlight>Basic Attack - Wave Chaser Stage 1</color>.",
+        "param": [
+          "30%"
+        ],
+        "simple_desc": "<size=40><color=Title>Resonance Skill - Rod Technique</color></size>\nLucielle deals <color=Light>Spectro DMG</color> and restores her own HP (not affected by Healing Bonus), as well as HP for all nearby Resonators in the team.\nFor a certain period after casting this skill, if Lucielle's <color=Highlight>Simulated Storm Season</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> to cast <color=Highlight>Basic Attack - Wave Chaser Stage 1</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierB1.SP_IconLuxierB1",
+        "type": "Resonance Skill",
+        "level": {
+          "1": {
+            "name": "Resonance Skill - Rod Technique DMG",
+            "param": [
+              [
+                "6.28%*6+87.83%",
+                "6.79%*6+95.03%",
+                "7.31%*6+102.23%",
+                "8.03%*6+112.32%",
+                "8.54%*6+119.52%",
+                "9.13%*6+127.80%",
+                "9.96%*6+139.32%",
+                "10.78%*6+150.84%",
+                "11.60%*6+162.37%",
+                "12.48%*6+174.61%",
+                "13.51%*6+189.01%",
+                "14.53%*6+203.42%",
+                "15.56%*6+217.82%",
+                "16.59%*6+232.22%",
+                "17.62%*6+246.63%",
+                "18.65%*6+261.03%",
+                "19.68%*6+275.43%",
+                "20.71%*6+289.84%",
+                "21.74%*6+304.24%",
+                "22.76%*6+318.64%"
+              ]
+            ],
+            "format": null
+          },
+          "2": {
+            "name": "Resonance Skill - Rod Technique Concerto Regen",
+            "param": [
+              [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            ],
+            "format": null
+          },
+          "3": {
+            "name": "Resonance Skill - Rod Technique Healing",
+            "param": [
+              [
+                "605+2.98%",
+                "677+3.10%",
+                "756+3.22%",
+                "847+3.40%",
+                "956+3.64%",
+                "1059+3.88%",
+                "1077+4.33%",
+                "1101+4.83%",
+                "1119+5.37%",
+                "1149+6.27%",
+                "1244+6.79%",
+                "1339+7.30%",
+                "1434+7.82%",
+                "1529+8.34%",
+                "1624+8.86%",
+                "1718+9.37%",
+                "1813+9.89%",
+                "1908+10.41%",
+                "2003+10.93%",
+                "2098+11.44%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "4": {
+            "name": "Resonance Skill - Rod Technique Cooldown",
+            "param": [
+              [
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16",
+                "16"
+              ]
+            ],
+            "format": "{0}s"
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43022021,
+              "value": 2
+            },
+            {
+              "key": 41100111,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43022021,
+              "value": 3
+            },
+            {
+              "key": 41100111,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43022022,
+              "value": 2
+            },
+            {
+              "key": 41100112,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43022022,
+              "value": 3
+            },
+            {
+              "key": 41100112,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43022023,
+              "value": 3
+            },
+            {
+              "key": 41100113,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43022023,
+              "value": 5
+            },
+            {
+              "key": 41100113,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43022024,
+              "value": 2
+            },
+            {
+              "key": 41100114,
+              "value": 2
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43022024,
+              "value": 3
+            },
+            {
+              "key": 41100114,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43022024,
+              "value": 6
+            },
+            {
+              "key": 41100114,
+              "value": 4
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "1513301001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 4,
+            "rate_lv": [
+              628,
+              679,
+              731,
+              803,
+              854,
+              913,
+              996,
+              1078,
+              1160,
+              1248,
+              1351,
+              1453,
+              1556,
+              1659,
+              1762,
+              1865,
+              1968,
+              2071,
+              2174,
+              2276
+            ],
+            "energy": 103,
+            "element_power": 95,
+            "hardness_lv": 10000,
+            "tough_lv": 1000,
+            "weakness_lvl": 717
+          },
+          "1513301002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 4,
+            "rate_lv": [
+              8783,
+              9503,
+              10223,
+              11232,
+              11952,
+              12780,
+              13932,
+              15084,
+              16237,
+              17461,
+              18901,
+              20342,
+              21782,
+              23222,
+              24663,
+              26103,
+              27543,
+              28984,
+              30424,
+              31864
+            ],
+            "energy": 1434,
+            "element_power": 1319,
+            "hardness_lv": 10000,
+            "tough_lv": 14000,
+            "weakness_lvl": 10038
+          },
+          "15136660030": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              298,
+              310,
+              322,
+              340,
+              364,
+              388,
+              433,
+              483,
+              537,
+              627,
+              679,
+              730,
+              782,
+              834,
+              886,
+              937,
+              989,
+              1041,
+              1093,
+              1144
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "15136660031": {
+            "element": 0,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              448,
+              466,
+              483,
+              510,
+              546,
+              582,
+              649,
+              725,
+              806,
+              941,
+              1018,
+              1096,
+              1173,
+              1251,
+              1329,
+              1406,
+              1484,
+              1562,
+              1639,
+              1717
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 0,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 3,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Reel in the Big One",
+        "desc": "Lucielle summons a rock dragon to bite the target, dealing <color=Light>Spectro DMG</color>.\nCan be cast in mid-air close to the ground.\nFor every 1% of Lucielle's Energy Regen exceeding {2}, this skill gains {3} Crit. Rate, up to {4}, and increases its Spectro DMG by {5}, up to {6}.\nCasting this skill consumes all <color=Highlight><te href=151303>Tacetite Forge Energy</te></color>.\nWhile casting this skill, if <color=Highlight><te href=151304>Heartforge</te></color> is at its maximum of 4 points, Lucielle consumes all <color=Highlight><te href=151304>Heartforge</te></color> to grant <color=Highlight>Reel-In Ready</color> to all nearby Resonators in the team for {0}s. The <color=Highlight>Off-Tune Buildup Rate</color> of Resonators with <color=Highlight>Reel-In Ready</color> is increased by {1}.",
+        "param": [
+          "30",
+          "50%",
+          "100%",
+          "0.5%",
+          "80%",
+          "0.75%",
+          "120%"
+        ],
+        "simple_desc": "Deal <color=Light>Spectro DMG</color>.\nThis skill's Crit. Rate and Spectro DMG increase with Lucielle's Energy Regen.\nWhile casting this skill, if <color=Highlight>Heartforge</color> is full at 4 points, consume all <color=Highlight>Heartforge</color> to grant <color=Highlight>Reel-In Ready</color> to all nearby Resonators in the team, increasing their <color=Highlight>Off-Tune Buildup Rate</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierC1.SP_IconLuxierC1",
+        "type": "Resonance Liberation",
+        "level": {
+          "1": {
+            "name": "Skill DMG",
+            "param": [
+              [
+                "2.74%*4+10.94%",
+                "2.96%*4+11.84%",
+                "3.19%*4+12.74%",
+                "3.50%*4+13.99%",
+                "3.73%*4+14.89%",
+                "3.98%*4+15.92%",
+                "4.34%*4+17.36%",
+                "4.70%*4+18.79%",
+                "5.06%*4+20.23%",
+                "5.44%*4+21.75%",
+                "5.89%*4+23.54%",
+                "6.34%*4+25.34%",
+                "6.79%*4+27.13%",
+                "7.23%*4+28.92%",
+                "7.68%*4+30.72%",
+                "8.13%*4+32.51%",
+                "8.58%*4+34.31%",
+                "9.03%*4+36.10%",
+                "9.48%*4+37.89%",
+                "9.93%*4+39.69%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "2": {
+            "name": "Cooldown",
+            "param": [
+              [
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25"
+              ]
+            ],
+            "format": "{0}s"
+          },
+          "3": {
+            "name": "Resonance Cost",
+            "param": [
+              [
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175",
+                "175"
+              ]
+            ],
+            "format": null
+          },
+          "4": {
+            "name": "Concerto Regen",
+            "param": [
+              [
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20",
+                "20"
+              ]
+            ],
+            "format": null
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43022021,
+              "value": 2
+            },
+            {
+              "key": 41100111,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43022021,
+              "value": 3
+            },
+            {
+              "key": 41100111,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43022022,
+              "value": 2
+            },
+            {
+              "key": 41100112,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43022022,
+              "value": 3
+            },
+            {
+              "key": 41100112,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43022023,
+              "value": 3
+            },
+            {
+              "key": 41100113,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43022023,
+              "value": 5
+            },
+            {
+              "key": 41100113,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43022024,
+              "value": 2
+            },
+            {
+              "key": 41100114,
+              "value": 2
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43022024,
+              "value": 3
+            },
+            {
+              "key": 41100114,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43022024,
+              "value": 6
+            },
+            {
+              "key": 41100114,
+              "value": 4
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "15134010010": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 2,
+            "rate_lv": [
+              274,
+              296,
+              319,
+              350,
+              373,
+              398,
+              434,
+              470,
+              506,
+              544,
+              589,
+              634,
+              679,
+              723,
+              768,
+              813,
+              858,
+              903,
+              948,
+              993
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 5000,
+            "weakness_lvl": 9000
+          },
+          "15134010020": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 2,
+            "rate_lv": [
+              1094,
+              1184,
+              1274,
+              1399,
+              1489,
+              1592,
+              1736,
+              1879,
+              2023,
+              2175,
+              2354,
+              2534,
+              2713,
+              2892,
+              3072,
+              3251,
+              3431,
+              3610,
+              3789,
+              3969
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 20000,
+            "weakness_lvl": 36000
+          },
+          "15134010011": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 2,
+            "rate_lv": [
+              383,
+              415,
+              446,
+              490,
+              521,
+              558,
+              608,
+              658,
+              708,
+              762,
+              824,
+              887,
+              950,
+              1013,
+              1075,
+              1138,
+              1201,
+              1264,
+              1327,
+              1389
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 5000,
+            "weakness_lvl": 9000
+          },
+          "15134010021": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 2,
+            "rate_lv": [
+              1532,
+              1657,
+              1783,
+              1959,
+              2084,
+              2229,
+              2430,
+              2630,
+              2831,
+              3045,
+              3296,
+              3547,
+              3798,
+              4049,
+              4300,
+              4552,
+              4803,
+              5054,
+              5305,
+              5556
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 20000,
+            "weakness_lvl": 36000
+          }
+        }
+      }
+    },
+    "4": {
+      "parent_nodes": [
+        7
+      ],
+      "node_type": 3,
+      "coordinate": 2,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Second Heartbeat",
+        "desc": "When a Resonator in the team other than Lucielle takes a fatal blow, they will not fall and will instead gain HP equal to {0} of Lucielle's current HP, and Lucielle loses the same amount of HP. Lucielle retains at least {1} HP. This effect can be triggered once every {2} min.",
+        "param": [
+          "50%",
+          "1",
+          "10"
+        ],
+        "simple_desc": "When a Resonator in the team other than Lucielle takes a fatal blow, they will not fall and will instead gain {0} of Lucielle's current HP. Lucielle loses the same amount of HP and retains at least {1} HP. This effect can be triggered once every {2} min.",
+        "simple_param": [
+          "50%",
+          "1",
+          "10"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierD1.SP_IconLuxierD1",
+        "type": "Inherent Skill",
+        "level": {},
+        "consume": {
+          "1": [
+            {
+              "key": 43022022,
+              "value": 3
+            },
+            {
+              "key": 41100112,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 10000
+            }
+          ]
+        },
+        "damage": {}
+      }
+    },
+    "5": {
+      "parent_nodes": [
+        4
+      ],
+      "node_type": 3,
+      "coordinate": 3,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Moby Jr.'s Blessing",
+        "desc": "When Lucielle has <color=Highlight><te href=151305>Moby Jr.'s Watch</te></color>, DMG taken is reduced by {0}, and her resistance to interruption is increased.",
+        "param": [
+          "10%"
+        ],
+        "simple_desc": "When Lucielle has <color=Highlight>Moby Jr.'s Watch</color>, DMG taken is reduced, and her resistance to interruption is increased.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierD2.SP_IconLuxierD2",
+        "type": "Inherent Skill",
+        "level": {},
+        "consume": {
+          "1": [
+            {
+              "key": 43022023,
+              "value": 3
+            },
+            {
+              "key": 41100113,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 20000
+            }
+          ]
+        },
+        "damage": {}
+      }
+    },
+    "6": {
+      "parent_nodes": [],
+      "node_type": 2,
+      "coordinate": 4,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "High Noon",
+        "desc": "Lucielle makes a heroic entrance, dealing <color=Light>Spectro DMG</color>. Upon casting this skill, she enters the <color=Highlight>Rod Technique</color> form and recovers HP equal to {0} of her Max HP for herself (not affected by Healing Bonus).",
+        "param": [
+          "30%"
+        ],
+        "simple_desc": "Lucielle deals <color=Light>Spectro DMG</color> and restores her own HP (not affected by Healing Bonus).",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierQTE.SP_IconLuxierQTE",
+        "type": "Intro Skill",
+        "level": {
+          "1": {
+            "name": "Skill DMG",
+            "param": [
+              [
+                "26.08%+13.04%*2",
+                "28.22%+14.11%*2",
+                "30.36%+15.18%*2",
+                "33.35%+16.68%*2",
+                "35.49%+17.75%*2",
+                "37.95%+18.98%*2",
+                "41.37%+20.69%*2",
+                "44.79%+22.40%*2",
+                "48.21%+24.11%*2",
+                "51.84%+25.92%*2",
+                "56.12%+28.06%*2",
+                "60.40%+30.20%*2",
+                "64.67%+32.34%*2",
+                "68.95%+34.48%*2",
+                "73.23%+36.62%*2",
+                "77.50%+38.75%*2",
+                "81.78%+40.89%*2",
+                "86.06%+43.03%*2",
+                "90.33%+45.17%*2",
+                "94.61%+47.31%*2"
+              ]
+            ],
+            "format": null
+          },
+          "2": {
+            "name": "Concerto Regen",
+            "param": [
+              [
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12"
+              ]
+            ],
+            "format": null
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43022021,
+              "value": 2
+            },
+            {
+              "key": 41100111,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43022021,
+              "value": 3
+            },
+            {
+              "key": 41100111,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43022022,
+              "value": 2
+            },
+            {
+              "key": 41100112,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43022022,
+              "value": 3
+            },
+            {
+              "key": 41100112,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43022023,
+              "value": 3
+            },
+            {
+              "key": 41100113,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43022023,
+              "value": 5
+            },
+            {
+              "key": 41100113,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43022024,
+              "value": 2
+            },
+            {
+              "key": 41100114,
+              "value": 2
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43022024,
+              "value": 3
+            },
+            {
+              "key": 41100114,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43022024,
+              "value": 6
+            },
+            {
+              "key": 41100114,
+              "value": 4
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "1513501001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 3,
+            "rate_lv": [
+              2608,
+              2822,
+              3036,
+              3335,
+              3549,
+              3795,
+              4137,
+              4479,
+              4821,
+              5184,
+              5612,
+              6040,
+              6467,
+              6895,
+              7323,
+              7750,
+              8178,
+              8606,
+              9033,
+              9461
+            ],
+            "energy": 500,
+            "element_power": 298,
+            "hardness_lv": 10000,
+            "tough_lv": 2980,
+            "weakness_lvl": 2980
+          },
+          "1513501002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 3,
+            "rate_lv": [
+              1304,
+              1411,
+              1518,
+              1668,
+              1775,
+              1898,
+              2069,
+              2240,
+              2411,
+              2592,
+              2806,
+              3020,
+              3234,
+              3448,
+              3662,
+              3875,
+              4089,
+              4303,
+              4517,
+              4731
+            ],
+            "energy": 250,
+            "element_power": 149,
+            "hardness_lv": 10000,
+            "tough_lv": 1490,
+            "weakness_lvl": 1490
+          }
+        }
+      }
+    },
+    "7": {
+      "parent_nodes": [],
+      "node_type": 1,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Stormfront",
+        "desc": "<size=40><color=Title>Heartforge - Synchrony</color></size>\nWhen a nearby Resonator in the team inflicts <color=Highlight><te href=100002>Tune Rupture - Shifting</te></color> or <color=Highlight><te href=100006>Tune Concord - Shifting</te></color> on a target, Lucielle grants that Resonator <color=Highlight>Heartforge - Synchrony</color>. If <color=Highlight><te href=100006>Tune Concord - Shifting</te></color> is inflicted, Lucielle also grants <color=Highlight>Heartforge - Synchrony</color> to all nearby Resonators in the team. <color=Highlight>Heartforge - Synchrony</color>.\n<color=Highlight>Heartforge - Synchrony</color>: Lasts for 30s. When the Resonator has <color=Highlight>Reel-In Ready</color>, their ATK is increased by 0.1% for every {0} of Lucielle's Energy Regen exceeding 100%, up to {1}.\n<size=10></size>\n<size=40><color=Title>Heartforge - Pursuit</color></size>\nWhen a nearby Resonator in the team inflicts <color=Highlight><te href=100002>Tune Rupture - Shifting</te></color> or <color=Highlight><te href=100006>Tune Concord - Shifting</te></color> on a target, Lucielle grants that Resonator <color=Highlight>Heartforge - Pursuit</color>.\n<color=Highlight>Heartforge - Pursuit</color>: Lasts for 30s. When the Resonator has <color=Highlight>Reel-In Ready</color>, their ATK is increased by 0.1% for every {2} of Lucielle's Energy Regen exceeding 100%, up to {3}.\n<size=10></size>\n<size=40><color=Title>Rod Technique</color></size>\nLucielle starts in the <color=Highlight>Rod Technique</color> form by default.\n<size=10></size>\n<size=40><color=Title>Simulated Storm Season</color></size>\nWhen <color=Highlight><te href=151303>Tacetite Forge Energy</te></color> reaches its maximum, Lucielle deploys <color=Highlight>Simulated Storm Season</color>. Lucielle overdraws the energy of her Tacetite heart to recreate a small-scale Storm Season, allowing Moby Jr. to manifest.\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is active:\n- Lucielle can enter the <color=Highlight><te href=151302>Wave Chaser</te></color> form and ride Moby Jr. to attack targets together.\n- <color=Highlight>Resonance Skill - Rod Technique</color> is replaced with <color=Highlight>Basic Attack - Wave Chaser</color>.\n- Lucielle continuously loses <color=Highlight><te href=151303>Tacetite Forge Energy</te></color>. When <color=Highlight><te href=151303>Tacetite Forge Energy</te></color> reaches 0, <color=Highlight>Simulated Storm Season</color> ends.\n<size=10></size>\n<size=40><color=Title>Wave Chaser</color></size>\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is active and she is in the <color=Highlight><te href=151301>Rod Technique</te></color> form, enter the <color=Highlight>Wave Chaser</color> form through the following ways:\n- {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Jump</color>.\n- {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} or hold <color=Highlight>Resonance Skill</color> to cast <color=Highlight>Basic Attack - Wave Chaser Stage 1</color>.\nWhile in the <color=Highlight>Wave Chaser</color> form:\n- Lucielle's basic movement changes.\n- <color=Highlight>Basic Attack - Rod Technique</color> is replaced with <color=Highlight>Basic Attack - Wave Chaser</color>.\nThe following actions send Lucielle out of the <color=Highlight>Wave Chaser</color> form:\n- Ending <color=Highlight>Simulated Storm Season</color>.\n- {Cus:Ipt,Touch=Tapping PC=Pressing Gamepad=Pressing} <color=Highlight>Jump</color> to cast <color=Highlight>Basic Attack - Moby Jr.'s Shock</color>.\n- Switching to another Resonator while not in combat.\n- Taking a hit, triggering certain environmental interactions or using Utilities.\n<size=10></size>\n<size=40><color=Title>Basic Attack - Wave Chaser</color></size>\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is active, cast <color=Highlight>Basic Attack - Wave Chaser</color> in the following ways:\n- While in the <color=Highlight><te href=151301>Rod Technique</te></color> form, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Resonance Skill</color>.\n- While in the <color=Highlight><te href=151302>Wave Chaser</te></color> form, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> or <color=Highlight>Resonance Skill</color>.\nRide Moby Jr. to perform up to 3 consecutive attacks, dealing <color=Light>Spectro DMG</color>. Can be cast in mid-air.\nWhile Lucielle is in the <color=Highlight><te href=151302>Wave Chaser</te></color> form, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Normal Attack</color> or <color=Highlight>Resonance Skill</color> shortly after dodging to cast <color=Highlight>Basic Attack - Wave Chaser Stage 2</color>.\nCasting <color=Highlight>Basic Attack - Wave Chaser Stage 3</color> sends Lucielle out of the <color=Highlight><te href=151302>Wave Chaser</te></color> form. {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} or hold <color=Highlight>Normal Attack</color> shortly after that to enter the <color=Highlight><te href=151302>Wave Chaser</te></color> form again and cast <color=Highlight>Basic Attack - Wave Chaser Stage 1</color>.\n<size=10></size>\n<size=40><color=Title>Basic Attack - Moby Jr.'s Shock</color></size>\nWhile Lucielle is in the <color=Highlight><te href=151302>Wave Chaser</te></color> form, {Cus:Ipt,Touch=tap PC=press Gamepad=press} <color=Highlight>Jump</color> to cast the skill. Lucielle jumps off from Moby Jr. to deal <color=Light>Spectro DMG</color>.\nCasting the skill sends Lucielle out of the <color=Highlight><te href=151302>Wave Chaser</te></color> form.\n<size=10></size>\n<size=40><color=Title>Tune Rupture Response - Chambered Round</color></size>\nLucielle deals <color=Light>Spectro DMG</color> to targets within range in the <color=Highlight><te href=100004>Tune Rupture - Interfered</te></color> state. This DMG is considered <color=Highlight>Tune Rupture DMG</color>.\n<size=10></size>\n<size=40><color=Title>Tune Concord Response - Chambered Round</color></size>\nLucielle deals <color=Light>Spectro DMG</color> to targets within range in the <color=Highlight><te href=100007>Tune Concord - Interfered</te></color> state. This DMG is considered <color=Highlight>Tune Concord DMG</color>.\n<size=10></size>\n<size=40><color=Title>Moby Jr.'s Aid</color></size>\nAfter Lucielle casts <color=Highlight>Outro Skill - Justice Calls</color>, she periodically summons Moby Jr. under certain circumstances to deal <color=Light>Spectro DMG</color> to the target, considered <color=Highlight>Outro Skill DMG</color>.\n<size=10></size>\n<size=40><color=Title>Tacetite Forge Energy</color></size>\nCan hold up to {4} points.\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is not active:\n- Casting <color=Highlight>Basic Attack - Rod Technique</color> or <color=Highlight>Dodge Counter - Rod Technique</color> restores <color=Highlight>Tacetite Forge Energy</color>.\n- Casting <color=Highlight>Resonance Skill - Rod Technique</color> restores <SapTag=5>{5}</SapTag> {Cus:Sap,S=point P=points SapTag=5} of <color=Highlight>Tacetite Forge Energy</color>.\n- Casting <color=Highlight>Intro Skill - High Noon</color> restores <SapTag=6>{6}</SapTag> {Cus:Sap,S=point P=points SapTag=6} of <color=Highlight>Tacetite Forge Energy</color>.\n- While Lucielle is the active Resonator, she loses <SapTag=7>{7}</SapTag> {Cus:Sap,S=point P=points SapTag=7} of <color=Highlight>Tacetite Forge Energy</color> every second. For {8}s after casting <color=Highlight>Basic Attack - Rod Technique</color>, <color=Highlight>Dodge Counter - Rod Technique</color>, <color=Highlight>Resonance Skill - Rod Technique</color>, or <color=Highlight>Intro Skill - High Noon</color>, the loss of <color=Highlight>Tacetite Forge Energy</color> from this effect is disabled.\n- While Lucielle is not the active Resonator, she loses <SapTag=9>{9}</SapTag> {Cus:Sap,S=point P=points SapTag=9} of <color=Highlight>Tacetite Forge Energy</color> every second.\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is active:\n- She loses <SapTag=A>{10}</SapTag> {Cus:Sap,S=point P=points SapTag=A} of <color=Highlight>Tacetite Forge Energy</color> every second.\n- Restoring <color=Highlight><te href=151304>Heartforge</te></color> sends Lucielle into the <color=Highlight>Everbright Heart</color> state for {11}s. The above energy loss is disabled during this state.\n<size=10></size>\n<size=40><color=Title>Heartforge</color></size>\nCan hold up to 4 points.\nWhen Lucielle's <color=Highlight>Basic Attack - Wave Chaser Stage 1 or Stage 2</color> lands on a target, if she has fewer than 4 points of <color=Highlight>Heartforge</color>, she restores 1 point of <color=Highlight>Heartforge</color>, then loses HP equal to {12} of her Max HP, but her HP will not drop below 1.\n<color=Highlight>Basic Attack - Wave Chaser Stage 3</color>:\n- When the fish hit a target for the first time during the skill, if Lucielle is the active Resonator and has fewer than 4 points of <color=Highlight>Heartforge</color>, she restores 1 point of <color=Highlight>Heartforge</color>.\n- When the missile hits a target during the skill, if Lucielle has fewer than 4 points of <color=Highlight>Heartforge</color>, she restores 1 point of <color=Highlight>Heartforge</color>, then loses HP equal to {12} of her Max HP, but her HP will not drop below 1.\nWhile Lucielle is not the active Resonator, she loses 1 point of <color=Highlight>Heartforge</color> every 3s. The timer pauses when Lucielle becomes the active Resonator and resets when she is switched out.\n<size=10></size>\n<size=40><color=Title>Moby Jr.'s Watch</color></size>\n<color=Highlight>Moby Jr.'s Watch</color> is capped at {13} of Lucielle's Max HP.\nWhen Lucielle loses HP on hit with <color=Highlight>Basic Attack - Wave Chaser</color> because she has fewer than 4 points of <color=Highlight><te href=151304>Heartforge</te></color>, {15} of the HP lost is converted into <color=Highlight>Moby Jr.'s Watch</color>.\n<color=Highlight>Moby Jr.'s Watch</color> can absorb DMG for Lucielle. If Lucielle has both a Shield and <color=Highlight>Moby Jr.'s Watch</color>, the Shield absorbs DMG first.\nEach time <color=Highlight>Moby Jr.'s Watch</color> absorbs DMG for Lucielle or Moby Jr. provides healing at the cost of <color=Highlight>Moby Jr.'s Watch</color> through <color=Highlight>Moby Jr.'s Aid</color>, 10% of the consumed <color=Highlight>Moby Jr.'s Watch</color> is converted into healing for Lucielle, unaffected by Healing Bonus.\nWhen Lucielle deploys <color=Highlight>Simulated Storm Season</color>, she consumes all <color=Highlight>Moby Jr.'s Watch</color> and converts 50% of the consumed <color=Highlight>Moby Jr.'s Watch</color> into healing for herself, unaffected by Healing Bonus.\n<size=10></size>\n<size=40><color=Title>Remnant Ward</color></size>\nCan stack up to 1 time.\nWhen Lucielle deploys <color=Highlight>Simulated Storm Season</color>, she gains 1 stack of <color=Highlight>Remnant Ward</color>.\nWhen taking DMG from an enemy attack, Lucielle can consume 1 stack of <color=Highlight>Remnant Ward</color> to gain immunity to interruption and reduce DMG taken by {16} for {14}s, triggered once per second.",
+        "param": [
+          "0.8%",
+          "20%",
+          "0.8%",
+          "20%",
+          "100",
+          "50",
+          "50",
+          "5",
+          "4",
+          "5",
+          "10",
+          "3",
+          "15%",
+          "31.5%",
+          "1",
+          "70%",
+          "10%"
+        ],
+        "simple_desc": "When a nearby Resonator in the team inflicts <color=Highlight>Tune Rupture - Shifting</color> or <color=Highlight>Tune Concord - Shifting</color> on a target, Lucielle grants that Resonator <color=Highlight>Heartforge - Synchrony</color> and <color=Highlight>Heartforge - Pursuit</color>. When <color=Highlight>Tune Concord - Shifting</color> is inflicted, Lucielle also grants <color=Highlight>Heartforge - Synchrony</color> to all nearby Resonators in the team.\nWhen a Resonator has <color=Highlight>Reel-In Ready</color>, <color=Highlight>Heartforge - Synchrony</color> increases that Resonator's ATK based on Lucielle's Energy Regen.\nWhen a Resonator has <color=Highlight>Reel-In Ready</color>, <color=Highlight>Heartforge - Pursuit</color> increases that Resonator's ATK based on Lucielle's Energy Regen.\n<size=10></size>\n<size=40><color=Title>Rod Technique</color></size>\nLucielle starts in the <color=Highlight>Rod Technique</color> form by default.\n<size=10></size>\n<size=40><color=Title>Simulated Storm Season</color></size>\nWhen <color=Highlight>Tacetite Forge Energy</color> is full, deploy <color=Highlight>Simulated Storm Season</color>. The <color=Highlight>Wave Chaser</color> form becomes available.\n<color=Highlight>Resonance Skill - Rod Technique</color> is replaced with <color=Highlight>Basic Attack - Wave Chaser</color>.\nEnds when <color=Highlight>Tacetite Forge Energy</color> reaches 0.\n<size=10></size>\n<size=40><color=Title>Wave Chaser</color></size>\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} <color=Highlight>Jump</color>, or {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Resonance Skill</color> to enter the <color=Highlight>Wave Chaser</color> form.\nWhile in the <color=Highlight>Wave Chaser</color> form:\n- Lucielle's basic movement changes.\n- <color=Highlight>Basic Attack - Rod Technique</color> is replaced with <color=Highlight>Basic Attack - Wave Chaser</color>.\n- {Cus:Ipt,Touch=Tapping PC=Pressing Gamepad=Pressing} <color=Highlight>Jump</color>, taking a hit, triggering certain environmental interactions, using Utilities, or the end of <color=Highlight>Simulated Storm Season</color> sends Lucielle out of this form.\n<size=10></size>\n<size=40><color=Title>Basic Attack - Wave Chaser</color></size>\nRide Moby Jr. to perform up to 3 consecutive attacks, dealing <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Basic Attack - Moby Jr.'s Shock</color></size>\nLucielle jumps off Moby Jr. to deal <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Tune Rupture Response - Chambered Round</color></size>\nDeal <color=Light>Spectro DMG</color> to targets within range that are in the <color=Highlight>Tune Rupture - Interfered</color> state.\n<size=10></size>\n<size=40><color=Title>Tune Concord Response - Chambered Round</color></size>\nDeal <color=Light>Spectro DMG</color> to targets within range that are in the <color=Highlight>Tune Concord - Interfered</color> state.\n<size=10></size>\n<size=40><color=Title>Moby Jr.'s Aid</color></size>\nAfter Lucielle casts <color=Highlight>Outro Skill - Justice Calls</color>, <color=Highlight>Moby Jr.'s Aid</color> can be triggered periodically under certain circumstances, summoning Moby Jr. to attack the target and deal <color=Light>Spectro DMG</color>.\n<size=10></size>\n<size=40><color=Title>Tacetite Forge Energy</color></size>\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is not active, casting <color=Highlight>Basic Attack - Rod Technique</color>, <color=Highlight>Dodge Counter - Rod Technique</color>, <color=Highlight>Resonance Skill - Rod Technique</color>, or <color=Highlight>Intro Skill - High Noon</color> restores <color=Highlight>Tacetite Forge Energy</color>.\nWhile Lucielle's <color=Highlight>Simulated Storm Season</color> is active, Lucielle continuously loses <color=Highlight>Tacetite Forge Energy</color>. When <color=Highlight>Heartforge</color> is restored and Lucielle enters <color=Highlight>Everbright Heart</color>, this loss is paused during this state.\n<size=10></size>\n<size=40><color=Title>Heartforge</color></size>\nWhen <color=Highlight>Basic Attack - Wave Chaser</color> hits a target, if <color=Highlight>Heartforge</color> is not full, Lucielle restores <color=Highlight>Heartforge</color>, then loses HP.\nWhen <color=Highlight>Basic Attack - Wave Chaser Stage 3</color> hits a target while Lucielle is the active Resonator, she additionally restores <color=Highlight>Heartforge</color>.\nWhen Lucielle is not the active Resonator, she periodically loses <color=Highlight>Heartforge</color>. The timer is reset when Lucielle becomes the active Resonator.\n<size=10></size>\n<size=40><color=Title>Moby Jr.'s Watch</color></size>\nWhen Lucielle loses HP on hit with <color=Highlight>Basic Attack - Wave Chaser</color> because <color=Highlight>Heartforge</color> is not full, part of the HP lost is converted into <color=Highlight>Moby Jr.'s Watch</color>.\n<color=Highlight>Moby Jr.'s Watch</color> can take DMG for Lucielle.\nEach time <color=Highlight>Moby Jr.'s Watch</color> takes DMG for Lucielle, or Moby Jr. provides healing at the cost of <color=Highlight>Moby Jr.'s Watch</color> through <color=Highlight>Moby Jr.'s Aid</color>, Lucielle restores HP (not affected by Healing Bonus).\nWhen <color=Highlight>Simulated Storm Season</color> is deployed, Lucielle consumes all <color=Highlight>Moby Jr.'s Watch</color> to restore her HP (not affected by Healing Bonus).\n<size=10></size>\n<size=40><color=Title>Remnant Ward</color></size>\nWhen <color=Highlight>Simulated Storm Season</color> is deployed, Lucielle gains <color=Highlight>Remnant Ward</color>.\nWhen taking DMG from an enemy attack, stacks can be consumed to grant immunity to interruption.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierY.SP_IconLuxierY",
+        "type": "Forte Circuit",
+        "level": {
+          "1": {
+            "name": "Basic Attack - Wave Chaser Stage 1 DMG",
+            "param": [
+              [
+                "0.41%*4+1.63%",
+                "0.44%*4+1.76%",
+                "0.48%*4+1.90%",
+                "0.52%*4+2.08%",
+                "0.56%*4+2.22%",
+                "0.60%*4+2.37%",
+                "0.65%*4+2.58%",
+                "0.70%*4+2.80%",
+                "0.76%*4+3.01%",
+                "0.81%*4+3.24%",
+                "0.88%*4+3.50%",
+                "0.95%*4+3.77%",
+                "1.01%*4+4.04%",
+                "1.08%*4+4.30%",
+                "1.15%*4+4.57%",
+                "1.21%*4+4.84%",
+                "1.28%*4+5.10%",
+                "1.35%*4+5.37%",
+                "1.41%*4+5.64%",
+                "1.48%*4+5.90%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "2": {
+            "name": "Basic Attack - Wave Chaser Stage 2 DMG",
+            "param": [
+              [
+                "0.86%*5",
+                "0.93%*5",
+                "1.00%*5",
+                "1.09%*5",
+                "1.16%*5",
+                "1.24%*5",
+                "1.36%*5",
+                "1.47%*5",
+                "1.58%*5",
+                "1.70%*5",
+                "1.84%*5",
+                "1.98%*5",
+                "2.12%*5",
+                "2.26%*5",
+                "2.40%*5",
+                "2.54%*5",
+                "2.67%*5",
+                "2.81%*5",
+                "2.95%*5",
+                "3.09%*5"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "3": {
+            "name": "Basic Attack - Wave Chaser Stage 3 DMG",
+            "param": [
+              [
+                "0.77%*5+3.84%",
+                "0.83%*5+4.15%",
+                "0.90%*5+4.47%",
+                "0.99%*5+4.91%",
+                "1.05%*5+5.22%",
+                "1.12%*5+5.58%",
+                "1.22%*5+6.08%",
+                "1.32%*5+6.59%",
+                "1.42%*5+7.09%",
+                "1.53%*5+7.62%",
+                "1.65%*5+8.25%",
+                "1.78%*5+8.88%",
+                "1.91%*5+9.51%",
+                "2.03%*5+10.14%",
+                "2.16%*5+10.77%",
+                "2.28%*5+11.40%",
+                "2.41%*5+12.02%",
+                "2.53%*5+12.65%",
+                "2.66%*5+13.28%",
+                "2.79%*5+13.91%"
+              ]
+            ],
+            "format": "{0} HP"
+          },
+          "4": {
+            "name": "Basic Attack - Moby Jr.'s Shock DMG",
+            "param": [
+              [
+                "7.00%*5",
+                "7.58%*5",
+                "8.15%*5",
+                "8.96%*5",
+                "9.53%*5",
+                "10.19%*5",
+                "11.11%*5",
+                "12.03%*5",
+                "12.95%*5",
+                "13.92%*5",
+                "15.07%*5",
+                "16.22%*5",
+                "17.37%*5",
+                "18.51%*5",
+                "19.66%*5",
+                "20.81%*5",
+                "21.96%*5",
+                "23.11%*5",
+                "24.25%*5",
+                "25.40%*5"
+              ]
+            ],
+            "format": null
+          },
+          "5": {
+            "name": "Moby Jr. Coordinated Attack DMG",
+            "param": [
+              [
+                "10.00%",
+                "10.82%",
+                "11.64%",
+                "12.79%",
+                "13.61%",
+                "14.56%",
+                "15.87%",
+                "17.18%",
+                "18.49%",
+                "19.89%",
+                "21.53%",
+                "23.17%",
+                "24.81%",
+                "26.45%",
+                "28.09%",
+                "29.73%",
+                "31.37%",
+                "33.01%",
+                "34.65%",
+                "36.29%"
+              ]
+            ],
+            "format": null
+          },
+          "6": {
+            "name": "Tune Rupture Response - Chambered Round DMG",
+            "param": [
+              [
+                "150.00%",
+                "162.30%",
+                "174.60%",
+                "191.82%",
+                "204.12%",
+                "218.27%",
+                "237.95%",
+                "257.63%",
+                "277.31%",
+                "298.22%",
+                "322.82%",
+                "347.42%",
+                "372.02%",
+                "396.62%",
+                "421.22%",
+                "445.82%",
+                "470.42%",
+                "495.02%",
+                "519.62%",
+                "544.22%"
+              ]
+            ],
+            "format": "{0} Tune AMP"
+          },
+          "7": {
+            "name": "Tune Concord Response - Chambered Round DMG",
+            "param": [
+              [
+                "15.00%",
+                "16.23%",
+                "17.46%",
+                "19.19%",
+                "20.42%",
+                "21.83%",
+                "23.80%",
+                "25.77%",
+                "27.74%",
+                "29.83%",
+                "32.29%",
+                "34.75%",
+                "37.21%",
+                "39.67%",
+                "42.13%",
+                "44.59%",
+                "47.05%",
+                "49.51%",
+                "51.97%",
+                "54.43%"
+              ]
+            ],
+            "format": "{0} Tune AMP"
+          }
+        },
+        "consume": {
+          "1": [],
+          "2": [
+            {
+              "key": 43022021,
+              "value": 2
+            },
+            {
+              "key": 41100111,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 1500
+            }
+          ],
+          "3": [
+            {
+              "key": 43022021,
+              "value": 3
+            },
+            {
+              "key": 41100111,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 2000
+            }
+          ],
+          "4": [
+            {
+              "key": 43022022,
+              "value": 2
+            },
+            {
+              "key": 41100112,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 4500
+            }
+          ],
+          "5": [
+            {
+              "key": 43022022,
+              "value": 3
+            },
+            {
+              "key": 41100112,
+              "value": 3
+            },
+            {
+              "key": 2,
+              "value": 6000
+            }
+          ],
+          "6": [
+            {
+              "key": 43022023,
+              "value": 3
+            },
+            {
+              "key": 41100113,
+              "value": 2
+            },
+            {
+              "key": 2,
+              "value": 16000
+            }
+          ],
+          "7": [
+            {
+              "key": 43022023,
+              "value": 5
+            },
+            {
+              "key": 41100113,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 30000
+            }
+          ],
+          "8": [
+            {
+              "key": 43022024,
+              "value": 2
+            },
+            {
+              "key": 41100114,
+              "value": 2
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 50000
+            }
+          ],
+          "9": [
+            {
+              "key": 43022024,
+              "value": 3
+            },
+            {
+              "key": 41100114,
+              "value": 3
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 70000
+            }
+          ],
+          "10": [
+            {
+              "key": 43022024,
+              "value": 6
+            },
+            {
+              "key": 41100114,
+              "value": 4
+            },
+            {
+              "key": 41400384,
+              "value": 1
+            },
+            {
+              "key": 2,
+              "value": 100000
+            }
+          ]
+        },
+        "damage": {
+          "1513304001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 0,
+            "rate_lv": [
+              700,
+              758,
+              815,
+              896,
+              953,
+              1019,
+              1111,
+              1203,
+              1295,
+              1392,
+              1507,
+              1622,
+              1737,
+              1851,
+              1966,
+              2081,
+              2196,
+              2311,
+              2425,
+              2540
+            ],
+            "energy": 25,
+            "element_power": 80,
+            "hardness_lv": 10000,
+            "tough_lv": 800,
+            "weakness_lvl": 800
+          },
+          "1513800001": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 15,
+            "rate_lv": [
+              1500,
+              1623,
+              1746,
+              1919,
+              2042,
+              2183,
+              2380,
+              2577,
+              2774,
+              2983,
+              3229,
+              3475,
+              3721,
+              3967,
+              4213,
+              4459,
+              4705,
+              4951,
+              5197,
+              5443
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "1513815005": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 12,
+            "rate_lv": [
+              15000,
+              16230,
+              17460,
+              19182,
+              20412,
+              21827,
+              23795,
+              25763,
+              27731,
+              29822,
+              32282,
+              34742,
+              37202,
+              39662,
+              42122,
+              44582,
+              47042,
+              49502,
+              51962,
+              54422
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "1513901002": {
+            "element": 5,
+            "related_property": "ATK",
+            "type": 7,
+            "rate_lv": [
+              1000,
+              1082,
+              1164,
+              1279,
+              1361,
+              1456,
+              1587,
+              1718,
+              1849,
+              1989,
+              2153,
+              2317,
+              2481,
+              2645,
+              2809,
+              2973,
+              3137,
+              3301,
+              3465,
+              3629
+            ],
+            "energy": 0,
+            "element_power": 0,
+            "hardness_lv": 10000,
+            "tough_lv": 0,
+            "weakness_lvl": 0
+          },
+          "15131030010": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              41,
+              44,
+              48,
+              52,
+              56,
+              60,
+              65,
+              70,
+              76,
+              81,
+              88,
+              95,
+              101,
+              108,
+              115,
+              121,
+              128,
+              135,
+              141,
+              148
+            ],
+            "energy": 24,
+            "element_power": 75,
+            "hardness_lv": 10000,
+            "tough_lv": 743,
+            "weakness_lvl": 743
+          },
+          "15131030020": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              163,
+              176,
+              190,
+              208,
+              222,
+              237,
+              258,
+              280,
+              301,
+              324,
+              350,
+              377,
+              404,
+              430,
+              457,
+              484,
+              510,
+              537,
+              564,
+              590
+            ],
+            "energy": 93,
+            "element_power": 298,
+            "hardness_lv": 10000,
+            "tough_lv": 2972,
+            "weakness_lvl": 2972
+          },
+          "15131040010": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              86,
+              93,
+              100,
+              109,
+              116,
+              124,
+              136,
+              147,
+              158,
+              170,
+              184,
+              198,
+              212,
+              226,
+              240,
+              254,
+              267,
+              281,
+              295,
+              309
+            ],
+            "energy": 49,
+            "element_power": 156,
+            "hardness_lv": 10000,
+            "tough_lv": 1557,
+            "weakness_lvl": 1557
+          },
+          "15131050010": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              77,
+              83,
+              90,
+              99,
+              105,
+              112,
+              122,
+              132,
+              142,
+              153,
+              165,
+              178,
+              191,
+              203,
+              216,
+              228,
+              241,
+              253,
+              266,
+              279
+            ],
+            "energy": 44,
+            "element_power": 141,
+            "hardness_lv": 10000,
+            "tough_lv": 1402,
+            "weakness_lvl": 1402
+          },
+          "15131050020": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              384,
+              415,
+              447,
+              491,
+              522,
+              558,
+              608,
+              659,
+              709,
+              762,
+              825,
+              888,
+              951,
+              1014,
+              1077,
+              1140,
+              1202,
+              1265,
+              1328,
+              1391
+            ],
+            "energy": 219,
+            "element_power": 701,
+            "hardness_lv": 10000,
+            "tough_lv": 7008,
+            "weakness_lvl": 7008
+          },
+          "15131030011": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              41,
+              44,
+              48,
+              52,
+              56,
+              60,
+              65,
+              70,
+              76,
+              81,
+              88,
+              95,
+              101,
+              108,
+              115,
+              121,
+              128,
+              135,
+              141,
+              148
+            ],
+            "energy": 24,
+            "element_power": 75,
+            "hardness_lv": 10000,
+            "tough_lv": 743,
+            "weakness_lvl": 743
+          },
+          "15131030021": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              163,
+              176,
+              190,
+              208,
+              222,
+              237,
+              258,
+              280,
+              301,
+              324,
+              350,
+              377,
+              404,
+              430,
+              457,
+              484,
+              510,
+              537,
+              564,
+              590
+            ],
+            "energy": 93,
+            "element_power": 298,
+            "hardness_lv": 10000,
+            "tough_lv": 2972,
+            "weakness_lvl": 2972
+          },
+          "15131040011": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              86,
+              93,
+              100,
+              109,
+              116,
+              124,
+              136,
+              147,
+              158,
+              170,
+              184,
+              198,
+              212,
+              226,
+              240,
+              254,
+              267,
+              281,
+              295,
+              309
+            ],
+            "energy": 49,
+            "element_power": 156,
+            "hardness_lv": 10000,
+            "tough_lv": 1557,
+            "weakness_lvl": 1557
+          },
+          "15131050011": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              77,
+              83,
+              90,
+              99,
+              105,
+              112,
+              122,
+              132,
+              142,
+              153,
+              165,
+              178,
+              191,
+              203,
+              216,
+              228,
+              241,
+              253,
+              266,
+              279
+            ],
+            "energy": 44,
+            "element_power": 141,
+            "hardness_lv": 10000,
+            "tough_lv": 1402,
+            "weakness_lvl": 1402
+          },
+          "15131050021": {
+            "element": 5,
+            "related_property": "HP",
+            "type": 0,
+            "rate_lv": [
+              384,
+              415,
+              447,
+              491,
+              522,
+              558,
+              608,
+              659,
+              709,
+              762,
+              825,
+              888,
+              951,
+              1014,
+              1077,
+              1140,
+              1202,
+              1265,
+              1328,
+              1391
+            ],
+            "energy": 219,
+            "element_power": 701,
+            "hardness_lv": 10000,
+            "tough_lv": 7008,
+            "weakness_lvl": 7008
+          }
+        }
+      }
+    },
+    "8": {
+      "parent_nodes": [],
+      "node_type": 3,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Justice Calls",
+        "desc": "Grant all Resonators in the team {0} All DMG Amplification for {1}s. Lucielle grants the other Resonators in the team 1 stack of <color=Highlight><te href=151306>Remnant Ward</te></color>.\n<size=10></size>\nWhen cast, resets and grants the following effects to the team:\n- When the active Resonator in the team other than Lucielle deals DMG, <color=Highlight>Moby Jr.'s Aid</color> is triggered. Lucielle summons Moby Jr. to attack the target, dealing <color=Light>Spectro DMG</color>. This consumes 17% of the maximum <color=Highlight><te href=151305>Moby Jr.'s Watch</te></color> and restores the same amount of HP for the active Resonator in the team other than Lucielle, unaffected by Healing Bonus.\n- Within 10s after the active Resonator in the team other than Lucielle deals DMG, every 4s, if Lucielle is not the active Resonator, <color=Highlight>Moby Jr.'s Aid</color> can be triggered once. DMG dealt by <color=Highlight>Moby Jr.'s Aid</color> does not trigger this effect.\n- <color=Highlight>Moby Jr.'s Aid</color> can be triggered up to 8 times in total.\n- This effect lasts for 30s or until <color=Highlight>Moby Jr.'s Aid</color> reaches its maximum trigger count.",
+        "param": [
+          "25%",
+          "30"
+        ],
+        "simple_desc": "Grant All DMG Amplification to all Resonators in the team and <color=Highlight>Remnant Ward</color> to the other Resonators in the team.\n<size=10></size>\nLucielle gains the following effect:\n- When the active Resonator in the team other than Lucielle deals DMG, Lucielle triggers <color=Highlight>Moby Jr.'s Aid</color>, summoning Moby Jr. to deal <color=Light>Spectro DMG</color>. This consumes <color=Highlight>Moby Jr.'s Watch</color> to restore HP for the active Resonator in the team other than Lucielle (not affected by Healing Bonus).",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierT.SP_IconLuxierT",
+        "type": "Outro Skill",
+        "level": {},
+        "consume": {
+          "1": []
+        },
+        "damage": {}
+      }
+    },
+    "9": {
+      "parent_nodes": [
+        1
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500006,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022023,
+          "value": 3
+        },
+        {
+          "key": 41100113,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "10": {
+      "parent_nodes": [
+        2
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500005,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022023,
+          "value": 3
+        },
+        {
+          "key": 41100113,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "11": {
+      "parent_nodes": [
+        3
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500005,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022023,
+          "value": 3
+        },
+        {
+          "key": 41100113,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "12": {
+      "parent_nodes": [
+        6
+      ],
+      "node_type": 4,
+      "coordinate": 1,
+      "un_lock_condition": 500006,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022023,
+          "value": 3
+        },
+        {
+          "key": 41100113,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 50000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "1.80%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "13": {
+      "parent_nodes": [
+        9
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500008,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022024,
+          "value": 3
+        },
+        {
+          "key": 41100114,
+          "value": 3
+        },
+        {
+          "key": 41400384,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "14": {
+      "parent_nodes": [
+        10
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500007,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022024,
+          "value": 3
+        },
+        {
+          "key": 41100114,
+          "value": 3
+        },
+        {
+          "key": 41400384,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "15": {
+      "parent_nodes": [
+        11
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500007,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022024,
+          "value": 3
+        },
+        {
+          "key": 41100114,
+          "value": 3
+        },
+        {
+          "key": 41400384,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "HP+",
+        "desc": "HP increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreenlife_UI.T_Iconpropertygreenlife_UI"
+      }
+    },
+    "16": {
+      "parent_nodes": [
+        12
+      ],
+      "node_type": 4,
+      "coordinate": 2,
+      "un_lock_condition": 500008,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43022024,
+          "value": 3
+        },
+        {
+          "key": 41100114,
+          "value": 3
+        },
+        {
+          "key": 41400384,
+          "value": 1
+        },
+        {
+          "key": 2,
+          "value": 100000
+        }
+      ],
+      "skill": {
+        "name": "Healing Bonus+",
+        "desc": "Healing Bonus increased by {0}.",
+        "param": [
+          "4.20%"
+        ],
+        "icon": "/Game/Aki/UI/UIResources/Common/Image/IconAttribute/T_Iconpropertygreencure_UI.T_Iconpropertygreencure_UI"
+      }
+    },
+    "17": {
+      "parent_nodes": [],
+      "node_type": 3,
+      "coordinate": 1,
+      "un_lock_condition": 0,
+      "skill_branch_ids": [],
+      "consume": [
+        {
+          "key": 43020032,
+          "value": 2
+        },
+        {
+          "key": 41100022,
+          "value": 3
+        },
+        {
+          "key": 2,
+          "value": 3900
+        }
+      ],
+      "skill": {
+        "name": "Chambered Round",
+        "desc": "Lucielle can respond to <color=Highlight><te href=100004>Tune Rupture - Interfered</te></color> and <color=Highlight><te href=100007>Tune Concord - Interfered</te></color>.\n\nRespond to <color=Highlight><te href=100004>Tune Rupture - Interfered</te></color>: When a Resonator in the team deals <color=Highlight><te href=100001>Tune Break</te></color> DMG to a target and inflicts <color=Highlight><te href=100004>Tune Rupture - Interfered</te></color> on them, Lucielle casts <color=Highlight>Tune Rupture Response - Chambered Round</color>. Each target can be damaged by this skill up to once every {0}s.\n\nRespond to <color=Highlight><te href=100007>Tune Concord - Interfered</te></color>: When a Resonator who can respond to <color=Highlight><te href=100007>Tune Concord - Interfered</te></color> deals DMG to a target in the <color=Highlight><te href=100007>Tune Concord - Interfered</te></color> state, 1 stack of <color=Highlight><te href=100007>Tune Concord - Interfered</te></color> is removed, triggered up to once per second on the same target.\nWhen a nearby Resonator in the team removes <color=Highlight><te href=100007>Tune Concord - Interfered</te></color> in this way, Lucielle casts <color=Highlight>Tune Concord Response - Chambered Round</color>, dealing <color=Highlight><te href=121304>Tune Concord DMG</te></color>. DMG dealt when responding to <color=Highlight><te href=100007>Tune Concord - Interfered</te></color> cannot remove <color=Highlight><te href=100007>Tune Concord - Interfered</te></color>.\n\nIn addition, when the target's <color=Highlight>Off-Tune Level</color> is full, Lucielle can cast <color=Highlight><te href=100001>Tune Break</te></color> on it. Casting the skill sends Lucielle into the <color=Highlight>Rod Technique</color> form.",
+        "param": [
+          "8"
+        ],
+        "simple_desc": "Lucielle can respond to <color=Highlight>Tune Rupture - Interfered</color> and <color=Highlight>Tune Concord - Interfered</color>.\nAlso, when the target's <color=Highlight>Off-Tune Level</color> is full, Lucielle can cast <color=Highlight>Tune Break</color>.",
+        "simple_param": [],
+        "icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakGun.SP_IconWeakPointBreakGun",
+        "type": "Tune Break",
+        "level": {},
+        "consume": {
+          "1": []
+        },
+        "damage": {}
+      }
+    }
+  },
+  "skill_branches": {},
+  "chains": {
+    "1": {
+      "name": "Quick-Draw Duel",
+      "desc": "When Lucielle casts <color=Highlight>Resonance Liberation - Reel in the Big One</color>, she grants <color=Highlight><te href=151307>Heartforge - Synchrony</te></color> and <color=Highlight><te href=151308>Heartforge - Pursuit</te></color> to all nearby Resonators in the team.\nEach time Lucielle leaves combat or is revived, once she has remained out of combat for 4s, her next <color=Highlight>Quick Draw - Perfect</color> gains the following effect: When the final hit lands on a target, it additionally deals 1 instance of <color=Light>Spectro DMG</color> equal to {0} Tune AMP. This DMG is considered Tune Rupture DMG and is unaffected by the target's <color=Highlight>Off-Tune Level</color>.\nEach time <color=Highlight><te href=151304>Heartforge</te></color> is restored by hitting a target with <color=Highlight>Basic Attack - Wave Chaser</color>, Lucielle gains 1 stack of <color=Highlight><te href=151306>Remnant Ward</te></color>.",
+      "param": [
+        "1450%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM1_UI.T_IconDevice_LuxierM1_UI"
+    },
+    "2": {
+      "name": "Mind and Heart",
+      "desc": "Each time a nearby Resonator in the team inflicts <color=Highlight><te href=100006>Tune Concord - Shifting</te></color> or <color=Highlight><te href=100002>Tune Rupture - Shifting</te></color> on a target, Lucielle grants that Resonator <color=Highlight>Heartforge - Ambush</color>. Lucielle gains <color=Highlight>Heartforge - Ambush</color> when casting <color=Highlight>Intro Skill - High Noon</color> or <color=Highlight>Resonance Liberation - Reel in the Big One</color>.\n<color=Highlight>Heartforge - Ambush</color> lasts for 30s. When a Resonator has both <color=Highlight>Reel-In Ready</color> and <color=Highlight>Heartforge - Ambush</color>, their <color=Highlight>Off-Tune Buildup Rate</color> is increased by {0}, and their Crit. DMG is increased by {1} for every 1% of Lucielle's Energy Regen exceeding 100%, up to {2}.",
+      "param": [
+        "20%",
+        "0.25%",
+        "40%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM2_UI.T_IconDevice_LuxierM2_UI"
+    },
+    "3": {
+      "name": "A Watch at Storm's End",
+      "desc": "Each time Lucielle leaves combat or is revived, once she has remained out of combat for 4s, her next <color=Highlight>Resonance Liberation - Reel in the Big One</color> gains the following effects:\n- Restore {0} points of Concerto Energy.\n- Fully restore <color=Highlight><te href=151305>Moby Jr.'s Watch</te></color>.\n- Before <color=Highlight>Resonance Liberation - Reel in the Big One</color> consumes <color=Highlight><te href=151304>Heartforge</te></color>, fully restore <color=Highlight><te href=151304>Heartforge</te></color> and record the number of points restored this time. If any points are restored, Lucielle immediately loses 15% of her Max HP after restoration, then loses the same amount every 0.5s, but her HP will not drop below 1. This HP loss triggers as many times as the number of points restored.",
+      "param": [
+        "55"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM3_UI.T_IconDevice_LuxierM3_UI"
+    },
+    "4": {
+      "name": "Beyond the Sunset",
+      "desc": "When <color=Highlight>Resonance Skill - Rod Technique</color> restores HP for all nearby Resonators in the team, the healing is increased by {0}.\n<size=10></size>\nThe DMG Multiplier of the Tune Rupture DMG added by Resonance Chain <color=Highlight>Quick-Draw Duel</color> is increased by {1}.\nLucielle unlocks the <color=Highlight>Quick Charge</color> effect: When casting <color=Highlight>Heavy Attack - Rod Technique</color> with <color=Highlight>Quick Charge</color>, the time required to charge to <color=Highlight>Quick Draw - Perfect</color> is significantly shortened. Once charging is complete, <color=Highlight>Quick Draw - Perfect</color> is guaranteed to trigger at the cost of <color=Highlight>Quick Charge</color>, making the final hit of this <color=Highlight>Quick Draw - Perfect</color> additionally deal 1 instance of Tune Rupture DMG from Resonance Chain <color=Highlight>Quick-Draw Duel</color> on hit.\n<size=10></size>\n<size=40><color=Title>Quick Charge</color></size>\nMax 1 stack.\nWhen the Tune Rupture DMG added by Resonance Chain <color=Highlight>Quick-Draw Duel</color> defeats a target, if Lucielle has any remaining chances to gain <color=Highlight>Quick Charge</color>, she consumes 1 chance to gain <color=Highlight>Quick Charge</color>, triggered up to once per second.\nEach time Lucielle leaves combat or is revived, once she has remained out of combat for 4s, she gains <SapTag=2>{2}</SapTag> {Cus:Sap,S=chance P=chances SapTag=2} to gain <color=Highlight>Quick Charge</color>, up to {2}, and loses <color=Highlight>Quick Charge</color>.",
+      "param": [
+        "50%",
+        "30%",
+        "2"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM4_UI.T_IconDevice_LuxierM4_UI"
+    },
+    "5": {
+      "name": "Unspoken Understanding",
+      "desc": "Every 1% of Lucielle's Energy Regen exceeding {0} increases the Crit. Rate of <color=Highlight>Basic Attack - Wave Chaser</color> by {1}, up to {2}, and increases the skill's Spectro DMG by {3}, up to {4}.",
+      "param": [
+        "100%",
+        "0.5%",
+        "80%",
+        "0.25%",
+        "40%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM5_UI.T_IconDevice_LuxierM5_UI"
+    },
+    "6": {
+      "name": "What I Believe In",
+      "desc": "The DMG Multiplier of <color=Highlight>Resonance Liberation - Reel in the Big One</color> is increased by {0}.\nThe Crit. DMG of <color=Highlight>Resonance Liberation - Reel in the Big One</color> is increased by {2} for every 1% of Lucielle's Energy Regen exceeding {1}, up to {3}.\nEach time Lucielle leaves combat or is revived, once she has remained out of combat for 4s, she restores 10% of her Max Resonance Energy every 0.2s. This effect ends when Lucielle enters combat.",
+      "param": [
+        "40%",
+        "100%",
+        "3.125%",
+        "500%"
+      ],
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconDevice/T_IconDevice_LuxierM6_UI.T_IconDevice_LuxierM6_UI"
+    }
+  },
+  "ascensions": {
+    "1": [
+      {
+        "key": 41100111,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 5000
+      }
+    ],
+    "2": [
+      {
+        "key": 41400374,
+        "value": 3
+      },
+      {
+        "key": 42601670,
+        "value": 4
+      },
+      {
+        "key": 41100112,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 10000
+      }
+    ],
+    "3": [
+      {
+        "key": 41400374,
+        "value": 6
+      },
+      {
+        "key": 42601670,
+        "value": 8
+      },
+      {
+        "key": 41100112,
+        "value": 8
+      },
+      {
+        "key": 2,
+        "value": 15000
+      }
+    ],
+    "4": [
+      {
+        "key": 41400374,
+        "value": 9
+      },
+      {
+        "key": 42601670,
+        "value": 12
+      },
+      {
+        "key": 41100113,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 20000
+      }
+    ],
+    "5": [
+      {
+        "key": 41400374,
+        "value": 12
+      },
+      {
+        "key": 42601670,
+        "value": 16
+      },
+      {
+        "key": 41100113,
+        "value": 8
+      },
+      {
+        "key": 2,
+        "value": 40000
+      }
+    ],
+    "6": [
+      {
+        "key": 41400374,
+        "value": 16
+      },
+      {
+        "key": 42601670,
+        "value": 20
+      },
+      {
+        "key": 41100114,
+        "value": 4
+      },
+      {
+        "key": 2,
+        "value": 80000
+      }
+    ]
+  },
+  "skin": {
+    "81001513": {
+      "id": 81001513,
+      "suit_weapon_skin_id": 0,
+      "quality_id": 3,
+      "name": "Lucielle",
+      "title_name": "Well Wish",
+      "sub_dec_name": "Lucielle - Original Outfit",
+      "bg_description": "Drawing on her own tastes, Larabel made this outfit for Lucielle. Lucielle may pout all she likes about the design, but deep down, she treasures it dearly.\nThe cape-like scarf is her particular favorite. Not only does it fulfill her childhood dream of becoming a hero as a little Goldrunner, but it also serves as a guiding beacon, lighting the way toward that very dream.",
+      "background": "/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_LuXiEr_UI.T_IconRole_Pile_LuXiEr_UI",
+      "portrait": "/Game/Aki/UI/UIResources/Common/Image/PixActivity/T_ActivityRoleLuXiEr.T_ActivityRoleLuXiEr",
+      "sort_index": 0,
+      "formation_spine_skel": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Luxier/Portraits_Luxier.Portraits_Luxier-data",
+      "formation_spine_atlas": "/Game/Aki/UI/UIResources/Common/Spine/Portraits/Portraits_Luxier/Portraits_Luxier.Portraits_Luxier-atlas"
+    }
+  },
+  "forte": {
+    "skill_input_list": {},
+    "icon": "",
+    "desc_list": []
+  },
+  "forte_new": {
+    "features": [
+      "When <color=Highlight>Tacetite Forge Energy</color> is full, Lucielle deploys <color=Highlight>Simulated Storm Season</color>. During this period, she can enter the <color=Highlight>Wave Chaser</color> form and ride Moby Jr. in battle. Certain attacks restore <color=Highlight>Heartforge</color> on hit, then deduct Lucielle's HP, converting the lost HP into <color=Highlight>Moby Jr.'s Watch</color>. Full <color=Highlight>Heartforge</color> can provide buffs during Resonance Liberation. <color=Highlight>Moby Jr.'s Watch</color> can take DMG for Lucielle or be used for healing.",
+      "Lucielle can respond to <color=Highlight>Tune Rupture - Interfered</color> or <color=Highlight>Tune Concord - Interfered</color>, dealing <color=Light>Spectro DMG</color> to targets within range in the corresponding state, considered <color=Highlight>Tune Rupture DMG</color> or <color=Highlight>Tune Concord DMG</color> respectively.",
+      "Outro Skill grants <color=Highlight>All DMG Amplification</color> to all Resonators in the team."
+    ],
+    "instructions": {
+      "151301": {
+        "name": "Forte Gauge",
+        "desc": {
+          "151301": {
+            "desc": "While Lucielle's <color=Highlight>Simulated Storm Season</color> is not active, casting <color=Highlight>Basic Attack - Rod Technique</color>, <color=Highlight>Dodge Counter - Rod Technique</color>, <color=Highlight>Resonance Skill - Rod Technique</color>, or <color=Highlight>Intro Skill</color> restores <color=Highlight>Tacetite Forge Energy</color>.\nWhen <color=Highlight>Tacetite Forge Energy</color> is full, Lucielle deploys <color=Highlight>Simulated Storm Season</color>. While <color=Highlight>Simulated Storm Season</color> is active, <color=Highlight>Tacetite Forge Energy</color> continuously decreases.\nWhen <color=Highlight>Tacetite Forge Energy</color> reaches 0, <color=Highlight>Simulated Storm Season</color> ends.",
+            "input_list": [],
+            "image_list": [
+              "/Game/Aki/UI/UIResources/UiRole/Image/T_RoleSkillTreeLuxier1.T_RoleSkillTreeLuxier1"
+            ]
+          },
+          "151302": {
+            "desc": "When <color=Highlight>Tacetite Forge Energy</color> is full, Lucielle deploys <color=Highlight>Simulated Storm Season</color>. During this period, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold <color=Highlight>Resonance Skill</color> to enter the <color=Highlight>Wave Chaser</color> form.\nWhile in the <color=Highlight>Wave Chaser</color> form, <color=Highlight>Basic Attack - Rod Technique</color> and <color=Highlight>Resonance Skill - Rod Technique</color> are replaced with <color=Highlight>Basic Attack - Wave Chaser</color>.\nWhen <color=Highlight>Basic Attack - Wave Chaser</color> hits a target and <color=Highlight>Heartforge</color> is not full, Lucielle restores <color=Highlight>Heartforge</color>, loses HP, converts the HP lost into <color=Highlight>Moby Jr.'s Watch</color>, and temporarily stops the loss of <color=Highlight>Tacetite Forge Energy</color>.\nFull <color=Highlight>Heartforge</color> can be consumed when casting Resonance Liberation to grant buffs to all nearby Resonators in the team. <color=Highlight>Moby Jr.'s Watch</color> can take DMG for Lucielle or be used for Outro Skill healing.",
+            "input_list": [],
+            "image_list": [
+              "/Game/Aki/UI/UIResources/UiRole/Image/T_RoleSkillTreeLuxier2.T_RoleSkillTreeLuxier2"
+            ]
+          }
+        },
+        "type": 0
+      },
+      "151302": {
+        "name": "Instructions",
+        "desc": {
+          "151303": {
+            "desc": "Wave Chaser: When Lucielle is in the <color=Highlight>Rod Technique</color> form and her <color=Highlight>Simulated Storm Season</color> is active, {Cus:Ipt,Touch=tap PC=press Gamepad=press} <color=Highlight>Jump</color> or {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold {0} to enter this form. {Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} <color=Highlight>Jump</color>, take a hit, or wait until <color=Highlight>Simulated Storm Season</color> ends to exit the form.",
+            "input_list": [
+              "技能1"
+            ],
+            "image_list": []
+          },
+          "151304": {
+            "desc": "Basic Attack - Wave Chaser: While in the <color=Highlight>Wave Chaser</color> form, {Cus:Ipt,Touch=tap PC=press Gamepad=press} or hold {0} or {1} to cast the skill. Lucielle rides Moby Jr. to perform up to 3 consecutive attacks.",
+            "input_list": [
+              "攻击",
+              "技能1"
+            ],
+            "image_list": []
+          },
+          "151305": {
+            "desc": "Heavy Attack - Rod Technique: Hold {0} to cast. Lucielle enters the Quick Draw preparation state. Release to trigger <color=Highlight>Quick Draw - Flash</color>, <color=Highlight>Quick Draw - Perfect</color>, or <color=Highlight>Quick Draw - Overcharge</color> based on the charge duration.",
+            "input_list": [
+              "攻击"
+            ],
+            "image_list": []
+          }
+        },
+        "type": 1
+      }
+    }
+  },
+  "live2d": "LuXiEr",
+  "audio": "luxier",
+  "recommend": {
+    "weapon": [
+      21030086,
+      21030015,
+      21030024
+    ],
+    "property": "Energy Regen",
+    "param": [
+      2,
+      26000
+    ]
+  }
+}

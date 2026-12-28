@@ -36,7 +36,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000101_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000102,
@@ -76,7 +78,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000102_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000103,
@@ -104,7 +108,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000103_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000104,
@@ -135,7 +141,9 @@
     "MultiSkillDetailNum": [
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000105,
@@ -169,7 +177,9 @@
       "8%",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000106,
@@ -196,7 +206,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000106_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000107,
@@ -252,7 +264,9 @@
       "1",
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000108,
@@ -277,7 +291,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000201,
@@ -315,7 +331,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000202,
@@ -348,7 +366,9 @@
     "MultiSkillDetailNum": [
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000203,
@@ -376,7 +396,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000203_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000204,
@@ -410,7 +432,9 @@
       "10",
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000205,
@@ -447,7 +471,9 @@
       "10",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000206,
@@ -475,7 +501,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000207,
@@ -515,7 +543,9 @@
       "60",
       "10"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000208,
@@ -540,7 +570,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000301,
@@ -577,7 +609,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000301_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000302,
@@ -605,7 +639,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000302_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000303,
@@ -636,7 +672,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000303_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000304,
@@ -673,7 +711,9 @@
       "10",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000305,
@@ -707,7 +747,9 @@
       "20%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000306,
@@ -734,7 +776,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000306_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000307,
@@ -784,7 +828,9 @@
       "1",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000308,
@@ -809,7 +855,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000401,
@@ -843,7 +891,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000401_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000402,
@@ -871,7 +921,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000402_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000403,
@@ -913,7 +965,9 @@
       "2.5",
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000404,
@@ -950,7 +1004,9 @@
       "15%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000405,
@@ -981,7 +1037,9 @@
     "MultiSkillDetailNum": [
       "0.25%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000406,
@@ -1009,7 +1067,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000406_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000407,
@@ -1054,7 +1114,9 @@
       "4",
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000408,
@@ -1079,7 +1141,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000408_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000501,
@@ -1114,7 +1178,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000501_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000502,
@@ -1147,7 +1213,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000503,
@@ -1183,7 +1251,9 @@
       "1",
       "5"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000504,
@@ -1217,7 +1287,9 @@
       "20%",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000505,
@@ -1251,7 +1323,9 @@
       "20%",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000506,
@@ -1278,7 +1352,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000506_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000507,
@@ -1332,7 +1408,9 @@
       "2",
       "5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000508,
@@ -1357,7 +1435,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000601,
@@ -1392,7 +1472,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000601_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000602,
@@ -1419,7 +1501,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000602_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000603,
@@ -1447,7 +1531,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000603_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000604,
@@ -1478,7 +1564,9 @@
     "MultiSkillDetailNum": [
       "60%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000605,
@@ -1512,7 +1600,9 @@
       "15%",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000606,
@@ -1539,7 +1629,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000606_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000607,
@@ -1581,7 +1673,9 @@
       "50",
       "100"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000608,
@@ -1606,7 +1700,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000608_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000701,
@@ -1642,7 +1738,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000701_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000702,
@@ -1670,7 +1768,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000702_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000703,
@@ -1716,7 +1816,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000703_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000704,
@@ -1752,7 +1854,9 @@
       "70%",
       "10%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000705,
@@ -1788,7 +1892,9 @@
       "10%",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000706,
@@ -1815,7 +1921,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000706_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000707,
@@ -1859,7 +1967,9 @@
       "70%",
       "100"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000708,
@@ -1884,7 +1994,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000708_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000801,
@@ -1918,7 +2030,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000801_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000802,
@@ -1969,7 +2083,9 @@
       "1%",
       "20%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000803,
@@ -2003,7 +2119,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000804,
@@ -2034,7 +2152,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000805,
@@ -2068,7 +2188,9 @@
       "30%",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000806,
@@ -2096,7 +2218,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000806_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000807,
@@ -2143,7 +2267,9 @@
       "120",
       "120"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000808,
@@ -2168,7 +2294,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000808_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000901,
@@ -2227,7 +2355,9 @@
       "35%",
       "3"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000902,
@@ -2267,7 +2397,9 @@
       "3",
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000903,
@@ -2302,7 +2434,9 @@
     "MultiSkillDetailNum": [
       "2"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000904,
@@ -2335,7 +2469,9 @@
     "MultiSkillDetailNum": [
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000905,
@@ -2368,7 +2504,9 @@
     "MultiSkillDetailNum": [
       "25"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000906,
@@ -2402,7 +2540,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000906_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000907,
@@ -2457,7 +2597,9 @@
       "3",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000908,
@@ -2482,7 +2624,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001001,
@@ -2562,7 +2706,9 @@
     "MultiSkillDetailNum": [
       "1.5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001002,
@@ -2598,7 +2744,9 @@
       "1",
       "6"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001003,
@@ -2635,7 +2783,9 @@
     "MultiSkillDetailNum": [
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001004,
@@ -2668,7 +2818,9 @@
     "MultiSkillDetailNum": [
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001005,
@@ -2695,7 +2847,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001005_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001006,
@@ -2724,7 +2878,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001006_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001007,
@@ -2766,7 +2922,9 @@
       "6",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001008,
@@ -2791,7 +2949,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001101,
@@ -2839,7 +2999,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001101_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001102,
@@ -2867,7 +3029,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001102_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001103,
@@ -2908,7 +3072,9 @@
     "MultiSkillDetailNum": [
       "10"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001104,
@@ -2944,7 +3110,9 @@
       "10%",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001105,
@@ -2980,7 +3148,9 @@
       "12%",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001106,
@@ -3008,7 +3178,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001106_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001107,
@@ -3070,7 +3242,9 @@
       "60",
       "15"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001108,
@@ -3095,7 +3269,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001201,
@@ -3135,7 +3311,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001202,
@@ -3162,7 +3340,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001202_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001203,
@@ -3202,7 +3382,9 @@
       "2",
       "0.35"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001204,
@@ -3236,7 +3418,9 @@
       "8",
       "25%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001205,
@@ -3273,7 +3457,9 @@
       "0.35",
       "50"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001206,
@@ -3300,7 +3486,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001207,
@@ -3339,7 +3527,9 @@
       "100",
       "5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001208,
@@ -3364,7 +3554,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001301,
@@ -3415,7 +3607,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001301_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001302,
@@ -3461,7 +3655,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001302_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001303,
@@ -3489,7 +3685,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001303_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001304,
@@ -3520,7 +3718,9 @@
     "MultiSkillDetailNum": [
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001305,
@@ -3551,7 +3751,9 @@
     "MultiSkillDetailNum": [
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001306,
@@ -3579,7 +3781,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001306_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001307,
@@ -3676,7 +3880,9 @@
       "20",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001308,
@@ -3701,7 +3907,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001401,
@@ -3745,7 +3953,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001401_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001402,
@@ -3779,7 +3989,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001402_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001403,
@@ -3830,7 +4042,9 @@
     "MultiSkillDetailNum": [
       "11"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001404,
@@ -3864,7 +4078,9 @@
       "10%",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001405,
@@ -3898,7 +4114,9 @@
       "15%",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001406,
@@ -3928,7 +4146,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001406_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001407,
@@ -3996,7 +4216,9 @@
       "5",
       "5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001408,
@@ -4021,7 +4243,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001408_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001501,
@@ -4068,7 +4292,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001501_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001502,
@@ -4104,7 +4330,9 @@
     "MultiSkillDetailNum": [
       "8"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001503,
@@ -4131,7 +4359,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001503_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001504,
@@ -4165,7 +4395,9 @@
       "15%",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001505,
@@ -4202,7 +4434,9 @@
       "10%",
       "4"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001506,
@@ -4230,7 +4464,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001506_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001507,
@@ -4269,7 +4505,9 @@
       "18",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001508,
@@ -4294,7 +4532,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001601,
@@ -4334,7 +4574,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001601_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001602,
@@ -4376,7 +4618,9 @@
       "1.2",
       "1.5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001603,
@@ -4410,7 +4654,9 @@
     "MultiSkillDetailNum": [
       "10"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001604,
@@ -4441,7 +4687,9 @@
     "MultiSkillDetailNum": [
       "40%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001605,
@@ -4472,7 +4720,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001606,
@@ -4499,7 +4749,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001606_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001607,
@@ -4563,7 +4815,9 @@
       "6",
       "5"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001608,
@@ -4588,7 +4842,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001608_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001701,
@@ -4626,7 +4882,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001701_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001702,
@@ -4654,7 +4912,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001702_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001703,
@@ -4681,7 +4941,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001703_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001704,
@@ -4712,7 +4974,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001705,
@@ -4743,7 +5007,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001706,
@@ -4770,7 +5036,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001706_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001707,
@@ -4815,7 +5083,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001707_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001708,
@@ -4840,7 +5110,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001708_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001801,
@@ -4879,7 +5151,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001801_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001802,
@@ -4907,7 +5181,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001802_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001803,
@@ -4940,7 +5216,9 @@
     "MultiSkillDetailNum": [
       "50%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001804,
@@ -4971,7 +5249,9 @@
     "MultiSkillDetailNum": [
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001805,
@@ -5005,7 +5285,9 @@
       "3",
       "150%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001806,
@@ -5032,7 +5314,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001806_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001807,
@@ -5088,7 +5372,9 @@
       "10",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001808,
@@ -5113,7 +5399,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001808_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001901,
@@ -5148,7 +5436,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001901_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001902,
@@ -5177,7 +5467,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001902_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001903,
@@ -5205,7 +5497,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001903_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001904,
@@ -5236,7 +5530,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001905,
@@ -5267,7 +5563,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001906,
@@ -5295,7 +5593,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001906_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001907,
@@ -5351,7 +5651,9 @@
       "6",
       "120"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001908,
@@ -5376,7 +5678,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1001908_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000109,
@@ -5412,7 +5716,9 @@
       "4",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000209,
@@ -5445,7 +5751,9 @@
     "MultiSkillDetailNum": [
       "530.00%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000309,
@@ -5488,7 +5796,9 @@
       "15%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000409,
@@ -5534,7 +5844,9 @@
       "15%",
       "6"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000509,
@@ -5570,7 +5882,9 @@
       "38%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000609,
@@ -5603,7 +5917,9 @@
     "MultiSkillDetailNum": [
       "3"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000709,
@@ -5645,7 +5961,9 @@
       "176.76%",
       "6"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000809,
@@ -5681,7 +5999,9 @@
       "23%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000909,
@@ -5717,7 +6037,9 @@
       "38%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001009,
@@ -5753,7 +6075,9 @@
       "23%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001109,
@@ -5795,7 +6119,9 @@
       "8",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001209,
@@ -5831,7 +6157,9 @@
       "38%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001309,
@@ -5874,7 +6202,9 @@
       "329.24%",
       "459.02%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001409,
@@ -5907,7 +6237,9 @@
     "MultiSkillDetailNum": [
       "195.98%+391.96%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001509,
@@ -5947,7 +6279,9 @@
       "25%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001609,
@@ -5977,7 +6311,9 @@
       "23%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001709,
@@ -6016,7 +6352,9 @@
       "143.3%",
       "6"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001809,
@@ -6049,7 +6387,9 @@
     "MultiSkillDetailNum": [
       "587.94%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001909,
@@ -6085,7 +6425,9 @@
       "38%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002001,
@@ -6129,7 +6471,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002002,
@@ -6175,7 +6519,9 @@
     "MultiSkillDetailNum": [
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002003,
@@ -6205,7 +6551,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002003_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002004,
@@ -6236,7 +6584,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002005,
@@ -6267,7 +6617,9 @@
     "MultiSkillDetailNum": [
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002006,
@@ -6295,7 +6647,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002006_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002007,
@@ -6371,7 +6725,9 @@
       "3",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002008,
@@ -6396,7 +6752,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002008_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002009,
@@ -6435,7 +6793,9 @@
       "1",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002101,
@@ -6484,7 +6844,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002101_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002102,
@@ -6520,7 +6882,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002102_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002103,
@@ -6554,7 +6918,9 @@
     "MultiSkillDetailNum": [
       "25%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002104,
@@ -6585,7 +6951,9 @@
     "MultiSkillDetailNum": [
       "5%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002105,
@@ -6619,7 +6987,9 @@
       "20%",
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002106,
@@ -6647,7 +7017,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002106_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002107,
@@ -6683,7 +7055,9 @@
     "MultiSkillDetailNum": [
       "40%"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002108,
@@ -6708,7 +7082,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002108_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002109,
@@ -6745,7 +7121,9 @@
       "25%",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002201,
@@ -6782,7 +7160,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002202,
@@ -6814,7 +7194,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002202_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002203,
@@ -6857,7 +7239,9 @@
       "21",
       "30"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002204,
@@ -6894,7 +7278,9 @@
       "3",
       "27"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002205,
@@ -6925,7 +7311,9 @@
     "MultiSkillDetailNum": [
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002206,
@@ -6952,7 +7340,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002207,
@@ -7000,7 +7390,9 @@
       "18%",
       "27"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002208,
@@ -7025,7 +7417,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002208_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002209,
@@ -7064,7 +7458,9 @@
       "25%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002301,
@@ -7105,7 +7501,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002301_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002302,
@@ -7132,7 +7530,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002302_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002303,
@@ -7183,7 +7583,9 @@
       "3",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002304,
@@ -7220,7 +7622,9 @@
       "8",
       "4"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002305,
@@ -7245,7 +7649,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002305_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002306,
@@ -7272,7 +7678,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002306_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002307,
@@ -7352,7 +7760,9 @@
       "5",
       "2"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002308,
@@ -7377,7 +7787,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002309,
@@ -7414,7 +7826,9 @@
       "237.63%",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002401,
@@ -7449,7 +7863,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002401_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002402,
@@ -7491,7 +7907,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002402_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002403,
@@ -7518,7 +7936,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002403_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002404,
@@ -7549,7 +7969,9 @@
     "MultiSkillDetailNum": [
       "30%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002405,
@@ -7583,7 +8005,9 @@
       "15%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002406,
@@ -7611,7 +8035,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002406_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002407,
@@ -7659,7 +8085,9 @@
       "70%",
       "175%"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002408,
@@ -7684,7 +8112,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002408_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002409,
@@ -7718,7 +8148,9 @@
       "100%",
       "28"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002501,
@@ -7754,7 +8186,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002501_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002502,
@@ -7782,7 +8216,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002502_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002503,
@@ -7830,7 +8266,9 @@
       "0.01%",
       "25%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002504,
@@ -7861,7 +8299,9 @@
     "MultiSkillDetailNum": [
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002505,
@@ -7895,7 +8335,9 @@
       "10%",
       "10%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002506,
@@ -7926,7 +8368,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002506_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002507,
@@ -7964,7 +8408,9 @@
       "6",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002508,
@@ -7989,7 +8435,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002508_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002509,
@@ -8026,7 +8474,9 @@
       "5",
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002601,
@@ -8065,7 +8515,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002601_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002602,
@@ -8093,7 +8545,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002602_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002603,
@@ -8120,7 +8574,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002603_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002604,
@@ -8151,7 +8607,9 @@
     "MultiSkillDetailNum": [
       "10%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002605,
@@ -8185,7 +8643,9 @@
       "5",
       "10%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002606,
@@ -8212,7 +8672,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002606_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002607,
@@ -8266,7 +8728,9 @@
       "4",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002608,
@@ -8291,7 +8755,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002608_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002609,
@@ -8327,7 +8793,9 @@
       "38%",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002701,
@@ -8368,7 +8836,9 @@
     "MultiSkillDetailNum": [
       "100"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002702,
@@ -8395,7 +8865,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002702_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002703,
@@ -8441,7 +8913,9 @@
       "30",
       "200"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002704,
@@ -8475,7 +8949,9 @@
       "20%",
       "12"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002705,
@@ -8509,7 +8985,9 @@
       "14",
       "100"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002706,
@@ -8536,7 +9014,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002706_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002707,
@@ -8589,7 +9069,9 @@
       "100",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002708,
@@ -8614,7 +9096,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002708_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002709,
@@ -8651,7 +9135,9 @@
       "25%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002801,
@@ -8729,7 +9215,9 @@
       "1",
       "3"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002802,
@@ -8774,7 +9262,9 @@
       "3",
       "1.5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002803,
@@ -8840,7 +9330,9 @@
       "4",
       "4"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002804,
@@ -8871,7 +9363,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002805,
@@ -8896,7 +9390,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002805_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002806,
@@ -8930,7 +9426,9 @@
     "MultiSkillDetailNum": [
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002807,
@@ -9010,7 +9508,9 @@
       "3",
       "80%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002808,
@@ -9035,7 +9535,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002808_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002809,
@@ -9069,7 +9571,9 @@
     "MultiSkillDetailNum": [
       "794.2%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002901,
@@ -9140,7 +9644,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002901_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002902,
@@ -9169,7 +9675,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002902_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002903,
@@ -9219,7 +9727,9 @@
       "20",
       "2600"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002904,
@@ -9250,7 +9760,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002905,
@@ -9281,7 +9793,9 @@
     "MultiSkillDetailNum": [
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002906,
@@ -9309,7 +9823,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002906_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002907,
@@ -9384,7 +9900,9 @@
       "100",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002908,
@@ -9409,7 +9927,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1002908_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002909,
@@ -9446,7 +9966,9 @@
       "25%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000613,
@@ -9477,7 +9999,9 @@
     "MultiSkillDetailNum": [
       "6"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000617,
@@ -9517,7 +10041,9 @@
       "100",
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003001,
@@ -9551,7 +10077,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003002,
@@ -9595,7 +10123,9 @@
       "0.5",
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003003,
@@ -9634,7 +10164,9 @@
       "255%",
       "8"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003004,
@@ -9665,7 +10197,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003005,
@@ -9696,7 +10230,9 @@
     "MultiSkillDetailNum": [
       "12%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003006,
@@ -9723,7 +10259,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003006_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003007,
@@ -9787,7 +10325,9 @@
       "60",
       "60"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003008,
@@ -9812,7 +10352,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003008_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003009,
@@ -9861,7 +10403,9 @@
       "50%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003101,
@@ -9905,7 +10449,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003101_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003102,
@@ -9950,7 +10496,9 @@
     "MultiSkillDetailNum": [
       "6.5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003103,
@@ -9994,7 +10542,9 @@
       "21",
       "30"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003104,
@@ -10027,7 +10577,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003105,
@@ -10066,7 +10618,9 @@
       "10",
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003106,
@@ -10100,7 +10654,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003106_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003107,
@@ -10195,7 +10751,9 @@
       "1",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003108,
@@ -10220,7 +10778,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003108_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003109,
@@ -10257,7 +10817,9 @@
       "25%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003201,
@@ -10295,7 +10857,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003202,
@@ -10325,7 +10889,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003202_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003203,
@@ -10355,7 +10921,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003203_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003204,
@@ -10389,7 +10957,9 @@
       "20%",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003205,
@@ -10420,7 +10990,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003206,
@@ -10448,7 +11020,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003207,
@@ -10489,7 +11063,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003207_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003208,
@@ -10514,7 +11090,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003208_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003209,
@@ -10551,7 +11129,9 @@
       "3",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003301,
@@ -10606,7 +11186,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003301_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003302,
@@ -10660,7 +11242,9 @@
       "30%",
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003303,
@@ -10708,7 +11292,9 @@
       "30",
       "8"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003304,
@@ -10742,7 +11328,9 @@
       "12%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003305,
@@ -10773,7 +11361,9 @@
     "MultiSkillDetailNum": [
       "40%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003306,
@@ -10802,7 +11392,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003306_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003307,
@@ -10882,7 +11474,9 @@
       "30%",
       "40"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003308,
@@ -10907,7 +11501,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003309,
@@ -10949,7 +11545,9 @@
       "20%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003401,
@@ -10998,7 +11596,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003401_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003402,
@@ -11026,7 +11626,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003402_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003403,
@@ -11058,7 +11660,9 @@
     "MultiSkillDetailNum": [
       "50%"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003404,
@@ -11089,7 +11693,9 @@
       "100%",
       "4"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003405,
@@ -11118,7 +11724,9 @@
     "MultiSkillDetailNum": [
       "30%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003406,
@@ -11145,7 +11753,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003406_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003407,
@@ -11173,7 +11783,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003407_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003408,
@@ -11198,7 +11810,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003408_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003409,
@@ -11229,7 +11843,9 @@
       "100%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003601,
@@ -11313,7 +11929,9 @@
       "50",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003602,
@@ -11352,7 +11970,9 @@
       "15",
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003603,
@@ -11400,7 +12020,9 @@
       "3",
       "10%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003604,
@@ -11429,7 +12051,9 @@
     "MultiSkillDetailNum": [
       "2.5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003605,
@@ -11468,7 +12092,9 @@
       "3",
       "6%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003606,
@@ -11500,7 +12126,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003606_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003607,
@@ -11559,7 +12187,9 @@
       "50",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003608,
@@ -11584,7 +12214,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003608_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003609,
@@ -11617,7 +12249,9 @@
       "25%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003701,
@@ -11668,7 +12302,9 @@
       "3",
       "25"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003702,
@@ -11696,7 +12332,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003702_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003703,
@@ -11774,7 +12412,9 @@
       "10",
       "120%"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003704,
@@ -11808,7 +12448,9 @@
       "30%",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003705,
@@ -11854,7 +12496,9 @@
       "1%",
       "100%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003706,
@@ -11884,7 +12528,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003706_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003707,
@@ -11932,7 +12578,9 @@
       "1",
       "30"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003708,
@@ -11957,7 +12605,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003708_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003709,
@@ -12000,7 +12650,9 @@
       "2",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003501,
@@ -12079,7 +12731,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003501_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003502,
@@ -12108,7 +12762,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003502_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003503,
@@ -12138,7 +12794,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003503_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003504,
@@ -12169,7 +12827,9 @@
     "MultiSkillDetailNum": [
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003505,
@@ -12206,7 +12866,9 @@
       "10%",
       "60%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003506,
@@ -12240,7 +12902,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003506_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003507,
@@ -12309,7 +12973,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003507_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003508,
@@ -12334,7 +13000,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003508_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003509,
@@ -12359,7 +13027,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003509_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003801,
@@ -12402,7 +13072,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003801_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003802,
@@ -12435,7 +13107,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003802_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003803,
@@ -12462,7 +13136,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003803_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003804,
@@ -12499,7 +13175,9 @@
       "32%",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003805,
@@ -12530,7 +13208,9 @@
     "MultiSkillDetailNum": [
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003806,
@@ -12558,7 +13238,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003806_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003807,
@@ -12603,7 +13285,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003807_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003808,
@@ -12628,7 +13312,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003808_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003809,
@@ -12665,7 +13351,9 @@
       "14",
       "100%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003901,
@@ -12725,7 +13413,9 @@
     "MultiSkillDetailNum": [
       "100"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003902,
@@ -12754,7 +13444,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003902_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003903,
@@ -12819,7 +13511,9 @@
       "650",
       "10"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003904,
@@ -12859,7 +13553,9 @@
       "5",
       "0.5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003905,
@@ -12893,7 +13589,9 @@
       "4",
       "4"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003906,
@@ -12920,7 +13618,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003906_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003907,
@@ -12975,7 +13675,9 @@
       "10%",
       "40%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003908,
@@ -13000,7 +13702,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1003908_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003909,
@@ -13046,7 +13750,9 @@
       "15%",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004001,
@@ -13098,7 +13804,9 @@
       "20%",
       "4"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004002,
@@ -13136,7 +13844,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004002_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004003,
@@ -13174,7 +13884,9 @@
       "85%",
       "14"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004004,
@@ -13209,7 +13921,9 @@
       "5.5",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004005,
@@ -13238,7 +13952,9 @@
     "MultiSkillDetailNum": [
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004006,
@@ -13265,7 +13981,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004006_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004007,
@@ -13404,7 +14122,9 @@
       "20%",
       "4"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004008,
@@ -13429,7 +14149,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004008_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004009,
@@ -13457,7 +14179,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004009_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004101,
@@ -13495,7 +14219,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004101_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004102,
@@ -13528,7 +14254,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004102_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004103,
@@ -13575,7 +14303,9 @@
       "30",
       "30%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004104,
@@ -13615,7 +14345,9 @@
       "30",
       "22"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004105,
@@ -13649,7 +14381,9 @@
       "10%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004106,
@@ -13678,7 +14412,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004106_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004107,
@@ -13767,7 +14503,9 @@
       "100",
       "400"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004108,
@@ -13792,7 +14530,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004108_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004109,
@@ -13832,7 +14572,9 @@
       "50%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004201,
@@ -13888,7 +14630,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004202,
@@ -13920,7 +14664,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004202_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004203,
@@ -13960,7 +14706,9 @@
       "120%",
       "120%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004204,
@@ -13991,7 +14739,9 @@
     "MultiSkillDetailNum": [
       "3"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004205,
@@ -14034,7 +14784,9 @@
       "3",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004206,
@@ -14061,7 +14813,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004207,
@@ -14199,7 +14953,9 @@
       "100",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004208,
@@ -14224,7 +14980,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004208_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004209,
@@ -14264,7 +15022,9 @@
       "15",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004301,
@@ -14318,7 +15078,9 @@
       "4",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004302,
@@ -14346,7 +15108,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004302_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004303,
@@ -14373,7 +15137,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004303_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004304,
@@ -14404,7 +15170,9 @@
       "50%",
       "25%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004305,
@@ -14437,7 +15205,9 @@
       "4",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004306,
@@ -14465,7 +15235,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004306_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004307,
@@ -14506,7 +15278,9 @@
       "10%",
       "25%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004308,
@@ -14531,7 +15305,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004309,
@@ -14571,7 +15347,9 @@
       "15%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004401,
@@ -14615,7 +15393,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004401_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004402,
@@ -14654,7 +15434,9 @@
     "MultiSkillDetailNum": [
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004403,
@@ -14712,7 +15494,9 @@
       "40%",
       "20%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004404,
@@ -14755,7 +15539,9 @@
       "20",
       "10%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004405,
@@ -14810,7 +15596,9 @@
       "1",
       "150%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004406,
@@ -14837,7 +15625,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004406_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004407,
@@ -14914,7 +15704,9 @@
       "30",
       "3"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004408,
@@ -14939,7 +15731,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004408_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004409,
@@ -14973,7 +15767,9 @@
       "25%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004501,
@@ -15031,7 +15827,9 @@
     "MultiSkillDetailNum": [
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004502,
@@ -15060,7 +15858,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004502_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004503,
@@ -15099,7 +15899,9 @@
       "24%",
       "30"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004504,
@@ -15133,7 +15935,9 @@
       "2",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004505,
@@ -15170,7 +15974,9 @@
       "25%",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004506,
@@ -15203,7 +16009,9 @@
     "MultiSkillDetailNum": [
       "100"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004507,
@@ -15246,7 +16054,9 @@
       "40",
       "30"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004508,
@@ -15271,7 +16081,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004508_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004509,
@@ -15303,7 +16115,9 @@
       "15%",
       "25%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004410,
@@ -15340,7 +16154,9 @@
       "0.12%",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004510,
@@ -15371,7 +16187,9 @@
       "1880.74%",
       "0.12%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004601,
@@ -15420,7 +16238,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004601_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004602,
@@ -15472,7 +16292,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004602_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004603,
@@ -15516,7 +16338,9 @@
       "30",
       "2"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004604,
@@ -15547,7 +16371,9 @@
     "MultiSkillDetailNum": [
       "200%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004605,
@@ -15593,7 +16419,9 @@
       "2",
       "25%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004606,
@@ -15628,7 +16456,9 @@
     "MultiSkillDetailNum": [
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004607,
@@ -15743,7 +16573,9 @@
       "100",
       "5"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004608,
@@ -15768,7 +16600,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004608_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004609,
@@ -15801,7 +16635,9 @@
       "20",
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004610,
@@ -15830,7 +16666,9 @@
     "MultiSkillDetailNum": [
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004701,
@@ -15888,7 +16726,9 @@
       "1",
       "15%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004702,
@@ -15947,7 +16787,9 @@
       "5",
       "25%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004703,
@@ -15989,7 +16831,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004703_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004704,
@@ -16022,7 +16866,9 @@
       "2",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004705,
@@ -16059,7 +16905,9 @@
       "25%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004706,
@@ -16092,7 +16940,9 @@
     "MultiSkillDetailNum": [
       "150"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004707,
@@ -16161,7 +17011,9 @@
       "60%",
       "110%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004708,
@@ -16186,7 +17038,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004708_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004709,
@@ -16215,7 +17069,9 @@
     "MultiSkillDetailNum": [
       "500%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004710,
@@ -16248,7 +17104,9 @@
       "0.12%",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000110,
@@ -16273,7 +17131,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000210,
@@ -16298,7 +17158,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000310,
@@ -16323,7 +17185,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000410,
@@ -16348,7 +17212,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000510,
@@ -16373,7 +17239,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000610,
@@ -16398,7 +17266,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000710,
@@ -16423,7 +17293,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000810,
@@ -16448,7 +17320,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1000910,
@@ -16473,7 +17347,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001010,
@@ -16498,7 +17374,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001110,
@@ -16523,7 +17401,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001210,
@@ -16548,7 +17428,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001410,
@@ -16573,7 +17455,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001510,
@@ -16598,7 +17482,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001610,
@@ -16623,7 +17509,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001710,
@@ -16648,7 +17536,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001810,
@@ -16673,7 +17563,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001910,
@@ -16698,7 +17590,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002010,
@@ -16723,7 +17617,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002110,
@@ -16748,7 +17644,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002210,
@@ -16773,7 +17671,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002310,
@@ -16798,7 +17698,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002410,
@@ -16823,7 +17725,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002510,
@@ -16848,7 +17752,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002610,
@@ -16873,7 +17779,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1001310,
@@ -16898,7 +17806,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002710,
@@ -16923,7 +17833,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002810,
@@ -16948,7 +17860,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1002910,
@@ -16973,7 +17887,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003010,
@@ -16998,7 +17914,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003110,
@@ -17023,7 +17941,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003210,
@@ -17048,7 +17968,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003310,
@@ -17073,7 +17995,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003410,
@@ -17098,7 +18022,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003610,
@@ -17123,7 +18049,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003710,
@@ -17148,7 +18076,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003510,
@@ -17173,7 +18103,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003810,
@@ -17198,7 +18130,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1003910,
@@ -17223,7 +18157,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004010,
@@ -17248,7 +18184,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004110,
@@ -17273,7 +18211,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004210,
@@ -17298,7 +18238,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004310,
@@ -17323,7 +18265,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004801,
@@ -17389,7 +18333,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004801_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004802,
@@ -17430,7 +18376,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004802_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004803,
@@ -17500,7 +18448,9 @@
       "31",
       "31"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004804,
@@ -17537,7 +18487,9 @@
       "30",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004805,
@@ -17568,7 +18520,9 @@
       "20%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004806,
@@ -17608,7 +18562,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004806_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004807,
@@ -17671,7 +18627,9 @@
       "12",
       "10"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004808,
@@ -17696,7 +18654,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004808_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004809,
@@ -17743,7 +18703,9 @@
       "0.2",
       "2.5%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004810,
@@ -17775,7 +18737,9 @@
     "MultiSkillDetailNum": [
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004901,
@@ -17910,7 +18874,9 @@
       "2",
       "3"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004902,
@@ -17963,7 +18929,9 @@
       "100",
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004903,
@@ -18038,7 +19006,9 @@
       "30",
       "6"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004904,
@@ -18081,7 +19051,9 @@
       "0.5",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004905,
@@ -18124,7 +19096,9 @@
       "5",
       "5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004906,
@@ -18164,7 +19138,9 @@
       "2",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004907,
@@ -18224,7 +19200,9 @@
       "20",
       "100"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004908,
@@ -18249,7 +19227,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1004908_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004909,
@@ -18286,7 +19266,9 @@
       "25",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1004910,
@@ -18320,7 +19302,9 @@
       "8",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005001,
@@ -18354,7 +19338,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005002,
@@ -18398,7 +19384,9 @@
       "20",
       "1"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005003,
@@ -18454,7 +19442,9 @@
       "10",
       "20"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005004,
@@ -18494,7 +19484,9 @@
       "25%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005005,
@@ -18534,7 +19526,9 @@
       "2",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005006,
@@ -18569,7 +19563,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005007,
@@ -18656,7 +19652,9 @@
       "3",
       "50"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005008,
@@ -18681,7 +19679,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005008_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005009,
@@ -18721,7 +19721,9 @@
       "50%",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005010,
@@ -18746,7 +19748,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005101,
@@ -18798,7 +19802,9 @@
       "5",
       "50"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005102,
@@ -18842,7 +19848,9 @@
     "MultiSkillDetailNum": [
       "50"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005103,
@@ -18876,7 +19884,9 @@
       "20",
       "100"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005104,
@@ -18907,7 +19917,9 @@
       "20",
       "100"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005105,
@@ -18952,7 +19964,9 @@
       "2%",
       "50%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005106,
@@ -18979,7 +19993,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005106_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005107,
@@ -19062,7 +20078,9 @@
       "10",
       "60"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005108,
@@ -19087,7 +20105,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005108_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005109,
@@ -19125,7 +20145,9 @@
       "1",
       "2"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005110,
@@ -19153,7 +20175,9 @@
       "1880.74%",
       "0.12%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005201,
@@ -19240,7 +20264,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005202,
@@ -19276,7 +20302,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005202_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005203,
@@ -19311,7 +20339,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005203_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005204,
@@ -19348,7 +20378,9 @@
       "102%",
       "30%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005205,
@@ -19373,7 +20405,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005205_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005206,
@@ -19400,7 +20434,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005207,
@@ -19440,7 +20476,9 @@
       "10",
       "10"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005208,
@@ -19465,7 +20503,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005208_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005209,
@@ -19496,7 +20536,9 @@
       "20%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005210,
@@ -19521,7 +20563,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005210_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005301,
@@ -19578,7 +20622,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005301_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005302,
@@ -19626,7 +20672,9 @@
     "MultiSkillDetailNum": [
       "150%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005303,
@@ -19665,7 +20713,9 @@
       "30%",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005304,
@@ -19702,7 +20752,9 @@
       "20",
       "12"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005305,
@@ -19741,7 +20793,9 @@
       "8",
       "40"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005306,
@@ -19773,7 +20827,9 @@
     "MultiSkillDetailNum": [
       "12"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005307,
@@ -19842,7 +20898,9 @@
       "100",
       "40"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005308,
@@ -19867,7 +20925,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005309,
@@ -19904,7 +20964,9 @@
       "16",
       "40%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005310,
@@ -19935,7 +20997,9 @@
       "0.12%",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005401,
@@ -19991,7 +21055,9 @@
       "20%",
       "20%"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005402,
@@ -20026,7 +21092,9 @@
       "50",
       "50"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005403,
@@ -20060,7 +21128,9 @@
       "1",
       "25"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005404,
@@ -20095,7 +21165,9 @@
       "12%",
       "36%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005405,
@@ -20128,7 +21200,9 @@
       "6",
       "6"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005406,
@@ -20162,7 +21236,9 @@
       "1",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005407,
@@ -20268,7 +21344,9 @@
       "1",
       "1"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005408,
@@ -20293,7 +21371,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006008_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005409,
@@ -20328,7 +21408,9 @@
       "20",
       "20%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005410,
@@ -20353,7 +21435,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006010_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005501,
@@ -20412,7 +21496,9 @@
       "3",
       "3"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005502,
@@ -20441,7 +21527,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005502_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005503,
@@ -20469,7 +21557,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005503_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005504,
@@ -20498,7 +21588,9 @@
     "MultiSkillDetailNum": [
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005505,
@@ -20529,7 +21621,9 @@
       "20%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005506,
@@ -20557,7 +21651,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005506_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005507,
@@ -20681,7 +21777,9 @@
       "120",
       "100"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005508,
@@ -20706,7 +21804,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005508_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005509,
@@ -20739,7 +21839,9 @@
       "25",
       "14"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005510,
@@ -20764,7 +21866,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005510_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005701,
@@ -20802,7 +21906,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005701_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005702,
@@ -20835,7 +21941,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005702_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005703,
@@ -20874,7 +21982,9 @@
       "12%",
       "30"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005704,
@@ -20919,7 +22029,9 @@
       "80%",
       "240%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005705,
@@ -20956,7 +22068,9 @@
       "1",
       "10"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005706,
@@ -20984,7 +22098,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005706_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005707,
@@ -21054,7 +22170,9 @@
       "100",
       "102"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005708,
@@ -21079,7 +22197,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005708_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005709,
@@ -21128,7 +22248,9 @@
       "6",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005710,
@@ -21153,7 +22275,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005801,
@@ -21223,7 +22347,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005801_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005802,
@@ -21265,7 +22391,9 @@
     "MultiSkillDetailNum": [
       "45"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005803,
@@ -21294,7 +22422,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005803_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005804,
@@ -21340,7 +22470,9 @@
       "15",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005805,
@@ -21380,7 +22512,9 @@
       "5%",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005806,
@@ -21419,7 +22553,9 @@
       "30",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005807,
@@ -21532,7 +22668,9 @@
       "100",
       "100%"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005808,
@@ -21557,7 +22695,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005808_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005809,
@@ -21590,7 +22730,9 @@
     "MultiSkillDetailNum": [
       "800%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005810,
@@ -21624,7 +22766,9 @@
       "0.12%",
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005901,
@@ -21687,7 +22831,9 @@
       "100",
       "100"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005902,
@@ -21739,7 +22885,9 @@
       "100",
       "100"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005903,
@@ -21790,7 +22938,9 @@
       "1",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005904,
@@ -21835,7 +22985,9 @@
       "5",
       "0.5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005905,
@@ -21876,7 +23028,9 @@
       "4",
       "15"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005906,
@@ -21923,7 +23077,9 @@
       "1",
       "0.5"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005907,
@@ -22029,7 +23185,9 @@
       "36",
       "1800"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005908,
@@ -22054,7 +23212,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005908_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005909,
@@ -22083,7 +23243,9 @@
     "MultiSkillDetailNum": [
       "795%"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1005910,
@@ -22108,7 +23270,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1005910_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006101,
@@ -22174,7 +23338,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006101_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006102,
@@ -22213,7 +23379,9 @@
       "6%",
       "3"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006103,
@@ -22260,7 +23428,9 @@
       "3",
       "45"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006104,
@@ -22303,7 +23473,9 @@
       "20%",
       "30"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006105,
@@ -22338,7 +23510,9 @@
       "30",
       "16"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006106,
@@ -22394,7 +23568,9 @@
     "MultiSkillDetailNum": [
       "1"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006107,
@@ -22496,7 +23672,9 @@
       "2",
       "50"
     ],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006108,
@@ -22521,7 +23699,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006108_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006109,
@@ -22558,7 +23738,9 @@
       "20%",
       "20"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006110,
@@ -22583,7 +23765,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006201,
@@ -22685,7 +23869,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006201_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006202,
@@ -22719,7 +23905,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006202_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006203,
@@ -22769,7 +23957,9 @@
       "6",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006204,
@@ -22809,7 +23999,9 @@
       "10",
       "25"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006205,
@@ -22870,7 +24062,9 @@
       "100%",
       "12"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006206,
@@ -22944,7 +24138,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006206_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006207,
@@ -23045,7 +24241,9 @@
       "200",
       "200"
     ],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006208,
@@ -23070,7 +24268,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006208_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006209,
@@ -23106,7 +24306,9 @@
       "20%",
       "8"
     ],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006210,
@@ -23131,7 +24333,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006210_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006301,
@@ -23165,7 +24369,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006301_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006302,
@@ -23192,7 +24398,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006302_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006303,
@@ -23222,7 +24430,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006303_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006304,
@@ -23247,7 +24457,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006304_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006305,
@@ -23272,7 +24484,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006305_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006306,
@@ -23301,7 +24515,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006306_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 1
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006307,
@@ -23343,7 +24559,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006307_MultiSkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 2
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006308,
@@ -23368,7 +24586,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006308_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006309,
@@ -23393,7 +24613,9 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1006309_MultiSkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
   },
   {
     "Id": 1006310,
@@ -23418,6 +24640,1325 @@
     "SkillResumeNum": [],
     "MultiSkillDescribe": "Skill_1000001_SkillDescribe",
     "MultiSkillDetailNum": [],
-    "SkillShowTagType": 0
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006401,
+    "SkillGroupId": 1513,
+    "SkillType": 1,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006401_SkillName",
+    "SkillLevelGroupId": 1006401,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1513001001,
+      1513001002,
+      1513002001,
+      1513002002,
+      1513002003,
+      1513002004,
+      1513003001,
+      1513003002,
+      1513012001,
+      1513012002,
+      1513012003,
+      1513012004,
+      1513601001,
+      1513201001,
+      1513201002,
+      1513201003,
+      1513201004,
+      1513666005
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorGun.SP_IconNorGun",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinC1_UI.T_IconYinlinC1_UI",
+    "SortIndex": 1,
+    "SkillDescribe": "Skill_1006401_SkillDescribe",
+    "SkillResume": "Skill_1006401_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006401_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006402,
+    "SkillGroupId": 1513,
+    "SkillType": 2,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006402_SkillName",
+    "SkillLevelGroupId": 1006402,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1513301001,
+      1513301002,
+      15136660030,
+      15136660031
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierB1.SP_IconLuxierB1",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinB1_UI.T_IconYinlinB1_UI",
+    "SortIndex": 2,
+    "SkillDescribe": "Skill_1006402_SkillDescribe",
+    "SkillResume": "Skill_1006402_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "30%"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006402_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "30%"
+    ],
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006403,
+    "SkillGroupId": 1513,
+    "SkillType": 3,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006403_SkillName",
+    "SkillLevelGroupId": 1006403,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      15134010010,
+      15134010020,
+      15134010011,
+      15134010021
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierC1.SP_IconLuxierC1",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinA1_UI.T_IconYinlinA1_UI",
+    "SortIndex": 3,
+    "SkillDescribe": "Skill_1006403_SkillDescribe",
+    "SkillResume": "Skill_1006403_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "30",
+      "50%",
+      "100%",
+      "0.5%",
+      "80%",
+      "0.75%",
+      "120%"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006403_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "30",
+      "50%",
+      "100%",
+      "0.5%",
+      "80%",
+      "0.75%",
+      "120%"
+    ],
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006404,
+    "SkillGroupId": 1513,
+    "SkillType": 4,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006404_SkillName",
+    "SkillLevelGroupId": 1006404,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierD1.SP_IconLuxierD1",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD2_UI.T_IconYinlinD2_UI",
+    "SortIndex": 6,
+    "SkillDescribe": "Skill_1006404_SkillDescribe",
+    "SkillResume": "Skill_1006404_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "50%",
+      "1",
+      "10"
+    ],
+    "SkillResumeNum": [
+      "50%",
+      "1",
+      "10"
+    ],
+    "MultiSkillDescribe": "Skill_1006404_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "50%",
+      "1",
+      "10"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006405,
+    "SkillGroupId": 1513,
+    "SkillType": 4,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006405_SkillName",
+    "SkillLevelGroupId": 1006405,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierD2.SP_IconLuxierD2",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD2_UI.T_IconYinlinD2_UI",
+    "SortIndex": 7,
+    "SkillDescribe": "Skill_1006405_SkillDescribe",
+    "SkillResume": "Skill_1006405_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "10%"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006405_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "10%"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006406,
+    "SkillGroupId": 1513,
+    "SkillType": 5,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006406_SkillName",
+    "SkillLevelGroupId": 1006406,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1513501001,
+      1513501002
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierQTE.SP_IconLuxierQTE",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinQTE_UI.T_IconYinlinQTE_UI",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006406_SkillDescribe",
+    "SkillResume": "Skill_1006406_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "30%"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006406_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "30%"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006407,
+    "SkillGroupId": 1513,
+    "SkillType": 6,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006407_SkillName",
+    "SkillLevelGroupId": 1006407,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      15131030010,
+      15131030020,
+      15131040010,
+      15131050010,
+      15131050020,
+      15131030011,
+      15131030021,
+      15131040011,
+      15131050011,
+      15131050021,
+      1513901002,
+      1513800001,
+      1513815005,
+      1513304001
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierY.SP_IconLuxierY",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD1_UI.T_IconYinlinD1_UI",
+    "SortIndex": 5,
+    "SkillDescribe": "Skill_1006407_SkillDescribe",
+    "SkillResume": "Skill_1006407_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "0.8%",
+      "20%",
+      "0.8%",
+      "20%",
+      "100",
+      "50",
+      "50",
+      "5",
+      "4",
+      "5",
+      "10",
+      "3",
+      "15%",
+      "31.5%",
+      "1",
+      "70%",
+      "10%"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006407_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "0.8%",
+      "20%",
+      "0.8%",
+      "20%",
+      "100",
+      "50",
+      "50",
+      "5",
+      "4",
+      "5",
+      "10",
+      "3",
+      "15%",
+      "31.5%",
+      "1",
+      "70%",
+      "10%"
+    ],
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006408,
+    "SkillGroupId": 1513,
+    "SkillType": 7,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006408_SkillName",
+    "SkillLevelGroupId": 1006408,
+    "LeftSkillEffect": 1,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierY.SP_IconLuxierY",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD2_UI.T_IconYinlinD2_UI",
+    "SortIndex": 8,
+    "SkillDescribe": "Skill_1006408_SkillDescribe",
+    "SkillResume": "Skill_1006408_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006408_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006409,
+    "SkillGroupId": 1513,
+    "SkillType": 11,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006409_SkillName",
+    "SkillLevelGroupId": 1006409,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLuxier/SP_IconLuxierT.SP_IconLuxierT",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinQTE_UI.T_IconYinlinQTE_UI",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006409_SkillDescribe",
+    "SkillResume": "Skill_1006409_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "25%",
+      "30"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006409_MultiSkillDescribe",
+    "MultiSkillDetailNum": [
+      "25%",
+      "30"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006410,
+    "SkillGroupId": 1513,
+    "SkillType": 12,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006410_SkillName",
+    "SkillLevelGroupId": 1006410,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakGun.SP_IconWeakPointBreakGun",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinQTE_UI.T_IconYinlinQTE_UI",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006410_SkillDescribe",
+    "SkillResume": "Skill_1006410_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "8"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006410_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "8"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006501,
+    "SkillGroupId": 1213,
+    "SkillType": 1,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006501_SkillName",
+    "SkillLevelGroupId": 1006501,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1213001001,
+      1213002001,
+      1213002002,
+      1213003001,
+      1213004001,
+      1213004002,
+      1213005001,
+      1213009001,
+      1213009002,
+      12131010010,
+      12131020010,
+      12131020020,
+      12131020030,
+      12131030010,
+      12131030020,
+      12131040010,
+      12131040020,
+      12131040030,
+      12131040040,
+      12131040050,
+      12131050010,
+      12131050020,
+      12131060010,
+      12131060020,
+      12131060030,
+      1213107001,
+      1213109001,
+      1213109002,
+      1213109003,
+      12131010011,
+      12131020011,
+      12131020021,
+      12131020031,
+      12131030011,
+      12131030021,
+      12131040011,
+      12131040021,
+      12131040031,
+      12131040041,
+      12131040051,
+      12131050011,
+      12131050021,
+      12131060011,
+      12131060021,
+      12131060031,
+      12131011010,
+      12131021010,
+      12131021020,
+      12131021030,
+      12131041010,
+      12131041020,
+      12131041030,
+      12131041040,
+      12131041050,
+      12131051010,
+      12131051020,
+      12131061010,
+      12131061020,
+      12131061030,
+      1213109101,
+      1213109102,
+      1213109103,
+      12131011011,
+      12131021011,
+      12131021021,
+      12131021031,
+      12131041011,
+      12131041021,
+      12131041031,
+      12131041041,
+      12131041051,
+      12131051011,
+      12131051021,
+      12131061011,
+      12131061021,
+      12131061031
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorMagic.SP_IconNorMagic",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinC1_UI.T_IconYinlinC1_UI",
+    "SortIndex": 1,
+    "SkillDescribe": "Skill_1006501_SkillDescribe",
+    "SkillResume": "Skill_1006501_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006501_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006502,
+    "SkillGroupId": 1213,
+    "SkillType": 2,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006502_SkillName",
+    "SkillLevelGroupId": 1006502,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1213011001,
+      1213011003,
+      1213111001,
+      1213111002
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaB1.SP_IconAnnaB1",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinB1_UI.T_IconYinlinB1_UI",
+    "SortIndex": 2,
+    "SkillDescribe": "Skill_1006502_SkillDescribe",
+    "SkillResume": "Skill_1006502_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006502_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006503,
+    "SkillGroupId": 1213,
+    "SkillType": 3,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006503_SkillName",
+    "SkillLevelGroupId": 1006503,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      12130310010,
+      12130310011
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaC1.SP_IconAnnaC1",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinA1_UI.T_IconYinlinA1_UI",
+    "SortIndex": 3,
+    "SkillDescribe": "Skill_1006503_SkillDescribe",
+    "SkillResume": "Skill_1006503_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006503_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 1,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006504,
+    "SkillGroupId": 1213,
+    "SkillType": 4,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006504_SkillName",
+    "SkillLevelGroupId": 1006504,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaD1.SP_IconAnnaD1",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD2_UI.T_IconYinlinD2_UI",
+    "SortIndex": 6,
+    "SkillDescribe": "Skill_1006504_SkillDescribe",
+    "SkillResume": "Skill_1006504_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "8",
+      "40",
+      "30",
+      "40",
+      "8",
+      "40",
+      "30",
+      "40",
+      "8"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006504_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "8",
+      "40",
+      "30",
+      "40",
+      "8",
+      "40",
+      "30",
+      "40",
+      "8"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006505,
+    "SkillGroupId": 1213,
+    "SkillType": 4,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006505_SkillName",
+    "SkillLevelGroupId": 1006505,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaD2.SP_IconAnnaD2",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD2_UI.T_IconYinlinD2_UI",
+    "SortIndex": 7,
+    "SkillDescribe": "Skill_1006505_SkillDescribe",
+    "SkillResume": "Skill_1006505_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "3000",
+      "2000",
+      "20",
+      "30%",
+      "20"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006505_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "3000",
+      "2000",
+      "20",
+      "30%",
+      "20"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006506,
+    "SkillGroupId": 1213,
+    "SkillType": 5,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006506_SkillName",
+    "SkillLevelGroupId": 1006506,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1213201001,
+      1213201002
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaQTE.SP_IconAnnaQTE",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinQTE_UI.T_IconYinlinQTE_UI",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006506_SkillDescribe",
+    "SkillResume": "Skill_1006506_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006506_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006507,
+    "SkillGroupId": 1213,
+    "SkillType": 6,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006507_SkillName",
+    "SkillLevelGroupId": 1006507,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 10,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      1213601002,
+      1213601003,
+      1213012001,
+      1213012002,
+      1213012003,
+      12131120010,
+      12131120020,
+      12131120030,
+      12131121010,
+      12131121020,
+      12131121030,
+      12131120011,
+      12131120021,
+      12131120031,
+      12131121011,
+      12131121021,
+      12131121031
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaY.SP_IconAnnaY",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD1_UI.T_IconYinlinD1_UI",
+    "SortIndex": 5,
+    "SkillDescribe": "Skill_1006507_SkillDescribe",
+    "SkillResume": "Skill_1006507_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "100",
+      "40",
+      "2",
+      "1",
+      "10",
+      "8",
+      "40",
+      "8",
+      "1%",
+      "40%",
+      "16",
+      "100%",
+      "10%",
+      "8",
+      "40",
+      "30",
+      "100",
+      "2%",
+      "100",
+      "100",
+      "100",
+      "70",
+      "30",
+      "100",
+      "0"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006507_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "100",
+      "40",
+      "2",
+      "1",
+      "10",
+      "8",
+      "40",
+      "8",
+      "1%",
+      "40%",
+      "16",
+      "100%",
+      "10%",
+      "8",
+      "40",
+      "30",
+      "100",
+      "2%",
+      "100",
+      "100",
+      "100",
+      "70",
+      "30",
+      "100",
+      "0"
+    ],
+    "SkillShowTagType": 2,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006508,
+    "SkillGroupId": 1213,
+    "SkillType": 7,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006508_SkillName",
+    "SkillLevelGroupId": 1006508,
+    "LeftSkillEffect": 1,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaY.SP_IconAnnaY",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinD2_UI.T_IconYinlinD2_UI",
+    "SortIndex": 8,
+    "SkillDescribe": "Skill_1006508_SkillDescribe",
+    "SkillResume": "Skill_1006508_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006508_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006509,
+    "SkillGroupId": 1213,
+    "SkillType": 11,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006509_SkillName",
+    "SkillLevelGroupId": 1006509,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconAnna/SP_IconAnnaT.SP_IconAnnaT",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinQTE_UI.T_IconYinlinQTE_UI",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006509_SkillDescribe",
+    "SkillResume": "Skill_1006509_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "15",
+      "25",
+      "16",
+      "15",
+      "16",
+      "40"
+    ],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006509_SkillDescribe",
+    "MultiSkillDetailNum": [
+      "15",
+      "25",
+      "16",
+      "15",
+      "16",
+      "40"
+    ],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006510,
+    "SkillGroupId": 1213,
+    "SkillType": 12,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006510_SkillName",
+    "SkillLevelGroupId": 1006510,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakMagic.SP_IconWeakPointBreakMagic",
+    "EffectSkillPath": "/Game/Aki/Effect/Texture/Icon/IconSkill/T_IconYinlinQTE_UI.T_IconYinlinQTE_UI",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006510_SkillDescribe",
+    "SkillResume": "Skill_1006510_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006510_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006601,
+    "SkillGroupId": 7101,
+    "SkillType": 1,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006601_SkillName",
+    "SkillLevelGroupId": 1006601,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 3,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      71013101010,
+      71013101011,
+      71013101012,
+      71013101013,
+      71013101020,
+      71013101021,
+      71013101022,
+      71013101023,
+      71013101050,
+      71013101051,
+      71013101052,
+      71013101053,
+      71013301160,
+      71013301161,
+      71013301162,
+      71013301163,
+      71013301040,
+      71013301041,
+      71013301042,
+      71013301043,
+      71013501020,
+      71013501021,
+      71013501022,
+      71013501023
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMecha/SP_IconMechaFightA.SP_IconMechaFightA",
+    "EffectSkillPath": "",
+    "SortIndex": 1,
+    "SkillDescribe": "Skill_1006601_SkillDescribe",
+    "SkillResume": "Skill_1006601_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006601_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_tansuopugong.VideoMecha_tansuopugong",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006602,
+    "SkillGroupId": 7101,
+    "SkillType": 2,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006602_SkillName",
+    "SkillLevelGroupId": 1006602,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 3,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      71013401050,
+      71013401051,
+      71013401052,
+      71013401053,
+      71013401010,
+      71013401011,
+      71013401012,
+      71013401013
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMecha/SP_IconMechaFightB.SP_IconMechaFightB",
+    "EffectSkillPath": "",
+    "SortIndex": 2,
+    "SkillDescribe": "Skill_1006602_SkillDescribe",
+    "SkillResume": "Skill_1006602_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "4",
+      "8"
+    ],
+    "SkillResumeNum": [
+      "4",
+      "8"
+    ],
+    "MultiSkillDescribe": "Skill_1006602_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_tansuojineng.VideoMecha_tansuojineng",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006603,
+    "SkillGroupId": 7101,
+    "SkillType": 1,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006603_SkillName",
+    "SkillLevelGroupId": 1006603,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 5,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      71012101010,
+      71012101011,
+      71012101012,
+      71012101013,
+      71012102010,
+      71012102011,
+      71012102012,
+      71012102013,
+      71012102020,
+      71012102021,
+      71012102022,
+      71012102023,
+      71012102030,
+      71012102031,
+      71012102032,
+      71012102033,
+      71012103010,
+      71012103011,
+      71012103012,
+      71012103013,
+      71012103020,
+      71012103021,
+      71012103022,
+      71012103023,
+      71012104010,
+      71012104011,
+      71012104012,
+      71012104013,
+      71012104020,
+      71012104021,
+      71012104022,
+      71012104023,
+      71012501010,
+      71012501011,
+      71012501012,
+      71012501013,
+      71012901010,
+      71012901011,
+      71012901012,
+      71012901013
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMechaSuikai/SP_IconMechaSuikaiA1.SP_IconMechaSuikaiA1",
+    "EffectSkillPath": "",
+    "SortIndex": 3,
+    "SkillDescribe": "Skill_1006603_SkillDescribe",
+    "SkillResume": "Skill_1006603_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006603_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_jianmiepugong.VideoMecha_jianmiepugong",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006604,
+    "SkillGroupId": 7101,
+    "SkillType": 2,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006604_SkillName",
+    "SkillLevelGroupId": 1006604,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 5,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      71012403010,
+      71012403011,
+      71012403012,
+      71012403013
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMechaSuikai/SP_IconMechaSuikaiB1.SP_IconMechaSuikaiB1",
+    "EffectSkillPath": "",
+    "SortIndex": 4,
+    "SkillDescribe": "Skill_1006604_SkillDescribe",
+    "SkillResume": "Skill_1006604_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "30",
+      "30",
+      "100%"
+    ],
+    "SkillResumeNum": [
+      "30",
+      "30",
+      "100%"
+    ],
+    "MultiSkillDescribe": "Skill_1006604_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_jianmiejineng.VideoMecha_jianmiejineng",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006605,
+    "SkillGroupId": 7101,
+    "SkillType": 3,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006605_SkillName",
+    "SkillLevelGroupId": 1006605,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 5,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      71012801010,
+      71012801011,
+      71012801012,
+      71012801013,
+      71012801020,
+      71012801021,
+      71012801022,
+      71012801023,
+      71012701010,
+      71012701011,
+      71012701012,
+      71012701013,
+      71012501020,
+      71012501021,
+      71012501022,
+      71012501023
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMechaSuikai/SP_IconMechaSuikaiC1.SP_IconMechaSuikaiC1",
+    "EffectSkillPath": "",
+    "SortIndex": 5,
+    "SkillDescribe": "Skill_1006605_SkillDescribe",
+    "SkillResume": "Skill_1006605_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "80%",
+      "25",
+      "25",
+      "4"
+    ],
+    "SkillResumeNum": [
+      "80%",
+      "25",
+      "25",
+      "4"
+    ],
+    "MultiSkillDescribe": "Skill_1006605_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 1,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_dazhao.VideoMecha_dazhao",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006606,
+    "SkillGroupId": 7101,
+    "SkillType": 6,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006606_SkillName",
+    "SkillLevelGroupId": 1006606,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 5,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [
+      71012404010,
+      71012404011,
+      71012404012,
+      71012404013,
+      71012601000,
+      71012601001,
+      71012601002,
+      71012601003,
+      71012601070,
+      71012601071,
+      71012601072,
+      71012601073,
+      71012601030,
+      71012601031,
+      71012601032,
+      71012601033,
+      71012601040,
+      71012601041,
+      71012601042,
+      71012601043
+    ],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMechaSuikai/SP_IconMechaSuikaiY.SP_IconMechaSuikaiY",
+    "EffectSkillPath": "",
+    "SortIndex": 7,
+    "SkillDescribe": "Skill_1006606_SkillDescribe",
+    "SkillResume": "Skill_1006606_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "4",
+      "14",
+      "100",
+      "200"
+    ],
+    "SkillResumeNum": [
+      "4",
+      "14",
+      "100",
+      "200"
+    ],
+    "MultiSkillDescribe": "Skill_1006606_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 2,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_huilu.VideoMecha_huilu",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006607,
+    "SkillGroupId": 7101,
+    "SkillType": 5,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006607_SkillName",
+    "SkillLevelGroupId": 1006607,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMechaSuikai/SP_IconMechaSuikaiQTE.SP_IconMechaSuikaiQTE",
+    "EffectSkillPath": "",
+    "SortIndex": 6,
+    "SkillDescribe": "Skill_1006607_SkillDescribe",
+    "SkillResume": "Skill_1006607_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006607_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_bianzounan.VideoMecha_bianzounan",
+    "SkillVideoFemale": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_bianzounv.VideoMecha_bianzounv"
+  },
+  {
+    "Id": 1006608,
+    "SkillGroupId": 7101,
+    "SkillType": 11,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006608_SkillName",
+    "SkillLevelGroupId": 1006608,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMechaSuikai/SP_IconMechaSuikaiT.SP_IconMechaSuikaiT",
+    "EffectSkillPath": "",
+    "SortIndex": 8,
+    "SkillDescribe": "Skill_1006608_SkillDescribe",
+    "SkillResume": "Skill_1006608_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "38%",
+      "14"
+    ],
+    "SkillResumeNum": [
+      "38%",
+      "14"
+    ],
+    "MultiSkillDescribe": "Skill_1006608_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006609,
+    "SkillGroupId": 7101,
+    "SkillType": 12,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006609_SkillName",
+    "SkillLevelGroupId": 1006609,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMecha/SP_IconMechaSystemBreak.SP_IconMechaSystemBreak",
+    "EffectSkillPath": "",
+    "SortIndex": 9,
+    "SkillDescribe": "Skill_1006609_SkillDescribe",
+    "SkillResume": "Skill_1006609_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [],
+    "SkillResumeNum": [],
+    "MultiSkillDescribe": "Skill_1006609_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_chujue.VideoMecha_chujue",
+    "SkillVideoFemale": ""
+  },
+  {
+    "Id": 1006610,
+    "SkillGroupId": 7101,
+    "SkillType": 13,
+    "UpgradeCondition": 0,
+    "UpgradeSkillId": 0,
+    "SkillName": "Skill_1006610_SkillName",
+    "SkillLevelGroupId": 1006610,
+    "LeftSkillEffect": 0,
+    "MaxSkillLevel": 1,
+    "SkillInfoList": [],
+    "BuffList": [],
+    "DamageList": [],
+    "Icon": "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconMecha/SP_IconMechaSystemCoop.SP_IconMechaSystemCoop",
+    "EffectSkillPath": "",
+    "SortIndex": 10,
+    "SkillDescribe": "Skill_1006610_SkillDescribe",
+    "SkillResume": "Skill_1006610_SkillResume",
+    "SkillTagList": [],
+    "SkillDetailNum": [
+      "25",
+      "25",
+      "20%",
+      "10%",
+      "50%"
+    ],
+    "SkillResumeNum": [
+      "25",
+      "25",
+      "20%",
+      "10%",
+      "50%"
+    ],
+    "MultiSkillDescribe": "Skill_1006610_SkillDescribe",
+    "MultiSkillDetailNum": [],
+    "SkillShowTagType": 0,
+    "SkillVideo": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_xiezhannan.VideoMecha_xiezhannan",
+    "SkillVideoFemale": "/Game/Aki/UI/UIResources/UiMecha/Mp4/VideoMecha_xiezhannv.VideoMecha_xiezhannv"
   }
 ]

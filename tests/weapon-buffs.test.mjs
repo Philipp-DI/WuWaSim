@@ -8,6 +8,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { weaponPassiveStats } from '../src/core/buffs/weapon-buffs.js';
+import { weaponConditionalContribution } from '../src/core/buffs/conditional-buffs.js';
 import { resolveTotalStats } from '../src/core/stats.js';
 import { createBuild, setWeapon } from '../src/core/build.js';
 
@@ -28,6 +29,13 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 
     const verdant = weaponPassiveStats(weaponByName('Verdant Summit'), 1);
     assert('Verdant Summit → all-element DMG bonus', Object.keys(verdant.dmgByElement).length === 6 && verdant.dmgByElement[1] > 0);
+
+    // "Grants {0} (All-)Attribute DMG Bonus": the same stat in another wording. All
+    // five were paid nothing until 4.0 (+2 % to +5 % DPS on their wielders' teams).
+    for (const name of ['Ages of Harvest', 'Thousandfold Deliverance', 'Azure Oath', 'Blooming Jadehaven', 'Stringmaster']) {
+        const granted = weaponPassiveStats(weaponByName(name), 1).dmgByElement;
+        assert(`${name} → 12% all-element DMG bonus`, Object.keys(granted).length === 6 && Math.abs(granted[1] - 0.12) < 1e-9);
+    }
 
     // Refinement rank scales the value (rank 5 ≥ rank 1).
     const r1 = weaponPassiveStats(weaponByName('Frostburn'), 1).atkRatio;
@@ -65,6 +73,17 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const stonard = setWeapon(createBuild(carlotta), weaponByName('Stonard').id);
     assert('Stonard Liberation DMG passive flows into resolved stats',
         (resolveTotalStats(stonard, d).dmgBonusBySkillType.liberation ?? 0) > (resolveTotalStats(noWeapon, d).dmgBonusBySkillType.liberation ?? 0));
+}
+
+// ── Old Fang: its rows name the wielder and a level zone (holder tags) ───────
+{
+    const oldFang = weaponByName('Old Fang');
+    const on = (id) => weaponConditionalContribution(oldFang, 1, d.resonators.find(entry => entry.id === id), d);
+    assert('"Grants 12% Resonance Liberation DMG Bonus" is a leading stat',
+        Math.abs(weaponPassiveStats(oldFang, 1).dmgBySkillType.liberation - 0.12) < 1e-9);
+    assert('Calcharo gets the Liberation Crit. DMG, 12% × 3', Math.abs(on(1301).critDmgBySkillType.liberation - 0.36) < 1e-9);
+    assert('nobody gets the Lawless Zone\'s 100% Crit. Rate (a map zone)', on(1301).critRate === 0 && on(1604).critRate === 0);
+    assert('another wielder gets neither', (on(1604).critDmgBySkillType?.liberation ?? 0) === 0);
 }
 
 console.log(`\nweapon-buffs: ${passed} passed, ${failed} failed`);

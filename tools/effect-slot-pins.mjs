@@ -27,6 +27,7 @@ import { fileURLToPath } from 'url';
 import { projectNanokaCharacterFull } from './preprocess/resonators.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
+import { addSkillNodeEffects } from './preprocess/skill-node-effects.mjs';
 import { effectSlot } from './effect-overrides.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -62,7 +63,7 @@ export function persistedSlots(resonator) {
     return slots;
 }
 
-/** The nanoka projection of one dataset resonator's chain and inherents, or null when no kit source exists. */
+/** The nanoka projection of one dataset resonator's chain and inherents (its Outro facts carried over), or null when no kit source exists. */
 function projectResonator(datasetResonator) {
     const path = resolve(ROOT, `data/extracted-nanoka/characters/${datasetResonator.id}.json`);
     if (!existsSync(path)) return null;
@@ -72,11 +73,13 @@ function projectResonator(datasetResonator) {
         name: datasetResonator.name,
         resonanceChain: projected.resonanceChain?.length ? projected.resonanceChain : undefined,
         inherentSkills: projected.inherentSkills?.length ? projected.inherentSkills : undefined,
+        outroBuffs: datasetResonator.outroBuffs,
+        outroBuffRefusals: datasetResonator.outroBuffRefusals,
     };
 }
 
 /**
- * Rebuild every dataset resonator's chain and inherent effects from the
+ * Rebuild every dataset resonator's chain, inherent and skill-node effects from the
  * committed inputs (nanoka kit text, buff facts, the dataset's own
  * autoSkillMap) and run them through `runEffectPhases`, the same function
  * `preprocess.mjs` `main()` calls. `until: 'freeze'` stops where the overrides
@@ -84,6 +87,7 @@ function projectResonator(datasetResonator) {
  */
 function replay(dataset, until, buffFacts = loadBuffFacts()) {
     const resonators = dataset.resonators.map(projectResonator).filter(Boolean);
+    addSkillNodeEffects(resonators, dataset.autoSkillMap);
     runEffectPhases(resonators, { autoSkillMap: dataset.autoSkillMap, buffFacts }, { until });
     return resonators;
 }

@@ -1,0 +1,110 @@
+{
+  "id": 6000239,
+  "code": "R78-",
+  "name": "Iron Roar",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32077_UI.T_IconMonsterHead_32077_UI",
+  "skill": {
+    "desc": "Summon an Iron Roar to deal 1 instance of {0} and 1 instance of {1} Spectro DMG to enemies.\nCD: {2}s",
+    "simple_desc": "Summon an Iron Roar to deal Spectro DMG.",
+    "param": [
+      [
+        "42.80%",
+        "64.20%",
+        "15"
+      ],
+      [
+        "51.36%",
+        "77.04%",
+        "15"
+      ],
+      [
+        "59.92%",
+        "89.88%",
+        "15"
+      ],
+      [
+        "68.48%",
+        "102.72%",
+        "15"
+      ],
+      [
+        "77.04%",
+        "115.56%",
+        "15"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_32077_UI.T_MstSkil_32077_UI",
+    "damage": {
+      "20016801": {
+        "element": 5,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          4280,
+          5136,
+          5992,
+          6848,
+          7704
+        ],
+        "energy": 107,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 4280,
+        "weakness_lvl": 0
+      },
+      "20016802": {
+        "element": 5,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          6420,
+          7704,
+          8988,
+          10272,
+          11556
+        ],
+        "energy": 160,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 6420,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "Thorns of Ambition",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Fusion DMG + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "The Resonator gains Truce for {0}s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for {1}s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by {2} for {3}s or until they are switched out.",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 1,
+  "monster_info": 320000770
+}

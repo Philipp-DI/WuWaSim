@@ -268,14 +268,17 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
     if (!weaponDef?.effect) return { ...emptyContribution(), teamWide: emptyContribution() };
     const text = substituteParams(weaponDef.effect, weaponDef.effectParams, rank);
 
-    const grants = weaponExternalGrants(dataset, weaponDef.id, rank) ?? [];
+    const stated = weaponExternalGrants(dataset, weaponDef.id, rank) ?? [];
+    // Old Fang names its wielder, and its Crit. Rate a map zone the sim has not.
+    const grants = stated.filter(grant => !grant.unmodelledHolderGate
+        && (grant.wielderId == null || grant.wielderId === resonator?.id));
     const gatedGrants = grants.filter(grant => grant.recipientInflicts);
     const wielderInflicts = ownInflicts ?? statusesInflictedBy(resonator, dataset);
     const wielderGrants = [
         ...grants.filter(grant => !grant.recipientInflicts),
         ...reachingGrants(gatedGrants, wielderInflicts),
     ];
-    const folded = grants.length ? foldExternalGrants(wielderGrants) : null;
+    const folded = stated.length ? foldExternalGrants(wielderGrants) : null;
     const satisfiable = canSatisfyCondition(resonator, dataset, text, enemyStatuses);
 
     // DATA WINS, PER WEAPON, WHEN IT HAS SOMETHING TO SAY.
@@ -294,7 +297,7 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
     // every one of its grants is a scoped amplify that lands in `unplaced`.
     // A gated grant the wielder does not reach still makes this a data weapon:
     // the text reader would credit its clause unconditionally.
-    if (folded && (hasPlaceableValue(folded) || gatedGrants.length > 0)) {
+    if (folded && (hasPlaceableValue(folded) || gatedGrants.length > 0 || grants.length < stated.length)) {
         const out = { ...emptyContribution(), teamWide: emptyContribution() };
         if (!satisfiable) return out;
         assignBuckets(out, folded);

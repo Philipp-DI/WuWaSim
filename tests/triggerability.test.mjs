@@ -47,6 +47,17 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     // Phoebe + Spectro-Frazzle set (Eternal Radiance) — satisfiable.
     assert('Phoebe satisfies a Spectro-Frazzle condition', canSatisfyCondition(resoOf(1506), d, 'Inflicting Spectro Frazzle on enemies increases Crit. Rate') === true);
     assert('Carlotta does not satisfy a Spectro-Frazzle condition', canSatisfyCondition(resoOf(1107), d, 'Inflicting Spectro Frazzle increases Crit. Rate') === false);
+
+    // 4.0 gear: conditions no other gear states.
+    const meow = d.weapons.find(weapon => weapon.name === 'Meow').effect.replace('{2}', '10%');
+    assert('Lucielle loses 15% of her Max HP per hit, so she satisfies Meow\'s 10%', canSatisfyCondition(resoOf(1513), d, meow) === true);
+    assert('Lucy (6% of CURRENT HP) and Carlotta (none) do not', canSatisfyCondition(resoOf(1511), d, meow) === false
+        && canSatisfyCondition(resoOf(1107), d, meow) === false);
+    const thorns = d.sonatas.find(sonata => sonata.name === 'Thorns of Ambition').tiers.find(tier => tier.pieces === 5).effect;
+    assert('nobody satisfies Thorns of Ambition while Tune Concord is unmodelled (#164)',
+        d.resonators.every(resonator => canSatisfyCondition(resonator, d, thorns) === false));
+    const desire = d.weapons.find(weapon => weapon.name === "Nightmare's Desire").effect;
+    assert('a condition that also accepts Tune Rupture still holds for Anna', canSatisfyCondition(resoOf(1213), d, desire) === true);
 }
 
 console.log(`\ntriggerability: ${passed} passed, ${failed} failed`);

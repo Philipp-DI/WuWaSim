@@ -594,6 +594,9 @@
      "keptOnlyWithTags": [
       "行为状态.逻辑状态.前台"
      ],
+     "keptOnlyWithGiverTags": [
+      "角色.R2T1LuoselaMd10011.双模态.声骸"
+     ],
      "routes": [
       {
        "path": [
@@ -1445,6 +1448,9 @@
      "keptOnlyWithTags": [
       "行为状态.逻辑状态.前台"
      ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式2"
+     ],
      "routes": [
       {
        "path": [
@@ -1491,6 +1497,9 @@
      ],
      "keptOnlyWithTags": [
       "行为状态.逻辑状态.前台"
+     ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式2"
      ],
      "routes": [
       {
@@ -1552,6 +1561,201 @@
     2002205202
    ],
    "grants": []
+  },
+  "1213": {
+   "skillRows": [
+    {
+     "table": "FemaleXL/Anna/Data",
+     "skillId": 1213301,
+     "abilities": [
+      {
+       "path": "/Game/Aki/Character/Role/FemaleXL/Anna/Abilities/GA/GA_Anna_ExitSkill",
+       "addedBuffs": [
+        2002205701
+       ],
+       "otherBuffLiterals": []
+      }
+     ],
+     "startBuffs": []
+    }
+   ],
+   "seeds": [
+    2002205701
+   ],
+   "reached": [
+    2002205701,
+    2002205702,
+    2002205703,
+    2002205704,
+    2002205705,
+    2002205706,
+    2002205707,
+    2002205708
+   ],
+   "grants": [
+    {
+     "buffId": 2002205702,
+     "kind": "amplify",
+     "value": 0.25,
+     "scope": {
+      "damageTypes": [
+       0
+      ]
+     },
+     "durationSeconds": 16.0,
+     "stackLimit": 1,
+     "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式1"
+     ],
+     "routes": [
+      {
+       "path": [
+        2002205701,
+        2002205702
+       ],
+       "edges": [
+        "PrematureExpirationEffects"
+       ]
+      },
+      {
+       "path": [
+        2002205701,
+        2002205702
+       ],
+       "edges": [
+        "RoutineExpirationEffects"
+       ]
+      }
+     ]
+    },
+    {
+     "buffId": 2002205703,
+     "kind": "amplify",
+     "value": 0.15,
+     "scope": {},
+     "durationSeconds": 16.0,
+     "stackLimit": 1,
+     "formationPolicy": 0,
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式1"
+     ],
+     "routes": [
+      {
+       "path": [
+        2002205701,
+        2002205703
+       ],
+       "edges": [
+        "PrematureExpirationEffects"
+       ]
+      },
+      {
+       "path": [
+        2002205701,
+        2002205703
+       ],
+       "edges": [
+        "RoutineExpirationEffects"
+       ]
+      }
+     ]
+    },
+    {
+     "buffId": 2002205704,
+     "kind": "amplify",
+     "value": 0.15,
+     "scope": {},
+     "durationSeconds": 16.0,
+     "stackLimit": 1,
+     "formationPolicy": 0,
+     "gates": [
+      {
+       "kind": "stack",
+       "buffId": 2002205706,
+       "targetType": 0,
+       "minStack": 0,
+       "maxStack": 0
+      }
+     ],
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式2"
+     ],
+     "routes": [
+      {
+       "path": [
+        2002205701,
+        2002205704
+       ],
+       "edges": [
+        "PrematureExpirationEffects"
+       ]
+      },
+      {
+       "path": [
+        2002205701,
+        2002205704
+       ],
+       "edges": [
+        "RoutineExpirationEffects"
+       ]
+      }
+     ]
+    },
+    {
+     "buffId": 2002205708,
+     "kind": "amplify",
+     "value": 0.4,
+     "scope": {},
+     "durationSeconds": 16.0,
+     "stackLimit": 1,
+     "formationPolicy": 0,
+     "gates": [
+      {
+       "kind": "stack",
+       "buffId": 2002205706,
+       "targetType": 0,
+       "minStack": 1,
+       "maxStack": 1
+      }
+     ],
+     "keptOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
+     ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式2"
+     ],
+     "routes": [
+      {
+       "path": [
+        2002205701,
+        2002205708
+       ],
+       "edges": [
+        "PrematureExpirationEffects"
+       ]
+      },
+      {
+       "path": [
+        2002205701,
+        2002205708
+       ],
+       "edges": [
+        "RoutineExpirationEffects"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "1301": {
    "skillRows": [
@@ -2472,6 +2676,9 @@
      "ignoredOnHolders": [
       "角色.cec104b0.0a1346cb.dcc925ef"
      ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式2"
+     ],
      "routes": [
       {
        "path": [
@@ -2509,6 +2716,9 @@
      "formationPolicy": 1,
      "ignoredOnHolders": [
       "角色.cec104b0.0a1346cb.dcc925ef"
+     ],
+     "keptOnlyWithGiverTags": [
+      "角色.Common.双模式.模式1"
      ],
      "routes": [
       {
@@ -4654,6 +4864,127 @@
     }
    ]
   },
+  "1513": {
+   "skillRows": [
+    {
+     "table": "FemaleMS/Luxier/Data",
+     "skillId": 1513901,
+     "abilities": [
+      {
+       "path": "/Game/Aki/Character/Role/FemaleMS/Luxier/Abilities/GA/GA_Luxier_ExitSkill",
+       "addedBuffs": [
+        2002205601
+       ],
+       "otherBuffLiterals": []
+      }
+     ],
+     "startBuffs": [
+      1513406010,
+      1513406001,
+      1513406008,
+      1513406002
+     ]
+    }
+   ],
+   "seeds": [
+    2002205601,
+    1513406010,
+    1513406001,
+    1513406008,
+    1513406002
+   ],
+   "reached": [
+    1513406001,
+    1513406002,
+    1513406003,
+    1513406004,
+    1513406005,
+    1513406006,
+    1513406007,
+    1513406008,
+    1513406010,
+    1513702001,
+    1513702002,
+    1513814001,
+    2002205601,
+    2002205602,
+    2002205603,
+    2002205604
+   ],
+   "grants": [
+    {
+     "buffId": 2002205602,
+     "kind": "amplify",
+     "value": 0.25,
+     "scope": {},
+     "durationSeconds": 30.0,
+     "stackLimit": 1,
+     "formationPolicy": 1,
+     "routes": [
+      {
+       "path": [
+        2002205601,
+        2002205602
+       ],
+       "edges": [
+        "PrematureExpirationEffects"
+       ]
+      },
+      {
+       "path": [
+        2002205601,
+        2002205602
+       ],
+       "edges": [
+        "RoutineExpirationEffects"
+       ]
+      }
+     ]
+    },
+    {
+     "buffId": 1513702002,
+     "kind": "attribute",
+     "value": 0.1,
+     "scope": {},
+     "durationSeconds": 1.0,
+     "stackLimit": 1,
+     "formationPolicy": 0,
+     "attribute": 16,
+     "routes": [
+      {
+       "path": [
+        2002205601,
+        2002205603,
+        2002205604,
+        1513702001,
+        1513702002
+       ],
+       "edges": [
+        "PrematureExpirationEffects",
+        "execute",
+        "execute",
+        "trigger"
+       ]
+      },
+      {
+       "path": [
+        2002205601,
+        2002205603,
+        2002205604,
+        1513702001,
+        1513702002
+       ],
+       "edges": [
+        "RoutineExpirationEffects",
+        "execute",
+        "execute",
+        "trigger"
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "1601": {
    "skillRows": [
     {
@@ -5330,7 +5661,9 @@
  "unreached": {
   "outroFamilyUnreached": [
    2002201910,
-   2002201911
+   2002201911,
+   2002206301,
+   2002206302
   ],
   "outroRowUnreached": [
    2002200101,

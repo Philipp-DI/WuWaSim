@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 /**
- * Authoritative notify inventory, read from the game's own shipped JavaScript.
+ * Authoritative notify inventory, read from the game's own C# scripts.
  *
  *   node tools/extract/scan_notify_semantics.mjs <exportRoot> [--json out.json]
  *
- * The client ships every `Ts*` notify class as minified JS under
- * `Content/Aki/JavaScript/Game/AnimNotify{,State}/`. Each class implements
- * `GetNotifyName()` returning the designer-facing Chinese label, which states
- * what the notify actually DOES. That label — not the class name — is the
- * authority.
+ * Every `Ts*` notify class implements `GetNotifyName()` returning the
+ * designer-facing Chinese label, which states what the notify actually DOES. That
+ * label — not the class name — is the authority. `tools/client-schema` reads the
+ * classes into `client-schema.json` at the export root.
  *
  * Misreadings that came from inferring semantics off a class name:
  *   - `TsAnimNotifyStateAbsoluteTimeStop` sounded like the sim's freeze; its
@@ -27,7 +26,7 @@
  * designer can set), and which of them the notify body actually READS. That
  * last column is what caught AbsoluteTimeStop's three dead properties.
  */
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { resolve, join } from 'path';
 
 const root = process.argv[2];
@@ -38,59 +37,12 @@ if (!root) {
 const jsonIndex = process.argv.indexOf('--json');
 const jsonOut = jsonIndex > 0 ? process.argv[jsonIndex + 1] : null;
 
-const SOURCE_DIR = 'Content/Aki/JavaScript/Game';
-const base = resolve(root, SOURCE_DIR);
-const dirs = ['AnimNotify', 'AnimNotifyState'];
-
-// `this.Foo=void 0` in the constructor declares an editable property.
-const DECLARED = /this\.([A-Za-z_一-鿿][\w一-鿿]*)\s*=\s*void 0/g;
-// `this.Foo` anywhere outside that constructor line is a real read.
-const USED = /this\.([A-Za-z_一-鿿][\w一-鿿]*)/g;
-const NAME = /GetNotifyName\(\)\s*\{\s*return\s*"([^"]*)"/;
-// Calls that reveal what subsystem the notify touches.
-const CALLS = /(?:\.|\b)([A-Z][A-Za-z0-9_]{3,})\s*\(/g;
-
-const rows = [];
-for (const dir of dirs) {
-    const path = join(base, dir);
-    if (!existsSync(path)) { console.error(`missing: ${path}`); continue; }
-    for (const file of readdirSync(path)) {
-        if (!file.endsWith('.js')) continue;
-        const src = readFileSync(join(path, file), 'utf8');
-        const cls = file.replace(/\.js$/, '');
-
-        const label = (src.match(NAME) ?? [])[1] ?? null;
-
-        const declared = new Set();
-        for (const match of src.matchAll(DECLARED)) declared.add(match[1]);
-
-        // Strip the constructor's declaration run before counting reads, so a
-        // property that is only ever declared shows up as unused (dead).
-        const body = src.replace(/this\.[A-Za-z_一-鿿][\w一-鿿]*\s*=\s*void 0\s*,?/g, '');
-        const used = new Set();
-        for (const match of body.matchAll(USED)) if (declared.has(match[1])) used.add(match[1]);
-
-        const calls = new Set();
-        for (const match of src.matchAll(CALLS)) calls.add(match[1]);
-
-        rows.push({
-            notify: cls,
-            kind: dir === 'AnimNotifyState' ? 'state' : 'instant',
-            label,
-            declared: [...declared],
-            used: [...used],
-            dead: [...declared].filter(prop => !used.has(prop)),
-            calls: [...calls].filter(call => !/^(Notify|Constructor|GetNotifyName|GetOwner|K2_Notify|K2_NotifyBegin|K2_NotifyEnd|K2_NotifyTick|Object|String|Number)$/.test(call)).slice(0, 12),
-            bytes: src.length,
-        });
-    }
-}
-rows.sort((left, right) => left.notify.localeCompare(right.notify));
+const rows = JSON.parse(readFileSync(join(resolve(root), 'client-schema.json'), 'utf8')).notifies;
 
 if (jsonOut) {
     writeFileSync(jsonOut, JSON.stringify({
         _meta: {
-            source: `${SOURCE_DIR} (shipped client JavaScript, relative to the export root)`,
+            source: 'Aki.Game.dll, the client\'s C# scripts (tools/client-schema)',
             generatedAt: new Date().toISOString(),
             note: 'GetNotifyName() is the designer-facing label and the authority on what a notify does. `dead` lists declared-but-never-read properties — do not classify on those.',
             count: rows.length,

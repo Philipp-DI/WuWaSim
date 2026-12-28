@@ -153,8 +153,8 @@ function outroText(id) {
 
 // ── Coverage: every Outro has grants or a reason code ────────────────────────
 {
-    // 61 since 3.8: Lily (1512).
-    assert('the dataset has 61 resonators', dataset.resonators.length === 61);
+    // 63 since 4.0: Anna (1213) and Lucielle (1513).
+    assert('the dataset has 63 resonators', dataset.resonators.length === 63);
     for (const resonator of dataset.resonators) {
         const entry = extracted.resonators[String(resonator.id)];
         assert(`${resonator.name}: the extractor reached an Outro row`, entry?.skillRows?.length > 0);
@@ -171,8 +171,9 @@ function outroText(id) {
     }
     // Unreached and ownerless rows are listed, and nobody reaches them.
     const reached = new Set(Object.values(extracted.resonators).flatMap(entry => entry.reached));
-    const nn19 = extracted.unreached.outroFamilyUnreached;
-    assert('NN19 is the one family no Outro reaches', nn19.length > 0 && nn19.every(id => Math.floor(id / 100) === 20022019));
+    // NN63 since 4.0: its cue id is Waybreaker's (7101), who is not playable here.
+    const families = new Set(extracted.unreached.outroFamilyUnreached.map(id => Math.floor(id / 100)));
+    assert('NN19 and NN63 are the families no Outro reaches', JSON.stringify([...families].sort()) === '[20022019,20022063]');
     for (const id of [2002205102, 2002205103, 2002205104, 2002205105, 2002205106]) {
         assert(`NN51 row ${id} (another resonator's cue) is unreached and uncredited`,
             extracted.unreached.outroRowUnreached.includes(id) && !reached.has(id));
@@ -197,7 +198,8 @@ function outroText(id) {
         const desc = outroText(Number(id)).desc.replace(/\[|\]/g, '');
         for (const [tag, mode] of Object.entries(tags)) {
             const gated = grantsOf(id).filter(grant => grant.kind === 'amplify'
-                && grant.routes.some(route => (route.sourceTags ?? []).includes(tag)));
+                && (grant.keptOnlyWithGiverTags?.includes(tag)
+                    || grant.routes.some(route => (route.sourceTags ?? []).includes(tag))));
             const start = desc.indexOf(`Resonance Mode - ${mode}`);
             const next = desc.indexOf('Resonance Mode - ', start + 1);
             const sentence = start < 0 ? '' : desc.slice(start, next < 0 ? undefined : next);
@@ -214,6 +216,22 @@ function outroText(id) {
     assert('Hsin: Electro 20% is Electro Flare\'s, All 20% is Unison\'s',
         hsin?.some(buff => buff.mode === 'electro_flare' && buff.scope.elementId === 3)
         && hsin?.some(buff => buff.mode === 'unison' && buff.scope.elementId === null));
+    // Anna's branches carry no source tag: each row ends when its GIVER lacks the
+    // mode tag (BuffAction 3), so ungated the incoming member got both modes' grants.
+    const anna = resonatorOf(1213).outroBuffs;
+    const paid = (mode) => anna.filter(buff => buff.mode === mode).map(buff => [buff.scope.skillType ?? 'all', buff.value]);
+    assert('Anna: Tune Concord pays 25% Basic Attack and 15% All, Tune Rupture 15% All, neither both',
+        anna.length === 3 && JSON.stringify(paid('tune_concord')) === '[["basic",0.25],["all",0.15]]'
+        && JSON.stringify(paid('tune_rupture')) === '[["all",0.15]]');
+    // Lucilla's tag is her own, not one of the shared pair (maintainer, 2026-12-28).
+    const lucilla = resonatorOf(1109).outroBuffs;
+    assert('Lucilla: the 50% Echo Skill amplify is Echo mode\'s only',
+        lucilla?.length === 1 && lucilla[0].mode === 'echo' && lucilla[0].value === 0.5);
+    // A giver tag with no mapped mode would be credited in every mode.
+    const ungated = Object.entries(extracted.resonators).flatMap(([id, entry]) => entry.grants
+        .flatMap(grant => (grant.keptOnlyWithGiverTags ?? []).filter(tag => !RESONANCE_MODE_TAGS[id]?.[tag])
+            .map(() => `${id}:${grant.buffId}`)));
+    assert(`every giver tag an Outro states is mapped to a mode (unmapped: ${ungated.join() || 'none'})`, ungated.length === 0);
 }
 
 // ── Recipients (#91): FormationPolicy 1 shares a grant with the whole team ───
@@ -222,9 +240,12 @@ function outroText(id) {
 // copy, and Rebecca's "incoming Resonator" whose copy ends on swap-out.
 {
     const credited = (id) => resonatorOf(id).outroBuffs ?? [];
-    const excludesGiverInText = (id) => /other than|except|other Resonators/.test(outroText(id).desc);
+    // Only the sentence granting the amplify: Lucielle's Outro says "other than
+    // Lucielle" about Moby Jr.'s Aid.
+    const amplifySentences = (id) => outroText(id).desc.split(/(?<=\.)\s/).filter(one => /Amplif/i.test(one)).join(' ');
+    const excludesGiverInText = (id) => /other than|except|other Resonators/.test(amplifySentences(id));
     // Zani (1507) shares hers too, but it is refused (#126, below).
-    const teamGivers = [1110, 1209, 1307, 1503, 1505, 1512, 1210, 1108, 1311, 1409];
+    const teamGivers = [1110, 1209, 1307, 1503, 1505, 1512, 1210, 1108, 1311, 1409, 1513];
     for (const id of teamGivers) {
         const name = resonatorOf(id).name;
         const team = credited(id).filter(buff => buff.teamWide);

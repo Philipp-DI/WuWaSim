@@ -67,7 +67,8 @@ export function weaponPassiveStats(weaponDef, rank = 1) {
     const match = effect.match(/^\s*(?:increases?\s+)?(.+?)\s+(?:is\s+|are\s+)?increased by \{0\}/i)
         || effect.match(/^\s*increases?\s+(.+?)\s+by \{0\}/i)
         || effect.match(/^\s*(.+?)\s*\+\s*\{0\}/i)
-        || effect.match(/^\s*(.+?)\s+by \{0\}/i);
+        || effect.match(/^\s*(.+?)\s+by \{0\}/i)
+        || effect.match(/^\s*grants?\s+\{0\}\s+([^.\n]+)/i);
     if (!match) return out;
 
     const bucket = statBucket(match[1]);

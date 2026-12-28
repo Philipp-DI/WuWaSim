@@ -34,7 +34,8 @@ effect met on the walk fails the run: an unknown edge is never guessed past.
 WHAT IS EMITTED. Facts, not verdicts. A grant carries its raw scope
 (ElementTypes / DamageTypes / DamageSubTypes requirements), its gates (stack
 gates, target tags, receiver and source tags), the holder tags that drop or end
-a copy (`ignoredOnHolders`, `keptOnlyWithTags`) and the path that reached it. A
+a copy (`ignoredOnHolders`, `keptOnlyWithTags`), the GIVER's tags that keep it
+(`keptOnlyWithGiverTags`) and the path that reached it. A
 role's `ownTags` are those holder tags a buff in its own id range grants.
 `tools/preprocess/outro-buffs.mjs` decides what the sim credits.
 
@@ -68,6 +69,7 @@ AMPLIFY_ON_HIT, AMPLIFY_ON_BE_HIT = 37, 38
 ADD_BUFF_TRIGGER, EXECUTE_BULLET_OR_BUFF, ADD_PASSIVE_SKILL = 2, 5, 35
 ADD_BUFF_TO_ADJACENT, ADD_BUFF_BY_STACK, PERIOD_ADD_TO_ADJACENT = 24, 28, 58
 GOAL_ADD_BUFF, GOAL_REMOVE_BUFF = 0, 2
+REMOVE_IF_GIVER_LACKS_ANY, REMOVE_IF_GIVER_LACKS_ALL = 3, 4   # BuffAction types
 EXPIRY_EDGES = ('PrematureExpirationEffects', 'RoutineExpirationEffects', 'OverflowEffects')
 # A related row's effect/attribute config runs AS PART OF the holder buff
 # (BuffExtraEffectLibrary.vQo / WCC push the related configs beside the buff's
@@ -298,6 +300,20 @@ def route_of(path, edges, triggers, buffs):
     return route
 
 
+def giver_tags_of(row):
+    """Tags the buff's GIVER must hold or the buff is removed (BuffAction 3: any
+    missing removes it, 4: all missing; BaseBuffComponent.CheckRemoveAction)."""
+    tags = []
+    for action in row.get('BuffAction') or []:
+        kind, *named = [part.strip() for part in str(action).split('#')]
+        if kind == str(REMOVE_IF_GIVER_LACKS_ALL) and len(named) > 1:
+            raise AssertionError('buff %d is kept by ANY of several giver tags, which '
+                                 'keptOnlyWithGiverTags cannot say' % int(row['Id']))
+        if kind in (str(REMOVE_IF_GIVER_LACKS_ANY), str(REMOVE_IF_GIVER_LACKS_ALL)):
+            tags += named
+    return tags
+
+
 def grant_of(row, routes, buffs):
     effect = row.get('ExtraEffectID')
     grow = row.get('ExtraEffectParametersGrow1') or []
@@ -332,6 +348,8 @@ def grant_of(row, routes, buffs):
         grant['ignoredOnHolders'] = list(dict.fromkeys(ignored))
     if row.get('RemovalTagIgnores'):
         grant['keptOnlyWithTags'] = list(row['RemovalTagIgnores'])
+    if giver_tags_of(row):
+        grant['keptOnlyWithGiverTags'] = giver_tags_of(row)
     # Least-gated route first; the preprocess credits the first one it can honour.
     grant['routes'] = sorted((route_of(path, edges, triggers, buffs) for path, edges, triggers in routes),
                              key=lambda route: (len(route.get('receiverTags', [])) +

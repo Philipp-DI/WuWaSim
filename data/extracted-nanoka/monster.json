@@ -1149,6 +1149,126 @@
     "zh": "奇绽傀",
     "ja": "花咲かの奇傀"
   },
+  "310001050": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31105_UI.T_IconMonsterHead_31105_UI",
+    "rank": 1,
+    "element": 6,
+    "echo": 0,
+    "en": "Outlaw",
+    "ko": "무법자",
+    "zh": "无法者",
+    "ja": "アウトロー"
+  },
+  "310001051": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31105_1_UI.T_IconMonsterHead_31105_1_UI",
+    "rank": 1,
+    "element": 6,
+    "echo": 0,
+    "en": "Outlaw",
+    "ko": "무법자",
+    "zh": "无法者",
+    "ja": "アウトロー"
+  },
+  "310001052": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31105_2_UI.T_IconMonsterHead_31105_2_UI",
+    "rank": 1,
+    "element": 6,
+    "echo": 0,
+    "en": "Outlaw",
+    "ko": "무법자",
+    "zh": "无法者",
+    "ja": "アウトロー"
+  },
+  "310001060": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31106_UI.T_IconMonsterHead_31106_UI",
+    "rank": 1,
+    "element": 1,
+    "echo": 6000226,
+    "en": "Deep Digger",
+    "ko": "딥 디거",
+    "zh": "深掘者",
+    "ja": "ディープディガー"
+  },
+  "310001070": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31107_UI.T_IconMonsterHead_31107_UI",
+    "rank": 1,
+    "element": 5,
+    "echo": 6000227,
+    "en": "Mirabelle MBD-01",
+    "ko": "미라벨 MBD-01",
+    "zh": "米拉波MBD-01",
+    "ja": "ミラベルMBD-01"
+  },
+  "310001080": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31108_UI.T_IconMonsterHead_31108_UI",
+    "rank": 1,
+    "element": 4,
+    "echo": 6000228,
+    "en": "Scavenging Miner",
+    "ko": "떠도는 광부",
+    "zh": "巡掘矿工",
+    "ja": "スカベンジング・マイナー"
+  },
+  "310001090": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31109_UI.T_IconMonsterHead_31109_UI",
+    "rank": 1,
+    "element": 4,
+    "echo": 6000229,
+    "en": "Scavenging Miner: Fractured",
+    "ko": "떠도는 광부 · 파손",
+    "zh": "巡掘矿工·破损",
+    "ja": "スカベンジング・マイナー・破損"
+  },
+  "310001100": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31110_UI.T_IconMonsterHead_31110_UI",
+    "rank": 1,
+    "element": 3,
+    "echo": 6000230,
+    "en": "R8-DIO LDR600",
+    "ko": "R8-DIO LDR600",
+    "zh": "雷迪欧LDR600",
+    "ja": "R8-DIO LDR600"
+  },
+  "310001110": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31111_UI.T_IconMonsterHead_31111_UI",
+    "rank": 1,
+    "element": 3,
+    "echo": 6000231,
+    "en": "R8-DIO LDR600: Fractured",
+    "ko": "R8-DIO LDR600 · 파손",
+    "zh": "雷迪欧LDR600·破损",
+    "ja": "R8-DIO LDR600・破損"
+  },
+  "310001120": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31112_UI.T_IconMonsterHead_31112_UI",
+    "rank": 1,
+    "element": 2,
+    "echo": 6000232,
+    "en": "Boomie Zoomie",
+    "ko": "부미 주미",
+    "zh": "爆爆飞弹犬",
+    "ja": "ミサイヌ"
+  },
+  "310001130": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31113_UI.T_IconMonsterHead_31113_UI",
+    "rank": 1,
+    "element": 2,
+    "echo": 6000233,
+    "en": "Boomie Zoomie: Fractured",
+    "ko": "부미 주미 · 파손",
+    "zh": "爆爆飞弹犬·破损",
+    "ja": "ミサイヌ・破損"
+  },
+  "310001140": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31114_UI.T_IconMonsterHead_31114_UI",
+    "rank": 1,
+    "element": 5,
+    "echo": 6000246,
+    "en": "Mirabelle MBD-01: Fractured",
+    "ko": "미라벨 MBD-01 · 파손",
+    "zh": "米拉波MBD-01·破损",
+    "ja": "ミラベルMBD-01・破損"
+  },
   "320000010": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_185_UI.T_IconMonsterHead_185_UI",
     "rank": 2,
@@ -1878,6 +1998,106 @@
     "ko": "절식백",
     "zh": "绝息魄",
     "ja": "息絶えの亡霊"
+  },
+  "320000720": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32072_UI.T_IconMonsterHead_32072_UI",
+    "rank": 2,
+    "element": 4,
+    "echo": 6000234,
+    "en": "Wreckborn Siren",
+    "ko": "렉본 사이렌",
+    "zh": "沉舰圣女",
+    "ja": "船骸のセイレーン"
+  },
+  "320000730": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32073_UI.T_IconMonsterHead_32073_UI",
+    "rank": 2,
+    "element": 4,
+    "echo": 6000235,
+    "en": "Wreckborn Siren: Fractured",
+    "ko": "렉본 사이렌 · 파손",
+    "zh": "沉舰圣女·破损",
+    "ja": "船骸のセイレーン・破損"
+  },
+  "320000740": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32074_UI.T_IconMonsterHead_32074_UI",
+    "rank": 2,
+    "element": 2,
+    "echo": 6000236,
+    "en": "Wreck Shark",
+    "ko": "렉 샤크",
+    "zh": "失航机鲨",
+    "ja": "無航のエアザメ"
+  },
+  "320000750": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32075_UI.T_IconMonsterHead_32075_UI",
+    "rank": 2,
+    "element": 2,
+    "echo": 6000237,
+    "en": "Wreck Shark: Blast",
+    "ko": "렉 샤크 · 폭파",
+    "zh": "失航机鲨·爆破",
+    "ja": "無航のエアザメ・爆破"
+  },
+  "320000760": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32076_UI.T_IconMonsterHead_32076_UI",
+    "rank": 2,
+    "element": 2,
+    "echo": 6000238,
+    "en": "Wreck Shark: Swift",
+    "ko": "렉 샤크 · 질주",
+    "zh": "失航机鲨·疾速",
+    "ja": "無航のエアザメ・爆速"
+  },
+  "320000770": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32077_UI.T_IconMonsterHead_32077_UI",
+    "rank": 2,
+    "element": 5,
+    "echo": 6000239,
+    "en": "Iron Roar",
+    "ko": "아이언 로어",
+    "zh": "铁吼",
+    "ja": "アイアンロア"
+  },
+  "320000780": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32078_UI.T_IconMonsterHead_32078_UI",
+    "rank": 2,
+    "element": 5,
+    "echo": 6000240,
+    "en": "Iron Roar: Fractured",
+    "ko": "아이언 로어 · 파손",
+    "zh": "铁吼·破损",
+    "ja": "アイアンロア・破損"
+  },
+  "320000790": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32079_UI.T_IconMonsterHead_32079_UI",
+    "rank": 2,
+    "element": 3,
+    "echo": 6000241,
+    "en": "Ibar V2: Laser",
+    "ko": "아이바르V2 · 레이저",
+    "zh": "埃巴尔V2·激光",
+    "ja": "アイバルV2・レーザー"
+  },
+  "320000800": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32080_UI.T_IconMonsterHead_32080_UI",
+    "rank": 2,
+    "element": 3,
+    "echo": 6000242,
+    "en": "Ibar V2: Blast",
+    "ko": "아이바르V2 · 폭파",
+    "zh": "埃巴尔V2·爆破",
+    "ja": "アイバルV2・爆破"
+  },
+  "320000810": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32081_UI.T_IconMonsterHead_32081_UI",
+    "rank": 2,
+    "element": 5,
+    "echo": 6000252,
+    "en": "Spiny Saucer",
+    "ko": "스파이니 소서",
+    "zh": "沙星棘盘",
+    "ja": "スパイニーソーサー"
   },
   "330000010": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_225_UI.T_IconMonsterHead_225_UI",
@@ -2659,6 +2879,56 @@
     "zh": "共鸣回响·天演溯心",
     "ja": "響き渡る共鳴・天演溯心"
   },
+  "340000340": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34034_UI.T_IconMonsterHead_34034_UI",
+    "rank": 3,
+    "element": 5,
+    "echo": 6000243,
+    "en": "Ceto",
+    "ko": "케토",
+    "zh": "刻托",
+    "ja": "ケートー"
+  },
+  "340000350": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34035_UI.T_IconMonsterHead_34035_UI",
+    "rank": 3,
+    "element": 6,
+    "echo": 6000244,
+    "en": "Polemos",
+    "ko": "폴레모스",
+    "zh": "波莱莫斯",
+    "ja": "ポレモス"
+  },
+  "340000360": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34036_UI.T_IconMonsterHead_34036_UI",
+    "rank": 4,
+    "element": 2,
+    "echo": 0,
+    "en": "Satoris",
+    "ko": "사토리스",
+    "zh": "沙多里斯",
+    "ja": "サトリス"
+  },
+  "340000370": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34037_UI.T_IconMonsterHead_34037_UI",
+    "rank": 4,
+    "element": 2,
+    "echo": 0,
+    "en": "Stay tuned",
+    "ko": "Stay tuned",
+    "zh": "Stay tuned",
+    "ja": "Stay tuned"
+  },
+  "340000380": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34038_UI.T_IconMonsterHead_34038_UI",
+    "rank": 4,
+    "element": 2,
+    "echo": 6000245,
+    "en": "Reminiscence: Satoris",
+    "ko": "공명의 메아리 · 사토리스",
+    "zh": "共鸣回响·沙多里斯",
+    "ja": "響き渡る共鳴・サトリス"
+  },
   "350000010": {
     "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_1006_UI.T_IconMonsterHead_1006_UI",
     "rank": 3,
@@ -3108,5 +3378,45 @@
     "ko": "이상 · 순소창위(巡霄槍衛)",
     "zh": "异相·巡霄枪卫",
     "ja": "異相・霄巡りの槍衛"
+  },
+  "350000470": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_SG_32072_UI.T_IconMonsterHead_SG_32072_UI",
+    "rank": 2,
+    "element": 4,
+    "echo": 6010234,
+    "en": "Phantom: Wreckborn Siren",
+    "ko": "이상 · 렉본 사이렌",
+    "zh": "异相·沉舰圣女",
+    "ja": "異相・船骸のセイレーン"
+  },
+  "350000480": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_SG_32074_UI.T_IconMonsterHead_SG_32074_UI",
+    "rank": 2,
+    "element": 2,
+    "echo": 6010236,
+    "en": "Phantom: Wreck Shark",
+    "ko": "이상 · 렉 샤크",
+    "zh": "异相·失航机鲨",
+    "ja": "異相・無航のエアザメ"
+  },
+  "350000490": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_SG_31107_UI.T_IconMonsterHead_SG_31107_UI",
+    "rank": 1,
+    "element": 5,
+    "echo": 0,
+    "en": "Phantom: Mirabelle MBD-01",
+    "ko": "이상 · 미라벨 MBD-01",
+    "zh": "异相·米拉波MBD-01",
+    "ja": "異相・ミラベルMBD-01"
+  },
+  "350000500": {
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_SG_31084_UI.T_IconMonsterHead_SG_31084_UI",
+    "rank": 1,
+    "element": 6,
+    "echo": 6010197,
+    "en": "Phantom: Shadow Stepper",
+    "ko": "이상 · 쉐도우 스태퍼",
+    "zh": "异相·影烁者",
+    "ja": "異相・シャドウステッパー"
   }
 }

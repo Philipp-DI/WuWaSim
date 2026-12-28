@@ -117,3 +117,13 @@ nanoka Outro text and is read from `data/outro-buffs.json`, a client-export
 extraction. The kit-half list before, verbatim:
 
     KIT half — `inherentSkills`, `resonanceChain`, `outroBuffs`, `skillTreeBonuses`,
+
+## The client's JavaScript is gone (4.0)
+
+4.0 ships its logic as C# assemblies only, so the schema source moved from the
+JavaScript accessors to `tools/client-schema` on 2026-12-28. The sentences
+before, verbatim:
+
+    `tools/preprocess.mjs` as `PINNED_REF`; currently `3.8`, adopted 2026-12-20 through `update-game-version/`).
+    lane, writes raw files to `exportRoot`, and runs `check-export.mjs`.
+    read **8 of them plus a handful of small JavaScript files — ~22 MB**.

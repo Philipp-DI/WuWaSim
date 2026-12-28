@@ -1,0 +1,121 @@
+{
+  "id": 6000235,
+  "code": "N52-",
+  "name": "Wreckborn Siren: Fractured",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32073_UI.T_IconMonsterHead_32073_UI",
+  "skill": {
+    "desc": "Summon a Wreckborn Siren: Fractured to attack enemies, dealing {0} Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains {2} Aero DMG Bonus and {3} Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren: Fractured, dealing {1} Aero DMG to enemies.\nCD: {4}s",
+    "simple_desc": "Summon a Wreckborn Siren: Fractured to attack enemies, dealing Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains Aero and Basic Attack DMG Bonus. Entering the field with an Intro Skill also summons the Wreckborn Siren: Fractured, dealing Aero DMG to enemies.",
+    "param": [
+      [
+        "121.60%",
+        "30.40%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "145.92%",
+        "36.48%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "170.24%",
+        "42.56%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "194.56%",
+        "48.64%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ],
+      [
+        "218.88%",
+        "54.72%",
+        "12.00%",
+        "12.00%",
+        "20"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_32073_UI.T_MstSkil_32073_UI",
+    "damage": {
+      "20016401": {
+        "element": 4,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          12160,
+          14592,
+          17024,
+          19456,
+          21888
+        ],
+        "energy": 304,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 12160,
+        "weakness_lvl": 0
+      },
+      "20016402": {
+        "element": 4,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          3040,
+          3648,
+          4256,
+          4864,
+          5472
+        ],
+        "energy": 76,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 3040,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "40": {
+      "id": 40,
+      "name": "Vow for Tomorrow",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA1.T_IconElementAttriCureA1",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Healing + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "When the Resonator heals Resonators in the team, they gain Dusk for {0}s. Each time they deduct their HP, they gain Dawn for {0}s. When they have both Dusk and Dawn, both are removed, and all the nearby Resonators in the team gain {2} All-Attribute DMG Bonus for every {1} Energy Regen the Resonator has, up to {3}. This effect lasts for {4}s.",
+          "param": [
+            "3",
+            "0.1%",
+            "0.01%",
+            "25%",
+            "30"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 1,
+  "monster_info": 320000730
+}

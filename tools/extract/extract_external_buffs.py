@@ -24,8 +24,8 @@ grant, with its own attribute id, magnitude, duration and trigger:
            ExtraEffectID 35 (AddPassiveSkill) -> db_PassiveSkill.SkillActionParams
            ExtraEffectID 2  (AddBuffTrigger)  -> chained buff ids
 
-`data/extra-effects.json` names those ExtraEffectIDs; `Protocol.js` names the
-attribute ids. Both come from the client, so nothing here is guessed.
+`data/extra-effects.json` names those ExtraEffectIDs; the client's
+`EAttributeType` names the attribute ids. Both come from the client, so nothing here is guessed.
 
 WHY THE WALK DEDUPES BY BUFF ID. A weapon commonly reaches one grant from
 SEVERAL trigger paths — Everbright Polestar's DEF-ignore and RES-shred are each
@@ -56,7 +56,7 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from configdb import ConfigDB    # noqa: E402
+from configdb import ConfigDB, client_schema    # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -221,33 +221,15 @@ FLAT_CALCULATION_POLICIES = (0, 1)
 def attribute_names(export_root):
     """id -> Proto_* name, read from the client's own attribute enum.
 
-    Protocol.js holds SEVERAL enums whose members are named Proto_*, and they
-    overlap on the low ids — a window centred on the damage attributes picks up a
-    logging enum for everything under 13 and reports attribute 7 as
-    `Proto_LogType_SecWorldInfoFlow_Start` instead of `Proto_Atk`. So the block
-    is anchored on its own first member, which is unique in the file, and read
-    strictly FORWARD from there.
-
-    The ids this yields are the same ones `src/core/stats.js` PROP already uses —
-    7 Atk, 8 Crit, 9 CritDamage, 11 EnergyEfficiency, 35 HealChange, 21..27 the
-    element DMG bonuses. That is not a coincidence to rely on silently, so
+    The ids are the same ones `src/core/stats.js` PROP already uses — 7 Atk,
+    8 Crit, 9 CritDamage, 11 EnergyEfficiency, 35 HealChange, 21..27 the element
+    DMG bonuses. That is not a coincidence to rely on silently, so
     `tests/external-buffs.test.mjs` asserts it.
     """
-    path = os.path.join(export_root, 'Content', 'Aki', 'JavaScript', 'Core',
-                        'Define', 'Net', 'Protocol.js')
-    with open(path, encoding='utf-8', errors='replace') as handle:
-        source = handle.read()
-    # The minifier renames the enum's helper variable between builds (3.7 `e[0]=`,
-    # 3.8 `t[0]=`), so the variable letter is matched, not pinned.
-    anchor = re.search(r'\w\[0\]="Proto_EAttributeType_None"', source)
-    if anchor is None:
-        raise SystemExit('attribute enum anchor Proto_EAttributeType_None not found in Protocol.js')
-    window = source[anchor.start():anchor.start() + 40000]
-    names = {}
-    for number, name in re.findall(r'\w\[(\d+)\]="(Proto_\w+)"\]=\1\b', window):
-        names.setdefault(int(number), name)
+    names = {int(number): 'Proto_' + name
+             for number, name in client_schema(export_root)['attributes'].items()}
     if names.get(7) != 'Proto_Atk' or names.get(99) != 'Proto_IgnoreDefRate':
-        raise SystemExit('attribute enum did not parse as expected — '
+        raise SystemExit('attribute enum is not the expected one — '
                          f'7={names.get(7)!r} 99={names.get(99)!r}')
     return names
 
@@ -285,6 +267,10 @@ def _inflicted_statuses(preset):
                              'add it to STATUS_KEY_BY_BUFF')
         keys.add(STATUS_KEY_BY_BUFF[buff_id])
     return keys
+
+
+# Gameplay-tag roots of a character's own tags and of a level prop or zone.
+HOLDER_TAG_ROOTS = ('角色.', '关卡.')
 
 
 class Resolver:
@@ -450,6 +436,12 @@ class Resolver:
             'stackLimit': int(row.get('StackLimitCount') or 1),
             'scope': Resolver._scope_of(row),
         }
+        # A tag only one character or one level zone grants (Old Fang: Calcharo,
+        # and the Lawless Zone). Read on weapons; an echo's gate is prose.
+        holder_tags = [tag for tag in row.get('OngoingTagRequirements') or []
+                       if tag.startswith(HOLDER_TAG_ROOTS)]
+        if holder_tags:
+            base['holderTags'] = holder_tags
 
         attribute = row.get('GameAttributeID')
         if attribute:

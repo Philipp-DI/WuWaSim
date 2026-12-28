@@ -82,7 +82,7 @@ ROUTING_EFFECTS = {int(k) for k in json.load(
 # (our `atkRatio`), 0 is a flat add (which no chain effect models).
 #
 # THE AUTHORITATIVE ID SPACE is the client's `EAttributeId` enum, which is
-# `Aki.Protocol.Vks` in `Content/Aki/JavaScript/Core/Define/Net/Protocol.js`
+# `Aki.Protocol.Vks` in `Content/Aki/JavaScript/Core/Define/Net/Protocol.js` (3.8 and earlier)
 # (144 entries). `ExtraEffectSnapModifier.js` names it as the source for the
 # CommonSnapshotModify AttrId:
 #

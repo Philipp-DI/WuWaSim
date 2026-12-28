@@ -5,7 +5,8 @@
  * It mounts the install's base paks plus its newest hotfix lane with the
  * headless exporter in tools/ue-export (CUE4Parse, the reader FModel is built
  * on), selects exactly what tools/extract/export-manifest.json lists (via
- * export-selection.mjs), writes the raw files to the export root, and
+ * export-selection.mjs), writes the raw files to the export root, reads the
+ * client's C# scripts into client-schema.json there (tools/client-schema), and
  * then runs tools/check-export.mjs on the result. The exporter runs at below-
  * normal priority, so it can run in the background while you work.
  *
@@ -66,6 +67,13 @@ const exporter = spawnSync('dotnet', [
 ], { stdio: 'inherit' });
 if (exporter.error) fail(`could not start dotnet (${exporter.error.message}); install the .NET 10 SDK`);
 if (exporter.status !== 0) process.exit(exporter.status ?? 1);
+
+console.log('\nclient schema:');
+const schema = spawnSync('dotnet', [
+    'run', '--project', join(here, 'client-schema'), '-c', 'Release', '--',
+    join(outRoot, 'Content/Aki/ScriptAssemblies'), join(outRoot, 'client-schema.json'),
+], { stdio: 'inherit' });
+if (schema.status !== 0) fail('could not read the client\'s C# scripts');
 
 console.log();
 const check = spawnSync(process.execPath, [join(here, 'check-export.mjs'), outRoot, ...(forResonator ? ['--for', forResonator] : [])],

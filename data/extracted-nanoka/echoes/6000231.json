@@ -1,0 +1,110 @@
+{
+  "id": 6000231,
+  "code": "R27-",
+  "name": "R8-DIO LDR600: Fractured",
+  "type": "",
+  "intensity": "",
+  "place": "",
+  "icon": "/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31111_UI.T_IconMonsterHead_31111_UI",
+  "skill": {
+    "desc": "Summon a R8-DIO LDR600: Fractured to attack enemies, dealing 1 instance of {0} and 1 instance of {1} Electro DMG.\nCD: {2}s",
+    "simple_desc": "Summon a R8-DIO LDR600: Fractured to deal Electro DMG.",
+    "param": [
+      [
+        "28.80%",
+        "43.20%",
+        "8"
+      ],
+      [
+        "34.56%",
+        "51.84%",
+        "8"
+      ],
+      [
+        "40.32%",
+        "60.48%",
+        "8"
+      ],
+      [
+        "46.08%",
+        "69.12%",
+        "8"
+      ],
+      [
+        "51.84%",
+        "77.76%",
+        "8"
+      ]
+    ],
+    "icon": "/Game/Aki/UI/UIResources/Common/Image/MstSkill/T_MstSkil_31111_UI.T_MstSkil_31111_UI",
+    "damage": {
+      "20016001": {
+        "element": 3,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          2880,
+          3456,
+          4032,
+          4608,
+          5184
+        ],
+        "energy": 72,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 2880,
+        "weakness_lvl": 0
+      },
+      "20016002": {
+        "element": 3,
+        "related_property": "ATK",
+        "type": 5,
+        "rate_lv": [
+          4320,
+          5184,
+          6048,
+          6912,
+          7776
+        ],
+        "energy": 108,
+        "element_power": 0,
+        "hardness_lv": 10000,
+        "tough_lv": 4320,
+        "weakness_lvl": 0
+      }
+    }
+  },
+  "group": {
+    "39": {
+      "id": 39,
+      "name": "Thorns of Ambition",
+      "icon": "/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA3.T_IconElementAttriFireA3",
+      "color": "FFFFFF00",
+      "set": {
+        "2": {
+          "desc": "Fusion DMG + {0}",
+          "param": [
+            "10%"
+          ]
+        },
+        "5": {
+          "desc": "The Resonator gains Truce for {0}s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for {1}s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by {2} for {3}s or until they are switched out.",
+          "param": [
+            "10",
+            "10",
+            "40%",
+            "15"
+          ]
+        }
+      }
+    }
+  },
+  "rarity": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "intensity_code": 0,
+  "monster_info": 310001110
+}
