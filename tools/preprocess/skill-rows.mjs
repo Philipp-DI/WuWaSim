@@ -60,13 +60,15 @@ export const SHIELD_EXCLUSION_RE = /Damage\s+Reduction|DMG\s+Reduction/i;
 // mis-attributed Liberation cost). Trimmed-exact-equality catches the bare
 // form; linkMetaToSteps's existing nodeLevel fallback already does the right
 // thing once the row reaches it (attaches to the node's first damage row).
-export function classifySkillRow(name) {
+// A name that says nothing is settled by the game's own damage instances: many
+// moves are listed without "DMG" (Suisui's "Heavy Attack - Drizzle Stance", #143).
+export function classifySkillRow(name, hasDamageInstances = false) {
     if (BUFF_PATTERNS.test(name))                       return 'buff';
     if (META_SUFFIXES.some(suffix => name.includes(suffix) || name.trim() === suffix.trim())) return 'meta';
     if (/\b(?:Heal(?:ing)?)\b/i.test(name))             return 'heal';
     if (/\b(?:Shield|Absorb(?:tion)?|Barrier)\b/i.test(name) &&
         !SHIELD_EXCLUSION_RE.test(name))                return 'shield';
-    if (/\bDMG\b|Damage\b/i.test(name))                return 'damage';
+    if (/\bDMG\b|Damage\b/i.test(name) || hasDamageInstances) return 'damage';
     return 'other';
 }
 
@@ -224,6 +226,14 @@ export function inferRowTypes(nodeType, name) {
 
     const baseFormula = FORMULA_TYPE_MAP[skillType] ?? skillType;
     return { skillType, baseFormula };
+}
+
+// The game type tag a row's own category states, e.g. 0 for a Mid-air Attack.
+// A Forte row states none: the Forte Circuit is not a category of damage.
+export function expectedDamageType(nodeType, name) {
+    const { baseFormula } = inferRowTypes(nodeType, name);
+    const tag = Object.keys(TYPE_TO_FORMULA).find(type => TYPE_TO_FORMULA[type] === baseFormula);
+    return nodeType === 'forte' || tag === undefined ? null : Number(tag);
 }
 
 // Run-time log of "considered as X DMG" reclassifications, printed at the end of

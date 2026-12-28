@@ -96,13 +96,12 @@ function effectsOf(resonator) {
         assert('"<stat> increase for A, B, C and D" names all four', names.length === 4);
         assert('…and the trailing duration is not part of the last name',
             !/14s|while/i.test(names[names.length - 1]));
-        // The four resolve to ten of her keys — every Demon Hypostasis move the
-        // game ships a row for. Purgatory Scourge has no key, which is why four
-        // names give ten keys and not more.
+        // The four resolve to eleven of her keys, Purgatory Scourge's row
+        // included although its name says no "DMG" (#143).
         const hers = Object.keys(dataset.autoSkillMap['1208']);
         const keys = names.flatMap(name => resolveNameToKeys(name, hers));
-        assert('…resolving to her ten Demon Hypostasis damage keys',
-            new Set(keys).size === 10 && keys.every(key => /^forte_(basic|heavy)_/.test(key)));
+        assert('…resolving to her eleven Demon Hypostasis damage keys',
+            new Set(keys).size === 11 && keys.every(key => /^forte_(basic|heavy)_/.test(key)));
         assert('…and NOT to any plain Basic Attack of hers',
             !keys.some(key => key.startsWith('basic_')));
     }

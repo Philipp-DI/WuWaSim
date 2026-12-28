@@ -1792,7 +1792,7 @@ export const TARGET_STACK_DEFS = Object.freeze({
               keys: ['forte_basic_seraphic_execution_1', 'forte_basic_seraphic_execution_2',
                   'forte_basic_seraphic_execution_3', 'forte_basic_seraphic_execution_4',
                   'forte_basic_seraphic_execution_5'] },
-            { name: 'Dodge Counter', keys: ['basic_dodge_counter_blood_for_blood'] },
+            { name: 'Dodge Counter', keys: ['basic_dodge_counter_blood_for_blood', 'forte_heavy_dodge_counter_purgatory_scourge'] },
             { name: 'Heavy Attack - Volley of Death',
               keys: ['heavy_volley_of_death_1', 'heavy_volley_of_death_2', 'heavy_volley_of_death_3'] },
             { name: 'Heavy Attack - Flamewing Verdict',

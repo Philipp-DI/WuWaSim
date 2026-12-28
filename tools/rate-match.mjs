@@ -131,7 +131,9 @@ function idBlockCount(idNums) {
  * (#24: Rover: Havoc Thwackblade 1604007002 + 1604007007…, never Lifetaker's
  * same-rate 1604005010). So when a term's vector has several candidate
  * clusters, the row takes the combination of clusters that spans the fewest
- * ID blocks; a tie keeps the lowest-ID clusters. Block count, not raw ID
+ * ID blocks. A tie goes to the hits whose type is the row's own (#143: Aalto's
+ * Mid-air Attack, never his Mist Avatar's same-rate bullets), then to the
+ * lowest-ID clusters. Block count, not raw ID
  * distance: three Brant Flip rows share one far-away finisher, and distance
  * to it would pick the wrong Flip head.
  *
@@ -146,10 +148,11 @@ function idBlockCount(idNums) {
  * @param {Array<{id, idNum:bigint, e:object}>} nodeEntries - candidate raw hit instances
  * @param {Set<string>} consumed - mutated; shared across rows in the same scope
  * @param {Object<string,(e:object)=>number>} fields - value(s) to sum per matched instance
+ * @param {number|null} [expectedType] - the type tag the row's category states
  * @param {Array<string>} [identityFields] - `e` field names used for shadow-duplicate detection
  * @param {(e:object)=>*} [typeOf] - optional per-instance type-tag reader (defaults to `e.type`)
  */
-export function matchRowHits(mults, nodeEntries, consumed, fields, identityFields = ['energy', 'element_power'], typeOf = (entry) => entry.type) {
+export function matchRowHits(mults, nodeEntries, consumed, fields, expectedType = null, identityFields = ['energy', 'element_power'], typeOf = (entry) => entry.type) {
     const identityOf = (entry) => identityFields.map(field => entry[field] ?? 0);
     const terms = percentTerms(mults);
 
@@ -173,8 +176,10 @@ export function matchRowHits(mults, nodeEntries, consumed, fields, identityField
     let best = null;
     const search = (termIndex, taken, picks) => {
         if (termIndex === terms.length) {
-            const blocks = idBlockCount(picks.flatMap(pick => (pick ? pick.entries.map(entry => entry.idNum) : [])));
-            if (!best || blocks < best.blocks) best = { blocks, picks };
+            const entries = picks.flatMap(pick => pick?.entries ?? []);
+            const blocks = idBlockCount(entries.map(entry => entry.idNum));
+            const offType = expectedType === null ? 0 : entries.filter(entry => typeOf(entry.e) !== expectedType).length;
+            if (!best || blocks < best.blocks || (blocks === best.blocks && offType < best.offType)) best = { blocks, offType, picks };
             return;
         }
         for (const option of termOptions(terms[termIndex], taken)) {
@@ -218,13 +223,14 @@ const percentTerms = (mults) => (rowTermVectors(mults) ?? []).filter(term => ter
  * heavy-tagged 1303100011).
  *
  * @param {Array<Array<string>>} rowMults - each row's full per-level multiplier strings
+ * @param {Array<number|null>} [expectedTypes] - each row's expectedType
  */
-export function matchNodeRows(rowMults, nodeEntries, fields, identityFields, typeOf) {
+export function matchNodeRows(rowMults, nodeEntries, fields, expectedTypes = [], identityFields, typeOf) {
     const consumed = new Set();
     const isSingleTerm = (mults) => percentTerms(mults).length <= 1;
     const order = rowMults.map((mults, index) => index)
         .sort((indexA, indexB) => isSingleTerm(rowMults[indexA]) - isSingleTerm(rowMults[indexB]) || indexA - indexB);
     const results = [];
-    for (const index of order) results[index] = matchRowHits(rowMults[index], nodeEntries, consumed, fields, identityFields, typeOf);
+    for (const index of order) results[index] = matchRowHits(rowMults[index], nodeEntries, consumed, fields, expectedTypes[index] ?? null, identityFields, typeOf);
     return results;
 }

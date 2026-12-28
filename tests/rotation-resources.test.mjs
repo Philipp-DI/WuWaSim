@@ -942,7 +942,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('S6 ceiling 35% / 0.875% per point equals the cap',
         Math.round(0.35 / consumed.perStack) === base.cap);
     assert('both are scoped by NAME to the five skills the clauses list',
-        held.skillKeys?.length === 11 && consumed.skillKeys?.length === 11);
+        held.skillKeys?.length === 12 && consumed.skillKeys?.length === 12);
 }
 
 // ── Income on a HIT, rate-limited by a cooldown (DamageTrigger rows) ─────────

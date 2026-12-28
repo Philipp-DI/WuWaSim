@@ -88,6 +88,10 @@ A kit gated on a named state resolves OFF entirely without a `STATE_DEFS` entry,
 
 Superseded sentence, verbatim: "In her shipped rotation Afterflame never exceeds one echo cast's worth (`clearedOnSwap` plus one member's income)." `clearedOnSwap` was read in `walkResource` as "ignore the carried level"; it is now applied by team-sim at her swap-out, so teammates' income while she is benched carries in.
 
+### 2026-12-28 — Purgatory Scourge has a row (#143)
+
+Superseded parenthetical, verbatim: "(Purgatory Scourge has no row)".
+
 ## A fight starts on a FULL Resonance meter, and a curated rotation is performed AS AUTHORED
 
 ### 2026-10-07 — condensed to current truth

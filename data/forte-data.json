@@ -44,7 +44,8 @@
    "forte_basic_drizzle_stance_1": 84,
    "forte_basic_drizzle_stance_2": 136,
    "forte_basic_drizzle_stance_3": 180,
-   "forte_basic_drizzle_stance_4": 170
+   "forte_basic_drizzle_stance_4": 170,
+   "forte_heavy_drizzle_stance": 258
   }
  },
  "1202": {
@@ -71,6 +72,7 @@
    "basic_4": 4,
    "basic_woolies_damage": 25,
    "heavy": 5,
+   "midair_mid_air_attack": 11,
    "basic_dodge_counter": 6,
    "skill_flaming_woolies_damage": 32,
    "skill_energetic_welcome_damage": 30,

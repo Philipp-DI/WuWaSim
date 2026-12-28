@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "4.0",
-  "generatedAt": "2026-12-28T18:16:52.846Z",
-  "engineHash": "be4191c0a7753d673d275f2bc8c47cafdd4f3451c6a81d0975a7135112b7e437",
+  "generatedAt": "2026-12-28T19:38:26.333Z",
+  "engineHash": "a99da15ae3d7a09879866b0c7b992b88e438ad81adf1e96703df930a788cf7b6",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -85044,51 +85044,51 @@
       "nodes": [
         {
           "chain": 1,
-          "teamDamage": 1214647,
-          "ownDamage": 645508,
-          "teamGain": 0.2942,
-          "ownGain": 0.7475
+          "teamDamage": 938538,
+          "ownDamage": 369400,
+          "teamGain": 0,
+          "ownGain": 0
         },
         {
           "chain": 2,
-          "teamDamage": 1340642,
-          "ownDamage": 774548,
-          "teamGain": 0.4284,
-          "ownGain": 1.0968
+          "teamDamage": 1009311,
+          "ownDamage": 443217,
+          "teamGain": 0.0754,
+          "ownGain": 0.1998
         },
         {
           "chain": 3,
-          "teamDamage": 1512975,
-          "ownDamage": 946881,
-          "teamGain": 0.6121,
-          "ownGain": 1.5633
+          "teamDamage": 1181644,
+          "ownDamage": 615550,
+          "teamGain": 0.259,
+          "ownGain": 0.6664
         },
         {
           "chain": 4,
-          "teamDamage": 1698365,
-          "ownDamage": 1135924,
-          "teamGain": 0.8096,
-          "ownGain": 2.0751
+          "teamDamage": 1300768,
+          "ownDamage": 738327,
+          "teamGain": 0.386,
+          "ownGain": 0.9987
         },
         {
           "chain": 5,
-          "teamDamage": 1761777,
-          "ownDamage": 1199336,
-          "teamGain": 0.8772,
-          "ownGain": 2.2467
+          "teamDamage": 1364181,
+          "ownDamage": 801739,
+          "teamGain": 0.4535,
+          "ownGain": 1.1704
         },
         {
           "chain": 6,
-          "teamDamage": 1761777,
-          "ownDamage": 1199336,
-          "teamGain": 0.8772,
-          "ownGain": 2.2467
+          "teamDamage": 1364181,
+          "ownDamage": 801739,
+          "teamGain": 0.4535,
+          "ownGain": 1.1704
         }
       ],
-      "fullChain": 2.2467,
+      "fullChain": 1.1704,
       "bestNode": {
-        "chain": 1,
-        "step": 0.7475
+        "chain": 3,
+        "step": 0.4666
       }
     },
     "1510": {

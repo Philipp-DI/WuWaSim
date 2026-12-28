@@ -63,6 +63,17 @@ const OWNED = [
     ['1604', 'forte_heavy_umbra_lifetaker_damage', ['1604004011', '1604004012', ...repeat('1604005010', 4)]],
 ];
 
+// Damage rows whose display name says neither "DMG" nor "Damage" (#143).
+OWNED.push(
+    ['1107', 'basic_1', ['110700101']],
+    ['1110', 'forte_heavy_drizzle_stance', [...repeat('11100140010', 10), '11100140020']],
+    ['1205', 'heavy', [...repeat('1205006001', 3), '1205006002']],
+    ['1208', 'forte_heavy_dodge_counter_purgatory_scourge', [...repeat('12080130110', 3), '12080130140']],
+    ['1301', 'liberation_hounds_roar_1', ['1301401001']],
+    ['1403', 'midair_mid_air_attack', ['1403060001']],
+    ['1409', 'midair_mid_air_attack', ['140902101']],
+);
+
 // Rows that already resolve correctly and must not move.
 const UNCHANGED = [
     ['1511', 'skill_payload_charge', ['151103101', '151103102']],
@@ -89,6 +100,17 @@ for (const [resonatorId, key, expected] of [...OWNED, ...UNCHANGED]) {
         return Math.round(rates[0]) !== termsL1[i] || Math.abs(Math.round(rates[9]) - termsL10[i]) > 3;
     });
     assert(`${resonatorId} ${key}: every hit's rate matches its kit term at L1 and L10`, !rateMismatch);
+}
+
+// ── A row that deals nothing itself gets no damage key (#143) ───────────────
+for (const [resonatorId, rowName] of [
+    ['1304', 'Additional multiplier per Incandescence'],
+    ['1403', 'Gate Of Quandary ATK Increase'],
+    ['1507', 'Basic Attack Multiplier Increase'],
+    ['1601', 'HP recovery'],
+]) {
+    assert(`${resonatorId} "${rowName}" is not a damage row`,
+        !projected(resonatorId).skillDamage.some(row => row.name === rowName));
 }
 
 // ── The ambiguous-row log holds only the genuine one (Denia) ─────────────────

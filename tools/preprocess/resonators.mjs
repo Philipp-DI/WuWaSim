@@ -6,7 +6,7 @@ import { ELEMENT_COLORS, ELEMENT_NAME_TO_ID, WEAPON_TYPES } from './constants.mj
 import { iconUrlFor } from './download.mjs';
 import { formatSkillDesc, substituteParams } from './text.mjs';
 import {
-    classifySkillRow, resolveInstanceFormula, inferRowTypes,
+    classifySkillRow, expectedDamageType, resolveInstanceFormula, inferRowTypes,
     FORMULA_RECLASSIFICATIONS, FORMULA_RECLASS_AMBIGUOUS, isPaletteIncluded,
     RELATED_PROP_ID, nodeRelatedPropId, scalingStatFromFormat, parseHealParam,
     generateSkillKey, generateSkillLabel, linkMetaToSteps, parseMult, paramIdOf, } from './skill-rows.mjs';
@@ -512,7 +512,8 @@ export function projectNanokaCharacterFull(nChar) {
         const nodeHitEntries = Object.entries(skill.damage ?? {}).map(([entId, instance]) => ({ id: entId, idNum: BigInt(entId), e: instance }));
         const rowParams = Object.values(levels).map(paramV => paramV.param?.[0] ?? []);
         const rowHitMatches = matchNodeRows(rowParams, nodeHitEntries,
-            { energy: (instance) => (instance.energy ?? 0) / 100, concerto: (instance) => (instance.element_power ?? 0) / 100 });
+            { energy: (instance) => (instance.energy ?? 0) / 100, concerto: (instance) => (instance.element_power ?? 0) / 100 },
+            Object.values(levels).map(paramV => expectedDamageType(nodeType, paramV.name ?? '')));
 
         // Format the skill description once per node for the damage panel.
         const nodeDesc = formatSkillDesc(skill.desc ?? '', skill.param ?? []);
@@ -551,7 +552,9 @@ export function projectNanokaCharacterFull(nChar) {
                 if (dmgPropByRate[key] != null) rowRelPropId = dmgPropByRate[key];
             }
 
-            const cls = classifySkillRow(rowName);
+            // Element 0 marks a heal instance (Taoqi's "HP recovery").
+            const hasDamageInstances = rowHitIds.some(hitId => skill.damage[hitId].element !== 0);
+            const cls = classifySkillRow(rowName, hasDamageInstances);
 
             if (cls === 'damage') {
                 // Mechanical skill type + fallback bucket; formulaType/isEchoSkill

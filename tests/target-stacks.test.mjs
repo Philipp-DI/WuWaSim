@@ -205,10 +205,10 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         effect.stackTrigger?.type === 'targetStack' && effect.stackTrigger.stack === 'Fated End');
     assert('its values stay the parser\'s own (5% per stack, cap 4, 5.5s)',
         effect.perStack === 0.05 && effect.maxStacks === 4 && effect.stackSeconds === 5.5);
-    // The scope is the 21 keys whose LABEL category the clause names — every
+    // The scope is the 22 keys whose LABEL category the clause names — every
     // category except Heavy Attack. Read as damage BUCKETS the clause would be
     // nearly inert, since her kit reads only heavy/echo/intro/outro.
-    assert('it is scoped to 21 keys by name', effect.skillKeys?.length === 21);
+    assert('it is scoped to 22 keys by name', effect.skillKeys?.length === 22);
     const excluded = ['heavy_volley_of_death_1', 'heavy_volley_of_death_2', 'heavy_volley_of_death_3',
         'forte_heavy_flamewing_verdict_1', 'forte_heavy_flamewing_verdict_2', 'forte_heavy_flamewing_verdict_3'];
     assert('every Heavy Attack key is EXCLUDED, which is the one category the clause omits',

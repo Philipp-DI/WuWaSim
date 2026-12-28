@@ -85,3 +85,9 @@ Lucilla's row carries one. The sentences before, verbatim:
 
     In the game's rows a branch is a SOURCE-TAG gate: the grant requires one of two shared mode tags on its holder (`角色.Common.6b6d870a.8b3e624b` / `…2ad9d3e9`), and which mode
     Lucilla's Echo 50% carries NO mode gate in the rows although her text gates it on Echo mode; the data is followed (#113).
+
+## A LABEL'S LEADING CATEGORY is the move's KIND, and that is what resolves a category list
+
+### 2026-12-28 — Purgatory Scourge has a key (#143)
+
+Superseded phrase, verbatim: "and admitting the other 21."

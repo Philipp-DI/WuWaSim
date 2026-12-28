@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-28T18:16:51.211Z",
+  "generatedAt": "2026-12-28T19:38:14.909Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -21,7 +21,7 @@
     "baseStats": 63,
     "skillTree": 63,
     "weaponCurves": 2,
-    "damageTable": 4924,
+    "damageTable": 4952,
     "skillMapAuto": 63
   },
   "elements": [
@@ -3895,7 +3895,7 @@
                 "forte_basic_drizzle_stance_2",
                 "forte_basic_drizzle_stance_3",
                 "forte_basic_drizzle_stance_4",
-                "skill_drizzle_stance"
+                "forte_heavy_drizzle_stance"
               ]
             }
           ]
@@ -6859,6 +6859,7 @@
                   "forte_basic_seraphic_execution_4",
                   "forte_basic_seraphic_execution_5",
                   "basic_dodge_counter_blood_for_blood",
+                  "forte_heavy_dodge_counter_purgatory_scourge",
                   "heavy_volley_of_death_1",
                   "heavy_volley_of_death_2",
                   "heavy_volley_of_death_3",
@@ -6909,6 +6910,7 @@
                 "forte_heavy_hellsent_barrage_plunging_attack",
                 "forte_heavy_hellsent_barrage_sustained_fire",
                 "forte_heavy_ravage",
+                "forte_heavy_dodge_counter_purgatory_scourge",
                 "outro"
               ],
               "_resolvedVia": "2026-10-03 (OPEN-ITEMS 2, the \"ICD-gated enemy debuff\"): Oathbound Hunt had trigger AND stackTrigger both 'unknown' and a scope of skillType 'skill' that NO hit of hers can read, so it was dead three times over. The VALUES were already right from the parser (perStack 0.05, maxStacks 4, stackSeconds 5.5) — only the stack SOURCE and the scope were missing. SCOPE: \"Each stack Amplifies the DMG directly dealt by Galbrena's Normal Attack, Resonance Skill, Forte Circuit, Resonance Liberation, Intro Skill, and Outro Skill\" is a MECHANICAL list of inputs, not a list of damage buckets, and the game's own ROW LABELS are what resolve it: the leading category of a label is the move's KIND and a trailing · Forte Circuit is provenance. Read as buckets the clause would be nearly inert — her kit reads only heavy/echo/intro/outro, so four of the six named categories have no hit at all. Read by label it omits exactly ONE category, Heavy Attack, excluding all six Heavy keys (plain Volley of Death AND Forte Flamewing Verdict) and admitting the other 21. That is why the list is written instead of \"all her damage\", and why \"Forte Circuit\" is in it rather than redundant: it is the catch-all for Hellstride and Hellsent Barrage, whose labels lead with Forte Circuit rather than another category. Both Heavy Attacks TRIGGER the stack and do not benefit from it, which is coherent. STACKS: TARGET_STACK_DEFS[1208] 'Fated End' — the ICD is per LISTED SKILL, not per category (maintainer-confirmed: \"each same skill may only apply 1 stack every 5 secs; using different skills in succession builds the stacks much quicker\"). The kit's closing sentence proves it: Encroach and Ravage are both mechanically Resonance Skills reading the Heavy bucket, so \"considered the same type of skill\" says NOTHING under a per-category reading and real work under a per-skill one. WINDOW kept as parsed ('seconds' 5.5, the stack lifetime) and armed by the applying casts: a stack applied by the last listed cast expires exactly when the window does, and a cast whose group is still on ICD opens the window while the count is 0, which pays 0. The count is what gates this effect, exactly as Denia's per-Dark-Core multiplier is gated by arithmetic."
@@ -6978,7 +6980,8 @@
                 "forte_heavy_flamewing_verdict_3",
                 "forte_heavy_hellsent_barrage_plunging_attack",
                 "forte_heavy_hellsent_barrage_sustained_fire",
-                "forte_heavy_ravage"
+                "forte_heavy_ravage",
+                "forte_heavy_dodge_counter_purgatory_scourge"
               ],
               "stackable": true,
               "perStack": 0.02,
@@ -7129,7 +7132,8 @@
                 "forte_heavy_flamewing_verdict_2",
                 "forte_heavy_flamewing_verdict_3",
                 "forte_heavy_hellsent_barrage_plunging_attack",
-                "forte_heavy_hellsent_barrage_sustained_fire"
+                "forte_heavy_hellsent_barrage_sustained_fire",
+                "forte_heavy_dodge_counter_purgatory_scourge"
               ]
             },
             {
@@ -7160,7 +7164,8 @@
                 "forte_heavy_flamewing_verdict_3",
                 "forte_heavy_hellsent_barrage_plunging_attack",
                 "forte_heavy_hellsent_barrage_sustained_fire",
-                "forte_heavy_ravage"
+                "forte_heavy_ravage",
+                "forte_heavy_dodge_counter_purgatory_scourge"
               ],
               "stackable": true,
               "perStack": 0.00875,
@@ -7171,7 +7176,7 @@
                 "consumed": true
               },
               "_wiredVia": "2026-10-04: wired to the Afterflame gauge. \"for every 1 point of Afterflame consumed\" is the CONSUMED shape, so stackTrigger reads what the step SPENDS (resourceConsumedAt) and the window is 'thisCast' — the documented pairing for \"for each [X] consumed\", because with 'persist' the effect is dark on the very cast it is for and live on every step after. 0.875% x 40 = the stated 35% ceiling exactly, a second independent confirmation of cap 40. The SPEND itself is chain-gated in RESOURCE_DEFS[1208] (chainOverrides 6), because only this node asserts that Ascent of Malice consumes Afterflame; her base kit's own uses read the level HELD and an unconditional spend would silently zero them. MEASURED 0 on her reference rotation, and the reason is the rotation itself: it casts Ascent of Malice at index 6 and her Echo Skill at index 7, so there is nothing banked to consume. A real team fills Afterflame from EVERY member's Echo Skill casts, which the per-member resource walk cannot see.",
-              "_resolvedVia": "2026-10-03: the clause names FIVE skills in a SUBJECT list -- \"Galbrena's Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, Resonance Skill - Ravage, and Dodge Counter - Purgatory Scourge gain 0.875% Fusion DMG Amplification, up to 35%\" -- and the subject binder deliberately never reads across a comma (that is how it avoids binding a team buff to the trigger list in front of it), so it bound NOTHING and the surviving skillType 'basic' is dead: her kit reads no basic bucket. Her sibling S6.0 names FOUR of the same skills in a TARGET form (\"the DMG Multipliers of X, Y, Z ... are increased\"), which the binder DOES read, and resolved them to the ten keys copied here -- so these eleven are S6.0's own resolved list plus Ravage, not a fresh derivation. A CATEGORY-NAMED buff scopes the ABILITY, not the damage bucket (maintainer, 2026-10-03): \"a buff can apply to a certain ability/mechanic directly, which in turn buffs that ability's DMG without the buff having to be explicitly of the proper DMG type\" -- which is why a NAME scope is right here and matching the attribution would be wrong. Dodge Counter - Purgatory Scourge resolves to NO key (her only dodge-counter row is \"Blood for Blood\"), so it is a named-but-unreachable skill and is simply absent, understating by one move. STILL OFF, deliberately: the stack source is \"for every 1 point of Afterflame consumed\" and Afterflame is not modelled. It IS identifiable -- SpecialEnergy2, cap 40, matching \"Galbrena can hold up to 40 points of [Afterflame]\" with no other channel reading 40 -- but its income is \"+8 when Resonators in the nearby team cast Echo Skill\" (trigger row 1208003100, amount 8), which is the HIT/EVENT lane rotation-resources.js cannot read and is team-composition dependent: the same blocker as Sigrika's Innate Gift?. So this override fixes the SCOPE only; the effect still resolves OFF via its unknown trigger, which audit-effects.test.mjs tracks as UNKNOWN_TRIGGER."
+              "_resolvedVia": "2026-10-03: the clause names FIVE skills in a SUBJECT list -- \"Galbrena's Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, Resonance Skill - Ravage, and Dodge Counter - Purgatory Scourge gain 0.875% Fusion DMG Amplification, up to 35%\" -- and the subject binder deliberately never reads across a comma (that is how it avoids binding a team buff to the trigger list in front of it), so it bound NOTHING and the surviving skillType 'basic' is dead: her kit reads no basic bucket. Her sibling S6.0 names FOUR of the same skills in a TARGET form (\"the DMG Multipliers of X, Y, Z ... are increased\"), which the binder DOES read, and resolved them to the ten keys copied here -- so these eleven are S6.0's own resolved list plus Ravage, not a fresh derivation. A CATEGORY-NAMED buff scopes the ABILITY, not the damage bucket (maintainer, 2026-10-03): \"a buff can apply to a certain ability/mechanic directly, which in turn buffs that ability's DMG without the buff having to be explicitly of the proper DMG type\" -- which is why a NAME scope is right here and matching the attribution would be wrong. Dodge Counter - Purgatory Scourge got its key on 2026-12-28 (#143) and is listed. STILL OFF, deliberately: the stack source is \"for every 1 point of Afterflame consumed\" and Afterflame is not modelled. It IS identifiable -- SpecialEnergy2, cap 40, matching \"Galbrena can hold up to 40 points of [Afterflame]\" with no other channel reading 40 -- but its income is \"+8 when Resonators in the nearby team cast Echo Skill\" (trigger row 1208003100, amount 8), which is the HIT/EVENT lane rotation-resources.js cannot read and is team-composition dependent: the same blocker as Sigrika's Innate Gift?. So this override fixes the SCOPE only; the effect still resolves OFF via its unknown trigger, which audit-effects.test.mjs tracks as UNKNOWN_TRIGGER."
             }
           ]
         }
@@ -7346,7 +7351,8 @@
                 "forte_heavy_flamewing_verdict_2",
                 "forte_heavy_flamewing_verdict_3",
                 "forte_heavy_hellsent_barrage_plunging_attack",
-                "forte_heavy_hellsent_barrage_sustained_fire"
+                "forte_heavy_hellsent_barrage_sustained_fire",
+                "forte_heavy_dodge_counter_purgatory_scourge"
               ]
             }
           ]
@@ -7363,6 +7369,7 @@
             "forte_heavy_flamewing_verdict_1",
             "forte_heavy_flamewing_verdict_2",
             "forte_heavy_flamewing_verdict_3",
+            "forte_heavy_dodge_counter_purgatory_scourge",
             "forte_heavy_hellsent_barrage_plunging_attack",
             "forte_heavy_hellsent_barrage_sustained_fire",
             "forte_heavy_ravage"
@@ -7408,7 +7415,8 @@
                 "forte_heavy_flamewing_verdict_3",
                 "forte_heavy_hellsent_barrage_plunging_attack",
                 "forte_heavy_hellsent_barrage_sustained_fire",
-                "forte_heavy_ravage"
+                "forte_heavy_ravage",
+                "forte_heavy_dodge_counter_purgatory_scourge"
               ]
             },
             {
@@ -18672,6 +18680,7 @@
                 "basic_moonbow_basic_attack_1",
                 "basic_moonbow_basic_attack_2",
                 "basic_moonbow_basic_attack_3",
+                "basic_moonring_dodge_counter",
                 "forte_basic_enhanced_moonbow_basic_attack_1",
                 "forte_basic_enhanced_moonbow_basic_attack_2",
                 "forte_basic_enhanced_moonbow_basic_attack_3",
@@ -18938,10 +18947,15 @@
             "intro": 40,
             "liberation": 60
           },
+          "spend": {
+            "basic_moonring_dodge_counter": 20
+          },
           "hitGains": {
             "basic_moonring_basic_attack_1": 5,
             "basic_moonring_basic_attack_2": 10,
-            "basic_moonring_basic_attack_3": 20
+            "basic_moonring_basic_attack_3": 20,
+            "basic_moonring_dodge_counter": 20,
+            "midair_mid_air_attack": 10
           }
         }
       ],
@@ -24062,7 +24076,12 @@
               },
               "window": {
                 "type": "always"
-              }
+              },
+              "skillKeys": [
+                "forte_basic_polychrome_leap_1",
+                "forte_basic_polychrome_leap_2",
+                "forte_basic_polychrome_leap_3"
+              ]
             }
           ]
         },
@@ -24422,9 +24441,11 @@
           "channel": 1,
           "gains": {},
           "spend": {
+            "forte_basic_polychrome_leap_1": 36000,
+            "forte_basic_polychrome_leap_2": 16000,
+            "forte_basic_polychrome_leap_3": 16000,
             "forte_basic_visual_impact": 16000,
-            "heavy_kaleidoscopic_parade_mid_air_heavy_attack": 36000,
-            "skill_lynae_style_palettes": 36000
+            "heavy_kaleidoscopic_parade_mid_air_heavy_attack": 36000
           }
         },
         {
@@ -24436,11 +24457,13 @@
         {
           "channel": 3,
           "gains": {
+            "forte_basic_polychrome_leap_2": 1,
+            "forte_basic_polychrome_leap_3": 1,
             "forte_basic_visual_impact": 1
           },
           "spend": {
             "forte_basic_iridescent_splash": 3,
-            "skill_lynae_style_palettes": 3
+            "forte_basic_polychrome_leap_1": 3
           }
         }
       ],
@@ -95494,6 +95517,74 @@
         ]
       },
       {
+        "id": 11070001001,
+        "mults": [
+          0.272,
+          0.2944,
+          0.31670000000000004,
+          0.3479,
+          0.37020000000000003,
+          0.3958,
+          0.4315,
+          0.4672,
+          0.5029,
+          0.5408,
+          0.5854,
+          0.63,
+          0.6746,
+          0.7192000000000001,
+          0.7639,
+          0.8085,
+          0.8531,
+          0.8976999999999999,
+          0.9423,
+          0.9869
+        ],
+        "element": 1,
+        "relatedProp": 7,
+        "name": "Basic Attack: Stage 1",
+        "energyGen": 0.8,
+        "concertoGen": 1.6,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 11070001002,
+        "mults": [
+          0.6629999999999999,
+          0.7176,
+          0.7719,
+          0.8480000000000001,
+          0.9023,
+          0.9649000000000001,
+          1.0519,
+          1.1389,
+          1.2259,
+          1.3182999999999998,
+          1.4269999999999998,
+          1.5356999999999998,
+          1.6444,
+          1.7532999999999999,
+          1.8619999999999999,
+          1.9707,
+          2.0793,
+          2.188,
+          2.2969,
+          2.4056
+        ],
+        "element": 1,
+        "relatedProp": 7,
+        "name": "Basic Attack: Stage 2",
+        "energyGen": 1.96,
+        "concertoGen": 3.9,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
+      },
+      {
         "id": 11070001003,
         "mults": [
           0.33149999999999996,
@@ -103112,6 +103203,40 @@
         "hitCount": 1
       },
       {
+        "id": 11100007005,
+        "mults": [
+          1.2,
+          1.2992000000000001,
+          1.3974000000000002,
+          1.5353,
+          1.6335000000000002,
+          1.7471,
+          1.9038,
+          2.0615,
+          2.2193,
+          2.3859,
+          2.5833,
+          2.7797,
+          2.9771000000000005,
+          3.1735,
+          3.3699,
+          3.5673000000000004,
+          3.7637,
+          3.9611,
+          4.1575,
+          4.353899999999999
+        ],
+        "element": 1,
+        "relatedProp": 7,
+        "name": "Heavy Attack: Drizzle Stance · Forte Circuit",
+        "energyGen": 3.7799999999999994,
+        "concertoGen": 12,
+        "dmgTypes": [
+          "heavy"
+        ],
+        "hitCount": 11
+      },
+      {
         "id": 11100007006,
         "mults": [
           0.528,
@@ -105607,6 +105732,40 @@
         "concertoGen": 4.7,
         "dmgTypes": [
           "heavy"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 12030001007,
+        "mults": [
+          0.62,
+          0.6708,
+          0.7216,
+          0.7928000000000001,
+          0.8436,
+          0.9020999999999999,
+          0.9834999999999999,
+          1.0648,
+          1.1461,
+          1.2326000000000001,
+          1.3343,
+          1.4359,
+          1.5375999999999999,
+          1.6393,
+          1.7409999999999999,
+          1.8427,
+          1.9443000000000001,
+          2.046,
+          2.1477,
+          2.2494
+        ],
+        "element": 2,
+        "relatedProp": 7,
+        "name": "Basic Attack: Mid-air Attack",
+        "energyGen": 0.51,
+        "concertoGen": 1,
+        "dmgTypes": [
+          "basic"
         ],
         "hitCount": 1
       },
@@ -108531,6 +108690,105 @@
           "basic"
         ],
         "hitCount": 5
+      },
+      {
+        "id": 12050001009,
+        "mults": [
+          0.6249,
+          0.6762,
+          0.7273,
+          0.7991999999999999,
+          0.8503000000000001,
+          0.9094,
+          0.9913,
+          1.0732000000000002,
+          1.155,
+          1.2424000000000002,
+          1.3448000000000002,
+          1.4472,
+          1.5497,
+          1.6521,
+          1.7545999999999997,
+          1.8570000000000002,
+          1.9594,
+          2.0619,
+          2.1643
+        ],
+        "element": 2,
+        "relatedProp": 7,
+        "name": "Heavy Attack",
+        "energyGen": 1.85,
+        "concertoGen": 3.6900000000000004,
+        "dmgTypes": [
+          "heavy"
+        ],
+        "hitCount": 4
+      },
+      {
+        "id": 12050001010,
+        "mults": [
+          0.62,
+          0.6709,
+          0.7217,
+          0.7929,
+          0.8437,
+          0.9022,
+          0.9836,
+          1.0649,
+          1.1462,
+          1.2327,
+          1.3344,
+          1.436,
+          1.5377,
+          1.6394,
+          1.7411,
+          1.8428,
+          1.9444,
+          2.0461,
+          2.1478
+        ],
+        "element": 2,
+        "relatedProp": 7,
+        "name": "Heavy Attack: Mid-air Heavy Attack",
+        "energyGen": 1.55,
+        "concertoGen": 1,
+        "dmgTypes": [
+          "heavy"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 12050001011,
+        "mults": [
+          1.2471,
+          1.3494,
+          1.4517000000000002,
+          1.5948,
+          1.6971,
+          1.8147,
+          1.9782,
+          2.1420000000000003,
+          2.3055,
+          2.4792,
+          2.6837999999999997,
+          2.8884000000000003,
+          3.0927,
+          3.2973000000000003,
+          3.5019,
+          3.7064999999999997,
+          3.9108000000000005,
+          4.1154,
+          4.32
+        ],
+        "element": 2,
+        "relatedProp": 7,
+        "name": "Basic Attack: Dodge Counter",
+        "energyGen": 3.12,
+        "concertoGen": 6.24,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
       },
       {
         "id": 12050002001,
@@ -113244,6 +113502,40 @@
         "hitCount": 4
       },
       {
+        "id": 12070001005,
+        "mults": [
+          0.5670000000000001,
+          0.6136,
+          0.66,
+          0.7252,
+          0.7716,
+          0.825,
+          0.8994,
+          0.9738,
+          1.0482,
+          1.1272,
+          1.2202,
+          1.3132,
+          1.4062000000000001,
+          1.4991999999999999,
+          1.5922,
+          1.6852,
+          1.7782,
+          1.871,
+          1.964,
+          2.057
+        ],
+        "element": 2,
+        "relatedProp": 7,
+        "name": "Heavy Attack",
+        "energyGen": 1.68,
+        "concertoGen": 3.34,
+        "dmgTypes": [
+          "heavy"
+        ],
+        "hitCount": 2
+      },
+      {
         "id": 12070001006,
         "mults": [
           0.5644,
@@ -117931,6 +118223,40 @@
         "concertoGen": 7.640000000000001,
         "dmgTypes": [
           "echo"
+        ],
+        "hitCount": 4
+      },
+      {
+        "id": 12080007025,
+        "mults": [
+          1.6147999999999998,
+          1.7469999999999999,
+          1.8796000000000002,
+          2.0648999999999997,
+          2.1975,
+          2.3496,
+          2.5614999999999997,
+          2.7734000000000005,
+          2.985,
+          3.21,
+          3.4749,
+          3.7398,
+          4.0046,
+          4.269500000000001,
+          4.534,
+          4.7989,
+          5.0637,
+          5.3286,
+          5.593399999999999,
+          5.858
+        ],
+        "element": 2,
+        "relatedProp": 7,
+        "name": "Forte Circuit: Dodge Counter — Purgatory Scourge",
+        "energyGen": 3.4499999999999997,
+        "concertoGen": 8.96,
+        "dmgTypes": [
+          "heavy"
         ],
         "hitCount": 4
       },
@@ -134636,6 +134962,176 @@
         "concertoGen": 0,
         "dmgTypes": [
           "intro"
+        ],
+        "hitCount": 2
+      },
+      {
+        "id": 13010003003,
+        "mults": [
+          0.44299999999999995,
+          0.4793,
+          0.5156000000000001,
+          0.5665,
+          0.6028,
+          0.6446,
+          0.7027,
+          0.7608,
+          0.8189,
+          0.8806999999999999,
+          0.9533,
+          1.0259,
+          1.0986,
+          1.1712,
+          1.2439,
+          1.3165,
+          1.3891,
+          1.4618,
+          1.5344,
+          1.6071
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Resonance Liberation: Hounds Roar Stage 1",
+        "energyGen": 0.62,
+        "concertoGen": 2.5,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 13010003004,
+        "mults": [
+          0.8859999999999999,
+          0.9588,
+          1.0314,
+          1.133,
+          1.2056,
+          1.2893999999999999,
+          1.4054,
+          1.5216,
+          1.6380000000000001,
+          1.7613999999999999,
+          1.9066000000000003,
+          2.052,
+          2.1974,
+          2.3426,
+          2.4877999999999996,
+          2.6329999999999996,
+          2.7783999999999995,
+          2.9236,
+          3.069,
+          3.2144000000000004
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Resonance Liberation: Hounds Roar Stage 2",
+        "energyGen": 1.24,
+        "concertoGen": 5,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 4
+      },
+      {
+        "id": 13010003005,
+        "mults": [
+          0.8240999999999999,
+          0.8917,
+          0.9593,
+          1.0539,
+          1.1214,
+          1.1992,
+          1.3073,
+          1.4154,
+          1.5234999999999999,
+          1.6384,
+          1.7734999999999999,
+          1.9087,
+          2.0438,
+          2.1790000000000003,
+          2.3141,
+          2.4493,
+          2.5844,
+          2.7196,
+          2.8547000000000002,
+          2.9899
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Resonance Liberation: Hounds Roar Stage 3",
+        "energyGen": 1.5,
+        "concertoGen": 6,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 13010003006,
+        "mults": [
+          1.0512000000000001,
+          1.1369999999999998,
+          1.2234,
+          1.3439999999999999,
+          1.4298,
+          1.5293999999999999,
+          1.6668,
+          1.8048,
+          1.9428000000000003,
+          2.0892,
+          2.2614,
+          2.4336,
+          2.6064,
+          2.7786,
+          2.9507999999999996,
+          3.1229999999999993,
+          3.2952,
+          3.4674,
+          3.6401999999999997,
+          3.8124000000000002
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Resonance Liberation: Hounds Roar Stage 4",
+        "energyGen": 1.9800000000000002,
+        "concertoGen": 7.98,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 6
+      },
+      {
+        "id": 13010003007,
+        "mults": [
+          1.5108000000000001,
+          1.6347999999999998,
+          1.7586000000000002,
+          1.9322,
+          2.056,
+          2.1984,
+          2.3966,
+          2.5948,
+          2.7932,
+          3.0038,
+          3.2514,
+          3.4992,
+          3.747,
+          3.9948,
+          4.2425999999999995,
+          4.4904,
+          4.738,
+          4.9858,
+          5.2336,
+          5.4814
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Resonance Liberation: Hounds Roar Stage 5",
+        "energyGen": 2.12,
+        "concertoGen": 8.48,
+        "dmgTypes": [
+          "basic"
         ],
         "hitCount": 2
       },
@@ -166659,6 +167155,40 @@
         "hitCount": 1
       },
       {
+        "id": 14030001006,
+        "mults": [
+          0.3,
+          0.3246,
+          0.3492,
+          0.3837,
+          0.4083,
+          0.4366,
+          0.47590000000000005,
+          0.5153,
+          0.5547,
+          0.5965,
+          0.6456999999999999,
+          0.6949,
+          0.7441,
+          0.7933,
+          0.8425,
+          0.8917,
+          0.9409000000000001,
+          0.9901000000000001,
+          1.0393000000000001,
+          1.0885
+        ],
+        "element": 4,
+        "relatedProp": 7,
+        "name": "Basic Attack: Mid-air Attack",
+        "energyGen": 0.41,
+        "concertoGen": 1.33,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
         "id": 14030001008,
         "mults": [
           0.18,
@@ -176481,6 +177011,142 @@
         "hitCount": 4
       },
       {
+        "id": 14090001009,
+        "mults": [
+          0.028399999999999998,
+          0.0308,
+          0.0331,
+          0.0364,
+          0.0387,
+          0.0414,
+          0.0451,
+          0.048799999999999996,
+          0.0525,
+          0.0565,
+          0.0611,
+          0.0658,
+          0.0705,
+          0.0751,
+          0.07980000000000001,
+          0.08439999999999999,
+          0.0891,
+          0.09369999999999999,
+          0.0984,
+          0.10300000000000001
+        ],
+        "element": 4,
+        "relatedProp": 2,
+        "name": "Basic Attack: Mid-air Attack",
+        "energyGen": 1.33,
+        "concertoGen": 1.86,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 14090001010,
+        "mults": [
+          0.028399999999999998,
+          0.0308,
+          0.0331,
+          0.0364,
+          0.0387,
+          0.0414,
+          0.0451,
+          0.048799999999999996,
+          0.0525,
+          0.0565,
+          0.0611,
+          0.0658,
+          0.0705,
+          0.0751,
+          0.07980000000000001,
+          0.08439999999999999,
+          0.0891,
+          0.09369999999999999,
+          0.0984,
+          0.10300000000000001
+        ],
+        "element": 4,
+        "relatedProp": 2,
+        "name": "Basic Attack: Mid-air Attack 1 Sword Shadow Recalled",
+        "energyGen": 1.33,
+        "concertoGen": 1.86,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 14090001011,
+        "mults": [
+          0.0498,
+          0.054000000000000006,
+          0.0579,
+          0.0636,
+          0.0678,
+          0.0723,
+          0.0789,
+          0.0855,
+          0.09209999999999999,
+          0.09899999999999999,
+          0.10709999999999999,
+          0.1152,
+          0.12330000000000002,
+          0.13140000000000002,
+          0.1395,
+          0.1479,
+          0.15600000000000003,
+          0.1641,
+          0.1722,
+          0.18030000000000002
+        ],
+        "element": 4,
+        "relatedProp": 2,
+        "name": "Basic Attack: Mid-air Attack 2 Sword Shadows Recalled",
+        "energyGen": 1.35,
+        "concertoGen": 1.8599999999999999,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
+      },
+      {
+        "id": 14090001012,
+        "mults": [
+          0.1704,
+          0.18450000000000003,
+          0.19830000000000003,
+          0.2181,
+          0.23190000000000002,
+          0.2481,
+          0.2703,
+          0.2928,
+          0.315,
+          0.3387,
+          0.36660000000000004,
+          0.3945,
+          0.42269999999999996,
+          0.4506,
+          0.4784999999999999,
+          0.5064,
+          0.5342999999999999,
+          0.5622,
+          0.5901000000000001,
+          0.618
+        ],
+        "element": 4,
+        "relatedProp": 2,
+        "name": "Basic Attack: Mid-air Attack 3 Sword Shadows Recalled",
+        "energyGen": 1.35,
+        "concertoGen": 1.8599999999999999,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
+      },
+      {
         "id": 14090002006,
         "mults": [
           0.1487,
@@ -178506,6 +179172,74 @@
         "name": "Basic Attack: Moonring — Basic Attack 3",
         "energyGen": 3.73,
         "concertoGen": 3.73,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
+      },
+      {
+        "id": 14100001004,
+        "mults": [
+          0.54,
+          0.5844,
+          0.6286,
+          0.6906,
+          0.735,
+          0.7857999999999999,
+          0.8568000000000001,
+          0.9276000000000001,
+          0.9984000000000001,
+          1.0735999999999999,
+          1.1622,
+          1.2508,
+          1.3394,
+          1.4280000000000002,
+          1.5164,
+          1.605,
+          1.6936000000000002,
+          1.7822,
+          1.8708,
+          1.9591999999999998
+        ],
+        "element": 4,
+        "relatedProp": 7,
+        "name": "Basic Attack: Mid-air Attack",
+        "energyGen": 1.5,
+        "concertoGen": 3,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 2
+      },
+      {
+        "id": 14100001005,
+        "mults": [
+          1.2512,
+          1.3537000000000001,
+          1.4563,
+          1.6,
+          1.7025,
+          1.8206,
+          1.9845999999999997,
+          2.1488,
+          2.3127999999999997,
+          2.4873,
+          2.6924,
+          2.8975999999999997,
+          3.1027,
+          3.3078999999999996,
+          3.513,
+          3.7182,
+          3.9234000000000004,
+          4.1285,
+          4.3337,
+          4.5388
+        ],
+        "element": 4,
+        "relatedProp": 7,
+        "name": "Basic Attack: Moonring — Dodge Counter",
+        "energyGen": 2,
+        "concertoGen": 3.97,
         "dmgTypes": [
           "basic"
         ],
@@ -189872,6 +190606,108 @@
         "mults": [
           2.4
         ]
+      },
+      {
+        "id": 15040001001,
+        "mults": [
+          0.48,
+          0.5196000000000001,
+          0.5589,
+          0.6141,
+          0.6534,
+          0.6987000000000001,
+          0.7617,
+          0.8244,
+          0.8874,
+          0.9542999999999999,
+          1.0332,
+          1.1118000000000001,
+          1.1906999999999999,
+          1.2693,
+          1.3478999999999999,
+          1.4268,
+          1.5053999999999998,
+          1.5843,
+          1.6628999999999998,
+          1.7414999999999998
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Basic Attack: Yellow Light — Basic Attack",
+        "energyGen": 1.5,
+        "concertoGen": 3,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
+      },
+      {
+        "id": 15040001002,
+        "mults": [
+          0.32,
+          0.34630000000000005,
+          0.3725,
+          0.4093,
+          0.4355,
+          0.4657,
+          0.5077,
+          0.5496,
+          0.5916,
+          0.6362,
+          0.6887000000000001,
+          0.7412000000000001,
+          0.7937000000000001,
+          0.8462000000000001,
+          0.8986,
+          0.9511,
+          1.0036,
+          1.0561,
+          1.1086,
+          1.161
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Basic Attack: Glitter",
+        "energyGen": 1,
+        "concertoGen": 2,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
+        "id": 15040001003,
+        "mults": [
+          0.48,
+          0.5194,
+          0.5588000000000001,
+          0.6139,
+          0.6531999999999999,
+          0.6984999999999999,
+          0.7615000000000001,
+          0.8244,
+          0.8874,
+          0.9543,
+          1.0331000000000001,
+          1.1118000000000001,
+          1.1905,
+          1.2692,
+          1.3478999999999999,
+          1.4266999999999999,
+          1.5053999999999998,
+          1.5841,
+          1.6628,
+          1.7415
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Basic Attack: Yellow Light — Plunging Attack",
+        "energyGen": 1.5,
+        "concertoGen": 3,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
       },
       {
         "id": 15040001004,
@@ -201604,6 +202440,40 @@
         "hitCount": 7
       },
       {
+        "id": 15090001019,
+        "mults": [
+          0.9265000000000001,
+          1.0025,
+          1.0785,
+          1.1848999999999998,
+          1.2608,
+          1.3481999999999998,
+          1.4698,
+          1.5913,
+          1.7128999999999999,
+          1.8419999999999999,
+          1.994,
+          2.1459,
+          2.2979,
+          2.4497999999999998,
+          2.6018,
+          2.7537000000000003,
+          2.9056,
+          3.0576,
+          3.2095,
+          3.3615
+        ],
+        "element": 5,
+        "relatedProp": 7,
+        "name": "Basic Attack: Kaleidoscopic Parade — Dodge Counter",
+        "energyGen": 1.23,
+        "concertoGen": 4.41,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 1
+      },
+      {
         "id": 15090001023,
         "mults": [
           0.6209,
@@ -201976,6 +202846,108 @@
           "basic"
         ],
         "hitCount": 1
+      },
+      {
+        "id": 15090007020,
+        "mults": [
+          0.51,
+          0.5519999999999999,
+          0.5937,
+          0.6522,
+          0.6942,
+          0.7422,
+          0.8090999999999999,
+          0.8759999999999999,
+          0.9429,
+          1.014,
+          1.0977000000000001,
+          1.1814000000000002,
+          1.2651000000000001,
+          1.3485000000000003,
+          1.4322,
+          1.5159,
+          1.5996000000000001,
+          1.6832999999999998,
+          1.7667000000000002,
+          1.8503999999999998
+        ],
+        "element": 5,
+        "relatedProp": 7,
+        "name": "Basic Attack: Polychrome Leap 1 · Forte Circuit",
+        "energyGen": 2.25,
+        "concertoGen": 5.4,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 3
+      },
+      {
+        "id": 15090007021,
+        "mults": [
+          0.51,
+          0.5519999999999999,
+          0.5940000000000001,
+          0.6522,
+          0.6942,
+          0.7422,
+          0.8094,
+          0.8759999999999999,
+          0.9432,
+          1.014,
+          1.098,
+          1.1814000000000002,
+          1.2653999999999999,
+          1.3488,
+          1.4322,
+          1.5162,
+          1.5996000000000001,
+          1.6835999999999998,
+          1.767,
+          1.8503999999999998
+        ],
+        "element": 5,
+        "relatedProp": 7,
+        "name": "Basic Attack: Polychrome Leap 2 · Forte Circuit",
+        "energyGen": 2.28,
+        "concertoGen": 5.4,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 6
+      },
+      {
+        "id": 15090007022,
+        "mults": [
+          0.5272,
+          0.5704,
+          0.6136,
+          0.6744,
+          0.7176,
+          0.7672,
+          0.836,
+          0.9056000000000001,
+          0.9743999999999999,
+          1.048,
+          1.1344,
+          1.2207999999999999,
+          1.3072,
+          1.3936000000000002,
+          1.48,
+          1.5663999999999998,
+          1.6528,
+          1.7391999999999999,
+          1.8256000000000001,
+          1.9128
+        ],
+        "element": 5,
+        "relatedProp": 7,
+        "name": "Basic Attack: Polychrome Leap 3 · Forte Circuit",
+        "energyGen": 2.4,
+        "concertoGen": 5.6000000000000005,
+        "dmgTypes": [
+          "basic"
+        ],
+        "hitCount": 8
       },
       {
         "id": 15090007032,
@@ -235943,6 +236915,78 @@
       }
     },
     "1107": {
+      "basic_1": {
+        "label": "Basic Attack: Stage 1",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          11070001001
+        ],
+        "supportIds": [],
+        "stepDuration": 0.2667,
+        "desc": "## Basic Attack\nPerform up to 2 consecutive strikes, dealing Glacio DMG.\n\n## Basic Attack - Necessary Measures\nWith Moldable Crystals, Carlotta's [Basic Attack] is replaced with [Necessary Measures].\nChain up to 3 strikes, dealing Glacio DMG. Each strike of [Necessary Measures] consumes 1 Moldable .\n\n## Heavy Attack\nDeliver a charged attack at the target at the cost of STA, dealing Glacio DMG.\n\n## Heavy Attack - Containment Tactics\nWhen Carlotta's Substance is full, her [Heavy Attack] will be replaced with [Containment Tactics]: consume all Substance to deal Glacio DMG and reduce the cooldown of Resonance Skill [Art of Violence] by 6s.\n\n## Mid-air Attack\nPerform a Plunging Attack at the cost of STA, dealing Glacio DMG. Using [Basic Attack] shortly after the landing will cast [Customary Greetings].\n\n## Mid-air Attack - Customary Greetings\nFlip over the target and deliver a surprise shot, dealing Glacio DMG.\n\n## Dodge Counter\n [Normal Attack] shortly after a successful [Dodge] to deliver a riposte shot, dealing Glacio DMG. This consumes 1 Moldable .",
+        "meta": [],
+        "energyGen": 0.8,
+        "concertoGen": 1.6,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.2169,
+        "nextAttAt": 0.2667,
+        "firstDamageAt": 0.2169,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.217,
+            "share": 1
+          }
+        ]
+      },
+      "basic_2": {
+        "label": "Basic Attack: Stage 2",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          11070001002
+        ],
+        "supportIds": [],
+        "stepDuration": 0.7333,
+        "desc": "## Basic Attack\nPerform up to 2 consecutive strikes, dealing Glacio DMG.\n\n## Basic Attack - Necessary Measures\nWith Moldable Crystals, Carlotta's [Basic Attack] is replaced with [Necessary Measures].\nChain up to 3 strikes, dealing Glacio DMG. Each strike of [Necessary Measures] consumes 1 Moldable .\n\n## Heavy Attack\nDeliver a charged attack at the target at the cost of STA, dealing Glacio DMG.\n\n## Heavy Attack - Containment Tactics\nWhen Carlotta's Substance is full, her [Heavy Attack] will be replaced with [Containment Tactics]: consume all Substance to deal Glacio DMG and reduce the cooldown of Resonance Skill [Art of Violence] by 6s.\n\n## Mid-air Attack\nPerform a Plunging Attack at the cost of STA, dealing Glacio DMG. Using [Basic Attack] shortly after the landing will cast [Customary Greetings].\n\n## Mid-air Attack - Customary Greetings\nFlip over the target and deliver a surprise shot, dealing Glacio DMG.\n\n## Dodge Counter\n [Normal Attack] shortly after a successful [Dodge] to deliver a riposte shot, dealing Glacio DMG. This consumes 1 Moldable .",
+        "meta": [],
+        "energyGen": 1.96,
+        "concertoGen": 3.9,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.6379,
+        "nextAttAt": 0.7333,
+        "firstDamageAt": 0.2667,
+        "damageCount": 3,
+        "damageBeforeNextAtt": 3,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.267,
+            "share": 0.300008
+          },
+          {
+            "at": 0.498,
+            "share": 0.300008
+          },
+          {
+            "at": 0.638,
+            "share": 0.399983
+          }
+        ]
+      },
       "basic_necessary_measures_1": {
         "label": "Basic Attack: Necessary Measures Stage 1",
         "skillType": "basic",
@@ -239689,32 +240733,6 @@
               "20"
             ],
             "nodeLevel": true
-          },
-          {
-            "label": "Heavy Attack - Drizzle Stance STA Cost",
-            "mults": [
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20",
-              "20"
-            ],
-            "nodeLevel": true
           }
         ],
         "energyGen": 1.24,
@@ -239814,6 +240832,60 @@
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch",
         "forteGen": 170
+      },
+      "forte_heavy_drizzle_stance": {
+        "label": "Heavy Attack: Drizzle Stance · Forte Circuit",
+        "skillType": "forte_heavy",
+        "formulaType": "heavy",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          11100007005
+        ],
+        "supportIds": [],
+        "stepDuration": 1.627,
+        "desc": "## Zephyr Stance\nSuisui is in [Zephyr Stance] by default. When in [Zephyr Stance], Suisui can obtain [Cloud Breath] through certain skills.\n\n## Drizzle Stance\nEntering [Drizzle Stance] clears all [Floral Epistle].\nDuring [Drizzle Stance]:\n- Suisui unlocks new combat moves and restores [Floral Epistle] through certain skills.\n-Suisui gains increased resistance to interruption.\n- [Normal Attack] within a certain time after triggering a successful Dodge via [Dodge skills] to cast [Basic Attack - Drizzle Stance Stage 1].\nAfter entering [Drizzle Stance] for 15s, Suisui ends [Drizzle Stance] and clears all [Floral Epistle] upon exiting the state.\n\n## Dodge - Parting Mist\nWhile performing attacks on the ground, [Dodge] to cast [Dodge - Parting Mist] at the cost of STA.\nWhen in [Zephyr Stance], triggering a successful Dodge while casting [Dodge - Parting Mist] restores [Cloud Breath]. [Normal Attack] shortly after triggering the Dodge to cast [Dodge Counter - Zephyr Stance].\n- When in [Drizzle Stance], triggering a successful Dodge while casting [Dodge - Parting Mist] restores [Floral Epistle], and does not reset the cycle of [Basic Attack - Drizzle Stance] within a certain period.\n\n## Basic Attack - Drizzle Stance\nWhen in [Drizzle Stance], [Basic Attack - Zephyr Stance] is replaced with [Basic Attack - Drizzle Stance].\n [Normal Attack] repeatedly to perform up to 4 consecutive attacks, dealing Glacio DMG and restoring [Floral Epistle] on hit.\nWhen casting [Basic Attack - Drizzle Stance Stage 3], continuously pull in nearby targets.\n[Basic Attack - Drizzle Stance Stage 4] inflicts [Glacio Chafe] 1 time on the target on hit.\n\n## Heavy Attack - Drizzle Stance\nConsume STA to attack the target, dealing Glacio DMG and restoring [Floral Epistle] on hit.\n\n## Illuminating Dew\nWhen in [Drizzle Stance], keep holding [Normal Attack] after casting [Heavy Attack - Drizzle Stance] to cast this skill.\nConsume STA to perform Plunging Attack, dealing Glacio DMG.\n\n## Swallow's Cut\nWhen in [Drizzle Stance], cast this skill in one of the following ways:\n- Release the [Normal Attack] button while casting [Heavy Attack - Drizzle Stance].\n- [Normal Attack] while Suisui is mid-air.\nConsume STA to perform Plunging Attack, dealing Glacio DMG.\n\n## Cloud Breath\nMax 120 points.\nWhen in [Zephyr Stance]:\n- [Basic Attack - Zephyr Stance] and [Dodge Counter - Zephyr Stance] restore [Cloud Breath] on hit.\n- Casting [Resonance Skill - Zephyr Stance] restores 40 of [Cloud Breath] when Suisui is the active Resonator in the team.\n- Triggering a successful Dodge while casting [Dodge - Parting Mist] restores 35 of [Cloud Breath].\n\n## Floral Epistle\nMax 600 points.\nWhen in [Drizzle Stance]:\n- [Basic Attack - Drizzle Stance] and [Heavy Attack - Drizzle Stance] restore [Floral Epistle] on hit.\n- Casting [Resonance Skill - Drizzle Stance] restores 100 of [Floral Epistle] when Suisui is the active Resonator in the team.\n- Triggering a successful Dodge while casting [Dodge - Parting Mist] restores 102 of [Floral Epistle].",
+        "meta": [
+          {
+            "label": "Heavy Attack - Drizzle Stance STA Cost",
+            "mults": [
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20",
+              "20"
+            ]
+          }
+        ],
+        "energyGen": 3.7799999999999994,
+        "concertoGen": 12,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 1.3667,
+        "nextAttAt": 1.627,
+        "firstDamageAt": 0.2263,
+        "damageCount": 2,
+        "damageBeforeNextAtt": 2,
+        "interruptLevel": 4,
+        "staminaCost": 20,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch",
+        "forteGen": 258
       },
       "forte_heavy_illuminating_dew": {
         "label": "Forte Circuit: Illuminating Dew",
@@ -240760,34 +241832,7 @@
         "supportIds": [],
         "stepDuration": 0.28,
         "desc": "## Basic Attack\nEncore performs up to 4 consecutive attacks, dealing Fusion DMG.\n\n## Basic Attack: Wooly Strike\nAfter [Basic Attack 4], press the Normal Attack button to attack the target, dealing Fusion DMG.\n\n## Heavy Attack\nEncore consumes STA to attack the target, dealing Fusion DMG.\n\n## Mid-air Attack\nEncore consumes STA to perform a Mid-Air Plunging Attack, dealing Fusion DMG.\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Fusion DMG.",
-        "meta": [
-          {
-            "label": "Mid-air Attack STA Cost",
-            "mults": [
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30"
-            ],
-            "nodeLevel": true
-          }
-        ],
+        "meta": [],
         "energyGen": 0.7,
         "concertoGen": 1.4,
         "source": "nanoka",
@@ -241017,6 +242062,70 @@
         "hitEnergy": [
           {
             "1": 5
+          }
+        ]
+      },
+      "midair_mid_air_attack": {
+        "label": "Basic Attack: Mid-air Attack",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          12030001007
+        ],
+        "supportIds": [],
+        "stepDuration": 0.4782,
+        "desc": "## Basic Attack\nEncore performs up to 4 consecutive attacks, dealing Fusion DMG.\n\n## Basic Attack: Wooly Strike\nAfter [Basic Attack 4], press the Normal Attack button to attack the target, dealing Fusion DMG.\n\n## Heavy Attack\nEncore consumes STA to attack the target, dealing Fusion DMG.\n\n## Mid-air Attack\nEncore consumes STA to perform a Mid-Air Plunging Attack, dealing Fusion DMG.\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Fusion DMG.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 0.51,
+        "concertoGen": 1,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.0208,
+        "nextAttAt": 0.4782,
+        "firstDamageAt": 0.0208,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 6,
+        "staminaCost": 30,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.021,
+            "share": 1
+          }
+        ],
+        "forteGen": 11,
+        "hitEnergy": [
+          {
+            "1": 11
           }
         ]
       },
@@ -242796,60 +243905,7 @@
         "supportIds": [],
         "stepDuration": 0.4564,
         "desc": "## Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG.\nAfter releasing [Basic Attack 4], enter [True Sight], lasting for 12s.\n\n## Mid-air Attack\nConsume Stamina to perform up to 4 consecutive attacks in mid-air, dealing Fusion DMG.\nAfter releasing [Mid-air Attack 4], enter [True Sight], lasting for 12s.\n\n## Heavy Attack\nHold [Basic Attack] on the ground to perform an upward strike at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Mid-Air Attack 3].\n\n## Mid-air Heavy Attack\nShortly after holding [Basic Attack] in mid-air or using Basic Attack [True Sight: Charge], use [Basic Attack] to perform a plunging attack at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Basic Attack 3].\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Fusion DMG.",
-        "meta": [
-          {
-            "label": "Heavy Attack STA Cost",
-            "mults": [
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25",
-              "25"
-            ],
-            "nodeLevel": true
-          },
-          {
-            "label": "Mid-air Heavy Attack STA Cost",
-            "mults": [
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30"
-            ],
-            "nodeLevel": true
-          }
-        ],
+        "meta": [],
         "energyGen": 0.88,
         "concertoGen": 1.76,
         "source": "nanoka",
@@ -243262,6 +244318,224 @@
           {
             "at": 0.9765,
             "share": 0.175003
+          }
+        ]
+      },
+      "heavy": {
+        "label": "Heavy Attack",
+        "skillType": "heavy",
+        "formulaType": "heavy",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          12050001009
+        ],
+        "supportIds": [],
+        "stepDuration": 0.7837,
+        "desc": "## Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG.\nAfter releasing [Basic Attack 4], enter [True Sight], lasting for 12s.\n\n## Mid-air Attack\nConsume Stamina to perform up to 4 consecutive attacks in mid-air, dealing Fusion DMG.\nAfter releasing [Mid-air Attack 4], enter [True Sight], lasting for 12s.\n\n## Heavy Attack\nHold [Basic Attack] on the ground to perform an upward strike at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Mid-Air Attack 3].\n\n## Mid-air Heavy Attack\nShortly after holding [Basic Attack] in mid-air or using Basic Attack [True Sight: Charge], use [Basic Attack] to perform a plunging attack at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Basic Attack 3].\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Fusion DMG.",
+        "meta": [
+          {
+            "label": "Heavy Attack STA Cost",
+            "mults": [
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25"
+            ]
+          },
+          {
+            "label": "Mid-air Heavy Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.85,
+        "concertoGen": 3.6900000000000004,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.5885,
+        "nextAttAt": 0.7837,
+        "firstDamageAt": 0.2362,
+        "damageCount": 2,
+        "damageBeforeNextAtt": 2,
+        "interruptLevel": 3,
+        "staminaCost": 25,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.2365,
+            "share": 0.233335
+          },
+          {
+            "at": 0.3365,
+            "share": 0.233335
+          },
+          {
+            "at": 0.4365,
+            "share": 0.233335
+          },
+          {
+            "at": 0.5885,
+            "share": 0.299996
+          }
+        ]
+      },
+      "heavy_mid_air_heavy_attack": {
+        "label": "Heavy Attack: Mid-air Heavy Attack",
+        "skillType": "heavy",
+        "formulaType": "heavy",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          12050001010
+        ],
+        "supportIds": [],
+        "stepDuration": 0.2667,
+        "desc": "## Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG.\nAfter releasing [Basic Attack 4], enter [True Sight], lasting for 12s.\n\n## Mid-air Attack\nConsume Stamina to perform up to 4 consecutive attacks in mid-air, dealing Fusion DMG.\nAfter releasing [Mid-air Attack 4], enter [True Sight], lasting for 12s.\n\n## Heavy Attack\nHold [Basic Attack] on the ground to perform an upward strike at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Mid-Air Attack 3].\n\n## Mid-air Heavy Attack\nShortly after holding [Basic Attack] in mid-air or using Basic Attack [True Sight: Charge], use [Basic Attack] to perform a plunging attack at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Basic Attack 3].\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Fusion DMG.",
+        "meta": [
+          {
+            "label": "Heavy Attack STA Cost",
+            "mults": [
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25"
+            ]
+          },
+          {
+            "label": "Mid-air Heavy Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.55,
+        "concertoGen": 1,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.0722,
+        "nextAttAt": 0.2667,
+        "firstDamageAt": 0.0722,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 3,
+        "staminaCost": 25,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.0725,
+            "share": 1
+          }
+        ]
+      },
+      "basic_dodge_counter": {
+        "label": "Basic Attack: Dodge Counter",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          12050001011
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6535,
+        "desc": "## Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG.\nAfter releasing [Basic Attack 4], enter [True Sight], lasting for 12s.\n\n## Mid-air Attack\nConsume Stamina to perform up to 4 consecutive attacks in mid-air, dealing Fusion DMG.\nAfter releasing [Mid-air Attack 4], enter [True Sight], lasting for 12s.\n\n## Heavy Attack\nHold [Basic Attack] on the ground to perform an upward strike at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Mid-Air Attack 3].\n\n## Mid-air Heavy Attack\nShortly after holding [Basic Attack] in mid-air or using Basic Attack [True Sight: Charge], use [Basic Attack] to perform a plunging attack at the cost of Stamina, dealing Fusion DMG. Use [Basic Attack] within a certain time to release [Basic Attack 3].\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Fusion DMG.",
+        "meta": [],
+        "energyGen": 3.12,
+        "concertoGen": 6.24,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.4871,
+        "nextAttAt": 0.6535,
+        "firstDamageAt": 0.1805,
+        "damageCount": 3,
+        "damageBeforeNextAtt": 3,
+        "interruptLevel": 8,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.1805,
+            "share": 0.333333
+          },
+          {
+            "at": 0.344,
+            "share": 0.333333
+          },
+          {
+            "at": 0.4875,
+            "share": 0.333333
           }
         ]
       },
@@ -245391,6 +246665,118 @@
           {
             "at": 1.2225,
             "share": 0.200004
+          }
+        ]
+      },
+      "heavy": {
+        "label": "Heavy Attack",
+        "skillType": "heavy",
+        "formulaType": "heavy",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          12070001005
+        ],
+        "supportIds": [],
+        "stepDuration": 0.8463,
+        "desc": "## Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG.\n- After Basic Attack Stage 3, Normal Attack in the right time to cast [Mid-air Attack Stage 1].\n- After [Dodge Counter], Basic Attack [Starfall], Resonance Skill [Shewolf's Hunt], or Resonance Skill [Feral Fang], Normal Attack in time to cast [Basic Attack Stage 2].\n\n## Heavy Attack\nConsume STA to attack the target, dealing Fusion DMG.\n\n## Heavy Attack - Wolf's Gnawing\nWhen Wolflame reaches 50 points, [Heavy Attack] will be replaced by [Wolf's Gnawing], consuming STA to attack the target and dealing Fusion DMG.\n- This attack does not restore Wolflame. Consume 50 points of Wolflame to perform this attack and gain 1 of Wolfaith.\n\n## Heavy Attack - Wolf's Claw\nWhen Wolflame reaches 50 points and Wolfaith reaches 1 point, [Heavy Attack] will be replaced by [Wolf's Claw], consuming STA to attack the target and dealing Fusion DMG.\n- If Wolflame reaches 50 points and Wolfaith reaches 1 point after performing [Mid-air Attack - Firestrike] or [Heavy Attack - Wolf's Gnawing], [Normal Attack] in time to perform [Heavy Attack - Wolf's Claw].\n- This attack does not restore Wolflame. Consume 50 points of Wolflame to perform this attack and gain 1 of Wolfaith.\n\n## Mid-air Attack\nConsume STA to perform up to 3 attacks in mid-air, dealing Fusion DMG. The [Mid-air Attack] cycle will not be reset.\n\n## Mid-air Attack - Firestrike\nWhen Wolflame reaches 50 points, [Mid-air Attack Stage 3] will be replaced by [Mid-air Attack - Firestrike], consuming STA to attack the target and dealing Fusion DMG (considered Heavy Attack DMG).\n- This attack does not restore Wolflame. Consume 50 points of Wolflame to perform this attack and gain 1 of Wolfaith.\n\n## Plunging Attack\nHold Normal Attack while airborne to perform a Plunging Attack at the cost of STA, dealing Fusion DMG. After performing this attack, Normal Attack in time to perform Basic Attack [Starfall].\n- If a [Dodge] is performed while casting [Mid-air Attack Stage 3] or [Mid-air Attack - Firestrike], [Normal Attack] to perform [Plunging Attack] in time at the cost of STA.\n\n## Basic Attack - Starfall\nAttack the target, dealing Fusion DMG.\n\n## Dodge Counter\n Normal Attack after a successful Dodge to attack the target, dealing Fusion DMG.",
+        "meta": [
+          {
+            "label": "Heavy Attack STA Cost",
+            "mults": [
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25"
+            ]
+          },
+          {
+            "label": "Heavy Attack - Wolf's Gnawing STA Cost",
+            "mults": [
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25"
+            ]
+          },
+          {
+            "label": "Heavy Attack - Wolf's Claw STA Cost",
+            "mults": [
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25",
+              "25"
+            ]
+          }
+        ],
+        "energyGen": 1.68,
+        "concertoGen": 3.34,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.4736,
+        "nextAttAt": 0.8463,
+        "firstDamageAt": 0.3004,
+        "damageCount": 2,
+        "damageBeforeNextAtt": 2,
+        "interruptLevel": 2,
+        "staminaCost": 25,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.3005,
+            "share": 0.5
+          },
+          {
+            "at": 0.474,
+            "share": 0.5
           }
         ]
       },
@@ -247675,6 +249061,33 @@
         "damageBeforeNextAtt": 1,
         "interruptLevel": 3,
         "staminaCost": 10,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "forte_heavy_dodge_counter_purgatory_scourge": {
+        "label": "Forte Circuit: Dodge Counter — Purgatory Scourge",
+        "skillType": "forte_heavy",
+        "formulaType": "heavy",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          12080007025
+        ],
+        "supportIds": [],
+        "stepDuration": 1.2325,
+        "desc": "## Threshold State\nBy default, Galbrena is in [Threshold State], and in this state, she accumulates [Afterflame] and [Sinflame].\n\n## Demon Hypostasis\nWhile in [Demon Hypostasis], Basic Attack, Heavy Attack - Volley of Death, Mid-air Attack - Ashfall Barrage, Dodge Counter - Blood for Blood, and Resonance Skill - Encroach are replaced with Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, Dodge Counter - Purgatory Scourge, and Resonance Skill - Ravage, which consume [Purging Flame] on hit.\nWhile in [Demon Hypostasis], every point of [Afterflame] increases the DMG of [Basic Attack - Seraphic Execution], [Heavy Attack - Flamewing Verdict], [Mid-air Attack - Hellsent Barrage], [Resonance Skill - Ravage], and [Dodge Counter - Purgatory Scourge] by 1.5%, up to 60%, which is removed upon exiting [Demon Hypostasis].\nWhen [Purging Flame] depletes or after staying in [Demon Hypostasis] for over 50s, [Demon Hypostasis] ends automatically.\n\n## Basic Attack - Seraphic Execution\nPerform up to 5 consecutive attacks, dealing Fusion DMG. Consume [Purging Flame] on hit. Stage 1 to 3 DMG are considered [Heavy Attack DMG], and Stage 4 & 5 DMG [Echo Skill DMG].\n Normal Attack after casting [Basic Attack - Seraphic Execution Stage 5] to cast [Basic Attack - Seraphic Execution Stage 3].\n\n## Heavy Attack - Flamewing Verdict\nConsume STA to attack the target and perform up to 3 consecutive attacks, dealing Fusion DMG. Consume [Purging Flame] on hit. Stage 3 DMG is considered [Echo Skill DMG].\n Normal Attack after casting [Heavy Attack - Flamewing Verdict Stage 1] to cast [Basic Attack - Seraphic Execution Stage 2].\n Normal Attack after casting [Heavy Attack - Flamewing Verdict Stage 2 & 3] to cast [Basic Attack - Seraphic Execution Stage 3].\n\n## Mid-air Attack - Hellsent Barrage\nWhile in mid-air, Normal Attack to consume STA to perform aerial attacks, dealing Fusion DMG, considered [Heavy Attack DMG]. Consume [Purging Flame] on hit.\nWhile in mid-air, hold Normal Attack to continuously consume STA to launch a barrage of shots at targets, dealing Fusion DMG, considered [Heavy Attack DMG]. Consume [Purging Flame] on hit. If Galbrena does not land when interrupted during the barrage, she cannot immediately cast this skill again. Release Normal Attack during the barrage to cast Plunging Attack.\n Normal Attack after the Plunging Attack to cast [Basic Attack - Seraphic Execution Stage 3].\n\n## Dodge Counter - Purgatory Scourge\n Normal Attack right after a successful Dodge to attack the target, dealing Fusion DMG, considered [Heavy Attack DMG].\n Normal Attack right after casting this skill to cast [Basic Attack - Seraphic Execution Stage 4].\n\n## Resonance Skill - Ravage\nDash forward and leap into the air. Flip backward upon hitting the target, dealing Fusion DMG, considered [Heavy Attack DMG]. Consume [Purging Flame] on hit. [Resonance Skill - Ravage] and [Resonance Skill - Encroach] share a cooldown.\n\n## Hellstride\n Dodge on the ground while casting [Galbrena's own skills] to cast [Hellstride] to deal a fixed amount of Fusion DMG, considered Basic Attack DMG that does not bear any effect from DMG buffs. [Hellstride] can trigger successful Dodges. [Hellstride] cannot be cast consecutively.\nCasting this skill does not reset the attack cycles within a short period of time.\n\n## Burning Drive\nCasting [Intro Skill], [Hellstride], [Normal Attack - Seraphic Execution Basic Attack Stage 4], [Resonance Skill - Encroach], [Resonance Skill - Ascent of Malice], and [Resonance Skill - Ravage] increases Galbrena's resistance to interruptions and ATK by 20% for 4s.\n\n## Afterflame\nGalbrena can hold up to 40 points of [Afterflame].\nWhile in [Threshold State], Galbrena recovers 8 points of [Afterflame] when Resonators in the nearby team cast Echo Skill. Echoes with the same name can only trigger this effect once. This effect resets when Galbrena exits [Demon Hypostasis].\nAll [Afterflame] is removed upon exiting [Demon Hypostasis].\n\n## Sinflame\nGalbrena can hold up to 100 points of [Sinflame].\nWhile in [Threshold State], hitting an enemy with Basic Attack, Heavy Attack - Volley of Death, Mid-air Attack - Ashfall Barrage, Resonance Skill - Encroach, and Intro Skill - Hellflare Overload recovers [Sinflame].",
+        "meta": [],
+        "energyGen": 3.4499999999999997,
+        "concertoGen": 8.96,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.8775,
+        "nextAttAt": 1.2325,
+        "firstDamageAt": 0.3013,
+        "damageCount": 2,
+        "damageBeforeNextAtt": 2,
+        "interruptLevel": 2,
+        "staminaCost": 0,
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch"
       },
@@ -254412,6 +255825,155 @@
             "share": 0.5
           }
         ]
+      },
+      "liberation_hounds_roar_1": {
+        "label": "Resonance Liberation: Hounds Roar Stage 1",
+        "skillType": "liberation",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          13010003003
+        ],
+        "supportIds": [],
+        "stepDuration": 0.2806,
+        "desc": "Calcharo attacks the target, dealing Electro DMG and enters [Deathblade Gear] state. After [Deathblade Gear] state ends, Calcharo's next Intro Skill is replaced with Intro Skill [\"Necessary Means\"], which deals Electro DMG, considered as Intro Skill DMG.\n\n## Deathblade Gear\n-[Basic Attack] is replaced with Basic Attack [Hounds Roar].\n-[Heavy Attack] deals increased DMG, considered as Resonance Liberation DMG.\n-[Dodge Counter] deals increased DMG, considered as Resonance Liberation DMG.\n\n## Basic Attack: Hounds Roar\nCalcharo performs up to 5 consecutive attacks, dealing Electro DMG, considered as Basic Attack DMG.",
+        "meta": [],
+        "energyGen": 0.62,
+        "concertoGen": 2.5,
+        "consumesResource": false,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.13,
+        "nextAttAt": 0.2806,
+        "firstDamageAt": 0.13,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.13,
+            "share": 1
+          }
+        ]
+      },
+      "liberation_hounds_roar_2": {
+        "label": "Resonance Liberation: Hounds Roar Stage 2",
+        "skillType": "liberation",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          13010003004
+        ],
+        "supportIds": [],
+        "stepDuration": 0.5305,
+        "desc": "Calcharo attacks the target, dealing Electro DMG and enters [Deathblade Gear] state. After [Deathblade Gear] state ends, Calcharo's next Intro Skill is replaced with Intro Skill [\"Necessary Means\"], which deals Electro DMG, considered as Intro Skill DMG.\n\n## Deathblade Gear\n-[Basic Attack] is replaced with Basic Attack [Hounds Roar].\n-[Heavy Attack] deals increased DMG, considered as Resonance Liberation DMG.\n-[Dodge Counter] deals increased DMG, considered as Resonance Liberation DMG.\n\n## Basic Attack: Hounds Roar\nCalcharo performs up to 5 consecutive attacks, dealing Electro DMG, considered as Basic Attack DMG.",
+        "meta": [],
+        "energyGen": 1.24,
+        "concertoGen": 5,
+        "consumesResource": false,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.3908,
+        "nextAttAt": 0.5305,
+        "firstDamageAt": 0.19,
+        "damageCount": 2,
+        "damageBeforeNextAtt": 2,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "liberation_hounds_roar_3": {
+        "label": "Resonance Liberation: Hounds Roar Stage 3",
+        "skillType": "liberation",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          13010003005
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6725,
+        "desc": "Calcharo attacks the target, dealing Electro DMG and enters [Deathblade Gear] state. After [Deathblade Gear] state ends, Calcharo's next Intro Skill is replaced with Intro Skill [\"Necessary Means\"], which deals Electro DMG, considered as Intro Skill DMG.\n\n## Deathblade Gear\n-[Basic Attack] is replaced with Basic Attack [Hounds Roar].\n-[Heavy Attack] deals increased DMG, considered as Resonance Liberation DMG.\n-[Dodge Counter] deals increased DMG, considered as Resonance Liberation DMG.\n\n## Basic Attack: Hounds Roar\nCalcharo performs up to 5 consecutive attacks, dealing Electro DMG, considered as Basic Attack DMG.",
+        "meta": [],
+        "energyGen": 1.5,
+        "concertoGen": 6,
+        "consumesResource": false,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.1412,
+        "nextAttAt": 0.6725,
+        "firstDamageAt": 0.1412,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.1415,
+            "share": 1
+          }
+        ]
+      },
+      "liberation_hounds_roar_4": {
+        "label": "Resonance Liberation: Hounds Roar Stage 4",
+        "skillType": "liberation",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          13010003006
+        ],
+        "supportIds": [],
+        "stepDuration": 0.962,
+        "desc": "Calcharo attacks the target, dealing Electro DMG and enters [Deathblade Gear] state. After [Deathblade Gear] state ends, Calcharo's next Intro Skill is replaced with Intro Skill [\"Necessary Means\"], which deals Electro DMG, considered as Intro Skill DMG.\n\n## Deathblade Gear\n-[Basic Attack] is replaced with Basic Attack [Hounds Roar].\n-[Heavy Attack] deals increased DMG, considered as Resonance Liberation DMG.\n-[Dodge Counter] deals increased DMG, considered as Resonance Liberation DMG.\n\n## Basic Attack: Hounds Roar\nCalcharo performs up to 5 consecutive attacks, dealing Electro DMG, considered as Basic Attack DMG.",
+        "meta": [],
+        "energyGen": 1.9800000000000002,
+        "concertoGen": 7.98,
+        "consumesResource": false,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.735,
+        "nextAttAt": 0.962,
+        "firstDamageAt": 0.05,
+        "damageCount": 6,
+        "damageBeforeNextAtt": 6,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "liberation_hounds_roar_5": {
+        "label": "Resonance Liberation: Hounds Roar Stage 5",
+        "skillType": "liberation",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          13010003007
+        ],
+        "supportIds": [],
+        "stepDuration": 0.9,
+        "desc": "Calcharo attacks the target, dealing Electro DMG and enters [Deathblade Gear] state. After [Deathblade Gear] state ends, Calcharo's next Intro Skill is replaced with Intro Skill [\"Necessary Means\"], which deals Electro DMG, considered as Intro Skill DMG.\n\n## Deathblade Gear\n-[Basic Attack] is replaced with Basic Attack [Hounds Roar].\n-[Heavy Attack] deals increased DMG, considered as Resonance Liberation DMG.\n-[Dodge Counter] deals increased DMG, considered as Resonance Liberation DMG.\n\n## Basic Attack: Hounds Roar\nCalcharo performs up to 5 consecutive attacks, dealing Electro DMG, considered as Basic Attack DMG.",
+        "meta": [],
+        "energyGen": 2.12,
+        "concertoGen": 8.48,
+        "consumesResource": false,
+        "source": "nanoka",
+        "stepDurationRule": "skillEnd",
+        "resolvesAt": 0.41,
+        "firstDamageAt": 0.41,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 2,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
       },
       "liberation_dodge_counter": {
         "label": "Resonance Liberation: Dodge Counter",
@@ -268091,34 +269653,7 @@
         "supportIds": [],
         "stepDuration": 0.3333,
         "desc": "## Basic Attack\nAalto fires up to 5 consecutive shots, dealing Aero DMG. Basic Attack 4 will spread the Mist forward, which lasts for 1.5s.\n\n## Heavy Attack\nAalto enters the aiming state for a more powerful shot.\nThe aimed shot fired after charging finishes deals Aero DMG.\n\n## Mid-air Attack\nAalto consumes STA to perform consecutive shots at the target in mid-air, dealing Aero DMG.\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Aero DMG.",
-        "meta": [
-          {
-            "label": "Mid-air Attack STA Cost",
-            "mults": [
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5",
-              "5"
-            ],
-            "nodeLevel": true
-          }
-        ],
+        "meta": [],
         "energyGen": 0.5,
         "concertoGen": 1.6,
         "source": "nanoka",
@@ -268269,6 +269804,62 @@
         "hitTimes": [
           {
             "at": 0.201,
+            "share": 1
+          }
+        ]
+      },
+      "midair_mid_air_attack": {
+        "label": "Basic Attack: Mid-air Attack",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          14030001006
+        ],
+        "supportIds": [],
+        "stepDuration": 0.1681,
+        "desc": "## Basic Attack\nAalto fires up to 5 consecutive shots, dealing Aero DMG. Basic Attack 4 will spread the Mist forward, which lasts for 1.5s.\n\n## Heavy Attack\nAalto enters the aiming state for a more powerful shot.\nThe aimed shot fired after charging finishes deals Aero DMG.\n\n## Mid-air Attack\nAalto consumes STA to perform consecutive shots at the target in mid-air, dealing Aero DMG.\n\n## Dodge Counter\nUse [Basic Attack] after a successful [Dodge] to attack the target, dealing Aero DMG.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5",
+              "5"
+            ]
+          }
+        ],
+        "energyGen": 0.41,
+        "concertoGen": 1.33,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.01,
+        "nextAttAt": 0.1681,
+        "firstDamageAt": 0.01,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.01,
             "share": 1
           }
         ]
@@ -272297,34 +273888,7 @@
         "supportIds": [],
         "stepDuration": 0.3375,
         "desc": "## Basic Attack - Cartethyia\nPerform up to 4 consecutive attacks, dealing Aero DMG.\nFollowing [Basic Attack - Cartethyia] Stage 4, inflict 1 stack of Aero Erosion on targets hit and summon [Sword of Divinity's Shadow].\nUp to 1 [Sword of Divinity's Shadow] may exist at the same time, lasting for 20s.\n\n## Heavy Attack - Cartethyia\nConsume STA to attack the target, dealing Aero DMG and summoning [Sword of Discord's Shadow]. Can be performed in mid-air.\nUp to 1 [Sword of Discord's Shadow] may exist at the same time, lasting for 20s.\nThis instance of DMG is considered [Basic Attack DMG].\n\n## Mid-air Attack - Cartethyia\nRelease [Normal Attack] button while airborne to perform Plunging Attack at the cost of STA, dealing Aero DMG, also considered Aero Erosion DMG.\n [Normal Attack] shortly after the [Plunging Attack] to perform [Basic Attack - Cartethyia Stage 2].\nCasting [Mid-air Attack - Cartethyia] recalls all [Sword Shadows]. Based on the types and number of [ Sword Shadows] recalled, perform different forms of Plunging Attack and obtain the corresponding [Heart of Virtue], [Mandate of Divinity], and [Power of Discord].\n\n## Dodge Counter - Cartethyia\n Normal Attack shortly after a successful [Dodge] to attack the target, dealing Aero DMG.",
-        "meta": [
-          {
-            "label": "Mid-air Attack STA Cost",
-            "mults": [
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30"
-            ],
-            "nodeLevel": true
-          }
-        ],
+        "meta": [],
         "energyGen": 0.7,
         "concertoGen": 0.98,
         "source": "nanoka",
@@ -272552,6 +274116,182 @@
         "staminaCost": 20,
         "timingSource": "extracted",
         "hitTimeReason": "slowedBullet"
+      },
+      "midair_mid_air_attack": {
+        "label": "Basic Attack: Mid-air Attack",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          14090001009
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6,
+        "desc": "## Basic Attack - Cartethyia\nPerform up to 4 consecutive attacks, dealing Aero DMG.\nFollowing [Basic Attack - Cartethyia] Stage 4, inflict 1 stack of Aero Erosion on targets hit and summon [Sword of Divinity's Shadow].\nUp to 1 [Sword of Divinity's Shadow] may exist at the same time, lasting for 20s.\n\n## Heavy Attack - Cartethyia\nConsume STA to attack the target, dealing Aero DMG and summoning [Sword of Discord's Shadow]. Can be performed in mid-air.\nUp to 1 [Sword of Discord's Shadow] may exist at the same time, lasting for 20s.\nThis instance of DMG is considered [Basic Attack DMG].\n\n## Mid-air Attack - Cartethyia\nRelease [Normal Attack] button while airborne to perform Plunging Attack at the cost of STA, dealing Aero DMG, also considered Aero Erosion DMG.\n [Normal Attack] shortly after the [Plunging Attack] to perform [Basic Attack - Cartethyia Stage 2].\nCasting [Mid-air Attack - Cartethyia] recalls all [Sword Shadows]. Based on the types and number of [ Sword Shadows] recalled, perform different forms of Plunging Attack and obtain the corresponding [Heart of Virtue], [Mandate of Divinity], and [Power of Discord].\n\n## Dodge Counter - Cartethyia\n Normal Attack shortly after a successful [Dodge] to attack the target, dealing Aero DMG.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.33,
+        "concertoGen": 1.86,
+        "source": "nanoka",
+        "hitTimeReason": "noEntry"
+      },
+      "midair_mid_air_attack_1_sword_shadow_recalled": {
+        "label": "Basic Attack: Mid-air Attack 1 Sword Shadow Recalled",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          14090001010
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6,
+        "desc": "## Basic Attack - Cartethyia\nPerform up to 4 consecutive attacks, dealing Aero DMG.\nFollowing [Basic Attack - Cartethyia] Stage 4, inflict 1 stack of Aero Erosion on targets hit and summon [Sword of Divinity's Shadow].\nUp to 1 [Sword of Divinity's Shadow] may exist at the same time, lasting for 20s.\n\n## Heavy Attack - Cartethyia\nConsume STA to attack the target, dealing Aero DMG and summoning [Sword of Discord's Shadow]. Can be performed in mid-air.\nUp to 1 [Sword of Discord's Shadow] may exist at the same time, lasting for 20s.\nThis instance of DMG is considered [Basic Attack DMG].\n\n## Mid-air Attack - Cartethyia\nRelease [Normal Attack] button while airborne to perform Plunging Attack at the cost of STA, dealing Aero DMG, also considered Aero Erosion DMG.\n [Normal Attack] shortly after the [Plunging Attack] to perform [Basic Attack - Cartethyia Stage 2].\nCasting [Mid-air Attack - Cartethyia] recalls all [Sword Shadows]. Based on the types and number of [ Sword Shadows] recalled, perform different forms of Plunging Attack and obtain the corresponding [Heart of Virtue], [Mandate of Divinity], and [Power of Discord].\n\n## Dodge Counter - Cartethyia\n Normal Attack shortly after a successful [Dodge] to attack the target, dealing Aero DMG.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.33,
+        "concertoGen": 1.86,
+        "source": "nanoka",
+        "hitTimeReason": "noEntry"
+      },
+      "midair_mid_air_attack_2_sword_shadows_recalled": {
+        "label": "Basic Attack: Mid-air Attack 2 Sword Shadows Recalled",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          14090001011
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6,
+        "desc": "## Basic Attack - Cartethyia\nPerform up to 4 consecutive attacks, dealing Aero DMG.\nFollowing [Basic Attack - Cartethyia] Stage 4, inflict 1 stack of Aero Erosion on targets hit and summon [Sword of Divinity's Shadow].\nUp to 1 [Sword of Divinity's Shadow] may exist at the same time, lasting for 20s.\n\n## Heavy Attack - Cartethyia\nConsume STA to attack the target, dealing Aero DMG and summoning [Sword of Discord's Shadow]. Can be performed in mid-air.\nUp to 1 [Sword of Discord's Shadow] may exist at the same time, lasting for 20s.\nThis instance of DMG is considered [Basic Attack DMG].\n\n## Mid-air Attack - Cartethyia\nRelease [Normal Attack] button while airborne to perform Plunging Attack at the cost of STA, dealing Aero DMG, also considered Aero Erosion DMG.\n [Normal Attack] shortly after the [Plunging Attack] to perform [Basic Attack - Cartethyia Stage 2].\nCasting [Mid-air Attack - Cartethyia] recalls all [Sword Shadows]. Based on the types and number of [ Sword Shadows] recalled, perform different forms of Plunging Attack and obtain the corresponding [Heart of Virtue], [Mandate of Divinity], and [Power of Discord].\n\n## Dodge Counter - Cartethyia\n Normal Attack shortly after a successful [Dodge] to attack the target, dealing Aero DMG.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.35,
+        "concertoGen": 1.8599999999999999,
+        "source": "nanoka",
+        "hitTimeReason": "noEntry"
+      },
+      "midair_mid_air_attack_3_sword_shadows_recalled": {
+        "label": "Basic Attack: Mid-air Attack 3 Sword Shadows Recalled",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          14090001012
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6,
+        "desc": "## Basic Attack - Cartethyia\nPerform up to 4 consecutive attacks, dealing Aero DMG.\nFollowing [Basic Attack - Cartethyia] Stage 4, inflict 1 stack of Aero Erosion on targets hit and summon [Sword of Divinity's Shadow].\nUp to 1 [Sword of Divinity's Shadow] may exist at the same time, lasting for 20s.\n\n## Heavy Attack - Cartethyia\nConsume STA to attack the target, dealing Aero DMG and summoning [Sword of Discord's Shadow]. Can be performed in mid-air.\nUp to 1 [Sword of Discord's Shadow] may exist at the same time, lasting for 20s.\nThis instance of DMG is considered [Basic Attack DMG].\n\n## Mid-air Attack - Cartethyia\nRelease [Normal Attack] button while airborne to perform Plunging Attack at the cost of STA, dealing Aero DMG, also considered Aero Erosion DMG.\n [Normal Attack] shortly after the [Plunging Attack] to perform [Basic Attack - Cartethyia Stage 2].\nCasting [Mid-air Attack - Cartethyia] recalls all [Sword Shadows]. Based on the types and number of [ Sword Shadows] recalled, perform different forms of Plunging Attack and obtain the corresponding [Heart of Virtue], [Mandate of Divinity], and [Power of Discord].\n\n## Dodge Counter - Cartethyia\n Normal Attack shortly after a successful [Dodge] to attack the target, dealing Aero DMG.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.35,
+        "concertoGen": 1.8599999999999999,
+        "source": "nanoka",
+        "hitTimeReason": "noEntry"
       },
       "skill": {
         "label": "Resonance Skill: Sword to Bear Their Names",
@@ -273666,34 +275406,7 @@
         "supportIds": [],
         "stepDuration": 0.4911,
         "desc": "## Moonring - Basic Attack\nPerform up to 3 consecutive attacks with the [Moonring], dealing Aero DMG.\n\n## Mid-air Attack\nConsume STA to perform a Plunging Attack, dealing Aero DMG.\n\n## Moonring - Dodge Counter\n Normal Attack shortly after a successful Dodge to attack the target with [Moonring], dealing Aero DMG. Normal Attack again shortly after performing this skill to cast Moonring - Basic Attack Stage 3.\n\n## Moonbow - Basic Attack\nEnter [Lunar Cycle - New Moon] by casting [Heavy Attack - Flux: Moonring]. When in this state, Iuno will attack with [Moonbow].\nPerform up to 3 consecutive attacks with the [Moonbow], dealing Aero DMG, considered as Resonance Liberation DMG.\nCan be cast in mid-air.\n\n## Moonbow - Dodge Counter\nWhen in [Lunar Cycle - New Moon], Normal Attack shortly after a successful Dodge to attack the target with [Moonbow], dealing Aero DMG, considered as Resonance Liberation DMG.\nWhen in [Lunar Cycle - New Moon], Normal Attack again shortly after performing this skill to cast Moonbow - Basic Attack Stage 3.\nCan be cast in mid-air.",
-        "meta": [
-          {
-            "label": "Mid-air Attack STA Cost",
-            "mults": [
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30",
-              "30"
-            ],
-            "nodeLevel": true
-          }
-        ],
+        "meta": [],
         "energyGen": 1.23,
         "concertoGen": 1.23,
         "source": "nanoka",
@@ -273790,6 +275503,99 @@
           {
             "at": 1.1335,
             "share": 0.339993
+          }
+        ]
+      },
+      "midair_mid_air_attack": {
+        "label": "Basic Attack: Mid-air Attack",
+        "skillType": "midair",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          14100001004
+        ],
+        "supportIds": [],
+        "stepDuration": 0.9979,
+        "desc": "## Moonring - Basic Attack\nPerform up to 3 consecutive attacks with the [Moonring], dealing Aero DMG.\n\n## Mid-air Attack\nConsume STA to perform a Plunging Attack, dealing Aero DMG.\n\n## Moonring - Dodge Counter\n Normal Attack shortly after a successful Dodge to attack the target with [Moonring], dealing Aero DMG. Normal Attack again shortly after performing this skill to cast Moonring - Basic Attack Stage 3.\n\n## Moonbow - Basic Attack\nEnter [Lunar Cycle - New Moon] by casting [Heavy Attack - Flux: Moonring]. When in this state, Iuno will attack with [Moonbow].\nPerform up to 3 consecutive attacks with the [Moonbow], dealing Aero DMG, considered as Resonance Liberation DMG.\nCan be cast in mid-air.\n\n## Moonbow - Dodge Counter\nWhen in [Lunar Cycle - New Moon], Normal Attack shortly after a successful Dodge to attack the target with [Moonbow], dealing Aero DMG, considered as Resonance Liberation DMG.\nWhen in [Lunar Cycle - New Moon], Normal Attack again shortly after performing this skill to cast Moonbow - Basic Attack Stage 3.\nCan be cast in mid-air.",
+        "meta": [
+          {
+            "label": "Mid-air Attack STA Cost",
+            "mults": [
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30",
+              "30"
+            ]
+          }
+        ],
+        "energyGen": 1.5,
+        "concertoGen": 3,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.06,
+        "nextAttAt": 0.4979,
+        "firstDamageAt": 0.06,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 6,
+        "staminaCost": 30,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "basic_moonring_dodge_counter": {
+        "label": "Basic Attack: Moonring — Dodge Counter",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          14100001005
+        ],
+        "supportIds": [],
+        "stepDuration": 0.8515,
+        "desc": "## Moonring - Basic Attack\nPerform up to 3 consecutive attacks with the [Moonring], dealing Aero DMG.\n\n## Mid-air Attack\nConsume STA to perform a Plunging Attack, dealing Aero DMG.\n\n## Moonring - Dodge Counter\n Normal Attack shortly after a successful Dodge to attack the target with [Moonring], dealing Aero DMG. Normal Attack again shortly after performing this skill to cast Moonring - Basic Attack Stage 3.\n\n## Moonbow - Basic Attack\nEnter [Lunar Cycle - New Moon] by casting [Heavy Attack - Flux: Moonring]. When in this state, Iuno will attack with [Moonbow].\nPerform up to 3 consecutive attacks with the [Moonbow], dealing Aero DMG, considered as Resonance Liberation DMG.\nCan be cast in mid-air.\n\n## Moonbow - Dodge Counter\nWhen in [Lunar Cycle - New Moon], Normal Attack shortly after a successful Dodge to attack the target with [Moonbow], dealing Aero DMG, considered as Resonance Liberation DMG.\nWhen in [Lunar Cycle - New Moon], Normal Attack again shortly after performing this skill to cast Moonbow - Basic Attack Stage 3.\nCan be cast in mid-air.",
+        "meta": [],
+        "energyGen": 2,
+        "concertoGen": 3.97,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.696,
+        "nextAttAt": 0.8515,
+        "firstDamageAt": 0.42,
+        "damageCount": 3,
+        "damageBeforeNextAtt": 3,
+        "interruptLevel": 8,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.42,
+            "share": 0.329999
+          },
+          {
+            "at": 0.526,
+            "share": 0.329999
+          },
+          {
+            "at": 0.696,
+            "share": 0.340002
           }
         ]
       },
@@ -279693,17 +281499,80 @@
       }
     },
     "1504": {
-      "basic_red_light_basic_attack_1": {
-        "label": "Basic Attack: Red Light — Basic Attack 1",
+      "basic_yellow_light_basic_attack": {
+        "label": "Basic Attack: Yellow Light — Basic Attack",
         "skillType": "basic",
         "formulaType": "basic",
         "isEchoSkill": false,
         "paletteInclude": true,
         "damageIds": [
-          15040001004
+          15040001001
         ],
         "supportIds": [],
-        "stepDuration": 0.5567,
+        "stepDuration": 0.55,
+        "desc": "## Yellow Light: Basic Attack\nSummon Squeakie to shoot three shots in a row, dealing Electro DMG.\n\n## Yellow Light: Sprint\nDodge to perform [Sprint] and enter [Zoom Mode]. Lumi is unable to Dodge when performing [Sprint].\n\n## Yellow Light: Zoom\nWhen in this state, automatically shoot [Glitters] at a locked-on target and deal Electro DMG, considered Basic Attack DMG.\n\n## Yellow Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Basic Attack\nPerform up to 3 consecutive attacks, dealing Electro DMG.\n\n## Red Light: Heavy Attack\nConsume STA to strike the ground with Squeakie, causing an impact dealing Electro DMG, considered Basic Attack DMG.\n\n## Red Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Dodge Counter\nUse Basic Attack right after a successful Dodge to attack the target, dealing Electro DMG.",
+        "meta": [],
+        "energyGen": 1.5,
+        "concertoGen": 3,
+        "source": "nanoka",
+        "hitTimeReason": "noEntry",
+        "hitEnergy": [
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          },
+          {
+            "1": 5
+          }
+        ]
+      },
+      "basic_glitter": {
+        "label": "Basic Attack: Glitter",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          15040001002
+        ],
+        "supportIds": [],
+        "stepDuration": 0.43,
+        "desc": "## Yellow Light: Basic Attack\nSummon Squeakie to shoot three shots in a row, dealing Electro DMG.\n\n## Yellow Light: Sprint\nDodge to perform [Sprint] and enter [Zoom Mode]. Lumi is unable to Dodge when performing [Sprint].\n\n## Yellow Light: Zoom\nWhen in this state, automatically shoot [Glitters] at a locked-on target and deal Electro DMG, considered Basic Attack DMG.\n\n## Yellow Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Basic Attack\nPerform up to 3 consecutive attacks, dealing Electro DMG.\n\n## Red Light: Heavy Attack\nConsume STA to strike the ground with Squeakie, causing an impact dealing Electro DMG, considered Basic Attack DMG.\n\n## Red Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Dodge Counter\nUse Basic Attack right after a successful Dodge to attack the target, dealing Electro DMG.",
+        "meta": [],
+        "energyGen": 1,
+        "concertoGen": 2,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 7.9364,
+        "nextAttAt": 0.43,
+        "firstDamageAt": 0.4349,
+        "damageCount": 21,
+        "damageBeforeNextAtt": 0,
+        "interruptLevel": 4,
+        "staminaCost": 20,
+        "timingSource": "extracted",
+        "timingProvisional": "loop",
+        "timingIsLoop": true,
+        "hitTimeReason": "hitCountMismatch",
+        "hitEnergy": [
+          {
+            "1": 10
+          }
+        ]
+      },
+      "basic_yellow_light_plunging_attack": {
+        "label": "Basic Attack: Yellow Light — Plunging Attack",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          15040001003
+        ],
+        "supportIds": [],
+        "stepDuration": 0.0915,
         "desc": "## Yellow Light: Basic Attack\nSummon Squeakie to shoot three shots in a row, dealing Electro DMG.\n\n## Yellow Light: Sprint\nDodge to perform [Sprint] and enter [Zoom Mode]. Lumi is unable to Dodge when performing [Sprint].\n\n## Yellow Light: Zoom\nWhen in this state, automatically shoot [Glitters] at a locked-on target and deal Electro DMG, considered Basic Attack DMG.\n\n## Yellow Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Basic Attack\nPerform up to 3 consecutive attacks, dealing Electro DMG.\n\n## Red Light: Heavy Attack\nConsume STA to strike the ground with Squeakie, causing an impact dealing Electro DMG, considered Basic Attack DMG.\n\n## Red Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Dodge Counter\nUse Basic Attack right after a successful Dodge to attack the target, dealing Electro DMG.",
         "meta": [
           {
@@ -279729,10 +281598,44 @@
               "30",
               "30",
               "30"
-            ],
-            "nodeLevel": true
+            ]
           }
         ],
+        "energyGen": 1.5,
+        "concertoGen": 3,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.0001,
+        "nextAttAt": 0.0915,
+        "firstDamageAt": 0.0001,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.0005,
+            "share": 1
+          }
+        ],
+        "hitEnergy": [
+          {
+            "1": 15
+          }
+        ]
+      },
+      "basic_red_light_basic_attack_1": {
+        "label": "Basic Attack: Red Light — Basic Attack 1",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          15040001004
+        ],
+        "supportIds": [],
+        "stepDuration": 0.5567,
+        "desc": "## Yellow Light: Basic Attack\nSummon Squeakie to shoot three shots in a row, dealing Electro DMG.\n\n## Yellow Light: Sprint\nDodge to perform [Sprint] and enter [Zoom Mode]. Lumi is unable to Dodge when performing [Sprint].\n\n## Yellow Light: Zoom\nWhen in this state, automatically shoot [Glitters] at a locked-on target and deal Electro DMG, considered Basic Attack DMG.\n\n## Yellow Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Basic Attack\nPerform up to 3 consecutive attacks, dealing Electro DMG.\n\n## Red Light: Heavy Attack\nConsume STA to strike the ground with Squeakie, causing an impact dealing Electro DMG, considered Basic Attack DMG.\n\n## Red Light: Plunging Attack\nConsume STA to perform a Plunging Attack, dealing Electro DMG.\n\n## Red Light: Dodge Counter\nUse Basic Attack right after a successful Dodge to attack the target, dealing Electro DMG.",
+        "meta": [],
         "energyGen": 1.2,
         "concertoGen": 2.4,
         "source": "nanoka",
@@ -285027,6 +286930,38 @@
         "timingSource": "extracted",
         "hitTimeReason": "hitCountMismatch"
       },
+      "basic_kaleidoscopic_parade_dodge_counter": {
+        "label": "Basic Attack: Kaleidoscopic Parade — Dodge Counter",
+        "skillType": "basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          15090001019
+        ],
+        "supportIds": [],
+        "stepDuration": 0.5652,
+        "desc": "## Basic Attack\n or hold Normal Attack to perform up to 3 consecutive attacks, dealing Spectro DMG.\n\n## Mid-air Attack\nConsume STA to perform Plunging Attack, dealing Spectro DMG.\n\n## Dodge Counter\n Normal Attack right after a successful Dodge to attack the target, dealing Spectro DMG.\n\n## Basic Attack - Spark Collision\nWith full [Overflow] in the [Optical Sampling Stage], hold Normal Attack to enter a charging state.\nDuring this state, 15 points of [Overflow] will be converted to 12.5% of [Lumiflow] every 0.2s. Lynae is immune to interruption and takes 50% less DMG.\nUpon releasing Normal Attack or when [Lumiflow] is full, Lynae casts Spark Collision of varying strengths based on the ratio of [Lumiflow], dealing Spectro DMG:\n- Spark Collision Lv. 1: [Lumiflow] Lumiflow] Lumiflow]=100%\n\n## Kaleidoscopic Parade - Basic Attack\nWhile in [Kaleidoscopic Parade], [Basic Attack] is replaced with [Kaleidoscopic Parade - Basic Attack].\nPerform up to 5 consecutive attacks, dealing Spectro DMG.\nWith 120 points of [Lumiflow], [Kaleidoscopic Parade - Basic Attack Stage 1 & 4] track enemies in a greater distance.\n\n## Kaleidoscopic Parade - Ground Heavy Attack\nWhile in [Kaleidoscopic Parade], hold Normal Attack on the ground to cast this skill. Consume STA to continuously attack the target, dealing Spectro DMG, considered Basic Attack DMG. Release to cast [Kaleidoscopic Parade - Graffiti Blast], dealing Spectro DMG, considered Basic Attack DMG.\n\n## Kaleidoscopic Parade - Mid-air Heavy Attack\nWhile in [Kaleidoscopic Parade], hold Normal Attack in mid-air to cast this skill. Consume STA to attack the target, dealing Spectro DMG, considered Basic Attack DMG.\nCannot gain new charges while in the air. The available charges reset when Lynae is the active Resonator and is on the ground.\n\n## Kaleidoscopic Parade - Mid-air Attack\nWhile in [Kaleidoscopic Parade], [Mid-air Attack] is replaced with [Kaleidoscopic Parade - Mid-air Attack].\nConsume STA to perform Plunging Attack, dealing Spectro DMG.\n\n## Kaleidoscopic Parade - Dodge Counter\nWhile in [Kaleidoscopic Parade], [Dodge Counter] is replaced with [Kaleidoscopic Parade - Dodge Counter].\n Normal Attack right after a successful Dodge to attack the target, dealing Spectro DMG.\nWhile in [Kaleidoscopic Parade], Normal Attack shortly after casting this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].",
+        "meta": [],
+        "energyGen": 1.23,
+        "concertoGen": 4.41,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.2,
+        "nextAttAt": 0.5652,
+        "firstDamageAt": 0.2,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 8,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimes": [
+          {
+            "at": 0.2,
+            "share": 1
+          }
+        ]
+      },
       "heavy_kaleidoscopic_parade_ground_heavy_attack": {
         "label": "Heavy Attack: Kaleidoscopic Parade — Ground Heavy Attack",
         "skillType": "heavy",
@@ -285850,6 +287785,87 @@
         "resolvesAt": 0.0001,
         "nextAttAt": 1.1637,
         "firstDamageAt": 0.0001,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 6,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "forte_basic_polychrome_leap_1": {
+        "label": "Basic Attack: Polychrome Leap 1 · Forte Circuit",
+        "skillType": "forte_basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          15090007020
+        ],
+        "supportIds": [],
+        "stepDuration": 0.7891,
+        "desc": "## Optical Sampling Stage\nLynae is in [Optical Sampling Stage] by default. While in this state, [Overflow] recovers during certain skills.\n\n## Kaleidoscopic Parade\nCasting [Basic Attack - Spark Collision] sends Lynae into [Kaleidoscopic Parade]. In this state, Lynae continuously recovers [Lumiflow] while moving on the ground or during certain periods of certain skills. Lynae will not Walk during this state, and her Running and Sprinting will be replaced by the faster [Free Skating] and [Speed Skating].\n\n## Basic Attack - Polychrome Leap\nWhile in [Kaleidoscopic Parade], with at least 1/3 of the max [Lumiflow], Jump is replaced by [Basic Attack - Polychrome Leap].\nConsume 1/3 of the max [Lumiflow] to deal Spectro DMG. Inflict [Photochromic Flux] on targets hit. Successful Dodges can be triggered within a certain time during this skill. While airborne, [Basic Attack - Polychrome Leap] chains up to 3 stages. Switching to another Resonator resets the combo.\nWhile in combat, each stage of [Basic Attack - Polychrome Leap] cast recovers 1 point of [True Color].\nWithin a certain time after [Basic Attack - Polychrome Leap Stage 1] Normal Attack on the ground to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\nCasting [Basic Attack - Polychrome Leap Stage 2] also pulls in nearby targets.\n\n## Basic Attack - Iridescent Splash\nDuring [Kaleidoscopic Parade], when Lynae is in mid-air with 3 points of [True Color], and [Basic Attack - Visual Impact] is on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict [Photochromic Flux] on targets hit.\nThis skill consumes 3 points of [True Color].\n Normal Attack within a certain time during this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\n\n## Basic Attack - Visual Impact\nDuring [Kaleidoscopic Parade], when Lynae is in mid-air with 3 points of [True Color], and this skill is not on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict [Photochromic Flux] on targets hit.\nThis skill consumes 3 points of [True Color] and grants all nearby Resonators in the team 40 points of Tune Break Boost for 30s.\n Normal Attack within a certain time during this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\n\n## Resonance Mode\nInflict [Photochromic Flux] when hitting a target with [Basic Attack - Polychrome Leap], [Basic Attack - Iridescent Splash], [Basic Attack - Visual Impact] and [Intro Skill - Time to Show Some Colors!].\nLynae can switch between [Resonance Mode - Tune Rupture] and [Resonance Mode - Tune Strain]:\n- When in [Resonance Mode - Tune Rupture], [Photochromic Flux] inflicts [Tune Rupture - Shifting] on targets for 25s.\n- When in [Resonance Mode - Tune Strain], [Photochromic Flux] inflicts [Tune Strain - Shifting] on targets for 25s.\n\n## Tune Rupture Response - Spectral Analysis\nDeal an instance of Spectro DMG, considered Tune Rupture DMG, to targets within range affected by [Tune Rupture - Interfered].\n\n## Overflow\nLynae can hold up to 120 points of Overflow.\nWhile in [Optical Sampling Stage], [Overflow] recovers during Basic Attack, Lynae-Style Palettes, Mid-air Attack, and Dodge Counter, or when Intro Skill is cast.\nWhen [Overflow] is full, [Basic Attack - Spark Collision] becomes available.\nCasting [Basic Attack - Spark Collision] removes all [Overflow].\n\n## Lumiflow\nLynae can hold up to 120 points of Lumiflow.\nDuring [Kaleidoscopic Parade]:\n- Restore 20% of [Lumiflow] per second when Lynae is moving on the ground/climbing, or performs a successful Dodge on the ground, or within a certain time during [Kaleidoscopic Parade - Basic Attack], [Kaleidoscopic Parade - Ground Heavy Attack], [Kaleidoscopic Parade - Mid-air Heavy Attack], [Kaleidoscopic Parade - Dodge Counter], [Additive Color], ground Dodge, Intro Skill, or [Basic Attack - To a Vivid Tomorrow!].\n- [Lumiflow] starts to deplete by 20% per second while Lynae is staying still on the ground/climbing/swimming or off the field, or after a certain time following the use of the skills listed above.\n- [Lumiflow] does not change while Lynae is not in any of the states described above.\nExiting [Kaleidoscopic Parade] removes all [Lumiflow].\nWith 120 points of [Lumiflow], Lynae's roller skating speed further increases. [Speed Skating] consumes STA over time.\n\n## True Color\nLynae can hold up to 3 points of True Color.\nDuring combat, each time [Basic Attack - Polychrome Leap] is cast, gain 1 point of [True Color]. With 3 points of [True Color], [Basic Attack - Iridescent Splash] and [Basic Attack - Visual Impact] become available.\nExiting [Kaleidoscopic Parade] removes all [True Color].",
+        "meta": [],
+        "energyGen": 2.25,
+        "concertoGen": 5.4,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.4389,
+        "nextAttAt": 0.7891,
+        "firstDamageAt": 0.2007,
+        "damageCount": 4,
+        "damageBeforeNextAtt": 4,
+        "interruptLevel": 6,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "forte_basic_polychrome_leap_2": {
+        "label": "Basic Attack: Polychrome Leap 2 · Forte Circuit",
+        "skillType": "forte_basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          15090007021
+        ],
+        "supportIds": [],
+        "stepDuration": 0.5986,
+        "desc": "## Optical Sampling Stage\nLynae is in [Optical Sampling Stage] by default. While in this state, [Overflow] recovers during certain skills.\n\n## Kaleidoscopic Parade\nCasting [Basic Attack - Spark Collision] sends Lynae into [Kaleidoscopic Parade]. In this state, Lynae continuously recovers [Lumiflow] while moving on the ground or during certain periods of certain skills. Lynae will not Walk during this state, and her Running and Sprinting will be replaced by the faster [Free Skating] and [Speed Skating].\n\n## Basic Attack - Polychrome Leap\nWhile in [Kaleidoscopic Parade], with at least 1/3 of the max [Lumiflow], Jump is replaced by [Basic Attack - Polychrome Leap].\nConsume 1/3 of the max [Lumiflow] to deal Spectro DMG. Inflict [Photochromic Flux] on targets hit. Successful Dodges can be triggered within a certain time during this skill. While airborne, [Basic Attack - Polychrome Leap] chains up to 3 stages. Switching to another Resonator resets the combo.\nWhile in combat, each stage of [Basic Attack - Polychrome Leap] cast recovers 1 point of [True Color].\nWithin a certain time after [Basic Attack - Polychrome Leap Stage 1] Normal Attack on the ground to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\nCasting [Basic Attack - Polychrome Leap Stage 2] also pulls in nearby targets.\n\n## Basic Attack - Iridescent Splash\nDuring [Kaleidoscopic Parade], when Lynae is in mid-air with 3 points of [True Color], and [Basic Attack - Visual Impact] is on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict [Photochromic Flux] on targets hit.\nThis skill consumes 3 points of [True Color].\n Normal Attack within a certain time during this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\n\n## Basic Attack - Visual Impact\nDuring [Kaleidoscopic Parade], when Lynae is in mid-air with 3 points of [True Color], and this skill is not on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict [Photochromic Flux] on targets hit.\nThis skill consumes 3 points of [True Color] and grants all nearby Resonators in the team 40 points of Tune Break Boost for 30s.\n Normal Attack within a certain time during this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\n\n## Resonance Mode\nInflict [Photochromic Flux] when hitting a target with [Basic Attack - Polychrome Leap], [Basic Attack - Iridescent Splash], [Basic Attack - Visual Impact] and [Intro Skill - Time to Show Some Colors!].\nLynae can switch between [Resonance Mode - Tune Rupture] and [Resonance Mode - Tune Strain]:\n- When in [Resonance Mode - Tune Rupture], [Photochromic Flux] inflicts [Tune Rupture - Shifting] on targets for 25s.\n- When in [Resonance Mode - Tune Strain], [Photochromic Flux] inflicts [Tune Strain - Shifting] on targets for 25s.\n\n## Tune Rupture Response - Spectral Analysis\nDeal an instance of Spectro DMG, considered Tune Rupture DMG, to targets within range affected by [Tune Rupture - Interfered].\n\n## Overflow\nLynae can hold up to 120 points of Overflow.\nWhile in [Optical Sampling Stage], [Overflow] recovers during Basic Attack, Lynae-Style Palettes, Mid-air Attack, and Dodge Counter, or when Intro Skill is cast.\nWhen [Overflow] is full, [Basic Attack - Spark Collision] becomes available.\nCasting [Basic Attack - Spark Collision] removes all [Overflow].\n\n## Lumiflow\nLynae can hold up to 120 points of Lumiflow.\nDuring [Kaleidoscopic Parade]:\n- Restore 20% of [Lumiflow] per second when Lynae is moving on the ground/climbing, or performs a successful Dodge on the ground, or within a certain time during [Kaleidoscopic Parade - Basic Attack], [Kaleidoscopic Parade - Ground Heavy Attack], [Kaleidoscopic Parade - Mid-air Heavy Attack], [Kaleidoscopic Parade - Dodge Counter], [Additive Color], ground Dodge, Intro Skill, or [Basic Attack - To a Vivid Tomorrow!].\n- [Lumiflow] starts to deplete by 20% per second while Lynae is staying still on the ground/climbing/swimming or off the field, or after a certain time following the use of the skills listed above.\n- [Lumiflow] does not change while Lynae is not in any of the states described above.\nExiting [Kaleidoscopic Parade] removes all [Lumiflow].\nWith 120 points of [Lumiflow], Lynae's roller skating speed further increases. [Speed Skating] consumes STA over time.\n\n## True Color\nLynae can hold up to 3 points of True Color.\nDuring combat, each time [Basic Attack - Polychrome Leap] is cast, gain 1 point of [True Color]. With 3 points of [True Color], [Basic Attack - Iridescent Splash] and [Basic Attack - Visual Impact] become available.\nExiting [Kaleidoscopic Parade] removes all [True Color].",
+        "meta": [],
+        "energyGen": 2.28,
+        "concertoGen": 5.4,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.2,
+        "nextAttAt": 0.5986,
+        "firstDamageAt": 0.2,
+        "damageCount": 1,
+        "damageBeforeNextAtt": 1,
+        "interruptLevel": 6,
+        "staminaCost": 0,
+        "timingSource": "extracted",
+        "hitTimeReason": "hitCountMismatch"
+      },
+      "forte_basic_polychrome_leap_3": {
+        "label": "Basic Attack: Polychrome Leap 3 · Forte Circuit",
+        "skillType": "forte_basic",
+        "formulaType": "basic",
+        "isEchoSkill": false,
+        "paletteInclude": true,
+        "damageIds": [
+          15090007022
+        ],
+        "supportIds": [],
+        "stepDuration": 0.6129,
+        "desc": "## Optical Sampling Stage\nLynae is in [Optical Sampling Stage] by default. While in this state, [Overflow] recovers during certain skills.\n\n## Kaleidoscopic Parade\nCasting [Basic Attack - Spark Collision] sends Lynae into [Kaleidoscopic Parade]. In this state, Lynae continuously recovers [Lumiflow] while moving on the ground or during certain periods of certain skills. Lynae will not Walk during this state, and her Running and Sprinting will be replaced by the faster [Free Skating] and [Speed Skating].\n\n## Basic Attack - Polychrome Leap\nWhile in [Kaleidoscopic Parade], with at least 1/3 of the max [Lumiflow], Jump is replaced by [Basic Attack - Polychrome Leap].\nConsume 1/3 of the max [Lumiflow] to deal Spectro DMG. Inflict [Photochromic Flux] on targets hit. Successful Dodges can be triggered within a certain time during this skill. While airborne, [Basic Attack - Polychrome Leap] chains up to 3 stages. Switching to another Resonator resets the combo.\nWhile in combat, each stage of [Basic Attack - Polychrome Leap] cast recovers 1 point of [True Color].\nWithin a certain time after [Basic Attack - Polychrome Leap Stage 1] Normal Attack on the ground to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\nCasting [Basic Attack - Polychrome Leap Stage 2] also pulls in nearby targets.\n\n## Basic Attack - Iridescent Splash\nDuring [Kaleidoscopic Parade], when Lynae is in mid-air with 3 points of [True Color], and [Basic Attack - Visual Impact] is on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict [Photochromic Flux] on targets hit.\nThis skill consumes 3 points of [True Color].\n Normal Attack within a certain time during this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\n\n## Basic Attack - Visual Impact\nDuring [Kaleidoscopic Parade], when Lynae is in mid-air with 3 points of [True Color], and this skill is not on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict [Photochromic Flux] on targets hit.\nThis skill consumes 3 points of [True Color] and grants all nearby Resonators in the team 40 points of Tune Break Boost for 30s.\n Normal Attack within a certain time during this skill to cast [Kaleidoscopic Parade - Basic Attack Stage 2].\n\n## Resonance Mode\nInflict [Photochromic Flux] when hitting a target with [Basic Attack - Polychrome Leap], [Basic Attack - Iridescent Splash], [Basic Attack - Visual Impact] and [Intro Skill - Time to Show Some Colors!].\nLynae can switch between [Resonance Mode - Tune Rupture] and [Resonance Mode - Tune Strain]:\n- When in [Resonance Mode - Tune Rupture], [Photochromic Flux] inflicts [Tune Rupture - Shifting] on targets for 25s.\n- When in [Resonance Mode - Tune Strain], [Photochromic Flux] inflicts [Tune Strain - Shifting] on targets for 25s.\n\n## Tune Rupture Response - Spectral Analysis\nDeal an instance of Spectro DMG, considered Tune Rupture DMG, to targets within range affected by [Tune Rupture - Interfered].\n\n## Overflow\nLynae can hold up to 120 points of Overflow.\nWhile in [Optical Sampling Stage], [Overflow] recovers during Basic Attack, Lynae-Style Palettes, Mid-air Attack, and Dodge Counter, or when Intro Skill is cast.\nWhen [Overflow] is full, [Basic Attack - Spark Collision] becomes available.\nCasting [Basic Attack - Spark Collision] removes all [Overflow].\n\n## Lumiflow\nLynae can hold up to 120 points of Lumiflow.\nDuring [Kaleidoscopic Parade]:\n- Restore 20% of [Lumiflow] per second when Lynae is moving on the ground/climbing, or performs a successful Dodge on the ground, or within a certain time during [Kaleidoscopic Parade - Basic Attack], [Kaleidoscopic Parade - Ground Heavy Attack], [Kaleidoscopic Parade - Mid-air Heavy Attack], [Kaleidoscopic Parade - Dodge Counter], [Additive Color], ground Dodge, Intro Skill, or [Basic Attack - To a Vivid Tomorrow!].\n- [Lumiflow] starts to deplete by 20% per second while Lynae is staying still on the ground/climbing/swimming or off the field, or after a certain time following the use of the skills listed above.\n- [Lumiflow] does not change while Lynae is not in any of the states described above.\nExiting [Kaleidoscopic Parade] removes all [Lumiflow].\nWith 120 points of [Lumiflow], Lynae's roller skating speed further increases. [Speed Skating] consumes STA over time.\n\n## True Color\nLynae can hold up to 3 points of True Color.\nDuring combat, each time [Basic Attack - Polychrome Leap] is cast, gain 1 point of [True Color]. With 3 points of [True Color], [Basic Attack - Iridescent Splash] and [Basic Attack - Visual Impact] become available.\nExiting [Kaleidoscopic Parade] removes all [True Color].",
+        "meta": [],
+        "energyGen": 2.4,
+        "concertoGen": 5.6000000000000005,
+        "source": "nanoka",
+        "stepDurationRule": "nextAtt",
+        "resolvesAt": 0.2324,
+        "nextAttAt": 0.6129,
+        "firstDamageAt": 0.2324,
         "damageCount": 1,
         "damageBeforeNextAtt": 1,
         "interruptLevel": 6,

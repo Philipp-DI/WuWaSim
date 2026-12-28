@@ -68,7 +68,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const names = targetNamesInClause(galbrena, 'dmgBonus');
     assert(`her five names are read (got ${names.length})`, names.length === 5);
     const bound = [...new Set(names.flatMap(name => resolveNameToKeys(name, keysOf(1208))))];
-    assert(`they resolve to her eleven keys (got ${bound.length})`, bound.length === 11);
+    assert(`they resolve to her twelve keys (got ${bound.length})`, bound.length === 12);
     assert('and every one is a real key of hers',
         bound.every(key => dataset.autoSkillMap['1208'][key]));
     // The decimal point is the whole reason the older form failed; keep a case
@@ -168,7 +168,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         && galbrena.stackTrigger.resource === 'Afterflame' && !galbrena.stackTrigger.consumed);
     assert('…capped at 40, which is the gauge\'s own cap stated a second way',
         galbrena?.maxStacks === 40);
-    assert('…scoped to her eleven Demon Hypostasis keys', galbrena?.skillKeys?.length === 11);
+    assert('…scoped to her twelve Demon Hypostasis keys', galbrena?.skillKeys?.length === 12);
     // Gated on the state its own clause names, and that state IS modelled now.
     // ~~Held OFF because enabling it made her geared meta team rise 30.61%,
     // implying a gauge near its cap of 40.~~ The implication was unfounded and

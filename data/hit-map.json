@@ -341,6 +341,14 @@
    ]
   },
   "1107": {
+   "basic_1": [
+    "110700101"
+   ],
+   "basic_2": [
+    "110700201",
+    "110700202",
+    "110700203"
+   ],
    "basic_necessary_measures_1": [
     "110701101"
    ],
@@ -701,6 +709,19 @@
    "forte_basic_drizzle_stance_4": [
     "11100090020"
    ],
+   "forte_heavy_drizzle_stance": [
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140010",
+    "11100140020"
+   ],
    "forte_heavy_illuminating_dew": [
     "1110015001"
    ],
@@ -798,6 +819,9 @@
    ],
    "heavy": [
     "1203100002"
+   ],
+   "midair_mid_air_attack": [
+    "1203007001"
    ],
    "basic_dodge_counter": [
     "1203600913",
@@ -958,6 +982,20 @@
     "1205004101",
     "1205004101",
     "1205004101"
+   ],
+   "heavy": [
+    "1205006001",
+    "1205006001",
+    "1205006001",
+    "1205006002"
+   ],
+   "heavy_mid_air_heavy_attack": [
+    "1205006100"
+   ],
+   "basic_dodge_counter": [
+    "1205003011",
+    "1205003012",
+    "1205003013"
    ],
    "skill_true_sight_capture": [
     "1205201001",
@@ -1137,6 +1175,10 @@
     "120710402",
     "120710403",
     "120710403"
+   ],
+   "heavy": [
+    "120750101",
+    "120750102"
    ],
    "heavy_wolf_s_gnawing": [
     "120751101",
@@ -1340,6 +1382,12 @@
     "12080160130",
     "12080160130",
     "12080160090"
+   ],
+   "forte_heavy_dodge_counter_purgatory_scourge": [
+    "12080130110",
+    "12080130110",
+    "12080130110",
+    "12080130140"
    ],
    "forte_heavy_hellsent_barrage_plunging_attack": [
     "12080080130"
@@ -2032,6 +2080,30 @@
    "liberation_necessary_means_damage": [
     "1301410001",
     "1301410002"
+   ],
+   "liberation_hounds_roar_1": [
+    "1301401001"
+   ],
+   "liberation_hounds_roar_2": [
+    "1301402001",
+    "1301402002",
+    "1301902001",
+    "1301902002"
+   ],
+   "liberation_hounds_roar_3": [
+    "1301403001"
+   ],
+   "liberation_hounds_roar_4": [
+    "1301404001",
+    "1301404002",
+    "1301404003",
+    "1301404004",
+    "1301404004",
+    "1301404004"
+   ],
+   "liberation_hounds_roar_5": [
+    "1301405001",
+    "1301405001"
    ],
    "liberation_dodge_counter": [
     "1301704001",
@@ -3409,6 +3481,9 @@
    "basic_5": [
     "1403005001"
    ],
+   "midair_mid_air_attack": [
+    "1403060001"
+   ],
    "basic_aimed_shot_damage": [
     "1403040001"
    ],
@@ -3841,6 +3916,22 @@
     "140904101",
     "140904111"
    ],
+   "midair_mid_air_attack": [
+    "140902101"
+   ],
+   "midair_mid_air_attack_1_sword_shadow_recalled": [
+    "140902102"
+   ],
+   "midair_mid_air_attack_2_sword_shadows_recalled": [
+    "140902120",
+    "140902122",
+    "140902122"
+   ],
+   "midair_mid_air_attack_3_sword_shadows_recalled": [
+    "140902130",
+    "140902130",
+    "140902130"
+   ],
    "skill": [
     "140901101",
     "140901101",
@@ -3952,6 +4043,15 @@
     "1410003001",
     "1410003003",
     "1410003004"
+   ],
+   "midair_mid_air_attack": [
+    "1410100001",
+    "1410100002"
+   ],
+   "basic_moonring_dodge_counter": [
+    "1410500001",
+    "1410500002",
+    "1410500003"
    ],
    "basic_moonbow_basic_attack_1": [
     "1410101021"
@@ -4499,6 +4599,17 @@
    ]
   },
   "1504": {
+   "basic_yellow_light_basic_attack": [
+    "1504010000",
+    "1504010000",
+    "1504010000"
+   ],
+   "basic_glitter": [
+    "1504030000"
+   ],
+   "basic_yellow_light_plunging_attack": [
+    "1504085000"
+   ],
    "basic_red_light_basic_attack_1": [
     "1504020000"
    ],
@@ -5028,6 +5139,9 @@
     "1509035004",
     "1509035005"
    ],
+   "basic_kaleidoscopic_parade_dodge_counter": [
+    "1509040001"
+   ],
    "heavy_kaleidoscopic_parade_ground_heavy_attack": [
     "1509038002",
     "1509038002",
@@ -5116,6 +5230,29 @@
    ],
    "forte_basic_visual_impact": [
     "15090270020"
+   ],
+   "forte_basic_polychrome_leap_1": [
+    "15090240010",
+    "15090240010",
+    "15090240010"
+   ],
+   "forte_basic_polychrome_leap_2": [
+    "15090250010",
+    "15090250010",
+    "15090250010",
+    "15090250010",
+    "15090250010",
+    "15090250010"
+   ],
+   "forte_basic_polychrome_leap_3": [
+    "15090260020",
+    "15090260020",
+    "15090260020",
+    "15090260020",
+    "15090260020",
+    "15090260020",
+    "15090260020",
+    "15090260020"
    ],
    "forte_heavy_tune_rupture_response_spectral_analysis": [
     "1509056001"
