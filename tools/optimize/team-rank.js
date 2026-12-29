@@ -16,8 +16,8 @@
  * ROLE-AWARE BUILDS (2026-07-10): representativeMemberBuild runs a real
  * search — candidateSonatasFor (role-pruned: HEALER/BUFFER-tagged members
  * also get the real healing + team-amp sets) × candidateWeaponsFor, with
- * allocateSubstats co-optimizing REAL average-roll substats per sonata —
- * replacing the previous fixed, always-identical CR/CD/ATK% template package.
+ * allocateSubstats co-optimizing REAL average-roll substats per contender
+ * (gear-search.js).
  * The result is rendered into a real 5-echo substat layout
  * (allocationToEchoSubstats) with real echo ids (pickEchoId), so the build
  * persisted in the meta and the build materialized by "OPEN IN TEAM SIM" are
@@ -83,6 +83,7 @@ import {
 } from './reference-build.js';
 import { rolesOf, contextTeammatesFor } from './synergy-hints.js';
 import { TARGET } from './sim-eval.js';
+import { pickGear } from './gear-search.js';
 
 // Max rolls of any single stat when the result must be MATERIALIZABLE into a
 // real 5-echo build: a stat can appear at most once per echo (5 echoes total),
@@ -213,48 +214,30 @@ export function representativeMemberBuild(resonator, dataset) {
     const sonataPool = sonatas.length ? sonatas : [standardSonatasFor(resonator)[0]].filter(Boolean);
     const weapons = candidateWeaponsFor(resonator, dataset);
 
-    const withEchoes = (build, sonataId, subStatsPerEcho) => {
-        let trial = build;
+    const equip = (sonataId, weaponId, subStatsOf) => {
+        let trial = setWeapon(base, weaponId);
         template.forEach((echo, i) => {
             trial = setEcho(trial, i, {
                 id: null, cost: echo.cost, level: 25, sonataId,
-                mainStat: echo.mainStat, subStats: subStatsPerEcho ? subStatsPerEcho[i] : [],
+                mainStat: echo.mainStat, subStats: subStatsOf(echo),
             });
         });
         return trial;
     };
 
-    let best = null;
-    for (const sonataId of sonataPool) {
-        // 1) Team-context weapon pre-rank at the fixed template (mirrors
-        // suggested-build.js's cheap-prerank shape, now team-aware).
-        let weaponId = null, bestMetric = -Infinity;
-        const templateBuild = withEchoes(base, sonataId, null);
-        for (const wid of weapons) {
-            const metric = metricOf(setWeapon(templateBuild, wid), dataset, TARGET);
-            if (metric > bestMetric + 1e-6) { bestMetric = metric; weaponId = wid; }
-        }
-        // 2) Co-optimize substats for (sonata × best weapon) — the fair
-        // comparison (a set's own crit% shouldn't lose to a template already
-        // saturated on the stat it provides). Substat allocation itself stays
-        // solo/own-damage (team-wide set bonuses are flat, not substat-scaled
-        // — see docstring), but the SONATA is then RANKED by team context
-        // (2026-07-14): a team-amp set (Rejuvenating Glow's party-wide ATK)
-        // raises the TEAM's damage, not the wielder's own, so ranking sonatas
-        // by solo `alloc.damage` — as this did through 2026-07-13 — still
-        // structurally lost every team-amp set to a personal-damage one. Only
-        // the weapon pre-rank had been made team-aware; the outer sonata
-        // choice hadn't. metricOf on the co-optimized build closes that.
-        const strippedBuild = setWeapon(withEchoes(base, sonataId, null), weaponId);
-        const alloc = allocateSubstats({
-            baseBuild: strippedBuild, dataset, scaling, target: TARGET,
-            perStatCap: MATERIALIZABLE_PER_STAT_CAP,
-        });
-        const teamMetric = metricOf(alloc.build, dataset, TARGET);
-        if (!best || teamMetric > best.metric + 1e-6) {
-            best = { sonataId, weaponId, counts: alloc.counts, metric: teamMetric };
-        }
-    }
+    // Substats are tuned for the wielder's own damage, gear is ranked by the
+    // TEAM's: a team buff on a weapon or set never shows in its wielder's number.
+    const best = pickGear({
+        sonataIds: sonataPool, weaponIds: weapons,
+        roughScore: (sonataId, weaponId) => metricOf(equip(sonataId, weaponId, echo => echo.subStats), dataset, TARGET),
+        tune: (sonataId, weaponId) => {
+            const { build, counts } = allocateSubstats({
+                baseBuild: equip(sonataId, weaponId, () => []), dataset, scaling, target: TARGET,
+                perStatCap: MATERIALIZABLE_PER_STAT_CAP,
+            });
+            return { score: metricOf(build, dataset, TARGET), counts };
+        },
+    });
 
     const perEchoSubstats = allocationToEchoSubstats(best.counts, scaling, dataset.statRanges, 5, 5, dataset.echoSubStats);
     let build = setWeapon(base, best.weaponId);

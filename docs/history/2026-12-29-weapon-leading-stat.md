@@ -23,7 +23,10 @@ In plain terms: the game client never works out a weapon's always-on bonus. It s
 **[Follow-up, same day]**
 - `weaponPassiveStats` rewritten as one strict sentence shape plus exact stat names. The old reader also paid conditional openers as always-on, so 26 weapons got a bonus twice, or a wrong one (Healing Bonus as skill DMG). Of 97 weapons: 26 drop the false bonus, Verity's Handle gains its own, 70 identical. The Lumingloss "Skill DMG passive" test asserted the bug and is deleted.
 - LOCK A: only the three weapons with a tooltip conflict moved. LOCK B: 119 of 416 team entries moved (-2.7 % to +2.5 % `teamDps`), 8 replaced, 6 resonators got another top team. Verity's Handle replaces Moongazer's Sigil on Jianxin, Iuno and Youhu.
-- Open: Iuno's new pick lowers her own share in her suggested teams (about -4 to -5 %). `team-rank.js` picks one build per resonator and reuses it in every team; likely cause, not proven.
+- Weapon selection fixed. `team-rank.js` compared weapons without substats, `suggested-build.js` with one shared set, and both tuned only the winner. Iuno: Verity's Handle led by 0.13 % untuned; tuned, Moongazer's Sigil wins by 1.2 %, also in all eight of her suggested teams. Both now use `tools/optimize/gear-search.js`: tune each sonata's leader, then the winning sonata's weapons within 10 %. Tuning every close pair instead agreed on 53 of 54 resonators (Cartethyia 0.13 % better) and took the team-rank test from 312 s to 490 s.
+- LOCK B again: 9 of 54 resonators changed gear (Iuno and Jianxin to Moongazer's Sigil). Of 416 team entries 259 are the same, 141 moved (-0.05 % to +14.2 %, one down), 16 replaced; 7 resonators got another top team. The six suggested builds did not move.
+- Iuno's Moongazer DEF ignore reaches only her Liberation-type hits (+22.0 % each); 0 % on her Basic, Skill, Intro, Outro and on teammates. Each such move's rate equals, or sums from, type 2 rows of the game's damage table.
+- Shorekeeper keeps Stringmaster. She has no practice teammates, so she is judged on her own damage; her party Crit buff is #142.
 - Rule "Delete first" added to `.claude/rules/code-style.md` (maintainer).
 - Two maintainer rules recorded: "Tooltip and data disagree: show both", "In-game tests are a last resort".
 

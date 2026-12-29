@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { candidateSonatasFor, candidateWeaponsFor, curatedRotationFor, templateStats } from '../tools/optimize/reference-build.js';
 import { pickBestBuild } from '../tools/optimize/suggested-build.js';
+import { pickGear } from '../tools/optimize/gear-search.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -65,6 +66,23 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const rectifiers = candidateWeaponsFor(resoOf(1302), d);
     assert('Stringmaster is back in the rectifier pool', rectifiers.includes(21050016));
     assert('and so is a 4★ rectifier', rectifiers.some(weaponId => d.weapons.find(weapon => weapon.id === weaponId)?.rarity === 4));
+}
+
+// ── pickGear: weapons are compared with substats tuned for each ───────────────
+{
+    const rough = { 1: { close: 95, leader: 100, far: 50 }, 2: { close: 40, leader: 60, far: 30 } };
+    const tuned = { 1: { close: 130, leader: 120, far: 125 }, 2: { close: 110, leader: 115, far: 90 } };
+    const tunedPairs = [];
+    const best = pickGear({
+        sonataIds: [1, 2], weaponIds: ['close', 'leader', 'far'],
+        roughScore: (sonataId, weaponId) => rough[sonataId][weaponId],
+        tune: (sonataId, weaponId) => {
+            tunedPairs.push(`${sonataId}:${weaponId}`);
+            return { score: tuned[sonataId][weaponId] };
+        },
+    });
+    assert('a weapon that only wins once tuned is picked', best.sonataId === 1 && best.weaponId === 'close');
+    assert('each sonata\'s leader is tuned, then the close weapons of the winning sonata', tunedPairs.join() === '1:leader,2:leader,1:close');
 }
 
 // ── pickBestBuild: returns a candidate combo with positive damage ─────────────
