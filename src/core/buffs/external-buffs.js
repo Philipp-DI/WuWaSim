@@ -613,10 +613,7 @@ export function sonataExternalGrants(dataset, sonataId, pieces) {
 /**
  * The grants a weapon's passive applies at a refinement rank, or null when the
  * dataset carries no row for it (callers then fall back to the text reader).
- *
- * Only the CONDITIONAL grants are here. A weapon's unconditional leading stat
- * ("ATK is increased by 12%") is not in the game's ConfigDB at all — verified
- * across all 127 rank-1 rows — and stays with `weaponPassiveStats`.
+ * Conditional grants only: `weaponPassiveStats` reads the always-on stat.
  */
 export function weaponExternalGrants(dataset, weaponId, rank = 1) {
     const entry = dataset?.externalBuffs?.weapons?.[String(weaponId)];

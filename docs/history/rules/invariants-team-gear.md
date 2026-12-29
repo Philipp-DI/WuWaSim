@@ -23,3 +23,10 @@ when the game wants it to count. The superseded clause, as drafted in the
 #93 working tree (never on main), verbatim:
 
     A list naming all six element statuses also accepts Tune Rupture and Tune Strain: maintainer decision 2026-11-21 (#93), hypothesis, unverified, and the data leans against it (Kumokiri's trigger does not list 3159/3160; Forged Dwarf Star's names 3160).
+
+## A weapon's UNCONDITIONAL leading stat is not in ConfigDB
+
+2026-12-29: the blueprint guess is replaced by what the 4.0 client code shows
+(`docs/history/2026-12-29-weapon-leading-stat.md`). The superseded row, verbatim:
+
+    | A weapon's UNCONDITIONAL leading stat is not in ConfigDB | "ATK is increased by 12%" / "Increases All-Attribute DMG Bonus by 12%" appears nowhere in the weapon's buff chain, behind the rank tags it grants, or in `WeaponConf.FirstPropId`/`SecondPropId` (those are base ATK and the secondary stat) — and **0 of 127** rank-1 `WeaponReson` rows carry a permanent attribute buff. It most likely lives in the ability blueprints. So `weapon-buffs.js weaponPassiveStats` keeps that clause (reliable: always first, always unconditional) and the data path owns the CONDITIONAL grants, which is where the text reader actually fails |

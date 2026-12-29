@@ -42,3 +42,10 @@ committed. Earlier sessions ran Playwright through throwaway scripts in
 
 > After UI-touching changes, also smoke-test the build and team pages in a browser;
 > without a browser tool, list that under **[Residual Risks]**.
+
+## PRINCIPLES — Inferred is not verified
+
+2026-12-29: in-game tests became a last resort (maintainer), so they left the list
+of ordinary checks. Verbatim:
+
+> An undocumented field's meaning is "hypothesis, unverified" in code and docs until checked (several examples, structural evidence, in-game test).

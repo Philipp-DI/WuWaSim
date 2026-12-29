@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-28T21:32:39.736Z",
+  "generatedAt": "2026-12-29T13:39:55.817Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -54536,7 +54536,20 @@
         ]
       ],
       "iconUrl": "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21010044_UI.webp",
-      "source": "nanoka"
+      "source": "nanoka",
+      "valueConflicts": [
+        {
+          "paramIndex": 1,
+          "dataValues": [
+            0.15,
+            0.225,
+            0.27,
+            0.315,
+            0.3
+          ],
+          "used": "tooltip"
+        }
+      ]
     },
     {
       "id": 21010024,
@@ -56981,7 +56994,20 @@
         ]
       ],
       "iconUrl": "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21020044_UI.webp",
-      "source": "nanoka"
+      "source": "nanoka",
+      "valueConflicts": [
+        {
+          "paramIndex": 0,
+          "dataValues": [
+            0.15,
+            0.225,
+            0.27,
+            0.315,
+            0.3
+          ],
+          "used": "tooltip"
+        }
+      ]
     },
     {
       "id": 21020084,
@@ -61056,7 +61082,20 @@
         ]
       ],
       "iconUrl": "https://static.nanoka.cc/assets/ww/UIResources/Common/Image/IconWeapon/T_IconWeapon21030064_UI.webp",
-      "source": "nanoka"
+      "source": "nanoka",
+      "valueConflicts": [
+        {
+          "paramIndex": 0,
+          "dataValues": [
+            0.03,
+            0.0375,
+            0.045,
+            0.0525,
+            0.06
+          ],
+          "used": "data"
+        }
+      ]
     },
     {
       "id": 21030034,
@@ -302928,7 +302967,7 @@
               "stackLimit": 1,
               "scope": null,
               "attribute": 10,
-              "value": 0.225,
+              "value": 0.1875,
               "teamWide": false,
               "buffId": 110003812,
               "attributeName": "Proto_Def",
@@ -302952,7 +302991,7 @@
               "stackLimit": 1,
               "scope": null,
               "attribute": 10,
-              "value": 0.27,
+              "value": 0.225,
               "teamWide": false,
               "buffId": 110003813,
               "attributeName": "Proto_Def",
@@ -302976,7 +303015,7 @@
               "stackLimit": 1,
               "scope": null,
               "attribute": 10,
-              "value": 0.315,
+              "value": 0.2625,
               "teamWide": false,
               "buffId": 110003814,
               "attributeName": "Proto_Def",
@@ -305961,7 +306000,7 @@
               "stackLimit": 1,
               "scope": null,
               "attribute": 7,
-              "value": 0.225,
+              "value": 0.1875,
               "teamWide": false,
               "buffId": 110003907,
               "attributeName": "Proto_Atk",
@@ -305974,7 +306013,7 @@
               "stackLimit": 1,
               "scope": null,
               "attribute": 7,
-              "value": 0.27,
+              "value": 0.225,
               "teamWide": false,
               "buffId": 110003908,
               "attributeName": "Proto_Atk",
@@ -305987,7 +306026,7 @@
               "stackLimit": 1,
               "scope": null,
               "attribute": 7,
-              "value": 0.315,
+              "value": 0.2625,
               "teamWide": false,
               "buffId": 110003909,
               "attributeName": "Proto_Atk",

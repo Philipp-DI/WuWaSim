@@ -33,6 +33,7 @@ import { renderV2Header } from './v2-header.js';
 import { iconHtml } from '../icons.js';
 import { bindTooltipHover } from '../tooltip.js';
 import * as modal from './modal-picker.js';
+import { weaponEffectDesc } from './weapon-picker.js';
 import { resolveTotalStats } from '../../core/stats.js';
 import { simulateRotation } from '../../core/sim.js';
 import { simulateTeamRotation } from '../../core/team-sim.js';
@@ -150,15 +151,6 @@ function weaponStatsLine(wpn, level) {
         parts.push(`${wpn.subStatName} ${isFlat ? Math.round(s[subKey]) : (Math.round(s[subKey] * 1000) / 10) + '%'}`);
     }
     return parts.join(' · ');
-}
-
-// Passive effect desc carries unsubstituted {n} placeholders filled per
-// refinement rank (effectParams[n] is a 5-entry [R1..R5] array).
-function weaponEffectDesc(wpn, rank) {
-    if (!wpn?.effect) return '';
-    const rankIndex = Math.max(0, Math.min(4, (rank ?? 1) - 1));
-    const filled = wpn.effect.replace(/\{(\d+)\}/g, (m, i) => wpn.effectParams?.[Number(i)]?.[rankIndex] ?? m);
-    return wpn.effectName ? `${wpn.effectName} — ${filled}` : filled;
 }
 
 export function weaponTooltipDesc(wpn, build) {

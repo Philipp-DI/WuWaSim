@@ -56,7 +56,22 @@ export function weaponEffectDesc(wpn, rank) {
     /\{(\d+)\}/g,
     (m, i) => wpn.effectParams?.[Number(i)]?.[rankIndex] ?? m,
   );
-  return wpn.effectName ? `${wpn.effectName} — ${filled}` : filled;
+  const named = wpn.effectName ? `${wpn.effectName} — ${filled}` : filled;
+  return [named, ...valueConflictNotes(wpn, rankIndex)].join('\n\n');
+}
+
+// Where the tooltip and the client's data state different numbers, show both and
+// say which one the sim uses (CLAUDE.md, "Tooltip and data disagree: show both").
+function valueConflictNotes(wpn, rankIndex) {
+  return (wpn.valueConflicts ?? []).flatMap(({ paramIndex, dataValues, used }) => {
+    const tooltipText = wpn.effectParams[paramIndex][rankIndex];
+    const dataPercent = Number((dataValues[rankIndex] * 100).toFixed(4));
+    if (dataPercent === parseFloat(tooltipText)) return [];
+    const choice = used === 'data'
+      ? 'uses the client data, confirmed on the in-game stat sheet'
+      : 'uses the tooltip';
+    return [`⚠ The game disagrees with itself: tooltip ${tooltipText}, client data ${dataPercent}%. The sim ${choice}.`];
+  });
 }
 
 export function weaponTooltipDesc(wpn, build) {

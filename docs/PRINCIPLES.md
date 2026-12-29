@@ -93,6 +93,36 @@ plausible one — see [[silent-zero-is-a-bug]] for why an honest gap must still 
 visible in the UI. Related: [[prefer-game-data-over-regex]],
 [[verify-before-shipping]], [[verification-protocol]], [[project-north-star]].
 
+## Tooltip and data disagree: show both
+
+Maintainer, 2026-12-29. This narrows the section above for one case: the game's
+in-game text states a number and the client's data states another. The sim then
+uses the TOOLTIP value and the UI shows both. Only a stat-sheet reading overrides
+the tooltip. Data still supplies what text leaves out (timings, triggers, exact
+hit values) and still wins over our own reading of ambiguous prose.
+
+**Why:** the player sees the tooltip. Correcting Kuro's text silently hides a bug
+the player may not know about and costs trust and agency; showing both keeps both.
+Client data is also no proof of what the game does, because the server computes
+stats and damage (`docs/history/2026-12-29-weapon-leading-stat.md`). Neither side
+is always right: Novaburst's tooltip (4 %) lost to the stat sheet (3 %), while
+Dauntless Evernight and Commando of Conviction ship rank 2-4 rows that exceed
+their own rank 5 row.
+
+## In-game tests are a last resort
+
+Maintainer, 2026-12-29. Only a test that just looks at a resonator's stat sheet is
+a reasonable ask, and even that needs an item or resonator the maintainer may not
+own. Everything else comes after data, client code and text are exhausted.
+
+**Why:** the game shows no numbers for buff and debuff times or combat resources,
+and reading damage or DPS by hand is distorted by ping and input lag. Such a test
+is cumbersome and can return a wrong answer that looks like proof.
+
+**How to apply:** do not close a finding with "verify in game" unless the stat
+sheet can answer it. Otherwise say which evidence exists, mark the rest
+unverified, and move on.
+
 ## Prefer game data over regex
 
 When a mechanic can be derived EITHER by parsing kit-description text (regex)

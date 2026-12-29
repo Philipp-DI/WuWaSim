@@ -35,15 +35,16 @@ double every such grant, which is the one failure mode worse than dropping it:
 inflation looks like nothing is wrong.
 
 WHAT THIS DOES NOT COVER. A weapon's UNCONDITIONAL leading sentence ("ATK is
-increased by 12%", "Increases All-Attribute DMG Bonus by 12%") is NOT in
-ConfigDB. Verified exhaustively, not assumed: it is absent from the buff chain,
-from the rank tags the chain grants, and from WeaponConf's own FirstPropId /
-SecondPropId (those are base ATK and the secondary stat — {Id:7} and {Id:8}) —
-and 0 of 127 rank-1 WeaponReson rows carry a permanent attribute buff at all.
-It most likely lives in the ability blueprints. So the leading stat keeps its
-existing reader (`weaponPassiveStats`), which is reliable precisely because that
-clause is always first and always unconditional; this file owns the CONDITIONAL
-grants, which is where the text reader actually fails.
+increased by 12%", "Increases All-Attribute DMG Bonus by 12%") has no grant row
+in ConfigDB for any of the 68 weapons that open with one (4.0): it is absent
+from the buff chain, from the rank tags the chain grants, and from WeaponConf's
+own FirstPropId / SecondPropId (base ATK and the secondary stat, {Id:7} and
+{Id:8}). ConfigDB carries the number only as tooltip text (WeaponConf.DescParams).
+The client never applies such stats itself; the server sends attribute totals,
+and that it also adds this one is inferred, unverified. So the leading stat keeps
+its existing reader (`weaponPassiveStats`), which is reliable precisely because
+that clause is always first and always unconditional; this file owns the
+CONDITIONAL grants, which is where the text reader actually fails.
 
     python tools/extract/extract_external_buffs.py <export-root>
 

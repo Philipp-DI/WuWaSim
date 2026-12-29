@@ -11,6 +11,8 @@ import { weaponPassiveStats } from '../src/core/buffs/weapon-buffs.js';
 import { weaponConditionalContribution } from '../src/core/buffs/conditional-buffs.js';
 import { resolveTotalStats } from '../src/core/stats.js';
 import { createBuild, setWeapon } from '../src/core/build.js';
+import { applyTooltipValues } from '../tools/preprocess/weapon-tooltip-values.mjs';
+import { weaponEffectDesc } from '../src/ui/components/weapon-picker.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -32,7 +34,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 
     // "Grants {0} (All-)Attribute DMG Bonus": the same stat in another wording. All
     // five were paid nothing until 4.0 (+2 % to +5 % DPS on their wielders' teams).
-    for (const name of ['Ages of Harvest', 'Thousandfold Deliverance', 'Azure Oath', 'Blooming Jadehaven', 'Stringmaster']) {
+    // Verity's Handle says "Gain {0} …" and stayed unread after that fix.
+    for (const name of ['Ages of Harvest', 'Thousandfold Deliverance', 'Azure Oath', 'Blooming Jadehaven', 'Stringmaster', "Verity's Handle"]) {
         const granted = weaponPassiveStats(weaponByName(name), 1).dmgByElement;
         assert(`${name} → 12% all-element DMG bonus`, Object.keys(granted).length === 6 && Math.abs(granted[1] - 0.12) < 1e-9);
     }
@@ -61,18 +64,46 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const eogBuild = setWeapon(createBuild(carlotta), weaponByName('Emerald of Genesis').id);
     assert('EoG passive raises resolved Energy Regen', resolveTotalStats(eogBuild, d).energyRegen > resolveTotalStats(noWeapon, d).energyRegen);
 
-    // Skill-type leading passives (e.g. Lumingloss "Resonance Skill DMG +20%")
-    // must reach dmgBonusBySkillType — they were silently dropped before.
-    const lumi = weaponPassiveStats(weaponByName('Lumingloss'), 1);
-    assert('Lumingloss parses a Skill DMG passive', (lumi.dmgBySkillType.skill ?? 0) > 0);
-    const lumiBuild = setWeapon(createBuild(carlotta), weaponByName('Lumingloss').id);
-    const lumiSkill = resolveTotalStats(lumiBuild, d).dmgBonusBySkillType.skill ?? 0;
-    const baseSkill = resolveTotalStats(noWeapon, d).dmgBonusBySkillType.skill ?? 0;
-    assert('Lumingloss Skill DMG passive flows into resolved stats', lumiSkill - baseSkill >= lumi.dmgBySkillType.skill - 1e-9);
-
     const stonard = setWeapon(createBuild(carlotta), weaponByName('Stonard').id);
-    assert('Stonard Liberation DMG passive flows into resolved stats',
+    assert('Stonard\'s conditional Liberation DMG flows into resolved stats',
         (resolveTotalStats(stonard, d).dmgBonusBySkillType.liberation ?? 0) > (resolveTotalStats(noWeapon, d).dmgBonusBySkillType.liberation ?? 0));
+}
+
+// ── always-on means the opening sentence states no condition ─────────────────
+{
+    const openingSentence = (weapon) => weapon.effect.match(/^.*?(?<!Crit)\.(?=\s|$)/s)[0];
+    const statesCondition = (weapon) => /\b(when|within|upon|casting|dealing|providing)\b/i.test(openingSentence(weapon));
+    const paysSomething = (weapon) => Object.values(weaponPassiveStats(weapon, 1))
+        .some(value => (typeof value === 'number' ? value > 0 : Object.keys(value).length > 0));
+    const names = (weapons) => weapons.map(weapon => weapon.name).join(', ');
+
+    const unread = d.weapons.filter(weapon => !statesCondition(weapon) && !paysSomething(weapon));
+    assert(`every always-on stat is read (unread: ${names(unread)})`, unread.length === 0);
+    const paidTwice = d.weapons.filter(weapon => statesCondition(weapon) && paysSomething(weapon));
+    assert(`no conditional stat is paid as always-on (${names(paidTwice)})`, paidTwice.length === 0);
+}
+
+// ── tooltip against client data (CLAUDE.md, "Tooltip and data disagree: show both") ──
+{
+    const raw = JSON.parse(readFileSync(resolve(__dirname, '../data/external-buffs.json'), 'utf8')).weapons;
+    const weapons = d.weapons.map(({ valueConflicts: _compiled, ...weapon }) => weapon);
+    const { conflicts, unpaired } = applyTooltipValues(raw, weapons);
+    assert(`every differing number finds its place in the tooltip (${unpaired.join('; ')})`, unpaired.length === 0);
+    // A new name here is a finding to report, then pin.
+    assert(`the known disagreements, no more and no fewer (${conflicts.join(', ')})`,
+        conflicts.slice().sort().join() === ['Commando of Conviction', 'Dauntless Evernight', 'Novaburst'].join());
+
+    const grantValue = (name, rank, attribute) => d.externalBuffs.weapons[weaponByName(name).id].ranks[rank]
+        .find(grant => grant.attribute === attribute).value;
+    assert('Dauntless Evernight rank 2 DEF is the tooltip\'s 18.75%', Math.abs(grantValue('Dauntless Evernight', 2, 10) - 0.1875) < 1e-9);
+    assert('Commando of Conviction rank 4 ATK is the tooltip\'s 26.25%', Math.abs(grantValue('Commando of Conviction', 4, 7) - 0.2625) < 1e-9);
+    assert('Novaburst stays at the 3% the stat sheet showed', Math.abs(grantValue('Novaburst', 1, 7) - 0.03) < 1e-9);
+
+    const text = (name, rank) => weaponEffectDesc(weaponByName(name), rank);
+    assert('the UI shows both numbers and which one counts', /18\.75%/.test(text('Commando of Conviction', 2))
+        && /22\.5%/.test(text('Commando of Conviction', 2)) && /uses the tooltip/.test(text('Commando of Conviction', 2)));
+    assert('a rank where both agree has no note', !/client data/.test(text('Commando of Conviction', 1)));
+    assert('Novaburst says the sim uses the client data', /uses the client data/.test(text('Novaburst', 1)));
 }
 
 // ── Old Fang: its rows name the wielder and a level zone (holder tags) ───────

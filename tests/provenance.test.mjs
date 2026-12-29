@@ -125,7 +125,6 @@ const REGISTRY = [
     { file: 'src/core/buffs/external-buffs.js', name: 'SKILL_CAST_EVENT', values: [2], status: 'technical', why: 'The buff event id BaseSkillComponent fires as a skill begins (TriggerEvents(2, …)).' },
     { file: 'src/core/buffs/conditional-buffs.js', name: 'ELEMENT_NAMES', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
     { file: 'src/core/buffs/sonata-buffs.js', name: 'ELEMENT_NAMES', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
-    { file: 'src/core/buffs/weapon-buffs.js', name: 'ELEMENT_NAMES', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
     { file: 'src/core/enemy-status.js', name: 'ELEMENT_ID_BY_NAME', values: [1, 2, 3, 4, 5, 6], status: 'technical', why: 'Element name → the game\'s element id.' },
     { file: 'src/core/enemy-status.js', name: 'EVENT_ORDER', values: [0, 1, 2, 2], status: 'technical',
       why: 'Explicit ordering for same-instant status events — see the CLAUDE.md invariant on why an epsilon offset cannot encode this.' },

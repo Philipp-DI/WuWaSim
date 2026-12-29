@@ -38,6 +38,7 @@ import { defaultKeysBySkillName } from './preprocess/skill-scope.mjs';
 import { buildStatusApplyRules } from './preprocess/status-apply.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
 import { loadOutroBuffs, outroBuffsFor } from './preprocess/outro-buffs.mjs';
+import { applyTooltipValues } from './preprocess/weapon-tooltip-values.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
 import { assertSlotsUnchanged } from './preprocess/effect-freeze.mjs';
 import { applyTuneStrain } from './preprocess/tune-strain.mjs';
@@ -911,12 +912,15 @@ async function main() {
             return null;
         }
         const parsed = JSON.parse(readFileSync(path, 'utf8'));
-        const weapons = parsed.weapons ?? {};
-        for (const { ranks } of Object.values(weapons)) {
+        const weaponGrants = parsed.weapons ?? {};
+        for (const { ranks } of Object.values(weaponGrants)) {
             for (const grant of Object.values(ranks).flat()) gateByHolderTags(grant);
         }
-        // NOT named `sonatas` — that is the DATASET's sonata list, which the
-        // re-key below joins against.
+        const tooltipCheck = applyTooltipValues(weaponGrants, weapons);
+        process.stderr.write(`  weapon tooltips: client data differs at ${tooltipCheck.conflicts.join(', ') || 'none'}\n`);
+        for (const line of tooltipCheck.unpaired) process.stderr.write(`  WARNING weapon tooltip: no place for ${line}\n`);
+        // NOT named `sonatas` (nor the grants above `weapons`) — those are the
+        // DATASET's lists, which the passes here join against.
         const sonataGrants = parsed.sonatas ?? {};
 
         // THE PIECE COUNT IS NOT IN `PhantomFetter`. Its fields are BuffIds,
@@ -968,11 +972,11 @@ async function main() {
             if (buffs.requiresResonatorId != null) gated++;
         }
 
-        process.stderr.write(`  external buffs: ${Object.keys(weapons).length} weapons, ` +
+        process.stderr.write(`  external buffs: ${Object.keys(weaponGrants).length} weapons, ` +
             `${Object.keys(sonataGrants).length} sonatas` +
             (rekeyed ? `, ${rekeyed} tier(s) re-keyed to the dataset's own piece count` : '') +
             `, ${mainSlot} echo main-slot passives (${gated} resonator-gated)\n`);
-        return { attributeNames: parsed.attributeNames ?? {}, weapons, sonatas: sonataGrants };
+        return { attributeNames: parsed.attributeNames ?? {}, weapons: weaponGrants, sonatas: sonataGrants };
     })();
 
     // Every effect pass, in its one order: the count-changing passes, the slot
