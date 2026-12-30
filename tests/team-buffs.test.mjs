@@ -359,5 +359,38 @@ function build(id, sonataId, rot = null, chain = 0) {
         real.get(CAMELLYA) > bare.get(CAMELLYA));
 }
 
+// ── two wielders of one team weapon grant it once (#160) ─────────────────────
+// "Effects of the same name cannot be stacked." A silent twin of the weapon,
+// without the team grant, shows what the second wielder's copy adds.
+{
+    const STELLAR_SYMPHONY = 21050036, EMERALD_SENTENCE = 21020066, SILENT = 999;
+    const BAIZHI = 1103, VERINA = 1503, CARLOTTA = 1107, QIUYUAN = 1411, CAMELLYA = 1603, JINHSI = 1304;
+    const twin = structuredClone(d);
+    twin.weapons.push({ ...twin.weapons.find(weapon => weapon.id === STELLAR_SYMPHONY), id: SILENT, effect: 'No team clause.' });
+    const silent = structuredClone(twin.externalBuffs.weapons[String(STELLAR_SYMPHONY)]);
+    for (const rank of Object.keys(silent.ranks)) silent.ranks[rank] = silent.ranks[rank].filter(grant => !grant.teamWide);
+    twin.externalBuffs.weapons[String(SILENT)] = silent;
+    const wielding = (id, weaponId, rank = 1) => {
+        const member = { ...applyTeamRecipe(createBuild(resonatorOf(id)), teamMemberBuildFor(meta, id)), id, level: 90 };
+        return weaponId ? { ...member, weapon: { ...member.weapon, id: weaponId, rank } } : member;
+    };
+    const runOf = (members, passCount = 1) => simulateTeamRotation({ team: { slots: members.map(member => member.id) },
+        resolveBuild: id => members.find(member => member.id === id), dataset: twin, target: TARGET, passCount });
+    const damageOf = (run, id) => run.memberTotals.find(member => member.resonatorId === id).damage;
+    const healers = (first, second) => runOf([wielding(BAIZHI, first), wielding(VERINA, second), wielding(CARLOTTA)]);
+    const both = healers(STELLAR_SYMPHONY, STELLAR_SYMPHONY);
+    const onlyVerina = healers(SILENT, STELLAR_SYMPHONY), neither = healers(SILENT, SILENT);
+    assert('one Stellar Symphony raises Carlotta', damageOf(onlyVerina, CARLOTTA) > damageOf(neither, CARLOTTA));
+    assert('a second one adds nothing for her', damageOf(both, CARLOTTA) === damageOf(onlyVerina, CARLOTTA));
+    assert('…nor for a member who wields it too', damageOf(both, VERINA) === damageOf(onlyVerina, VERINA));
+
+    // Emerald Sentence is windowed: the later wielder's buff replaces the first, at its own rank.
+    const cast = runOf([wielding(JINHSI, EMERALD_SENTENCE, 5), wielding(QIUYUAN, EMERALD_SENTENCE, 1), wielding(CAMELLYA)], 2);
+    const echoBuffs = (id) => cast.memberSteps.get(id).map(step => step.activeBuffNames.filter(name => /% Echo.* · /.test(name)));
+    assert('Camellya holds only the latest wielder\'s copy', echoBuffs(CAMELLYA).some(names => names.length === 1)
+        && echoBuffs(CAMELLYA).every(names => names.length <= 1 && names.every(name => /\+20%/.test(name))));
+    assert('a wielder never receives a teammate\'s copy', echoBuffs(QIUYUAN).every(names => names.length === 0));
+}
+
 console.log(`\nteam-buffs: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

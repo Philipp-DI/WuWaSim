@@ -1,8 +1,8 @@
 {
   "metaVersion": 1,
   "gameVersion": "4.0",
-  "generatedAt": "2026-12-30T13:04:41.563Z",
-  "engineHash": "153874fcc05b5cfb9e2a39598e5a35f7157cce6b987efe579fe018f90ac7abe9",
+  "generatedAt": "2026-12-30T13:52:03.635Z",
+  "engineHash": "fc9a5ef9d8cd413149208cbafe2c3d827f8857b4f89aac05a9082b24db0bc99c",
   "erModel": "mode-based-v1",
   "characters": {
     "1107": {
@@ -12333,7 +12333,7 @@
             1109,
             1108
           ],
-          "score": 0.837,
+          "score": 0.895,
           "roles": [
             [
               "healer"
@@ -12458,44 +12458,44 @@
               "recommended": 1.261
             }
           },
-          "teamDamage": 1508535,
+          "teamDamage": 1411072,
           "teamTime": 23.24,
-          "teamDps": 64919,
+          "teamDps": 60724,
           "passes": [
             {
               "pass": 1,
-              "damage": 1406796,
+              "damage": 1315174,
               "time": 22.33,
-              "dps": 62991
+              "dps": 58888
             },
             {
               "pass": 2,
-              "damage": 1560562,
+              "damage": 1460179,
               "time": 23.69,
-              "dps": 65876
+              "dps": 61639
             },
             {
               "pass": 3,
-              "damage": 1558246,
+              "damage": 1457863,
               "time": 23.69,
-              "dps": 65778
+              "dps": 61541
             }
           ],
           "perMember": [
             {
               "id": 1109,
-              "damage": 256304,
-              "dps": 11030
+              "damage": 238141,
+              "dps": 10248
             },
             {
               "id": 1110,
-              "damage": 75429,
-              "dps": 3246
+              "damage": 72399,
+              "dps": 3116
             },
             {
               "id": 1210,
-              "damage": 1224856,
-              "dps": 52711
+              "damage": 1146601,
+              "dps": 49343
             }
           ],
           "opener": {
@@ -12512,192 +12512,10 @@
         {
           "members": [
             1109,
-            1110,
-            1404
-          ],
-          "score": 0.938,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
-          "modes": {},
-          "erOverride": {
-            "1109": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1110": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1404": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1223976,
-          "teamTime": 20.1,
-          "teamDps": 60887,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1127622,
-              "time": 19.2,
-              "dps": 58735
-            },
-            {
-              "pass": 2,
-              "damage": 1272153,
-              "time": 20.55,
-              "dps": 61892
-            },
-            {
-              "pass": 3,
-              "damage": 1272153,
-              "time": 20.55,
-              "dps": 61892
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1109,
-              "damage": 253214,
-              "dps": 12596
-            },
-            {
-              "id": 1110,
-              "damage": 71503,
-              "dps": 3557
-            },
-            {
-              "id": 1404,
-              "damage": 944694,
-              "dps": 46994
-            }
-          ],
-          "opener": {
-            "1110": {
-              "shortfalls": 2,
-              "requiredEr": 2.195
-            },
-            "1404": {
-              "shortfalls": 8,
-              "requiredEr": 11.161
-            }
-          }
-        },
-        {
-          "members": [
-            1109,
-            1110,
-            1306
-          ],
-          "score": 0.933,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
-          "modes": {},
-          "erOverride": {
-            "1109": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1110": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1306": {
-              "minViable": 1.34,
-              "recommended": 1.34
-            }
-          },
-          "teamDamage": 1407857,
-          "teamTime": 23.24,
-          "teamDps": 60583,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1319675,
-              "time": 22.33,
-              "dps": 59087
-            },
-            {
-              "pass": 2,
-              "damage": 1451947,
-              "time": 23.69,
-              "dps": 61288
-            },
-            {
-              "pass": 3,
-              "damage": 1451947,
-              "time": 23.69,
-              "dps": 61288
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1109,
-              "damage": 263582,
-              "dps": 11342
-            },
-            {
-              "id": 1110,
-              "damage": 71503,
-              "dps": 3077
-            },
-            {
-              "id": 1306,
-              "damage": 1122293,
-              "dps": 48295
-            }
-          ],
-          "opener": {
-            "1110": {
-              "shortfalls": 2,
-              "requiredEr": 2.24
-            },
-            "1306": {
-              "shortfalls": 2,
-              "requiredEr": 1.34
-            }
-          }
-        },
-        {
-          "members": [
-            1109,
             1508,
             1210
           ],
-          "score": 0.933,
+          "score": 0.997,
           "roles": [
             [
               "buffer"
@@ -12784,100 +12602,10 @@
         {
           "members": [
             1109,
-            1110,
-            1108
-          ],
-          "score": 0.918,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
-          "modes": {},
-          "erOverride": {
-            "1108": {
-              "minViable": 1.177,
-              "recommended": 1.177
-            },
-            "1109": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1110": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            }
-          },
-          "teamDamage": 1545996,
-          "teamTime": 25.96,
-          "teamDps": 59563,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1386331,
-              "time": 25.05,
-              "dps": 55339
-            },
-            {
-              "pass": 2,
-              "damage": 1619749,
-              "time": 26.41,
-              "dps": 61336
-            },
-            {
-              "pass": 3,
-              "damage": 1631909,
-              "time": 26.41,
-              "dps": 61797
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1109,
-              "damage": 290519,
-              "dps": 11193
-            },
-            {
-              "id": 1110,
-              "damage": 79355,
-              "dps": 3057
-            },
-            {
-              "id": 1108,
-              "damage": 1240999,
-              "dps": 47812
-            }
-          ],
-          "opener": {
-            "1108": {
-              "shortfalls": 2,
-              "requiredEr": 1.177
-            },
-            "1110": {
-              "shortfalls": 2,
-              "requiredEr": 2.069
-            }
-          }
-        },
-        {
-          "members": [
-            1109,
             1209,
             1108
           ],
-          "score": 0.877,
+          "score": 0.938,
           "roles": [
             [
               "buffer"
@@ -12965,7 +12693,7 @@
             1503,
             1108
           ],
-          "score": 0.876,
+          "score": 0.936,
           "roles": [
             [
               "buffer"
@@ -13045,6 +12773,278 @@
             "1503": {
               "shortfalls": 2,
               "requiredEr": 1.794
+            }
+          }
+        },
+        {
+          "members": [
+            1109,
+            1110,
+            1404
+          ],
+          "score": 0.931,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
+          "modes": {},
+          "erOverride": {
+            "1109": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1110": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1404": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1136400,
+          "teamTime": 20.1,
+          "teamDps": 56531,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1046828,
+              "time": 19.2,
+              "dps": 54527
+            },
+            {
+              "pass": 2,
+              "damage": 1181185,
+              "time": 20.55,
+              "dps": 57467
+            },
+            {
+              "pass": 3,
+              "damage": 1181185,
+              "time": 20.55,
+              "dps": 57467
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1109,
+              "damage": 235271,
+              "dps": 11704
+            },
+            {
+              "id": 1110,
+              "damage": 68637,
+              "dps": 3414
+            },
+            {
+              "id": 1404,
+              "damage": 876080,
+              "dps": 43581
+            }
+          ],
+          "opener": {
+            "1110": {
+              "shortfalls": 2,
+              "requiredEr": 2.195
+            },
+            "1404": {
+              "shortfalls": 8,
+              "requiredEr": 11.161
+            }
+          }
+        },
+        {
+          "members": [
+            1109,
+            1110,
+            1306
+          ],
+          "score": 0.926,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps",
+              "buffer"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
+          "modes": {},
+          "erOverride": {
+            "1109": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1110": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1306": {
+              "minViable": 1.34,
+              "recommended": 1.34
+            }
+          },
+          "teamDamage": 1306677,
+          "teamTime": 23.24,
+          "teamDps": 56229,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1224668,
+              "time": 22.33,
+              "dps": 54833
+            },
+            {
+              "pass": 2,
+              "damage": 1347681,
+              "time": 23.69,
+              "dps": 56887
+            },
+            {
+              "pass": 3,
+              "damage": 1347681,
+              "time": 23.69,
+              "dps": 56887
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1109,
+              "damage": 244903,
+              "dps": 10539
+            },
+            {
+              "id": 1110,
+              "damage": 68637,
+              "dps": 2954
+            },
+            {
+              "id": 1306,
+              "damage": 1040511,
+              "dps": 44775
+            }
+          ],
+          "opener": {
+            "1110": {
+              "shortfalls": 2,
+              "requiredEr": 2.24
+            },
+            "1306": {
+              "shortfalls": 2,
+              "requiredEr": 1.34
+            }
+          }
+        },
+        {
+          "members": [
+            1109,
+            1110,
+            1108
+          ],
+          "score": 0.914,
+          "roles": [
+            [
+              "buffer"
+            ],
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
+          "modes": {},
+          "erOverride": {
+            "1108": {
+              "minViable": 1.177,
+              "recommended": 1.177
+            },
+            "1109": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1110": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            }
+          },
+          "teamDamage": 1440234,
+          "teamTime": 25.96,
+          "teamDps": 55488,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1288949,
+              "time": 25.05,
+              "dps": 51452
+            },
+            {
+              "pass": 2,
+              "damage": 1509796,
+              "time": 26.41,
+              "dps": 57173
+            },
+            {
+              "pass": 3,
+              "damage": 1521956,
+              "time": 26.41,
+              "dps": 57633
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1109,
+              "damage": 269908,
+              "dps": 10399
+            },
+            {
+              "id": 1110,
+              "damage": 76161,
+              "dps": 2934
+            },
+            {
+              "id": 1108,
+              "damage": 1155970,
+              "dps": 44536
+            }
+          ],
+          "opener": {
+            "1108": {
+              "shortfalls": 2,
+              "requiredEr": 1.177
+            },
+            "1110": {
+              "shortfalls": 2,
+              "requiredEr": 2.069
             }
           }
         }
@@ -13143,98 +13143,6 @@
             "1509": {
               "shortfalls": 2,
               "requiredEr": 1.35
-            }
-          }
-        },
-        {
-          "members": [
-            1109,
-            1110,
-            1210
-          ],
-          "score": 0.836,
-          "roles": [
-            [
-              "buffer"
-            ],
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "main_dps",
-              "buffer",
-              "tb_rupture"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Lucilla + Suisui both scale off Glacio Chafe",
-          "modes": {},
-          "erOverride": {
-            "1109": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1110": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1210": {
-              "minViable": 1.261,
-              "recommended": 1.261
-            }
-          },
-          "teamDamage": 1508535,
-          "teamTime": 23.24,
-          "teamDps": 64919,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1406796,
-              "time": 22.33,
-              "dps": 62991
-            },
-            {
-              "pass": 2,
-              "damage": 1560562,
-              "time": 23.69,
-              "dps": 65876
-            },
-            {
-              "pass": 3,
-              "damage": 1558246,
-              "time": 23.69,
-              "dps": 65778
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1109,
-              "damage": 256304,
-              "dps": 11030
-            },
-            {
-              "id": 1110,
-              "damage": 75429,
-              "dps": 3246
-            },
-            {
-              "id": 1210,
-              "damage": 1224856,
-              "dps": 52711
-            }
-          ],
-          "opener": {
-            "1110": {
-              "shortfalls": 2,
-              "requiredEr": 2.16
-            },
-            "1210": {
-              "shortfalls": 2,
-              "requiredEr": 1.261
             }
           }
         },
@@ -13716,9 +13624,9 @@
           "members": [
             1109,
             1110,
-            1404
+            1210
           ],
-          "score": 0.784,
+          "score": 0.782,
           "roles": [
             [
               "buffer"
@@ -13728,7 +13636,9 @@
               "buffer"
             ],
             [
-              "main_dps"
+              "main_dps",
+              "buffer",
+              "tb_rupture"
             ]
           ],
           "curated": false,
@@ -13746,60 +13656,152 @@
               "recommended": 1.25,
               "provisional": true
             },
-            "1404": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
+            "1210": {
+              "minViable": 1.261,
+              "recommended": 1.261
             }
           },
-          "teamDamage": 1223976,
-          "teamTime": 20.1,
-          "teamDps": 60887,
+          "teamDamage": 1411072,
+          "teamTime": 23.24,
+          "teamDps": 60724,
           "passes": [
             {
               "pass": 1,
-              "damage": 1127622,
-              "time": 19.2,
-              "dps": 58735
+              "damage": 1315174,
+              "time": 22.33,
+              "dps": 58888
             },
             {
               "pass": 2,
-              "damage": 1272153,
-              "time": 20.55,
-              "dps": 61892
+              "damage": 1460179,
+              "time": 23.69,
+              "dps": 61639
             },
             {
               "pass": 3,
-              "damage": 1272153,
-              "time": 20.55,
-              "dps": 61892
+              "damage": 1457863,
+              "time": 23.69,
+              "dps": 61541
             }
           ],
           "perMember": [
             {
               "id": 1109,
-              "damage": 253214,
-              "dps": 12596
+              "damage": 238141,
+              "dps": 10248
             },
             {
               "id": 1110,
-              "damage": 71503,
-              "dps": 3557
+              "damage": 72399,
+              "dps": 3116
             },
             {
-              "id": 1404,
-              "damage": 944694,
-              "dps": 46994
+              "id": 1210,
+              "damage": 1146601,
+              "dps": 49343
             }
           ],
           "opener": {
             "1110": {
               "shortfalls": 2,
-              "requiredEr": 2.195
+              "requiredEr": 2.16
             },
-            "1404": {
-              "shortfalls": 8,
-              "requiredEr": 11.161
+            "1210": {
+              "shortfalls": 2,
+              "requiredEr": 1.261
+            }
+          }
+        },
+        {
+          "members": [
+            1110,
+            1508,
+            1108
+          ],
+          "score": 0.779,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "healer"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Hiyuki + Suisui both scale off Glacio Chafe",
+          "modes": {},
+          "erOverride": {
+            "1108": {
+              "minViable": 1.333,
+              "recommended": 1.333
+            },
+            "1110": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1508": {
+              "minViable": 1.694,
+              "recommended": 1.694
+            }
+          },
+          "teamDamage": 1678591,
+          "teamTime": 27.74,
+          "teamDps": 60508,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1631773,
+              "time": 31.53,
+              "dps": 51755
+            },
+            {
+              "pass": 2,
+              "damage": 1676181,
+              "time": 25.85,
+              "dps": 64847
+            },
+            {
+              "pass": 3,
+              "damage": 1727818,
+              "time": 25.85,
+              "dps": 66845
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1110,
+              "damage": 97291,
+              "dps": 3507
+            },
+            {
+              "id": 1508,
+              "damage": 251206,
+              "dps": 9055
+            },
+            {
+              "id": 1108,
+              "damage": 1405299,
+              "dps": 50656
+            }
+          ],
+          "opener": {
+            "1108": {
+              "shortfalls": 2,
+              "requiredEr": 1.334
+            },
+            "1110": {
+              "shortfalls": 2,
+              "requiredEr": 2.426
+            },
+            "1508": {
+              "shortfalls": 2,
+              "requiredEr": 1.695
             }
           }
         }
@@ -14190,103 +14192,6 @@
         },
         {
           "members": [
-            1206,
-            1509,
-            1202
-          ],
-          "score": 0.94,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "buffer",
-              "tb_rupture",
-              "tb_boost",
-              "tb_strain"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Brant's Fusion DMG Amplification boosts Chixia",
-          "modes": {},
-          "erOverride": {
-            "1202": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1206": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1509": {
-              "minViable": 1.609,
-              "recommended": 1.609
-            }
-          },
-          "teamDamage": 830530,
-          "teamTime": 19.82,
-          "teamDps": 41894,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 797645,
-              "time": 19.42,
-              "dps": 41072
-            },
-            {
-              "pass": 2,
-              "damage": 846972,
-              "time": 20.03,
-              "dps": 42292
-            },
-            {
-              "pass": 3,
-              "damage": 846972,
-              "time": 20.03,
-              "dps": 42292
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1206,
-              "damage": 260558,
-              "dps": 13143
-            },
-            {
-              "id": 1509,
-              "damage": 310423,
-              "dps": 15658
-            },
-            {
-              "id": 1202,
-              "damage": 288967,
-              "dps": 14576
-            }
-          ],
-          "opener": {
-            "1202": {
-              "shortfalls": 2,
-              "requiredEr": 2.333
-            },
-            "1206": {
-              "shortfalls": 2,
-              "requiredEr": 2.318
-            },
-            "1509": {
-              "shortfalls": 2,
-              "requiredEr": 1.61
-            }
-          }
-        },
-        {
-          "members": [
             1110,
             1207,
             1202
@@ -14472,6 +14377,103 @@
             "1206": {
               "shortfalls": 2,
               "requiredEr": 2.716
+            }
+          }
+        },
+        {
+          "members": [
+            1206,
+            1509,
+            1202
+          ],
+          "score": 0.869,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer",
+              "tb_rupture",
+              "tb_boost",
+              "tb_strain"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Brant's Fusion DMG Amplification boosts Chixia",
+          "modes": {},
+          "erOverride": {
+            "1202": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1206": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1509": {
+              "minViable": 1.609,
+              "recommended": 1.609
+            }
+          },
+          "teamDamage": 767939,
+          "teamTime": 19.82,
+          "teamDps": 38736,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 737632,
+              "time": 19.42,
+              "dps": 37982
+            },
+            {
+              "pass": 2,
+              "damage": 783093,
+              "time": 20.03,
+              "dps": 39102
+            },
+            {
+              "pass": 3,
+              "damage": 783093,
+              "time": 20.03,
+              "dps": 39102
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1206,
+              "damage": 238797,
+              "dps": 12045
+            },
+            {
+              "id": 1509,
+              "damage": 288757,
+              "dps": 14565
+            },
+            {
+              "id": 1202,
+              "damage": 267612,
+              "dps": 13499
+            }
+          ],
+          "opener": {
+            "1202": {
+              "shortfalls": 2,
+              "requiredEr": 2.333
+            },
+            "1206": {
+              "shortfalls": 2,
+              "requiredEr": 2.318
+            },
+            "1509": {
+              "shortfalls": 2,
+              "requiredEr": 1.61
             }
           }
         },
@@ -18475,100 +18477,6 @@
         {
           "members": [
             1110,
-            1308,
-            1208
-          ],
-          "score": 0.986,
-          "roles": [
-            [
-              "healer",
-              "buffer"
-            ],
-            [
-              "buffer",
-              "tb_boost"
-            ],
-            [
-              "main_dps"
-            ]
-          ],
-          "curated": false,
-          "archetype": null,
-          "reason": "Rebecca's Heavy Attack DMG Amplification boosts Galbrena's Heavy Attack DMG",
-          "modes": {},
-          "erOverride": {
-            "1110": {
-              "minViable": 1.25,
-              "recommended": 1.25,
-              "provisional": true
-            },
-            "1208": {
-              "minViable": 1.306,
-              "recommended": 1.306
-            },
-            "1308": {
-              "minViable": 1.313,
-              "recommended": 1.313
-            }
-          },
-          "teamDamage": 1363437,
-          "teamTime": 28.01,
-          "teamDps": 48681,
-          "passes": [
-            {
-              "pass": 1,
-              "damage": 1201024,
-              "time": 27.14,
-              "dps": 44260
-            },
-            {
-              "pass": 2,
-              "damage": 1444643,
-              "time": 28.44,
-              "dps": 50790
-            },
-            {
-              "pass": 3,
-              "damage": 1444643,
-              "time": 28.44,
-              "dps": 50790
-            }
-          ],
-          "perMember": [
-            {
-              "id": 1110,
-              "damage": 73085,
-              "dps": 2609
-            },
-            {
-              "id": 1308,
-              "damage": 423709,
-              "dps": 15128
-            },
-            {
-              "id": 1208,
-              "damage": 929354,
-              "dps": 33182
-            }
-          ],
-          "opener": {
-            "1110": {
-              "shortfalls": 2,
-              "requiredEr": 2.19
-            },
-            "1208": {
-              "shortfalls": 2,
-              "requiredEr": 1.306
-            },
-            "1308": {
-              "shortfalls": 2,
-              "requiredEr": 1.314
-            }
-          }
-        },
-        {
-          "members": [
-            1110,
             1205,
             1208
           ],
@@ -19039,11 +18947,11 @@
         },
         {
           "members": [
-            1410,
-            1509,
+            1110,
+            1308,
             1208
           ],
-          "score": 0.935,
+          "score": 0.926,
           "roles": [
             [
               "healer",
@@ -19051,9 +18959,100 @@
             ],
             [
               "buffer",
-              "tb_rupture",
-              "tb_boost",
-              "tb_strain"
+              "tb_boost"
+            ],
+            [
+              "main_dps"
+            ]
+          ],
+          "curated": false,
+          "archetype": null,
+          "reason": "Rebecca's Heavy Attack DMG Amplification boosts Galbrena's Heavy Attack DMG",
+          "modes": {},
+          "erOverride": {
+            "1110": {
+              "minViable": 1.25,
+              "recommended": 1.25,
+              "provisional": true
+            },
+            "1208": {
+              "minViable": 1.306,
+              "recommended": 1.306
+            },
+            "1308": {
+              "minViable": 1.313,
+              "recommended": 1.313
+            }
+          },
+          "teamDamage": 1281047,
+          "teamTime": 28.01,
+          "teamDps": 45739,
+          "passes": [
+            {
+              "pass": 1,
+              "damage": 1121229,
+              "time": 27.14,
+              "dps": 41319
+            },
+            {
+              "pass": 2,
+              "damage": 1360956,
+              "time": 28.44,
+              "dps": 47848
+            },
+            {
+              "pass": 3,
+              "damage": 1360956,
+              "time": 28.44,
+              "dps": 47848
+            }
+          ],
+          "perMember": [
+            {
+              "id": 1110,
+              "damage": 69854,
+              "dps": 2494
+            },
+            {
+              "id": 1308,
+              "damage": 395934,
+              "dps": 14137
+            },
+            {
+              "id": 1208,
+              "damage": 874968,
+              "dps": 31240
+            }
+          ],
+          "opener": {
+            "1110": {
+              "shortfalls": 2,
+              "requiredEr": 2.19
+            },
+            "1208": {
+              "shortfalls": 2,
+              "requiredEr": 1.306
+            },
+            "1308": {
+              "shortfalls": 2,
+              "requiredEr": 1.314
+            }
+          }
+        },
+        {
+          "members": [
+            1410,
+            1606,
+            1208
+          ],
+          "score": 0.919,
+          "roles": [
+            [
+              "healer",
+              "buffer"
+            ],
+            [
+              "buffer"
             ],
             [
               "main_dps"
@@ -19065,70 +19064,70 @@
           "modes": {},
           "erOverride": {
             "1208": {
-              "minViable": 1.179,
-              "recommended": 1.179
+              "minViable": 1.125,
+              "recommended": 1.125
             },
             "1410": {
-              "minViable": 1.194,
-              "recommended": 1.194
+              "minViable": 1.139,
+              "recommended": 1.139
             },
-            "1509": {
-              "minViable": 1.234,
-              "recommended": 1.234
+            "1606": {
+              "minViable": 1.122,
+              "recommended": 1.122
             }
           },
-          "teamDamage": 1310241,
-          "teamTime": 28.38,
-          "teamDps": 46174,
+          "teamDamage": 1356997,
+          "teamTime": 29.91,
+          "teamDps": 45364,
           "passes": [
             {
               "pass": 1,
-              "damage": 1197205,
-              "time": 27.48,
-              "dps": 43572
+              "damage": 1243627,
+              "time": 29.01,
+              "dps": 42863
             },
             {
               "pass": 2,
-              "damage": 1366760,
-              "time": 28.83,
-              "dps": 47413
+              "damage": 1413681,
+              "time": 30.36,
+              "dps": 46558
             },
             {
               "pass": 3,
-              "damage": 1366760,
-              "time": 28.83,
-              "dps": 47413
+              "damage": 1413681,
+              "time": 30.36,
+              "dps": 46558
             }
           ],
           "perMember": [
             {
               "id": 1410,
-              "damage": 354660,
-              "dps": 12498
+              "damage": 381734,
+              "dps": 12761
             },
             {
-              "id": 1509,
-              "damage": 336655,
-              "dps": 11864
+              "id": 1606,
+              "damage": 405490,
+              "dps": 13555
             },
             {
               "id": 1208,
-              "damage": 642915,
-              "dps": 22657
+              "damage": 590459,
+              "dps": 19739
             }
           ],
           "opener": {
             "1208": {
               "shortfalls": 2,
-              "requiredEr": 1.179
+              "requiredEr": 1.126
             },
             "1410": {
               "shortfalls": 2,
-              "requiredEr": 1.195
+              "requiredEr": 1.139
             },
-            "1509": {
+            "1606": {
               "shortfalls": 2,
-              "requiredEr": 1.234
+              "requiredEr": 1.122
             }
           }
         }
@@ -46934,16 +46933,7 @@
             1109,
             1108
           ],
-          "score": 0.837
-        },
-        {
-          "anchor": 1109,
-          "members": [
-            1109,
-            1110,
-            1108
-          ],
-          "score": 0.918
+          "score": 0.895
         },
         {
           "anchor": 1109,
@@ -46952,7 +46942,7 @@
             1209,
             1108
           ],
-          "score": 0.877
+          "score": 0.938
         },
         {
           "anchor": 1109,
@@ -46961,7 +46951,16 @@
             1503,
             1108
           ],
-          "score": 0.876
+          "score": 0.936
+        },
+        {
+          "anchor": 1109,
+          "members": [
+            1109,
+            1110,
+            1108
+          ],
+          "score": 0.914
         },
         {
           "anchor": 1110,
@@ -47016,6 +47015,15 @@
             1108
           ],
           "score": 0.787
+        },
+        {
+          "anchor": 1110,
+          "members": [
+            1110,
+            1508,
+            1108
+          ],
+          "score": 0.779
         },
         {
           "anchor": 1205,
@@ -47179,16 +47187,7 @@
             1110,
             1210
           ],
-          "score": 0.836
-        },
-        {
-          "anchor": 1110,
-          "members": [
-            1109,
-            1110,
-            1404
-          ],
-          "score": 0.784
+          "score": 0.782
         },
         {
           "anchor": 1410,
@@ -47316,7 +47315,7 @@
             1110,
             1404
           ],
-          "score": 0.938
+          "score": 0.931
         },
         {
           "anchor": 1109,
@@ -47325,7 +47324,7 @@
             1110,
             1306
           ],
-          "score": 0.933
+          "score": 0.926
         },
         {
           "anchor": 1109,
@@ -47334,7 +47333,7 @@
             1110,
             1108
           ],
-          "score": 0.918
+          "score": 0.914
         },
         {
           "anchor": 1202,
@@ -47466,19 +47465,19 @@
           "anchor": 1208,
           "members": [
             1110,
-            1308,
+            1205,
             1208
           ],
-          "score": 0.986
+          "score": 0.974
         },
         {
           "anchor": 1208,
           "members": [
             1110,
-            1205,
+            1308,
             1208
           ],
-          "score": 0.974
+          "score": 0.926
         },
         {
           "anchor": 1210,
@@ -48436,20 +48435,20 @@
         {
           "anchor": 1202,
           "members": [
-            1206,
-            1509,
-            1202
-          ],
-          "score": 0.94
-        },
-        {
-          "anchor": 1202,
-          "members": [
             1110,
             1206,
             1202
           ],
           "score": 0.881
+        },
+        {
+          "anchor": 1202,
+          "members": [
+            1206,
+            1509,
+            1202
+          ],
+          "score": 0.869
         },
         {
           "anchor": 1202,
@@ -48678,7 +48677,7 @@
             1209,
             1108
           ],
-          "score": 0.877
+          "score": 0.938
         },
         {
           "anchor": 1110,
@@ -49139,7 +49138,7 @@
             1508,
             1210
           ],
-          "score": 0.933
+          "score": 0.997
         },
         {
           "anchor": 1110,
@@ -49148,7 +49147,7 @@
             1110,
             1210
           ],
-          "score": 0.836
+          "score": 0.782
         },
         {
           "anchor": 1205,
@@ -50013,7 +50012,7 @@
             1110,
             1306
           ],
-          "score": 0.933
+          "score": 0.926
         },
         {
           "anchor": 1204,
@@ -50413,7 +50412,7 @@
             1308,
             1208
           ],
-          "score": 0.986
+          "score": 0.926
         },
         {
           "anchor": 1304,
@@ -50714,16 +50713,7 @@
             1110,
             1404
           ],
-          "score": 0.938
-        },
-        {
-          "anchor": 1110,
-          "members": [
-            1109,
-            1110,
-            1404
-          ],
-          "score": 0.784
+          "score": 0.931
         },
         {
           "anchor": 1204,
@@ -51293,10 +51283,10 @@
           "anchor": 1208,
           "members": [
             1410,
-            1509,
+            1606,
             1208
           ],
-          "score": 0.935
+          "score": 0.919
         },
         {
           "anchor": 1301,
@@ -51851,7 +51841,7 @@
             1503,
             1108
           ],
-          "score": 0.876
+          "score": 0.936
         },
         {
           "anchor": 1110,
@@ -52460,7 +52450,7 @@
             1109,
             1108
           ],
-          "score": 0.837
+          "score": 0.895
         },
         {
           "anchor": 1109,
@@ -52469,7 +52459,16 @@
             1508,
             1210
           ],
-          "score": 0.933
+          "score": 0.997
+        },
+        {
+          "anchor": 1110,
+          "members": [
+            1110,
+            1508,
+            1108
+          ],
+          "score": 0.779
         },
         {
           "anchor": 1205,
@@ -52741,7 +52740,7 @@
             1509,
             1202
           ],
-          "score": 0.94
+          "score": 0.869
         },
         {
           "anchor": 1206,
@@ -52751,15 +52750,6 @@
             1210
           ],
           "score": 0.922
-        },
-        {
-          "anchor": 1208,
-          "members": [
-            1410,
-            1509,
-            1208
-          ],
-          "score": 0.935
         },
         {
           "anchor": 1209,
@@ -53227,6 +53217,15 @@
             1203
           ],
           "score": 0.918
+        },
+        {
+          "anchor": 1208,
+          "members": [
+            1410,
+            1606,
+            1208
+          ],
+          "score": 0.919
         },
         {
           "anchor": 1304,

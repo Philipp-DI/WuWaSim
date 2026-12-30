@@ -252,6 +252,26 @@ export function teammateInflicterGrantBundle(teammateGatedLists, ownGatedGrants,
     return foldExternalGrants(received);
 }
 
+/**
+ * The flat team weapon bundles one member receives: one per weapon, because
+ * "effects of the same name cannot be stacked" (#160). The last one applied is
+ * held, by the same rule as `teammateInflicterGrantBundle`.
+ * Each entry is `{ weaponId, bundle }`; a bundle that grants nothing holds nothing.
+ */
+export function teammateWeaponBundles(latestTeammates, own) {
+    const held = new Set(grantsAnything(own.bundle) ? [own.weaponId] : []);
+    return latestTeammates.filter(({ weaponId, bundle }) => {
+        if (held.has(weaponId) || !grantsAnything(bundle)) return false;
+        held.add(weaponId);
+        return true;
+    }).map(({ bundle }) => bundle);
+}
+
+function grantsAnything(bundle) {
+    return Object.values(bundle ?? {}).some(value =>
+        (typeof value === 'object' ? Object.values(value ?? {}).some(Boolean) : Boolean(value)));
+}
+
 function reachingGrants(gatedGrants, inflicts) {
     return (gatedGrants ?? [])
         .filter(grant => inflicterGrantReaches(grant.recipientInflicts, inflicts))
@@ -338,7 +358,7 @@ export function weaponTeamWindowSpecs(build, dataset) {
     return (weaponExternalGrants(dataset, weaponDef.id, rank) ?? []).flatMap(grant => {
         const window = teamCastWindowOf(grant);
         if (!window) return [];
-        return [{ ...window, key: `weapon-${weaponDef.id}`, label: weaponDef.name, sourceLabel: `WEAPON · ${weaponDef.name}`,
+        return [{ ...window, key: `weapon-${weaponDef.id}`, weaponId: weaponDef.id, label: weaponDef.name, sourceLabel: `WEAPON · ${weaponDef.name}`,
             firesAtCastStart: true, selfApplicable: false, raw: text }];
     });
 }

@@ -606,26 +606,6 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
     const critRateBySkillType = mergeNumericMaps(sonataConditional.critRateBySkillType ?? {}, weaponConditional.critRateBySkillType ?? {});
     const critDmgBySkillType = mergeNumericMaps(sonataConditional.critDmgBySkillType ?? {}, weaponConditional.critDmgBySkillType ?? {});
 
-    // The team-recipient half of the weapon/sonata conditional clauses (e.g.
-    // Starfield Calibrator's team Crit DMG; an inflict-gated grant such as
-    // Kumokiri's travels in `inflicterGatedTeamWide` instead) — additive to this
-    // resonator's own totals above (self already got it via the weapon/sonata
-    // conditional contributions), and
-    // exposed here so team-sim.js can distribute it to the REST of the team
-    // via the same mergeTeamBundles pipeline teamWideContribution's kit
-    // effects already use, instead of re-parsing the weapon/sonata text.
-    const weaponSonataTeamWide = {
-        atkRatio: weaponConditional.teamWide?.atkRatio ?? 0,
-        critRate: (weaponConditional.teamWide?.critRate ?? 0) + (sonataConditional.teamWide?.critRate ?? 0),
-        critDmg: (weaponConditional.teamWide?.critDmg ?? 0) + (sonataConditional.teamWide?.critDmg ?? 0),
-        energyRegen: weaponConditional.teamWide?.energyRegen ?? 0,
-        dmgByElement: mergeNumericMaps(weaponConditional.teamWide?.dmgByElement ?? {}),
-        dmgBySkillType: mergeNumericMaps(weaponConditional.teamWide?.dmgBySkillType ?? {}),
-        amplifyByElement: mergeNumericMaps(weaponConditional.teamWide?.amplifyByElement ?? {}, sonataConditional.teamWide?.amplifyByElement ?? {}),
-        amplifyByType: mergeNumericMaps(weaponConditional.teamWide?.amplifyByType ?? {}, sonataConditional.teamWide?.amplifyByType ?? {}),
-        amplifyAll: (weaponConditional.teamWide?.amplifyAll ?? 0) + (sonataConditional.teamWide?.amplifyAll ?? 0),
-    };
-
     return {
         atk, hp: hpTotal, def,
         critRate, critDmg,
@@ -634,7 +614,11 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
         dmgBonusByElement,
         dmgBonusBySkillType,
         dmgBonusAll: teamDmgAll,
-        weaponSonataTeamWide,
+        // The team half of the weapon and set conditionals. The wielder's own
+        // totals above already hold it; team-sim hands it to the others. An
+        // inflict-gated grant travels in `inflicterGatedTeamWide` instead.
+        weaponTeamWide: weaponConditional.teamWide,
+        sonataTeamWide: sonataConditional.teamWide,
         // Team grants that reach only a member who inflicts one of their
         // statuses (#93); team-sim hands them out per member.
         inflicterGatedTeamWide: weaponConditional.inflicterGated ?? [],

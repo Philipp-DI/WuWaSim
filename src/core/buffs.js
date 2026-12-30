@@ -76,7 +76,8 @@
  *            with no derivable timing. One effect appears in exactly one of
  *            the two (partition, never both).
  *   LANE 2 — weapon/sonata conditional clauses with a team recipient:
- *            stats.js weaponSonataTeamWide → team-sim's flat mergeTeamBundles,
+ *            stats.js weaponTeamWide / sonataTeamWide → team-sim's flat
+ *            mergeTeamBundles, one bundle per weapon name (#160),
  *            except an Intro/Liberation-cast grant into an element or
  *            DMG-type bucket: conditional-buffs.js weaponTeamWindowSpecs →
  *            windowed like LANE 1 (#8; the flat rest is still open).

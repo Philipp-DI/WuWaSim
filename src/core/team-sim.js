@@ -84,7 +84,7 @@ import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnem
     statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, JUST_BEFORE_SECONDS, NEGATIVE_STATUS_DEFS, tickStackKeepers,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
-import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, teammateInflicterGrantBundle, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
+import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, teammateInflicterGrantBundle, teammateWeaponBundles, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
 import { deriveEnergyShortfalls } from './opener.js';
@@ -184,9 +184,11 @@ export function simulateTeamRotation({
     // and each such buff only once, from whoever was on field last (#127).
     const externalTeamBuffs = (memberIndex) => {
         const others = memberStats.map((_, j) => j).filter(j => j !== memberIndex);
+        const weaponBundleOf = (j) => ({ weaponId: occupied[j].build.weapon?.id, bundle: memberStats[j].stats.weaponTeamWide });
         const latestFirst = [...others.filter(j => j < memberIndex).reverse(), ...others.filter(j => j > memberIndex).reverse()];
         return mergeTeamBundles([
             ...others.map(j => memberTeamWide[j]),
+            ...teammateWeaponBundles(latestFirst.map(weaponBundleOf), weaponBundleOf(memberIndex)),
             teammateInflicterGrantBundle(
                 latestFirst.map(j => memberStats[j]?.stats?.inflicterGatedTeamWide),
                 memberStats[memberIndex]?.stats?.inflicterGatedTeamWide,
@@ -208,7 +210,11 @@ export function simulateTeamRotation({
     // The team-buff timeline context — the one shared mutable accumulator the
     // turn stages append to (accrueSegmentWindowsToTimeline /
     // accrueChainEffectWindowsToTimeline) and read back (timelineWindowsFor).
-    const timeline = { runs: [], memberStackedBuffWindows: new Map() };
+    const timeline = {
+        runs: [], memberStackedBuffWindows: new Map(),
+        teamWeaponOf: new Map(occupied.map((slot, index) =>
+            [slot.build.resonatorId, memberWindowSpecs[index].find(spec => spec.weaponId)?.weaponId])),
+    };
     const memberStackedBuffWindows = timeline.memberStackedBuffWindows;
 
     // ── 2. Walk passes × members via the turn stages (below) ─────────────────
@@ -441,8 +447,9 @@ export function simulateTeamRotation({
  * - memberTeamWide (L3, the FLAT timing-independent half): a receiving member
  *   sees the UNION of the OTHER members' bundles. Two disjoint sources remain
  *   flat (window derivation planned — docs/history/archive/TEAM-BUFF-TIMELINE-PLAN.md):
- *   teamWideContribution (chain/inherent kit effects) and weaponSonataTeamWide
- *   (weapon/sonata CONDITIONAL clauses). Sonata WINDOW-PATH buffs and echo
+ *   teamWideContribution (chain/inherent kit effects) and sonataTeamWide
+ *   (sonata CONDITIONAL clauses). A weapon's half (weaponTeamWide) is handed
+ *   out apart, one per weapon name (#160). Sonata WINDOW-PATH buffs and echo
  *   auras live on the timeline-aware path instead (literal overlap, not flat).
  * - echoTeamBuffs: echo team-wide DMG Boost aura carriers (informational
  *   result field; damage/display flow through the member's own sim windows).
@@ -472,7 +479,7 @@ function resolveMemberContext(occupied, dataset) {
     const memberTeamWide = occupied.map((slot, memberIndex) =>
         mergeTeamBundles([
             teamWideContribution(slot.build, resonatorOf(slot)),
-            memberStats[memberIndex]?.stats?.weaponSonataTeamWide,
+            memberStats[memberIndex]?.stats?.sonataTeamWide,
         ]));
     const echoTeamBuffs = occupied.map((slot) => {
         if (!slot.build.rotation?.includes(ECHO_STEP_KEY)) return null;
@@ -540,6 +547,7 @@ function accrueSegmentWindowsToTimeline(timeline, segment, memberName) {
 function timelineWindowsFor(timeline, resonatorId, segStart) {
     return timeline.runs
         .filter(window => (window.sourceId !== resonatorId || window.selfApplicable) && window.end > segStart + WINDOW_EDGE_TOLERANCE)
+        .filter(window => window.weaponId == null || window.weaponId !== timeline.teamWeaponOf.get(resonatorId))
         .map(window => ({ ...window, start: window.start - segStart, end: window.end - segStart }));
 }
 
@@ -601,6 +609,11 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         const samples = intervals.flatMap(interval => interval.samples);
         const dispName = shortBuffLabel(spec);
         const selfApplicable = spec.selfApplicable ?? spec.triggerSkillType === 'outro';
+        // A weapon's team buff replaces the one of the same name, at any rank (#160).
+        const buffKey = [spec.weaponId ?? segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':');
+        for (const run of timeline.runs) {
+            if (spec.weaponId && run.buffKey === buffKey) run.end = Math.min(run.end, samples[0].start);
+        }
         for (const sample of samples) {
             timeline.runs.push({
                 start: sample.start, end: sample.end, stacks: sample.stacks,
@@ -608,8 +621,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                 element: spec.element, dmgType: spec.dmgType,
                 label: `${dispName} · ${memberName}`, sonataName: spec.label,
                 sourceId: segment.resonatorId, external: true, selfApplicable,
-                buffKey: [segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':'),
-                stackLimit: spec.stackLimit ?? maxStacks,
+                buffKey, stackLimit: spec.stackLimit ?? maxStacks, weaponId: spec.weaponId,
             });
         }
         const list = timeline.memberStackedBuffWindows.get(segment.resonatorId) ?? [];
