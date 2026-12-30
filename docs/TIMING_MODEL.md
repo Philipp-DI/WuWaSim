@@ -200,6 +200,8 @@ Bullet ids are **not** damage ids (they coincide often enough that a naive scan 
 | `StateTimeStopRequest` | 副本计时和所有战斗单位buff、技能冷却冻结 — "instance timer and **all combat units' buffs and skill cooldowns** freeze" | **yes** |
 | `StateAbsoluteTimeStop` | 动画和子弹冻结 — "animation and bullet freeze" | no |
 
+**The freeze is team-wide (#62).** One member's `StateTimeStopRequest` pauses buff durations, buff ticks, skill cooldowns and passive cooldowns of every member, benched ones included, and of enemies (`TimeController`: FlowTime dilation 0 plus a buff pause lock on every entity; 3.8 scripts and 4.0 assembly agree). Not paused: the swap cooldown and enemy AI cooldowns. Co-op has no freeze. `game-clock.js` puts cooldowns and the team page on this clock; team buffs and enemy statuses still run on real time (#169).
+
 The second holds the owner's animation without stopping any clock, which is why 61 ordinary Intro Skills correctly contribute zero. Never union them.
 
 Three rules govern how a measured freeze is applied:

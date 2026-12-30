@@ -241,8 +241,8 @@ function animationDurationOf(skillDef, dataset) {
 // durations all stop, and the DPS denominator excludes it (the ToA-benchmark
 // convention community DPS figures use). A Resonance Liberation freezes for
 // its WHOLE animation (freezeFractionBySkillType.liberation = 1) —
-// maintainer-confirmed 2026-07-23. Outside a Liberation freezeTime is 0, so
-// gameTime === realTime and every clock below is numerically unchanged.
+// maintainer-confirmed 2026-07-23. Other casts freeze for their measured
+// `freezeTime`. In a team, one member's freeze pauses everyone (game-clock.js).
 
 /**
  * Resolve a skill's freeze window (seconds of stepDuration during which the

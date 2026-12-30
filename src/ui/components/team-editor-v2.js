@@ -606,10 +606,7 @@ function renderTimelineCard() {
     const occupied = resolveTeamSlots(api.team, api.resolveBuild).filter(s => s.build);
     const hasData = r && !r.empty && r.totals.time > 0;
     // The axis is drawn on the SELECTED clock, so switching the toggle visibly
-    // compresses or expands the timeline by the frozen seconds. It spans the
-    // latest core stamp: under the per-member freeze model (#62 open) a later
-    // member keeps their teammates' frozen seconds and can run past the team's
-    // game time.
+    // compresses or expands the timeline by the frozen seconds.
     const isGame = isGameClock();
     const totalTime = hasData ? api.breakdown.span : 0;
 
@@ -641,7 +638,7 @@ function renderTimelineCard() {
                 const title = `${resonator?.name ?? '?'} · ${segment.kind} · ${from.toFixed(1)}–${until.toFixed(1)}s${realNote}${segment.damage > 0 ? ' · ' + fmtDmg(segment.damage) : ''}`;
                 return `<div style="position:absolute;top:0;height:100%;left:${left}%;width:${width}%;background:${segColor(segment.kind, el.c)};border-radius:3px;" title="${esc(title)}"></div>`;
             }).join('');
-            // Core re-times each window onto its wielder's clock, the same one
+            // Core re-times each window onto the team's clock, the same one
             // the segment bars use, so a buff stays on the cast that granted it
             // when the clock is switched.
             const allWins = api.breakdown.buffWindows.get(slot.build.resonatorId) ?? [];

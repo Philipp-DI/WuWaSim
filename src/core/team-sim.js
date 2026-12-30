@@ -43,6 +43,7 @@
  *                 label, own, sourceName }],   // label = what was actually cast;
  *     }>,                                      // own=false → sourceName's 50% share
 
+ *     freezes: [{ resonatorId, start, end, seconds }],   // casts that stop the team's game clock (game-clock.js)
  *     cooldownViolations: [{             // 2026-07-12 — diagnostic overlay
  *       resonatorId, index, skillKey, label,
  *       t, deficit, blockedUntil,        // team-time seconds
@@ -67,7 +68,8 @@
  *   }
  */
 
-import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep, deriveGameTimes } from './sim.js';
+import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep } from './sim.js';
+import { collectFreezes, gameTimeAt } from './game-clock.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
 import { resolveTuneStrain } from './tune-break.js';
@@ -154,8 +156,7 @@ export function simulateTeamRotation({
     // ability's freezeTime (cooldowns + the DPS denominator pause during a
     // frozen Liberation/Tune-Break animation, matching the benchmark content
     // community DPS figures are measured against); 'open' ignores freezeTime
-    // (single real-time clock). Numerically identical today — no ability has
-    // measured freeze data yet — see sim.js's deriveGameTimes.
+    // (single real-time clock).
     timingMode = 'toa',
 } = {}) {
     // ── 1. Resolve occupied slots ─────────────────────────────────────────────
@@ -209,6 +210,9 @@ export function simulateTeamRotation({
     // The team-buff timeline context — the one shared mutable accumulator the
     // turn stages append to (accrueSegmentWindowsToTimeline /
     // accrueChainEffectWindowsToTimeline) and read back (timelineWindowsFor).
+    // Simplification (CLAUDE.md, "Effects exact, timing within budget"): team
+    // buffs, enemy statuses and carried fires run down during freezes. Cost: up
+    // to 19 % team damage (Mornye/Jiyan/Phrolova), over 1 %: filed as #169.
     const timeline = { runs: [], memberStackedBuffWindows: new Map() };
     const memberStackedBuffWindows = timeline.memberStackedBuffWindows;
 
@@ -378,9 +382,9 @@ export function simulateTeamRotation({
     // (computeBuffWindows' synthetic echo buff), and receivers get it (plus
     // per-step activeBuffNames) via their externalBuffWindows.
 
-    // ── 4b. Cooldown overlay + per-member freeze (see stage header) ───────────
-    const { cooldownViolations, totalFreeze } =
-        annotateTeamCooldowns(memberSteps, memberStats, dataset, timingMode);
+    // ── 4b. Cooldown overlay on the team's game clock (see stage header) ──────
+    const freezes = collectFreezes(memberSteps, timingMode);
+    const cooldownViolations = annotateTeamCooldowns(memberSteps, memberStats, dataset, freezes);
 
     // ── 5. Team energy (P13) — informational only, never gates damage ─────────
     const memberEnergy = computeMemberEnergy(segments, memberStats, dataset);
@@ -390,6 +394,7 @@ export function simulateTeamRotation({
         memberTotals: memberAcc,
         statusDamageGaps: statusGaps,
         memberSteps,
+        freezes,
         memberBuffWindows,
         memberStackedBuffWindows,
         teamWideEchoBuffs: echoTeamBuffs,   // 2026-07-15 — echo shield/aura DMG-boost auras (Bell-Borne etc.)
@@ -407,7 +412,7 @@ export function simulateTeamRotation({
         },
         concerto: { enforced: enforceConcerto, max: CONCERTO_MAX, swaps: concertoSwaps },
         totals: (() => {
-            const gameTime = totalTime - totalFreeze;
+            const gameTime = totalTime - freezes.reduce((sum, freeze) => sum + freeze.seconds, 0);
             const dpsTime = timingMode === 'toa' ? gameTime : totalTime;
             return {
                 damage:       totalDamage,
@@ -533,12 +538,9 @@ function accrueSegmentWindowsToTimeline(timeline, segment, memberName) {
 /**
  * Stage: the accumulated timeline as one member's LOCAL-time external windows.
  * Same-source entries are skipped — the wielder's own copy applies natively
- * inside their own sim — EXCEPT `selfApplicable` ones (intro/outro-triggered
- * chain effects): those triggers fire only in the AUTO-INJECTED segments,
- * which the wielder's rotation sim never sees (withoutAutoCastSteps strips
- * authored intro/outro steps), so the wielder can never natively self-apply
- * them and receiving their own window is the only honest credit (2026-07-15
- * — until this, Changli's S4 buffed every member EXCEPT Changli).
+ * inside their own sim — EXCEPT `selfApplicable` ones (outro-triggered chain
+ * effects): an Outro writes no fires (team-segment.js CARRY_WRITTEN), so the
+ * wielder's own copy has no other path.
  */
 function timelineWindowsFor(timeline, resonatorId, segStart) {
     return timeline.runs
@@ -603,10 +605,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         const intervals = mergeFireWindows(fires, spec.seconds, maxStacks);
         const samples = intervals.flatMap(interval => interval.samples);
         const dispName = shortBuffLabel(spec);
-        // Intro/outro-triggered → the wielder can never natively self-apply
-        // (the trigger fires outside their rotation sim) → the timeline is
-        // their own only credit path too (see timelineWindowsFor).
-        const selfApplicable = spec.selfApplicable ?? (spec.triggerSkillType === 'intro' || spec.triggerSkillType === 'outro');
+        const selfApplicable = spec.selfApplicable ?? spec.triggerSkillType === 'outro';
         for (const sample of samples) {
             timeline.runs.push({
                 start: sample.start, end: sample.end, stacks: sample.stacks,
@@ -656,27 +655,19 @@ function collectMemberSteps(segments) {
  * overwrites it on the team-time step copies). Diagnostic only — never
  * changes damage/time.
  *
- * Per-member gameTime (docs/TIMING_MODEL.md): derived over each member's
- * OWN steps only, so a member's own frozen-animation casts reduce their
- * own subsequent cooldown ticking. Known scope limit (honest, not silently
- * dropped): a teammate's frozen Liberation does NOT propagate to reduce
- * this member's cooldowns here (true ToA behavior freezes globally) —
- * modeling that needs a team-wide freeze schedule, deferred until real
- * freeze data makes the distinction observable (today freezeTime is 0
- * everywhere, so this is a no-op either way).
- *
- * Returns totalFreeze — freeze consumed across every member's own casts, the
- * honest (member-scoped, see note above) lower bound used for the team-level
- * gameTime/DPS-denominator figure.
+ * Stamps `gameStartTime`/`gameEndTime` from the team's one game clock: a
+ * teammate's freeze stops this member's cooldowns too (#62).
  */
-function annotateTeamCooldowns(memberSteps, memberStats, dataset, timingMode) {
+function annotateTeamCooldowns(memberSteps, memberStats, dataset, freezes) {
     const cooldownViolations = [];
-    let totalFreeze = 0;
     for (const [rid, steps] of memberSteps) {
+        for (const step of steps) {
+            step.gameStartTime = gameTimeAt(freezes, step.startTime);
+            step.gameEndTime = gameTimeAt(freezes, step.endTime);
+        }
         const memberStat = memberStats.find(member => member.build.resonatorId === rid);
         const slotZeroEcho = memberStat?.build.echoes?.[0];
         const echoDef = slotZeroEcho ? dataset.echoes?.find(echo => echo.id === slotZeroEcho.id) : null;
-        totalFreeze += deriveGameTimes(steps, timingMode);
         const violations = annotateStepCooldowns(steps, {
             skillMap: effectiveSkillMap(dataset, rid) ?? {},
             echoCooldown: echoDef?.activeSkill?.cooldown ?? null,
@@ -684,7 +675,7 @@ function annotateTeamCooldowns(memberSteps, memberStats, dataset, timingMode) {
         });
         for (const violation of violations) cooldownViolations.push({ resonatorId: rid, ...violation });
     }
-    return { cooldownViolations, totalFreeze };
+    return cooldownViolations;
 }
 
 /**
@@ -1812,6 +1803,7 @@ function emptyResult() {
         memberTotals: [],
         statusDamageGaps: [],
         memberSteps:       new Map(),
+        freezes:           [],
         memberBuffWindows: new Map(),
         memberStackedBuffWindows: new Map(),
         teamWideEchoBuffs: [],

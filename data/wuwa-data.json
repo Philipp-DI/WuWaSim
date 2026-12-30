@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-29T13:39:55.817Z",
+  "generatedAt": "2026-12-30T09:03:25.963Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -23721,13 +23721,18 @@
               "defaultActive": true,
               "trigger": {
                 "type": "castMatch",
-                "skillType": "liberation"
+                "skillKeys": [
+                  "intro",
+                  "liberation"
+                ],
+                "phrase": "Reverberance - Return (Intro) / Moment of Nihility (Liberation)"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 12
               },
-              "durationSeconds": 12
+              "durationSeconds": 12,
+              "_resolvedVia": "2026-12-30 (#37): the clause names two casts; the parser kept only the Liberation."
             },
             {
               "stat": "healingBonus",
@@ -23742,13 +23747,18 @@
               "defaultActive": true,
               "trigger": {
                 "type": "castMatch",
-                "skillType": "liberation"
+                "skillKeys": [
+                  "intro",
+                  "liberation"
+                ],
+                "phrase": "Reverberance - Return (Intro) / Moment of Nihility (Liberation)"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 12
               },
-              "durationSeconds": 12
+              "durationSeconds": 12,
+              "_resolvedVia": "2026-12-30 (#37): as IH1.0."
             }
           ]
         }

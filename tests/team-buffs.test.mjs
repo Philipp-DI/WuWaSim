@@ -167,13 +167,14 @@ function build(id, sonataId, rot = null, chain = 0) {
     // The window renders from Changli's map, tagged teamWide, sourced to her kit.
     const win = (s4.memberStackedBuffWindows.get(1205) ?? []).find(w => w.teamWide && /ATK/.test(w.name));
     assert('Changli emits the team-wide window entry (KIT · Chain S4)', !!win && /Chain S4/.test(win.sonataName));
-    // Self-credit (2026-07-15 gap fix): the intro trigger fires in the AUTO-
-    // INJECTED intro segment, which Changli's own rotation sim never sees — so
-    // her only honest self-credit path is the timeline (selfApplicable). Until
-    // this fix her S4 buffed every member EXCEPT herself.
+    // Her own copy comes from her carried Intro fire (#37), so the timeline must
+    // not hand her a second one.
     const changliOwn = (s4.memberSteps.get(1205) ?? []).filter(step => step.skillType !== 'intro');
-    assert('Changli credits HERSELF her intro-triggered team buff (selfApplicable)',
-        changliOwn.some(step => (step.activeBuffNames ?? []).some(n => /\+20% ATK · Changli/.test(n))));
+    const s0Own = (s0.memberSteps.get(1205) ?? []).filter(step => step.skillType !== 'intro');
+    const firstHit = changliOwn.findIndex(step => step.stepDamage > 0);
+    assert('Changli S4 raises her own first hit after the Intro', changliOwn[firstHit].stepDamage > s0Own[firstHit].stepDamage * 1.02);
+    assert('…and the timeline does not pay her a second copy',
+        !changliOwn.some(step => (step.activeBuffNames ?? []).some(n => /\+20% ATK · Changli/.test(n))));
 }
 
 // ── curated-trigger team buffs (2026-07-15, effect-overrides): Sanhua S6 ─────

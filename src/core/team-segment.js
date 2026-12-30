@@ -52,13 +52,13 @@ export const TEAM_INPUTS_READ = Object.freeze({
 
 /** The carry fields each kind reads in, and writes back when it produced a result. */
 export const CARRY_READ = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states', 'incomeLedgers'],
+    [SEGMENT_KIND.INTRO]: ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'],
     [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'],
     [SEGMENT_KIND.OFF_FIELD]: ['fires'],
-    [SEGMENT_KIND.OUTRO]: [],
+    [SEGMENT_KIND.OUTRO]: ['fires'],
 });
 export const CARRY_WRITTEN = Object.freeze({
-    [SEGMENT_KIND.INTRO]: ['resources', 'resourceTicks', 'states', 'incomeLedgers'],
+    [SEGMENT_KIND.INTRO]: ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'],
     [SEGMENT_KIND.ROTATION]: ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'],
     [SEGMENT_KIND.OFF_FIELD]: [],
     [SEGMENT_KIND.OUTRO]: [],

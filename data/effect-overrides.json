@@ -813,6 +813,30 @@
         "_resolvedVia": "MAINTAINER-DIRECTED 2026-10-04: model the DESCRIPTION. The text names FOUR skills — Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name — while ConfigDB (buff-facts.json) scopes this node's own values to TWO, Runic Outburst and Runic Soliskin. The maintainer cannot verify in game (no S6 Sigrika) but judges the description unambiguous and a 2-vs-4 error too large to have gone unnoticed, so the text wins and the disagreement is FLAGGED rather than resolved. Two framing corrections from the same review: this is a FORTE CIRCUIT question, not an S6 one — [Innate Gift?] is declared in her Forte and S6 only modifies it — and S3 raises its max stacks from 2 to 4, which S6 requires. That independently confirms `maxStacks: 4` here: both ceilings the kit states divide to it, 60%/15% and 30%/7.5%. STILL OFF: the stack source is [Innate Gift?], obtained on a Schemata of Runes cast only while [Soliskin Vitality] is at least 30, and Soliskin Vitality is gained 10 at a time \"when any nearby Resonators in the team cast Echo Skill\" — so SOLO she cannot reach the threshold from one echo cast, and the income is team-composition dependent in the lane rotation-resources.js cannot see. The same blocker as Galbrena's Afterflame. This override therefore fixes the SCOPE only; `scaleEffect` still reports the count as underivable. Additionally for THIS bullet: the 2-key scope it previously carried came from ConfigDB and was stamped `scopeSource: configdb` by applyBuffFacts, so this override deliberately REPLACES a data-derived scope with the text's — the one place in the project where that direction is taken, and only on the maintainer's explicit instruction."
       }
     },
+    "1508": {
+      "IH1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro",
+            "liberation"
+          ],
+          "phrase": "Reverberance - Return (Intro) / Moment of Nihility (Liberation)"
+        },
+        "_resolvedVia": "2026-12-30 (#37): the clause names two casts; the parser kept only the Liberation."
+      },
+      "IH1.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro",
+            "liberation"
+          ],
+          "phrase": "Reverberance - Return (Intro) / Moment of Nihility (Liberation)"
+        },
+        "_resolvedVia": "2026-12-30 (#37): as IH1.0."
+      }
+    },
     "1507": {
       "S1.0": {
         "trigger": {

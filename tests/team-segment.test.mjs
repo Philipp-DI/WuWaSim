@@ -50,11 +50,11 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     assert('carry: rotation reads and writes all five', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'])
         && same(CARRY_WRITTEN.rotation, ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers']));
     // States since #33: Rebecca's Intro switches her mode, and her rotation starts in it.
-    assert('carry: the Intro carries the gauges and states, not the fires', same(CARRY_READ.intro, ['resources', 'resourceTicks', 'states', 'incomeLedgers'])
-        && same(CARRY_WRITTEN.intro, ['resources', 'resourceTicks', 'states', 'incomeLedgers']));
+    assert('carry: the Intro reads and writes all five', same(CARRY_READ.intro, ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'])
+        && same(CARRY_WRITTEN.intro, ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers']));
     assert('carry: off-field reads the fires and writes nothing', same(CARRY_READ.offField, ['fires'])
         && same(CARRY_WRITTEN.offField, []));
-    assert('carry: the Outro neither reads nor writes', same(CARRY_READ.outro, []) && same(CARRY_WRITTEN.outro, []));
+    assert('carry: the Outro reads the fires and writes nothing', same(CARRY_READ.outro, ['fires']) && same(CARRY_WRITTEN.outro, []));
     // An input a kind does not read must not reach the sim: a huge amplify on
     // the Outro's context changes nothing.
     const carlotta = buildOf(1107);
@@ -111,7 +111,19 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     const denia = buildOf(1211);
     const intro = runSegment(SEGMENT_KIND.INTRO, { build: denia }, context({ startTime: 40 }), emptyCarry());
     assert('Denia\'s Intro returns her gauge levels', intro.carry.resources instanceof Map && intro.carry.resources.size > 0);
-    assert('the Intro leaves the fire ledger alone', intro.carry.fires === null);
+    const introFires = intro.carry.fires?.keys.map(([, time]) => time) ?? [];
+    assert(`the Intro's cast enters the fire ledger on the team clock (${introFires})`,
+        introFires.length === 1 && introFires[0] > 40);
+
+    // #37: Chisa's "Casting Intro Skill ... grants 20% Havoc DMG Bonus ... for 12s".
+    const chisa = buildOf(1508);
+    const chisaIntro = runSegment(SEGMENT_KIND.INTRO, { build: chisa }, context({ startTime: 40 }), emptyCarry());
+    const startTime = 40 + chisaIntro.result.totals.time;
+    const firstHit = (carry) => runSegment(SEGMENT_KIND.ROTATION, { build: chisa }, context({ startTime }), carry)
+        .result.steps.find(step => step.stepDamage > 0).stepDamage;
+    const afterIntro = firstHit(chisaIntro.carry);
+    const withoutFire = firstHit({ ...chisaIntro.carry, fires: null });
+    assert(`Chisa's Intro raises her next hit (${withoutFire} -> ${afterIntro})`, afterIntro > withoutFire * 1.02);
 
     const rotation = runSegment(SEGMENT_KIND.ROTATION, { build: denia }, context({ startTime: 40 }), intro.carry);
     const lastFire = Math.max(...rotation.carry.fires.keys.map(([, time]) => time));

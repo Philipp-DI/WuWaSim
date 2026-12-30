@@ -579,9 +579,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 }
 
 // ── Named example (#58, #105): the page draws the ENGINE's clock ────────────
-// Hiyuki / Sanhua / Baizhi. The page used to subtract every member's freeze
-// from everyone (Sanhua's skill at 13.39s game time); core now stamps the
-// engine's per-member clock (25.89s), and the page only prints it.
+// Hiyuki / Sanhua / Baizhi. Core stamps one game clock for the team (#62), and
+// the page only prints it.
 {
     const references = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'));
     const builds = [1108, 1102, 1103].map(id => {
@@ -615,9 +614,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const sanhuaSkill = result.segments.find(segment => segment.resonatorId === 1102 && segment.kind === 'rotation')
         .steps.find(step => step.skillKey === 'skill');
     const frozenBefore = sanhuaSkill.startTime - sanhuaSkill.gameStartTime;
-    assert('Sanhua\'s skill is stamped at the engine\'s per-member game time',
+    assert('Sanhua\'s skill is stamped at the engine\'s game time',
         lastHTML.includes(`At ${sanhuaSkill.gameStartTime.toFixed(2)}s game time · ${sanhuaSkill.startTime.toFixed(2)}s real (${frozenBefore.toFixed(2)}s frozen before it)`));
-    assert('…which skips only her own freeze, not Hiyuki\'s', frozenBefore < 2);
+    assert('…which skips Hiyuki\'s freezes before it, not only her own', frozenBefore > 10);
 }
 
 console.log(`\nteam-editor-v2: ${passed} passed, ${failed} failed`);

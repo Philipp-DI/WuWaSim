@@ -334,6 +334,7 @@ to team damage** — as it does in-game.
 | `stats.js` | `resolveTotalStats` — Build + dataset → TotalStats with per-source breakdown |
 | `sim.js` | Solo rotation walk: steps, timing/cast-time resolution, energy trace, totals |
 | `team-sim.js` | Team sequencing: segments, shared timelines, cross-member buffs, gauges |
+| `game-clock.js` | Team-wide freezes and the real time → game time conversion |
 | `ability-breakdown.js` | Rotation breakdown: team-page timeline stamps and per-member DPS, pure over a team result |
 | `build.js` | Build schema, normalization, skill keys |
 | `team.js` | Team model (3 slots, names, slot ops) |
@@ -463,7 +464,7 @@ durations are unparsed; the opener filler weaves no real combos. Open work lives
 | team buff timeline | `sim.timeline`, read by `timelineWindowsFor` into `externalBuffWindows` (`team-sim.js` → `simulateRotation`) |
 | opener / filler / gated | `opener.js`, enabled by `deriveOpeners` |
 | Concerto handoff | `enforceConcerto` (opt-in damage gating) |
-| `gameTime` / `realTime` | `deriveGameTimes(steps, timingMode = 'toa')` (`sim.js`) |
+| `gameTime` / `realTime` | solo: `deriveGameTimes(steps, timingMode = 'toa')` (`sim.js`); team: `collectFreezes` / `gameTimeAt` (`game-clock.js`) |
 | team cycle, marginal | `passCount` (rename tracked in issue #13); team totals from `memberTotals` |
 | cross-segment carry | `sim.memberCarry` (`{ fires, resources, resourceTicks }`), passed through `runSegment` (`team-segment.js`, `CARRY_READ` / `CARRY_WRITTEN`); ~~`sim.memberFires` / `sim.memberResources`~~ |
 | hit modifier | `core/hit-modifier.js isActiveOnHit` |

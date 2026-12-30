@@ -123,6 +123,10 @@
     "1507": {
       "S1.0": "147a7a0bd7 elementBonus · Casting Targeted Action or Forcible Riposte give"
     },
+    "1508": {
+      "IH1.0": "d4ffc4d3ab elementBonus · Casting Intro Skill Reverberance - Return or Res",
+      "IH1.1": "2a4526d11c healingBonus · Casting Intro Skill Reverberance - Return or Res"
+    },
     "1510": {
       "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional"
     },
