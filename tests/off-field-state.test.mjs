@@ -200,6 +200,9 @@ const synBuild = { resonatorId: 9999, rotation: [] };
             && recast[2].recast === true);
         assert('a recast after the field expired fires no extra hit',
             fieldHitTimes([spawnAt(0), spawnAt(40)], field, 0).length === 16);
+        const frozenCast = { ...spawnAt(10), endTime: 10, realStartTime: 30, realEndTime: 30 + field.spawnDelay };
+        assert('a field spawned inside its cast\'s freeze counts no frozen seconds (#169)',
+            near([fieldHitTimes([frozenCast], field, 0)[0].time], [10 + field.firstHit]));
         assert('other casts spawn nothing', fieldHitTimes([{ skillKey: 'basic_1', startTime: 0 }], field, 0).length === 0);
     }
 }

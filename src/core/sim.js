@@ -30,7 +30,7 @@ import { computeTargetStackTimeline } from './target-stacks.js';
 import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt } from './rotation-resources.js';
 
 import {
-    computeBuffWindows, applyBuffsToSteps, windowStacksAtStep,
+    computeBuffWindows, applyBuffsToSteps, windowStacksAtStep, stacksWithinLimit, windowOnSegmentTime,
     deriveBuffWindows, deriveEffectWindows, deriveStateWindows,
 } from './buffs/buff-windows.js';
 import { DERIVED_SOURCE } from './buffs/external-buffs.js';
@@ -242,7 +242,7 @@ function animationDurationOf(skillDef, dataset) {
 // convention community DPS figures use). A Resonance Liberation freezes for
 // its WHOLE animation (freezeFractionBySkillType.liberation = 1) —
 // maintainer-confirmed 2026-07-23. Other casts freeze for their measured
-// `freezeTime`. In a team, one member's freeze pauses everyone (game-clock.js).
+// `freezeTime`. In a team, one member's freeze pauses everyone (team-sim.js).
 
 /**
  * Resolve a skill's freeze window (seconds of stepDuration during which the
@@ -668,7 +668,7 @@ function withTeamHits(damageHits, teamHits, stepTimes) {
     const merged = damageHits.map(hits => [...hits]);
     for (const hit of teamHits) {
         let index = 0;
-        while (index + 1 < merged.length && stepTimes.start[index + 1] <= hit.at) index++;
+        while (index + 1 < merged.length && stepTimes.gameStart[index + 1] <= hit.at) index++;
         merged[index].unshift({ ...hit, at: stepTimes.gameStart[index] });
     }
     return merged;
@@ -1181,9 +1181,11 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // and the game holds a percentage as 1e4 fixed point, where our `stats`
     // hold 1.0 = 100%.
     const derivedSources = { [DERIVED_SOURCE.ENERGY_REGEN]: stats.energyRegen * 10000 };
+    // Received windows come first: they opened earlier, and a refreshed buff
+    // keeps its first applier's value.
     const buffWindows = [
+        ...(externalBuffWindows ?? []).map(window => windowOnSegmentTime(window, steps)),
         ...computeBuffWindows(build, dataset, steps, enemyStatuses, derivedSources),
-        ...(externalBuffWindows ?? []),
     ];
 
     // Apply conditional buffs to step damage. A buff window affects a step if
@@ -1213,8 +1215,9 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // (now properly per-step windowed via the §A trigger × window model).
     for (const step of steps) {
         const names = [];
+        const paidStacks = new Map();
         for (const window of buffWindows) {
-            if (window.bonusPct > 0 && windowStacksAtStep(window, step) > 0) {
+            if (window.bonusPct > 0 && stacksWithinLimit(paidStacks, window, windowStacksAtStep(window, step)) > 0) {
                 names.push(window.label || window.sonataName || 'Buff');
             }
         }

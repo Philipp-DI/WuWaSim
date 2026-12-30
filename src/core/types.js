@@ -112,7 +112,8 @@
 /**
  * One executed cast in a sim result (as pushed by simulateRotation; team-sim
  * and the buff-window pass annotate copies with additional fields such as
- * gameStartTime and per-step buff scaling).
+ * gameStartTime and per-step buff scaling). A TEAM step's startTime/endTime are
+ * game time, with realStartTime/realEndTime beside them (team-sim.js stepsOnTeamClock).
  * @typedef {object} SimStep
  * @property {number} index
  * @property {string} skillKey

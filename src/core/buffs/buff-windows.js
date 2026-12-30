@@ -15,7 +15,7 @@ import { parseSonataBuffs, isIncomingResonatorBuff } from './sonata-buffs.js';
 import { sonataExternalGrants } from './external-buffs.js';
 import { stackTimeline, groupStackingBuffs } from './buff-timeline.js';
 import { canSatisfyCondition } from '../triggerability.js';
-import { isActiveOnHit } from '../hit-modifier.js';
+import { isActiveOnHit, TIME_EPSILON } from '../hit-modifier.js';
 
 /**
  * Derive contiguous buff windows from per-step `activeBuffNames` (P11 §3c).
@@ -186,9 +186,23 @@ export function mkStateWindow(name, def, startStep, endStep, closerIdx, rotation
     // Aemeath's Stardust appeared to begin at the Mech Stage 4 before her
     // Liberation. A state with no entering cast still opens at its step's start.
     const start = enteredBy ? steps[startStep].endTime : steps[startStep].startTime;
+    const gameStart = enteredBy ? steps[startStep].gameEndTime : steps[startStep].gameStartTime;
     return { name, startStep: steps[startStep].index, endStep: steps[endStep].index,
              start, end: Math.max(start, steps[endStep].endTime),
+             gameStart, gameEnd: Math.max(gameStart, steps[endStep].gameEndTime),
              endReason, consumedBy, enteredBy };
+}
+
+/**
+ * A team buff window (segment-local GAME time) on the segment's own real time,
+ * where the hits of its steps are judged (`hitWindowTime`): each bound moves by
+ * the freezes that ended before it, so a buff outlasts a freeze (#169).
+ */
+export function windowOnSegmentTime(window, steps) {
+    const realTimeOf = (gameTime) => gameTime + steps.reduce((frozen, step) => (
+        step.gameEndTime <= gameTime + TIME_EPSILON && step.gameStartTime < gameTime - TIME_EPSILON
+            ? step.endTime - step.gameEndTime : frozen), 0);
+    return { ...window, start: realTimeOf(window.start), end: realTimeOf(window.end) };
 }
 
 // Which sum a window adds into, and the part of a hit it is scoped to.
@@ -221,8 +235,9 @@ export function hitWindowTime(step, offset) {
 // (CLAUDE.md, "The BUCKET comes from the game, not from the sentence").
 function windowMultiplier(live, step, hitOnStep, hitDmgBonus) {
     const sums = { flat: 0, element: 0, dmgType: 0, amplify: 0 };
+    const paidStacks = new Map();
     for (const { window, sum, scope, bonus } of live) {
-        const stacks = windowStacksOnHit(window, step, hitOnStep.time);
+        const stacks = stacksWithinLimit(paidStacks, window, windowStacksOnHit(window, step, hitOnStep.time));
         if (stacks > 0 && isActiveOnHit({ scope }, hitOnStep)) sums[sum] += bonus * stacks;
     }
     const dmgBonusGrowth = (sums.element + sums.dmgType) / (1 + hitDmgBonus);
@@ -399,6 +414,8 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
             trigger: buff.triggerTypes.join('+') || 'unknown', label: shortBuffLabel(buff),
             bonusPct: buff.bonusPct, bonusKind: buff.bonusKind, element: buff.element, dmgType: buff.dmgType,
             stacks: buff.stacks, raw: buff.raw,
+            buffKey: buff.buffId ?? [buff.sonataId, buff.pieces, buff.bonusKind, buff.element, buff.dmgType].join(':'),
+            stackLimit: buff.stacks ?? 1,
             // WHO RECEIVES THIS, and why `false` has to be said out loud.
             //
             // team-sim.js reads `window.teamWide ?? isTeamWideBuff(window.raw)`,
@@ -422,7 +439,7 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
         if (realTriggers.length === 0) {
             // No recognised cast trigger → applied always-on at full stacks
             // (best available; nothing to ramp against).
-            windows.push({ ...meta, start: 0, end: lastEnd });
+            windows.push({ ...meta, start: 0, end: lastEnd, gameStart: 0, gameEnd: steps[steps.length - 1].gameEndTime ?? lastEnd });
             continue;
         }
 
@@ -431,9 +448,20 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
         // the rotation contributes nothing (gains.length === 0).
         const timeline = stackTimeline(steps, { triggerTypes: realTriggers, maxStacks: buff.stacks ?? 1, duration: buff.duration ?? 15 });
         if (timeline.gains.length === 0) continue;
-        windows.push({ ...meta, start: timeline.start, end: timeline.end, stacksByStepIndex: timeline.byStepIndex });
+        windows.push({ ...meta, start: timeline.start, end: timeline.end,
+            gameStart: timeline.gameStart, gameEnd: timeline.gameEnd, stacksByStepIndex: timeline.byStepIndex });
     }
     return windows;
+}
+
+// Windows of one buff (`buffKey`) share its stack limit, whoever opened them
+// (CLAUDE.md, "A buff applied again is refreshed, never doubled").
+export function stacksWithinLimit(paidStacks, window, stacks) {
+    if (window.buffKey == null) return stacks;
+    const paid = paidStacks.get(window.buffKey) ?? 0;
+    const payable = Math.min(stacks, window.stackLimit - paid);
+    paidStacks.set(window.buffKey, paid + payable);
+    return payable;
 }
 
 // Active stack count of a buff window at a given step. Timeline windows carry a

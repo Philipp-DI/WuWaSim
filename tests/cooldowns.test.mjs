@@ -207,19 +207,19 @@ const target = { level: 90, atkLv: 90, resistances: {} };
     assert('team totals deterministic with the cooldown overlay attached', again.totals.damage === r2.totals.damage);
 
     // A teammate's Liberation stops this member's cooldowns too (#62).
-    const frozen = r2.freezes.length;
+    const ownFreeze = r2.memberSteps.get(1102).some(step => step.freezeTime > 0);
     const hiyuki = createBuild(d.resonators.find(resonator => resonator.id === 1108));
     hiyuki.rotation = ['liberation_inward_vision'];
     const withFreezer = new Map([[sb.id, sb], [hiyuki.id, hiyuki]]);
     const freezing = simulateTeamRotation({ team: setTeamSlot(setTeamSlot(createTeam(), 0, sb.id), 1, hiyuki.id),
         resolveBuild: (id) => withFreezer.get(id) ?? null, dataset: d, target, passCount: 2 });
     const [firstCast, secondCast] = freezing.memberSteps.get(1102).filter(step => step.skillKey === 'skill');
-    const between = freezing.freezes.filter(freeze => freeze.resonatorId === 1108 && freeze.end <= secondCast.startTime + 1e-9)
-        .reduce((sum, freeze) => sum + freeze.seconds, 0);
+    const between = freezing.memberSteps.get(1108).filter(step => step.realEndTime <= secondCast.realStartTime + 1e-9)
+        .reduce((sum, step) => sum + step.freezeTime, 0);
     const [violation] = freezing.cooldownViolations.filter(entry => entry.resonatorId === 1102 && entry.skillKey === 'skill');
     const cooldown = d.autoSkillMap[1102].skill.cooldown;
-    assert('a teammate\'s freeze does not run down this member\'s cooldown', frozen === 0 && between > 0
-        && close(violation?.deficit, cooldown - (secondCast.startTime - firstCast.startTime - between)));
+    assert('a teammate\'s freeze does not run down this member\'s cooldown', !ownFreeze && between > 0
+        && close(violation?.deficit, cooldown - (secondCast.realStartTime - firstCast.realStartTime - between)));
 }
 
 console.log(`\ncooldowns: ${passed} passed, ${failed} failed`);

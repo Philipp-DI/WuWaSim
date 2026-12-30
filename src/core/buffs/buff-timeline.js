@@ -40,7 +40,8 @@ const EPS = 1e-6;
  *        resonator's rotation actually healed).
  * @param {number} [spec.maxStacks=1]
  * @param {number} [spec.duration=15] — seconds each stack lives.
- * @returns {{ byStepIndex: Record<number, number>, start: number, end: number, gains: number[] }}
+ * @returns {{ byStepIndex: Record<number, number>, start: number, end: number,
+ *          gameStart: number, gameEnd: number, gains: number[] }}
  *          byStepIndex: active stack count at each step's startTime (0 when none).
  *          start/end: active span (first gain .. last expiry); both 0 when never gained.
  */
@@ -52,8 +53,8 @@ export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 1
     // gameGains drive the per-step stack COUNT — stack durations decay against
     // the in-game clock, so a Liberation freeze pauses expiry (buffs survive a
     // Liberation, maintainer-confirmed 2026-07-23). realGains give the window's
-    // realTime display/propagation bounds (team-sim.js overlaps buffs in real
-    // segment time). The two coincide unless a Liberation freezes the clock
+    // realTime display/propagation bounds (gameStart/gameEnd are what team-sim.js
+    // hands to teammates). The two coincide unless a Liberation freezes the clock
     // inside this buff's span — so this is a no-op for freeze-free rotations.
     const gameGains = [], realGains = [];
     for (const step of steps) {
@@ -65,7 +66,7 @@ export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 1
     }
 
     const byStepIndex = {};
-    if (gameGains.length === 0) return { byStepIndex, start: 0, end: 0, gains: gameGains };
+    if (gameGains.length === 0) return { byStepIndex, start: 0, end: 0, gameStart: 0, gameEnd: 0, gains: gameGains };
 
     for (const step of steps) {
         const time = step.gameStartTime ?? step.startTime;
@@ -91,7 +92,10 @@ export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 1
         if (gameEnd <= gameExpiry + EPS) freezeOffset = step.endTime - gameEnd;
     }
     const end = gameExpiry + freezeOffset;
-    return { byStepIndex, start, end: Number.isFinite(end) ? end : steps[steps.length - 1]?.endTime ?? start, gains: gameGains };
+    const last = steps[steps.length - 1];
+    return { byStepIndex, start, end: Number.isFinite(end) ? end : last?.endTime ?? start,
+        gameStart: Math.min(...gameGains),
+        gameEnd: Number.isFinite(gameExpiry) ? gameExpiry : last?.gameEndTime ?? last?.endTime, gains: gameGains };
 }
 
 /**

@@ -213,9 +213,7 @@ export function computeOffFieldContribution({
  * montage destroys the live field at its first frame with "spawn child
  * bullets" set (TsAnimNotifyDestroySpecBullet), which fires ONE extra hit then.
  *
- * Simplification (CLAUDE.md, "Effects exact, timing within budget"): the
- * field's clock is team (wall) time, so a teammate's Liberation freeze does not
- * pause it, and the spawn offset is the montage's own time. Cost: unmeasured.
+ * The field's clock is team (game) time, so a freeze pauses it.
  *
  * A field whose `spawnKey` is OUTRO_SWAP is spawned by its owner's Outro (#92):
  * the caller passes each Outro swap as a step with that key. Only a field with
@@ -236,7 +234,7 @@ export function fieldHitTimes(steps, field, chainLevel = 0, overloadTimes = []) 
     const levels = Object.keys(field.byChain ?? {}).map(Number).filter(level => level <= chainLevel);
     const shape = { ...field, ...(levels.length ? field.byChain[Math.max(...levels)] : {}) };
     const spawns = steps.filter(step => step.skillKey === field.spawnKey)
-        .map(step => step.startTime).sort((left, right) => left - right);
+        .sort((left, right) => left.startTime - right.startTime);
     const hits = [];
     const timed = (start, form, end, extra) => {
         for (let hit = 0; hit < form.count; hit++) {
@@ -245,9 +243,9 @@ export function fieldHitTimes(steps, field, chainLevel = 0, overloadTimes = []) 
             hits.push({ time, recast: false, ...extra });
         }
     };
-    spawns.forEach((castAt, index) => {
-        const spawn = castAt + shape.spawnDelay;
-        const nextCast = spawns[index + 1] ?? Infinity;
+    spawns.forEach((cast, index) => {
+        const spawn = cast.startTime + Math.max(0, shape.spawnDelay - frozenSecondsOf(cast));
+        const nextCast = spawns[index + 1]?.startTime ?? Infinity;
         const overloadAt = field.overload ? overloadTimes.find(time =>
             time >= spawn && time <= spawn + shape.duration && time < nextCast) : undefined;
         if (overloadAt !== undefined) {
@@ -259,6 +257,12 @@ export function fieldHitTimes(steps, field, chainLevel = 0, overloadTimes = []) 
         if (shape.recastHit && nextCast < spawn + shape.duration) hits.push({ time: nextCast, recast: true });
     });
     return hits.sort((left, right) => left.time - right.time);
+}
+
+/** Seconds a cast stops the game clock: its animation minus its time on the team clock. */
+function frozenSecondsOf(cast) {
+    return cast.realEndTime == null ? 0
+        : (cast.realEndTime - cast.realStartTime) - (cast.endTime - cast.startTime);
 }
 
 /** The `spawnKey` of a field its owner's Outro swap spawns (#92). */

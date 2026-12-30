@@ -32,7 +32,7 @@
 // Float noise between a step boundary and a window boundary computed along
 // different paths: a step starting exactly where a window starts is inside it,
 // one starting exactly where it ends is not.
-const TIME_EPSILON = 1e-6;
+export const TIME_EPSILON = 1e-6;
 
 /**
  * Does a clause's stated skill type match a NODE's type?

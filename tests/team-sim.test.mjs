@@ -296,6 +296,20 @@ function teamWith(fillerReso, targetReso, targetRotation) {
     }
 }
 
+// ── A freeze stops the enemy's statuses too (#169) ──────────────────────────
+// Buling's Electro Flare ticks every 5s; Hiyuki's freezes are real time only.
+{
+    const references = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'));
+    const ids = [1307, 1108];
+    const builds = Object.fromEntries(ids.map(id => {
+        const { rotation } = references[id];
+        return [id, { ...createBuild(d.resonators.find(entry => entry.id === id)), id, rotation, rotationMeta: rotation.map(() => ({})) }];
+    }));
+    const flareDamage = (timingMode) => simulateTeamRotation({ team: { slots: ids }, resolveBuild: id => builds[id],
+        dataset: d, target: { level: 90, resistances: {} }, passCount: 1, timingMode }).memberTotals[0].statusDmg;
+    const [frozen, unfrozen] = [flareDamage('toa'), flareDamage('open')];
+    assert(`Electro Flare ticks fewer times when Hiyuki's freezes stop it (${frozen} < ${unfrozen})`, frozen > 0 && frozen < unfrozen);
+}
 
 console.log(`\nteam-sim: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

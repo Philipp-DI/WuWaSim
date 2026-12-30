@@ -23,7 +23,7 @@ import { simulateRotation, resolveFreezeTime, resolveFreezeSchedule, resolveTimi
 import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { annotateStepCooldowns } from '../src/core/cooldowns.js';
 import { stackTimeline } from '../src/core/buffs/buff-timeline.js';
-import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
+import { applyBuffsToSteps, windowOnSegmentTime } from '../src/core/buffs/buff-windows.js';
 import { effectsActiveAtStepDetailed } from '../src/core/buffs.js';
 import { hitTimesFor } from '../tools/preprocess/hit-times.mjs';
 import { createBuild, setEcho } from '../src/core/build.js';
@@ -285,6 +285,19 @@ const target = { level: 90, atkLv: 90, resistances: {} };
         (tlA.byStepIndex[2] ?? 0) >= 1 && (tlA.byStepIndex[3] ?? 0) >= 1);
     assert('alignment: window end covers those steps (naive realGain+dur = 3.5 would cut them off)',
         tlA.end >= 6 && tlA.end > 1 + 2.5);
+}
+
+// ── A teammate's buff across this segment's freezes (#169) ──────────────────
+{
+    const steps = [
+        { startTime: 0, endTime: 1, gameStartTime: 0, gameEndTime: 1 },
+        { startTime: 1, endTime: 7, gameStartTime: 1, gameEndTime: 1 },   // frozen Liberation
+        { startTime: 7, endTime: 10, gameStartTime: 1, gameEndTime: 4 },
+    ];
+    const outlasts = windowOnSegmentTime({ start: -5, end: 3 }, steps);
+    assert('a team buff with 2 game seconds left after a freeze ends 2s after it', outlasts.start === -5 && outlasts.end === 9);
+    assert('a buff that opens as the Liberation starts covers it', windowOnSegmentTime({ start: 1, end: 3 }, steps).start === 1);
+    assert('a buff that runs out as the Liberation starts does not', windowOnSegmentTime({ start: 0, end: 1 }, steps).end === 1);
 }
 
 // ── cooldowns.js timeKey option ──────────────────────────────────────────────

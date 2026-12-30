@@ -340,7 +340,7 @@ function paint() {
     closeSonataQuickswitch();
     api.result = runSim();
     api.breakdown = api.result && !api.result.empty ? abilityBreakdown(api.result) : null;
-    api.segBySlot = api.breakdown ? segmentsBySlot(api.breakdown.segments) : new Map();
+    api.segBySlot = api.breakdown ? segmentsBySlot(api.result.segments) : new Map();
     render(api.root, renderPage());
 }
 
@@ -443,7 +443,7 @@ function renderTitleRow() {
 
 /**
  * Is the page drawn on GAME TIME? Every time on the page is the engine's own
- * stamp (`core/ability-breakdown.js`), already on the selected clock because
+ * team time, already on the selected clock because
  * the timing mode is a sim input; this only picks the labels.
  */
 function isGameClock() {
@@ -630,18 +630,18 @@ function renderTimelineCard() {
             const resonator = resonatorOf(slot.build);
             const el = elemOf(resonator?.element);
             const segs = (api.segBySlot.get(slot.slotIndex)?.segs ?? []).map(segment => {
-                const from = segment.gameStartTime, until = segment.gameEndTime;
+                const from = segment.startTime, until = segment.endTime;
                 const left = (from / totalTime * 100).toFixed(2);
                 const width = Math.max(0.4, (until - from) / totalTime * 100).toFixed(2);
-                const realNote = isGame && (segment.endTime - until) > 0.05
-                    ? ` (real ${segment.startTime.toFixed(1)}–${segment.endTime.toFixed(1)}s)` : '';
+                const realNote = isGame && (segment.realEndTime - until) > 0.05
+                    ? ` (real ${segment.realStartTime.toFixed(1)}–${segment.realEndTime.toFixed(1)}s)` : '';
                 const title = `${resonator?.name ?? '?'} · ${segment.kind} · ${from.toFixed(1)}–${until.toFixed(1)}s${realNote}${segment.damage > 0 ? ' · ' + fmtDmg(segment.damage) : ''}`;
                 return `<div style="position:absolute;top:0;height:100%;left:${left}%;width:${width}%;background:${segColor(segment.kind, el.c)};border-radius:3px;" title="${esc(title)}"></div>`;
             }).join('');
             // Core re-times each window onto the team's clock, the same one
             // the segment bars use, so a buff stays on the cast that granted it
             // when the clock is switched.
-            const allWins = api.breakdown.buffWindows.get(slot.build.resonatorId) ?? [];
+            const allWins = api.result.memberStackedBuffWindows.get(slot.build.resonatorId) ?? [];
             teamWideStrips.push(...buffStripsFor(allWins.filter(w => w.teamWide), { sourceName: resonator?.name }));
             const buffStrips = buffStripsFor(allWins.filter(w => !w.teamWide));
             const buffLane = buffStrips.length
@@ -763,7 +763,7 @@ function renderEnergyCard() {
     return `
       <div style="position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px -16px rgba(var(--shadow-rgb),.5);">
         <span style="position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;"></span>
-        ${renderEnergyChart(energyChartMembers(), r.totals.time)}
+        ${renderEnergyChart(energyChartMembers(), r.totals.gameTime)}
       </div>`;
 }
 
@@ -794,10 +794,10 @@ function memberFigures(slotIndex) {
  * subtracted.
  */
 function stepTimeParts(step, isGame) {
-    const startsAt = step.gameStartTime;
-    const shiftedBy = step.startTime - startsAt;
+    const startsAt = step.startTime;
+    const shiftedBy = step.realStartTime - startsAt;
     const realNote = shiftedBy > 0.005
-        ? ` · ${(step.startTime).toFixed(2)}s real (${shiftedBy.toFixed(2)}s frozen before it)` : '';
+        ? ` · ${step.realStartTime.toFixed(2)}s real (${shiftedBy.toFixed(2)}s frozen before it)` : '';
     const freezeNote = step.freezeTime > 0
         ? ` · freezes the clock for ${step.freezeTime.toFixed(2)}s` : '';
     return {
@@ -1466,7 +1466,7 @@ function bind() {
     // every RUN SIM click within the same mount).
     bindEnergyChartHover(root, on, () => ({
         members: energyChartMembers(),
-        totalSpan: api.result && !api.result.empty ? api.result.totals.time : 0,
+        totalSpan: api.result && !api.result.empty ? api.result.totals.gameTime : 0,
     }));
 }
 

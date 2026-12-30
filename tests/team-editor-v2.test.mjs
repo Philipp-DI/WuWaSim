@@ -613,9 +613,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         passCount: 3, deriveOpeners: true, timingMode: 'toa' });
     const sanhuaSkill = result.segments.find(segment => segment.resonatorId === 1102 && segment.kind === 'rotation')
         .steps.find(step => step.skillKey === 'skill');
-    const frozenBefore = sanhuaSkill.startTime - sanhuaSkill.gameStartTime;
+    const frozenBefore = sanhuaSkill.realStartTime - sanhuaSkill.startTime;
     assert('Sanhua\'s skill is stamped at the engine\'s game time',
-        lastHTML.includes(`At ${sanhuaSkill.gameStartTime.toFixed(2)}s game time · ${sanhuaSkill.startTime.toFixed(2)}s real (${frozenBefore.toFixed(2)}s frozen before it)`));
+        lastHTML.includes(`At ${sanhuaSkill.startTime.toFixed(2)}s game time · ${sanhuaSkill.realStartTime.toFixed(2)}s real (${frozenBefore.toFixed(2)}s frozen before it)`));
     assert('…which skips Hiyuki\'s freezes before it, not only her own', frozenBefore > 10);
 }
 

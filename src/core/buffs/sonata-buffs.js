@@ -118,6 +118,7 @@ export function parseSonataBuffs(tier, externalGrants = null, derivedSources = {
                     dmgType: grant.dmgType,
                     stacks: grant.stacks,
                     teamWide: grant.teamWide,
+                    buffId: grant.buffId,
                     // Marks the buff as DATA-derived so computeBuffWindows can
                     // skip the text-only recipient guard: the tables already
                     // said who receives this, and `isIncomingResonatorBuff`

@@ -43,7 +43,6 @@
  *                 label, own, sourceName }],   // label = what was actually cast;
  *     }>,                                      // own=false → sourceName's 50% share
 
- *     freezes: [{ resonatorId, start, end, seconds }],   // casts that stop the team's game clock (game-clock.js)
  *     cooldownViolations: [{             // 2026-07-12 — diagnostic overlay
  *       resonatorId, index, skillKey, label,
  *       t, deficit, blockedUntil,        // team-time seconds
@@ -69,7 +68,6 @@
  */
 
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep } from './sim.js';
-import { collectFreezes, gameTimeAt } from './game-clock.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
 import { resolveTuneStrain } from './tune-break.js';
@@ -210,9 +208,6 @@ export function simulateTeamRotation({
     // The team-buff timeline context — the one shared mutable accumulator the
     // turn stages append to (accrueSegmentWindowsToTimeline /
     // accrueChainEffectWindowsToTimeline) and read back (timelineWindowsFor).
-    // Simplification (CLAUDE.md, "Effects exact, timing within budget"): team
-    // buffs, enemy statuses and carried fires run down during freezes. Cost: up
-    // to 19 % team damage (Mornye/Jiyan/Phrolova), over 1 %: filed as #169.
     const timeline = { runs: [], memberStackedBuffWindows: new Map() };
     const memberStackedBuffWindows = timeline.memberStackedBuffWindows;
 
@@ -271,10 +266,11 @@ export function simulateTeamRotation({
         // (team-gauge-income.js, #19); credited into `memberCarry` per segment.
         teamIncomeDefs: occupied.map(slot => teamIncomeDefsOf(slot.build, dataset)),
         segments: [],
+        // Team time is GAME time: it stands still while a freeze stops the
+        // instance timer and every unit's buffs and cooldowns (docs/TIMING_MODEL.md,
+        // #62, #169). `realCursor` only labels segments and steps for the UI.
         cursor: 0,
-        // The game clock (it pauses in a freeze), advanced by every on-field
-        // segment; team-wide Outro grants run out on it.
-        gameClock: 0,
+        realCursor: 0,
         // Per giver, the team-wide grants of their last Outro (#91).
         teamOutroGrants: occupied.map(() => null),
         concertoGauge: occupied.map(() => initialConcerto),
@@ -314,7 +310,8 @@ export function simulateTeamRotation({
             statusDmg:    0,
             heal:         0,
             shield:       0,
-            time:         0,
+            time:         0,   // on-field seconds of real time
+            gameTime:     0,
             stepCount:    0,
         })),
     };
@@ -371,7 +368,7 @@ export function simulateTeamRotation({
     const totalStatusDmg = memberAcc.reduce((sum, member) => sum + member.statusDmg, 0);
     const totalHeal     = memberAcc.reduce((sum, member) => sum + member.heal, 0);
     const totalShield   = memberAcc.reduce((sum, member) => sum + member.shield, 0);
-    const totalTime     = sim.cursor;
+    const totalTime     = sim.realCursor;
 
     // ── 4. Per-member buff windows (P11 §4; the step arrays are built above) ──
     // memberStackedBuffWindows (stack-aware TEAM-TIME windows for the UI) is
@@ -383,8 +380,7 @@ export function simulateTeamRotation({
     // per-step activeBuffNames) via their externalBuffWindows.
 
     // ── 4b. Cooldown overlay on the team's game clock (see stage header) ──────
-    const freezes = collectFreezes(memberSteps, timingMode);
-    const cooldownViolations = annotateTeamCooldowns(memberSteps, memberStats, dataset, freezes);
+    const cooldownViolations = annotateTeamCooldowns(memberSteps, memberStats, dataset);
 
     // ── 5. Team energy (P13) — informational only, never gates damage ─────────
     const memberEnergy = computeMemberEnergy(segments, memberStats, dataset);
@@ -394,7 +390,6 @@ export function simulateTeamRotation({
         memberTotals: memberAcc,
         statusDamageGaps: statusGaps,
         memberSteps,
-        freezes,
         memberBuffWindows,
         memberStackedBuffWindows,
         teamWideEchoBuffs: echoTeamBuffs,   // 2026-07-15 — echo shield/aura DMG-boost auras (Bell-Borne etc.)
@@ -412,8 +407,7 @@ export function simulateTeamRotation({
         },
         concerto: { enforced: enforceConcerto, max: CONCERTO_MAX, swaps: concertoSwaps },
         totals: (() => {
-            const gameTime = totalTime - freezes.reduce((sum, freeze) => sum + freeze.seconds, 0);
-            const dpsTime = timingMode === 'toa' ? gameTime : totalTime;
+            const gameTime = sim.cursor;
             return {
                 damage:       totalDamage,
                 offFieldDmg:  totalOffField,
@@ -422,7 +416,7 @@ export function simulateTeamRotation({
                 shield:       totalShield,
                 time:         totalTime,
                 gameTime,
-                dps:          dpsTime > 0 ? totalDamage / dpsTime : 0,
+                dps:          gameTime > 0 ? totalDamage / gameTime : 0,
                 memberCount:  occupied.length,
                 passCount,
             };
@@ -530,6 +524,7 @@ function accrueSegmentWindowsToTimeline(timeline, segment, memberName) {
                 element: entry.element, dmgType: entry.dmgType,
                 label: `${entry.name} · ${memberName}`, sonataName: entry.sonataName,
                 sourceId: segment.resonatorId, external: true,
+                buffKey: entry.buffKey, stackLimit: entry.stackLimit,
             });
         }
     }
@@ -613,6 +608,8 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                 element: spec.element, dmgType: spec.dmgType,
                 label: `${dispName} · ${memberName}`, sonataName: spec.label,
                 sourceId: segment.resonatorId, external: true, selfApplicable,
+                buffKey: [segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':'),
+                stackLimit: spec.stackLimit ?? maxStacks,
             });
         }
         const list = timeline.memberStackedBuffWindows.get(segment.resonatorId) ?? [];
@@ -654,24 +651,18 @@ function collectMemberSteps(segments) {
  * per-segment annotation inside simulateRotation can't see either; this
  * overwrites it on the team-time step copies). Diagnostic only — never
  * changes damage/time.
- *
- * Stamps `gameStartTime`/`gameEndTime` from the team's one game clock: a
- * teammate's freeze stops this member's cooldowns too (#62).
+ * Team time is game time, so a teammate's freeze stops this member's cooldowns
+ * too (#62).
  */
-function annotateTeamCooldowns(memberSteps, memberStats, dataset, freezes) {
+function annotateTeamCooldowns(memberSteps, memberStats, dataset) {
     const cooldownViolations = [];
     for (const [rid, steps] of memberSteps) {
-        for (const step of steps) {
-            step.gameStartTime = gameTimeAt(freezes, step.startTime);
-            step.gameEndTime = gameTimeAt(freezes, step.endTime);
-        }
         const memberStat = memberStats.find(member => member.build.resonatorId === rid);
         const slotZeroEcho = memberStat?.build.echoes?.[0];
         const echoDef = slotZeroEcho ? dataset.echoes?.find(echo => echo.id === slotZeroEcho.id) : null;
         const violations = annotateStepCooldowns(steps, {
             skillMap: effectiveSkillMap(dataset, rid) ?? {},
             echoCooldown: echoDef?.activeSkill?.cooldown ?? null,
-            timeKey: 'gameStartTime',
         });
         for (const violation of violations) cooldownViolations.push({ resonatorId: rid, ...violation });
     }
@@ -745,7 +736,7 @@ function beginTurn(sim, pass, memberIndex) {
     if (prevOutro.some(isTeamGrant)) {
         const giverIndex = (memberIndex - 1 + sim.occupied.length) % sim.occupied.length;
         sim.teamOutroGrants[giverIndex] = { buffs: prevOutro.filter(isTeamGrant),
-            mode: prevBuild?.resonanceMode ?? null, swapGameTime: sim.gameClock };
+            mode: prevBuild?.resonanceMode ?? null, swapTime: sim.cursor };
     }
     return {
         pass, memberIndex, slot, build, resonator,
@@ -782,7 +773,7 @@ function amplifyFor(sim, turn, enemyStatuses) {
         if (!registered) return [];
         const buffs = registered.buffs.filter(buff => !(buff.excludesGiver && giverIndex === turn.memberIndex));
         return outroBuffsAfter(outroBuffsInMode(buffs, registered.mode, turn.resonator),
-            sim.gameClock - registered.swapGameTime) ?? [];
+            sim.cursor - registered.swapTime) ?? [];
     });
     const live = [...(turn.amplifyContext ?? []), ...team]
         .filter(buff => outroGateOpen(buff, enemyStatuses, sim.memberInflicts[turn.memberIndex]));
@@ -850,6 +841,21 @@ function outroBuffsAfter(amplifyContext, elapsedGameTime) {
 }
 
 /**
+ * A segment's steps on the team clock (game time), with their real times
+ * beside them for display. The segment-local game stamps are dropped: a team
+ * step has one clock.
+ */
+function stepsOnTeamClock(steps, { cursor, realCursor }) {
+    return steps.map(({ gameStartTime, gameEndTime, ...step }) => ({
+        ...step,
+        startTime: gameStartTime + cursor,
+        endTime: gameEndTime + cursor,
+        realStartTime: step.startTime + realCursor,
+        realEndTime: step.endTime + realCursor,
+    }));
+}
+
+/**
  * Stage: the auto-injected Intro segment (every member on every entry except
  * the very first). Advances the cursor by the Intro's own cast time.
  */
@@ -869,27 +875,16 @@ function runIntroSegment(sim, turn) {
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
     sim.memberCarry[memberIndex] = carry;
-    const introTime = introResult?.totals.time ?? OUTRO_CAST_TIME;
-    const introGameTime = introResult?.totals.gameTime ?? introTime;
-    turn.amplifyContext = outroBuffsAfter(turn.amplifyContext, introGameTime);
-    sim.gameClock += introGameTime;
+    const introTime = introResult?.totals.gameTime ?? OUTRO_CAST_TIME;
+    const introRealTime = introResult?.totals.time ?? OUTRO_CAST_TIME;
+    turn.amplifyContext = outroBuffsAfter(turn.amplifyContext, introTime);
     // SKILL damage only — see the note on rotDmg below.
     const introDmg  = introResult?.totals.skillDamage ?? 0;
     sim.concertoGauge[memberIndex] = Math.min(CONCERTO_MAX, sim.concertoGauge[memberIndex] + concertoGainOf(introResult));
 
     // Offset every step's timestamps by the current cursor — introResult
-    // is simulated in isolation (its own steps start at 0), matching the
-    // rotation segment's offsetSteps. Without this, anything that reads
-    // step.startTime (memberSteps/buff windows, collectEnergyEvents'
-    // energy trace) sees the intro's casts at their LOCAL time instead of
-    // their real position in the team rotation — e.g. an intro fired at
-    // cursor=15s would report its cast at t≈0, making time-ordered charts
-    // jump backwards.
-    const offsetIntroSteps = (introResult?.steps ?? []).map(step => ({
-        ...step,
-        startTime: step.startTime + sim.cursor,
-        endTime:   step.endTime   + sim.cursor,
-    }));
+    // is simulated in isolation (its own steps start at 0).
+    const offsetIntroSteps = stepsOnTeamClock(introResult?.steps ?? [], sim);
 
     const segment = {
         slotIndex:     turn.slot.slotIndex,
@@ -900,6 +895,8 @@ function runIntroSegment(sim, turn) {
         pass:          turn.pass,
         startTime:     sim.cursor,
         endTime:       sim.cursor + introTime,
+        realStartTime: sim.realCursor,
+        realEndTime:   sim.realCursor + introRealTime,
         damage:        introDmg,
         steps:         offsetIntroSteps,
         simResult:     introResult,
@@ -911,8 +908,10 @@ function runIntroSegment(sim, turn) {
     accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
     accum.introDamage += introDmg;
     accum.damage      += introDmg;
-    accum.time        += introTime;
+    accum.time        += introRealTime;
+    accum.gameTime    += introTime;
     sim.cursor        += introTime;
+    sim.realCursor    += introRealTime;
     creditTraceToLedger(sim, introResult, memberIndex);
 }
 
@@ -970,26 +969,21 @@ function runRotationSegment(sim, turn) {
     let { result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild }, teamContext, sim.memberCarry[memberIndex]);
     // The window's length is known only once the segment has run; a gauge level
     // never moves a step's timing, so the rerun keeps the same window.
-    const teamHits = teammateHitsInWindow(sim, memberIndex, simResult.totals.time, memberTarget);
+    const teamHits = teammateHitsInWindow(sim, memberIndex, simResult.totals.gameTime, memberTarget);
     if (teamHits.length) {
         ({ result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild },
             { ...teamContext, teamHits }, sim.memberCarry[memberIndex]));
     }
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
-    const segmentDuration = simResult.totals.time;
-    sim.gameClock += simResult.totals.gameTime;
+    const segmentDuration = simResult.totals.gameTime;
     // A segment prices no status damage (`sharedEnemy`): the team's enemy
     // timeline does, once, when the run ends.
     const rotDmg  = simResult.totals.skillDamage;
     sim.concertoGauge[memberIndex] = Math.min(CONCERTO_MAX, sim.concertoGauge[memberIndex] + concertoGainOf(simResult));
 
     // Offset every step's timestamps by the current cursor
-    const offsetSteps = simResult.steps.map(step => ({
-        ...step,
-        startTime: step.startTime + sim.cursor,
-        endTime:   step.endTime   + sim.cursor,
-    }));
+    const offsetSteps = stepsOnTeamClock(simResult.steps, sim);
     if (energy) {
         sim.openerAdjustments.push({
             resonatorId: build.resonatorId, pass: turn.pass,
@@ -1018,6 +1012,8 @@ function runRotationSegment(sim, turn) {
         pass:          turn.pass,
         startTime:     sim.cursor,
         endTime:       sim.cursor + segmentDuration,
+        realStartTime: sim.realCursor,
+        realEndTime:   sim.realCursor + simResult.totals.time,
         damage:        rotDmg,
         steps:         offsetSteps,
         simResult,
@@ -1030,7 +1026,8 @@ function runRotationSegment(sim, turn) {
     if (prevIncoming) attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, segmentDuration);
 
     accum.damage    += rotDmg;
-    accum.time      += segmentDuration;
+    accum.time      += simResult.totals.time;
+    accum.gameTime  += segmentDuration;
     accum.stepCount += simResult.totals.stepCount;
     // Accumulate healing and shielding from this member's steps
     for (const step of simResult.steps) {
@@ -1038,6 +1035,7 @@ function runRotationSegment(sim, turn) {
         accum.shield += step.stepShield ?? 0;
     }
     sim.cursor += segmentDuration;
+    sim.realCursor += simResult.totals.time;
     creditTraceToLedger(sim, simResult, memberIndex);
     // Record which off-field trigger categories this member has now actually
     // cast (not just "had a turn") — see applyOffFieldContributions.
@@ -1170,7 +1168,8 @@ function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
 
     // Status amplifies this member's states hold: they pay every member's
     // instances of that status (statusAmplifyWindows).
-    sim.statusAmplifies.push(...statusAmplifyWindows(stateWindows, build,
+    const gameStateWindows = stateWindows?.map(window => ({ ...window, start: window.gameStart, end: window.gameEnd }));
+    sim.statusAmplifies.push(...statusAmplifyWindows(gameStateWindows, build,
         sim.dataset.resonators.find(entry => entry.id === build.resonatorId), sim.cursor));
 
     const capRaiseCount = sim.statusCapRaises.length;
@@ -1202,7 +1201,11 @@ function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, seg
 
 /**
  * What one benched member's off-field actions land over an on-field window of
- * `segmentDuration` seconds (computeOffFieldContribution), or null when its kit has none.
+ * `segmentDuration` game seconds (computeOffFieldContribution), or null when its kit has none.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): no off-field
+ * hit lands in a freeze. Cost: up to 3.4 % team damage (Zhezhi/Verina/Aemeath,
+ * upper bound), over 1 %: filed as #174.
  */
 function offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget) {
     const offSlot = sim.occupied[offMemberIndex];
@@ -1515,11 +1518,7 @@ function recordOutroSwap(sim, turn) {
             tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
         }, sim.memberCarry[memberIndex]);
         const outroDmg = outroResult?.totals.skillDamage ?? 0;
-        const offsetOutroSteps = (outroResult?.steps ?? []).map(step => ({
-            ...step,
-            startTime: step.startTime + sim.cursor,
-            endTime:   step.endTime   + sim.cursor,
-        }));
+        const offsetOutroSteps = stepsOnTeamClock(outroResult?.steps ?? [], sim);
         const segment = {
             slotIndex:     turn.slot.slotIndex,
             resonatorId:   build.resonatorId,
@@ -1529,6 +1528,8 @@ function recordOutroSwap(sim, turn) {
             pass:          turn.pass,
             startTime:     sim.cursor,
             endTime:       sim.cursor + OUTRO_CAST_TIME,
+            realStartTime: sim.realCursor,
+            realEndTime:   sim.realCursor + OUTRO_CAST_TIME,
             damage:        outroDmg,
             steps:         offsetOutroSteps,
             simResult:     outroResult,
@@ -1576,8 +1577,7 @@ function teamTuneStrainAmplify(sim, resonatorId) {
  * `buffWindows[*].stacksByStepIndex`) — `segment.steps[i]` and
  * `segment.simResult.steps[i]` are the same step, index-aligned, shifted by the
  * constant `segment.startTime` (team-sim.js always builds `segment.steps` as
- * `simResult.steps.map(s => ({...s, startTime: s.startTime + cursor, ...}))`
- * — see the intro/rotation segment construction above). So a rich window's
+ * `stepsOnTeamClock(simResult.steps, sim)`). So a rich window's
  * LOCAL [start,end] converts to TEAM time by adding that same shift, and its
  * per-step stack count (windowStacksAtStep, sim.js — the SAME function that
  * already drives damage scaling, so display can never disagree with damage)
@@ -1604,9 +1604,10 @@ function stackedWindowsForSegment(segment) {
     const localSteps = segment.simResult?.steps;
     if (!rich?.length || !localSteps?.length) return [];
     const shift = segment.startTime;
-    const lastLocalEnd = localSteps[localSteps.length - 1].endTime;
+    const lastLocalEnd = localSteps[localSteps.length - 1].gameEndTime;
     const list = [];
-    for (const window of rich) {
+    for (const richWindow of rich) {
+        const window = { ...richWindow, start: richWindow.gameStart, end: richWindow.gameEnd };
         if (window.external) continue;   // received from a teammate — not ours to emit
         if (!(window.bonusPct > 0)) continue;
         // TEAM-WIDE tag (2026-07-15): a buff whose recipient is the whole
@@ -1617,8 +1618,8 @@ function stackedWindowsForSegment(segment) {
         // from the same raw text the timeline distribution uses.
         const teamWide = window.teamWide ?? isTeamWideBuff(window.raw ?? '');
         const samples = localSteps.map(step => ({
-            start: step.startTime + shift, end: step.endTime + shift,
-            stacks: windowStacksAtStep(window, step),
+            start: step.gameStartTime + shift, end: step.gameEndTime + shift,
+            stacks: windowStacksAtStep(richWindow, step),
         }));
         // A TEAM-WIDE buff whose life outlasts the wielder's own segment
         // (e.g. a 30s team-ATK buff triggered late in the rotation) keeps
@@ -1645,7 +1646,7 @@ function stackedWindowsForSegment(segment) {
             maxStacks: Math.max(0, ...samples.map(sample => sample.stacks)),
             start: window.start + shift, end: end + shift,
             samples,
-            teamWide,
+            teamWide, buffKey: window.buffKey, stackLimit: window.stackLimit,
             raw: window.raw ?? '',
         });
     }
@@ -1803,7 +1804,6 @@ function emptyResult() {
         memberTotals: [],
         statusDamageGaps: [],
         memberSteps:       new Map(),
-        freezes:           [],
         memberBuffWindows: new Map(),
         memberStackedBuffWindows: new Map(),
         teamWideEchoBuffs: [],

@@ -13,6 +13,7 @@ import { dirname, resolve } from 'path';
 import { isTeamWideBuff, teamWideContribution, teamWideWindowSpecs, mergeTeamBundles } from '../src/core/buffs.js';
 import { resolveTotalStats, PROP } from '../src/core/stats.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
+import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
 import { createBuild, setEcho } from '../src/core/build.js';
 import { weaponExternalGrants } from '../src/core/buffs/external-buffs.js';
 import { teamMemberBuildFor } from '../src/data/meta-loader.js';
@@ -129,6 +130,48 @@ function build(id, sonataId, rot = null, chain = 0) {
         (r2.memberStackedBuffWindows.get(1107) ?? []).every(w => !/ATK/.test(w.name) || !w.teamWide));
 }
 
+// ── one buff applied again is refreshed, never doubled (#170) ────────────────
+// Rejuvenating Glow's buff 30000007002 holds one stack per target, whoever applied it.
+{
+    const refs = JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'));
+    const GLOW = 7, BAIZHI = 1103, VERINA = 1503, CARLOTTA = 1107, SANHUA = 1102;
+    const rotationOf = (id) => refs[id]?.rotation ?? meta.characters[id].referenceRotation;
+    const runOf = (members) => {
+        const builds = Object.fromEntries(members.map(member => [member.resonatorId, member]));
+        return simulateTeamRotation({ team: { slots: members.map(member => member.resonatorId) },
+            resolveBuild: id => builds[id], dataset: d, target: TARGET, passCount: 3 });
+    };
+    const copiesHeld = (run, holder, granters, pattern) => run.memberSteps.get(holder).map(step => ({
+        open: granters.flatMap(id => run.memberStackedBuffWindows.get(id) ?? [])
+            .filter(window => window.teamWide && pattern.test(window.name) && step.startTime >= window.start && step.startTime < window.end).length,
+        paid: step.activeBuffNames.filter(name => pattern.test(name)).length,
+    }));
+    const carlotta = build(CARLOTTA, 1, rotationOf(CARLOTTA));
+    const baizhi = build(BAIZHI, GLOW, rotationOf(BAIZHI));
+    const oneHealer = copiesHeld(runOf([carlotta, baizhi]), CARLOTTA, [BAIZHI], /\+15% ATK/);
+    assert('the Intro and the rotation of one healer each open a window over Carlotta', oneHealer.some(step => step.open > 1));
+    assert('…and she holds one copy', oneHealer.every(step => step.paid <= 1));
+
+    const verina = build(VERINA, GLOW, rotationOf(VERINA));
+    const twoHealers = runOf([carlotta, baizhi, verina]);
+    const onVerina = copiesHeld(twoHealers, VERINA, [BAIZHI, VERINA], /\+15% ATK/);
+    assert('a second wearer opens a window over her own', onVerina.some(step => step.open > 1));
+    assert('…and holds one copy, her own or her teammate\'s', onVerina.every(step => step.paid <= 1));
+
+    const steps = [{ index: 0, startTime: 0, endTime: 1, stepDamage: 100, stepCrit: 100, stepNonCrit: 100,
+        resolved: { hits: [{ skill: { element: 1, skillType: 'basic' }, result: { expected: 100, crit: 100, nonCrit: 100, breakdown: {} } }] } }];
+    const damageUnder = (stackLimit, count) => {
+        const [step] = structuredClone(steps);
+        applyBuffsToSteps([step], Array.from({ length: count }, () => (
+            { start: 0, end: 5, bonusPct: 0.1, bonusKind: 'atk', stacks: 1, buffKey: 'same', stackLimit })));
+        return step.stepDamage;
+    };
+    assert('two windows of a one-stack buff pay once', Math.abs(damageUnder(1, 2) - 110) < 1e-9);
+    assert('three windows of a two-stack buff pay twice', Math.abs(damageUnder(2, 3) - 120) < 1e-9);
+    assert('Sanhua S6 keeps its own cap of 2 across her windows',
+        teamWideWindowSpecs(build(SANHUA, 1, null, 6), resonatorOf(SANHUA))[0].stackLimit === 2);
+}
+
 // ── resolveTotalStats folds an external team bundle ──────────────────────────
 {
     const carl = build(1107, 1);
@@ -198,6 +241,15 @@ function build(id, sonataId, rot = null, chain = 0) {
         (r.memberStackedBuffWindows.get(1102) ?? []).some(w => w.teamWide && /\+10% ATK/.test(w.name)));
     assert('a following Carlotta receives it in-window',
         (r.memberSteps.get(1107) ?? []).some(step => (step.activeBuffNames ?? []).some(n => /\+10% ATK · Sanhua/.test(n))));
+    // #169: Hiyuki's freezes stop the 20 s window too.
+    const hiyuki = build(1108, 1, refs['1108'].rotation);
+    const freezing = { 1102: sanhua, 1108: hiyuki };
+    const frozenRun = simulateTeamRotation({ team: { slots: [1102, 1108] }, resolveBuild: id => freezing[id], dataset: d, target: TARGET });
+    const detonation = frozenRun.memberSteps.get(1102).findLast(step => specs[0].triggerSkillKeys.includes(step.skillKey));
+    const buffedAt = frozenRun.memberSteps.get(1108).filter(step => step.activeBuffNames.some(name => /\+10% ATK · Sanhua/.test(name)));
+    assert('a 20 s team buff still pays more than 20 real seconds later, across a freeze',
+        buffedAt.some(step => step.realStartTime - detonation.realEndTime > 20)
+        && buffedAt.every(step => step.startTime - detonation.endTime < 20));
     // Baizhi S6: only her Resonance Skill drops Euphonia, and the buff lasts 20 s from
     // the pickup (#31), so it is a window. Lucy S4 waits on a status no cast names: flat.
     const baizhiBuild = build(1103, 1, null, 6);

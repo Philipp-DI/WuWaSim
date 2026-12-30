@@ -842,12 +842,13 @@ export function teamWideWindowSpecs(build, resonator) {
         if (effect.mode && effect.mode !== mode) continue;
         if (!isWindowableTeamEffect(effect)) continue;
         const scaled = scaleEffect(effect, ctx, key);
-        const { value, maxStacks } = windowSpecStacking(effect, scaled);
+        const { value, maxStacks, stackLimit } = windowSpecStacking(effect, scaled);
         if (!(value > 0)) continue;
         const kind = TEAM_EFFECT_BONUS_KIND[scaled.stat];
         specs.push({
             key,
             maxStacks,
+            stackLimit,
             label: slotLabel(key),
             bonusPct: value,
             bonusKind: kind === 'dmgType' ? 'unknown' : kind,
@@ -867,13 +868,15 @@ export function teamWideWindowSpecs(build, resonator) {
  * effect's OWN trigger (Lupa S2: each qualifying cast is one stack) is counted
  * by team-sim over the fires inside each window, so the spec carries the
  * per-stack value and the cap; the rotation-less ctx would count 0 here.
+ * An underivable count is one stack per window, and several windows still add up
+ * to the effect's own cap (`stackLimit`: Sanhua S6 2, Roccia S2 3).
  */
 function windowSpecStacking(effect, scaled) {
     const stacksPerFire = scaled.stacksSource === 'derived'
         && effect.stackTrigger?.skillType === effect.trigger?.skillType;
     return stacksPerFire
-        ? { value: effect.perStack, maxStacks: effect.maxStacks ?? 1 }
-        : { value: scaled.value ?? 0, maxStacks: 1 };
+        ? { value: effect.perStack, maxStacks: effect.maxStacks ?? 1, stackLimit: effect.maxStacks ?? 1 }
+        : { value: scaled.value ?? 0, maxStacks: 1, stackLimit: scaled.stacksUnknown ? effect.maxStacks ?? 1 : 1 };
 }
 
 /** "Chain S2" / "Inherent IH0" / "Skill node SK0" for an effect-slot key. */
