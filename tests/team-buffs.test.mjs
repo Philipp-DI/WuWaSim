@@ -359,6 +359,24 @@ function build(id, sonataId, rot = null, chain = 0) {
         real.get(CAMELLYA) > bare.get(CAMELLYA));
 }
 
+// ── an Outro that heals opens the wearer's healing set (#96) ─────────────────
+{
+    const GLOW = 7, BULING = 1307, CHISA = 1508, CARLOTTA = 1107;
+    const carlotta = build(CARLOTTA, 1, meta.characters[CARLOTTA].referenceRotation);
+    const glowAfter = (healer) => {
+        const builds = { [healer]: build(healer, GLOW, ['basic_2']), [CARLOTTA]: carlotta };
+        const run = simulateTeamRotation({ team: { slots: [healer, CARLOTTA] }, resolveBuild: id => builds[id], dataset: d, target: TARGET, passCount: 1 });
+        return { swap: run.segments.find(segment => segment.kind === 'outro').startTime,
+            windows: (run.memberStackedBuffWindows.get(healer) ?? []).filter(window => /ATK/.test(window.name)),
+            steps: run.memberSteps.get(CARLOTTA).map(step => ({ start: step.startTime, held: step.activeBuffNames.filter(name => /\+15% ATK/.test(name)).length })) };
+    };
+    const buling = glowAfter(BULING);
+    assert('Buling, who heals only in her Outro, buffs Carlotta from the first tick on',
+        buling.steps.some(step => step.held) && buling.steps.every(step => step.held === (step.start >= buling.swap + 1 - 1e-6 ? 1 : 0)));
+    assert('every tick restarts the 30 s', Math.abs(buling.windows[0].end - (buling.swap + 16 + 30)) < 1e-6);
+    assert('an Outro without a heal opens nothing', glowAfter(CHISA).windows.length === 0);
+}
+
 // ── two wielders of one team weapon grant it once (#160) ─────────────────────
 // "Effects of the same name cannot be stacked." A silent twin of the weapon,
 // without the team grant, shows what the second wielder's copy adds.

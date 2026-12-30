@@ -69,7 +69,7 @@
 
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
-import { deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
+import { computeBuffWindows, deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
 import { resolveTuneStrain } from './tune-break.js';
 import { DERIVED_SOURCE } from './buffs/external-buffs.js';
 import { resolveTotalStats } from './stats.js';
@@ -1487,6 +1487,24 @@ function simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget
 }
 
 /**
+ * An Outro that heals keeps opening the wearer's heal-triggered team buffs after
+ * the swap, once per tick (#96). Each step ends on a tick, so the windows that
+ * count casts count the heals. Suisui's and Lucielle's heals come later, off
+ * field, and have no extracted time yet (up to +3.5 % of team damage, #175).
+ */
+function accrueOutroHealWindows(sim, turn) {
+    const ticks = turn.resonator.outroHealTicks ?? [];
+    const steps = ticks.map((tick, index) => {
+        const previous = ticks[index - 1] ?? 0;
+        return { index, startTime: previous, endTime: tick, gameStartTime: previous, gameEndTime: tick, stepHeal: 1 };
+    });
+    const buffWindows = computeBuffWindows(turn.build, sim.dataset, steps)
+        .filter(window => window.teamWide && window.stacksByStepIndex);
+    accrueSegmentWindowsToTimeline(sim.timeline,
+        { resonatorId: turn.build.resonatorId, startTime: sim.cursor, simResult: { steps, buffWindows } }, turn.name);
+}
+
+/**
  * Stage: the Outro swap boundary (every member that has a successor). Fires
  * only on a FULL Concerto gauge (consumed by the cast); the readiness is
  * recorded per swap either way, and gates the segment only under
@@ -1550,6 +1568,7 @@ function recordOutroSwap(sim, turn) {
         sim.segments.push(segment);
         creditTeamGaugeIncome(sim, segment);
         accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
+        accrueOutroHealWindows(sim, turn);
         sim.firedTriggers[memberIndex].add('outro');
         outroCastGauges(sim, memberIndex, sim.cursor);
         // A cap raise the kit hangs on the OUTRO (Chisa's Resonant Thread of

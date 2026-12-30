@@ -45,6 +45,19 @@ function outroText(id) {
     return { desc, params };
 }
 
+// ── Outro heals, against the game text (#96) ─────────────────────────────────
+{
+    const ticksOf = (id) => resonatorOf(id).outroHealTicks ?? [];
+    const seconds = (id, pattern) => outroText(id).desc.match(pattern).slice(1).map(Number);
+    const [period, duration] = seconds(1103, /every (\d+)s for (\d+)s/);
+    assert('Baizhi heals every 3 s, up to her 30 s', ticksOf(1103).every((tick, index) => tick === period * (index + 1))
+        && ticksOf(1103).at(-1) === duration - period);
+    const [bulingSeconds] = seconds(1307, /per second for (\d+)s/);
+    assert('Buling heals once per second for 16 s', ticksOf(1307).length === bulingSeconds && ticksOf(1307).at(-1) === bulingSeconds);
+    const [verinaSeconds] = seconds(1503, /per second for (\d+)s/);
+    assert('Verina heals 6 times, from the swap on', ticksOf(1503).length === verinaSeconds && ticksOf(1503)[0] === 0);
+}
+
 // ── The seven own-range Outros, against the game text ────────────────────────
 {
     // Youhu: "Coordinated Attack DMG Amplified by [100%] for [28]s". The row

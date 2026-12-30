@@ -44,6 +44,7 @@ role's `ownTags` are those holder tags a buff in its own id range grants.
 Output: data/outro-buffs.json (committed).
 """
 import json
+import math
 import os
 import struct
 import sys
@@ -66,7 +67,8 @@ NAMED_CALL_OPCODES = (0x1B, 0x45, 0x46)   # Virtual / LocalVirtual / LocalFinal 
 BUFF_ADD_CALLS = ('AddBuffFromGA', '通过 ID给对象添加Buff')
 
 AMPLIFY_ON_HIT, AMPLIFY_ON_BE_HIT = 37, 38
-ADD_BUFF_TRIGGER, EXECUTE_BULLET_OR_BUFF, ADD_PASSIVE_SKILL = 2, 5, 35
+ADD_BUFF_TRIGGER, EXECUTE_DAMAGE, EXECUTE_BULLET_OR_BUFF, ADD_PASSIVE_SKILL = 2, 4, 5, 35
+HEAL = 1   # db_damage CalculateType
 ADD_BUFF_TO_ADJACENT, ADD_BUFF_BY_STACK, PERIOD_ADD_TO_ADJACENT = 24, 28, 58
 GOAL_ADD_BUFF, GOAL_REMOVE_BUFF = 0, 2
 REMOVE_IF_GIVER_LACKS_ANY, REMOVE_IF_GIVER_LACKS_ALL = 3, 4   # BuffAction types
@@ -358,8 +360,43 @@ def grant_of(row, routes, buffs):
     return grant
 
 
+def heal_ticks(reached, buffs, damage):
+    """Seconds after the Outro at which it heals: every reached row that executes
+    a heal instance, timed by the periods and expiries on its route. A tick that
+    falls exactly on its buff's expiry is left out; whether it fires is unknown."""
+    ticks = set()
+    for buff_id, routes in reached.items():
+        row = buffs[buff_id]
+        instances = [i for param in row.get('ExtraEffectParameters') or [] for i in _ids(param)]
+        if row.get('ExtraEffectID') != EXECUTE_DAMAGE \
+                or not any(damage.get(i, {}).get('CalculateType') == HEAL for i in instances):
+            continue
+        for path, edges, triggers in routes:
+            if triggers:
+                raise AssertionError('Outro heal %d waits on a trigger, which has no time here' % buff_id)
+            ticks.update(_route_times([buffs[step] for step in path], edges))
+    return sorted(round(tick, 3) for tick in ticks)
+
+
+def _route_times(rows, edges):
+    times = [0.0]
+    for row, edge in zip(rows, list(edges) + ['execute']):
+        duration = (row.get('DurationMagnitude') or [0])[0]
+        period = row.get('Period') or 0
+        if edge == 'RoutineExpirationEffects':
+            if duration < 0:
+                return []   # never expires by itself; its removal is another route
+            times = [time + duration for time in times]
+        elif edge == 'execute' and period:
+            first = 0 if row.get('BExecutePeriodicEffectOnApplication') else 1
+            times = [time + count * period for time in times
+                     for count in range(first, math.ceil(duration / period))]
+    return times
+
+
 def extract(export_root):
     db = ConfigDB(export_root)
+    damage = {int(row['Id']): row for row in db.read('db_damage', 'Damage')}
     buffs = {int(row['Id']): row for row in db.read('db_buff', 'Buff')}
     passives = {}
     for passive in db.read('db_PassiveSkill', 'PassiveSkill'):
@@ -399,6 +436,7 @@ def extract(export_root):
         own = own_granted_tags(role, grants, granters)
         resonators[str(role)] = {'skillRows': skill_rows, 'seeds': seeds,
                                  'reached': sorted(reached), 'grants': grants,
+                                 **({'healTicks': heals} if (heals := heal_ticks(reached, buffs, damage)) else {}),
                                  **({'ownTags': own} if own else {})}
     return resonators, unreached_family(buffs, resonators)
 
