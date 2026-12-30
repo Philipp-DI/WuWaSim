@@ -7,7 +7,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { allocateSubstats, allocationToSubstats, substatPool } from '../src/core/substat-allocate.js';
+import { allocateSubstats, allocationToEchoSubstats, allocationToSubstats, substatPool } from '../src/core/substat-allocate.js';
 import { createBuild, setEcho, setWeapon } from '../src/core/build.js';
 import { PROP } from '../src/core/stats.js';
 import { possibleRollsFor } from '../src/core/echo-rules.js';
@@ -110,6 +110,16 @@ function baseBuild(sonataId) {
     assert('critRate descriptor carries 2 rolls × the real average roll', cr && cr.rolls === 2 && Math.abs(cr.value - 2 * crAvg) < 1e-6);
     assert('critDmg descriptor carries 4 rolls × the real average roll', cd && cd.rolls === 4 && Math.abs(cd.value - 4 * cdAvg) < 1e-6);
     assert('zero-count stats are omitted', !subs.some(s => s.rolls === 0));
+}
+
+// ── allocationToEchoSubstats fits every roll, also with six different stats ──
+{
+    const counts = { atkFlat: 2, critDmg: 5, atkRatio: 5, 'dmgBonus.heavy': 5, 'dmgBonus.liberation': 3, critRate: 5 };
+    const echoes = allocationToEchoSubstats(counts, 'atk', d.statRanges);
+    const placed = echoes.flat().filter(sub => sub.propId === PROP.CRIT_RATE).length;
+    assert('no roll is dropped (Crit Rate used to lose two)', placed === 5 && echoes.every(subStats => subStats.length === 5));
+    assert('no echo carries one stat twice',
+        echoes.every(subStats => new Set(subStats.map(sub => `${sub.propId}:${sub.addType}`)).size === subStats.length));
 }
 
 console.log(`\nsubstat-allocate: ${passed} passed, ${failed} failed`);

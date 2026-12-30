@@ -229,22 +229,18 @@ export function allocationToEchoSubstats(counts, scaling = 'atk', statRanges, ec
         return rolls.reduce((best, roll) => Math.abs(roll - stat.value) < Math.abs(best - stat.value) ? roll : best, rolls[0]);
     };
     const perEcho = Array.from({ length: echoCount }, () => []);
-    // Stable order (highest roll-value stat first) so a truncated stat is the
-    // marginally least valuable one, not whichever happened to iterate last.
-    const entries = Object.entries(counts)
-        .filter(([, count]) => count > 0)
-        .sort((entryA, entryB) => (byKey.get(entryB[0])?.value ?? 0) - (byKey.get(entryA[0])?.value ?? 0));
+    // Most-rolled stat first, each roll on the emptiest echoes: the only order
+    // that always fits every roll (one line per stat per echo).
+    const entries = Object.entries(counts).sort(([, countA], [, countB]) => countB - countA);
     for (const [key, count] of entries) {
         const stat = byKey.get(key);
         if (!stat) continue;
-        let placed = 0;
-        for (let i = 0; i < echoCount && placed < count; i++) {
-            if (perEcho[i].length >= maxPerEcho) continue;
-            perEcho[i].push({
+        const emptiest = perEcho.filter(subStats => subStats.length < maxPerEcho).sort((subStatsA, subStatsB) => subStatsA.length - subStatsB.length);
+        for (const subStats of emptiest.slice(0, count)) {
+            subStats.push({
                 propId: stat.propId, addType: stat.addType, value: snapToRoll(stat), isPercent: stat.isPercent,
                 name: nameFor(stat.propId, stat.addType),
             });
-            placed++;
         }
     }
     return perEcho;

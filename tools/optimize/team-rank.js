@@ -23,28 +23,11 @@
  * persisted in the meta and the build materialized by "OPEN IN TEAM SIM" are
  * byte-identical.
  *
- * TEAM-CONTEXT GEAR SEARCH (2026-07-13, maintainer-directed): the weapon/
- * sonata pre-rank (metricOf) now scores candidates by TEAM total damage
- * against up to 2 real teammates (synergy-hints.js contextTeammatesFor —
- * curated teams first, else the highest tag-affinity partners), not a solo
- * sim. Fixes a confirmed bug (Chisa spot-check): a solo metric structurally
- * can't see a team-recipient mechanic (Kumokiri's max-stack All-Attribute DMG
- * Bonus; a support's team-amp sonata newly added to the pool above) — the
- * candidate whose ENTIRE value is helping teammates always lost to a purely
- * self-buffing alternative, regardless of which was actually better for the
- * team. Context teammates use a cheap, non-recursive referenceBuild() (P12's
- * anchor pattern) — not their own representativeMemberBuild, which would
- * recurse. Falls back to solo scoring only for isolated characters with no
- * tag-derived affinity at all (never a regression — they'd have gotten a
- * solo number before too). Substat co-optimization stays solo/own-damage:
- * team-wide set bonuses are flat, not substat-scaled, so this remains a fair
- * approximation without the cost of re-simulating the team per candidate
- * ROLL (that would be the "materially larger, separate capability" a true
- * team-DPS-uplift substat objective would need). Per maintainer direction,
- * the HEALER-role 'heal' substat/gear objective was ALSO dropped in favor of
- * personal damage uniformly ("healing is secondary, buffing/amping DMG is
- * the primary focus of a support unit") — a real DPS-Dealer-anchored team
- * context is what actually values a team-amp choice, not her own heal total.
+ * TEAM-CONTEXT GEAR SEARCH: weapons and sets are scored by the damage of full
+ * teams the member does well in (probeTeamsFor), because a solo sim cannot see a
+ * team buff and one short team misjudges it (#177). Trials wear the same real
+ * echoes as the result, since the main echo carries its own buff. Substats are
+ * tuned for the wielder's own damage: set bonuses do not scale with substats.
  *
  * RANKING (2026-07-12, maintainer-directed): teams are scored on a MULTI-pass
  * sim (ENERGY_PASSES) with derived openers ON (src/core/opener.js) — the
@@ -81,7 +64,8 @@ import {
     templateStats, representativeWeaponId, standardSonatasFor, candidateSonatasFor, curatedRotationFor, curatedOpenerFor, curatedModeFor,
     candidateWeaponsFor, scalingStatFor, referenceBuild,
 } from './reference-build.js';
-import { rolesOf, contextTeammatesFor } from './synergy-hints.js';
+import { rolesOf, coveredCharacters } from './synergy-hints.js';
+import { generateCandidates } from './team-enum.js';
 import { TARGET } from './sim-eval.js';
 import { pickGear } from './gear-search.js';
 
@@ -113,60 +97,82 @@ const MAX_CREDIBLE_ER = 1.8;
 // Deterministic per resonator → cache (called once per team per member).
 const _memberBuildCache = new Map();
 
-// A cheap, NON-recursive stand-in build for a gear-search CONTEXT teammate
-// (2026-07-13) — deliberately NOT representativeMemberBuild (which would
-// recurse: A's context could include B, whose own search could include A).
-// Uses reference-build.js's existing P12 anchor pattern (synthesized
-// rotation, template stats, representative weapon) — good enough to make
-// team-wide/off-field mechanics fire; this teammate's OWN gear quality isn't
-// what's under test. Memoized (module-level, unbounded by team membership —
-// same rationale as _memberBuildCache).
-const _contextBuildCache = new Map();
-function contextBuildFor(teammateId, dataset) {
-    if (_contextBuildCache.has(teammateId)) return _contextBuildCache.get(teammateId);
-    const resonator = dataset.resonators.find(resonator => resonator.id === teammateId);
-    const roles = resonator ? rolesOf(teammateId) : [];
-    const sonataId = resonator ? (candidateSonatasFor(resonator, dataset, roles)[0] ?? standardSonatasFor(resonator)[0] ?? null) : null;
-    let build = null;
-    if (resonator && sonataId != null) {
-        try {
-            // synthesizeReferenceRotation THROWS on a curated rotation with
-            // validateRotation warnings (a data-quality gate, P12 §2a.1) —
-            // this is the first caller that exercises referenceBuild()
-            // roster-wide rather than only the P12 six, so a latent bad
-            // curated entry (e.g. Denia's) surfaces here for the first time.
-            // A context teammate is a nice-to-have, not load-bearing: treat
-            // a throw as "unavailable for context" (metricOf falls back to
-            // fewer teammates, or solo) rather than crashing the whole
-            // optimizer run over one unrelated resonator's curation bug.
-            build = { ...referenceBuild({ resonator: resonator, dataset, sequenceLevel: 0, sonataId }), id: teammateId };
-        } catch { build = null; }
-    }
-    if (build && !build.rotation?.length) build = null;
-    _contextBuildCache.set(teammateId, build);
-    return build;
+/** `build` wearing one set: the set's own echoes with the template's main stats. */
+function withEchoes(build, dataset, resonator, template, sonataId, subStatsOf) {
+    const usedEchoIds = new Set();
+    return template.reduce((worn, echo, i) => {
+        const id = pickEchoId(dataset, sonataId, echo.cost, resonator.element, usedEchoIds);
+        if (id != null) usedEchoIds.add(id);
+        return setEcho(worn, i, { id, cost: echo.cost, level: 25, sonataId, mainStat: echo.mainStat, subStats: subStatsOf(echo, i) });
+    }, build);
 }
 
-// Metric a candidate (sonata × weapon) is judged by: TEAM total damage with
-// up to 2 real teammates present (contextTeammatesFor), not a solo sim — a
-// team-recipient mechanic (Kumokiri's max-stack All-Attribute DMG Bonus, a
-// support's team-amp sonata) is otherwise invisible to a solo number,
-// structurally undervaluing exactly the gear whose entire point is helping
-// teammates (2026-07-13, maintainer-confirmed via a Chisa/Kumokiri spot-
-// check). Falls back to a solo sim only when the resonator has no tag-
-// derived affinity/curated teammate at all — never regresses those cases,
-// since they'd have gotten a solo number before too. A single pass (no
-// derived openers) is enough for this RELATIVE ranking probe — the real,
-// full-fidelity number comes later from scoreTeam.
-function metricOf(build, dataset, target) {
-    const teammates = contextTeammatesFor(build.id).map(id => contextBuildFor(id, dataset)).filter(Boolean);
-    if (!teammates.length) {
-        return simulateRotation({ build, dataset, target }).totals?.damage ?? 0;
+// A teammate's stand-in build for the gear search. Not representativeMemberBuild:
+// that would recurse, since two members can be in each other's probe teams.
+const _contextBuildCache = new Map();
+function contextBuildFor(resonatorId, dataset) {
+    if (!_contextBuildCache.has(resonatorId)) _contextBuildCache.set(resonatorId, makeContextBuild(resonatorId, dataset));
+    return _contextBuildCache.get(resonatorId);
+}
+
+function makeContextBuild(resonatorId, dataset) {
+    const resonator = dataset.resonators.find(resonator => resonator.id === resonatorId);
+    const rotation = curatedRotationFor(resonatorId);
+    if (!resonator || !rotation?.length) return null;
+    const roles = rolesOf(resonatorId);
+    const template = templateStats(resonator, dataset, roles);
+    const sonataId = candidateSonatasFor(resonator, dataset, roles)[0] ?? standardSonatasFor(resonator)[0] ?? null;
+    const build = {
+        ...referenceBuild({ resonator, dataset, sequenceLevel: 0, sonataId, rotation, template }),
+        id: resonatorId, resonanceMode: curatedModeFor(resonatorId),
+    };
+    return withEchoes(build, dataset, resonator, template, sonataId, echo => echo.subStats);
+}
+
+const PROBE_TEAM_COUNT = 3;
+
+/** One team cycle; every member but `build` wears their stand-in build. */
+function probeTeam(members, build, dataset, target) {
+    return simulateTeamRotation({
+        team: { slots: members }, dataset, target, passCount: 1,
+        resolveBuild: id => (id === build?.id ? build : contextBuildFor(id, dataset)),
+    }).totals;
+}
+
+// Every candidate team, whoever it was made for, by DPS in stand-in builds.
+let _rankedTeams = null;
+function rankedCandidateTeams(dataset, target) {
+    if (_rankedTeams) return _rankedTeams;
+    const byKey = new Map(coveredCharacters().flatMap(id => generateCandidates(id)).map(({ members }) => [members.join('+'), members]));
+    _rankedTeams = [...byKey.values()]
+        .filter(members => members.every(id => contextBuildFor(id, dataset)))
+        .map(members => {
+            const { damage, gameTime } = probeTeam(members, null, dataset, target);
+            return { members, damage, dps: damage / gameTime };
+        })
+        .sort((teamA, teamB) => teamB.dps - teamA.dps);
+    return _rankedTeams;
+}
+
+const _probeTeamsCache = new Map();
+/** The member's best teams that share no other teammate, so one partner cannot decide the gear. */
+function probeTeamsFor(resonatorId, dataset, target) {
+    if (_probeTeamsCache.has(resonatorId)) return _probeTeamsCache.get(resonatorId);
+    const picked = [];
+    for (const team of rankedCandidateTeams(dataset, target)) {
+        if (picked.length === PROBE_TEAM_COUNT) break;
+        const sharesTeammate = picked.some(other => other.members.some(id => id !== resonatorId && team.members.includes(id)));
+        if (team.members.includes(resonatorId) && !sharesTeammate) picked.push(team);
     }
-    const byId = new Map([[build.id, build], ...teammates.map(teammate => [teammate.id, teammate])]);
-    const team = { slots: [build.id, ...teammates.map(teammate => teammate.id)] };
-    const result = simulateTeamRotation({ team, resolveBuild: (id) => byId.get(id) ?? null, dataset, target, passCount: 1 });
-    return result.totals?.damage ?? 0;
+    _probeTeamsCache.set(resonatorId, picked);
+    return picked;
+}
+
+/** What a gear candidate is judged by: damage against the stand-in build, averaged over the probe teams. */
+function metricOf(build, dataset, target) {
+    const teams = probeTeamsFor(build.id, dataset, target);
+    if (!teams.length) return simulateRotation({ build, dataset, target }).totals?.damage ?? 0;
+    return teams.reduce((sum, { members, damage }) => sum + probeTeam(members, build, dataset, target).damage / damage, 0) / teams.length;
 }
 
 /**
@@ -214,16 +220,8 @@ export function representativeMemberBuild(resonator, dataset) {
     const sonataPool = sonatas.length ? sonatas : [standardSonatasFor(resonator)[0]].filter(Boolean);
     const weapons = candidateWeaponsFor(resonator, dataset);
 
-    const equip = (sonataId, weaponId, subStatsOf) => {
-        let trial = setWeapon(base, weaponId);
-        template.forEach((echo, i) => {
-            trial = setEcho(trial, i, {
-                id: null, cost: echo.cost, level: 25, sonataId,
-                mainStat: echo.mainStat, subStats: subStatsOf(echo),
-            });
-        });
-        return trial;
-    };
+    const equip = (sonataId, weaponId, subStatsOf) =>
+        withEchoes(setWeapon(base, weaponId), dataset, resonator, template, sonataId, subStatsOf);
 
     // Substats are tuned for the wielder's own damage, gear is ranked by the
     // TEAM's: a team buff on a weapon or set never shows in its wielder's number.
@@ -240,16 +238,7 @@ export function representativeMemberBuild(resonator, dataset) {
     });
 
     const perEchoSubstats = allocationToEchoSubstats(best.counts, scaling, dataset.statRanges, 5, 5, dataset.echoSubStats);
-    let build = setWeapon(base, best.weaponId);
-    const usedEchoIds = new Set();
-    template.forEach((echo, i) => {
-        const id = pickEchoId(dataset, best.sonataId, echo.cost, resonator.element, usedEchoIds);
-        if (id != null) usedEchoIds.add(id);
-        build = setEcho(build, i, {
-            id, cost: echo.cost, level: 25, sonataId: best.sonataId,
-            mainStat: echo.mainStat, subStats: perEchoSubstats[i],
-        });
-    });
+    const build = equip(best.sonataId, best.weaponId, (_echo, i) => perEchoSubstats[i]);
     _memberBuildCache.set(resonator.id, build);
     return build;
 }

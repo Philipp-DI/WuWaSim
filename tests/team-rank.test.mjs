@@ -174,6 +174,14 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         weapon?.name === 'Kumokiri');
 }
 
+// ── Gear is judged in several full teams (#177) ─────────────────────────────
+// One short probe team picked a 4 s team buff for both, worse in 66 of their 69
+// suggested teams. Buling only appears in teams made for other characters.
+for (const [id, name] of [[1503, 'Verina'], [1307, 'Buling']]) {
+    const build = representativeMemberBuild(d.resonators.find(resonator => resonator.id === id), d);
+    assert(`${name} wears Rejuvenating Glow (30 s team buff)`, build.echoes.every(echo => echo.sonataId === 7));
+}
+
 // ── Every covered resonator's summarized build has fully-resolved main AND
 // sub stat NAMES — the direct client-facing contract (data/wuwa-meta.json's
 // teams.memberBuilds, which the build page now defaults a fresh resonator's

@@ -89,9 +89,16 @@ function resonatorKitText(resonator, dataset) {
     return text;
 }
 
+// Asked several times per simulated segment; the scan was a quarter of the optimizer's time.
+const _inflictsCache = new Map();
+
 /** Does this resonator's own kit inflict the given status? */
 export function inflictsStatus(resonator, dataset, statusName) {
-    return resonatorKitText(resonator, dataset).includes(String(statusName).toLowerCase());
+    const key = `${resonator?.id}|${statusName}`;
+    if (_inflictsCache.has(key)) return _inflictsCache.get(key);
+    const inflicts = resonatorKitText(resonator, dataset).includes(String(statusName).toLowerCase());
+    if (resonator?.id != null) _inflictsCache.set(key, inflicts);
+    return inflicts;
 }
 
 /**
