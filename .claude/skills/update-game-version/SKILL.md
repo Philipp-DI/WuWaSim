@@ -42,13 +42,14 @@ later one, by design.
 | `assets` | By hand until spec Phase 3 (README, "### assets"), then `update.mjs assets --version <v>`. |
 | `verify` | Anything red is reported. New content breaks tests that pin roster counts: restate a count only with the new entries named and measured in its comment. Never weaken a test or silence a check. |
 | `in-game` (USER) | Generate the checklist: every changed value on EXISTING content the stat sheet can show. The maintainer may defer it; say so in the record. |
-| `record` | `docs/history/<date>-adopt-<v>.md`. Commit only when asked (CLAUDE.md, COMMIT CONVENTIONS). |
+| `record` | `docs/history/<date>-adopt-<v>.md`, then clean up the previous version's data (below). Commit only when asked (CLAUDE.md, COMMIT CONVENTIONS). |
 
 ## The export
 
 Run it yourself (it is headless, so it can run in the background):
-`node tools/export-game.mjs [--dir <BodyType>/<Dir> …] [--for <id>]`, one
-`--dir` per new or changed resonator. It mounts the install's base paks plus
+`node tools/export-game.mjs --dir <BodyType> … [--for <id>]`, one `--dir` per
+folder under `Character/Role/` (plus any new one), into the same `exportRoot`,
+so each version overwrites the last. It mounts the install's base paks plus
 the newest hotfix lane headlessly (`tools/ue-export`, CUE4Parse; .NET 10+ SDK),
 lets each `_P` pak win, writes the manifest's files to `exportRoot`, and ends
 with `check-export.mjs`. AES keys come from FModel's `AppSettings.json`, or
@@ -61,6 +62,20 @@ English one. The nanoka portrait name hints at it (`T_IconRole_Pile_<Name>_UI`),
 the folder may be longer (3.7: Hsin is `FemaleXL/Xinyuehu` and
 `FemaleXL/XinyuehuShen`; Suoming is `FemaleS/Suoming`), and the maintainer
 confirms it in the export (`Content/Aki/Character/Role/`). Say "hypothesis" until the animation names match the kit.
+
+## Cleanup after a successful update
+
+Only once `verify` is green and the record is written, delete what is stale,
+unused or outdated:
+
+- files in `exportRoot` last written before this version's first export
+  (`find <exportRoot> -type f ! -newermt "<its start time>"`); a hotfix keeps
+  this cutoff, since it re-exports only the selection;
+- `update-game-version/staging/` and `reports/` folders of older versions;
+- any other export root made for the run.
+
+List each with its file count and size before deleting. Ask first about
+anything the export or the orchestrator did not write.
 
 ## Traps this procedure has already hit
 

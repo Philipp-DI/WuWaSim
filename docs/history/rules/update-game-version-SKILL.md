@@ -28,3 +28,11 @@ From "Traps this procedure has already hit", verbatim:
   `_P` links dangling, and FModel then mounts only 1 pak.
 
 From "Never", verbatim: "pick FModel duplicates by hand;"
+
+### 2026-12-31 — every body type is exported, not only changed resonators
+
+Older files stayed in the export root and the 4.0 export left most of it at 3.8.
+The replaced text, verbatim:
+
+`node tools/export-game.mjs [--dir <BodyType>/<Dir> …] [--for <id>]`, one
+`--dir` per new or changed resonator.

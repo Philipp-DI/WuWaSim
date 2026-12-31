@@ -110,16 +110,15 @@ USER, maintainer's machine (the game must be installed). Needed for the id-keyed
 `gauge-income`, `status-appliers`, `buff-facts`, `skill-join`,
 `actionable-times`).
 
-1. `node tools/export-game.mjs [--dir <BodyType>/<Dir> ...] [--for <id>]`, one
-   `--dir` per new or changed resonator (the game's internal names; 3.7:
-   `FemaleXL/Xinyuehu`, `FemaleXL/XinyuehuShen`, `FemaleS/Suoming`). It mounts
+1. `node tools/export-game.mjs --dir <BodyType> ... [--for <id>]`, one `--dir`
+   per folder under `Character/Role/` (plus any new one), into the same
+   `exportRoot`, so each version overwrites the last. It mounts
    the install's base paks and newest hotfix lane headlessly, writes the
    manifest's files to `exportRoot` (each `_P` copy wins), reads the client's
    C# scripts into `client-schema.json` (`tools/client-schema`), and runs
-   `check-export.mjs`. The two asset scanners read every resonator's folder, so
-   before `extract` export each body type once (`--dir FemaleM --dir FemaleXL
-   …`; a body type alone selects all its folders): folders left from an older
-   version give old timings without an error. `--all` exports every file instead.
+   `check-export.mjs`. The two asset scanners read every resonator's folder,
+   and folders left from an older version give old timings without an error.
+   `--all` exports every file instead.
 2. A pak printed NOT MOUNTED means the AES keys are stale: refresh them in
    FModel (its `AppSettings.json` is where the exporter reads them) or pass
    `--keys <json>`.
@@ -189,6 +188,11 @@ the tooltip. New or changed screens need new capture fixtures.
 
 Claude Code: write `docs/history/<date>-adopt-<version>.md` and commit per
 CLAUDE.md, COMMIT CONVENTIONS.
+
+Then, only if `verify` is green, delete the previous version's stale, unused
+and outdated data: files in `exportRoot` last written before this version's
+first export, older versions' `staging/` and `reports/`, and any other export
+root made for the run. List counts and sizes first.
 
 ## Hotfix path
 
