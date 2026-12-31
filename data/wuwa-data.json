@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2027-01-01T08:43:09.599Z",
+  "generatedAt": "2027-01-01T08:43:27.059Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -233909,6 +233909,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.4987,
         "freezeTime": 1.5016,
         "freezeSource": "FemaleM/Sanhua/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -233976,6 +233977,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8667,
         "hitTimes": [
           {
             "at": 0.9,
@@ -234107,6 +234109,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.4987,
         "freezeTime": 1.5016,
         "freezeSource": "FemaleM/Sanhua/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "lateHit"
@@ -234242,6 +234245,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8667,
         "hitTimeReason": "lateHit"
       }
     },
@@ -234774,6 +234778,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.771,
         "hitTimes": [
           {
             "at": 0.867,
@@ -235395,6 +235400,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.5131,
         "freezeTime": 3.499,
         "freezeSource": "MaleS/Lingyang/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -235462,6 +235468,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.964,
         "hitTimes": [
           {
             "at": 0.9895,
@@ -236426,6 +236433,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.9999,
         "hitTimeReason": "slowedBullet"
       },
       "forte_heavy_ha_conjuration": {
@@ -236546,6 +236554,7 @@
         "interruptLevel": 5,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 0.2333,
         "hitTimeReason": "slowedBullet"
       },
       "forte_heavy_creation_s_zenith": {
@@ -236599,6 +236608,7 @@
         "interruptLevel": 5,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8667,
         "hitTimeReason": "slowedBullet"
       }
     },
@@ -237344,6 +237354,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.6952,
         "freezeTime": 4.6863,
         "freezeSource": "FemaleS/Youhu/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -237412,6 +237423,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8695,
         "hitTimes": [
           {
             "at": 0.8005,
@@ -238264,6 +238276,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.3029,
         "freezeTime": 3.9,
         "freezeSource": "FemaleMS/Kmola/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -238379,6 +238392,7 @@
         "interruptLevel": 2,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.3385,
         "freezeTime": 3.1783,
         "freezeSource": "FemaleMS/Kmola/CommonAnim/AM_Burst02.uasset",
         "hitTimes": [
@@ -238448,6 +238462,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3999,
         "hitTimes": [
           {
             "at": 0.9335,
@@ -239158,6 +239173,7 @@
         "interruptLevel": 2,
         "staminaCost": 20,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.5,
         "freezeTime": 2.5,
         "freezeSource": "FemaleXL/TaiDaoNv/CommonAnim/AM_AttackBurst06pro.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -239593,6 +239609,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4,
         "freezeTime": 4,
         "freezeSource": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -239730,6 +239747,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 6,
         "freezeTime": 6,
         "freezeSource": "FemaleXL/TaiDaoNv/CommonAnim/AM_Burst02.uasset",
         "hitTimes": [
@@ -239803,6 +239821,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6333,
         "hitTimes": [
           {
             "at": 0.6335,
@@ -240312,6 +240331,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.4333,
         "freezeTime": 4.4333,
         "freezeSource": "FemaleXL/Luosela/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -240616,6 +240636,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3493,
         "hitTimes": [
           {
             "at": 0.6345,
@@ -240705,6 +240726,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.87,
         "hitTimes": [
           {
             "at": 0.451,
@@ -241339,6 +241361,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1,
         "hitTimes": [
           {
             "at": 1,
@@ -242215,6 +242238,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.539,
         "freezeTime": 3.5083,
         "freezeSource": "FemaleM/Maxiaofang/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -242326,6 +242350,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6687,
         "hitTimes": [
           {
             "at": 0.163,
@@ -243624,6 +243649,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.9333,
         "hitTimes": [
           {
             "at": 1,
@@ -244433,6 +244459,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0684,
         "freezeTime": 1.998,
         "freezeSource": "MaleXL/Baer/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -244518,6 +244545,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8688,
         "hitTimes": [
           {
             "at": 0.7345,
@@ -244994,6 +245022,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7485,
         "hitTimes": [
           {
             "at": 0.1065,
@@ -245527,6 +245556,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.6262,
         "freezeTime": 3.144,
         "freezeSource": "FemaleXL/ChangLi/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -245596,6 +245626,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7485,
         "hitTimes": [
           {
             "at": 0.1065,
@@ -247054,6 +247085,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.4,
         "freezeTime": 3.9333,
         "freezeSource": "MaleXL/Bulante/CommonAnim/AM_Burst.uasset",
         "hitTimeReason": "lateHit"
@@ -248324,6 +248356,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.4671,
         "freezeTime": 3.6694,
         "freezeSource": "FemaleM/Lupa/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -248426,6 +248459,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0011,
         "hitTimes": [
           {
             "at": 0.403,
@@ -248500,6 +248534,7 @@
         "interruptLevel": 11,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.5154,
         "freezeTime": 1.5,
         "freezeSource": "FemaleM/Lupa/CommonAnim/AM_SkillQte_Sp.uasset",
         "hitTimes": [
@@ -249378,6 +249413,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.5,
         "freezeTime": 3.5,
         "freezeSource": "FemaleXL/Jiabeilina/CommonAnim/AM_Burst.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -249441,6 +249477,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.402,
         "hitTimeReason": "slowedBullet"
       },
       "forte_heavy_hellstride": {
@@ -250668,6 +250705,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5,
         "freezeTime": 5,
         "freezeSource": "FemaleMS/Mone/CommonAnim/AM_Burst.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -250731,6 +250769,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3333,
         "hitTimes": [
           {
             "at": 0.6365,
@@ -250847,6 +250886,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3,
         "hitTimeReason": "slowedBullet"
       },
       "forte_heavy_tune_rupture_response_particle_jet": {
@@ -251981,6 +252021,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.3667,
         "freezeTime": 4.3667,
         "freezeSource": "FemaleZ2/AimisiGD/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch",
@@ -252065,6 +252106,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5.6667,
         "freezeTime": 5.6667,
         "freezeSource": "FemaleM/Aimisi/CommonAnim/AM_Burst02.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -252128,6 +252170,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8333,
         "hitTimes": [
           {
             "at": 0.867,
@@ -252203,6 +252246,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7667,
         "hitTimes": [
           {
             "at": 0.7,
@@ -252240,6 +252284,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0799,
         "freezeTime": 1.08,
         "freezeSource": "FemaleM/Aimisi/CommonAnim/AM_Skill03.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -252269,6 +252314,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.68,
         "freezeTime": 1.68,
         "freezeSource": "FemaleZ2/AimisiGD/CommonAnim/AM_Skill04_GD.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -252316,6 +252362,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0799,
         "freezeTime": 1.08,
         "freezeSource": "FemaleM/Aimisi/CommonAnim/AM_Skill03.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -253645,6 +253692,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.1805,
         "freezeTime": 4.1805,
         "freezeSource": "FemaleMS/Daniya/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -253733,6 +253781,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.19,
         "freezeTime": 2.19,
         "freezeSource": "FemaleMS/Daniya/CommonAnim/AM_Burst02.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -253796,6 +253845,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8002,
         "hitTimes": [
           {
             "at": 0.4705,
@@ -253862,6 +253912,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7355,
         "hitTimes": [
           {
             "at": 1.2165,
@@ -253902,6 +253953,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.19,
         "freezeTime": 2.19,
         "freezeSource": "FemaleMS/Daniya/CommonAnim/AM_Burst02.uasset",
         "hitTimeReason": "lateHit"
@@ -254671,6 +254723,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.6667,
         "freezeTime": 4.6667,
         "freezeSource": "MaleM/Jingran/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -254793,6 +254846,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1,
         "hitTimes": [
           {
             "at": 0.767,
@@ -255777,6 +255831,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.7999,
         "freezeTime": 4.8,
         "freezeSource": "FemaleXL/Anna/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -255841,6 +255896,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8,
         "hitTimes": [
           {
             "at": 0.067,
@@ -256025,6 +256081,7 @@
         "interruptLevel": 6,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.7999,
         "freezeTime": 2.8,
         "freezeSource": "FemaleXL/Anna/CommonAnim/AM_AttackAlter06pro.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -256054,6 +256111,7 @@
         "interruptLevel": 6,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.7999,
         "freezeTime": 2.8,
         "freezeSource": "FemaleXL/Anna/CommonAnim/AM_AttackAlter06pro_Low.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -256638,6 +256696,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.6641,
         "freezeTime": 1.6798,
         "freezeSource": "MaleXL/Kakaluo/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -256672,6 +256731,7 @@
         "interruptLevel": 12,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.6,
         "hitTimes": [
           {
             "at": 1.667,
@@ -256915,6 +256975,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7666,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_mercy_damage": {
@@ -257743,6 +257804,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.2651,
         "freezeTime": 3.1952,
         "freezeSource": "FemaleM/YinLin/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -257834,6 +257896,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8667,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_chameleon_cipher_damage": {
@@ -258553,6 +258616,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.8678,
         "freezeTime": 2.2334,
         "freezeSource": "MaleXL/Yuanwu/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -258623,6 +258687,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7667,
         "hitTimes": [
           {
             "at": 0.79,
@@ -259821,6 +259886,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.4,
         "freezeTime": 3.4,
         "freezeSource": "FemaleM/Jinxi/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -259892,6 +259958,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6472,
         "hitTimes": [
           {
             "at": 0.82,
@@ -260294,6 +260361,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.9,
         "freezeTime": 2.2,
         "freezeSource": "FemaleM/Jinxi/CommonAnim/AM_Skill02.uasset",
         "hitTimes": [
@@ -260372,6 +260440,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.9,
         "freezeTime": 2.2,
         "freezeSource": "FemaleM/Jinxi/CommonAnim/AM_Skill02.uasset",
         "hitTimes": [
@@ -261006,6 +261075,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.3595,
         "freezeTime": 4.3333,
         "freezeSource": "MaleM/Xiangliyao/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -261334,6 +261404,7 @@
         },
         "chainStage": 1,
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8333,
         "hitTimes": [
           {
             "at": 1.067,
@@ -262639,6 +262710,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.6667,
         "freezeTime": 3.6667,
         "freezeSource": "FemaleXL/Aogusita/CommonAnim/AM_SpAttack_Omni.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -262703,6 +262775,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.2667,
         "hitTimes": [
           {
             "at": 0.767,
@@ -263624,6 +263697,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.1181,
         "freezeTime": 3.8449,
         "freezeSource": "FemaleMS/Buling/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -263695,6 +263769,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.029,
         "hitTimes": [
           {
             "at": 1.0195,
@@ -263727,6 +263802,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.1181,
         "freezeTime": 3.8449,
         "freezeSource": "FemaleMS/Buling/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -263761,6 +263837,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.1181,
         "freezeTime": 3.8449,
         "freezeSource": "FemaleMS/Buling/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "lateHit"
@@ -264909,6 +264986,7 @@
           ]
         },
         "timingSource": "curated",
+        "bulletHoldTime": 1.6,
         "hitTimes": [
           {
             "at": 0.7335,
@@ -265003,6 +265081,7 @@
           ]
         },
         "timingSource": "curated",
+        "bulletHoldTime": 1.0505,
         "hitTimes": [
           {
             "at": 0.4855,
@@ -266105,6 +266184,7 @@
         "damageBeforeNextAtt": 1,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.7333,
         "freezeTime": 3.7333,
         "freezeSource": "FemaleM/ThunderNvzhu/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -266169,6 +266249,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6667,
         "hitTimes": [
           {
             "at": 0.7355,
@@ -266258,6 +266339,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 2.0333,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_thrum_of_all_sounds_spectro_1": {
@@ -268052,6 +268134,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5.0332,
         "freezeTime": 5.0333,
         "freezeSource": "FemaleXL/Xinyuehu/CommonAnim/AM_Burst02.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -268134,6 +268217,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.3465,
         "hitTimeReason": "hitCountMismatch"
       },
       "intro_answering_form_dmg_in_resonance_mode_unison": {
@@ -268195,6 +268279,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.2299,
         "hitTimes": [
           {
             "at": 0.3835,
@@ -268306,6 +268391,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.2299,
         "hitTimes": [
           {
             "at": 0.3835,
@@ -268390,6 +268476,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.3016,
         "hitTimeReason": "lateHit"
       },
       "intro_illumining_form_dmg_in_resonance_mode_unison": {
@@ -268451,6 +268538,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 2.5332,
         "freezeTime": 0.5,
         "freezeSource": "FemaleXL/XinyuehuShen/CommonAnim/AM_SkillQTE_Ex_Child.uasset",
         "hitTimes": [
@@ -268576,6 +268664,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 2.5332,
         "freezeTime": 0.5,
         "freezeSource": "FemaleXL/XinyuehuShen/CommonAnim/AM_SkillQTE_Ex_Child.uasset",
         "hitTimes": [
@@ -268787,6 +268876,7 @@
         "damageBeforeNextAtt": 2,
         "staminaCost": 20,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.4999,
         "freezeTime": 2.5,
         "freezeSource": "FemaleXL/XinyuehuShen/CommonAnim/AM_Skill02.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -268841,6 +268931,7 @@
         "damageBeforeNextAtt": 2,
         "staminaCost": 20,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.4999,
         "freezeTime": 2.5,
         "freezeSource": "FemaleXL/XinyuehuShen/CommonAnim/AM_Skill02.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -268898,6 +268989,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.5332,
         "freezeTime": 0.5,
         "freezeSource": "FemaleXL/XinyuehuShen/CommonAnim/AM_HoldEx.uasset",
         "hitTimes": [
@@ -269503,6 +269595,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5.5367,
         "freezeTime": 5.5368,
         "freezeSource": "FemaleS/Suoming/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -269585,6 +269678,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.4999,
         "hitTimeReason": "hitCountMismatch"
       },
       "intro_unfurled_canopy_thunder_rending": {
@@ -269646,6 +269740,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.1333,
         "hitTimeReason": "hitCountMismatch"
       },
       "intro_furled_canopy_sealed_delusion_unison": {
@@ -269707,6 +269802,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.4999,
         "hitTimeReason": "hitCountMismatch"
       },
       "intro_unfurled_canopy_whirling_thunder_unison": {
@@ -269768,6 +269864,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.1333,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_furled_canopy_sealed_delusion": {
@@ -269927,6 +270024,7 @@
         },
         "timingSource": "extracted",
         "timingProvisional": "phaseOnly",
+        "bulletHoldTime": 2.2666,
         "freezeTime": 2.2667,
         "freezeSource": "FemaleS/Suoming/CommonAnim/AM_Attack_01_SP_Loop_L.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -270473,6 +270571,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "curated",
+        "bulletHoldTime": 1.1433,
         "freezeTime": 2.2124,
         "freezeSource": "FemaleM/Yangyang/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "lateHit"
@@ -270537,6 +270636,7 @@
           ]
         },
         "timingSource": "curated",
+        "bulletHoldTime": 0.6,
         "hitTimes": [
           {
             "at": 0.6335,
@@ -271152,6 +271252,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3187,
         "freezeTime": 1.3142,
         "freezeSource": "MaleXL/Qiushui/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -271220,6 +271321,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.5903,
         "hitTimes": [
           {
             "at": 0.733,
@@ -272050,6 +272152,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7056,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_emerald_storm_finale_damage": {
@@ -272084,6 +272187,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 2.4959,
         "freezeTime": 2.9338,
         "freezeSource": "MaleXL/Jiyan/CommonAnim/AM_Burst_Attack04.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -272765,6 +272869,7 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "timingProvisional": "phaseOnly",
+        "bulletHoldTime": 2.0817,
         "freezeTime": 2.6989,
         "freezeSource": "FemaleM/Jianxin/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "lateHit"
@@ -272795,6 +272900,7 @@
         "staminaCost": 0,
         "timingSource": "extracted",
         "timingProvisional": "phaseOnly",
+        "bulletHoldTime": 2.0817,
         "freezeTime": 2.6989,
         "freezeSource": "FemaleM/Jianxin/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "lateHit"
@@ -272857,6 +272963,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0333,
         "hitTimes": [
           {
             "at": 0.7705,
@@ -273913,6 +274020,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.5087,
         "freezeTime": 3.4902,
         "freezeSource": "FemaleM/WindNvzhu/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -273982,6 +274090,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.505,
         "hitTimes": [
           {
             "at": 0.6185,
@@ -274727,6 +274836,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.5822,
         "freezeTime": 3.6614,
         "freezeSource": "FemaleM/Xiakong/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "noHitTimes"
@@ -274816,6 +274926,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7424,
         "hitTimes": [
           {
             "at": 0.667,
@@ -275572,6 +275683,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5.0102,
         "freezeTime": 5.0216,
         "freezeSource": "FemaleMS/Katixiya/CommonAnim/AM_Burst02.uasset",
         "hitTimeReason": "lateHit"
@@ -275635,6 +275747,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.5882,
         "hitTimeReason": "slowedBullet"
       },
       "intro_sword_to_call_for_freedom": {
@@ -275694,6 +275807,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7833,
         "hitTimeReason": "slowedBullet"
       },
       "forte_basic_1": {
@@ -277308,6 +277422,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.0009,
         "freezeTime": 4,
         "freezeSource": "FemaleM/Younuo/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -277377,6 +277492,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.5464,
         "hitTimes": [
           {
             "at": 0.8,
@@ -278507,6 +278623,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.8333,
         "freezeTime": 3.8333,
         "freezeSource": "MaleXL/Qiuyuan/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -278571,6 +278688,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.9333,
         "hitTimeReason": "noHitTimes"
       },
       "forte_heavy_thus_spoke_the_blade_inkwash_1": {
@@ -279570,6 +279688,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.8,
         "freezeTime": 3.8,
         "freezeSource": "FemaleMS/Xigelika/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -279634,6 +279753,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7333,
         "hitTimes": [
           {
             "at": 0.767,
@@ -280402,6 +280522,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5,
         "freezeTime": 5,
         "freezeSource": "FemaleXL/Qingxiao/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -280466,6 +280587,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.5153,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_basic_ephemeral_transcendence_1": {
@@ -280688,6 +280810,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 3,
         "freezeTime": 3,
         "freezeSource": "FemaleXL/Qingxiao/CommonAnim/AM_Skill02.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -281370,6 +281493,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3132,
         "freezeTime": 2.1489,
         "freezeSource": "FemaleM/Nvzhu/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "lateHit"
@@ -281432,6 +281556,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.9,
         "hitTimes": [
           {
             "at": 0.9335,
@@ -282416,6 +282541,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 0.9842,
         "freezeTime": 1.7624,
         "freezeSource": "FemaleS/Jueyuan/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -283375,6 +283501,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.4779,
         "freezeTime": 2.492,
         "freezeSource": "FemaleMS/Dengdeng/CommonAnim/AM_Burst.uasset",
         "hitTimes": [
@@ -283444,6 +283571,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8664,
         "hitTimes": [
           {
             "at": 0.802,
@@ -284251,6 +284379,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6,
         "hitTimes": [
           {
             "at": 1.378,
@@ -284326,6 +284455,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.3566,
         "freezeTime": 2.3595,
         "freezeSource": "FemaleM/Shouanren/CommonAnim/AM_Burst02.uasset",
         "hitTimes": [
@@ -285190,6 +285320,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.6461,
         "freezeTime": 3.6655,
         "freezeSource": "FemaleMS/Feibi/CommonAnim/AM_Burst.uasset",
         "hitTimeReason": "slowedBullet"
@@ -285253,6 +285384,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.7602,
         "hitTimeReason": "noHitTimes"
       },
       "forte_heavy_absolution_litany": {
@@ -286225,6 +286357,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.3333,
         "freezeTime": 3.3333,
         "freezeSource": "FemaleXL/Zanni/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -286285,6 +286418,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.2333,
         "freezeTime": 2.2333,
         "freezeSource": "FemaleXL/Zanni/CommonAnim/AM_Burst02_1.uasset",
         "hitTimes": [
@@ -286358,6 +286492,7 @@
           ]
         },
         "timingSource": "curated",
+        "bulletHoldTime": 1.3333,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_slash_daybreak": {
@@ -287360,6 +287495,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.8333,
         "freezeTime": 3.6667,
         "freezeSource": "FemaleM/Qianxia/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -287430,6 +287566,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6358,
         "hitTimes": [
           {
             "at": 0.667,
@@ -288811,6 +288948,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 3.7203,
         "freezeTime": 4,
         "freezeSource": "FemaleM/LinNai/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -288991,6 +289129,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3336,
         "hitTimes": [
           {
             "at": 0.9335,
@@ -290342,6 +290481,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.1139,
         "freezeTime": 4.1095,
         "freezeSource": "MaleXL/Luhesi/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -290406,6 +290546,7 @@
         },
         "timingSource": "extracted",
         "timingProvisional": "phaseOnly",
+        "bulletHoldTime": 0.3984,
         "hitTimes": [
           {
             "at": 0.4335,
@@ -292032,6 +292173,7 @@
         "damageCount": 2,
         "damageBeforeNextAtt": 2,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0666,
         "freezeTime": 1.0667,
         "freezeSource": "FemaleM/Lucy/CommonAnim/AM_Skill05.uasset",
         "hitTimes": [
@@ -292309,6 +292451,7 @@
             "freezeTime": null
           }
         ],
+        "bulletHoldTime": 0.5667,
         "hitTimes": [
           {
             "at": 0.567,
@@ -292868,6 +293011,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3667,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_woven_fairytale": {
@@ -293599,6 +293743,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4.3332,
         "freezeTime": 4.3333,
         "freezeSource": "FemaleMS/Luxier/CommonAnim/AM_Burst01.uasset",
         "hitTimeReason": "hitCountMismatch"
@@ -293655,6 +293800,7 @@
         "interruptLevel": 11,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.3332,
         "freezeTime": 0.8,
         "freezeSource": "FemaleMS/Luxier/CommonAnim/AM_Skill_QTE.uasset",
         "hitTimes": [
@@ -294372,6 +294518,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.724,
         "freezeTime": 2.419,
         "freezeSource": "FemaleM/Taohua/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -294439,6 +294586,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0332,
         "hitTimes": [
           {
             "at": 1.067,
@@ -295203,6 +295351,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.9994,
         "freezeTime": 3.2427,
         "freezeSource": "FemaleM/Micai/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -295265,6 +295414,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.9994,
         "freezeTime": 3.2427,
         "freezeSource": "FemaleM/Micai/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -295332,6 +295482,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.8667,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_chaoscleave_damage": {
@@ -296803,6 +296954,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 4,
         "freezeTime": 4,
         "freezeSource": "FemaleM/Chun/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -296872,6 +297024,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6,
         "hitTimes": [
           {
             "at": 0.69,
@@ -297550,6 +297703,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.1087,
         "freezeTime": 2.2506,
         "freezeSource": "FemaleM/DarkNvzhu/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -297617,6 +297771,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6379,
         "hitTimes": [
           {
             "at": 0.7085,
@@ -298669,6 +298824,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 1.8667,
         "freezeTime": 3.3333,
         "freezeSource": "FemaleS/Luokeke/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -298746,6 +298902,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6667,
         "hitTimes": [
           {
             "at": 0.867,
@@ -299540,6 +299697,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 2.8333,
         "freezeTime": 3.5667,
         "freezeSource": "FemaleXL/Kanteleila/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -299633,6 +299791,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.5038,
         "hitTimes": [
           {
             "at": 0.6,
@@ -299711,6 +299870,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6713,
         "hitTimeReason": "hitCountMismatch"
       },
       "forte_heavy_phantom_sting_1": {
@@ -300800,6 +300960,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6667,
         "hitTimeReason": "slowedBullet"
       },
       "intro_suite_of_immortality": {
@@ -300861,6 +301022,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 1.0018,
         "hitTimes": [
           {
             "at": 1.002,
@@ -301494,6 +301656,7 @@
         "interruptLevel": 10,
         "staminaCost": 0,
         "timingSource": "extracted",
+        "bulletHoldTime": 5,
         "freezeTime": 5,
         "freezeSource": "FemaleM/Xuanling/CommonAnim/AM_Burst01.uasset",
         "hitTimes": [
@@ -301581,6 +301744,7 @@
           ]
         },
         "timingSource": "extracted",
+        "bulletHoldTime": 0.6,
         "hitTimes": [
           {
             "at": 0.667,

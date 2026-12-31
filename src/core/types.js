@@ -101,6 +101,7 @@
  * @property {number[]} [supportIds] heal/shield rows in dataset.supportTable[resonatorId]
  * @property {number} [stepDuration] seconds until the player regains control (measured from the game's animation assets for ~95% of steps, else a per-type approximation — see docs/TIMING_MODEL.md)
  * @property {number} [freezeTime] seconds of that window where the in-game clock is stopped (measured; 0 for almost everything but a Liberation)
+ * @property {number} [bulletHoldTime] seconds of that window where every other character's bullets stand still (AbsoluteTimeStop; read by fields, off-field.js)
  * @property {string} [freezeSource] identity of the animation the freeze came from — several keys can share one, and it only freezes once per rotation
  * @property {string} [timingSource] 'extracted' | 'curated' | 'estimated'
  * @property {string} [timingProvisional] 'state' | 'phaseOnly' | 'loop' when the measured value is known to be conditional, understated, or one iteration of a held loop

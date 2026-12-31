@@ -227,56 +227,84 @@ export function computeOffFieldContribution({
  * montage destroys the live field at its first frame with "spawn child
  * bullets" set (TsAnimNotifyDestroySpecBullet), which fires ONE extra hit then.
  *
- * The field's clock is team (game) time, so a freeze pauses it.
+ * The field runs on its bullets' own clock (`fieldTimeToTeamTime`): the bullet
+ * hold of another member's cast stops it, a frozen game clock does not (#174).
  *
  * A field whose `spawnKey` is OUTRO_SWAP is spawned by its owner's Outro (#92):
  * the caller passes each Outro swap as a step with that key. Only a field with
  * `recastHit` fires the extra hit on a recast (Denia's montage destroys hers
  * with "spawn child bullets" set); any other field is simply cut.
  *
- * `overload` (Rebecca's turret, #92): a cast in `overloadTimes` while the field
+ * `overload` (Rebecca's turret, #92): a cast in `overloadCasts` while the field
  * stands ends its own hits there and starts the overload's shape (own
  * `skillKey`), after which the field is gone.
  *
  * @param {Array<{skillKey: string, startTime: number}>} steps — the owner's casts, team time
  * @param {object} field — a `fieldSummons` entry
  * @param {number} chainLevel
- * @param {number[]} [overloadTimes] — team times of the casts that overload the field
+ * @param {Array} [overloadCasts] — the casts that overload the field
+ * @param {Array} [teamCasts] — every member's casts in team-time order, each with
+ *        its `bulletHold`: the seconds it stops this field's bullets
  * @returns {Array<{time: number, recast: boolean, skillKey?: string}>} sorted by time
  */
-export function fieldHitTimes(steps, field, chainLevel = 0, overloadTimes = []) {
+export function fieldHitTimes(steps, field, chainLevel = 0, overloadCasts = [], teamCasts = steps) {
     const levels = Object.keys(field.byChain ?? {}).map(Number).filter(level => level <= chainLevel);
     const shape = { ...field, ...(levels.length ? field.byChain[Math.max(...levels)] : {}) };
     const spawns = steps.filter(step => step.skillKey === field.spawnKey)
         .sort((left, right) => left.startTime - right.startTime);
     const hits = [];
-    const timed = (start, form, end, extra) => {
+    const timed = (spawnCast, delay, form, end, extra) => {
         for (let hit = 0; hit < form.count; hit++) {
-            const time = start + form.firstHit + form.interval * hit;
-            if (time > start + form.duration + 1e-9 || time >= end - 1e-9) break;
+            const age = form.firstHit + form.interval * hit;
+            const time = fieldTimeToTeamTime(teamCasts, spawnCast, delay + age);
+            if (age > form.duration + 1e-9 || time >= end - 1e-9) break;
             hits.push({ time, recast: false, ...extra });
         }
     };
     spawns.forEach((cast, index) => {
-        const spawn = cast.startTime + Math.max(0, shape.spawnDelay - frozenSecondsOf(cast));
+        const spawn = fieldTimeToTeamTime(teamCasts, cast, shape.spawnDelay);
+        const expiry = fieldTimeToTeamTime(teamCasts, cast, shape.spawnDelay + shape.duration);
         const nextCast = spawns[index + 1]?.startTime ?? Infinity;
-        const overloadAt = field.overload ? overloadTimes.find(time =>
-            time >= spawn && time <= spawn + shape.duration && time < nextCast) : undefined;
-        if (overloadAt !== undefined) {
-            timed(spawn, shape, overloadAt, {});
-            timed(overloadAt, field.overload, nextCast, { skillKey: field.overload.skillKey });
+        const overloadCast = field.overload ? overloadCasts.find(({ startTime }) =>
+            startTime >= spawn && startTime <= expiry && startTime < nextCast) : undefined;
+        if (overloadCast) {
+            timed(cast, shape.spawnDelay, shape, overloadCast.startTime, {});
+            timed(overloadCast, 0, field.overload, nextCast, { skillKey: field.overload.skillKey });
             return;
         }
-        timed(spawn, shape, nextCast, {});
-        if (shape.recastHit && nextCast < spawn + shape.duration) hits.push({ time: nextCast, recast: true });
+        timed(cast, shape.spawnDelay, shape, nextCast, {});
+        if (shape.recastHit && nextCast < expiry) hits.push({ time: nextCast, recast: true });
     });
     return hits.sort((left, right) => left.time - right.time);
 }
 
-/** Seconds a cast stops the game clock: its animation minus its time on the team clock. */
-function frozenSecondsOf(cast) {
-    return cast.realEndTime == null ? 0
-        : (cast.realEndTime - cast.realStartTime) - (cast.endTime - cast.startTime);
+/**
+ * The team time at which a field spawned by the cast `spawn` has run `seconds`.
+ * A cast's freeze and its hold both start with its animation. A hold already
+ * running when the field spawns misses it; a cast without a recorded hold is
+ * taken to hold for as long as it freezes.
+ */
+function fieldTimeToTeamTime(teamCasts, spawn, seconds) {
+    const realStart = realStartOf(spawn);
+    let from = spawn.startTime, left = seconds;
+    for (const cast of teamCasts) {
+        if (cast.realEndTime == null || realStartOf(cast) < realStart - 1e-9) continue;
+        const running = cast.startTime - from;
+        if (left <= running) break;
+        left -= running;
+        const realSeconds = cast.realEndTime - cast.realStartTime;
+        const frozen = realSeconds - (cast.endTime - cast.startTime);
+        const spawnsHere = realStartOf(cast) <= realStart + 1e-9;
+        const held = spawnsHere ? 0 : Math.min(realSeconds, cast.bulletHold ?? frozen);
+        if (left <= realSeconds - held) return cast.startTime + Math.max(0, held + left - frozen);
+        left -= realSeconds - held;
+        from = cast.endTime;
+    }
+    return from + left;
+}
+
+function realStartOf(cast) {
+    return cast.realStartTime ?? cast.startTime;
 }
 
 /** The `spawnKey` of a field its owner's Outro swap spawns (#92). */

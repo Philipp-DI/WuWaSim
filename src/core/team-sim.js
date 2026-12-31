@@ -1222,9 +1222,10 @@ function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, seg
  * What one benched member's off-field actions land over an on-field window of
  * `segmentDuration` game seconds (computeOffFieldContribution), or null when its kit has none.
  *
- * Simplification (CLAUDE.md, "Effects exact, timing within budget"): no off-field
- * hit lands in a freeze. Cost: up to 3.4 % team damage (Zhezhi/Verina/Aemeath,
- * upper bound), over 1 %: filed as #174.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): no action
+ * lands in a freeze. Zhezhi's and Cantarella's hits are ticks of a buff, which
+ * pause with the clock (#174); the hit-triggered rest would add one hit per
+ * freeze. Cost: at most +0.24 % (Mortefi/Shorekeeper/Jiyan, 352 suggested teams).
  */
 function offFieldContributionOf(sim, offMemberIndex, windowStart, segmentDuration, memberTarget) {
     const offSlot = sim.occupied[offMemberIndex];
@@ -1367,19 +1368,38 @@ function runFieldSummons(sim, pass) {
         const own = sim.segments.filter(segment => segment.resonatorId === build.resonatorId);
         const casts = [
             ...own.filter(segment => segment.kind === SEGMENT_KIND.INTRO || segment.kind === SEGMENT_KIND.ROTATION).flatMap(segment => segment.steps),
-            ...own.filter(segment => segment.kind === SEGMENT_KIND.OUTRO).map(segment => ({ skillKey: OUTRO_SWAP, startTime: segment.startTime })),
+            ...own.filter(segment => segment.kind === SEGMENT_KIND.OUTRO).map(({ startTime, realStartTime }) => ({ skillKey: OUTRO_SWAP, startTime, realStartTime })),
         ];
+        const teamCasts = castsHoldingBulletsOf(sim, build.resonatorId);
         const from = sim.fieldPricedUntil[memberIndex];
         for (const field of resonator.fieldSummons) {
-            const overloadTimes = field.overload ? sim.segments
-                .filter(segment => segment.resonatorId === field.overload.castBy && segment.kind === field.overload.castKind)
-                .map(segment => segment.startTime) : [];
-            const hits = fieldHitTimes(casts, field, build.chain ?? 0, overloadTimes)
+            const overloadCasts = field.overload ? sim.segments
+                .filter(segment => segment.resonatorId === field.overload.castBy && segment.kind === field.overload.castKind) : [];
+            const hits = fieldHitTimes(casts, field, build.chain ?? 0, overloadCasts, teamCasts)
                 .filter(hit => hit.time >= from && hit.time < sim.cursor);
             if (hits.length) priceFieldHits(sim, memberIndex, field, hits, pass);
         }
         sim.fieldPricedUntil[memberIndex] = sim.cursor;
     });
+}
+
+/**
+ * Every on-field cast so far, with the seconds it stops `ownerId`'s bullets. The
+ * hold stops everyone's but the caster's own (client `TimeController.StopInner`, #174).
+ */
+function castsHoldingBulletsOf(sim, ownerId) {
+    return sim.segments
+        .filter(segment => segment.kind === SEGMENT_KIND.INTRO || segment.kind === SEGMENT_KIND.ROTATION)
+        .flatMap(({ resonatorId, steps }) => {
+            const skillMap = effectiveSkillMap(sim.dataset, resonatorId) ?? {};
+            return steps.map(step => ({ ...step, bulletHold: resonatorId === ownerId ? 0 : bulletHoldOf(step, skillMap[step.skillKey]) }));
+        });
+}
+
+/** A step whose animation another step already paid the freeze of (`freezeSource`) holds nothing either. */
+function bulletHoldOf(step, skillDef) {
+    const paidElsewhere = skillDef?.freezeTime > 0 && !(step.freezeTime > 0);
+    return paidElsewhere ? undefined : skillDef?.bulletHoldTime;
 }
 
 function priceFieldHits(sim, memberIndex, field, hits, pass) {

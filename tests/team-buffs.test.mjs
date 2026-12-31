@@ -442,6 +442,18 @@ function build(id, sonataId, rot = null, chain = 0) {
     assert('field hits lose the grant when it runs out between two of them',
         extra({ duration: swaps[1] - swaps[0] + 2, teamWide: true, paysOffField: true }) === '0.15,0.15,0,0');
     assert('field hits never read the owner\'s incoming grant', extra({ duration: 99, paysOffField: true }) === '0,0,0,0');
+
+    // #174: a cast holds every other member's bullets, never its caster's own.
+    const fieldTimesHeldBy = (id) => {
+        for (const def of Object.values(patched.autoSkillMap[id] ?? {})) def.bulletHoldTime = 0.1;
+        const run = runWith(ENCORE, { duration: 99 });
+        for (const def of Object.values(patched.autoSkillMap[id] ?? {})) delete def.bulletHoldTime;
+        return run.segments.filter(segment => segment.kind === 'offField').flatMap(segment => segment.steps)
+            .filter(step => step.fieldSummon === 'Thermal Field').map(step => step.startTime);
+    };
+    const own = fieldTimesHeldBy(ENCORE), held = fieldTimesHeldBy(THIRD);
+    assert('a teammate\'s hold delays a field, its owner\'s does not',
+        Math.abs(own[1] - own[0] - 1.5) < 1e-6 && held[0] === own[0] && held.at(-1) > own.at(-1) + 0.05);
 }
 
 // ── two wielders of one team weapon grant it once (#160) ─────────────────────

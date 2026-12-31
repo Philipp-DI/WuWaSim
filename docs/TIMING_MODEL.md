@@ -82,6 +82,7 @@ plus the rule that chose between them.
 | **`skillEndAt`**, **`idleReturnAt`**, `sequenceLength` | `EndSkill`, `FightStand`, asset property | The weaker terminals. `sequenceLength` includes the idle-return tail — median **+3.99s** past `skillEndAt` — and is only defensible where no terminal exists at all |
 | **`damageAt`** / **`firstDamageAt`** / **`resolvesAt`** | fire times of the bullets carrying **this key's** damage ids, in the chosen montage | When this ability's damage lands, and when it has fully resolved. 883 keys, 377 multi-instant |
 | **`freezeTime`** / **`freezeSource`** | `StateTimeStopRequest` window union / chosen montage path | Seconds where gameTime is paused, and the identity of the animation it came from — paid out once per rotation |
+| **`bulletHoldTime`** | `StateAbsoluteTimeStop` window union | Seconds this cast stops every other character's bullets (164 keys, 78 of them Intros); fields read it (#174) |
 | **`timingSource`** | join provenance | `extracted` (1,015) / `curated` (6) / `estimated` (59) |
 | **`timingProvisional`** / **`timingIsLoop`** | overrides / loop detection | `state`, `phaseOnly` or `loop`; `timingIsLoop` is separate because 3 of the 4 loop keys carry a stronger caveat that would otherwise hide it |
 | **`cooldown`** | `DT_SkillInfo.CooldownConfig.CdTime` | Ticks against gameTime |
@@ -130,7 +131,7 @@ Three deliberate choices in that block:
 | `switchBehavior` | montage `gameplay_tags` | `endsOnSwitch` / `cannotSwitch` as **timed windows**, not flags. 72 keys |
 | `isLoop`, `tapHoldRole`, `chosenAsHoldLoop` | naming convention / repeat counts | See "Loops and holds" below |
 | `hitTimes` / `hitCount` | every `ReSkillEvent` in the montage | **Montage-wide context, NOT this key's damage** — see below |
-| `freezeAnimationTime` | `AbsoluteTimeStop` | Correctly excluded from `freezeTime` |
+| `freezeAnimationTime` | ~~`AbsoluteTimeStop`~~ union of both freeze notifies | Provenance only |
 | `variants`, `montageCandidates`, `stepDurationSpread` | candidate ranking | Preserved so a state model can pick later without re-deriving |
 | `sourceMontage`, `sourceBulletId`, `route`, `genderMirroredFrom`, `leadInPhase*` | join | Provenance |
 
@@ -202,7 +203,9 @@ Bullet ids are **not** damage ids (they coincide often enough that a naive scan 
 
 **The freeze is team-wide (#62).** One member's `StateTimeStopRequest` pauses buff durations, buff ticks, skill cooldowns and passive cooldowns of every member, benched ones included, and of enemies (`TimeController`: FlowTime dilation 0 plus a buff pause lock on every entity; 3.8 scripts and 4.0 assembly agree). Not paused: the swap cooldown and enemy AI cooldowns. Co-op has no freeze. The whole team timeline runs on this clock (`team-sim.js` `sim.cursor`): buffs, enemy statuses, fields, cooldowns and gauges (#169). ~~The solo build page still ticks enemy statuses in real time (#173).~~ The solo build page prices enemy statuses on it too, and draws them in real time (`enemy-status.js` `soloStatusDamage`, #173).
 
-The second holds the owner's animation without stopping any clock, which is why 61 ordinary Intro Skills correctly contribute zero. Never union them.
+~~The second holds the owner's animation without stopping any clock~~ The second stops no clock, which is why ordinary Intro Skills (78 of them) correctly contribute zero. Never union them.
+
+**What the hold stops (#174, 4.0 client).** `TimeController.StopInner` pauses every other character and the bullets it already has in flight; the caster and its own bullets keep going, and a bullet spawned during the hold is not stopped by it. Bullet life runs on real time, not on the game clock. So a field (`fieldSummons`) runs on real time minus other members' holds (`off-field.js` `fieldTimeToTeamTime`): it hits again between the end of a hold and the end of the freeze, runs through its owner's own freeze, and waits during a teammate's Intro. Every hold and every freeze starts within 0.1 s of its animation's start, so both are counted from the step's start. A Tune Break has no recorded hold and is taken to hold for as long as it freezes.
 
 Three rules govern how a measured freeze is applied:
 

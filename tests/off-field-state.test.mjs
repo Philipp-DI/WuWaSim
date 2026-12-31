@@ -217,6 +217,9 @@ const synBuild = { resonatorId: 9999, rotation: [] };
         const frozenCast = { ...spawnAt(10), endTime: 10, realStartTime: 30, realEndTime: 30 + field.spawnDelay };
         assert('a field spawned inside its cast\'s freeze counts no frozen seconds (#169)',
             near([fieldHitTimes([frozenCast], field, 0)[0].time], [10 + field.firstHit]));
+        assert('no hold recorded for a cast: its freeze stops the field to the end',
+            near(fieldHitTimes([spawnAt(10)], field, 0, [], [spawnAt(10), { startTime: 15, endTime: 15, realStartTime: 15, realEndTime: 18 }]).map(hit => hit.time),
+                one.map(hit => hit.time)));
         assert('other casts spawn nothing', fieldHitTimes([{ skillKey: 'basic_1', startTime: 0 }], field, 0).length === 0);
     }
 }
@@ -252,17 +255,29 @@ const synBuild = { resonatorId: 9999, rotation: [] };
         assert(`turret: 70 shots every 0.2s from 0.2s (got ${plain.length})`,
             near(plain.map(hit => hit.time), Array.from({ length: 70 }, (_, k) => 10.2 + 0.2 * k))
             && plain.every(hit => (hit.skillKey ?? rebecca.skillKey) === rebecca.skillKey));
-        const lucyAtSwap = fieldHitTimes([swapAt(10)], rebecca, 0, [10]);
+        const lucyAtSwap = fieldHitTimes([swapAt(10)], rebecca, 0, [swapAt(10)]);
         assert('Lucy\'s Intro at the swap: 21 overload shots every 0.2s from 0s, nothing else',
             near(lucyAtSwap.map(hit => hit.time), Array.from({ length: 21 }, (_, k) => 10 + 0.2 * k))
             && lucyAtSwap.every(hit => hit.skillKey === rebecca.overload.skillKey));
-        const lucyLater = fieldHitTimes([swapAt(10)], rebecca, 0, [15.1]);
+        const lucyLater = fieldHitTimes([swapAt(10)], rebecca, 0, [swapAt(15.1)]);
         assert('Lucy\'s Intro mid-turret: the shots before it, then 21 overload shots',
             near(lucyLater.map(hit => hit.time), [...Array.from({ length: 25 }, (_, k) => 10.2 + 0.2 * k),
                 ...Array.from({ length: 21 }, (_, k) => 15.1 + 0.2 * k)])
             && lucyLater.filter(hit => hit.skillKey === rebecca.overload.skillKey).length === 21);
+        // #174: a hold stops everyone's bullets but the caster's own, on its own window.
+        const castAt = (startTime, gameTime, realTime, bulletHold) => ({ skillKey: 'liberation', startTime, endTime: startTime + gameTime,
+            realStartTime: startTime, realEndTime: startTime + realTime, bulletHold });
+        const turretOver = casts => fieldHitTimes([swapAt(10)], rebecca, 0, [], casts).map(hit => hit.time);
+        const early = turretOver([castAt(12.1, 0, 3, 2)]);
+        assert('a hold that ends 1s before the clock restarts lets 5 shots land inside the freeze',
+            early.length === 70 && early.filter(time => time === 12.1).length === 5 && Math.abs(early.at(-1) - 23) < 1e-6);
+        const late = turretOver([castAt(12, 1.5, 1.5, 1)]);
+        assert('a hold while the clock runs delays the turret by its length',
+            Math.abs(late.at(-1) - 25) < 1e-6 && !late.some(time => time > 12.001 && time < 13));
+        assert('a field spawned inside a hold is not stopped by it',
+            near(turretOver([castAt(10, 1.5, 1.5, 1)]), plain.map(hit => hit.time)));
         assert('Lucy\'s Intro before the turret or after it left changes nothing',
-            fieldHitTimes([swapAt(10)], rebecca, 0, [5, 30]).length === 70);
+            fieldHitTimes([swapAt(10)], rebecca, 0, [swapAt(5), swapAt(30)]).length === 70);
     }
 }
 

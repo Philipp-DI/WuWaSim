@@ -803,6 +803,8 @@ async function main() {
                 if (entry.isLoop) step.timingIsLoop = true;
                 measuredApplied++;
 
+                // How long this cast stops other members' bullets (#174); off-field.js reads it.
+                if (entry.bulletHoldTime > 0) step.bulletHoldTime = entry.bulletHoldTime;
                 if (!(entry.freezeTime > 0)) continue;
                 const source = sourceOf(entry);
                 if (!source || (entry.route === 'skillRow' && keysPerSource.get(source) > 1)) {

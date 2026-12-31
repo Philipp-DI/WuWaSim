@@ -901,6 +901,18 @@ function selectionFields({ chosen, distinct, times, hasTerminal, bySkillRow, byP
     };
 }
 
+/** Seconds the montage stops every OTHER character's bullets: the union of its AbsoluteTimeStop windows (#174). */
+function bulletHoldOf(montage) {
+    const windows = (montageMeta[montage]?.freeze_windows ?? []).filter(window => !window.stopsCombatClock)
+        .sort((left, right) => left.start - right.start);
+    let held = 0, heldUntil = 0;
+    for (const { start, dur } of windows) {
+        held += Math.max(0, start + dur - Math.max(start, heldUntil));
+        heldUntil = Math.max(heldUntil, start + dur);
+    }
+    return held > 0 ? round4(held) : undefined;
+}
+
 function timingFields(timing, chosen, damageAt = null) {
     return {
         // freezeTime is the TimeStopRequest window only — the game's own
@@ -913,6 +925,7 @@ function timingFields(timing, chosen, damageAt = null) {
         // montage_timeline.py.
         freezeTime: timing.freeze_combat_clock_s ?? null,
         freezeAnimationTime: timing.freeze_total_s ?? null,
+        bulletHoldTime: bulletHoldOf(chosen.montage),
         // The MARKERS, under the game's own names. StateNextAtt is 下一个技能
         // and its begin calls SetSkillAcceptInput(true) + CallAnimBreakPoint():
         // it is when the next skill can be QUEUED, which is not the same as the
@@ -1265,6 +1278,9 @@ const result = {
             'the animation without stopping any clock, so it is EXCLUDED and reported separately ' +
             'as freezeAnimationTime. Supersedes the HARDCODED_FREEZE_FRACTIONS estimate in sim.js ' +
             'for entries present here.',
+        bulletHoldNote: 'bulletHoldTime is the union of the AbsoluteTimeStop windows. TimeController.' +
+            'StopInner (4.0 client) stops the bullets of every character but the caster for that ' +
+            'long, whether or not the clock stops.',
         nextAttNote: 'nextAttAt is the TsAnimNotifyStateNextAtt open time and nextAttDuration is how ' +
             'long it stays open. The shipped client names that notify 下一个技能 ("next skill") and its ' +
             'begin calls SetSkillAcceptInput(true) + CallAnimBreakPoint(), so it is when the next ' +
