@@ -1398,6 +1398,17 @@ export const RESOURCE_DEFS = Object.freeze({
             'liberation_cosmos_dodge_counter', 'forte_heavy_cosmos_rupture_damage'] }],
         clearedOnSwap: true,
     }],
+    // Suisui's Floral Epistle (#175): her Drizzle hits carry it (`hitEnergy`). The Skill's
+    // +100 is buff 1110002019, sent by a montage no lane reads. Not modelled (understates):
+    // S3's +350 on Drizzle Stage 4. Not modelled (overstates): Drizzle ends, and empties it, after 15 s.
+    1110: [{
+        name: 'Floral Epistle',
+        channel: 2,
+        cap: 600,
+        gains: { skill_drizzle_stance: 100 },
+        spendAll: ['intro', 'skill_awakening_spring'],
+        clearedOnSwap: true,   // the Outro consumes it (1110002010)
+    }],
     // Augusta's Crown of Wills (#31), read from S1. "Fully restore" out of combat is
     // db_buff 1306003030-032. Not modelled (understates): +1 when the member who took
     // her Outro casts their own (1306004020).

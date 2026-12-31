@@ -38,3 +38,9 @@ when the game wants it to count. The superseded clause, as drafted in the
     Outro and off-field hits read no Outro amplify yet
 
 Shortened the same day, verbatim: "that tag marks the giver; the text says so for all five (Aemeath, Hiyuki, Hsin, Zani, Cartethyia)".
+
+## A healing Outro opens healing sets off field
+
+Until #175 (2026-12-31):
+
+| A healing Outro opens healing sets off field | Baizhi's, Verina's and Buling's Outros heal after the swap, and every tick fires the wearer's heal-triggered team grant and restarts it (#96; client code and tables). The tick times are data: `extract_outro_buffs.py heal_ticks` walks to each row that executes a heal instance (`db_damage.CalculateType` 1) and times it by the periods and expiries on its route → `resonator.outroHealTicks` → `team-sim.js accrueOutroHealWindows`. A tick exactly on its buff's expiry (Baizhi's 30 s) is left out: unknown. Off-field heals outside that walk are missing (#175) |

@@ -368,8 +368,8 @@ function build(id, sonataId, rot = null, chain = 0) {
 {
     const GLOW = 7, BULING = 1307, CHISA = 1508, CARLOTTA = 1107;
     const carlotta = build(CARLOTTA, 1, meta.characters[CARLOTTA].referenceRotation);
-    const glowAfter = (healer) => {
-        const builds = { [healer]: build(healer, GLOW, ['basic_2']), [CARLOTTA]: carlotta };
+    const glowAfter = (healer, rotation = ['basic_2']) => {
+        const builds = { [healer]: build(healer, GLOW, rotation), [CARLOTTA]: carlotta };
         const run = simulateTeamRotation({ team: { slots: [healer, CARLOTTA] }, resolveBuild: id => builds[id], dataset: d, target: TARGET, passCount: 1 });
         return { swap: run.segments.find(segment => segment.kind === 'outro').startTime,
             windows: (run.memberStackedBuffWindows.get(healer) ?? []).filter(window => /ATK/.test(window.name)),
@@ -380,6 +380,22 @@ function build(id, sonataId, rot = null, chain = 0) {
         buling.steps.some(step => step.held) && buling.steps.every(step => step.held === (step.start >= buling.swap + 1 - 1e-6 ? 1 : 0)));
     assert('every tick restarts the 30 s', Math.abs(buling.windows[0].end - (buling.swap + 16 + 30)) < 1e-6);
     assert('an Outro without a heal opens nothing', glowAfter(CHISA).windows.length === 0);
+
+    // Suisui (#175): a Plume Step per 200 Floral Epistle held at the swap, only
+    // while her Liberation's Landscape is up. Her last heal sets the buff's end.
+    const SUISUI = 1110, LANDSCAPE = 'liberation_healing_per_plume_step';
+    const lastHealAfterSwap = (rotation) => {
+        const { swap, windows } = glowAfter(SUISUI, rotation);
+        return windows.length ? Math.round((Math.max(...windows.map(window => window.end)) - 30 - swap) * 1000) / 1000 : null;
+    };
+    const drizzle = [1, 2, 3, 4].map(stage => `forte_basic_drizzle_stance_${stage}`);
+    assert('600 Floral Epistle: the third Plume Step heals 18 s after the swap',
+        lastHealAfterSwap([LANDSCAPE, 'skill_drizzle_stance', ...drizzle]) === 18);
+    assert('400 to 599: the second is the last', lastHealAfterSwap([LANDSCAPE, 'skill_drizzle_stance', ...drizzle.slice(0, 3)]) === 12);
+    assert('200 to 399: only the first', lastHealAfterSwap([LANDSCAPE, 'skill_drizzle_stance', ...drizzle.slice(0, 2)]) === 6);
+    assert('under 200: none', lastHealAfterSwap([LANDSCAPE, 'skill_drizzle_stance']) <= 0);
+    assert('Zephyr moves earn none', lastHealAfterSwap([LANDSCAPE, 'basic_zephyr_stance_1', 'basic_zephyr_stancestage_2']) <= 0);
+    assert('without the Landscape: none', lastHealAfterSwap(['skill_drizzle_stance', ...drizzle]) === null);
 
     // #171: the wearer keeps her own copy when she comes back, and pays it once.
     const builds = { [BULING]: build(BULING, GLOW, ['basic_2']), [CARLOTTA]: carlotta };

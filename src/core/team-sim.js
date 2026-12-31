@@ -80,7 +80,7 @@ import { computeOffFieldContribution, offFieldActionIsSimulable, fieldHitTimes, 
 import { computeDamage } from './formula.js';
 import { amplifyOnHit } from './skill.js';
 import { computeStateTimeline } from './rotation-state.js';
-import { stateDefsForResonator } from './rotation-rules.js';
+import { resourceDefsForResonator, stateDefsForResonator } from './rotation-rules.js';
 import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnemyStatusTimeline, distinctApplicators, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
     statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, JUST_BEFORE_SECONDS, NEGATIVE_STATUS_DEFS, tickStackKeepers,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
@@ -1502,12 +1502,12 @@ function simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget
 /**
  * An Outro that heals keeps opening the wearer's heal-triggered team buffs after
  * the swap, once per tick (#96). Each step ends on a tick, so the windows that
- * count casts count the heals. Suisui's and Lucielle's heals come later, off
- * field, and have no extracted time yet (up to +3.5 % of team damage, #175).
+ * count casts count the heals. Lucielle's Moby Jr. is unpaid: its heal runs on
+ * the server, so whether it counts as hers is unknown (#175).
  * The wearer's own copy comes from her carry, so the ticks join it (#171).
  */
 function accrueOutroHealWindows(sim, turn) {
-    const ticks = turn.resonator.outroHealTicks ?? [];
+    const ticks = paidOutroHealTicks(sim, turn);
     const steps = ticks.map((tick, index) => {
         const previous = ticks[index - 1] ?? 0;
         return { index, startTime: previous, endTime: tick, gameStartTime: previous, gameEndTime: tick, stepHeal: 1 };
@@ -1520,6 +1520,27 @@ function accrueOutroHealWindows(sim, turn) {
     if (!ticks.length || !carry.fires) return;
     const heals = ticks.map(tick => ({ gameEndTime: sim.cursor + tick, stepHeal: 1 }));
     sim.memberCarry[turn.memberIndex] = { ...carry, fires: { ...carry.fires, casts: [...carry.fires.casts, ...heals] } };
+}
+
+/**
+ * The Outro's heal ticks this swap earns. A gated Outro (Suisui's Plume Steps,
+ * `outroHealGate`) heals tick i only if the gauge she swaps out with reaches
+ * floor i, and only while the field her kit deploys is still up (`raiseGates`).
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): her return
+ * pauses the dance in game; here its later ticks still land. Cost: 0.00 % on the
+ * 8 suggested teams where she returns within 18 s (Drizzle rotation).
+ */
+function paidOutroHealTicks(sim, { memberIndex, build, resonator }) {
+    const ticks = resonator.outroHealTicks ?? [];
+    const gate = resonator.outroHealGate;
+    if (!gate) return ticks;
+    const def = resourceDefsForResonator(build.resonatorId, sim.dataset, build.chain ?? 0)
+        .find(entry => entry.channel === gate.channel);
+    const held = sim.memberCarry[memberIndex].resources?.get(def.name.toLowerCase()) ?? 0;
+    const fieldEnd = Math.max(-Infinity, ...sim.raiseGates
+        .filter(field => field.resonatorId === build.resonatorId && field.start <= sim.cursor + WINDOW_EDGE_TOLERANCE)
+        .map(field => field.end));
+    return ticks.filter((tick, index) => held >= gate.floors[index] && sim.cursor + tick <= fieldEnd + WINDOW_EDGE_TOLERANCE);
 }
 
 /**

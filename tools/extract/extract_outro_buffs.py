@@ -31,6 +31,13 @@ plus Premature/RoutineExpirationEffects, OverflowEffects and the Related*BuffId
 rows whose config runs as part of the holder. Any other routing
 effect met on the walk fails the run: an unknown edge is never guessed past.
 
+HEALS BEHIND A CUE (Suisui's Plume Steps, #175). A periodic row can execute a buff
+that only grants a tag; an ability of the same role waiting on that tag then adds
+the buffs that spawn a healing bullet. `healTicks` follows that chain by exact ids.
+Her Outro picks the periodic row by the gauge it reads (`healGate.floors`, one per
+tick) and only while she holds a tag a timed buff of hers grants (`healGate.buffId`,
+`seconds`). A gate that does not pair up one to one fails the run.
+
 WHAT IS EMITTED. Facts, not verdicts. A grant carries its raw scope
 (ElementTypes / DamageTypes / DamageSubTypes requirements), its gates (stack
 gates, target tags, receiver and source tags), the holder tags that drop or end
@@ -52,6 +59,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from configdb import ConfigDB                    # noqa: E402
+from extract_gauge_income import CHANNEL_OF       # noqa: E402
 from ue_asset import load                        # noqa: E402
 from ue_tagged import parse_datatable            # noqa: E402
 
@@ -60,7 +68,10 @@ ROLE_DIR = os.path.join('Content', 'Aki', 'Character', 'Role')
 
 OUTRO_SKILL_TAG = '角色.Common.技能通用标识.延奏技能'
 # Kismet opcodes (UE4.26 EExprToken).
+EX_INT_CONST = 0x1D
+EX_FLOAT_CONST = 0x1E
 EX_INT64_CONST = 0x35
+EX_CALL_MATH = 0x68
 NAMED_CALL_OPCODES = (0x1B, 0x45, 0x46)   # Virtual / LocalVirtual / LocalFinal function by FName
 # The two call names that ADD a buff by id. The second is a Blueprint helper
 # ("add a buff to an object by id") that Suisui's GA uses instead.
@@ -70,7 +81,8 @@ AMPLIFY_ON_HIT, AMPLIFY_ON_BE_HIT = 37, 38
 ADD_BUFF_TRIGGER, EXECUTE_DAMAGE, EXECUTE_BULLET_OR_BUFF, ADD_PASSIVE_SKILL = 2, 4, 5, 35
 HEAL = 1   # db_damage CalculateType
 ADD_BUFF_TO_ADJACENT, ADD_BUFF_BY_STACK, PERIOD_ADD_TO_ADJACENT = 24, 28, 58
-GOAL_ADD_BUFF, GOAL_REMOVE_BUFF = 0, 2
+GOAL_ADD_BUFF, GOAL_SPAWN_BULLET, GOAL_REMOVE_BUFF = 0, 1, 2
+BULLET_BUFFS_ON_VICTIM = '命中后对受击者应用GE的Id'
 REMOVE_IF_GIVER_LACKS_ANY, REMOVE_IF_GIVER_LACKS_ALL = 3, 4   # BuffAction types
 EXPIRY_EDGES = ('PrematureExpirationEffects', 'RoutineExpirationEffects', 'OverflowEffects')
 # A related row's effect/attribute config runs AS PART OF the holder buff
@@ -120,17 +132,24 @@ def ga_paths(row):
     return [path for path in (row.get('SkillGA') or {}) if not path.startswith('__')]
 
 
-def ga_literals(export_root, ga_path, buffs):
-    """[(buffId, callName)] for every int64 buff-id literal in the GA ubergraph."""
+def load_ga(export_root, ga_path):
     stem = os.path.join(export_root, ga_path.split('.')[0].replace('/Game/', 'Content/', 1))
-    asset = load(stem + '.uasset', stem + '.uexp')
+    return load(stem + '.uasset', stem + '.uexp')
+
+
+def ubergraphs(asset):
+    """(start, end) of each ubergraph's bytes in the asset's uexp."""
+    for export in asset.exports:
+        if export['object_name'].startswith('ExecuteUbergraph_'):
+            start = export['serial_offset'] - asset.total_header_size
+            yield start, start + export['serial_size']
+
+
+def ga_literals(asset, buffs):
+    """[(buffId, callName)] for every int64 buff-id literal in the GA ubergraph."""
     code = asset.uexp
     literals = []
-    for export in asset.exports:
-        if not export['object_name'].startswith('ExecuteUbergraph_'):
-            continue
-        start = export['serial_offset'] - asset.total_header_size
-        end = start + export['serial_size']
+    for start, end in ubergraphs(asset):
         for offset in range(start, end - 9):
             if code[offset] != EX_INT64_CONST:
                 continue
@@ -148,6 +167,49 @@ def _call_before(asset, code, start, offset):
         if number == 0 and index < len(asset.names):
             return asset.names[index]
     return None
+
+
+def gauge_floors(asset):
+    """{channel: ascending floors} the GA compares a gauge with: a literal gauge
+    attribute read by `GetAttributeCurrentValue`, then `GreaterEqual_FloatFloat`
+    against a float literal."""
+    code, floors = asset.uexp, {}
+    for start, end in ubergraphs(asset):
+        for offset in range(start, end - 5):
+            channel = CHANNEL_OF.get(struct.unpack_from('<i', code, offset + 1)[0])
+            if code[offset] != EX_INT_CONST or channel is None \
+                    or _call_before(asset, code, start, offset) != 'GetAttributeCurrentValue':
+                continue
+            compare = next(at for at in range(offset + 5, end - 5) if code[at] == EX_CALL_MATH
+                           and _object_name(asset, code, at + 1) == 'GreaterEqual_FloatFloat')
+            constant = code.index(bytes([EX_FLOAT_CONST]), compare + 5)
+            floors.setdefault(channel, set()).add(struct.unpack_from('<f', code, constant + 1)[0])
+    return {channel: sorted(values) for channel, values in floors.items()}
+
+
+def _object_name(asset, code, offset):
+    resolved = asset.resolve(struct.unpack_from('<i', code, offset)[0])
+    return resolved[1] if resolved else None
+
+
+def role_abilities(export_root, table):
+    """The abilities beside a role's `Data` table folder."""
+    folder = os.path.join(export_root, ROLE_DIR, os.path.dirname(table), 'Abilities')
+    for dirpath, _dirs, files in os.walk(folder):
+        for name in sorted(files):
+            if name.startswith('GA_') and name.endswith('.uasset'):
+                stem = os.path.join(dirpath, name[:-len('.uasset')])
+                yield load(stem + '.uasset', stem + '.uexp')
+
+
+def bullet_victim_buffs(export_root, table):
+    """bullet id -> the buffs its hit applies to whom it hits."""
+    stem = os.path.join(export_root, ROLE_DIR, table, 'DT_ReBulletDataMain')
+    if not os.path.exists(stem + '.uasset'):
+        return {}
+    _pkg, _props, _count, rows, _end = parse_datatable(stem + '.uasset', stem + '.uexp')
+    return {int(bullet_id): [int(x) for x in (row.get('执行逻辑') or {}).get(BULLET_BUFFS_ON_VICTIM) or []]
+            for bullet_id, row in rows.items()}
 
 
 def trigger_of(passive):
@@ -363,16 +425,73 @@ def grant_of(row, routes, buffs):
     return grant
 
 
+def executes_heal(row, damage):
+    instances = [i for param in row.get('ExtraEffectParameters') or [] for i in _ids(param)]
+    return row.get('ExtraEffectID') == EXECUTE_DAMAGE \
+        and any(damage.get(i, {}).get('CalculateType') == HEAL for i in instances)
+
+
+def cued_heal_ticks(export_root, table, reached, buffs, damage):
+    """[[seconds]] per reached periodic row whose period grants a tag that cues a
+    heal: an ability of the role waits on the tag and adds a buff that spawns a
+    bullet applying a heal to whom it hits. Fewest ticks first.
+    Simplification (CLAUDE.md, "Effects exact, timing within budget"): the heal
+    lands on the cue, not a bullet spawn later. Cost: 0.00 % on 91 Suisui teams at 0.1 s late."""
+    cues = {}
+    for buff_id in reached:
+        row = buffs[buff_id]
+        params = row.get('ExtraEffectParameters') or []
+        if row.get('Period') and row.get('ExtraEffectID') == EXECUTE_BULLET_OR_BUFF \
+                and str(params[0]) == str(GOAL_ADD_BUFF):
+            cues[buff_id] = {tag for child in _ids(params[1]) for tag in buffs[child].get('GrantedTags') or []}
+    if not any(cues.values()):
+        return []
+    healing_bullets = {bullet for bullet, applied in bullet_victim_buffs(export_root, table).items()
+                       if any(executes_heal(buffs[buff], damage) for buff in applied if buff in buffs)}
+    healing_tags = set()
+    for asset in role_abilities(export_root, table):
+        waited = set(asset.names) & set().union(*cues.values())
+        if not waited or 'WaitGameplayTagAdd' not in asset.names:
+            continue
+        added = [buffs[value] for value, call in ga_literals(asset, buffs) if call in BUFF_ADD_CALLS]
+        if any(row.get('ExtraEffectID') == EXECUTE_BULLET_OR_BUFF
+               and str(row['ExtraEffectParameters'][0]) == str(GOAL_SPAWN_BULLET)
+               and healing_bullets & set(_ids(row['ExtraEffectParameters'][1])) for row in added):
+            healing_tags |= waited
+    ticks = []
+    for buff_id, tags in cues.items():
+        if not tags & healing_tags:
+            continue
+        (path, edges, triggers), *others = reached[buff_id]
+        if triggers or others:
+            raise AssertionError('Cued Outro heal %d has a trigger or several routes' % buff_id)
+        ticks.append([round(tick, 3) for tick in _route_times([buffs[step] for step in path], edges)])
+    return sorted(ticks, key=len)
+
+
+def heal_gate(role, assets, ticks, buffs):
+    """What the Outro asks before it starts the cued heals of `ticks` (one list per
+    alternative): the gauge floor of each tick, and the timed state it must hold."""
+    floors = [entry for asset in assets for entry in gauge_floors(asset).items()]
+    names = {name for asset in assets for name in asset.names}
+    states = [row for buff_id, row in buffs.items() if str(buff_id).startswith(str(role))
+              and (row.get('DurationMagnitude') or [0])[0] > 0 and names & set(row.get('GrantedTags') or [])]
+    nested = all(ticks[-1][:index + 1] == one for index, one in enumerate(ticks))
+    if len(floors) != 1 or len(floors[0][1]) != len(ticks) or not nested or len(states) != 1:
+        raise AssertionError('role %d: the Outro heals %s do not pair with gauge floors %s and one timed state %s'
+                             % (role, ticks, floors, [int(row['Id']) for row in states]))
+    channel, values = floors[0]
+    return {'channel': channel, 'floors': values, 'buffId': int(states[0]['Id']),
+            'seconds': states[0]['DurationMagnitude'][0]}
+
+
 def heal_ticks(reached, buffs, damage):
     """Seconds after the Outro at which it heals: every reached row that executes
     a heal instance, timed by the periods and expiries on its route. A tick that
     falls exactly on its buff's expiry is left out; whether it fires is unknown."""
     ticks = set()
     for buff_id, routes in reached.items():
-        row = buffs[buff_id]
-        instances = [i for param in row.get('ExtraEffectParameters') or [] for i in _ids(param)]
-        if row.get('ExtraEffectID') != EXECUTE_DAMAGE \
-                or not any(damage.get(i, {}).get('CalculateType') == HEAL for i in instances):
+        if not executes_heal(buffs[buff_id], damage):
             continue
         for path, edges, triggers in routes:
             if triggers:
@@ -411,11 +530,12 @@ def extract(export_root):
 
     resonators = {}
     for role, rows in sorted(outro_rows(export_root).items()):
-        seeds, skill_rows = [], []
+        seeds, skill_rows, assets = [], [], []
         for table, row_id, row in rows:
             entry = {'table': table, 'skillId': int(row_id), 'abilities': [], 'startBuffs': []}
             for path in ga_paths(row):
-                literals = ga_literals(export_root, path, buffs)
+                assets.append(load_ga(export_root, path))
+                literals = ga_literals(assets[-1], buffs)
                 added = [value for value, call in literals if call in BUFF_ADD_CALLS]
                 entry['abilities'].append({
                     'path': path.split('.')[0],
@@ -437,9 +557,15 @@ def extract(export_root):
                 if gate['kind'] == 'targetTags':
                     gate['grantedBy'] = {tag: tag_holders(tag, granters) for tag in gate['tags']}
         own = own_granted_tags(role, grants, granters)
+        heals = heal_ticks(reached, buffs, damage)
+        cued = cued_heal_ticks(export_root, rows[0][0], reached, buffs, damage)
+        if heals and cued:
+            raise AssertionError('role %d: both cued and direct Outro heals' % role)
         resonators[str(role)] = {'skillRows': skill_rows, 'seeds': seeds,
                                  'reached': sorted(reached), 'grants': grants,
-                                 **({'healTicks': heals} if (heals := heal_ticks(reached, buffs, damage)) else {}),
+                                 **({'healTicks': heals} if heals else {}),
+                                 **({'healTicks': cued[-1], 'healGate': heal_gate(role, assets, cued, buffs)}
+                                    if cued else {}),
                                  **({'ownTags': own} if own else {})}
     return resonators, unreached_family(buffs, resonators)
 

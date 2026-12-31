@@ -13,7 +13,8 @@
  *                      (kind: 'amplify' on the holder's hits, 'targetAmplify' on the
  *                      enemy, 'attribute' a stat or resource)
  *   outroBuffReason:   why an Outro has neither (it grants nothing the tables state)
- *   outroHealTicks:    seconds after the Outro at which it heals (Baizhi, Verina, Buling)
+ *   outroHealTicks:    seconds after the Outro at which it heals (Baizhi, Verina, Buling, Suisui)
+ *   outroHealGate:     { channel, floors } the gauge each tick needs at the swap (Suisui)
  *
  * WHAT IS CREDITED. An amplify (ExtraEffect 37) on the hits of its holder, whose
  * scope maps to a sim category and whose gates the sim can honour or treats as
@@ -212,7 +213,7 @@ function labelOf(grant) {
     return `${grant.kind}${grant.attribute ? ` attribute ${grant.attribute}` : ''}${scope.length ? ` (${scope.join(', ')})` : ''}`;
 }
 
-/** { outroBuffs?, outroBuffRefusals?, outroBuffReason?, outroHealTicks? } for one dataset resonator. */
+/** { outroBuffs?, outroBuffRefusals?, outroBuffReason?, outroHealTicks?, outroHealGate? } for one dataset resonator. */
 export function outroBuffsFor(outroData, resonatorId) {
     const entry = outroData.resonators[String(resonatorId)];
     if (!entry) return { outroBuffReason: 'outroUnreached' };
@@ -238,6 +239,7 @@ export function outroBuffsFor(outroData, resonatorId) {
     }
     const out = {};
     if (entry.healTicks) out.outroHealTicks = entry.healTicks;
+    if (entry.healGate) out.outroHealGate = { channel: entry.healGate.channel, floors: entry.healGate.floors };
     if (outroBuffs.length) out.outroBuffs = outroBuffs;
     if (outroBuffRefusals.length) out.outroBuffRefusals = outroBuffRefusals;
     if (!outroBuffs.length && !outroBuffRefusals.length) out.outroBuffReason = 'outroGrantsNone';

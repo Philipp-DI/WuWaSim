@@ -24,7 +24,9 @@ A buff gated on tag `<role>.共鸣.共鸣N` is credited from chain N
 A damage instance (`damageEnergy`, damage id -> {channel: signed amount}) moves
 the attacker's SpecialEnergyN by its row's own SpecialEnergy1..5
 (BaseDamageComponent, data/bindata/damage.json), but only when a bullet applies
-it (`IsAddEnergy`; effect-sourced damage never moves a gauge). A row no bullet
+it (`IsAddEnergy`; effect-sourced damage never moves a gauge). An id a bullet's
+row dispatches to (`(ExecDamage <id>)`, tools/extract/damage-dispatch.mjs) lands
+from that same bullet with the same parameters, so it counts too. A row no bullet
 applies, or one with a `Condition` (the DoDamageExpression path, unverified),
 is listed under `damageEnergyRefused`.
 
@@ -55,6 +57,7 @@ from extract_gauge_income import CHANNEL_OF, MAX_CHANNEL_OF
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data')
 BAR_TABLE = 'Content/Aki/Data/Fight/UI/DT_SpecialEnergyBarInfo'
+EXEC_DAMAGE = re.compile(r'ExecDamage\s+(\d+)')
 
 
 def load_data(name):
@@ -265,6 +268,18 @@ def hit_moves(gauge_bullets, bullet_timings, hit_map):
     return moves, refused
 
 
+def dispatched(damage_ids, damage_rows):
+    """`damage_ids` with every id their rows' `(ExecDamage <id>)` reaches."""
+    reached, pending = set(damage_ids), list(damage_ids)
+    while pending:
+        condition = damage_rows.get(pending.pop(), {}).get('Condition')
+        for target in EXEC_DAMAGE.findall(str(condition or '')):
+            if target not in reached:
+                reached.add(target)
+                pending.append(target)
+    return reached
+
+
 def damage_energy(hit_ids, damage_rows, bullet_applied):
     """({damageId: {channel: amount}}, refused) for the damage ids a resonator's keys hit."""
     energy, refused = {}, []
@@ -300,7 +315,8 @@ def extract(root):
     hit_map = load_data('hit-map.json')['map']
     hits, hits_refused = hit_moves(income['bullets'], bullet_timings, hit_map)
     damage_rows = {str(row['Id']): row for row in load_data('bindata/damage.json')}
-    bullet_applied = {damage_id for ids in bullet_timings['bulletDamageIds'].values() for damage_id in ids}
+    bullet_applied = dispatched({damage_id for ids in bullet_timings['bulletDamageIds'].values()
+                                 for damage_id in ids}, damage_rows)
     skill_join = load_data('skill-join.json')['resonators']
     all_caps = load_data('forte-data.json')['_specialEnergyCaps']
     roster = sorted(load_data('wuwa-data.json')['resonators'], key=lambda entry: entry['id'])

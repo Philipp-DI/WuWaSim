@@ -56,6 +56,18 @@ function outroText(id) {
     assert('Buling heals once per second for 16 s', ticksOf(1307).length === bulingSeconds && ticksOf(1307).at(-1) === bulingSeconds);
     const [verinaSeconds] = seconds(1503, /per second for (\d+)s/);
     assert('Verina heals 6 times, from the swap on', ticksOf(1503).length === verinaSeconds && ticksOf(1503)[0] === 0);
+
+    // Suisui's Plume Steps (#175): one per Floral Epistle threshold the text names,
+    // while the Landscape her Liberation deploys is up.
+    const suisui = resonatorOf(1110);
+    const floors = [...outroText(1110).desc.matchAll(/At least (\d+) Floral Epistle/g)].map(match => Number(match[1]));
+    assert('Suisui heals every 6 s, once per Plume Step', JSON.stringify(ticksOf(1110)) === '[6,12,18]');
+    assert('her Plume Steps need the text\'s Floral Epistle', floors.length === 3
+        && suisui.outroHealGate?.channel === 2 && JSON.stringify(suisui.outroHealGate.floors) === JSON.stringify(floors));
+    assert('Floral Epistle comes from her Drizzle hits, never from Zephyr', dataset.autoSkillMap['1110']
+        .forte_basic_drizzle_stance_1.hitEnergy?.reduce((sum, hit) => sum + (hit?.[2] ?? 0), 0) === 84
+        && !dataset.autoSkillMap['1110'].basic_zephyr_stance_1.hitEnergy?.some(hit => hit?.[2]));
+    assert('no other Outro heal is gated', dataset.resonators.every(one => one.id === 1110 || !one.outroHealGate));
 }
 
 // ── The seven own-range Outros, against the game text ────────────────────────

@@ -78,6 +78,8 @@ The row before this change, verbatim:
 
 #19's teammate wiring replaces the branch's "teammates wait for #19". The row on the tip before this merge was the bullet-lane entry's row above, with #19's sentence (entry "teammates' rows wired") already in place; the only difference, verbatim: "Jinhsi's Incandescence (her 24 rows `13047{element}00{n}`; see "A team-wide gauge fills from EVERY member's segment")." in place of "Jinhsi's Incandescence, from her own Spectro hits within her segment (row `1304705001`); teammates' rows wait for team-wide income (#19)."
 
+Superseded phrase, verbatim (2026-12-31, #175): "no bullet or a `Condition` ⇒ `damageEnergyRefused`."
+
 ## A missing STATE is not one missing clause, and an aggregate is not a cause
 
 ### 2026-10-07 — condensed to current truth
