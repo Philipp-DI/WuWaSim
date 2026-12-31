@@ -81,6 +81,7 @@ function shiftFires(fires, delta) {
     return {
         types: fires.types.map(([name, time]) => [name, time + delta]),
         keys: fires.keys.map(([name, time]) => [name, time + delta]),
+        casts: (fires.casts ?? []).map(cast => ({ ...cast, gameEndTime: cast.gameEndTime + delta })),
     };
 }
 

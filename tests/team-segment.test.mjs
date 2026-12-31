@@ -125,6 +125,19 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     const withoutFire = firstHit({ ...chisaIntro.carry, fires: null });
     assert(`Chisa's Intro raises her next hit (${withoutFire} -> ${afterIntro})`, afterIntro > withoutFire * 1.02);
 
+    // #171: a set reads the same carry. Sierra Gale: +30% Aero DMG for 15 s after the Intro Skill.
+    const jiyan = { ...buildOf(1404), echoes: buildOf(1404).echoes.map(echo => ({ ...echo, sonataId: 4 })),
+        rotation: ['basic_1', 'basic_2'], rotationMeta: [{}, {}] };
+    const jiyanIntro = runSegment(SEGMENT_KIND.INTRO, { build: jiyan }, context({ startTime: 40 }), emptyCarry());
+    const introEnd = 40 + jiyanIntro.result.totals.gameTime;
+    const sierraWindow = (kind, start) => runSegment(kind, { build: jiyan }, context({ startTime: start }), jiyanIntro.carry)
+        .result.buffWindows.find(window => window.sonataId === 4 && !window.external);
+    assert('Sierra Gale runs 15 s from the Intro into the rotation',
+        Math.abs(sierraWindow(SEGMENT_KIND.ROTATION, introEnd)?.gameEnd - 15) < 1e-9);
+    assert('…keeps running off field, with what is left of it',
+        Math.abs(sierraWindow(SEGMENT_KIND.OFF_FIELD, introEnd + 10)?.gameEnd - 5) < 1e-9);
+    assert('…and is gone 15 s later', !sierraWindow(SEGMENT_KIND.OFF_FIELD, introEnd + 15));
+
     const rotation = runSegment(SEGMENT_KIND.ROTATION, { build: denia }, context({ startTime: 40 }), intro.carry);
     const lastFire = Math.max(...rotation.carry.fires.keys.map(([, time]) => time));
     assert(`fires come back on the team clock (last ${lastFire.toFixed(2)}s, segment ${rotation.result.totals.time.toFixed(2)}s from 40s)`,

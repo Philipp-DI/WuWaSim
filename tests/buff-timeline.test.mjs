@@ -63,6 +63,22 @@ function mkSteps(types) {
     assert('a non-healing rotation never gains a stack', stackTimeline(mkSteps(['basic', 'liberation']).map(s => ({ ...s, stepHeal: 0 })), { triggerTypes: ['healing'], maxStacks: 3, duration: 100 }).gains.length === 0);
 }
 
+// ── earlier casts: stacks gained before the segment keep their own lifetimes ─
+{
+    // Segment of 4 x 1s skills. Two basics ended 3s and 1s before it; duration 4,
+    // so they run out 1s and 3s into it.
+    const steps = mkSteps(['skill', 'skill', 'skill', 'skill']);
+    const earlierCasts = [{ skillType: 'basic', gameEndTime: -9 }, { skillType: 'basic', gameEndTime: -3 },
+        { skillType: 'heavy', gameEndTime: -2 }, { skillType: 'basic', gameEndTime: -1 }];
+    const spec = { triggerTypes: ['basic'], maxStacks: 3, duration: 4 };
+    const tl = stackTimeline(steps, { ...spec, earlierCasts });
+    assert(`carried stacks keep their count and run out one by one (${Object.values(tl.byStepIndex)})`,
+        JSON.stringify(Object.values(tl.byStepIndex)) === '[2,1,1,0]');
+    assert(`the window ends when the last carried stack does (${tl.end})`, tl.end === 3 && tl.gameEnd === 3);
+    const expired = stackTimeline(steps, { ...spec, earlierCasts: earlierCasts.slice(0, 1) });
+    assert('casts whose stacks ran out before the segment open nothing', expired.gains.length === 0);
+}
+
 // ── no qualifying casts → empty timeline, no active span ─────────────────────
 {
     const steps = mkSteps(['skill', 'liberation']);

@@ -15,6 +15,11 @@
  * damage path then credits `bonusPct × activeStacks(step)` instead of a flat
  * `bonusPct × maxStacks`.
  *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a stack
+ * opens at the END of its cast, where the game opens it as the cast begins
+ * (buff event 2). Cost: up to 8.3 % solo (Chixia), 1.94 % of team DPS
+ * (Lupa/Jianxin/Aemeath), over 1 %: to be filed and modelled.
+ *
  * Stacks expire independently (count of gains within the trailing `duration`
  * window, capped) — the conservative model when refresh semantics are unknown;
  * it never over-credits beyond `maxStacks`, matching the project's
@@ -40,12 +45,15 @@ const EPS = 1e-6;
  *        resonator's rotation actually healed).
  * @param {number} [spec.maxStacks=1]
  * @param {number} [spec.duration=15] — seconds each stack lives.
+ * @param {Array<{skillType, gameEndTime, stepHeal}>} [spec.earlierCasts] — casts
+ *        outside these steps, on their clock (negative = before them): a stack
+ *        gained in an earlier team segment runs on, with its own lifetime (#171).
  * @returns {{ byStepIndex: Record<number, number>, start: number, end: number,
  *          gameStart: number, gameEnd: number, gains: number[] }}
  *          byStepIndex: active stack count at each step's startTime (0 when none).
  *          start/end: active span (first gain .. last expiry); both 0 when never gained.
  */
-export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 15 } = {}) {
+export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 15, earlierCasts = [] } = {}) {
     const triggers = triggerTypes instanceof Set ? triggerTypes : new Set(triggerTypes ?? []);
     const dur = duration > 0 ? duration : Infinity;
 
@@ -56,10 +64,13 @@ export function stackTimeline(steps, { triggerTypes, maxStacks = 1, duration = 1
     // realTime display/propagation bounds (gameStart/gameEnd are what team-sim.js
     // hands to teammates). The two coincide unless a Liberation freezes the clock
     // inside this buff's span — so this is a no-op for freeze-free rotations.
-    const gameGains = [], realGains = [];
+    const qualifies = (cast) => triggers.has(cast.skillType) || (triggers.has('healing') && (cast.stepHeal ?? 0) > 0);
+    const segmentStart = steps[0]?.gameStartTime ?? steps[0]?.startTime ?? 0;
+    const gameGains = earlierCasts.filter(cast => qualifies(cast) && cast.gameEndTime + dur > segmentStart + EPS)
+        .map(cast => cast.gameEndTime);
+    const realGains = [...gameGains];
     for (const step of steps) {
-        const qualifies = triggers.has(step.skillType) || (triggers.has('healing') && (step.stepHeal ?? 0) > 0);
-        if (qualifies) {
+        if (qualifies(step)) {
             gameGains.push(step.gameEndTime ?? step.endTime);
             realGains.push(step.endTime);
         }

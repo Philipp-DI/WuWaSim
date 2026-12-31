@@ -205,8 +205,8 @@ export function simulateTeamRotation({
     // that literally fall inside its live window. Accumulation order equals
     // simulation order equals chronological order, so "already on the timeline"
     // is exactly "started before this segment plays". The wielder's own copy
-    // applies natively inside their own sim (windows re-derived per pass), so
-    // schedule application skips same-source entries — no double-count.
+    // applies natively inside their own sim (from their casts, carried across
+    // segments: #171), so schedule application skips same-source entries — no double-count.
     // The team-buff timeline context — the one shared mutable accumulator the
     // turn stages append to (accrueSegmentWindowsToTimeline /
     // accrueChainEffectWindowsToTimeline) and read back (timelineWindowsFor).
@@ -1494,6 +1494,7 @@ function simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget
  * the swap, once per tick (#96). Each step ends on a tick, so the windows that
  * count casts count the heals. Suisui's and Lucielle's heals come later, off
  * field, and have no extracted time yet (up to +3.5 % of team damage, #175).
+ * The wearer's own copy comes from her carry, so the ticks join it (#171).
  */
 function accrueOutroHealWindows(sim, turn) {
     const ticks = turn.resonator.outroHealTicks ?? [];
@@ -1505,6 +1506,10 @@ function accrueOutroHealWindows(sim, turn) {
         .filter(window => window.teamWide && window.stacksByStepIndex);
     accrueSegmentWindowsToTimeline(sim.timeline,
         { resonatorId: turn.build.resonatorId, startTime: sim.cursor, simResult: { steps, buffWindows } }, turn.name);
+    const carry = sim.memberCarry[turn.memberIndex];
+    if (!ticks.length || !carry.fires) return;
+    const heals = ticks.map(tick => ({ gameEndTime: sim.cursor + tick, stepHeal: 1 }));
+    sim.memberCarry[turn.memberIndex] = { ...carry, fires: { ...carry.fires, casts: [...carry.fires.casts, ...heals] } };
 }
 
 /**
@@ -1618,10 +1623,9 @@ function teamTuneStrainAmplify(sim, resonatorId) {
  * already drives damage scaling, so display can never disagree with damage)
  * converts to a team-time sample by pairing it with `segment.steps[i]`.
  *
- * Each segment contributes its own independent window entries (stacks
- * genuinely reset between passes — a fresh simulateRotation call per pass —
- * so entries are never merged across segments, unlike memberBuffWindows'
- * name-based concatenation).
+ * Each segment states a window still running from an earlier one again (#171).
+ * `stacksWithinLimit` pays such a pair once, which is exact only for a team-wide
+ * buff with a limit of 1 stack (all of them; tests/team-buffs.test.mjs).
  *
  * Called PER SEGMENT, in-loop, right after the segment simulates
  * (accrueSegmentBuffWindows) — the same entries feed both the display map
@@ -1653,7 +1657,8 @@ function stackedWindowsForSegment(segment) {
         // from the same raw text the timeline distribution uses.
         const teamWide = window.teamWide ?? isTeamWideBuff(window.raw ?? '');
         const samples = localSteps.map(step => ({
-            start: step.gameStartTime + shift, end: step.gameEndTime + shift,
+            start: step.gameStartTime + shift,
+            end: Math.max(step.gameStartTime, Math.min(step.gameEndTime, window.end)) + shift,
             stacks: windowStacksAtStep(richWindow, step),
         }));
         // A TEAM-WIDE buff whose life outlasts the wielder's own segment
@@ -1679,7 +1684,7 @@ function stackedWindowsForSegment(segment) {
             name: window.label, sonataName: window.sonataName, trigger: window.trigger,
             bonusPct: window.bonusPct, bonusKind: window.bonusKind, element: window.element, dmgType: window.dmgType,
             maxStacks: Math.max(0, ...samples.map(sample => sample.stacks)),
-            start: window.start + shift, end: end + shift,
+            start: Math.max(window.start, localSteps[0].gameStartTime) + shift, end: end + shift,
             samples,
             teamWide, buffKey: window.buffKey, stackLimit: window.stackLimit,
             raw: window.raw ?? '',

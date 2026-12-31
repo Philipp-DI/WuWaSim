@@ -1179,7 +1179,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // keeps its first applier's value.
     const buffWindows = [
         ...(externalBuffWindows ?? []).map(window => windowOnSegmentTime(window, steps)),
-        ...computeBuffWindows(build, dataset, steps, enemyStatuses, derivedSources),
+        ...computeBuffWindows(build, dataset, steps, enemyStatuses, derivedSources, carryInFires?.casts),
     ];
 
     // Apply conditional buffs to step damage. A buff window affects a step if
@@ -1272,7 +1272,13 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // The trigger-fire ledger this rotation ENDS with, in local gameTime, so
         // a caller running consecutive segments (team-sim's passes) can hand it
         // back as `carryInFires` shifted into the next segment's frame.
-        fires: { types: [...lastFireEndByType], keys: [...lastFireEndByKey] },
+        // `casts` lists every cast, because a set's stacks are counted from each
+        // cast and heal, not from the last one (buff-timeline.js, #171).
+        fires: {
+            types: [...lastFireEndByType], keys: [...lastFireEndByKey],
+            casts: [...(carryInFires?.casts ?? []),
+                ...steps.map(({ skillType, gameEndTime, stepHeal }) => ({ skillType, gameEndTime, stepHeal }))],
+        },
         // The gauge levels this rotation ENDS holding, for the same reason:
         // the caller hands them to the next segment as `carryInResources`.
         // Unlike `fires` these carry no timestamps, so nothing has to be

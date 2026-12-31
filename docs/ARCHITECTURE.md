@@ -463,7 +463,7 @@ durations are unparsed; the opener filler weaves no real combos. Open work lives
 | `stepDuration`, `freezeTime` | `resolveStepDuration`, `resolveFreezeSchedule` (`sim.js`); measured values in `data/actionable-times.json` (`TIMING_MODEL.md`) |
 | effectStacks | `build.effectStacks`, read first by `buffs.js scaleEffect` |
 | consumption-scoped effect | `stackTrigger: { type: 'resource', consumed: true }` |
-| stack ramp | `buffs/buff-timeline.js stackTimeline` |
+| stack ramp | `buffs/buff-timeline.js stackTimeline`; in a team it also counts the wearer's earlier casts (`carry.fires.casts`, #171) |
 | team buff timeline | `sim.timeline`, read by `timelineWindowsFor` into `externalBuffWindows` (`team-sim.js` → `simulateRotation`) |
 | opener / filler / gated | `opener.js`, enabled by `deriveOpeners` |
 | Concerto handoff | `enforceConcerto` (opt-in damage gating) |

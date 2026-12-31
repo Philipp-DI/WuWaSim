@@ -305,7 +305,8 @@ export function applyBuffsToSteps(steps, buffWindows) {
 // listing several triggers (e.g. "Basic OR Heavy Attack") is grouped into ONE
 // window over the UNION of triggers so its bonus is credited once, not per
 // trigger phrase.
-export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, derivedSources = {}) {
+// `earlierCasts` are the wielder's casts in earlier team segments (stackTimeline).
+export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, derivedSources = {}, earlierCasts = []) {
     if (!steps.length) return [];
 
     // Find active conditional buffs from the resolved sonata metadata.
@@ -446,7 +447,7 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
         // Stack timeline: per-step active stack count (ramp + decay + cap),
         // built over the union of the buff's triggers. A trigger never cast in
         // the rotation contributes nothing (gains.length === 0).
-        const timeline = stackTimeline(steps, { triggerTypes: realTriggers, maxStacks: buff.stacks ?? 1, duration: buff.duration ?? 15 });
+        const timeline = stackTimeline(steps, { triggerTypes: realTriggers, maxStacks: buff.stacks ?? 1, duration: buff.duration ?? 15, earlierCasts });
         if (timeline.gains.length === 0) continue;
         windows.push({ ...meta, start: timeline.start, end: timeline.end,
             gameStart: timeline.gameStart, gameEnd: timeline.gameEnd, stacksByStepIndex: timeline.byStepIndex });

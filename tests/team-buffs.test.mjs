@@ -15,8 +15,9 @@ import { resolveTotalStats, PROP } from '../src/core/stats.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
 import { createBuild, setEcho } from '../src/core/build.js';
-import { weaponExternalGrants } from '../src/core/buffs/external-buffs.js';
+import { weaponExternalGrants, sonataExternalGrants } from '../src/core/buffs/external-buffs.js';
 import { teamMemberBuildFor } from '../src/data/meta-loader.js';
+import { parseSonataBuffs } from '../src/core/buffs/sonata-buffs.js';
 import { applyTeamRecipe } from '../src/ui/components/build-editor/suggested-teams-panel.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -378,6 +379,37 @@ function build(id, sonataId, rot = null, chain = 0) {
         buling.steps.some(step => step.held) && buling.steps.every(step => step.held === (step.start >= buling.swap + 1 - 1e-6 ? 1 : 0)));
     assert('every tick restarts the 30 s', Math.abs(buling.windows[0].end - (buling.swap + 16 + 30)) < 1e-6);
     assert('an Outro without a heal opens nothing', glowAfter(CHISA).windows.length === 0);
+
+    // #171: the wearer keeps her own copy when she comes back, and pays it once.
+    const builds = { [BULING]: build(BULING, GLOW, ['basic_2']), [CARLOTTA]: carlotta };
+    const run = simulateTeamRotation({ team: { slots: [BULING, CARLOTTA] }, resolveBuild: id => builds[id], dataset: d, target: TARGET, passCount: 2 });
+    const own = run.segments.filter(segment => segment.resonatorId === BULING && segment.pass === 1 && ['intro', 'rotation'].includes(segment.kind))
+        .flatMap(segment => segment.steps);
+    assert('Buling comes back within the 30 s and holds her own ATK buff once',
+        own.length === 2 && own.every(step => step.activeBuffNames.filter(name => /\+15% ATK/.test(name)).length === 1));
+}
+
+// A wearer states a running team buff again in each segment, so one that stacks would pay its carried stacks twice.
+{
+    const stacking = d.sonatas.flatMap(sonata => sonata.tiers.flatMap(tier =>
+        parseSonataBuffs(tier, sonataExternalGrants(d, sonata.id, tier.pieces))
+            .filter(buff => (buff.teamWide ?? isTeamWideBuff(buff.raw)) && buff.stacks > 1).map(() => sonata.name)));
+    assert(`no team-wide set buff stacks (${stacking})`, stacking.length === 0);
+}
+
+// ── a set window cut by a swap runs on, on screen and for the wearer (#171) ──
+{
+    const SIERRA = 4, JIYAN = 1404, SANHUA = 1102;
+    const builds = { [SANHUA]: build(SANHUA, 1, ['basic_1']), [JIYAN]: build(JIYAN, SIERRA, meta.teams.memberBuilds[JIYAN].rotation) };
+    const run = simulateTeamRotation({ team: { slots: [SANHUA, JIYAN] }, resolveBuild: id => builds[id], dataset: d, target: TARGET, passCount: 2 });
+    for (const intro of run.segments.filter(segment => segment.kind === 'intro' && segment.resonatorId === JIYAN)) {
+        const rotation = run.segments.find(segment => segment.kind === 'rotation' && segment.resonatorId === JIYAN && segment.pass === intro.pass);
+        const held = rotation.steps.filter(step => step.activeBuffNames.includes('+30% Aero DMG'));
+        assert(`Sierra Gale covers exactly the casts that start within 15 s of the Intro (${held.length} of ${rotation.steps.length})`,
+            held.length > 0 && rotation.steps.every(step => held.includes(step) === step.startTime < intro.endTime + 15 - 1e-6));
+        const strip = run.memberStackedBuffWindows.get(JIYAN).find(window => window.maxStacks > 0 && window.start >= intro.endTime - 1e-6);
+        assert('…and its strip is drawn on that segment only', strip.name === '+30% Aero DMG' && strip.end <= Math.min(intro.endTime + 15, rotation.endTime) + 1e-6);
+    }
 }
 
 // ── two wielders of one team weapon grant it once (#160) ─────────────────────
