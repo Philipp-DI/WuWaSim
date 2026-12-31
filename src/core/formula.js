@@ -187,6 +187,34 @@ export function computeDamage({ stats, skill, target, context = {} }) {
     };
 }
 
+/**
+ * What extra stats, held only while this hit lands (a buff window), do to its
+ * damage: one factor per branch, each stat added into the bucket computeDamage
+ * gives it. `breakdown` is the hit's own.
+ *
+ * @param {object} breakdown
+ * @param {{ atk?: number, critDmg?: number, dmgBonus?: number, amplify?: number }} extra - `atk` in points, the rest fractions
+ * @returns {{ expected: number, crit: number, nonCrit: number }}
+ */
+export function extraStatFactors(breakdown, { atk = 0, critDmg = 0, dmgBonus = 0, amplify = 0 }) {
+    const nonCrit = baseDmgGrowth(breakdown, atk)
+        * (1 + dmgBonus / (1 + (breakdown.dmgBonus ?? 0)))
+        * (1 + amplify / (1 + (breakdown.amplify ?? 0)));
+    if (!critDmg || breakdown.dmgType === 'tune_rupture') return { expected: nonCrit, crit: nonCrit, nonCrit };
+    return {
+        expected: nonCrit * (1 + breakdown.critRate * critDmg / breakdown.critMult.expected),
+        crit: nonCrit * (1 + critDmg / breakdown.critMult.rolled),
+        nonCrit,
+    };
+}
+
+function baseDmgGrowth(breakdown, atk) {
+    if (!atk || breakdown.scalingKey !== 'atk') return 1;
+    const { scale, multiplier, flat, scalingRatio } = breakdown;
+    const beforeFlatBonus = scale * multiplier + flat;
+    return beforeFlatBonus > 0 ? 1 + atk * (1 + scalingRatio) * multiplier / beforeFlatBonus : 1;
+}
+
 // The crit a hit rolls: a kit's fixed values replace the wielder's, Tune
 // Rupture DMG has none at all, anything else keeps its ordinary crit.
 function critOf(context, dmgType, ordinary) {

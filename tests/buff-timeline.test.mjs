@@ -6,6 +6,7 @@
 
 import { stackTimeline, groupStackingBuffs } from '../src/core/buffs/buff-timeline.js';
 import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
+import { computeDamage } from '../src/core/formula.js';
 
 let passed = 0, failed = 0;
 function assert(name, cond) { if (cond) passed++; else { failed++; console.error(`  ✗ FAIL: ${name}`); } }
@@ -161,12 +162,6 @@ function mkSteps(types) {
     assert('a mixed-element step pays each hit its own element',
         Math.abs(mixed.stepDamage - (130 + 115)) < 1e-9);
 
-    // An element-less window is a whole-step multiplier, unchanged.
-    const flat = stepFor([GLACIO]);
-    applyBuffsToSteps([flat], [{ bonusKind: 'atk', element: null, bonusPct: 0.20, start: 0, end: 10 }]);
-    assert('an element-less window still multiplies the whole step',
-        Math.abs(flat.stepDamage - 120) < 1e-9);
-
     // A step nothing applies to is left alone, not zeroed.
     const untouched = stepFor([GLACIO]);
     applyBuffsToSteps([untouched], [window(SPECTRO, 0.15)]);
@@ -195,7 +190,7 @@ function mkSteps(types) {
     applyBuffsToSteps([dmgType], [{ bonusKind: 'dmgType', element: null, dmgType: 'skill', bonusPct: 0.20, start: 0, end: 10 }]);
     assert('a DMG-type window adds into the same bucket', Math.abs(dmgType.stepDamage - 100 * 1.32 / 1.12) < 1e-9);
 
-    // An amplify window stays its own multiplicative layer.
+    // An amplify window multiplies the DMG bonus bucket (x1.20).
     const amplify = stepOf(hitWith(0.12));
     applyBuffsToSteps([amplify], [{ bonusKind: 'amplify', element: null, dmgType: null, bonusPct: 0.20, start: 0, end: 10 }]);
     assert('an amplify window still multiplies (x1.20)', Math.abs(amplify.stepDamage - 120) < 1e-9);
@@ -204,10 +199,48 @@ function mkSteps(types) {
     // the second hit (dmgBonus 0.32) sits under a window that the first misses.
     const split = stepOf(hitWith(0.12, [
         { offset: 0, expected: 50, crit: 100, nonCrit: 25 },
-        { offset: 2, expected: 50, crit: 100, nonCrit: 25, dmgBonus: 0.32 },
+        { offset: 2, expected: 50, crit: 100, nonCrit: 25, breakdown: { dmgBonus: 0.32 } },
     ]));
     applyBuffsToSteps([split], [fusion(0.20, { start: 1 })]);
     assert('a split row reads each hit\'s own DMG bonus', Math.abs(split.stepDamage - (50 + 50 * 1.52 / 1.32)) < 1e-9);
+}
+
+// -- A window prices a STAT as the formula does (#145) ------------------------
+// Every window adds into the bucket its stat has in computeDamage, so a hit
+// under a window equals the same hit computed with the stat already on it.
+{
+    const FUSION = 2, AERO = 4;
+    const target = { level: 90, atkLv: 90, resistances: {} };
+    const stats = { atk: 2300, hp: 20000, critRate: 0.6, critDmg: 2.4, dmgBonusByElement: { 2: 0.4 }, dmgBonusBySkillType: {},
+        breakdown: { atkBase: 1000 } };
+    const context = { amplify: 0.3 };
+    const damageOf = (skill, { statDelta = {}, contextDelta = {} } = {}) => computeDamage({ target, skill,
+        stats: { ...stats, ...statDelta }, context: { ...context, ...contextDelta } });
+    const priced = (skill, buffWindow) => {
+        const result = damageOf(skill);
+        const step = { index: 0, startTime: 0, endTime: 1, stepDamage: result.expected, stepCrit: result.crit, stepNonCrit: result.nonCrit,
+            resolved: { hits: [{ skill, result }] } };
+        applyBuffsToSteps([step], [{ element: null, dmgType: null, bonusPct: 0.2, start: 0, end: 10, ...buffWindow }], stats);
+        return step;
+    };
+    const same = (step, result) => ['Damage', 'Crit', 'NonCrit'].every((name, index) =>
+        Math.abs(step[`step${name}`] - [result.expected, result.crit, result.nonCrit][index]) < 1e-6);
+    const hit = { skillType: 'skill', dmgType: 'skill', multiplier: 1.5, scaling: 'atk', element: FUSION, flat: 100 };
+
+    assert('+20 % ATK adds 20 % of BASE ATK (1000 of 2300), not 20 % damage',
+        same(priced(hit, { bonusKind: 'atk' }), damageOf(hit, { statDelta: { atk: 2500 } })));
+    const hpHit = { ...hit, scaling: 'hp' };
+    assert('an ATK window pays no HP-scaling hit', same(priced(hpHit, { bonusKind: 'atk' }), damageOf(hpHit)));
+    assert('a Crit. DMG window adds into the crit term',
+        same(priced(hit, { bonusKind: 'critDmg' }), damageOf(hit, { statDelta: { critDmg: 2.6 } })));
+    const rupture = { ...hit, dmgType: 'tune_rupture' };
+    assert('...and never reaches Tune Rupture DMG, which has no crit of the wielder\'s',
+        same(priced(rupture, { bonusKind: 'critDmg' }), damageOf(rupture)));
+    assert('an amplify window adds to the hit\'s own amplify (1.5 / 1.3)',
+        same(priced(hit, { bonusKind: 'amplify' }), damageOf(hit, { contextDelta: { amplify: 0.5 } })));
+    assert('a Fusion-scoped amplify pays a Fusion hit', same(priced(hit, { bonusKind: 'amplify', element: FUSION }), damageOf(hit, { contextDelta: { amplify: 0.5 } })));
+    assert('...an Aero-scoped one does not', same(priced(hit, { bonusKind: 'amplify', element: AERO }), damageOf(hit)));
+    assert('an all-DMG window adds into the DMG bonus', same(priced(hit, { bonusKind: 'dmgAll' }), damageOf(hit, { contextDelta: { dmgBonus: 0.2 } })));
 }
 
 // -- The RECIPIENT is part of a grant's identity -----------------------------

@@ -145,7 +145,7 @@ function timedInstances(hitTimes, effects, amplify, inputsAtHit, resultFor) {
         const { effects: atEffects, amplify: atAmplify } = inputsAtHit(at);
         const result = resultOnce(atEffects, atAmplify);
         return { offset: at, share, expected: result.expected * share, crit: result.crit * share,
-                 nonCrit: result.nonCrit * share, dmgBonus: result.breakdown?.dmgBonus ?? 0,
+                 nonCrit: result.nonCrit * share, breakdown: result.breakdown,
                  split: atEffects !== effects || atAmplify !== amplify };
     });
 }

@@ -1183,11 +1183,9 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     ];
 
     // Apply conditional buffs to step damage. A buff window affects a step if
-    // the step's start time falls within [window.start, window.end). The buff
-    // scales matching damage: element buffs only boost matching-element hits,
-    // atk buffs boost all hits (approximated as a flat damage multiplier since
-    // ATK feeds linearly into the pre-crit damage).
-    applyBuffsToSteps(steps, buffWindows);
+    // the step's start time falls within [window.start, window.end), and adds
+    // its stat to each matching hit as the damage formula would.
+    applyBuffsToSteps(steps, buffWindows, stats);
 
     // Totals and each step's running total come from the FINAL (possibly
     // buffed) per-step values, so the running total after the last step is

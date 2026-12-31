@@ -168,7 +168,7 @@ function build(id, sonataId, rot = null, chain = 0) {
     const damageUnder = (stackLimit, count) => {
         const [step] = structuredClone(steps);
         applyBuffsToSteps([step], Array.from({ length: count }, () => (
-            { start: 0, end: 5, bonusPct: 0.1, bonusKind: 'atk', stacks: 1, buffKey: 'same', stackLimit })));
+            { start: 0, end: 5, bonusPct: 0.1, bonusKind: 'dmgAll', stacks: 1, buffKey: 'same', stackLimit })));
         return step.stepDamage;
     };
     assert('two windows of a one-stack buff pay once', Math.abs(damageUnder(1, 2) - 110) < 1e-9);

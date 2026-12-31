@@ -16,6 +16,7 @@ import { sonataExternalGrants } from './external-buffs.js';
 import { stackTimeline, groupStackingBuffs } from './buff-timeline.js';
 import { canSatisfyCondition } from '../triggerability.js';
 import { isActiveOnHit, TIME_EPSILON } from '../hit-modifier.js';
+import { extraStatFactors } from '../formula.js';
 
 /**
  * Derive contiguous buff windows from per-step `activeBuffNames` (P11 §3c).
@@ -205,19 +206,22 @@ export function windowOnSegmentTime(window, steps) {
     return { ...window, start: realTimeOf(window.start), end: realTimeOf(window.end) };
 }
 
-// Which sum a window adds into, and the part of a hit it is scoped to.
+// The stat a window adds to, and the part of a hit it is scoped to.
 // Element and DMG-type windows each pay only the hits they name: one sum per
 // hit, never one sum per step tested against a last-wins element (CLAUDE.md,
 // "An element WINDOW pays its own element, and nothing else" — Verina S4's
 // +15% Spectro silenced Hiyuki's own +30% Glacio window, -39% on the carry).
 // A DMG-type window matches the hit's ATTRIBUTION, not its formulaType: an
 // "Echo Skill DMG" window reaches an all-echo row (dmg-attribution.js).
-// ATK and unknown kinds apply to the whole step.
+// A window that names no stat pays nothing.
 function windowLane(window) {
-    if (window.bonusKind === 'element' && window.element) return { sum: 'element', scope: { element: window.element } };
-    if (window.bonusKind === 'amplify') return { sum: 'amplify', scope: null };
-    if (window.dmgType) return { sum: 'dmgType', scope: { dmgType: window.dmgType } };
-    return { sum: 'flat', scope: null };
+    const elementScope = window.element ? { element: window.element } : null;
+    if (window.bonusKind === 'element' && elementScope) return { stat: 'dmgBonus', scope: elementScope };
+    if (window.bonusKind === 'amplify') return { stat: 'amplify', scope: elementScope };
+    if (window.bonusKind === 'critDmg') return { stat: 'critDmg', scope: null };
+    if (window.bonusKind === 'atk') return { stat: 'atkRatio', scope: null };
+    if (window.bonusKind === 'dmgAll') return { stat: 'dmgBonus', scope: null };
+    return window.dmgType ? { stat: 'dmgBonus', scope: { dmgType: window.dmgType } } : null;
 }
 
 // The moment a window judges a hit `offset` seconds into its step. A freeze
@@ -231,26 +235,30 @@ export function hitWindowTime(step, offset) {
     return step.startTime + Math.max(0, offset - frozen);
 }
 
-// Element and DMG-type windows join the hit's DMG-bonus bucket; amplify multiplies
-// (CLAUDE.md, "The BUCKET comes from the game, not from the sentence").
-function windowMultiplier(live, step, hitOnStep, hitDmgBonus) {
-    const sums = { flat: 0, element: 0, dmgType: 0, amplify: 0 };
+// The live windows' stats on one hit, each added into its own bucket of the
+// damage formula (CLAUDE.md, "The BUCKET comes from the game, not from the
+// sentence"). ATK% is a share of BASE ATK, like every ATK% in stats.js.
+function windowFactors(live, step, hitOnStep, breakdown, atkBase) {
+    const sums = { atkRatio: 0, critDmg: 0, dmgBonus: 0, amplify: 0 };
     const paidStacks = new Map();
-    for (const { window, sum, scope, bonus } of live) {
+    for (const { window, stat, scope } of live) {
         const stacks = stacksWithinLimit(paidStacks, window, windowStacksOnHit(window, step, hitOnStep.time));
-        if (stacks > 0 && isActiveOnHit({ scope }, hitOnStep)) sums[sum] += bonus * stacks;
+        if (stacks > 0 && isActiveOnHit({ scope }, hitOnStep)) sums[stat] += window.bonusPct * stacks;
     }
-    const dmgBonusGrowth = (sums.element + sums.dmgType) / (1 + hitDmgBonus);
-    return (1 + sums.flat + dmgBonusGrowth) * (1 + sums.amplify);
+    const { atkRatio, ...rest } = sums;
+    return extraStatFactors(breakdown, { atk: atkRatio * atkBase, ...rest });
 }
+
+const sameFactors = (first, second) => first.expected === second.expected && first.crit === second.crit && first.nonCrit === second.nonCrit;
 
 // Scale each step's damage by any conditional buffs active during it.
 // Mutates the steps array in place. Each hit is judged when it lands:
 // `hit.instances` holds the row's game hits with their offset from the step
 // start and their share of its damage (#111); a row without them is timed
-// per step, at the step start.
-export function applyBuffsToSteps(steps, buffWindows) {
+// per step, at the step start. `stats` are the wielder's (resolveTotalStats).
+export function applyBuffsToSteps(steps, buffWindows, stats = null) {
     if (!buffWindows.length) return;
+    const atkBase = stats?.breakdown?.atkBase ?? 0;
 
     for (const step of steps) {
         if (!step.resolved || step.stepDamage <= 0) continue;
@@ -261,7 +269,8 @@ export function applyBuffsToSteps(steps, buffWindows) {
             if (window.bonusPct <= 0) continue;
             // A window that covers none of the step's hit times is skipped here.
             if (!windowReachesStep(window, step, lastOffset)) continue;
-            live.push({ window, ...windowLane(window), bonus: window.bonusPct });
+            const lane = windowLane(window);
+            if (lane) live.push({ window, ...lane });
         }
         if (!live.length) continue;
 
@@ -270,23 +279,22 @@ export function applyBuffsToSteps(steps, buffWindows) {
         for (const hit of step.resolved.hits) {
             const element = hit.skill?.element ?? null;
             const dmgType = hit.skill?.dmgType ?? hit.skill?.skillType;
-            const rowDmgBonus = hit.result.breakdown?.dmgBonus ?? 0;
-            const multipliers = (hit.instances ?? [{ offset: 0 }]).map(instance =>
-                windowMultiplier(live, step, { element, dmgType, time: hitWindowTime(step, instance.offset) },
-                    instance.dmgBonus ?? rowDmgBonus));
-            if (multipliers.some(multiplier => multiplier !== 1)) anyApplied = true;
-            // Every hit of the row under one multiplier: the row's own total,
+            const factors = (hit.instances ?? [{ offset: 0 }]).map(instance =>
+                windowFactors(live, step, { element, dmgType, time: hitWindowTime(step, instance.offset) },
+                    instance.breakdown ?? hit.result.breakdown ?? {}, atkBase));
+            if (factors.some(factor => factor.crit !== 1 || factor.nonCrit !== 1)) anyApplied = true;
+            // Every hit of the row under the same factors: the row's own total,
             // with no rounding from summing its parts.
-            if (multipliers.every(multiplier => multiplier === multipliers[0])) {
-                newExpected += hit.result.expected * multipliers[0];
-                newCrit += hit.result.crit * multipliers[0];
-                newNonCrit += hit.result.nonCrit * multipliers[0];
+            if (factors.every(factor => sameFactors(factor, factors[0]))) {
+                newExpected += hit.result.expected * factors[0].expected;
+                newCrit += hit.result.crit * factors[0].crit;
+                newNonCrit += hit.result.nonCrit * factors[0].nonCrit;
                 continue;
             }
             hit.instances.forEach((instance, index) => {
-                newExpected += instance.expected * multipliers[index];
-                newCrit += instance.crit * multipliers[index];
-                newNonCrit += instance.nonCrit * multipliers[index];
+                newExpected += instance.expected * factors[index].expected;
+                newCrit += instance.crit * factors[index].crit;
+                newNonCrit += instance.nonCrit * factors[index].nonCrit;
             });
         }
 
@@ -340,8 +348,7 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
     // Echo shield/aura team buff (2026-07-15, e.g. Bell-Borne Geochelone "+10%
     // DMG Boost for the current team members", 15s): the wielder's own copy is
     // a normal windowed buff — trigger 'echo' (one gain per __echo__ cast), the
-    // shield's real duration, 'amplify' kind (a universal per-hit multiplier,
-    // exact under applyBuffsToSteps' multiplicative amplify factor). Teammates
+    // shield's real duration, 'amplify' kind. Teammates
     // receive it via team-sim.js's team-buff timeline, built from this SAME
     // window — one derivation for self, teammates, and display.
     const slot0 = echoes[0];
@@ -396,10 +403,8 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
         if (!buff.fromData && isIncomingResonatorBuff(buff.raw)) return false;
         // Unclassified-buff guard: if the parser learned nothing about WHAT the
         // buff boosts (no element, no damage type, kind 'unknown'), don't credit
-        // it — applyBuffsToSteps would otherwise apply it as a flat whole-step
-        // multiplier, over-valuing sets whose bonus is a mechanic the sim doesn't
-        // model (e.g. Empyrean Anthem's "Coordinated Attack DMG +80%" on a
-        // non-coordinated carry). Better to omit than to over-credit.
+        // it: it would show a window that pays nothing (e.g. Empyrean Anthem's
+        // "Coordinated Attack DMG +80%", a mechanic the sim doesn't model).
         // ('amplify' is never parser-derived — only the structured echo team
         // buff above sets it — so allowing it can't leak unknowns through.)
         if (buff.bonusKind !== 'element' && buff.bonusKind !== 'atk' && buff.bonusKind !== 'amplify'
