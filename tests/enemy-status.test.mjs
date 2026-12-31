@@ -983,6 +983,21 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('soloStatusDamage matches the sim total',
         Math.abs(direct.total - sim.totals.statusDamage) < 1e-6);
 
+    // A freeze holds the enemy's ticks (#173): 'open' mode has no freeze, so it
+    // is the same rotation with the clock never stopped.
+    const roverSpectro = d.resonators.find(resonator => resonator.name === 'Rover: Spectro');
+    const frazzleTicks = (timingMode) => {
+        const run = simulateRotation({ build: { ...createBuild(roverSpectro), rotation: refs[roverSpectro.id].rotation.slice() },
+            dataset: d, target, timingMode });
+        return { run, times: run.statusDamage.instances.map(instance => instance.t) };
+    };
+    const frozenRun = frazzleTicks('toa'), openRun = frazzleTicks('open');
+    const frozenSeconds = frozenRun.run.totals.time - frozenRun.run.totals.gameTime;
+    assert('without a freeze Spectro Frazzle ticks at 3, 6 and 9 s', openRun.times.map(Math.round).join() === '3,6,9');
+    assert('a freeze between two ticks delays the second by its whole length, in real time',
+        frozenSeconds > 1 && frozenRun.times.length === 2
+        && Math.abs(frozenRun.times[1] - frozenRun.times[0] - 3 - frozenSeconds) < 1e-6);
+
     // A resonator that inflicts nothing gets an empty lane, not a crash.
     const yuanwu = d.resonators.find(r => r.id === 1301);
     const quiet = soloStatusDamage({
@@ -1308,6 +1323,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         windows.length === 1 && windows[0].status === 'glacio_chafe' && windows[0].amount === 0.8
         && Math.abs(windows[0].start - (liberation.endTime + 100)) < 1e-9
         && Math.abs(windows[0].end - (lettingItGo.endTime + 30 + 100)) < 1e-9);
+    const realTimeShifted = sim.stateWindows.map(window => ({ ...window, start: window.start + 5, end: window.end + 5 }));
+    assert('...read on game time, never on the real-time bounds (#173)',
+        statusAmplifyWindows(realTimeShifted, lucillaAt(2, 'glacio_chafe'), lucilla, 100)[0].start === windows[0].start);
     assert('Echo mode: no Glacio Chafe amplify',
         statusAmplifyWindows(sim.stateWindows, lucillaAt(2, 'echo'), lucilla).length === 0);
     assert('S1: no Glacio Chafe amplify',

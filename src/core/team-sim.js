@@ -1180,8 +1180,7 @@ function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
 
     // Status amplifies this member's states hold: they pay every member's
     // instances of that status (statusAmplifyWindows).
-    const gameStateWindows = stateWindows?.map(window => ({ ...window, start: window.gameStart, end: window.gameEnd }));
-    sim.statusAmplifies.push(...statusAmplifyWindows(gameStateWindows, build,
+    sim.statusAmplifies.push(...statusAmplifyWindows(stateWindows, build,
         sim.dataset.resonators.find(entry => entry.id === build.resonatorId), sim.cursor));
 
     const capRaiseCount = sim.statusCapRaises.length;

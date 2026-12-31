@@ -282,15 +282,17 @@ assert('data/status-appliers.json carries the game\'s per-application counts',
     }
     const sim = simulateRotation({ build, dataset, target });
     const lane = sim.statusDamage.stackTimelines.find(strip => strip.status === 'electro_flare');
-    assert('Buling\'s array applies its clamped ticks', lane?.applications === 6);
+    assert('Buling\'s array applies its clamped ticks', lane?.applications === 2);
     const gap = sim.statusDamage.gaps.find(entry => entry.status === 'electro_flare');
     assert('...and the zero damage it deals carries a measured reason, not silence',
         !!gap && /ticks every 5s/.test(gap.reason) && /before the first tick/.test(gap.reason));
+    // Game time since #173: the array cast is frozen for 3.8 s, so it ends at 7.6 s, not 11.5,
+    // and only the array's first tick lands inside the rotation (6 → 2 applications).
     // World time since #109: attacker hit-stop moved both instants later
     // (applied 6.2 → 7.3 s, ends 10.3 → 11.3 s); #138 added her talisman's
     // timed child bullet (+0.15 s).
     assert('...naming both instants the reader needs to check it',
-        /applied at 7\.4s/.test(gap.reason) && /ends at 11\.5s/.test(gap.reason));
+        /applied at 7\.4s/.test(gap.reason) && /ends at 7\.6s/.test(gap.reason));
     assert('a status that deals damage reports no gap',
         !sim.statusDamage.gaps.some(entry => entry.countedDamage > 0));
 }

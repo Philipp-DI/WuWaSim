@@ -18,6 +18,6 @@ In plain terms: when an ultimate stops the clock, team buffs, enemy statuses, fi
 
 **[Residual Risks]**
 - ~~The new suggested teams are not trustworthy until #170~~ Fixed in the same commit (`2026-12-30-refreshed-buffs-pay-once.md`), which rebuilt them; the LOCK B numbers above are from before it. A refreshed buff still stacked with itself, and longer buffs overlap more. One copy per wielder would lower 125 of 342 teams by more than 1 % (worst −11.9 %), one copy per set 167 (worst −21.4 %).
-- The solo build page still ticks enemy statuses through freezes (#173).
+- ~~The solo build page still ticks enemy statuses through freezes (#173).~~ Fixed: `2026-12-31-solo-status-game-time.md`.
 
 **[Updated Docs]** `TIMING_MODEL.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `specs/ROADMAP.md`.

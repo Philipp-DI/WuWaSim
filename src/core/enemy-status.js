@@ -378,11 +378,11 @@ export function capRaiseWindowsFromSteps(steps, resonatorId, chainLevel = 0) {
  * her 30s grace after Letting It Go keeps paying teammates after she swaps
  * out; otherwise to the state's last active step.
  *
- * @param {Array<{name, start, end, expiresAt}>} stateWindows — the member's
- *        deriveStateWindows output, in its own segment-local time
+ * @param {Array<{name, gameStart, gameEnd, expiresAt}>} stateWindows — the member's
+ *        deriveStateWindows output, read on its segment-local GAME time
  * @param {object} build     — chain level + resonanceMode
  * @param {object} resonator — dataset entry
- * @param {number} [offset=0] — segment start in team time
+ * @param {number} [offset=0] — segment start in team time (game time)
  * @returns {Array<{status, amount, start, end, source}>}
  */
 export function statusAmplifyWindows(stateWindows, build, resonator, offset = 0) {
@@ -392,8 +392,8 @@ export function statusAmplifyWindows(stateWindows, build, resonator, offset = 0)
         if (!isStateBoundStatusAmplify(effect, mode)) continue;
         for (const window of stateWindows ?? []) {
             if (!stateActive(new Set([window.name]), effect.window.state)) continue;
-            out.push({ status: effect.statusGrant, amount: effect.value, start: window.start + offset,
-                end: (window.expiresAt ?? window.end) + offset, source: `${resonator.id}:${key}` });
+            out.push({ status: effect.statusGrant, amount: effect.value, start: window.gameStart + offset,
+                end: (window.expiresAt ?? window.gameEnd) + offset, source: `${resonator.id}:${key}` });
         }
     }
     return out;
@@ -1684,6 +1684,13 @@ export function applicationsFromSteps(steps, inflicted, applicatorId, applicator
     return out;
 }
 
+// The real time of a game-time instant, for display. A step's freeze sits at its start, as in hitWindowTime.
+function realTimeAt(steps, gameTime) {
+    const step = steps.find(candidate => candidate.gameStartTime < gameTime - SAME_TIME_TOLERANCE
+        && candidate.gameEndTime >= gameTime - SAME_TIME_TOLERANCE);
+    return step ? step.endTime - (step.gameEndTime - gameTime) : gameTime;
+}
+
 /**
  * Every negative-status damage instance ONE rotation produces, on an enemy
  * timeline of its own (a roster of one), plus what the build page reports
@@ -1694,11 +1701,15 @@ export function applicationsFromSteps(steps, inflicted, applicatorId, applicator
  * output — was simply absent from her own page, and her DPS was understated by
  * however much of her kit routes through a status rather than a hit.
  *
+ * Statuses run on GAME time: a freeze holds the enemy's ticks and stack timers
+ * (#62, #173). The returned instances and lanes are on REAL time, the build
+ * page's axis; a gap's `reason` states game time.
+ *
  * `gaps` carries the statuses that DO deal damage but have no confirmed
  * multiplier yet, so an absent number stays visible instead of reading as zero.
  *
  * @param {object} args
- * @param {Array} args.steps      — resolved sim steps (startTime/endTime/stepDamage)
+ * @param {Array} args.steps      — resolved sim steps with both clocks (deriveGameTimes) and stepDamage
  * @param {object} args.build
  * @param {object} args.resonator — dataset entry, for statusesInflictedBy
  * @param {object} args.dataset
@@ -1706,9 +1717,11 @@ export function applicationsFromSteps(steps, inflicted, applicatorId, applicator
  * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output for this rotation
  * @returns {{ instances: Array<object>, total: number, gaps: Array<object> }}
  */
-export function soloStatusDamage({ steps, build, resonator, dataset, target, amplifies }) {
+export function soloStatusDamage({ steps: simSteps, build, resonator, dataset, target, amplifies }) {
     const empty = { instances: [], total: 0, gaps: [] };
-    if (!steps?.length || !resonator || !target) return empty;
+    if (!simSteps?.length || !resonator || !target) return empty;
+    const steps = simSteps.map(step => ({ ...step, startTime: step.gameStartTime, endTime: step.gameEndTime }));
+    const toRealTime = (gameTime) => realTimeAt(simSteps, gameTime);
 
     const resonatorId = build?.resonatorId ?? resonator.id;
     const level = build?.level ?? DEFAULT_RESONATOR_LEVEL;
@@ -1761,7 +1774,7 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
         gaps.push({
             status,
             applications: applications.filter(application => application.status === status).length,
-            reason: `applied at ${first.toFixed(1)}s, but it ticks every ${tick}s — the rotation ends at `
+            reason: `applied at ${first.toFixed(1)}s of game time, but it ticks every ${tick}s — the rotation ends at `
                 + `${rotationEnd.toFixed(1)}s, before the first tick`,
             countedDamage: 0,
         });
@@ -1781,8 +1794,8 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
     // last cast that applied it, and ending the lane at the last application
     // made the debuff look like it vanished mid-rotation.
     const heldThrough = (perStep) => {
-        const held = steps.filter(step => (perStep[step.index] ?? 0) > 0);
-        return held.length ? (held[held.length - 1].endTime ?? 0) : null;
+        const held = simSteps.filter(step => (perStep[step.index] ?? 0) > 0);
+        return held.length ? held[held.length - 1].endTime : null;
     };
     const stackTimelines = [...byStatus.entries()].map(([status, times]) => {
         const perStep = Object.fromEntries(
@@ -1791,9 +1804,9 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
             status,
             label: statusSpaceForm(status),
             applications: times.length,
-            firstAt: times[0],
-            lastAt: times[times.length - 1],
-            activeUntil: heldThrough(perStep) ?? times[times.length - 1],
+            firstAt: toRealTime(times[0]),
+            lastAt: toRealTime(times[times.length - 1]),
+            activeUntil: heldThrough(perStep) ?? toRealTime(times[times.length - 1]),
             peakStacks: Math.max(...times.map(time => timeline.statusStacksAt(status, time)),
                 ...Object.values(perStep)),
             // The cap in force at the peak — a status lane needs it as much as a
@@ -1825,13 +1838,13 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
                 label: entry.mark.name,
                 isMark: true,
                 applications: mark.events.length,
-                firstAt: mark.events[0].t,
-                lastAt: steps[steps.length - 1].endTime ?? 0,
-                activeUntil: heldThrough(perStep) ?? (steps[steps.length - 1].endTime ?? 0),
+                firstAt: toRealTime(mark.events[0].t),
+                lastAt: simSteps[simSteps.length - 1].endTime,
+                activeUntil: heldThrough(perStep) ?? simSteps[simSteps.length - 1].endTime,
                 peakStacks: Math.max(0, ...counts,
                     ...mark.consumedAt.map(time => mark.stacksAt(time))),
                 stacksByStepIndex: perStep,
-                consumedAt: mark.consumedAt.map(time => ({ t: time, stacks: mark.stacksAt(time) })),
+                consumedAt: mark.consumedAt.map(time => ({ t: toRealTime(time), stacks: mark.stacksAt(time) })),
                 cap: entry.markCap,
                 damage: instances.filter(instance => instance.kind === 'affliction')
                     .reduce((sum, instance) => sum + instance.damage, 0),
@@ -1840,7 +1853,7 @@ export function soloStatusDamage({ steps, build, resonator, dataset, target, amp
     }
 
     return {
-        instances,
+        instances: instances.map(instance => ({ ...instance, t: toRealTime(instance.t) })),
         total: instances.reduce((sum, instance) => sum + instance.damage, 0),
         gaps,
         stackTimelines,
