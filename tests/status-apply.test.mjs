@@ -22,6 +22,7 @@ import { dirname, resolve } from 'path';
 import { statusApplyRules, applicationsFromSteps, STATUS_APPLY_RULES, statusesInflictedBy } from '../src/core/enemy-status.js';
 import { assertCountsAgainstGame, deriveStatusApplyRules } from '../tools/preprocess/status-apply.mjs';
 import { simulateRotation } from '../src/core/sim.js';
+import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { createBuild, appendRotationStep } from '../src/core/build.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -366,6 +367,35 @@ assert('data/status-appliers.json carries the game\'s per-application counts',
     assert('Luuk\'s reference rotation applies 12 Tune Strain - Shifting',
         luukApplications.length === 12
         && luukApplications.every(entry => entry.status === 'tune_strain'));
+}
+
+// ── Intro and Outro hits on the team's enemy (#130) ─────────────────────────
+{
+    const target = { level: 90, resistances: {} };
+    const [CARLOTTA, CARTETHYIA, PHOEBE, ROVER_SPECTRO] = [1107, 1409, 1506, 1501];
+    // Status damage per member. Carlotta inflicts nothing and gives the ticks time to land.
+    const statusDamage = (members, rotations = {}, rules = {}) => {
+        const teamDataset = { ...dataset, statusApplyRules: { ...derived, ...rules } };
+        const resolveBuild = (id) => ({ ...createBuild(dataset.resonators.find(entry => entry.id === id)), id, level: 90,
+            rotation: rotations[id] ?? referenceRotations[id].rotation });
+        const run = simulateTeamRotation({ team: { slots: members }, resolveBuild, dataset: teamDataset, target, passCount: 2 });
+        return Object.fromEntries(run.memberTotals.map(member => [member.resonatorId, member.statusDmg]));
+    };
+
+    const quiet = { [CARTETHYIA]: ['basic_1'], [PHOEBE]: ['__echo__'] };
+    const introOnly = statusDamage([CARLOTTA, CARTETHYIA], quiet)[CARTETHYIA];
+    assert(`Cartethyia's Intro alone puts Aero Erosion on the team's enemy (${introOnly})`, introOnly > 0);
+    assert('...once, also when her rotation authors the Intro',
+        statusDamage([CARLOTTA, CARTETHYIA], { [CARTETHYIA]: ['intro_sword_to_mark_tide_s_trace', 'basic_1'] })[CARTETHYIA] === introOnly);
+    assert('Phoebe\'s Intro and Outro inflict nothing: only the every-hit fallback says they would',
+        statusDamage([CARLOTTA, PHOEBE], quiet)[PHOEBE] === 0);
+
+    // No shipped kit inflicts with its Outro, so these rules are made up.
+    const frazzleWith = (key) => [{ status: 'spectro_frazzle', stacks: 1, icdSeconds: 0, keys: [key] }];
+    const swap = statusDamage([PHOEBE, ROVER_SPECTRO], quiet,
+        { [PHOEBE]: frazzleWith('outro_attentive_heart'), [ROVER_SPECTRO]: frazzleWith('intro') });
+    assert('an Outro a rule names lands before the Intro it overlaps, so it owns the shared instance',
+        swap[PHOEBE] > 0 && swap[ROVER_SPECTRO] === 0);
 }
 
 // ── The measured Aemeath rotation (maintainer, 2026-08-03) ──────────────────

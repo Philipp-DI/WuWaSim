@@ -897,6 +897,7 @@ function runIntroSegment(sim, turn) {
     // Offset every step's timestamps by the current cursor — introResult
     // is simulated in isolation (its own steps start at 0).
     const offsetIntroSteps = stepsOnTeamClock(introResult?.steps ?? [], sim);
+    appendToEnemyTimeline(sim, offsetIntroSteps, memberIndex, introResult?.stateWindows, { isHandoff: true });
 
     const segment = {
         slotIndex:     turn.slot.slotIndex,
@@ -1138,7 +1139,7 @@ function memberTargetAt(sim, memberIndex, time,
 /**
  * The status amplifies this member's applicator tiers hold while it is the
  * active Resonator: this rotation segment, up to but not including its
- * swap-out instant, which belongs to the next member. Intro casts put no status on the timeline.
+ * swap-out instant, which belongs to the next member. Its own Intro is outside: no rule derives one there yet.
  */
 function applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration) {
     const { build } = sim.occupied[memberIndex];
@@ -1157,12 +1158,15 @@ function applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration) {
  * A stack hit (Glacio Chafe) keeps the stack count the timeline holds as it is
  * appended (`stackPricing`, kept on purpose by #106); the enemy it meets is
  * read when it lands, at pricing (#71).
+ *
+ * An Intro or Outro (`isHandoff`) inflicts only by a rule: the every-damaging-step
+ * fallback would invent stacks the kit does not grant (#130).
  */
-function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
+function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows, { isHandoff = false } = {}) {
     const build = sim.occupied[memberIndex].build;
-    const own = applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
-        build.level ?? DEFAULT_RESONATOR_LEVEL, statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset,
-            build.chain ?? 0));
+    const rules = statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset, build.chain ?? 0);
+    const own = isHandoff && !rules ? [] : applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
+        build.level ?? DEFAULT_RESONATOR_LEVEL, rules);
 
     // Cap raises on the SHARED enemy, recorded BEFORE any stack lands so a stack
     // gained under a raise is capped correctly. Three kinds, in order:
@@ -1548,6 +1552,7 @@ function recordOutroSwap(sim, turn) {
         }, sim.memberCarry[memberIndex]);
         const outroDmg = outroResult?.totals.skillDamage ?? 0;
         const offsetOutroSteps = stepsOnTeamClock(outroResult?.steps ?? [], sim);
+        appendToEnemyTimeline(sim, offsetOutroSteps, memberIndex, outroResult?.stateWindows, { isHandoff: true });
         const segment = {
             slotIndex:     turn.slot.slotIndex,
             resonatorId:   build.resonatorId,

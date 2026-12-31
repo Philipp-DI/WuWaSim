@@ -286,7 +286,7 @@ Why this order:
 - **Goal:** the Intro and Outro segments read the team's DEF-shred /
   DEF-ignore target. ~~Status damage changes too, so it lands in the one enemy
   function.~~ Status damage does not change: Intro and Outro steps put
-  nothing on the enemy timeline.
+  nothing on the enemy timeline. (Since #130 they do, by a kit rule.)
 - **Depends on:** [Step 8: One enemy timeline](#step-8-one-enemy-timeline).
 - **Closes:** nothing.
 - **Proof:** number change. ~~Size unmeasured.~~ 63 of 348 meta teams rise
