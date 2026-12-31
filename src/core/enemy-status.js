@@ -1600,16 +1600,16 @@ export const STATUS_APPLY_RULES = Object.freeze({
 /**
  * The apply rules live for a build, or null for the every-damaging-step
  * fallback. A CURATED entry wins outright: it exists precisely where the kit
- * states its rule somewhere the per-skill derivation cannot see it (Aemeath's
- * Forte names eight skills and a 3s ICD in a list of its own), so a derived rule
+ * states its rule somewhere the derivation cannot see it (Aemeath's S3 grants
+ * a second applier, scoped to a state), so a derived rule
  * for the same kit would be the weaker reading of the same text.
  */
 export function statusApplyRules(resonatorId, resonanceMode = null, dataset = null, chainLevel = 6) {
+    const inMode = (rule) => !rule.mode || rule.mode === resonanceMode;
     const curated = (STATUS_APPLY_RULES[Number(resonatorId)] ?? [])
-        .filter(rule => !rule.mode || rule.mode === resonanceMode)
-        .filter(rule => (rule.minChain ?? 0) <= chainLevel);
+        .filter(rule => inMode(rule) && (rule.minChain ?? 0) <= chainLevel);
     if (curated.length) return curated;
-    const derived = dataset?.statusApplyRules?.[String(resonatorId)];
+    const derived = dataset?.statusApplyRules?.[String(resonatorId)]?.filter(inMode);
     return derived?.length ? derived : null;
 }
 

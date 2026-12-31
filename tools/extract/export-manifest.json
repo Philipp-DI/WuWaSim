@@ -23,6 +23,7 @@
           "neededBy": [
             "extract_external_buffs.py",
             "extract_gauge_income.py",
+            "extract_status_appliers.py",
             "extract_outro_buffs.py"
           ]
         },

@@ -165,6 +165,53 @@ assert('...and inflicts on his mid-air chain and Golden Reflux',
 assert('Hiyuki inflicts 3 stacks on her Iai, and only there',
     keysOf(1108).get('forte_basic_iai') === 3 && keysOf(1108).size === 1);
 
+// ── A clause that lists its skills in the next sentence (#137) ──────────────
+// "Each time when the following skills deal damage, inflict 2 of [Fusion Burst]
+// … The same skill can only trigger this effect once every 2s" sits in Denia's
+// Forte, and the skills it lists live in other sections. The game carries one
+// 2 s passive per listed skill (db_PassiveSkill 1211703011-1211703117).
+{
+    const STEPS = ['basic_stagecraft_form_3', 'basic_stagecraft_form_4', 'basic_breakdown_form_3',
+        'basic_breakdown_form_4', 'midair_breakdown_form_3', 'midair_breakdown_form_4'];
+    const BIG = ['intro_it_s_been_a_while', 'intro_knock_knock', 'liberation_final_act_stagecraft_form',
+        'liberation_final_act_breakdown_form', 'forte_heavy_erosion_field_dmg_per_tick'];
+    const keysAt = (rules, stacks) => rules.filter(rule => rule.stacks === stacks)
+        .flatMap(rule => rule.keys).sort().join();
+    const burst = statusApplyRules(1211, 'fusion_burst', dataset) ?? [];
+    const strain = statusApplyRules(1211, 'tune_strain', dataset) ?? [];
+    assert('Denia inflicts 2 Fusion Burst with her intros, both Final Acts and Erosion Field',
+        keysAt(burst, 2) === [...BIG].sort().join());
+    assert('...and 1 with the six listed Basic and Mid-air stages', keysAt(burst, 1) === [...STEPS].sort().join());
+    assert('...each on its own 2 s cooldown, Fusion Burst only',
+        burst.every(rule => rule.icdSeconds === 2 && rule.status === 'fusion_burst'));
+    assert('Denia in Tune Strain mode inflicts 1 Tune Strain - Shifting with all eleven, no Fusion Burst',
+        keysAt(strain, 1) === [...BIG, ...STEPS].sort().join()
+        && strain.every(rule => rule.icdSeconds === 2 && rule.status === 'tune_strain'));
+
+    const inflicted = new Set(['fusion_burst', 'tune_strain']);
+    const step = (skillKey, startTime) => ({ skillKey, startTime, stepDamage: 100 });
+    const applied = (steps) => applicationsFromSteps(steps, inflicted, 1211, 90, burst).length;
+    assert('the cooldown is per skill: two listed skills 0.5 s apart both apply',
+        applied([step(STEPS[2], 0), step(STEPS[3], 0.5)]) === 2);
+    assert('...the same skill again inside 2 s does not', applied([step(STEPS[2], 0), step(STEPS[2], 1.9)]) === 1);
+
+    const entry = (desc, skillType) => ({ desc, skillType });
+    const forte = (list) => entry('## Resonance Mode - Wind\n'
+        + '- Each time when the following skills deal damage, inflict 3 of [Aero Erosion] on the target. '
+        + 'The same skill can only trigger this effect once every 4s against the same target.\n' + list, 'forte_heavy');
+    const resonator = { id: 9999, element: 'aero', resonanceModes: [{ key: 'wind_mode', name: 'Wind' }] };
+    const derive = (list) => deriveStatusApplyRules(resonator, {
+        basic_gust_3: entry('Attack.', 'basic'), midair_gust_3: entry('Attack.', 'midair'), forte_heavy_x: forte(list),
+    }, new Set(['aero_erosion']));
+    const [rule, ...others] = derive('[Basic Attack - Gust Stage 3].');
+    assert('a listed name keeps its category: the Basic stage does not take the Mid-air one',
+        others.length === 0 && rule?.key === 'basic_gust_3');
+    assert('...and the rule carries the clause\'s stacks, cooldown and mode',
+        rule?.stacks === 3 && rule.icdSeconds === 4 && rule.mode === 'wind_mode');
+    assert('a list naming a skill the map lacks derives nothing',
+        derive('[Basic Attack - Gust Stage 3] and [Gale].').length === 0);
+}
+
 // ── Clauses that mention a status without applying one ──────────────────────
 assert('Yangyang: Xuanling derives nothing — her clauses all say "does not inflict"',
     !derived['1610']);
@@ -174,7 +221,7 @@ assert('Lynae derives nothing — "Lynae CAN inflict" is a capability, not a cas
     !derived['1509']);
 assert('Buling derives nothing — her array is periodic ("every 2s"), not per-cast',
     !derived['1307']);
-assert('Aemeath derives nothing — her Forte defers to a list of "the following skills"',
+assert('Aemeath derives nothing — she is curated',
     !derived['1210']);
 
 // ── Curated rules outrank derived ones ──────────────────────────────────────

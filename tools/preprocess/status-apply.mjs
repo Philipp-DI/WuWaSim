@@ -55,11 +55,16 @@
  * max stack limit"), and observer clauses whose subject is a teammate ("when
  * Resonators in the team inflict …" — Aemeath, Zani, Yangyang).
  *
+ * One clause shape names its skills in a sentence of its own: "inflict 2 of
+ * [Fusion Burst] when the following skills deal damage. The same skill can only
+ * trigger this effect once every 2s: <list>" (Denia, #137). The list, not the
+ * section, is its scope, so `deriveListedRules` reads it on its own.
+ *
  * A resonator whose text yields no rule keeps the every-damaging-step fallback.
  * That is still an approximation, but an explicit one.
  */
 import { extractSkillSection } from '../../src/ui/tip-format.js';
-import { STATUS_KEYS, statusSpaceForm, statusesInflictedBy } from '../../src/core/enemy-status.js';
+import { STATUS_APPLY_RULES, STATUS_KEYS, statusSpaceForm, statusesInflictedBy } from '../../src/core/enemy-status.js';
 
 /** Sentence-ish units: the game separates clauses by newline as often as by a period. */
 const splitClauses = (text) => String(text ?? '')
@@ -113,7 +118,7 @@ const REJECTIONS = [
     // states a capability, not a cast that applies one.
     { name: 'capability', test: /\bcan\s+inflict/i },
     // "inflict X when the following skills deal damage" defers to a list this
-    // clause does not contain — Aemeath's Forte, which is why she is curated.
+    // clause does not contain: `deriveListedRules` reads that shape.
     { name: 'deferred', test: /\bthe\s+following\s+skills?\b/i },
     // "inflicts 2 stacks ... every 2s, lasting for 24s" is a periodic array, not
     // a per-cast application; one cast seeds up to duration/period of them.
@@ -252,13 +257,49 @@ function clauseReachesKey({ key, clause, holders, headings, statusLabels }) {
     return !stages.length || stages.includes(stageOfKey(key));
 }
 
+const LISTED_CLAUSE = /\bwhen\s+the\s+following\s+skills?\s+deals?\s+damage\b/i;
+const SAME_SKILL_COOLDOWN = /\bsame\s+skill\b.*\bonce\s+every\s+([\d.]+)\s*s\b/i;
+
+/** The keys one listed name means. Its category counts first: "Basic Attack - X Stage 3" is not "Mid-air Attack - X Stage 3". */
+function keysOfListedName(keys, name) {
+    const exact = keys.filter(key => keyMatchesName(key, name, { stripCategory: false }));
+    return exact.length ? exact : keys.filter(key => keyMatchesName(key, name));
+}
+
+/** The rules of every "when the following skills deal damage" clause; none when a listed name resolves to no key. */
+function deriveListedRules(resonator, skillMap, statuses) {
+    const keys = Object.keys(skillMap);
+    const rules = [];
+    for (const desc of new Set(keys.map(key => skillMap[key].desc))) {
+        for (const { heading, body } of sectionsOf(desc)) {
+            const clauses = splitClauses(body);
+            clauses.forEach((clause, index) => {
+                const cooldown = SAME_SKILL_COOLDOWN.exec(clauses[index + 1] ?? '');
+                if (!LISTED_CLAUSE.test(clause) || !cooldown) return;
+                const listed = [...(clauses[index + 2] ?? '').matchAll(/\[([^\]]+)\]/g)]
+                    .map(match => keysOfListedName(keys, match[1]));
+                if (listed.some(matched => !matched.length)) return;
+                const mode = resonator.resonanceModes?.find(entry => heading === `Resonance Mode - ${entry.name}`)?.key;
+                for (const status of statuses) {
+                    const stacks = stacksInClause(clause, statusSpaceForm(status));
+                    if (!stacks) continue;
+                    for (const key of new Set(listed.flat())) {
+                        rules.push({ status, key, stacks, quote: clause, icdSeconds: Number(cooldown[1]), mode });
+                    }
+                }
+            });
+        }
+    }
+    return rules;
+}
+
 /**
  * Derive the apply rules for one resonator.
  *
  * @param {object} resonator          — projected resonator (id, element)
  * @param {object} skillMap           — autoSkillMap[resonatorId]
  * @param {Set<string>} statuses      — status keys this resonator can inflict
- * @returns {Array<{status, key, stacks, quote}>} — empty when nothing is derivable
+ * @returns {Array<{status, key, stacks, quote, icdSeconds?, mode?}>} — empty when nothing is derivable
  */
 export function deriveStatusApplyRules(resonator, skillMap, statuses) {
     if (!skillMap || !statuses?.size) return [];
@@ -291,7 +332,7 @@ export function deriveStatusApplyRules(resonator, skillMap, statuses) {
         }
     }
 
-    return [...byKeyStatus.values()].sort((left, right) =>
+    return [...byKeyStatus.values(), ...deriveListedRules(resonator, skillMap, statuses)].sort((left, right) =>
         left.status.localeCompare(right.status) || keys.indexOf(left.key) - keys.indexOf(right.key));
 }
 
@@ -316,12 +357,13 @@ function statusesAcrossModes(resonator, dataset) {
  * @param {Array} resonators
  * @param {object} autoSkillMap
  * @param {object|null} appliers — data/status-appliers.json, for the count check
- * @returns {Record<string, Array<{status, stacks, icdSeconds, keys, derivedFrom}>>}
+ * @returns {Record<string, Array<{status, mode?, stacks, icdSeconds, keys, derivedFrom}>>}
  */
 export function buildStatusApplyRules(resonators, autoSkillMap, appliers = null) {
     const dataset = { autoSkillMap };
     const out = {};
     for (const resonator of resonators) {
+        if (STATUS_APPLY_RULES[resonator.id]) continue;   // the curated rules win (statusApplyRules)
         const skillMap = autoSkillMap[String(resonator.id)];
         const derived = deriveStatusApplyRules(
             resonator, skillMap, statusesAcrossModes(resonator, dataset));
@@ -333,8 +375,9 @@ export function buildStatusApplyRules(resonators, autoSkillMap, appliers = null)
             if (!byClause.has(id)) {
                 byClause.set(id, {
                     status: rule.status,
+                    ...(rule.mode && { mode: rule.mode }),
                     stacks: rule.stacks,
-                    icdSeconds: 0,          // no derived kit states one; Aemeath's 3s is curated
+                    icdSeconds: rule.icdSeconds ?? 0,
                     keys: [],
                     derivedFrom: rule.quote,
                 });
@@ -354,15 +397,15 @@ export function buildStatusApplyRules(resonators, autoSkillMap, appliers = null)
 }
 
 /**
- * Cross-check derived stack counts against the game's own applier buffs.
+ * Cross-check derived stack counts against the game's own applier buffs and passives.
  * A resonator may not derive a count larger than the largest the ConfigDB
  * defines for that status — the text would then be saying more than the data.
  * Returns the disagreements; an empty array is the pass.
  */
 export function assertCountsAgainstGame(rulesByResonator, appliers) {
     const ceilings = new Map();
-    for (const [buffId, entry] of Object.entries(appliers?.appliers ?? {})) {
-        const resonatorId = Number(String(buffId).slice(0, 4));
+    for (const [rowId, entry] of [...Object.entries(appliers?.appliers ?? {}), ...Object.entries(appliers?.passives ?? {})]) {
+        const resonatorId = Number(String(rowId).slice(0, 4));
         const id = `${resonatorId} ${entry.status}`;
         ceilings.set(id, Math.max(ceilings.get(id) ?? 0, entry.stacks ?? 1));
     }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2026-12-31T16:46:08.102Z",
+  "generatedAt": "2026-12-31T21:00:53.469Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -302930,6 +302930,57 @@
           "forte_basic_drizzle_stance_4"
         ],
         "derivedFrom": "[Basic Attack - Drizzle Stance Stage 4] inflicts [Glacio Chafe] 1 time on the target on hit."
+      }
+    ],
+    "1211": [
+      {
+        "status": "fusion_burst",
+        "mode": "fusion_burst",
+        "stacks": 1,
+        "icdSeconds": 2,
+        "keys": [
+          "basic_stagecraft_form_3",
+          "basic_stagecraft_form_4",
+          "basic_breakdown_form_3",
+          "basic_breakdown_form_4",
+          "midair_breakdown_form_3",
+          "midair_breakdown_form_4"
+        ],
+        "derivedFrom": "- Each time when the following skills deal damage, inflict [Fusion Burst] on the target."
+      },
+      {
+        "status": "fusion_burst",
+        "mode": "fusion_burst",
+        "stacks": 2,
+        "icdSeconds": 2,
+        "keys": [
+          "liberation_final_act_stagecraft_form",
+          "liberation_final_act_breakdown_form",
+          "intro_it_s_been_a_while",
+          "intro_knock_knock",
+          "forte_heavy_erosion_field_dmg_per_tick"
+        ],
+        "derivedFrom": "- Each time when the following skills deal damage, inflict 2 of [Fusion Burst] on the target."
+      },
+      {
+        "status": "tune_strain",
+        "mode": "tune_strain",
+        "stacks": 1,
+        "icdSeconds": 2,
+        "keys": [
+          "basic_stagecraft_form_3",
+          "basic_stagecraft_form_4",
+          "basic_breakdown_form_3",
+          "basic_breakdown_form_4",
+          "midair_breakdown_form_3",
+          "midair_breakdown_form_4",
+          "liberation_final_act_stagecraft_form",
+          "liberation_final_act_breakdown_form",
+          "intro_it_s_been_a_while",
+          "intro_knock_knock",
+          "forte_heavy_erosion_field_dmg_per_tick"
+        ],
+        "derivedFrom": "- Each time when the following skills deal damage, inflict [Tune Strain - Shifting] on the target and reset the duration of [Tune Strain - Interfered] on the target."
       }
     ],
     "1406": [
