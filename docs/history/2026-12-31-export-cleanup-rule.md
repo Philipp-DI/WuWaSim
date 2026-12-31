@@ -13,6 +13,6 @@
 
 **[Residual Risks]**
 - The cleanup is a written rule, not an orchestrator step; nothing enforces it.
-- The export root still holds the 2026-12-20 (3.8) full dump outside what was re-exported; not deleted.
+- Applied once, with the maintainer's approval: 1,256,963 pre-4.0 export files and older `staging/`, `reports/` deleted; check-export passes.
 
 **[Updated Docs]** the three files above.
