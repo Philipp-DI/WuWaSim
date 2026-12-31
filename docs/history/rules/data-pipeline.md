@@ -127,3 +127,11 @@ before, verbatim:
     `tools/preprocess.mjs` as `PINNED_REF`; currently `3.8`, adopted 2026-12-20 through `update-game-version/`).
     lane, writes raw files to `exportRoot`, and runs `check-export.mjs`.
     read **8 of them plus a handful of small JavaScript files — ~22 MB**.
+
+### 2026-12-31 — `--dir "*"` replaces the list of body types
+
+A list of body types missed two new 4.0 folders (`Mech`, `Role_Low`). Verbatim:
+
+extraction export passes each body type (`--dir FemaleM --dir MaleXL …`; a body
+type alone selects all its folders). … before a scan, export every body type or
+use an empty root.

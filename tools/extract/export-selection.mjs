@@ -10,7 +10,8 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * @param {object} manifest   tools/extract/export-manifest.json
- * @param {string[]} assetDirs character asset dirs as "<BodyType>/<Dir>", e.g. "FemaleS/Suoming"
+ * @param {string[]} assetDirs character asset dirs as "<BodyType>/<Dir>", e.g. "FemaleS/Suoming";
+ *   "*" is every character folder
  * @returns {string} a pattern (case-insensitive use intended): a manifest entry must
  *   match whole, or as a prefix when it is a folder ending in "/"; an asset dir matches as a prefix ending in "/".
  */
@@ -18,7 +19,7 @@ export function selectionRegex(manifest, assetDirs = []) {
     const entries = Object.values(manifest.groups).flatMap(group => group.paths ?? []);
     const alternatives = [
         ...entries.map(entry => escape(entry.path) + (entry.path.endsWith('/') ? '' : '$')),
-        ...assetDirs.map(dir => `${escape(`Content/Aki/Character/Role/${dir}`)}/`),
+        ...assetDirs.map(dir => `${escape(`Content/Aki/Character/Role/${dir === '*' ? '' : `${dir}/`}`)}`),
     ];
     return `(?:^|/)(?:${alternatives.join('|')})`;
 }

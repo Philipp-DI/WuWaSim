@@ -36,3 +36,9 @@ The replaced text, verbatim:
 
 `node tools/export-game.mjs [--dir <BodyType>/<Dir> …] [--for <id>]`, one
 `--dir` per new or changed resonator.
+
+A list of body types misses a new folder (4.0: `Mech`, `Role_Low`). Replaced the
+same day by `--dir "*"`, verbatim:
+
+`node tools/export-game.mjs --dir <BodyType> … [--for <id>]`, one `--dir` per
+folder under `Character/Role/` (plus any new one)

@@ -61,15 +61,14 @@ JavaScript since 4.0: `tools/client-schema` (C#) reads `Aki.Generated.dll`,
 attribute enum, the ExtraEffect dispatch and the notify classes, and fails on a
 shape it does not know. A client `.js` file or function named in a rule was read
 at 3.8 or earlier. The asset scanners need EVERY resonator's folder, so an
-extraction export passes each body type (`--dir FemaleM --dir MaleXL …`; a body
-type alone selects all its folders). Four hit-stop curves live outside
+extraction export passes `--dir "*"`, every folder under `Character/Role`. Four hit-stop curves live outside
 `Character/Role` and are listed as the manifest group `hitStopCurves`;
 `_meta.hit_stop_curves_undecoded` in `bullet-timings.json` must stay empty.
 `scan_bullet_timings.py` also reads the `fightEnums` and `bulletLogic` groups. A
 Blueprint enumerator's NAME (`NewEnumerator4`) is not its value: read the enum
 asset's table (`read_user_defined_enum`). An export writes only what it selects
 and leaves older files in place, and `check-export.mjs` does not check
-`Character/Role`: before a scan, export every body type or use an empty root.
+`Character/Role`: before a scan, export `--dir "*"` or use an empty root.
 `tools/extract/export-manifest.json` is the list and
 `node tools/check-export.mjs <root>` proves an export satisfies it
 (`--list` prints the selection, `--for <id>` adds one resonator's asset

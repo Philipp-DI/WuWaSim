@@ -4,7 +4,7 @@
 - `.claude/skills/update-game-version/SKILL.md`, `update-game-version/README.md`, `docs/history/rules/update-game-version-SKILL.md`.
 
 **[Logic Altered]**
-- Each version exports every body type into the same export root.
+- Each version exports every `Character/Role` folder (`--dir "*"`, new) into the same export root; a list of the old folders had missed `Mech` and `Role_Low`.
 - After a green verify and a written record, data older than the update is deleted (counted first).
 
 **[Verification Method]**

@@ -93,6 +93,9 @@ assert('the manifest records what needs no export at all',
     assert('a second asset dir is its own entry, not a prefix match',
         new RegExp(selectionRegex(manifest, ['FemaleXL/XinyuehuShen']), 'i')
             .test('Client/Content/Aki/Character/Role/FemaleXL/XinyuehuShen/AM_Attack01.uasset'));
+    assert('"*" selects a character folder no list names yet',
+        new RegExp(selectionRegex(manifest, ['*']), 'i')
+            .test('Client/Content/Aki/Character/Role/Mech/MechType01/Enum_MechFlyMode_InputDir.uasset'));
 }
 
 console.log(`\nexport-manifest: ${passed} passed, ${failed} failed`);

@@ -110,9 +110,9 @@ USER, maintainer's machine (the game must be installed). Needed for the id-keyed
 `gauge-income`, `status-appliers`, `buff-facts`, `skill-join`,
 `actionable-times`).
 
-1. `node tools/export-game.mjs --dir <BodyType> ... [--for <id>]`, one `--dir`
-   per folder under `Character/Role/` (plus any new one), into the same
-   `exportRoot`, so each version overwrites the last. It mounts
+1. `node tools/export-game.mjs --dir "*"`: every folder under
+   `Character/Role/`, new ones included, into the same `exportRoot`, so each
+   version overwrites the last. It mounts
    the install's base paks and newest hotfix lane headlessly, writes the
    manifest's files to `exportRoot` (each `_P` copy wins), reads the client's
    C# scripts into `client-schema.json` (`tools/client-schema`), and runs

@@ -14,6 +14,7 @@
  *   node tools/export-game.mjs [--dir <BodyType>/<Dir> ...] [--for <resonatorId>]
  *                              [--all] [--out <export root>] [--keys <json>]
  *
+ *   --dir "*"  every character folder, new ones included
  *   --all   every file in the mounted paks, not just the manifest's selection
  *
  *   --out   defaults to exportRoot in update-game-version/local.json
