@@ -15,7 +15,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { computeOffFieldContribution, fieldHitTimes, OUTRO_SWAP } from '../src/core/off-field.js';
+import { computeOffFieldContribution, computeOffFieldDamage, fieldHitTimes, OUTRO_SWAP } from '../src/core/off-field.js';
 import { computeDamage } from '../src/core/formula.js';
 import { computeStateTimeline } from '../src/core/rotation-state.js';
 import { stateDefsForResonator } from '../src/core/rotation-rules.js';
@@ -108,6 +108,20 @@ const synBuild = { resonatorId: 9999, rotation: [] };
         computeDamage, memberStates: new Set(),   // empty, but no gate
     });
     assert('no-requiresState action unaffected by empty memberStates', totalDamage > 0);
+}
+
+// ── each hit meets the amplify live when it lands (#147) ─────────────────────
+{
+    const priced = (action, amplifyAt) => computeOffFieldDamage({ action, stats: STATS, windowSeconds: 12.5, target: TARGET, computeDamage, amplifyAt });
+    const turret = { ...GATED_ACTION, cooldown: 4 };
+    const plain = priced(turret), hit = plain.damage / 3;
+    assert('a turret lands one hit per interval from the window\'s start', plain.landings.map(({ offset }) => offset).join() === '0,4,8');
+    assert('a grant that runs out mid-window stops paying mid-window',
+        Math.abs(priced(turret, offset => (offset < 5 ? 0.5 : 0)).damage - hit * 4) < 1e-6);
+    assert('an amplify scoped to another element pays nothing',
+        priced(turret, (_, { element }) => (element === 1 ? 0.5 : 0)).damage === plain.damage);
+    const coordinated = priced({ ...turret, type: 'coordinated' });
+    assert('a part of a hit keeps its share', Math.abs(coordinated.damage - hit * 3.125) < 1e-6 && coordinated.landings.at(-1).share === 0.125);
 }
 
 // ── STATE_DEFS: Phrolova Maestro activates on liberation ─────────────────────

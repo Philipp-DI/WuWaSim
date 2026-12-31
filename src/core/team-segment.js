@@ -13,7 +13,9 @@
 // Which inputs and which carry a kind reads is stated in the two tables below.
 // Intro and Outro read the team's Tune Strain (step 9, #107), DEF target
 // (step 10, #108; team-sim's `memberTargetAt`) and team buffs (step 16, #114;
-// `memberTeamBuffsAt`), scoped per hit like any other hit's.
+// `memberTeamBuffsAt`), scoped per hit like any other hit's. Outro casts and
+// off-field hits land while their owner is off the field, so the Outro grants
+// they are handed are only those the game keeps paying there (docs/adr/0005).
 import { simulateRotation } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { OUTRO_SWAP } from './off-field.js';
@@ -46,8 +48,8 @@ export const SEGMENT_REASON = Object.freeze({
 export const TEAM_INPUTS_READ = Object.freeze({
     [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'teamHits'],
-    [SEGMENT_KIND.OFF_FIELD]: ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
-    [SEGMENT_KIND.OUTRO]: ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
+    [SEGMENT_KIND.OFF_FIELD]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
+    [SEGMENT_KIND.OUTRO]: ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
 });
 
 /** The carry fields each kind reads in, and writes back when it produced a result. */

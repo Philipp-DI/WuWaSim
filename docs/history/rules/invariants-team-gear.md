@@ -30,3 +30,11 @@ when the game wants it to count. The superseded clause, as drafted in the
 (`docs/history/2026-12-29-weapon-leading-stat.md`). The superseded row, verbatim:
 
     | A weapon's UNCONDITIONAL leading stat is not in ConfigDB | "ATK is increased by 12%" / "Increases All-Attribute DMG Bonus by 12%" appears nowhere in the weapon's buff chain, behind the rank tags it grants, or in `WeaponConf.FirstPropId`/`SecondPropId` (those are base ATK and the secondary stat) — and **0 of 127** rank-1 `WeaponReson` rows carry a permanent attribute buff. It most likely lives in the ability blueprints. So `weapon-buffs.js weaponPassiveStats` keeps that clause (reliable: always first, always unconditional) and the data path owns the CONDITIONAL grants, which is where the text reader actually fails |
+
+## A team-wide Outro grant pays every member, and a holder tag can drop a copy
+
+2026-12-31 (#147): the row's last sentence, verbatim, was true until off-field hits read the grants:
+
+    Outro and off-field hits read no Outro amplify yet
+
+Shortened the same day, verbatim: "that tag marks the giver; the text says so for all five (Aemeath, Hiyuki, Hsin, Zani, Cartethyia)".

@@ -136,6 +136,16 @@ function outroText(id) {
     assert('Phoebe: nothing credited to the incoming member', !resonatorOf(1506).outroBuffs);
 }
 
+// ── Which grants keep paying a holder who is off the field (#147) ────────────
+{
+    const paysOffField = (id) => (resonatorOf(id).outroBuffs ?? []).map(buff => buff.paysOffField === true);
+    assert('Verina\'s and Baizhi\'s grants stay with a holder who leaves the field', paysOffField(1503).every(Boolean) && paysOffField(1103).every(Boolean));
+    assert('Cartethyia\'s is paused off the field, so it pays nothing there',
+        grantOf(1409, 1409401094).activeOnlyWithTags?.length === 1 && !paysOffField(1409)[0]);
+    assert('no grant that ends off the field pays there', dataset.resonators.every(({ id, outroBuffs }) => (outroBuffs ?? []).every((buff) =>
+        !buff.paysOffField || !grantsOf(id).some(grant => grant.keptOnlyWithTags && grant.value === buff.value && grant.durationSeconds === buff.duration))));
+}
+
 // ── #89: the regex's three misreads ──────────────────────────────────────────
 {
     for (const [id, element] of [[1206, 2], [1607, 6]]) {

@@ -2973,6 +2973,9 @@
      "keptOnlyWithTags": [
       "行为状态.逻辑状态.前台"
      ],
+     "activeOnlyWithTags": [
+      "角色.Common.c12d1817.c6472d76"
+     ],
      "routes": [
       {
        "path": [
@@ -3501,6 +3504,9 @@
      "ignoredOnHolders": [
       "角色.f9591474.8befda05.状态.f22752f8",
       "角色.f9591474.状态.a546b5c3"
+     ],
+     "activeOnlyWithTags": [
+      "行为状态.逻辑状态.前台"
      ],
      "routes": [
       {

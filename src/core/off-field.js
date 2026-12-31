@@ -65,9 +65,11 @@ import { stateActive } from './rotation-state.js';
  * @param {number}   args.windowSeconds   — how long the on-field char's window lasts
  * @param {object}   args.target          — enemy parameters
  * @param {import('./formula.js').computeDamage} args.computeDamage
- * @returns {{ damage: number, hits: number, label: string }}
+ * @param {(offset: number, hit: object) => number} [args.amplifyAt] — the amplify a hit
+ *        landing `offset` seconds into the window meets (the live Outro grants, #147)
+ * @returns {{ damage: number, hits: number, label: string, landings: Array<{offset: number, share: number}> }}
  */
-export function computeOffFieldDamage({ action, stats, windowSeconds, target, computeDamage }) {
+export function computeOffFieldDamage({ action, stats, windowSeconds, target, computeDamage, amplifyAt = () => 0 }) {
     const { type, element, scaling, multiplier, hitsPerCast, cooldown, duration } = action;
 
     // Active window: the shorter of action.duration and the rotation window.
@@ -92,12 +94,11 @@ export function computeOffFieldDamage({ action, stats, windowSeconds, target, co
             hits = hitsPerCast ?? 1;
             break;
         default:
-            return { damage: 0, hits: 0, label: `Unknown type: ${type}` };
+            return { damage: 0, hits: 0, label: `Unknown type: ${type}`, landings: [] };
     }
 
-    if (hits <= 0) return { damage: 0, hits: 0, label: action.note || action.type };
+    if (hits <= 0) return { damage: 0, hits: 0, label: action.note || action.type, landings: [] };
 
-    // Compute damage for a single hit, then scale by hit count.
     const scalingKey = scaling ?? 'atk';
 
     // DMG-type bucket. Default 'basic' — the generic ATK bonus bucket — which is
@@ -114,14 +115,26 @@ export function computeOffFieldDamage({ action, stats, windowSeconds, target, co
         element:    element,
     };
 
-    const result = computeDamage({ stats, skill, target });
-    const totalDamage = result.expected * hits;
+    const landings = landingsOf(hits, cooldown);
+    const perAmplify = new Map();
+    const damageAt = (offset) => {
+        const amplify = amplifyAt(offset, { element, dmgType: skill.skillType });
+        if (!perAmplify.has(amplify)) perAmplify.set(amplify, computeDamage({ stats, skill, target, context: { amplify } }).expected);
+        return perAmplify.get(amplify);
+    };
+    const totalDamage = landings.reduce((sum, { offset, share }) => sum + share * damageAt(offset), 0);
 
     return {
+        landings,
         damage: totalDamage,
         hits:   Math.round(hits * 100) / 100,
         label:  action.note || `${type} × ${hits.toFixed(1)} hits`,
     };
+}
+
+/** When each hit lands, in seconds into the window: one per `interval` from its start, the last one possibly a part of a hit. */
+function landingsOf(hits, interval) {
+    return Array.from({ length: Math.ceil(hits) }, (_, index) => ({ offset: index * (interval ?? 0), share: Math.min(1, hits - index) }));
 }
 
 // =============================================================================
@@ -153,6 +166,7 @@ export function computeOffFieldDamage({ action, stats, windowSeconds, target, co
  *                                              be set up, e.g. by a real Liberation
  *                                              cast; merely having taken a turn
  *                                              on-field isn't sufficient)
+ * @param {Function}     [args.amplifyAt]     — see computeOffFieldDamage
  * @returns {{ totalDamage: number, actions: Array<{action, damage, hits, label}> }}
  */
 /**
@@ -173,7 +187,7 @@ export function offFieldActionIsSimulable(action, skillMap) {
 }
 
 export function computeOffFieldContribution({
-    build, dataset, stats, windowSeconds, target, computeDamage, memberStates = null, firedTriggers = null,
+    build, dataset, stats, windowSeconds, target, computeDamage, memberStates = null, firedTriggers = null, amplifyAt,
 }) {
     const resonator = dataset.resonators?.find(resonator => resonator.id === build.resonatorId);
     const actions = resonator?.offFieldActions ?? [];
@@ -187,7 +201,7 @@ export function computeOffFieldContribution({
             !stateActive(memberStates, action.requiresState)) continue;
         // Skip actions whose setup cast hasn't actually happened yet.
         if (action.trigger && firedTriggers != null && !firedTriggers.has(action.trigger)) continue;
-        const result = computeOffFieldDamage({ action, stats, windowSeconds, target, computeDamage });
+        const result = computeOffFieldDamage({ action, stats, windowSeconds, target, computeDamage, amplifyAt });
         results.push({ action, ...result });
     }
 

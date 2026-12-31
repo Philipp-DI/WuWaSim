@@ -74,6 +74,14 @@ function amplifyModifierScope(scope) {
     return null;
 }
 
+/** The summed amplify of the entries whose scope covers this hit ({ element, dmgType, ... }). */
+export function amplifyOnHit(amplifyContext, hit) {
+    return (amplifyContext ?? []).reduce((sum, { scope, value }) => {
+        const modifierScope = amplifyModifierScope(scope);
+        return modifierScope && isActiveOnHit({ scope: modifierScope }, hit) ? sum + value : sum;
+    }, 0);
+}
+
 /**
  * The hits a cast ADDS under a Resonance Mode (cast-extra-hits.js), each
  * resolved as its own key, so a clause naming the cast does not reach them,
@@ -256,13 +264,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
         // hit's element and attribution. "All DMG" (elementId: null) matches
         // every hit.
         const hitScope = { element: row.element, dmgType };
-        let amplify = ctxFormula.amplify ?? 0;
-        if (amplifyContext?.length) {
-            for (const { scope, value } of amplifyContext) {
-                const modifierScope = amplifyModifierScope(scope);
-                if (modifierScope && isActiveOnHit({ scope: modifierScope }, hitScope)) amplify += value;
-            }
-        }
+        const amplify = (ctxFormula.amplify ?? 0) + amplifyOnHit(amplifyContext, hitScope);
 
         // Per-hit TARGET modifiers from gear (weapon/sonata DEF-ignore and RES
         // shred). Scoped exactly like amplify above, because the game scopes them

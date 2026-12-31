@@ -286,6 +286,8 @@ when `excludesGiver` (team-sim `amplifyFor`). A gated grant (#126) pays a
 segment only when its condition holds at the segment's start:
 `enemyStatusGate` (one of the statuses on the enemy, or inflicted by the
 member) or `inflictGate` (the member inflicts one of them).
+An Outro cast and an off-field hit read only the grants the game keeps off
+the field (`paysOffField`), each hit at its own time (`docs/adr/0005`, #147).
 
 **Shared state across segments, in team time:**
 

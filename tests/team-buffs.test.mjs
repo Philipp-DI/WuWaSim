@@ -13,6 +13,7 @@ import { dirname, resolve } from 'path';
 import { isTeamWideBuff, teamWideContribution, teamWideWindowSpecs, mergeTeamBundles } from '../src/core/buffs.js';
 import { resolveTotalStats, PROP } from '../src/core/stats.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
+import { applyPatch } from '../src/data/loader.js';
 import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
 import { createBuild, setEcho } from '../src/core/build.js';
 import { weaponExternalGrants, sonataExternalGrants } from '../src/core/buffs/external-buffs.js';
@@ -410,6 +411,37 @@ function build(id, sonataId, rot = null, chain = 0) {
         const strip = run.memberStackedBuffWindows.get(JIYAN).find(window => window.maxStacks > 0 && window.start >= intro.endTime - 1e-6);
         assert('…and its strip is drawn on that segment only', strip.name === '+30% Aero DMG' && strip.end <= Math.min(intro.endTime + 15, rotation.endTime) + 1e-6);
     }
+}
+
+// ── Outro casts and off-field hits read the grants that pay off the field (#147) ──
+{
+    const GIVER = 1503, CARLOTTA = 1107, ENCORE = 1203, THIRD = 1603;
+    const patched = applyPatch(structuredClone(d), JSON.parse(readFileSync(resolve(__dirname, '../data/patch.json'), 'utf8')));
+    const runWith = (second, grant) => {
+        patched.resonators.find(entry => entry.id === GIVER).outroBuffs = [{ scope: { type: 'element', elementId: null }, value: 0.15, ...grant }];
+        const members = [GIVER, second, THIRD].map(id => ({ ...applyTeamRecipe(createBuild(resonatorOf(id)), teamMemberBuildFor(meta, id)), id }));
+        return simulateTeamRotation({ team: { slots: members.map(member => member.id) }, resolveBuild: id => members.find(member => member.id === id),
+            dataset: patched, target: TARGET, passCount: 1 });
+    };
+    const amplifyOf = (step) => step.resolved.hits[0].result.breakdown.amplify;
+    const outroOf = (run, id) => run.segments.find(segment => segment.kind === 'outro' && segment.resonatorId === id);
+    const onCarlotta = (grant) => amplifyOf(outroOf(runWith(CARLOTTA, grant), CARLOTTA).steps[0]);
+    const base = onCarlotta({ value: 0, duration: 99, teamWide: true, paysOffField: true });
+    const adds = (grant) => Math.round((onCarlotta(grant) - base) * 1e6) / 1e6;
+    assert('a live team grant pays a teammate\'s Outro once', adds({ duration: 99, teamWide: true, paysOffField: true }) === 0.15);
+    assert('one the game pauses or ends off the field does not', adds({ duration: 99, teamWide: true }) === 0);
+    assert('an expired one does not', adds({ duration: 0.1, teamWide: true, paysOffField: true }) === 0);
+    assert('the incoming member\'s own grant pays its Outro only if kept off the field',
+        adds({ duration: 99, paysOffField: true }) === 0.15 && adds({ duration: 99 }) === 0);
+
+    const swaps = [GIVER, ENCORE].map(id => outroOf(runWith(ENCORE, { duration: 99 }), id).startTime);
+    const ticks = (grant) => runWith(ENCORE, grant).segments.filter(segment => segment.kind === 'offField').flatMap(segment => segment.steps)
+        .filter(step => step.fieldSummon === 'Thermal Field').map(amplifyOf);
+    const untouched = ticks({ value: 0, duration: 99, teamWide: true, paysOffField: true });
+    const extra = (grant) => ticks(grant).map((amplify, index) => Math.round((amplify - untouched[index]) * 1e6) / 1e6).join();
+    assert('field hits lose the grant when it runs out between two of them',
+        extra({ duration: swaps[1] - swaps[0] + 2, teamWide: true, paysOffField: true }) === '0.15,0.15,0,0');
+    assert('field hits never read the owner\'s incoming grant', extra({ duration: 99, paysOffField: true }) === '0,0,0,0');
 }
 
 // ── two wielders of one team weapon grant it once (#160) ─────────────────────

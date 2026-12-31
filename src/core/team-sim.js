@@ -78,6 +78,7 @@ import { runSegment, SEGMENT_KIND, emptyCarry } from './team-segment.js';
 import { creditTeamGaugeIncome, offFieldActionEvents, outroCastGauges, swapOutGauges, teamIncomeDefsOf } from './team-gauge-income.js';
 import { computeOffFieldContribution, offFieldActionIsSimulable, fieldHitTimes, OUTRO_SWAP } from './off-field.js';
 import { computeDamage } from './formula.js';
+import { amplifyOnHit } from './skill.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { stateDefsForResonator } from './rotation-rules.js';
 import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnemyStatusTimeline, distinctApplicators, capRaiseWindowsFromSteps, capRaiseGateWindows, capRaiseOutroGates, capRaiseWindowsFromInflicts,
@@ -745,25 +746,19 @@ function beginTurn(sim, pass, memberIndex) {
         : null;
     const handoffFired = !isFirst && (!sim.enforceConcerto || sim.prevSwapReady);
     const prevOutro = handoffFired ? (prevReso?.outroBuffs ?? []) : [];
+    const outroGrantOf = (buffs) => ({ buffs, mode: prevBuild?.resonanceMode ?? null, swapTime: sim.cursor });
     if (prevOutro.some(isTeamGrant)) {
         const giverIndex = (memberIndex - 1 + sim.occupied.length) % sim.occupied.length;
-        sim.teamOutroGrants[giverIndex] = { buffs: prevOutro.filter(isTeamGrant),
-            mode: prevBuild?.resonanceMode ?? null, swapTime: sim.cursor };
+        sim.teamOutroGrants[giverIndex] = outroGrantOf(prevOutro.filter(isTeamGrant));
     }
     return {
         pass, memberIndex, slot, build, resonator,
         name: resonator?.name ?? `Resonator ${build.resonatorId}`,
         accum: sim.memberAcc[memberIndex],
         isFirst, prevBuild, prevReso, handoffFired,
-        // The PREVIOUS member's Outro grants to the incoming member alone (team-wide
-        // ones are read through `amplifyFor`), filtered to
-        // the Resonance Mode that member is actually in. Four outros are a MENU
-        // keyed by mode (`outroBuffs[*].mode`), and only one branch of a menu can
-        // be live — Denia's Tune Strain grant was reaching Fusion Burst teams.
-        // Each grant's `activeUntil` is on the Intro's game clock; runIntroSegment
-        // moves it onto the rotation's.
-        amplifyContext: outroBuffsInMode(prevOutro.filter(buff => !isTeamGrant(buff)),
-            prevBuild?.resonanceMode ?? null, resonator),
+        // The PREVIOUS member's Outro grants to the incoming member alone; the
+        // team-wide ones are in `sim.teamOutroGrants`.
+        incomingGrant: outroGrantOf(prevOutro.filter(buff => !isTeamGrant(buff))),
     };
 }
 
@@ -774,22 +769,42 @@ function isTeamGrant(buff) {
 
 /**
  * The Outro amplify a member's next on-field segment reads: the grants handed
- * to it as the incoming member, plus every teammate's team-wide grant still
- * live on the game clock. A grant marked `excludesGiver` skips its giver, and a
- * gated grant (#126) pays only while its condition holds (`outroGateOpen`).
- * `enemyStatuses` is what the enemy carries at the segment's start plus what
- * this member inflicts (runRotationSegment's L2 set).
+ * to it as the incoming member, plus the team-wide ones. `enemyStatuses` is what
+ * the enemy carries at the segment's start plus what this member inflicts
+ * (runRotationSegment's L2 set).
  */
 function amplifyFor(sim, turn, enemyStatuses) {
-    const team = sim.teamOutroGrants.flatMap((registered, giverIndex) => {
-        if (!registered) return [];
-        const buffs = registered.buffs.filter(buff => !(buff.excludesGiver && giverIndex === turn.memberIndex));
-        return outroBuffsAfter(outroBuffsInMode(buffs, registered.mode, turn.resonator),
-            sim.cursor - registered.swapTime) ?? [];
-    });
-    const live = [...(turn.amplifyContext ?? []), ...team]
-        .filter(buff => outroGateOpen(buff, enemyStatuses, sim.memberInflicts[turn.memberIndex]));
-    return live.length ? live : null;
+    return payingGrants(sim, turn.memberIndex, enemyStatuses,
+        [...grantsHeldAt(turn.incomingGrant, turn.resonator, sim.cursor), ...teamGrantsAt(sim, turn.memberIndex, sim.cursor)]);
+}
+
+/**
+ * The Outro amplify a member's hit reads at team time `time` while that member
+ * is off the field (#147; docs/adr/0005): the team-wide grants the game keeps
+ * paying there (`paysOffField`). Its own Outro cast also passes the incoming
+ * grant it holds. An enemy-gated grant reads the enemy as it stands then.
+ */
+function offFieldAmplifyAt(sim, memberIndex, time, enemyTimeline, incoming = []) {
+    return payingGrants(sim, memberIndex, enemyTimeline.presentStatusesAt(time),
+        [...incoming, ...teamGrantsAt(sim, memberIndex, time)].filter(buff => buff.paysOffField));
+}
+
+/** The grants whose gate is open (#126), as an `amplifyContext`; null when none is. */
+function payingGrants(sim, memberIndex, enemyStatuses, grants) {
+    const paying = grants.filter(buff => outroGateOpen(buff, enemyStatuses, sim.memberInflicts[memberIndex]));
+    return paying.length ? paying : null;
+}
+
+/** The team-wide Outro grants a member holds at `time`; one marked `excludesGiver` skips its giver. */
+function teamGrantsAt(sim, memberIndex, time) {
+    return sim.teamOutroGrants.flatMap((grant, giverIndex) => grant
+        ? grantsHeldAt({ ...grant, buffs: grant.buffs.filter(buff => !(buff.excludesGiver && giverIndex === memberIndex)) },
+            resonatorAt(sim, memberIndex), time)
+        : []);
+}
+
+function resonatorAt(sim, memberIndex) {
+    return sim.dataset.resonators.find(entry => entry.id === sim.occupied[memberIndex].build.resonatorId);
 }
 
 /**
@@ -821,35 +836,25 @@ function teamEnemyTimeline(sim) {
 }
 
 /**
- * The outro grants live for a member in `resonanceMode`. An ungated grant always
- * applies; a mode-gated one only in its own mode; a `recipientRole`-gated one
- * only when the INCOMING resonator carries that role category (Suoming's Unison
- * Boon branch reaches Unison resonators only). A grant with a duration ends
- * that many game seconds after the swap (`activeUntil`). Returns null when
- * nothing survives, so the caller's "no outro buffs" path is unchanged.
+ * The buffs of one Outro grant that `recipient` still holds at `time`. An
+ * ungated buff always applies; a mode-gated one only when the GIVER is in its
+ * mode (four Outros are a menu keyed by mode, and only one branch can be live);
+ * a `recipientRole`-gated one only when the recipient carries that role category
+ * (Suoming's Unison Boon branch reaches Unison resonators only). A buff with a
+ * duration ends that many game seconds after the swap; its `activeUntil` counts
+ * from `time`, the clock of a segment starting then (#90). One without lasts
+ * the receiver's whole turn.
  */
-function outroBuffsInMode(outroBuffs, resonanceMode, recipient) {
-    const live = outroBuffs.filter(buff => (!buff.mode || buff.mode === resonanceMode)
+function grantsHeldAt({ buffs, mode, swapTime }, recipient, time) {
+    return buffs.filter(buff => (!buff.mode || buff.mode === mode)
         && (!buff.recipientRole || (recipient?.roles ?? []).some(role => role.category === buff.recipientRole)))
         // Simplification (CLAUDE.md, "Effects exact, timing within budget"): a
         // stacking grant is credited at its cap from the swap. Rebecca's Overlimit
         // is 0.5% Heavy per stack, 1 stack every 0.2s up to 70 (35%), so the cap
         // lands 14s in. Cost: unmeasured.
         .map(buff => (buff.maxStacks > 1 ? { ...buff, value: buff.value * buff.maxStacks } : buff))
-        .map(buff => (buff.duration > 0 ? { ...buff, activeUntil: buff.duration } : buff));
-    return live.length ? live : null;
-}
-
-/**
- * The outro grants still live `elapsedGameTime` seconds after the swap, each
- * `activeUntil` moved onto the next segment's own game clock (#90). A grant
- * with no duration lasts the receiver's whole turn.
- */
-function outroBuffsAfter(amplifyContext, elapsedGameTime) {
-    const live = (amplifyContext ?? [])
-        .filter(buff => buff.activeUntil == null || buff.activeUntil > elapsedGameTime)
-        .map(buff => (buff.activeUntil == null ? buff : { ...buff, activeUntil: buff.activeUntil - elapsedGameTime }));
-    return live.length ? live : null;
+        .map(buff => (buff.duration > 0 ? { ...buff, activeUntil: swapTime + buff.duration - time } : buff))
+        .filter(buff => buff.activeUntil == null || buff.activeUntil > 0);
 }
 
 /**
@@ -889,7 +894,6 @@ function runIntroSegment(sim, turn) {
     sim.memberCarry[memberIndex] = carry;
     const introTime = introResult?.totals.gameTime ?? OUTRO_CAST_TIME;
     const introRealTime = introResult?.totals.time ?? OUTRO_CAST_TIME;
-    turn.amplifyContext = outroBuffsAfter(turn.amplifyContext, introTime);
     // SKILL damage only — see the note on rotDmg below.
     const introDmg  = introResult?.totals.skillDamage ?? 0;
     sim.concertoGauge[memberIndex] = Math.min(CONCERTO_MAX, sim.concertoGauge[memberIndex] + concertoGainOf(introResult));
@@ -1222,7 +1226,7 @@ function attachIncomingTransferDisplay(sim, turn, prevIncoming, offsetSteps, seg
  * hit lands in a freeze. Cost: up to 3.4 % team damage (Zhezhi/Verina/Aemeath,
  * upper bound), over 1 %: filed as #174.
  */
-function offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget) {
+function offFieldContributionOf(sim, offMemberIndex, windowStart, segmentDuration, memberTarget) {
     const offSlot = sim.occupied[offMemberIndex];
     const offFieldResonator = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
     if (!offFieldResonator?.offFieldActions?.length) return null;
@@ -1237,6 +1241,7 @@ function offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarg
         offMemberStates = new Set();
         for (const stateSet of timeline.activeAt) for (const stateName of stateSet) offMemberStates.add(stateName);
     }
+    const enemyTimeline = teamEnemyTimeline(sim);
     return computeOffFieldContribution({
         build:         offSlot.build,
         dataset:       sim.dataset,
@@ -1246,6 +1251,7 @@ function offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarg
         computeDamage,
         memberStates:  offMemberStates,
         firedTriggers: sim.firedTriggers[offMemberIndex],
+        amplifyAt: (offset, hit) => amplifyOnHit(offFieldAmplifyAt(sim, offMemberIndex, windowStart + offset, enemyTimeline), hit),
     });
 }
 
@@ -1258,8 +1264,8 @@ function teammateHitsInWindow(sim, memberIndex, segmentDuration, memberTarget) {
     if (!sim.teamIncomeDefs[memberIndex].some(def => def.onDamage)) return [];
     return sim.occupied.flatMap((_, offMemberIndex) => {
         if (offMemberIndex === memberIndex) return [];
-        const contribution = offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget);
-        return contribution ? offFieldActionEvents(contribution.actions, 0, segmentDuration) : [];
+        const contribution = offFieldContributionOf(sim, offMemberIndex, sim.cursor, segmentDuration, memberTarget);
+        return contribution ? offFieldActionEvents(contribution.actions, 0) : [];
     });
 }
 
@@ -1282,7 +1288,7 @@ function applyOffFieldContributions(sim, turn, { segmentDuration, memberTarget }
         if (offMemberIndex === turn.memberIndex) continue;   // skip the on-field member
         const offSlot  = sim.occupied[offMemberIndex];
         const offFieldResonator = sim.dataset.resonators.find(resonator => resonator.id === offSlot.build.resonatorId);
-        const contribution = offFieldContributionOf(sim, offMemberIndex, segmentDuration, memberTarget);
+        const contribution = offFieldContributionOf(sim, offMemberIndex, sim.cursor - segmentDuration, segmentDuration, memberTarget);
         if (!contribution) continue;
 
         // Re-price every action the pipeline CAN resolve (one with a real
@@ -1378,21 +1384,13 @@ function runFieldSummons(sim, pass) {
 
 function priceFieldHits(sim, memberIndex, field, hits, pass) {
     const build = sim.occupied[memberIndex].build;
-    const resonator = sim.dataset.resonators.find(entry => entry.id === build.resonatorId);
+    const resonator = resonatorAt(sim, memberIndex);
+    const enemyTimeline = teamEnemyTimeline(sim);
     let damage = 0;
     const steps = [];
     for (const hit of hits) {
-        const target = memberTargetAt(sim, memberIndex, hit.time);
-        // The carry is read, never written back: a field hit is not a segment
-        // of the member's own timeline.
-        const { result } = runSegment(SEGMENT_KIND.OFF_FIELD,
-            { build: { ...build, rotation: [hit.skillKey ?? field.skillKey], rotationMeta: [{}] } }, {
-                dataset: sim.dataset, timingMode: sim.timingMode, startTime: hit.time, target,
-                enemyStatuses: sim.memberInflicts[memberIndex],
-                teamBuffs: sim.externalTeamBuffs(memberIndex),
-                externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, hit.time),
-                tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
-            }, sim.memberCarry[memberIndex]);
+        const result = simulateOffFieldHit(sim, memberIndex, hit.skillKey ?? field.skillKey, hit.time,
+            memberTargetAt(sim, memberIndex, hit.time), enemyTimeline);
         damage += result.totals.skillDamage;
         const fieldSteps = result.steps.map(step => ({
             ...step, startTime: hit.time, endTime: hit.time, stepDuration: 0, freezeTime: 0,
@@ -1422,6 +1420,23 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
 }
 
 /**
+ * One off-field hit through the ordinary damage lane, on everything its owner
+ * holds at `time`. The carry is read, never written back: the hit is not a
+ * segment of the member's own timeline.
+ */
+function simulateOffFieldHit(sim, memberIndex, skillKey, time, target, enemyTimeline) {
+    const build = sim.occupied[memberIndex].build;
+    return runSegment(SEGMENT_KIND.OFF_FIELD, { build: { ...build, rotation: [skillKey], rotationMeta: [{}] } }, {
+        dataset: sim.dataset, timingMode: sim.timingMode, startTime: time, target,
+        amplifyContext: offFieldAmplifyAt(sim, memberIndex, time, enemyTimeline),
+        enemyStatuses: sim.memberInflicts[memberIndex],
+        teamBuffs: sim.externalTeamBuffs(memberIndex),
+        externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, time),
+        tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
+    }, sim.memberCarry[memberIndex]).result;
+}
+
+/**
  * Sub-stage: re-price the off-field actions the pipeline can actually resolve.
  *
  * An off-field hit is ORDINARY damage that happens to land while its owner is
@@ -1433,9 +1448,8 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
  * its owner's own rotation segment would get.
  *
  * Two things deliberately do NOT follow:
- *   - TIME. Off-field damage occupies no slice of the shared timeline, so the
- *     synthesized steps are spread across the window that just elapsed and are
- *     never allowed to advance the cursor.
+ *   - TIME. Off-field damage occupies no slice of the shared timeline: each
+ *     synthesized step sits at its own hit's time and never advances the cursor.
  *   - ENERGY / CONCERTO. creditTraceToLedger is not called: the gauge model
  *     credits an off-field member a 50% share of the ACTIVE member's generation
  *     (team-energy.js OFF_FIELD_SHARE) and crediting these casts as well would
@@ -1444,47 +1458,23 @@ function priceFieldHits(sim, memberIndex, field, hits, pass) {
  * @returns {{ damage: number, steps: Array }}
  */
 function simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget, segmentDuration) {
-    const offSlot = sim.occupied[offMemberIndex];
-    const build = offSlot.build;
-    const skillMap = effectiveSkillMap(sim.dataset, build.resonatorId) ?? {};
+    const skillMap = effectiveSkillMap(sim.dataset, sim.occupied[offMemberIndex].build.resonatorId) ?? {};
     const windowStart = sim.cursor - segmentDuration;
+    const enemyTimeline = teamEnemyTimeline(sim);
 
     let damage = 0;
     const steps = [];
-    for (const entry of contribution.actions) {
-        if (!offFieldActionIsSimulable(entry.action, skillMap)) continue;
-        const hits = Math.max(0, Math.floor(entry.hits ?? 0));
-        if (hits === 0) continue;
-
-        const rotation = Array.from({ length: hits }, () => entry.action.skillKey);
-        // The carry is read, never written back: these casts re-price an
-        // off-field action, they are not a segment of the member's own timeline.
-        const { result } = runSegment(SEGMENT_KIND.OFF_FIELD,
-            { build: { ...build, rotation, rotationMeta: rotation.map(() => ({})) } }, {
-                dataset: sim.dataset, timingMode: sim.timingMode, startTime: windowStart,
-                target: memberTarget,
-                enemyStatuses: sim.memberInflicts[offMemberIndex],
-                teamBuffs: sim.externalTeamBuffs(offMemberIndex),
-                externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, windowStart),
-                tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
-            }, sim.memberCarry[offMemberIndex]);
-        damage += result.totals.skillDamage;
-
-        // Spread the hits evenly across the elapsed window at their real cadence
-        // — the status timeline reads these times, so they have to be ordered
-        // and inside the window, not stacked at one instant.
-        const spacing = hits > 0 ? segmentDuration / hits : 0;
-        result.steps.forEach((step, index) => {
-            steps.push({
-                ...step,
-                startTime: windowStart + index * spacing,
-                endTime:   windowStart + index * spacing,
-                stepDuration: 0,
-                freezeTime: 0,
-                offField: true,
-                offFieldAction: entry.action,
-            });
-        });
+    for (const { action, landings } of contribution.actions) {
+        if (!offFieldActionIsSimulable(action, skillMap)) continue;
+        for (const { offset, share } of landings) {
+            if (share < 1) continue;
+            const time = windowStart + offset;
+            const result = simulateOffFieldHit(sim, offMemberIndex, action.skillKey, time, memberTarget, enemyTimeline);
+            damage += result.totals.skillDamage;
+            steps.push(...result.steps.map(step => ({
+                ...step, startTime: time, endTime: time, stepDuration: 0, freezeTime: 0, offField: true, offFieldAction: action,
+            })));
+        }
     }
     return { damage, steps };
 }
@@ -1551,6 +1541,9 @@ function recordOutroSwap(sim, turn) {
         const { result: outroResult, reason } = runSegment(SEGMENT_KIND.OUTRO, { build }, {
             dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
             target: memberTargetAt(sim, memberIndex, sim.cursor),
+            // Its hits land in the next member's Intro, when the caster is off the field.
+            amplifyContext: offFieldAmplifyAt(sim, memberIndex, sim.cursor, teamEnemyTimeline(sim),
+                grantsHeldAt(turn.incomingGrant, turn.resonator, sim.cursor)),
             teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
             externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
             tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),

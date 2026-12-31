@@ -43,10 +43,10 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'teamHits']));
     assert('the Intro reads team buffs, not enemy statuses',
         same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('the Outro reads team buffs, not enemy statuses or the incoming amplify',
-        same(TEAM_INPUTS_READ.outro, ['target', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
-    assert('off-field reads all but the incoming amplify',
-        same(TEAM_INPUTS_READ.offField, ['target', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
+    assert('the Outro reads all but enemy statuses and teammates\' hits',
+        same(TEAM_INPUTS_READ.outro, ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
+    assert('off-field reads all but teammates\' hits',
+        same(TEAM_INPUTS_READ.offField, ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('carry: rotation reads and writes all five', same(CARRY_READ.rotation, ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers'])
         && same(CARRY_WRITTEN.rotation, ['fires', 'resources', 'resourceTicks', 'states', 'incomeLedgers']));
     // States since #33: Rebecca's Intro switches her mode, and her rotation starts in it.
@@ -55,16 +55,14 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
     assert('carry: off-field reads the fires and writes nothing', same(CARRY_READ.offField, ['fires'])
         && same(CARRY_WRITTEN.offField, []));
     assert('carry: the Outro reads the fires and writes nothing', same(CARRY_READ.outro, ['fires']) && same(CARRY_WRITTEN.outro, []));
-    // An input a kind does not read must not reach the sim: a huge amplify on
-    // the Outro's context changes nothing.
+    // An input a kind does not read must not reach the sim.
     const carlotta = buildOf(1107);
     const plain = runSegment(SEGMENT_KIND.OUTRO, { build: carlotta }, context(), emptyCarry());
-    const withAmplify = runSegment(SEGMENT_KIND.OUTRO, { build: carlotta },
-        context({ amplifyContext: [{ scope: { type: 'element', elementId: null }, value: 5 }] }),
-        emptyCarry());
+    const read = [];
+    runSegment(SEGMENT_KIND.OUTRO, { build: carlotta },
+        new Proxy(context(), { get: (target, field) => { read.push(field); return target[field]; } }), emptyCarry());
     assert(`Carlotta's Outro deals damage (${plain.result?.totals.skillDamage})`, plain.result?.totals.skillDamage > 0);
-    assert('an unread input does not reach the Outro',
-        withAmplify.result?.totals.skillDamage === plain.result?.totals.skillDamage);
+    assert('an unread input does not reach the Outro', !read.includes('enemyStatuses') && !read.includes('teamHits'));
     // A read input does: the team's Tune Strain amplify enters the Outro's
     // All-DMG amplify bucket, which holds nothing else on the Outro.
     const withTuneStrain = runSegment(SEGMENT_KIND.OUTRO, { build: carlotta },

@@ -24,8 +24,7 @@ export function teamIncomeDefsOf(build, dataset) {
  * A segment's income events on the team clock: every damaging hit (element,
  * and whether it is a Coordinated Attack) and every Echo Skill cast (its name).
  * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a hit lands
- * at its step's start, and an off-field action the sim prices without steps
- * spreads its hits evenly over the window. Cost: unmeasured.
+ * at its step's start. Cost: unmeasured.
  */
 export function segmentIncomeEvents(segment) {
     const steps = segment.steps ?? [];
@@ -45,17 +44,13 @@ function stepEvents(step) {
 function unsimulatedOffFieldEvents(segment) {
     const simulated = new Set((segment.steps ?? []).map(step => step.offFieldAction).filter(Boolean));
     const entries = (segment.offFieldActions ?? []).filter(entry => !simulated.has(entry.action));
-    return offFieldActionEvents(entries, segment.startTime, segment.endTime);
+    return offFieldActionEvents(entries, segment.startTime);
 }
 
-/** Off-field actions' hits (computeOffFieldContribution entries), spread evenly over a window. */
-export function offFieldActionEvents(entries, windowStart, windowEnd) {
-    return entries.flatMap(entry => {
-        const hits = Math.floor(entry.hits ?? 0);
-        const spacing = hits > 0 ? (windowEnd - windowStart) / hits : 0;
-        return Array.from({ length: hits }, (_, index) => ({ at: windowStart + index * spacing,
-            element: entry.action.element, coordinated: entry.action.type === 'coordinated' }));
-    });
+/** Off-field actions' whole hits (computeOffFieldContribution entries) in a window starting at `windowStart`. */
+export function offFieldActionEvents(entries, windowStart) {
+    return entries.flatMap(({ action, landings }) => landings.filter(({ share }) => share === 1)
+        .map(({ offset }) => ({ at: windowStart + offset, element: action.element, coordinated: action.type === 'coordinated' })));
 }
 
 /**

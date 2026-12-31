@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2027-01-01T08:40:49.644Z",
+  "generatedAt": "2027-01-01T08:43:09.599Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -991,7 +991,8 @@
             "elementId": null
           },
           "value": 0.15,
-          "duration": 6
+          "duration": 6,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -3035,7 +3036,8 @@
             "glacio_chafe"
           ],
           "teamWide": true,
-          "excludesGiver": true
+          "excludesGiver": true,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -3968,7 +3970,8 @@
           },
           "value": 0.25,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "outroBuffRefusals": [
@@ -7829,7 +7832,8 @@
           },
           "value": 0.25,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -8644,7 +8648,8 @@
           "value": 0.1,
           "duration": 20,
           "teamWide": true,
-          "excludesGiver": true
+          "excludesGiver": true,
+          "paysOffField": true
         }
       ],
       "outroBuffRefusals": [
@@ -13420,7 +13425,8 @@
           },
           "value": 0.15,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -15052,7 +15058,8 @@
           "duration": 20,
           "mode": "electro_flare",
           "teamWide": true,
-          "excludesGiver": true
+          "excludesGiver": true,
+          "paysOffField": true
         },
         {
           "scope": {
@@ -15063,7 +15070,8 @@
           "duration": 30,
           "mode": "unison",
           "teamWide": true,
-          "excludesGiver": true
+          "excludesGiver": true,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -21668,7 +21676,8 @@
           },
           "value": 0.15,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "offFieldActions": [
@@ -22494,7 +22503,8 @@
           },
           "value": 0.15,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -26523,7 +26533,8 @@
           },
           "value": 0.25,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "statNodeBonuses": {
@@ -27113,7 +27124,8 @@
           },
           "value": 0.25,
           "duration": 30,
-          "teamWide": true
+          "teamWide": true,
+          "paysOffField": true
         }
       ],
       "outroBuffRefusals": [

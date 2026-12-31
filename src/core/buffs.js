@@ -93,7 +93,8 @@
  *
  * Outro amplify grants (`resonator.outroBuffs`) are their own lane, outside the
  *   three: team-sim `amplifyFor` hands the incoming member its grants and every
- *   member the `teamWide` ones still live (#91), as `amplifyContext`.
+ *   member the `teamWide` ones still live (#91), as `amplifyContext`. Outro casts
+ *   and off-field hits read the `paysOffField` ones (`offFieldAmplifyAt`, #147).
  */
 
 import { isActiveOnHit } from './hit-modifier.js';

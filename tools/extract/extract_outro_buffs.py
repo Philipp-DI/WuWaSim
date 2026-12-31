@@ -350,6 +350,9 @@ def grant_of(row, routes, buffs):
         grant['ignoredOnHolders'] = list(dict.fromkeys(ignored))
     if row.get('RemovalTagIgnores'):
         grant['keptOnlyWithTags'] = list(row['RemovalTagIgnores'])
+    # Kept, but without effect, while the holder lacks one of these tags.
+    if row.get('OngoingTagRequirements'):
+        grant['activeOnlyWithTags'] = list(row['OngoingTagRequirements'])
     if giver_tags_of(row):
         grant['keptOnlyWithGiverTags'] = giver_tags_of(row)
     # Least-gated route first; the preprocess credits the first one it can honour.

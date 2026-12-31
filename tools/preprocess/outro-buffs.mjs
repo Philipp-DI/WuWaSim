@@ -8,7 +8,7 @@
  * Output per resonator, the shape team-sim reads:
  *   outroBuffs:        [{ scope: {type:'element', elementId|null} | {type:'skillType', skillType},
  *                         value, duration, maxStacks?, mode?, recipientRole?,
- *                         teamWide?, excludesGiver?, enemyStatusGate?, inflictGate? }]
+ *                         teamWide?, excludesGiver?, paysOffField?, enemyStatusGate?, inflictGate? }]
  *   outroBuffRefusals: [{ label, kind, value, duration, reason, buffId }]  read, not credited
  *                      (kind: 'amplify' on the holder's hits, 'targetAmplify' on the
  *                      enemy, 'attribute' a stat or resource)
@@ -27,6 +27,11 @@
  * the giver's copy (`excludesGiver`: Aemeath's "except Aemeath"). An ignored tag
  * the giver does not grant is a condition the sim cannot name, so that grant is
  * not widened.
+ *
+ * WHILE THE HOLDER IS OFF THE FIELD (#147). `paysOffField` marks a timed grant whose
+ * row neither ends (`keptOnlyWithTags`) nor pauses (`activeOnlyWithTags`) on a tag its
+ * holder can lose: Verina's 30s does, Sanhua's 14s (ends) and Cartethyia's 20s
+ * (pauses) do not.
  *
  * CONDITIONS (#126, CLAUDE.md, "Conditional effects default OFF"). A grant gated
  * on the ENEMY's state carries `enemyStatusGate`: the statuses, any of which on
@@ -198,6 +203,10 @@ function recipientsOf(grant, ownTags) {
     return { teamWide: true, ...(ignored.length ? { excludesGiver: true } : {}) };
 }
 
+function paysOffField(grant) {
+    return grant.durationSeconds > 0 && !grant.keptOnlyWithTags && !grant.activeOnlyWithTags;
+}
+
 function labelOf(grant) {
     const scope = Object.entries(grant.scope ?? {}).map(([key, value]) => `${key} ${JSON.stringify(value)}`);
     return `${grant.kind}${grant.attribute ? ` attribute ${grant.attribute}` : ''}${scope.length ? ` (${scope.join(', ')})` : ''}`;
@@ -224,6 +233,7 @@ export function outroBuffsFor(outroData, resonatorId) {
             ...honouredRoute(grant, resonatorId),
             ...(enemyStatusGateOf(grant).length ? { enemyStatusGate: enemyStatusGateOf(grant) } : {}),
             ...recipientsOf(grant, entry.ownTags ?? []),
+            ...(paysOffField(grant) ? { paysOffField: true } : {}),
         });
     }
     const out = {};
