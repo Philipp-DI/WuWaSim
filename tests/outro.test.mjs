@@ -55,7 +55,14 @@ const outroEntry = (id) => Object.entries(d.autoSkillMap[String(id)] ?? {})
     // a mode-keyed amplify menu in outroBuffs — so the halves are not exclusive.
     // 20 since #92: Encore's Thermal Field tick and Rebecca's turret shot are
     // Outro rows (tools/preprocess/outro-summon-rows.mjs), cast by their fields.
-    assert(`20 resonators have an outro damage row (got ${withRow.length})`, withRow.length === 20);
+    // 21 since #174: Calcharo's Phantom slashes once per Outro.
+    assert(`21 resonators have an outro damage row (got ${withRow.length})`, withRow.length === 21);
+
+    // Bullet 1301600005 lands 195.98 % (row 1301610001) and 391.96 % (1301610002) within 0.7 s.
+    const calcharo = byName('Calcharo');
+    assert('Calcharo\'s Outro is one 587.94% slash, not a turret',
+        Math.abs(d.damageTable['1301'].find(entry => entry.id === outroEntry(1301)?.[1].damageIds[0])?.mults[9] - 5.8794) < 1e-9
+        && !calcharo.offFieldActions?.length);
 
     const [key, def] = outroEntry(byName('Carlotta').id);
     const row = d.damageTable['1107'].find(entry => entry.id === def.damageIds[0]);
@@ -68,10 +75,9 @@ const outroEntry = (id) => Object.entries(d.autoSkillMap[String(id)] ?? {})
         row.element === 1 && row.relatedProp === 7);
     assert('an outro row is never offered in the rotation palette', def.paletteInclude === false);
 
-    // The three whose outro damage is already paid by the off-field lane must
-    // NOT also carry a row that the team sim would cast — Calcharo and
-    // Rover: Havoc summon, Galbrena bursts.
-    for (const name of ['Calcharo', 'Rover: Havoc']) {
+    // An outro the off-field lane already pays must NOT also carry a row that
+    // the team sim would cast — Rover: Havoc summons, Galbrena bursts.
+    for (const name of ['Rover: Havoc']) {
         const resonator = byName(name);
         assert(`${name}'s outro damage stays in the off-field lane only`,
             !outroEntry(resonator.id)

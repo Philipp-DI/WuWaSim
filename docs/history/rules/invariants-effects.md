@@ -95,3 +95,7 @@ Lucilla's row carries one. The sentences before, verbatim:
 ### 2026-12-28 — Purgatory Scourge has a key (#143)
 
 Superseded phrase, verbatim: "and admitting the other 21."
+
+## An Outro Skill has NO level curve
+
+2026-12-31 (#174): Calcharo left the list of off-field Outros; his Phantom is one slash. Superseded, verbatim: "(Galbrena, Calcharo, Rover: Havoc)".

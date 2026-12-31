@@ -263,13 +263,13 @@ export function projectNanokaCharacterFull(nChar) {
     // Param name patterns that identify off-field DMG rows.
     // Covers both "X DMG" and "X Damage" naming conventions in nanoka data.
     const COORD_PARAM_RE  = /coordinated\s+attack|marcato|inklit\s+spirit|judgement\s+strike|judgment\s+strike|dreamweaver|diffusion|lance.*coord|photosynthesis/i;
-    const TURRET_PARAM_RE = /turret|phantom|havoc\s+field|hover\s+cannon/i;
+    const TURRET_PARAM_RE = /turret|havoc\s+field|hover\s+cannon/i;
     const DMG_NAME_RE     = /DMG|Damage/i;   // nanoka uses both conventions
 
     // Description-level patterns for type detection and timing
     const COORD_DESC_RE   = /coordinated\s+attack/i;
     // Matches: "summons a turret", "summons a Havoc Field", "summon Hover Cannons"
-    const TURRET_DESC_RE  = /summon\w*\s+.{0,20}(?:turret|phantom|havoc\s*field|hover\s+cannon)/i;
+    const TURRET_DESC_RE  = /summon\w*\s+.{0,20}(?:turret|havoc\s*field|hover\s+cannon)/i;
 
     function descCooldown(text) {
         const match = text.match(/(?:triggered|fires?|once|triggered once)\s+every\s+([\d.]+)\s*s|every\s+([\d.]+)\s*s\b/i);
@@ -781,7 +781,7 @@ export function projectNanokaCharacterFull(nChar) {
     // stat where it disagrees with the text.
     //
     // Skipped when the outro already has an off-field action on the same trigger
-    // (Galbrena's outroBurst, Calcharo's and Rover: Havoc's summons) — that path
+    // (Galbrena's outroBurst, Rover: Havoc's summon) — that path
     // already pays the damage, and both would double it.
     const OUTRO_DMG_RE = new RegExp(
         String.raw`(?:deals?|dealing|Deal)\s+([A-Za-z]+)\s+DMG\s+(?:equal\s+to|of)\s+`

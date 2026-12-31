@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2027-01-01T08:43:27.059Z",
+  "generatedAt": "2027-01-01T08:43:33.041Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -21,7 +21,7 @@
     "baseStats": 63,
     "skillTree": 63,
     "weaponCurves": 2,
-    "damageTable": 4952,
+    "damageTable": 4953,
     "skillMapAuto": 63
   },
   "elements": [
@@ -10954,19 +10954,6 @@
           "duration": 30,
           "reason": "outroAttributeGrant",
           "buffId": 1301600007
-        }
-      ],
-      "offFieldActions": [
-        {
-          "type": "turret",
-          "trigger": "outro",
-          "element": 3,
-          "scaling": "atk",
-          "multiplier": 3.9196,
-          "hitsPerCast": null,
-          "cooldown": 1,
-          "duration": 14,
-          "note": "Shadowy Raid summon"
         }
       ],
       "statNodeBonuses": {
@@ -135862,6 +135849,36 @@
           "liberation"
         ],
         "hitCount": 9
+      },
+      {
+        "id": 13010008000,
+        "mults": [
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995,
+          5.8793999999999995
+        ],
+        "element": 3,
+        "relatedProp": 7,
+        "name": "Outro Skill: Shadowy Raid",
+        "energyGen": 0,
+        "concertoGen": 0
       }
     ],
     "1302": [
@@ -257201,6 +257218,24 @@
             "share": 0.199996
           }
         ]
+      },
+      "outro_shadowy_raid": {
+        "label": "Outro Skill: Shadowy Raid",
+        "skillType": "outro",
+        "formulaType": "outro",
+        "isEchoSkill": false,
+        "paletteInclude": false,
+        "damageIds": [
+          13010008000
+        ],
+        "supportIds": [],
+        "stepDuration": 1,
+        "desc": "Calcharo summons [Phantom] to support the active Resonator, clearing the targets in front with a slash. The [Phantom's] attack deals Electro DMG equal to 195.98%+391.96% of Calcharo's ATK.",
+        "meta": [],
+        "energyGen": 0,
+        "concertoGen": 0,
+        "source": "nanoka",
+        "hitTimeReason": "noEntry"
       }
     },
     "1302": {

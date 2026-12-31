@@ -21,7 +21,7 @@ import { stateActive } from './rotation-state.js';
  *
  * TYPE 2 — PERSISTENT SUMMON / TURRET
  *   Deployed entity deals damage on a fixed timer.
- *   Characters: Rebecca (turret), Rover:Havoc (outro field), Calcharo (phantom)
+ *   Characters: Rebecca (turret), Rover:Havoc (outro field)
  *   Modelled as: hitsPerDuration × multiplier × off-field char's ATK
  *   hitsPerDuration = Math.floor(window / interval)
  *
