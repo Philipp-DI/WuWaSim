@@ -27,7 +27,7 @@ import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
 import { unlockedEffects, effectsActiveAtStepDetailed, manualStacksFrom } from './buffs.js';
 import { isActiveOnHit } from './hit-modifier.js';
 import { computeTargetStackTimeline } from './target-stacks.js';
-import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, resourceConsumedAt } from './rotation-resources.js';
+import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, pointsScalingRowsAt } from './rotation-resources.js';
 
 import {
     computeBuffWindows, applyBuffsToSteps, windowStacksAtStep, stacksWithinLimit, windowOnSegmentTime,
@@ -655,7 +655,7 @@ function damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes) {
         if (!rows.length) return [];
         const offsets = rows.length === 1 && skillMap[key].hitTimes
             ? skillMap[key].hitTimes.map(hit => hit.at) : [skillMap[key].firstDamageAt ?? 0];
-        return rows.flatMap(row => offsets.map(offset => ({ at: stepHitAt(stepTimes, i, offset), element: row.element })));
+        return rows.flatMap(row => offsets.map(offset => ({ at: stepHitAt(stepTimes, i, offset), element: row.element, skillKey: key })));
     });
 }
 
@@ -697,12 +697,6 @@ function energyHitsOf(rotation, skillMap, stepTimes) {
         const offsetOf = (k) => (hitTimes?.length === hitEnergy.length ? hitTimes[k].at : skillMap[key].firstDamageAt ?? 0);
         return hitEnergy.flatMap((energy, k) => (energy ? [{ at: stepHitAt(stepTimes, i, offsetOf(k)), energy }] : []));
     });
-}
-
-/** Gauge points step i consumed from a gauge whose spend scales its damage rows (`perPointMults`). */
-function pointsScalingRowsAt(resourceDefs, resourceConsumed, stepIndex) {
-    return (resourceDefs ?? []).filter(def => def.scalesDamageRows)
-        .reduce((sum, def) => sum + resourceConsumedAt(resourceConsumed, def.name, stepIndex), 0);
 }
 
 /**
@@ -1058,7 +1052,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         const stepAmplify = amplifyLiveAt(effectiveAmplify, stepTimes.gameStart[i]);
         const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: stepAmplify,
                                         activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext, states: stepStates,
-                                        perPointCount: pointsScalingRowsAt(resourceDefs, resourceConsumed, i),
+                                        perPointCount: pointsScalingRowsAt(resourceDefs, resourceLevels, resourceConsumed, i),
                                         ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepAmplify, stepTimes.gameStart[i], freezeTime, timingMode) });
 
         const stepDamage  = resolved?.totalExpected ?? 0;

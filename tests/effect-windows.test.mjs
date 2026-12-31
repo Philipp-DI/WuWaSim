@@ -136,6 +136,14 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         build => ({ ...build, echoes: [{ ...build.echoes?.[0], id: anyEcho.id }, ...(build.echoes ?? []).slice(1)] }));
     onSteps('Phrolova S4: an __echo__ step with no echo equipped casts nothing', '',
         1608, 4, 'S4.0', ['__echo__', 'basic_1'], build => ({ ...build, echoes: [] }));
+    onSteps('Jiyan: Windqueller pays while Qingloong Mode is on', '1,2',
+        1404, 0, 'SK0.0', ['skill', 'forte_heavy_emerald_storm_finale_damage', 'skill']);
+    onSteps('Lumi: Red Light runs from Pounce until Rebound', '1,2',
+        1504, 0, 'IH0.0', ['basic_1', 'skill_pounce', 'basic_1', 'skill_rebound', 'basic_1']);
+    onSteps("Ciaccona S2: only the casts of Singer's Triple Cadenza", '1',
+        1407, 2, 'S2.0', ['basic_1', 'liberation_symphonic_poem_tonic', 'basic_1']);
+    onSteps('Chisa S1: the casts after the one that inflicts Unseen Snare', '2',
+        1508, 1, 'S1.0', ['basic_1', 'skill_eye_of_unraveling', 'basic_1']);
 }
 
 // ── A state window names its entering cast, not just its closer ──────────────

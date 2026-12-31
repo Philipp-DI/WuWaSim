@@ -515,6 +515,20 @@ export const STATE_DEFS = Object.freeze({
 
     // Ciaccona — Liberation "Singer's Triple Cadenza" enters Recital.
     // Recital persists until she switches back on-field (modelled as persist).
+    // Jiyan (#31): the Qingloong Mode tag lasts 10 s (db_buff 1404300001).
+    1404: [
+        { name: 'Qingloong Mode',
+          enter: { keys: ['forte_heavy_emerald_storm_finale_damage'] },
+          exit:  { mode: 'seconds', seconds: 10 } },
+    ],
+
+    // Lumi (#31): Red Spotlight is the evolved Red Light Mode; one tag covers both.
+    1504: [
+        { name: 'Red Light Mode',
+          enter: { keys: ['skill_pounce', 'forte_heavy_energized_pounce'] },
+          exit:  { mode: 'consumedBy', keys: ['skill_rebound', 'forte_heavy_energized_rebound'] } },
+    ],
+
     1407: [
         { name: 'Recital',
           enter: { keys: ['liberation_improvised_symphonic_poem_skill'] },
@@ -1359,6 +1373,68 @@ export const RESOURCE_DEFS = Object.freeze({
         gains: { heavy: 1, intro: 1, skill: 1,
             liberation_lance_of_qingloong_1: 1, liberation_lance_of_qingloong_2: 1, liberation_lance_of_qingloong_3: 1 },
         spendAll: ['forte_heavy_emerald_storm_finale_damage'],
+    }, {
+        // S5 (#31): +1 per hit, 15 from the Intro (db_buff 1404905001/1404905002). Each stack
+        // lasts 8 s, less than any time off field, so a swap empties it.
+        name: 'Resolution',
+        minChain: 5,
+        cap: 15,
+        gains: { intro: 15 },
+        onDamage: [{ amount: 1, cooldown: 0, skillKeys: ['basic_1', 'basic_2', 'basic_3', 'basic_4', 'basic_5', 'heavy',
+            'basic_windborne_strike_damage', 'basic_abyssal_slash_damage', 'midair_mid_air_attack',
+            'basic_banner_of_triumph_damage', 'midair_mid_air_attack_follow_up', 'basic_dodge_counter', 'skill',
+            'liberation_lance_of_qingloong_1', 'liberation_lance_of_qingloong_2', 'liberation_lance_of_qingloong_3',
+            'forte_heavy_emerald_storm_finale_damage'] }],
+        clearedOnSwap: true,
+    }],
+    // Encore S6 (#31): +1 per hit while Cosmos Rave is on (db_buff 1203906002, 10 s, 5 stacks).
+    // Only a Cosmos Rave move can be cast in that state, so the keys stand for it.
+    1203: [{
+        name: 'Lost Lamb',
+        minChain: 6,
+        cap: 5,
+        onDamage: [{ amount: 1, cooldown: 0, skillKeys: ['liberation_cosmos_frolicking_1', 'liberation_cosmos_frolicking_2',
+            'liberation_cosmos_frolicking_3', 'liberation_4', 'heavy_cosmos_heavy_attack', 'liberation_cosmos_rampage_damage',
+            'liberation_cosmos_dodge_counter', 'forte_heavy_cosmos_rupture_damage'] }],
+        clearedOnSwap: true,
+    }],
+    // Augusta's Crown of Wills (#31), read from S1. "Fully restore" out of combat is
+    // db_buff 1306003030-032. Not modelled (understates): +1 when the member who took
+    // her Outro casts their own (1306004020).
+    1306: [{
+        name: 'Crown of Wills',
+        cap: 1,
+        start: 1,
+        chainOverrides: {
+            1: { cap: 2, start: 2, gains: { intro: 1 } },
+            6: { cap: 4, start: 4, gains: { intro: 1, heavy_thunderoar_spinslash: 2, heavy_thunderoar_uppercut: 2 } },
+        },
+        spendAll: ['liberation_sublime_is_the_sun_everbright_protector'],
+    }],
+    // Cartethyia's Conviction (#31): her hits' income is `hitGains`; Blade of Howling Squall empties it.
+    // Simplification (CLAUDE.md, "Effects exact, timing within budget"): S1's Crit. DMG lasts
+    // while the Conviction is held, not 15 s from the first stack. Cost: 0 % on her reference rotation.
+    1409: [{
+        name: 'Conviction',
+        channel: 2,
+        cap: 120,
+        spendAll: ['liberation_blade_of_howling_squall'],
+    }],
+    // Phrolova's Aftersound (#31): her Scarlet Coda rows name channel 3 (FormulaParam1 66).
+    // 10 on entering combat (1608210002); S2 adds 14 as Scarlet Coda starts (1608320001);
+    // S6 adds 8 per Apparition hit (1608360004). Not modelled (understates): +1 per Hecate
+    // enhanced attack while she is off field, and the Crit. DMG for stacks past the cap.
+    1608: [{
+        name: 'Aftersound',
+        channel: 3,
+        cap: 24,
+        start: 10,
+        chainOverrides: {
+            2: { gainsAtStart: { basic_scarlet_coda: 14 } },
+            6: { gainsAtStart: { basic_scarlet_coda: 14 },
+                gains: { forte_heavy_movement_of_fate_and_finality: 8, forte_heavy_murmurs_in_a_haunting_dream: 8 } },
+        },
+        scalesDamageRows: 'held',
     }],
     // Camellya (#18): the Ephemeral +100 Pistils is kit text only; her hits spend them (`hitEnergy`).
     // Not wired: +4 Concerto per 10 Pistils (1603906030); Budding Mode ending on an empty Pistil gauge.
@@ -1606,6 +1682,21 @@ export const RESOURCE_DEFS = Object.freeze({
             forte_heavy_runic_outburst: 30,
             forte_heavy_runic_soliskin: 30,
         },
+    }, {
+        // One stack per 30 Soliskin Vitality spent at once, added by the same row as the
+        // spend's own +50% (1412999997), so the cast that spends already has it. S3: "stacks
+        // up to 4 times and is no longer removed" by the Forte Circuit or a swap.
+        name: 'Innate Gift?',
+        cap: 2,
+        gainOnSpend: { gauge: 'Soliskin Vitality', amount: 30 },
+        spendAll: ['forte_heavy_forte_circuit_learn_my_true_name'],
+        clearedOnSwap: true,
+        chainOverrides: { 3: { cap: 4, spendAll: [], clearedOnSwap: false } },
+    }, {
+        // Stacks and echo record reset only "upon a lineup change", so never in a fight.
+        name: 'Blessing of Runes',
+        cap: 6,
+        onEchoCast: { amount: 1 },
     }],
 
     // Roccia — "Roccia can hold up to 300 Imagination." (2026-09-21,
@@ -1976,31 +2067,14 @@ function curatedResourceDefs(resonatorId, caps, chainLevel) {
         const chained = chainOverrideFor(def.chainOverrides, chainLevel);
         const rawGameCap = def.channel != null ? caps?.[def.channel] ?? null : null;
         const gameCap = rawGameCap != null ? rawGameCap / (def.unit ?? 1) : null;
-        // A chain node outranks the game's BASE table, which is what it edits.
-        const cap = chained?.cap ?? gameCap ?? def.cap;
-        const start = chained?.start ?? def.start;
-        // A chain node EDITS a tick rather than restating it: Denia's S3 moves
-        // only `refillTo`, and the period stays the kit's 12s. Merging keeps a
-        // partial override partial, so a node that changes the ceiling cannot
-        // silently drop the state gate or the period with it.
-        const tick = chained?.tick ? { ...def.tick, ...chained.tick } : def.tick;
-        // A chain node can also add a SPENDER the base kit does not have.
-        // Galbrena's Afterflame is only consumed at S6 ("When casting Resonance
-        // Skill - Ascent of Malice, for every 1 point of Afterflame consumed
-        // …"); below that her own uses read the level HELD and nothing says the
-        // cast drains it, so an unconditional spend would silently zero them.
-        // Replaced rather than merged: a spender list is a complete statement of
-        // who drains the gauge, not an edit to one.
-        const spendAll = chained?.spendAll ?? def.spendAll;
-        const spend = chained?.spend ?? def.spend;
-        if (cap === def.cap && start === def.start && tick === def.tick
-            && spendAll === def.spendAll && spend === def.spend) return def;
-        const resolved = { ...def, cap };
-        if (start != null) resolved.start = start;
-        if (tick) resolved.tick = tick;
-        if (spendAll) resolved.spendAll = spendAll;
-        if (spend) resolved.spend = spend;
-        return resolved;
+        // A chain node outranks the game's BASE table, which is what it edits. It
+        // EDITS a tick (Denia's S3 moves only `refillTo`) and RESTATES every other
+        // field: a spender list says who drains the gauge (Galbrena's S6).
+        return {
+            ...def, ...chained,
+            cap: chained?.cap ?? gameCap ?? def.cap,
+            ...(def.tick ? { tick: { ...def.tick, ...chained?.tick } } : {}),
+        };
     });
 }
 

@@ -77,6 +77,9 @@ function build(id, sonataId, rot = null, chain = 0) {
         && carlottaSpecs[0].seconds === 30 && Math.abs(carlottaSpecs[0].bonusPct - 0.25) < 1e-9);
     assert('Carlotta grants nothing at S0 (sequence-gated)',
         teamWideWindowSpecs(build(1107, 1, null, 0), resonatorOf(1107)).length === 0);
+    // Roccia's "+1 ATK per 0.1% Crit. Rate over 50%" was read as +50% ATK (#31).
+    assert('Roccia: a Crit. Rate threshold is not a team ATK bonus',
+        teamWideContribution(build(1606, 1, null, 0), resonatorOf(1606)).atkRatio === 0);
     // Shorekeeper S2 (+40% team ATK, unconditional always-on) has no honest
     // window to derive → stays FLAT, exactly as before.
     const shorekeeper = d.resonators.find(r => /shorekeeper/i.test(r.name));

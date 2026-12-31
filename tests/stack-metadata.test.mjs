@@ -182,7 +182,8 @@ for (const resonator of dataset.resonators) {
     // 41 since 3.8: Lily S2.0 and S2.1, "each stack of Dream Aroma additionally increases
     // Crit. Rate by 2% and Crit. DMG by 6%". Dream Aroma is not tracked, so both carry
     // stackTrigger 'unknown' and resolve to one stack; both default OFF.
-    assert('the dataset still holds exactly 41 stackable effects', stackables.size === 41);
+    // 43 since #31: Sigrika IH1.1 and Cartethyia S1.0 count their gauges.
+    assert('the dataset still holds exactly 43 stackable effects', stackables.size === 43);
 
     // Each entry below was hand-checked against the kit text in wuwa-data.json.
     const expected = {
@@ -194,8 +195,8 @@ for (const resonator of dataset.resonators) {
         '1208 S1.0':  { max: 40,   perStack: 0.02,  trigger: null    },   // Galbrena — 2% Crit DMG per Afterflame HELD; 80% ceiling / 2% = the gauge's cap
         '1208 S6.1':  { max: 40,   perStack: 0.00875, trigger: null  },   // Galbrena — 0.875% amplify per Afterflame CONSUMED; 35% / 0.875% = the same cap
         '1304 S3.0':  { max: 2,    perStack: 0.25,  trigger: 'intro' },   // Jinhsi — Immortal's Descendancy
-        '1306 S1.0':  { max: 2,    perStack: 0.15,  trigger: null    },   // Augusta — Crown of Wills
-        '1306 S2.0':  { max: 2,    perStack: 0.2,   trigger: null    },   // Augusta — cap from sibling node S1 (override)
+        '1306 S1.0':  { max: 4,    perStack: 0.15,  trigger: null    },   // Augusta — Crown of Wills: 2 at S1, 4 at S6; the gauge holds the lower cap
+        '1306 S2.0':  { max: 4,    perStack: 0.2,   trigger: null    },   // Augusta — as S1.0
         '1404 S6.0':  { max: 2,    perStack: 1.2,   trigger: null    },   // Jiyan — Momentum, consumed by the Finale
         '1412 IH1.0': { max: 6,    perStack: 0.03,  trigger: null    },   // Sigrika — Blessing of Runes (team composition)
         '1412 S6.1':  { max: 4,    perStack: 0.15,  trigger: null    },   // Sigrika — Innate Gift. ~~max null: "up to 60%" is a value ceiling, not a count~~
@@ -205,7 +206,7 @@ for (const resonator of dataset.resonators) {
                                                                              // 30%/7.5% and divides to the same 4, which is the second witness.
         '1509 S3.1':  { max: 25,   perStack: 0.55,  trigger: null    },   // Lynae — Premixed Hue (time tick, gauge-gated)
         '1510 S6.1':  { max: 3,    perStack: 0.4,   trigger: null    },   // Luuk Herssen — Endnotes (override: pctNear read the ceiling; was S6.0 until 2026-08-08)
-        '1608 IH1.0': { max: null, perStack: 0.025, trigger: null    },   // Phrolova — Aftersound (10 on battle entry)
+        '1608 IH1.0': { max: 24,   perStack: 0.025, trigger: null    },   // Phrolova — Aftersound (10 on battle entry)
         '1610 IH0.0': { max: 3,    perStack: 0.1,   trigger: null    },   // Yangyang: Xuanling — Havoc Bane 1-3 (override)
         '1610 IH0.1': { max: 3,    perStack: 0.12,  trigger: null    },   // Yangyang: Xuanling — Havoc Bane 4-6 (override)
     };

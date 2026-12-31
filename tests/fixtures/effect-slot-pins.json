@@ -29,7 +29,8 @@
     },
     "1203": {
       "S1.0": "c15a9c1186 elementBonus · When Basic Attack hits a target, Encore's Fusion",
-      "IH0.0": "9eb4ce0f9b multiplierUp · During the Resonance Liberation Cosmos Rave, whe"
+      "IH0.0": "9eb4ce0f9b multiplierUp · During the Resonance Liberation Cosmos Rave, whe",
+      "S6.0": "a414ecac5a atkRatio · During Resonance Liberation Cosmos Rave, Encore "
     },
     "1204": {
       "S3.0": "0c8379b6f1 critDmg · During Resonance Liberation Burning Rhapsody, th"
@@ -82,7 +83,8 @@
       "S3.0": "f449f15d90 atkRatio · Each stack of Immortal's Descendancy increases J"
     },
     "1306": {
-      "S2.0": "bcec74dba2 critRate · - Crown of Wills provides additional effects: Ea"
+      "S2.0": "bcec74dba2 critRate · - Crown of Wills provides additional effects: Ea",
+      "S1.0": "d22d5aa6bf critDmg · - Each stack of Crown of Wills additionally incr"
     },
     "1307": {
       "S1.0": "4882baf9f6 critRate · The Crit. Rate of Resonance Liberation - Flashin"
@@ -96,7 +98,15 @@
     },
     "1404": {
       "IH1.0": "b2a4b5bf8d critDmg · When Jiyan's attacks hit a target, Jiyan's Crit.",
-      "S6.0": "1ac5dc504b multiplierUp · Resonance Liberation Emerald Storm: Finale will "
+      "S6.0": "1ac5dc504b multiplierUp · Resonance Liberation Emerald Storm: Finale will ",
+      "S5.1": "e94d9e1fa3 atkRatio · When Jiyan's attacks hit a target, his ATK is in",
+      "SK0.0": "a8c34d8db4 multiplierUp · When Jiyan is in [Qingloong Mode], DMG of Resona"
+    },
+    "1407": {
+      "S2.0": "53f2e77ee4 elementBonus · During Resonance Liberation Singer's Triple Cade"
+    },
+    "1409": {
+      "S1.0": "6b4af715d2 critDmg · When Fleurdelys's Conviction hits 30/60/90/120, "
     },
     "1410": {
       "S1.0": "635cc27acd atkRatio · When Iuno is in Lunar Cycle, her ATK is increase",
@@ -104,10 +114,16 @@
     },
     "1412": {
       "S6.1": "936543c327 amplify · Innate Gift? gains following effects: - Each sta",
-      "S6.2": "008709eebd defIgnore · - Each stack causes Runic Outburst, Runic Chain "
+      "S6.2": "008709eebd defIgnore · - Each stack causes Runic Outburst, Runic Chain ",
+      "SK0.0": "82ecca0641 multiplierUp · When consuming [Runes], if Sigrika holds at leas",
+      "SK0.1": "44757013af amplify · Every 10 of [Soliskin Vitality] consumed grants ",
+      "SK0.2": "100f79e8eb amplify · Each stack grants [Runic Outburst], [Runic Chain",
+      "IH1.0": "48f41a023a elementBonus · Blessing of Runes Each stack of Blessing of Rune",
+      "IH1.1": "52d8a91de1 elementBonus · When Blessing of Runes reaches 6 stacks, Sigrika"
     },
     "1504": {
-      "IH1.0": "9332dedf5a atkRatio · Casting Energized Pounce or Energized Rebound in"
+      "IH1.0": "9332dedf5a atkRatio · Casting Energized Pounce or Energized Rebound in",
+      "IH0.0": "6f4f02fe38 elementBonus · Gain 10% Electro DMG Bonus when in Red Light Mod"
     },
     "1505": {
       "S6.1": "f37733213c critDmg · Casting Intro Skill Discernment increases Shorek"
@@ -125,7 +141,8 @@
     },
     "1508": {
       "IH1.0": "d4ffc4d3ab elementBonus · Casting Intro Skill Reverberance - Return or Res",
-      "IH1.1": "2a4526d11c healingBonus · Casting Intro Skill Reverberance - Return or Res"
+      "IH1.1": "2a4526d11c healingBonus · Casting Intro Skill Reverberance - Return or Res",
+      "S1.0": "1e4dc8c788 atkRatio · Chisa is immune to interruption during Sawring -"
     },
     "1510": {
       "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional"
@@ -148,6 +165,10 @@
       "S3.1": "a1b08654db atkRatio · When in Budding Mode, Camellya's ATK is increase",
       "S6.0": "ba1e035bfa multiplierUp · The DMG Multiplier of Forte Circuit's Sweet Drea"
     },
+    "1606": {
+      "S2.1": "ce068b729a elementBonus · Upon reaching the max stacks, it grants all Reso",
+      "SK0.0": "d3f343d725 atkRatio · For every 0.1% of Roccia's Crit. Rate over 50%, "
+    },
     "1607": {
       "S4.0": "e0855ef014 healingBonus · When in Mirage, Healing Bonus is increased by 25",
       "IH1.0": "9e7839e25c elementBonus · Casting Echo Skill gives 6% Havoc DMG Bonus for "
@@ -155,7 +176,9 @@
     "1608": {
       "S2.1": "b793958efe multiplierUp · Aftersound now additionally increases the DMG Mu",
       "S3.1": "893d4a7266 atkRatio · Targets hit by Enhanced Attack - Hecate: Cadenza",
-      "S4.0": "564af832d7 dmgBonus · Casting Echo Skill grants 20% Attribute DMG Bonu"
+      "S4.0": "564af832d7 dmgBonus · Casting Echo Skill grants 20% Attribute DMG Bonu",
+      "IH1.0": "a44bd04197 critDmg · For every 1 stacks of Aftersound, Crit. DMG is i",
+      "S6.2": "5630aae0ce elementBonus · If Phrolova is the active Resonator during the M"
     },
     "1610": {
       "IH0.0": "35608125dd amplify · When a target has 1 to 3 stacks of Havoc Bane, e",
@@ -500,7 +523,7 @@
       "S6.0": "1ac5dc504b multiplierUp · Resonance Liberation Emerald Storm: Finale will ",
       "IH0.0": "1682700e6d atkRatio · After casting the Intro Skill Tactical Strike, J",
       "IH1.0": "b2a4b5bf8d critDmg · When Jiyan's attacks hit a target, Jiyan's Crit.",
-      "SK0.0": "a8c34d8db4 multiplierUp · When Jiyan is in [Qingloong Mode], DMG of Resona"
+      "SK0.0": "bc4894588d skillTypeBonus · When Jiyan is in [Qingloong Mode], DMG of Resona"
     },
     "1405": {
       "S4.0": "ec42ab3b7d multiplierUp · When performing Forte Circuit Heavy Attack: Prim",
@@ -759,7 +782,7 @@
       "S4.0": "8ea3e53dab multiplierUp · Casting Resonance Skill Acrobatic Trick increase",
       "S5.0": "54e9524c67 multiplierUp · Increase Resonance Liberation Commedia Improvvis",
       "IH0.0": "88e6d939b0 atkRatio · Casting Resonance Skill or Heavy Attack increase",
-      "SK0.0": "d3f343d725 atkRatio · For every 0.1% of Roccia's Crit. Rate over 50%, "
+      "SK0.0": "7ac4209bb4 atkFlat · For every 0.1% of Roccia's Crit. Rate over 50%, "
     },
     "1607": {
       "S1.0": "8d4ed591b1 multiplierUp · The DMG Multiplier of Resonance Skill Graceful S",

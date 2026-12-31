@@ -98,7 +98,8 @@
 
 import { isActiveOnHit } from './hit-modifier.js';
 import { stateActive } from './rotation-state.js';
-import { resourceConsumedAt, resourceLevelAt } from './rotation-resources.js';
+import { computeResourceTimeline, resourceConsumedAt, resourceLevelAt } from './rotation-resources.js';
+import { resourceDefsForResonator } from './rotation-rules.js';
 import { targetStackAt } from './target-stacks.js';
 
 // =============================================================================
@@ -368,15 +369,19 @@ function isInLane(effect, appliesTo) {
 
 /**
  * Resolve active chain/inherent effects with NO rotation context: only the
- * unconditional ones apply (§A4.5). Used by single-skill damage cards.
+ * unconditional ones apply (§A4.5). Used by single-skill damage cards. A gauge
+ * reads what it holds as `skillKey` opens the fight.
  *
  * @param {object} build
  * @param {object} resonator
+ * @param {string|null} [skillKey]
  * @returns {Array<object>} active (unconditional) effect objects, stack-scaled
  */
-export function collectActiveEffects(build, resonator) {
+export function collectActiveEffects(build, resonator, skillKey = null) {
     const resonanceMode = build?.resonanceMode ?? null;
-    const ctx = { fireCountByType: new Map(), manualStacks: manualStacksFrom(build) };
+    const resourceDefs = resourceDefsForResonator(build?.resonatorId, null, build?.chain ?? 0);
+    const ctx = { fireCountByType: new Map(), manualStacks: manualStacksFrom(build), stepIndex: 0,
+        resourceLevels: computeResourceTimeline([skillKey], resourceDefs) };
     return unlockedEffects(build, resonator)
         .filter(({ effect }) => isUnconditional(effect) && modeGateOk(effect, resonanceMode))
         .map(({ effect, key }) => scaleEffect(effect, ctx, key));
@@ -620,8 +625,7 @@ export function underivableStacks(build, resonator, resourceNames = null) {
  * On (4): the count is genuinely underivable, not zero and not the ceiling.
  * Most remaining stack sources are things the rotation does not describe — a
  * Havoc Bane count on the target (Yangyang: Xuanling), how many distinct
- * teammates cast an Echo Skill (Sigrika), a resource gauge with no curated
- * definition (Changli). Crediting `maxStacks` here would silently multiply a
+ * teammates cast an Echo Skill, a resource gauge with no curated definition. Crediting `maxStacks` here would silently multiply a
  * buff by its ceiling: Lynae's Premixed Hue is 55% per stack to 25 stacks, so
  * the difference between the floor and the ceiling is +55% vs +1375% Spectro
  * DMG on an assumption the app cannot support. So it credits the conservative

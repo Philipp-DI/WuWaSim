@@ -2,6 +2,8 @@
 
 ## A CHAIN NODE CAN ADD A SPENDER, and gauge income is a CAST not a BUCKET
 
+Superseded 2026-12-31 (#31): `chainOverrides` merges cap/start/tick AND `spendAll`/`spend`; a spender list is REPLACED rather than merged, because it is a complete statement of who drains a gauge.
+
 ### 2026-10-07 — condensed to current truth
 
 The row's full Detail text before condensation, verbatim (it holds the superseded and struck-through text, measurements, dated corrections and discovery narrative that left the row):
@@ -128,3 +130,7 @@ The source glob before the change, verbatim:
 ### 2026-12-22 — a bullet hit also makes a channel a gauge (#18)
 
 Superseded phrase, verbatim: "the battle UI shows (`DT_SpecialEnergyBarInfo`) or a cast moves (`gauge-income.json` joined through `skill-join.json`)"
+
+## A per-point multiplier lives on the damage ROW
+
+Superseded 2026-12-31 (#31): The count is what the step CONSUMES from a curated gauge flagged `scalesDamageRows`; which attribute `FormulaParam1` names is a hypothesis, unverified, so a row bound to no such gauge pays its base only

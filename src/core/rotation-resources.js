@@ -29,7 +29,9 @@
  *     hitGains?: { skillKey: amount },   — signed; a bullet hit's grant per cast
  *     spend?: { skillKey: amount }, spendAll?: [skillKey],
  *     tick?: { period, refillTo?, amount?, byState? },
- *     onDamage?: [{ amount, cooldown, coordinated? }], fastAfterOutro?: { cooldown, duration },
+ *     gainsAtStart?: { skillKey: amount },   — granted before the cast itself reads the gauge
+ *     gainOnSpend?: { gauge, amount },   — +1, also at the start, on a cast that spends `amount` of `gauge`
+ *     onDamage?: [{ amount, cooldown, coordinated?, skillKeys? }], fastAfterOutro?: { cooldown, duration },
  *     onEchoCast?: { amount, resetOn } }   — see incomeTracker
  *   clearedOnSwap?: true — the kit empties it when the member swaps OUT
  *     (team-gauge-income.js), the stated exception to the carry rule.
@@ -171,13 +173,15 @@ function tickValue(tick, cap, activeStates) {
 
 /**
  * Every gauge's walk, keyed by lowercased name. A gauge fed by another gauge's
- * spend (`fromConsumed`) walks after the gauge it reads.
+ * spend (`fromConsumed`, `gainOnSpend`) walks after the gauge it reads.
  */
 function walkAll(rotation, resourceDefs, startLevels, context) {
     const walks = new Map();
     const defs = resourceDefs ?? [];
-    for (const def of defs.filter(def => !def.fromConsumed)) {
-        walks.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context));
+    const independent = defs.filter(def => !def.fromConsumed && !def.gainOnSpend);
+    for (const def of [...independent, ...defs.filter(def => def.gainOnSpend)]) {
+        const spentPerStep = def.gainOnSpend ? walks.get(def.gainOnSpend.gauge.toLowerCase())?.consumed : null;
+        walks.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context, spentPerStep));
     }
     for (const def of defs.filter(def => def.fromConsumed)) {
         const source = walks.get(def.fromConsumed.gauge.toLowerCase());
@@ -218,9 +222,10 @@ function pick(walks, field) {
  * @param {Map<string, number>|null} startLevels — lowercased name → level held
  * @param {{ stepTimes?: object, activeStates?: Array<Set<string>>,
  *           tickPhases?: Map<string, number> }|null} context
+ * @param {number[]|null} spentPerStep — what each step spends of the gauge `gainOnSpend` names
  * @returns {{ levels: number[], consumed: number[], endLevel: number, endTickPhase: number }}
  */
-function walkResource(rotation, def, startLevels = null, context = null) {
+function walkResource(rotation, def, startLevels = null, context = null, spentPerStep = null) {
     const steps = Array.isArray(rotation) ? rotation : [];
     const cap = def.cap ?? Infinity;
     const name = def.name.toLowerCase();
@@ -239,6 +244,10 @@ function walkResource(rotation, def, startLevels = null, context = null) {
         // in progress, so the state gate reads the PREVIOUS step. At i === 0 the
         // only such tick is the one at elapsed 0, which is step 0's own instant.
         level = clock.fireThrough(level, clock.elapsedAtStep(i), i === 0 ? 0 : i - 1);
+        // Granted as the cast starts, so the cast itself already reads it.
+        const startGain = (def.gainsAtStart?.[steps[i]] ?? 0)
+            + (spentPerStep?.[i] >= def.gainOnSpend?.amount ? 1 : 0);
+        level = Math.min(cap, level + startGain);
         levels.push(level);
         let spent = 0;
         // Spends resolve before gains (see the "entering level" note above), so
@@ -319,7 +328,8 @@ function walkConverted(rotation, def, source, context) {
  *
  * `onDamage` rules pay `amount` on a hit once `cooldown` seconds have passed
  * since the same rule paid for the same element (Jinhsi's DamageTrigger rows
- * are one per element); a `coordinated` rule pays only on a Coordinated Attack.
+ * are one per element); a `coordinated` rule pays only on a Coordinated Attack,
+ * and a rule with `skillKeys` only on the owner's own hits of those casts.
  * Before `fastUntil` the cooldown is `fastAfterOutro.cooldown`. `onEchoCast`
  * pays once per distinct echo name ("Echoes with the same name can only
  * trigger this effect once").
@@ -334,6 +344,7 @@ function incomeTracker(def, cap, carried) {
         onHit(level, hit) {
             (def.onDamage ?? []).forEach((rule, index) => {
                 if (rule.coordinated && !hit.coordinated) return;
+                if (rule.skillKeys && !rule.skillKeys.includes(hit.skillKey)) return;
                 const key = `${index}:${hit.element}`;
                 // Distance either way: a teammate's off-field hit can be credited
                 // after a later hit of the receiver's own segment.
@@ -481,4 +492,12 @@ export function resourceLevelAt(timeline, name, stepIndex) {
 export function resourceConsumedAt(consumption, name, stepIndex) {
     if (!consumption || !name) return 0;
     return consumption.get(String(name).toLowerCase())?.[stepIndex] ?? 0;
+}
+
+/** Gauge points that scale step i's damage rows (`perPointMults`): the gauge's spend, or its level when `scalesDamageRows` is 'held'. */
+export function pointsScalingRowsAt(resourceDefs, resourceLevels, resourceConsumed, stepIndex) {
+    return (resourceDefs ?? []).filter(def => def.scalesDamageRows)
+        .reduce((sum, def) => sum + (def.scalesDamageRows === 'held'
+            ? resourceLevelAt(resourceLevels, def.name, stepIndex) ?? 0
+            : resourceConsumedAt(resourceConsumed, def.name, stepIndex)), 0);
 }

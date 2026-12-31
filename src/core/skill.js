@@ -218,7 +218,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
     // (trigger × window) and passes them in via `activeEffects`. Without that
     // context (e.g. a single-skill damage card), only unconditional effects apply.
     const resonator = dataset.resonators?.find(resonator => resonator.id === build.resonatorId);
-    const effects = activeEffects ?? collectActiveEffects(build, resonator);
+    const effects = activeEffects ?? collectActiveEffects(build, resonator, skillKey);
 
     const hits = [...rows.map(row => {
         // Apply multiplierUp effects (chain DMG-multiplier increases) to the base multiplier.

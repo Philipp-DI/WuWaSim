@@ -104,11 +104,12 @@ const withEffects = dataset.resonators.filter(resonator => (resonator.skillNodeE
     for (const resonator of withEffects) {
         for (const node of resonator.skillNodeEffects) {
             for (const effect of node.effects) {
-                if (effect.trigger?.type === 'none' && effect.window?.type === 'always') alwaysOn++;
+                const countedByGauge = effect.stackTrigger?.type === 'resource';
+                if (effect.trigger?.type === 'none' && effect.window?.type === 'always' && !countedByGauge) alwaysOn++;
             }
         }
     }
-    assert('no skill-node effect is unconditional + always-on', alwaysOn === 0);
+    assert('no skill-node effect is unconditional + always-on, unless a gauge counts it', alwaysOn === 0);
 }
 
 // ── The SK namespace does not collide with the frozen S / IH keys ────────────

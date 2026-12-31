@@ -81,10 +81,6 @@ const NODE_LENS_STATS = new Set(['multiplierUp']);
 
 // ── Known-dead, each with its investigated cause. May only SHRINK. ───────────
 const ALLOW = new Map(Object.entries({
-    '1412.SK0.2': 'Sigrika: the same grant restated in her Forte text ("[Innate Gift?] … 30% DMG '
-        + "Amplification\"), same 'forte'-from-a-name cause and same Innate Gift? blocker. Its "
-        + 'skillNodeEffects slot is addressable by effect-overrides.json since #20, so curating it '
-        + 'the way her S6.1 was is no longer blocked by structure; the Innate Gift? gauge still is.',
 }));
 
 // ── The seven attribution tags come from the GAME, and 'forte' is not one ────
@@ -194,18 +190,10 @@ for (const resonator of dataset.resonators) {
     }
     assert(`the allow list holds exactly the dead set (${dead.size} dead, ${ALLOW.size} allowed)`,
         dead.size === ALLOW.size);
-    // The 'forte' subset shares one cause; keep its size visible so a partial fix
-    // has to restate it rather than slip past.
+    // 'forte' is a skill NAME the parser can lift as a scope; no hit carries it. The last
+    // one, Sigrika's SK0.2, is bound to its four named skills since #31.
     const forteDead = [...dead.values()].filter(info => info.scope === 'forte').length;
-    // Was 4, then 3, then 2, now 1. Fixed entries are GONE from the list rather than left
-    // the allow list rather than left behind as stale excuses: Camellya's S6.0
-    // (bound to Sweet Dream's own nine keys + the Budding Mode gate) and Taoqi's
-    // S5.0 (bound to the three Timed Counters stages that ARE Power Shift).
-    // The two that remain are Sigrika's, blocked behind the Innate Gift? gauge.
-    // The last one is Sigrika's SK0.2: her S6.1 states the same grant and was
-    // scoped from the description on 2026-10-04; SK0.2 has been addressable by
-    // effect-overrides.json since #20 and waits on the same Innate Gift? gauge.
-    assert(`'forte' accounts for 1 dead scope, lifted from a skill NAME`, forteDead === 1);
+    assert('no scope is the skill name \'forte\'', forteDead === 0);
 }
 
 console.log(`\ndead-scope: ${passed} passed, ${failed} failed`);

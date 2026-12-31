@@ -20,7 +20,8 @@
  */
 import { resolveSkill, resolveSupport } from './skill.js';
 import { effectiveSkillMap } from './skill-map.js';
-import { unmetChainLock } from './rotation-rules.js';
+import { computeResourceConsumption, computeResourceTimeline, pointsScalingRowsAt } from './rotation-resources.js';
+import { resourceDefsForResonator, unmetChainLock } from './rotation-rules.js';
 import { resolveTotalStats } from './stats.js';
 import { staticHitInputs } from './static-hit-inputs.js';
 
@@ -29,11 +30,14 @@ export function kitView({ build, dataset, target }) {
     if (!skillMap) return null;
     const stats = resolveTotalStats(build, dataset);
     const gearInputs = staticHitInputs({ build, dataset });
+    const resourceDefs = resourceDefsForResonator(build.resonatorId, dataset, build.chain ?? 0);
     const abilities = [];
     for (const [key, def] of Object.entries(skillMap)) {
         if (key.startsWith('_') || unmetChainLock(build.resonatorId, key, build.chain)) continue;
         const resolved = resolveSkill({ skillDef: def, build, dataset, stats, target, skillKey: key,
-            amplifyContext: gearInputs.amplify, targetContext: gearInputs.targetMods });
+            amplifyContext: gearInputs.amplify, targetContext: gearInputs.targetMods,
+            perPointCount: pointsScalingRowsAt(resourceDefs, computeResourceTimeline([key], resourceDefs),
+                computeResourceConsumption([key], resourceDefs), 0) });
         const support = resolved ? resolved.supportOutput : resolveSupport({ skillDef: def, build, dataset, stats });
         abilities.push({ key, def, resolved, support: support ?? null });
     }

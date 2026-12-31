@@ -97,8 +97,14 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
             assert(`RESOURCE_DEFS ${idString} '${def.name}': cap is a positive number`,
                 typeof def.cap === 'number' && def.cap > 0);
             assert(`RESOURCE_DEFS ${idString} '${def.name}': has income (a cast gain, a tick, a hit, an echo cast or another gauge's spend)`,
-                Object.keys(def.gains ?? {}).length > 0 || def.tick?.period > 0 || !!def.onDamage || !!def.onEchoCast
-                || (!!def.fromConsumed && defs.some(source => source.name === def.fromConsumed.gauge)));
+                [def, ...Object.values(def.chainOverrides ?? {})].some(({ gains, gainsAtStart }) => Object.keys({ ...gains, ...gainsAtStart }).length > 0)
+                || Object.keys(resourceDefsForResonator(Number(idString), dataset, 6).find(entry => entry.name === def.name)?.hitGains ?? {}).length > 0
+                || def.tick?.period > 0 || !!def.onDamage || !!def.onEchoCast
+                || [def.fromConsumed, def.gainOnSpend].some(link => link && defs.some(source => source.name === link.gauge)));
+            for (const key of [...(def.onDamage ?? []).flatMap(rule => rule.skillKeys ?? []),
+                ...Object.values(def.chainOverrides ?? {}).flatMap(({ gains, gainsAtStart, spendAll }) => [...Object.keys({ ...gains, ...gainsAtStart }), ...(spendAll ?? [])])]) {
+                assert(`RESOURCE_DEFS ${idString} '${def.name}': key '${key}' exists`, !!skillMap[key]);
+            }
             for (const [key, amount] of Object.entries(def.gains ?? {})) {
                 // Two rotation steps are SYNTHETIC — the Echo cast and the Tune
                 // Break response are real steps with no `autoSkillMap` entry
@@ -1125,6 +1131,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const finaleDamage = (chain, casts) => {
         const rotation = [...casts, finale];
         const build = { ...setChain(createBuild(jiyan), chain), rotation };
+        // S5's ATK stacks come from the same casts, so they are switched off here.
+        build.effectStacks = { ...build.effectStacks, 'S5.1': 0 };
         return simulateRotation({ build, dataset, target: DEFAULT_TARGET }).steps.at(-1).stepNonCrit;
     };
     const perStack = casts => finaleDamage(6, casts) / finaleDamage(6, []);
@@ -1135,6 +1143,58 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('a Finale spends every stack', finaleDamage(6, ['skill', finale]) === finaleDamage(6, [finale]));
     assert('below S6 the gauge does not exist',
         !resourceDefsForResonator(1404, dataset, 5).some(def => def.name === 'Momentum'));
+}
+
+// ── Stack counts of the kits resolved in #31, as the damage each cast deals ──
+{
+    const run = (id, chain, rotation, carried = {}) => simulateRotation({
+        build: { ...setChain(createBuild(dataset.resonators.find(entry => entry.id === id)), chain), rotation },
+        dataset, target: DEFAULT_TARGET, carryInResources: new Map(Object.entries(carried)),
+    });
+    const levels = (gauge, ...args) => run(...args).resourceLevels.get(gauge).join(',');
+    const check = (name, expected, actual) => assert(`${name}: expected ${expected}, got ${actual}`, actual === expected);
+    const near = (name, expected, actual) => check(name, expected.toFixed(4), actual.toFixed(4));
+    const lastHit = (...args) => run(...args).steps.at(-1).stepNonCrit;
+
+    const coda = 'basic_scarlet_coda';
+    const codaRow = dataset.damageTable['1608'].find(row => row.id === dataset.autoSkillMap['1608'][coda].damageIds[0]);
+    check('Phrolova S0 casts Scarlet Coda on her opening 10 Aftersound', '10', levels('aftersound', 1608, 0, [coda]));
+    check('S2 adds 14 before the cast reads it', '24', levels('aftersound', 1608, 2, [coda]));
+    check('S6 Apparition adds 8', '10,18', levels('aftersound', 1608, 6, ['forte_heavy_movement_of_fate_and_finality', 'basic_1']));
+    // The rate-table index is the skill level's, so any level's own ratio is accepted.
+    const codaGain = lastHit(1608, 0, [coda], { aftersound: 24 }) / lastHit(1608, 0, [coda], { aftersound: 0 });
+    assert(`each Aftersound held adds its per-point multiplier (x${codaGain} at 24)`,
+        codaRow.mults.some((base, level) => Math.abs(1 + 24 * codaRow.perPointMults[level] / base - codaGain) < 1e-6));
+
+    const whip = 'forte_heavy_runic_chain_whip', trueName = 'forte_heavy_forte_circuit_learn_my_true_name';
+    const vitality = points => ({ 'soliskin vitality': points });
+    const whipGain = points => lastHit(1412, 0, [whip], vitality(points)) / lastHit(1412, 0, [whip], vitality(0));
+    near('Sigrika: 10 Soliskin Vitality is a 15% Amplification', 1.15, whipGain(10));
+    near('20 is 30%', 1.3, whipGain(20));
+    near('30 is +50% multiplier and one Innate Gift?', 1.5 * 1.3, whipGain(30));
+    check('two Innate Gift? at most, spent by True Name', '1,2,2,0',
+        levels('innate gift?', 1412, 0, [whip, whip, trueName, 'basic_1'], vitality(60)));
+    check('S3 True Name keeps them', '1,2,2,2',
+        levels('innate gift?', 1412, 3, [whip, whip, trueName, 'basic_1'], vitality(60)));
+
+    const sublime = 'liberation_sublime_is_the_sun_everbright_protector';
+    check('Augusta S1 opens on 2 Crown of Wills and Sublime spends them after its own damage', '2,0',
+        levels('crown of wills', 1306, 1, [sublime, 'basic_1']));
+    check('S6 opens on 4', '4', levels('crown of wills', 1306, 6, ['basic_1']));
+    const critRatio = crowns => {
+        const [step] = run(1306, 1, ['basic_1'], { 'crown of wills': crowns }).steps;
+        return step.stepCrit / step.stepNonCrit;
+    };
+    near('S1 pays 15% Crit. DMG per Crown', 0.3, critRatio(2) - critRatio(0));
+
+    const fleurdelys = 'forte_basic_1';
+    const conviction = points => run(1409, 1, [fleurdelys], { conviction: points }).steps[0].stepDamage;
+    assert('Cartethyia S1 pays per 30 Conviction, not per point',
+        conviction(29) === conviction(0) && conviction(30) > conviction(29) && conviction(120) > conviction(90));
+
+    check('Jiyan S5 Intro fills 15 stacks', '0,15', levels('resolution', 1404, 5, ['intro', 'basic_1']));
+    const roars = run(1203, 6, ['liberation_cosmos_frolicking_1', 'basic_1', 'basic_1']).resourceLevels.get('lost lamb');
+    assert(`Encore S6 stacks on Cosmos Rave hits only (${roars})`, roars[0] === 0 && roars[1] > 0 && roars[2] === roars[1]);
 }
 
 console.log(`rotation-resources: ${passed} passed, ${failed} failed`);

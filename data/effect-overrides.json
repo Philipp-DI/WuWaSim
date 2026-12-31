@@ -169,6 +169,27 @@
           "type": "thisCast"
         },
         "_resolvedVia": "2026-12-28 (#31): db_buff 1203802003 raises attribute 15 (additive DMG Bonus). Enemy attacks are not modelled, so HP stays above 70%."
+      },
+      "S6.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_cosmos_frolicking_1",
+            "liberation_cosmos_frolicking_2",
+            "liberation_cosmos_frolicking_3",
+            "liberation_4",
+            "heavy_cosmos_heavy_attack",
+            "liberation_cosmos_rampage_damage",
+            "liberation_cosmos_dodge_counter",
+            "forte_heavy_cosmos_rupture_damage"
+          ],
+          "phrase": "a Cosmos Rave move"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Lost Lamb"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1203906002 (10 s, 5 stacks)."
       }
     },
     "1204": {
@@ -573,8 +594,32 @@
     },
     "1306": {
       "S2.0": {
-        "maxStacks": 2,
-        "_resolvedVia": "2026-07-31 gauge-engine increment 1: 'Crown of Wills provides additional effects: Each stack increases Augusta's Crit. Rate by 20%.' states no cap because the cap is declared on the SIBLING node S1 ('The max stack of Crown of Wills is increased to 2'). Chain levels are cumulative, so at S2 the cap IS 2. Cross-NODE cap references are out of descStackCap's reach by design (it reads one description)."
+        "maxStacks": 4,
+        "_resolvedVia": "2026-07-31 gauge-engine increment 1: 'Crown of Wills provides additional effects: Each stack increases Augusta's Crit. Rate by 20%.' states no cap because the cap is declared on the SIBLING node S1 ('The max stack of Crown of Wills is increased to 2'). Chain levels are cumulative, so at S2 the cap IS 2. Cross-NODE cap references are out of descStackCap's reach by design (it reads one description). 2026-12-31 (#31): db_buff 1306008003. Crown of Wills is a gauge in RESOURCE_DEFS, whose cap is 2 and 4 from S6.",
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Crown of Wills"
+        }
+      },
+      "S1.0": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Crown of Wills"
+        },
+        "maxStacks": 4,
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1306008002. Crown of Wills is a gauge in RESOURCE_DEFS, whose cap is 2 and 4 from S6."
       }
     },
     "1307": {
@@ -669,6 +714,49 @@
           "consumed": true
         },
         "_resolvedVia": "2026-12-28 (#31): db_buff 1404910008 (+120% per stack); Momentum is a gauge in RESOURCE_DEFS."
+      },
+      "S5.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4",
+            "basic_5",
+            "heavy",
+            "basic_windborne_strike_damage",
+            "basic_abyssal_slash_damage",
+            "midair_mid_air_attack",
+            "basic_banner_of_triumph_damage",
+            "midair_mid_air_attack_follow_up",
+            "basic_dodge_counter",
+            "skill",
+            "liberation_lance_of_qingloong_1",
+            "liberation_lance_of_qingloong_2",
+            "liberation_lance_of_qingloong_3",
+            "intro",
+            "forte_heavy_emerald_storm_finale_damage"
+          ],
+          "phrase": "any of Jiyan's attacks"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Resolution"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1404905003 (8 s, 15 stacks)."
+      },
+      "SK0.0": {
+        "stat": "skillTypeBonus",
+        "trigger": {
+          "type": "stateEnter",
+          "state": "qingloong mode"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "qingloong mode"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1404900065 raises attribute 14 (Resonance Skill DMG Bonus) while the Qingloong Mode tag is on. The same bonus for 30 Resolve outside the mode has no slot."
       }
     },
     "1410": {
@@ -706,6 +794,17 @@
           "phrase": "Casting Energized Pounce or Energized Rebound"
         },
         "_resolvedVia": "2026-07-05 Tier-1 override batch: 'Casting Energized Pounce or Energized Rebound increases ATK by 10% for 5s.' Both casts grant the same buff (OR)."
+      },
+      "IH0.0": {
+        "trigger": {
+          "type": "stateEnter",
+          "state": "red light mode"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "red light mode"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 15040201, live while the Red Light tag is."
       }
     },
     "1505": {
@@ -799,7 +898,17 @@
           "forte_heavy_forte_circuit_learn_my_true_name"
         ],
         "maxStacks": 4,
-        "_resolvedVia": "MAINTAINER-DIRECTED 2026-10-04: model the DESCRIPTION. The text names FOUR skills — Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name — while ConfigDB (buff-facts.json) scopes this node's own values to TWO, Runic Outburst and Runic Soliskin. The maintainer cannot verify in game (no S6 Sigrika) but judges the description unambiguous and a 2-vs-4 error too large to have gone unnoticed, so the text wins and the disagreement is FLAGGED rather than resolved. Two framing corrections from the same review: this is a FORTE CIRCUIT question, not an S6 one — [Innate Gift?] is declared in her Forte and S6 only modifies it — and S3 raises its max stacks from 2 to 4, which S6 requires. That independently confirms `maxStacks: 4` here: both ceilings the kit states divide to it, 60%/15% and 30%/7.5%. STILL OFF: the stack source is [Innate Gift?], obtained on a Schemata of Runes cast only while [Soliskin Vitality] is at least 30, and Soliskin Vitality is gained 10 at a time \"when any nearby Resonators in the team cast Echo Skill\" — so SOLO she cannot reach the threshold from one echo cast, and the income is team-composition dependent in the lane rotation-resources.js cannot see. The same blocker as Galbrena's Afterflame. This override therefore fixes the SCOPE only; `scaleEffect` still reports the count as underivable."
+        "_resolvedVia": "MAINTAINER-DIRECTED 2026-10-04: model the DESCRIPTION. The text names FOUR skills — Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name — while ConfigDB (buff-facts.json) scopes this node's own values to TWO, Runic Outburst and Runic Soliskin. The maintainer cannot verify in game (no S6 Sigrika) but judges the description unambiguous and a 2-vs-4 error too large to have gone unnoticed, so the text wins and the disagreement is FLAGGED rather than resolved. Two framing corrections from the same review: this is a FORTE CIRCUIT question, not an S6 one — [Innate Gift?] is declared in her Forte and S6 only modifies it — and S3 raises its max stacks from 2 to 4, which S6 requires. That independently confirms `maxStacks: 4` here: both ceilings the kit states divide to it, 60%/15% and 30%/7.5%. STILL OFF: the stack source is [Innate Gift?], obtained on a Schemata of Runes cast only while [Soliskin Vitality] is at least 30, and Soliskin Vitality is gained 10 at a time \"when any nearby Resonators in the team cast Echo Skill\" — so SOLO she cannot reach the threshold from one echo cast, and the income is team-composition dependent in the lane rotation-resources.js cannot see. The same blocker as Galbrena's Afterflame. This override therefore fixes the SCOPE only; `scaleEffect` still reports the count as underivable. 2026-12-31 (#31): stack source resolved. Innate Gift? is a gauge in RESOURCE_DEFS, whose cap is 2 and 4 from S3.",
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Innate Gift?"
+        }
       },
       "S6.2": {
         "skillKeys": [
@@ -810,7 +919,130 @@
         ],
         "maxStacks": 4,
         "scopeSource": "description",
-        "_resolvedVia": "MAINTAINER-DIRECTED 2026-10-04: model the DESCRIPTION. The text names FOUR skills — Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name — while ConfigDB (buff-facts.json) scopes this node's own values to TWO, Runic Outburst and Runic Soliskin. The maintainer cannot verify in game (no S6 Sigrika) but judges the description unambiguous and a 2-vs-4 error too large to have gone unnoticed, so the text wins and the disagreement is FLAGGED rather than resolved. Two framing corrections from the same review: this is a FORTE CIRCUIT question, not an S6 one — [Innate Gift?] is declared in her Forte and S6 only modifies it — and S3 raises its max stacks from 2 to 4, which S6 requires. That independently confirms `maxStacks: 4` here: both ceilings the kit states divide to it, 60%/15% and 30%/7.5%. STILL OFF: the stack source is [Innate Gift?], obtained on a Schemata of Runes cast only while [Soliskin Vitality] is at least 30, and Soliskin Vitality is gained 10 at a time \"when any nearby Resonators in the team cast Echo Skill\" — so SOLO she cannot reach the threshold from one echo cast, and the income is team-composition dependent in the lane rotation-resources.js cannot see. The same blocker as Galbrena's Afterflame. This override therefore fixes the SCOPE only; `scaleEffect` still reports the count as underivable. Additionally for THIS bullet: the 2-key scope it previously carried came from ConfigDB and was stamped `scopeSource: configdb` by applyBuffFacts, so this override deliberately REPLACES a data-derived scope with the text's — the one place in the project where that direction is taken, and only on the maintainer's explicit instruction."
+        "_resolvedVia": "MAINTAINER-DIRECTED 2026-10-04: model the DESCRIPTION. The text names FOUR skills — Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name — while ConfigDB (buff-facts.json) scopes this node's own values to TWO, Runic Outburst and Runic Soliskin. The maintainer cannot verify in game (no S6 Sigrika) but judges the description unambiguous and a 2-vs-4 error too large to have gone unnoticed, so the text wins and the disagreement is FLAGGED rather than resolved. Two framing corrections from the same review: this is a FORTE CIRCUIT question, not an S6 one — [Innate Gift?] is declared in her Forte and S6 only modifies it — and S3 raises its max stacks from 2 to 4, which S6 requires. That independently confirms `maxStacks: 4` here: both ceilings the kit states divide to it, 60%/15% and 30%/7.5%. STILL OFF: the stack source is [Innate Gift?], obtained on a Schemata of Runes cast only while [Soliskin Vitality] is at least 30, and Soliskin Vitality is gained 10 at a time \"when any nearby Resonators in the team cast Echo Skill\" — so SOLO she cannot reach the threshold from one echo cast, and the income is team-composition dependent in the lane rotation-resources.js cannot see. The same blocker as Galbrena's Afterflame. This override therefore fixes the SCOPE only; `scaleEffect` still reports the count as underivable. Additionally for THIS bullet: the 2-key scope it previously carried came from ConfigDB and was stamped `scopeSource: configdb` by applyBuffFacts, so this override deliberately REPLACES a data-derived scope with the text's — the one place in the project where that direction is taken, and only on the maintainer's explicit instruction. 2026-12-31 (#31): stack source resolved. Innate Gift? is a gauge in RESOURCE_DEFS, whose cap is 2 and 4 from S3.",
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Innate Gift?"
+        }
+      },
+      "SK0.0": {
+        "stackable": true,
+        "perStack": 0.5,
+        "maxStacks": 1,
+        "skillKeys": [
+          "forte_heavy_runic_outburst",
+          "forte_heavy_runic_chain_whip",
+          "forte_heavy_runic_soliskin"
+        ],
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_runic_outburst",
+            "forte_heavy_runic_chain_whip",
+            "forte_heavy_runic_soliskin"
+          ],
+          "phrase": "a Runic move that spends 30 Soliskin Vitality"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Soliskin Vitality",
+          "consumed": true,
+          "perStackCost": 30
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1412999997/1412999982. The text names all three Runic moves."
+      },
+      "SK0.1": {
+        "stackable": true,
+        "perStack": 0.15,
+        "maxStacks": 2,
+        "stackBand": {
+          "min": 1,
+          "max": 2
+        },
+        "skillKeys": [
+          "forte_heavy_runic_outburst",
+          "forte_heavy_runic_chain_whip",
+          "forte_heavy_runic_soliskin"
+        ],
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_runic_outburst",
+            "forte_heavy_runic_chain_whip",
+            "forte_heavy_runic_soliskin"
+          ],
+          "phrase": "a Runic move that spends less than 30 Soliskin Vitality"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Soliskin Vitality",
+          "consumed": true,
+          "perStackCost": 10
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1412999985/986: 15% at 10 points, 30% at 20; a spend of 30 pays the +50% multiplier instead."
+      },
+      "SK0.2": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "skillType": null,
+        "skillKeys": [
+          "forte_heavy_runic_outburst",
+          "forte_heavy_runic_chain_whip",
+          "forte_heavy_runic_soliskin",
+          "forte_heavy_forte_circuit_learn_my_true_name"
+        ],
+        "maxStacks": 4,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Innate Gift?"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1412999993/1412603002 (+30% per stack), scoped to the four named moves. Innate Gift? is a gauge in RESOURCE_DEFS, whose cap is 2 and 4 from S3."
+      },
+      "IH1.0": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Blessing of Runes"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1412607003. Only Sigrika's own copy; the active teammate's and the +3% Echo Skill DMG Bonus have no slot."
+      },
+      "IH1.1": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackable": true,
+        "perStack": 0.3,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Blessing of Runes",
+          "perStackCost": 6
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1412607010, added at 6 stacks. The matching +30% Echo Skill DMG Bonus has no slot."
       }
     },
     "1508": {
@@ -835,6 +1067,19 @@
           "phrase": "Reverberance - Return (Intro) / Moment of Nihility (Liberation)"
         },
         "_resolvedVia": "2026-12-30 (#37): as IH1.0."
+      },
+      "S1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_eye_of_unraveling",
+            "skill_serrated_loop",
+            "skill_serrated_loop_hold",
+            "basic_eye_of_unraveling_retraction"
+          ],
+          "phrase": "inflicts Unseen Snare"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1508951007 (15 s), added by listener 1508951003 when she inflicts Unseen Snare."
       }
     },
     "1507": {
@@ -1042,6 +1287,37 @@
           "phrase": "Echo Skill"
         },
         "_resolvedVia": "2026-12-28 (#31): Scarlet Coda is considered an Echo Skill cast."
+      },
+      "IH1.0": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "maxStacks": 24,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Aftersound"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1608250008 (+2.5% Crit. DMG, 24 stacks). Aftersound is a gauge in RESOURCE_DEFS."
+      },
+      "S6.2": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_hecate_1",
+            "liberation_hecate_2",
+            "liberation_enhanced_attack_hecate_strings",
+            "liberation_enhanced_attack_hecate_winds",
+            "liberation_enhanced_attack_hecate_cadenza"
+          ],
+          "phrase": "a Hecate attack in Maestro, on field"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1608360002, live while the Maestro tag is. A Hecate cast in her own rotation is made in Maestro as the active Resonator."
       }
     },
     "1610": {
@@ -1202,6 +1478,75 @@
       "S4.0": {
         "suppress": true,
         "_resolvedVia": "4.0: raises only the 1450% Tune Rupture hit that S1 adds to Quick Draw - Perfect once per 4s out of combat. The sim has no such hit, so there is nothing for it to raise."
+      }
+    },
+    "1409": {
+      "S1.0": {
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "stackable": true,
+        "perStack": 0.25,
+        "maxStacks": 4,
+        "skillKeys": [
+          "forte_basic_1",
+          "forte_basic_2",
+          "forte_basic_3",
+          "forte_basic_4",
+          "forte_basic_5",
+          "forte_heavy_dodge_counter",
+          "forte_heavy_upward_cut",
+          "forte_heavy",
+          "forte_heavy_enhanced_heavy_attack",
+          "forte_heavy_mid_air_attack_1",
+          "forte_heavy_mid_air_attack_2",
+          "forte_heavy_mid_air_attack_3",
+          "forte_heavy_sword_to_answer_waves_call",
+          "forte_heavy_may_tempest_break_the_tides",
+          "liberation_blade_of_howling_squall"
+        ],
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Conviction",
+          "perStackCost": 30
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1409401008, scoped to Fleurdelys's moves. Its 15 s limit is not modelled."
+      }
+    },
+    "1407": {
+      "S2.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_improvised_symphonic_poem_skill",
+            "liberation_symphonic_poem_tonic"
+          ],
+          "phrase": "during Singer's Triple Cadenza"
+        },
+        "window": {
+          "type": "thisCast"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1407800011."
+      }
+    },
+    "1606": {
+      "S2.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_3"
+          ],
+          "phrase": "the third Real Fantasy"
+        },
+        "_resolvedVia": "2026-12-31 (#31): db_buff 1606010220 (30 s, team). Each Real Fantasy stage is one stack, so the third reaches the cap."
+      },
+      "SK0.0": {
+        "stat": "atkFlat",
+        "value": 1,
+        "_resolvedVia": "2026-12-31 (#31): the parser read the 50% Crit. Rate threshold as +50% ATK and paid it to every teammate. db_buff 1606009907 is flat ATK: 1 per 0.1% Crit. Rate over 50%, up to 200. A stat derived from the holder is not modelled (#142), so it stays unpaid."
       }
     }
   },
