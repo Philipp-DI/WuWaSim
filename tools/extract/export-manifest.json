@@ -123,6 +123,58 @@
         }
       ]
     },
+    "fightEnums": {
+      "why": "Blueprint enums whose name-to-value table an extractor reads: an enumerator's name (NewEnumerator4) does not carry its value. scan_bullet_timings.py stops without them.",
+      "paths": [
+        {
+          "path": "Content/Aki/Core/Fight/EBulletChildrenType.uasset",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Core/Fight/EBulletChildrenType.uexp",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        }
+      ]
+    },
+    "bulletLogic": {
+      "why": "The logic preset each bullet row names (BulletLogicType): whether a hit destroys the bullet. The rest live inside the character folders. scan_bullet_timings.py stops on a preset it cannot read.",
+      "paths": [
+        {
+          "path": "Content/Aki/Data/Fight/BulletDataAsset/",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Elite/ME1JieXingShaMd00101/Abilities/DA_Bullet_Default.uasset",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Monster/Elite/ME1JieXingShaMd00101/Abilities/DA_Bullet_Default.uexp",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Vision/VM_Elite/VM_ME1AnFa/Md00601/Data/DA_Bullet_AnFaBuff_Vision.uasset",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        },
+        {
+          "path": "Content/Aki/Character/Vision/VM_Elite/VM_ME1AnFa/Md00601/Data/DA_Bullet_AnFaBuff_Vision.uexp",
+          "neededBy": [
+            "scan_bullet_timings.py"
+          ]
+        }
+      ]
+    },
     "hitStopCurves": {
       "why": "CurveFloat assets a resonator's bullet names as its hit-stop curve but that live outside Character/Role, so no asset directory selects them. Without one the hit stop falls back to its flat value: scan_bullet_timings.py lists it under _meta hit_stop_curves_undecoded, which must be empty. A new one there belongs in this list.",
       "paths": [

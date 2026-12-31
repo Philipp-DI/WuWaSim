@@ -135,6 +135,20 @@ const oneHitBullet = (attackerHitStop, extra = {}) => ({
     assert('timed, on-hit and expiry children each apply their hit-stop', near(result.hitStopSeconds, 0.07, 2e-3));
 }
 
+// A bullet destroyed by its first hit (子弹碰撞单位销毁) never expires or meets an
+// obstacle, so its "no target" twin does not spawn (#138, Hiyuki's arrows).
+{
+    const child = (bulletId, trigger, delay = 0) => ({ bulletId, delay, count: 1, interval: -1, trigger });
+    const arrow = oneHitBullet(null, { destroyedOnHit: true, delay: 0.1, duration: 0.5, interval: 0.1, hitsPerVictim: 3,
+        children: [child('onHit', 1), child('noTarget', 2), child('noTarget', 4), child('before', 0, 0.05), child('after', 0, 0.3)] });
+    const schedules = { arrow, onHit: oneHitBullet(hitStop(0.01, 0)), noTarget: oneHitBullet(hitStop(0.08, 0)),
+        before: oneHitBullet(hitStop(0.02, 0)), after: oneHitBullet(hitStop(0.16, 0)) };
+    const costOf = bullets => mapStepToWorldTime({ fires: [{ bulletId: 'arrow', at: 0 }], endAt: 2.0, schedules: bullets, curves: {} }).hitStopSeconds;
+    assert('a bullet destroyed on hit spawns only its on-hit child and what came before the hit', near(costOf(schedules), 0.03, 2e-3));
+    const tooLate = { ...schedules, arrow: { ...arrow, delay: 0.6, children: [child('noTarget', 4)] } };
+    assert('one that expires before it can hit still spawns its expiry child', near(costOf(tooLate), 0.08, 2e-3));
+}
+
 // A child the sim cannot time, carrying hit-stop, leaves the step unmapped.
 {
     const schedules = {
@@ -252,19 +266,26 @@ assert('no step gets shorter', shorter === 0);
 
 // #75 measured 34.7 s over 620.7 s of reference step time (5.6 %) on the 514
 // steps it could map. The proof is that RATE, not the total: more steps map
-// today, so the total moves with coverage (maintainer, 2026-12-04, #109).
+// today, so the total moves with coverage (maintainer, 2026-12-04, #109). #75
+// did not simulate child bullets, so they are left out here too (maintainer, 2026-12-31, #138).
 let referenceHitStop = 0, referenceStepTime = 0;
 for (const [rid, { rotation }] of Object.entries(rotations)) {
     for (const step of rotation ?? []) {
         const entry = actionableTimes[rid]?.[step];
         if (typeof entry?.hitStopSeconds !== 'number') continue;
-        referenceHitStop += entry.hitStopSeconds;
+        referenceHitStop += entry.hitStopSecondsWithoutChildren ?? entry.hitStopSeconds;
         referenceStepTime += Math.max(entry.montageTimes.stepDuration, entry.montageTimes.resolvesAt ?? 0);
     }
 }
 const referenceRate = referenceHitStop / referenceStepTime;
-assert(`reference-rotation hit-stop ${(100 * referenceRate).toFixed(2)} % of step time is 5.6 % ± 15 %`,
+assert(`reference-rotation hit-stop without child bullets ${(100 * referenceRate).toFixed(2)} % of step time is 5.6 % ± 15 %`,
     referenceRate >= 0.056 * 0.85 && referenceRate <= 0.056 * 1.15);
+// Phrolova's children are timed (value 0, but named NewEnumerator4): read as expiry children they
+// cost nothing before the step ends. Hiyuki's arrows are destroyed on hit, so each lands once (#138).
+const hiyukiHeavy = actionableTimes['1108']?.heavy_frost_splinter_present;
+assert(`Hiyuki's three arrows cost one hit-stop each (got ${hiyukiHeavy?.hitStopSeconds})`, near(hiyukiHeavy?.hitStopSeconds, 0.194, 0.01));
+const phrolovaHeavy = actionableTimes['1608']?.forte_heavy_movement_of_fate_and_finality?.hitStopSeconds;
+assert(`Phrolova's timed child bullets add their hit-stop (got ${phrolovaHeavy})`, near(phrolovaHeavy, 0.287, 0.02));
 assert('Cartethyia\'s Liberation adds 0 s (its freeze window cancels it)',
     actionableTimes['1409']?.liberation_blade_of_howling_squall?.hitStopSeconds === 0);
 const xuanling = actionableTimes['1610']?.forte_heavy_azure_sword_stance?.hitStopSeconds;

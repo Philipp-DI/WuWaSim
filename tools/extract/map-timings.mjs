@@ -194,15 +194,18 @@ const round4 = value => +value.toFixed(4);
  * end in montage time). Every bullet the montage fires counts, damaging or not
  * (#76 item 4).
  */
-function hitStopMapping(montage, endAt) {
+function hitStopMapping(montage, endAt, schedules = bulletTimings.bulletHitSchedules) {
     return mapStepToWorldTime({
         fires: firesByMontage.get(montage) ?? [],
         endAt,
         freezeWindows: montageMeta[montage]?.freeze_windows ?? [],
-        schedules: bulletTimings.bulletHitSchedules,
+        schedules,
         curves: bulletTimings.hitStopCurves,
     });
 }
+
+const childlessSchedules = Object.fromEntries(Object.entries(bulletTimings.bulletHitSchedules)
+    .map(([bulletId, schedule]) => [bulletId, { ...schedule, children: [] }]));
 
 /**
  * The step's timings moved from montage time into world time by ONE mapping
@@ -230,6 +233,9 @@ function withHitStop(fields, montage) {
     const toWorld = time => (time == null ? time : round4(mapping.toWorld(time)));
     const endsOnMarker = montageStep >= endAt;
     const uncharged = endsOnMarker ? 0 : mapping.spillSeconds;
+    const hitStopSeconds = round4(mapping.hitStopSeconds - uncharged);
+    const childless = hitStopMapping(montage, endAt, childlessSchedules);
+    const withoutChildren = round4(childless.hitStopSeconds - (endsOnMarker ? 0 : childless.spillSeconds));
     return {
         ...fields,
         stepDuration: round4((endsOnMarker ? endAt + mapping.hitStopSeconds : mapping.toWorld(montageStep)) + leadInLength),
@@ -239,7 +245,8 @@ function withHitStop(fields, montage) {
         damageAt: fields.damageAt?.map(toWorld) ?? null,
         resolvesAt: toWorld(fields.resolvesAt),
         firstDamageAt: toWorld(fields.firstDamageAt),
-        hitStopSeconds: round4(mapping.hitStopSeconds - uncharged),
+        hitStopSeconds,
+        hitStopSecondsWithoutChildren: withoutChildren === hitStopSeconds ? undefined : withoutChildren,
         hitStopSpillUncharged: uncharged > 0 ? uncharged : undefined,
         hitStopCurveFallback: mapping.curveFallback,
         montageTimes: { stepDuration: fields.stepDuration, nextAttAt: fields.nextAttAt, resolvesAt: fields.resolvesAt },
@@ -1282,7 +1289,9 @@ const result = {
             '(#75). hitStopSeconds null = timing unchanged, hitStopReason says why: noMontage (route ' +
             'skillRow or Tune Break), noHitTimes (a hit-stop bullet hits every frame or never stops), ' +
             'childBulletUntimed (a hit-stop child spawned by a trigger with no time). ' +
-            'hitStopCurveFallback: a curve did not decode, so its flat value was used.',
+            'hitStopCurveFallback: a curve did not decode, so its flat value was used. ' +
+            'hitStopSecondsWithoutChildren: the same without child bullets, as #75 counted, present when it ' +
+            'differs; only tests/hit-stop.test.mjs reads it.',
         perHitTimeNote: 'perHitTimes: when each of this key\'s damage instances lands (#111, decided in ' +
             '#66): [{ damageId, at }], at in WORLD seconds from the step start, lead-in phase included, ' +
             'on the same clock as hitStopNote. A bullet hits at spawn + max(CollisionActiveDelay, 0) + ' +

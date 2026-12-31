@@ -65,6 +65,11 @@ extraction export passes each body type (`--dir FemaleM --dir MaleXL …`; a bod
 type alone selects all its folders). Four hit-stop curves live outside
 `Character/Role` and are listed as the manifest group `hitStopCurves`;
 `_meta.hit_stop_curves_undecoded` in `bullet-timings.json` must stay empty.
+`scan_bullet_timings.py` also reads the `fightEnums` and `bulletLogic` groups. A
+Blueprint enumerator's NAME (`NewEnumerator4`) is not its value: read the enum
+asset's table (`read_user_defined_enum`). An export writes only what it selects
+and leaves older files in place, and `check-export.mjs` does not check
+`Character/Role`: before a scan, export every body type or use an empty root.
 `tools/extract/export-manifest.json` is the list and
 `node tools/check-export.mjs <root>` proves an export satisfies it
 (`--list` prints the selection, `--for <id>` adds one resonator's asset

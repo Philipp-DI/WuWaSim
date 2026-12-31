@@ -77,7 +77,8 @@ assert('the manifest records what needs no export at all',
     const pattern = new RegExp(selectionRegex(manifest, assetDirs), 'i');
     const entries = Object.values(manifest.groups).flatMap(group => group.paths ?? []);
     for (const entry of entries) {
-        assert(`the selection regex matches ${entry.path}`, pattern.test(`Client/${entry.path}`));
+        const file = entry.path.endsWith('/') ? `${entry.path}DA_Any.uasset` : entry.path;
+        assert(`the selection regex matches ${entry.path}`, pattern.test(`Client/${file}`));
     }
     for (const dir of assetDirs) {
         assert(`it matches files under the asset dir ${dir}`,

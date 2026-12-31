@@ -79,6 +79,13 @@ if (listOnly) {
 // than the seven tables beside it. An export takes minutes; six hours is slack.
 const STALE_GAP_MS = 6 * 3600 * 1000;
 
+/** A folder entry counts as its files: total size, oldest export time, and empty if any file is. */
+function folderStat(folder) {
+    const files = readdirSync(folder).map(name => statSync(join(folder, name)));
+    const size = files.some(file => file.size === 0) ? 0 : files.reduce((sum, file) => sum + file.size, 0);
+    return { size, mtimeMs: Math.min(...files.map(file => file.mtimeMs)) };
+}
+
 let missing = 0, empty = 0, stale = 0, bytes = 0;
 const report = [];
 const modifiedAt = new Map();
@@ -89,7 +96,7 @@ for (const entry of wanted) {
         if (entry.required) missing++;
         continue;
     }
-    const { size, mtimeMs } = statSync(full);
+    const { size, mtimeMs } = entry.path.endsWith('/') ? folderStat(full) : statSync(full);
     if (size === 0) { report.push(['EMPTY', entry.path, 'zero bytes — re-export this one']); empty++; continue; }
     modifiedAt.set(entry.path, mtimeMs);
     bytes += size;

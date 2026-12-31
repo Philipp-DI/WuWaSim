@@ -324,7 +324,9 @@ Why this order:
   of mapped step time (5.93 %; the total, 41.8 s, moves with how many steps
   map: 572 now against the census's 514); Cartethyia's Liberation adds 0 s;
   Xuanling's `forte_heavy_azure_sword_stance` adds about 0.54 s; every `null`
-  carries a reason code. Rebased by the maintainer, 2026-12-04.
+  carries a reason code. Rebased by the maintainer, 2026-12-04. Since #138 the
+  5.6 % ± 15 % is measured without child bullets, as #75 counted them (5.62 %;
+  6.47 % with them; maintainer, 2026-12-31).
 - **Decided in:** [Research: does attacker hit-stop delay later bullet spawns?](https://github.com/Philipp-DI/WuWaSim/issues/74), [Research: during attacker hit-stop, do buff timers slow, and which skills cancel it?](https://github.com/Philipp-DI/WuWaSim/issues/75), [Decide how the sim models attacker hit-stop](https://github.com/Philipp-DI/WuWaSim/issues/76), [Decide the fidelity priority: every effect and condition computed correctly, ahead of second-exact timing](https://github.com/Philipp-DI/WuWaSim/issues/79).
 - **Status:** done 2026-12-04 ([history](../history/2026-12-04-step-11-attacker-hit-stop.md)).
 

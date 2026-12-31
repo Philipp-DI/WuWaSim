@@ -28,6 +28,8 @@
  *     count not reached at destroy) and 5 (inside a character) have no time
  *     the sim can give, so a step that needs one is not mapped.
  *   - Every bullet hits (CLAUDE.md, "Abilities always hit"), damaging or not.
+ *     One flagged 子弹碰撞单位销毁 (DestroyOnHitCharacter) is gone after its first
+ *     hit: no later hits or timed children, and no obstacle or expiry child.
  *
  * Curves: the keys are FRichCurveKey records decoded exactly
  * (tools/extract/ue_tagged.py), but evaluating them as UE's native
@@ -60,6 +62,7 @@ const WEIGHTED_BOTH = 3;
 
 const TRIGGER_TIMED = 0;
 const TRIGGER_ON_HIT = 1;
+const TRIGGER_ON_OBSTACLE = 2;
 const TRIGGER_ON_EXPIRY = 4;
 
 const clamp01 = value => Math.min(1, Math.max(0, value));
@@ -146,6 +149,7 @@ function hitTimesOf(schedule) {
     const listed = schedule.multiDamageIds?.length ? schedule.multiDamageIds.length : Infinity;
     const allowed = Math.min(cap(schedule.hitsPerVictim), cap(schedule.hitsMax), listed);
     const start = Math.max(schedule.delay ?? 0, 0);
+    if (schedule.destroyedOnHit) return livingHits(schedule, [start]);
     if (!(schedule.interval > 0)) return allowed === 1 ? livingHits(schedule, [start]) : null;
     const lastOffset = Math.min(allowed - 1,
         Math.floor(cap(schedule.collisionDuration) / schedule.interval + 1e-9),
@@ -160,6 +164,9 @@ function hitTimesOf(schedule) {
 function livingHits(schedule, times) {
     return schedule.duration > 0 ? times.filter(time => time < schedule.duration) : times;
 }
+
+/** When its own first hit destroys the bullet, in its own clock; Infinity if none does. */
+const destroyedAt = schedule => (schedule.destroyedOnHit ? hitTimesOf(schedule)[0] ?? Infinity : Infinity);
 
 const hasAttackerHitStop = schedule => Boolean(schedule.attackerHitStop && !schedule.attackerHitStop.ignoresAttacker);
 const damageIdsOf = schedule => [schedule.damageId, ...(schedule.multiDamageIds ?? [])].filter(Boolean);
@@ -334,8 +341,10 @@ class AttackerClock {
     /** Children spawned on the bullet's own clock rather than by a hit. */
     childEvents(schedule, parent) {
         const events = [];
+        const endsAt = destroyedAt(schedule);
         for (const child of schedule.children) {
             if (child.trigger === TRIGGER_ON_HIT || !this.matters(child)) continue;
+            if (endsAt < Infinity && (child.trigger === TRIGGER_ON_EXPIRY || child.trigger === TRIGGER_ON_OBSTACLE)) continue;
             const spawnChild = () => this.spawn(child.bulletId, schedule);
             if (child.trigger === TRIGGER_ON_EXPIRY) {
                 if (schedule.duration > 0) events.push({ at: schedule.duration, run: spawnChild });
@@ -347,7 +356,7 @@ class AttackerClock {
                 const counter = schedule.countsWithParent ? parent : schedule;
                 if (counter?.hitsMax > 0) throw new Unmappable('childBulletUntimed');
             } else if (child.trigger === TRIGGER_TIMED) {
-                events.push(...timedSpawns(child, schedule, spawnChild));
+                events.push(...timedSpawns(child, schedule, spawnChild).filter(event => event.at <= endsAt));
             } else {
                 throw new Unmappable('childBulletUntimed');
             }

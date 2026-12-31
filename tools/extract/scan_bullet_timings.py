@@ -46,7 +46,7 @@ import os
 import sys
 from collections import defaultdict
 
-from ue_asset import load
+from ue_asset import load, read_user_defined_enum
 from ue_tagged import parse_datatable
 from montage_timeline import montage_timeline
 
@@ -128,17 +128,14 @@ BULLET_NAME_FIELD = '子弹名称'
 #   时间膨胀.是否跟随攻击者顿帧 -- the bullet's own clock runs at the attacker's
 #   scale (#72 §2b).
 #   子子弹设置[] {召唤子弹ID, 召唤子弹延迟, 召唤子弹数量, 召唤子弹间隔, 召唤触发}
-#   -- BulletDataChild; 召唤触发 is EBulletChildrenType, its ordinal is the
+#   -- BulletDataChild; 召唤触发 is EBulletChildrenType, whose value is the
 #   number the client compares (BulletActionChild / BulletActionSummonBullet /
 #   BulletActionDestroyBullet).
 HIT_STOP_CURVE_CLASS = 'CurveFloat'
-
-
-def enum_ordinal(value):
-    """'EBulletChildrenType::NewEnumerator4' -> 4; None when not that shape."""
-    text = str(value or '')
-    tail = text.rsplit('NewEnumerator', 1)
-    return int(tail[1]) if len(tail) == 2 and tail[1].isdigit() else None
+#   逻辑设置.预设 -> a BulletLogicType asset; its 子弹碰撞单位销毁
+#   (DestroyOnHitCharacter) destroys the bullet on its first hit. An asset stores
+#   only what differs from the class default, so an absent flag is false.
+CHILD_TRIGGER_ENUM = '/Game/Aki/Core/Fight/EBulletChildrenType'
 
 
 def curve_path(asset, objref):
@@ -151,7 +148,16 @@ def curve_path(asset, objref):
     return asset.imports[-entry['outer'] - 1]['object_name']
 
 
-def hit_schedule_of(row, asset):
+def destroyed_on_hit(content_root, preset, cache):
+    """Does the row's logic preset destroy the bullet on its first hit?"""
+    if preset not in cache:
+        stem = asset_stem(content_root, preset.split('.')[0])
+        props, _, _ = load(stem + '.uasset', stem + '.uexp').read_export(0)
+        cache[preset] = bool(props.get('子弹碰撞单位销毁'))
+    return cache[preset]
+
+
+def hit_schedule_of(row, asset, child_triggers):
     """The bullet row's hit schedule and attacker hit-stop, or None if the row
     deals no damage and neither it nor any child it spawns can touch the
     attacker's clock.
@@ -169,7 +175,7 @@ def hit_schedule_of(row, asset):
         'delay': child.get('召唤子弹延迟'),
         'count': child.get('召唤子弹数量'),
         'interval': child.get('召唤子弹间隔'),
-        'trigger': enum_ordinal(child.get('召唤触发')),
+        'trigger': child_triggers[child.get('召唤触发')],
     } for child in (row.get('子子弹设置') or [])
         if isinstance(child, dict) and child.get('召唤子弹ID')]
     damage_id = base.get('伤害ID')
@@ -216,11 +222,13 @@ def content_root_of(root):
     return '/'.join(parts[:len(parts) - parts[::-1].index('Content')])
 
 
+def asset_stem(content_root, game_path):
+    return content_root + '/' + game_path[len('/Game/'):]
+
+
 def decode_curve(content_root, game_path):
     """/Game/... CurveFloat -> {'keys': [...]} or {'error': ...}."""
-    if not content_root:
-        return {'error': 'no Content root above the scan root'}
-    stem = content_root + '/' + game_path[len('/Game/'):]
+    stem = asset_stem(content_root, game_path)
     if not (os.path.exists(stem + '.uasset') and os.path.exists(stem + '.uexp')):
         return {'error': 'curve asset not in the export'}
     try:
@@ -354,6 +362,12 @@ def scan(root, verbose=True):
     unknown_fields = set()            # tripwire: bullet-ish field names not read
     errors = []
     scanned = candidates = montage_count = table_count = 0
+    content_root = content_root_of(root)
+    if not content_root:
+        raise SystemExit(f'no Content directory above {root}')
+    enum_stem = asset_stem(content_root, CHILD_TRIGGER_ENUM)
+    logic_presets = {}                # logic preset path -> destroyed on hit?
+    child_triggers = read_user_defined_enum(load(enum_stem + '.uasset', enum_stem + '.uexp'))
 
     for dirpath, dirs, files in os.walk(root):
         # Game-mode copies of a moveset (CommonAnim_RoleTower, Data_RoleTower) are
@@ -391,8 +405,10 @@ def scan(root, verbose=True):
                         direct_damage[str(bullet_id)] |= damage_ids
                     if child_ids:
                         children[str(bullet_id)] |= child_ids
-                    schedule = hit_schedule_of(row, imports)
+                    schedule = hit_schedule_of(row, imports, child_triggers)
                     if schedule:
+                        schedule['destroyedOnHit'] = destroyed_on_hit(
+                            content_root, row['逻辑设置']['预设'], logic_presets)
                         schedules.setdefault(str(bullet_id), schedule)
                 continue
 
@@ -453,7 +469,6 @@ def scan(root, verbose=True):
                       file=sys.stderr)
 
     bullets = close_over_children(direct_damage, children)
-    content_root = content_root_of(root)
     curves = {}
     for schedule in schedules.values():
         path = (schedule['attackerHitStop'] or {}).get('curve')

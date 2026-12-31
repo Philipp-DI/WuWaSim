@@ -2,7 +2,7 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-12-28T19:22:20.019Z",
+    "generatedAt": "2026-12-31T16:45:59.239Z",
     "hitMapHash": "4ebbd86351f30097cba82f8ef7df72adbd62eb3203d16943d73db33ae9cb3f9a",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), exact-prefix match against that resonator's row ids (a tie goes to the row whose genre is the key's damage type, else it is refused), then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
@@ -14,7 +14,7 @@
     "freezeTimeNote": "The TsAnimNotifyStateTimeStopRequest window ONLY. The shipped client JavaScript names that notify \"instance timer and all combat units buffs + skill cooldowns freeze\" -- exactly the freeze the sim models. The other freeze notify, TsAnimNotifyStateAbsoluteTimeStop, is named \"animation and bullet freeze\": it holds the animation without stopping any clock, so it is EXCLUDED and reported separately as freezeAnimationTime. Supersedes the HARDCODED_FREEZE_FRACTIONS estimate in sim.js for entries present here.",
     "nextAttNote": "nextAttAt is the TsAnimNotifyStateNextAtt open time and nextAttDuration is how long it stays open. The shipped client names that notify 下一个技能 (\"next skill\") and its begin calls SetSkillAcceptInput(true) + CallAnimBreakPoint(), so it is when the next skill can be QUEUED -- input pressed earlier is buffered and executes when the window opens. It is NOT \"the player is free\": dodges and swaps are not gated by it. It was called cancelWindowOpensAt, which said the opposite.",
     "damageNote": "damageAt is every instant THIS key's damage lands in the chosen animation, firstDamageAt and resolvesAt its ends. Absent a player cancel an ability resolves its whole scope, so resolvesAt -- not nextAttAt -- is the earliest a step can end without losing damage. hitTimes is montage-WIDE and wrong for this: it filters by notify class, so it collects other keys' bullets and non-damaging probes while missing bullets fired via SkillBehavior / StateBulletDuration / 子弹id数组.",
-    "hitStopNote": "WORLD time, not montage time (#109, decided in #76). When a bullet with an attacker hit-stop (攻击顿帧) hits, the attacker's whole animation slows (#74), so stepDuration, nextAttAt, skillEndAt, hitTimes, damageAt, firstDamageAt and resolvesAt are each the montage instant moved by one mapping (tools/extract/hit-stop.mjs), and hitStopSeconds is what the step gained, including hit-stop still running at its end when the step ends on its marker; on a step that ends on its last hit that spill is not charged and is recorded as hitStopSpillUncharged. montageTimes keeps the unmapped stepDuration / nextAttAt / resolvesAt. idleReturnAt and sequenceLength stay in montage time. Freeze windows suspend hit-stop; buffs and cooldowns are not touched (#75). hitStopSeconds null = timing unchanged, hitStopReason says why: noMontage (route skillRow or Tune Break), noHitTimes (a hit-stop bullet hits every frame or never stops), childBulletUntimed (a hit-stop child spawned by a trigger with no time). hitStopCurveFallback: a curve did not decode, so its flat value was used.",
+    "hitStopNote": "WORLD time, not montage time (#109, decided in #76). When a bullet with an attacker hit-stop (攻击顿帧) hits, the attacker's whole animation slows (#74), so stepDuration, nextAttAt, skillEndAt, hitTimes, damageAt, firstDamageAt and resolvesAt are each the montage instant moved by one mapping (tools/extract/hit-stop.mjs), and hitStopSeconds is what the step gained, including hit-stop still running at its end when the step ends on its marker; on a step that ends on its last hit that spill is not charged and is recorded as hitStopSpillUncharged. montageTimes keeps the unmapped stepDuration / nextAttAt / resolvesAt. idleReturnAt and sequenceLength stay in montage time. Freeze windows suspend hit-stop; buffs and cooldowns are not touched (#75). hitStopSeconds null = timing unchanged, hitStopReason says why: noMontage (route skillRow or Tune Break), noHitTimes (a hit-stop bullet hits every frame or never stops), childBulletUntimed (a hit-stop child spawned by a trigger with no time). hitStopCurveFallback: a curve did not decode, so its flat value was used. hitStopSecondsWithoutChildren: the same without child bullets, as #75 counted, present when it differs; only tests/hit-stop.test.mjs reads it.",
     "perHitTimeNote": "perHitTimes: when each of this key's damage instances lands (#111, decided in #66): [{ damageId, at }], at in WORLD seconds from the step start, lead-in phase included, on the same clock as hitStopNote. A bullet hits at spawn + max(CollisionActiveDelay, 0) + k × Interval on its own clock (#72, code-confirmed), cut by its hit counts, MultiDamageId list, collision window and lifetime; child bullets spawn by their trigger. A hit after the step end keeps its time. null = timed per step, perHitTimeReason says why: noMontage, noHitTimes, childBulletUntimed, slowedBullet, hitCountMismatch, lateHit (see perHitFields).",
     "sequenceLengthNote": "sequenceLength is the montage's full authored length, generally NOT the skill's effective duration -- WuWa follows every action with an idle-return tail (the TsAnimNotifyFightStand notify marks where it starts) when nothing cancels it, so the gap between skillEndAt/stepDuration and sequenceLength is that return-to-idle animation, not a measurement error. Kept for provenance; reachable as a duration only via stepDurationRule=\"sequenceLength\", which says so.",
     "abilityFieldsNote": "staminaCost (positive STA; the source is negative and x100) and interruptLevel are DT_SkillInfo ROW properties, and one animation is regularly reached from several rows. Both are null unless every such row agrees -- Camellya ships every Form B basic as a ground row (0 STA) and an air row (5 STA) pointing at the SAME montage, confirmed in-game as free on the ground. chainStage is the game's own 普攻N tag. switchBehavior holds WINDOWS, not flags: 切人结束技能 (\"switching ends the skill\") and 不能切人 (\"cannot switch out\") are timed AddTag states. isLoop is convention-based (asset _Loop / row 循环) because the montage carries no loop signal at all -- it flags that the measured times are per-ITERATION and must not be read as the whole action.",
@@ -2761,11 +2761,11 @@
           },
           {
             "damageId": "110510202",
-            "at": 0.7
+            "at": 0.53
           },
           {
             "damageId": "110510203",
-            "at": 0.7
+            "at": 0.63
           }
         ],
         "staminaCost": null,
@@ -3697,7 +3697,7 @@
           "resolvesAt": 0.0001
         },
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1106150001",
@@ -3772,8 +3772,16 @@
           "nextAttAt": null,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1106300001",
+            "at": 0.8005
+          },
+          {
+            "damageId": "1106300002",
+            "at": 0.8005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -4719,11 +4727,11 @@
         "provenance": "extracted"
       },
       "skill_chromatic_splendor": {
-        "stepDuration": 1.7875,
+        "stepDuration": 1.737,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.7875,
+        "nextAttAt": 1.737,
         "nextAttDuration": 1.1719,
         "skillEndAt": null,
         "idleReturnAt": null,
@@ -4731,18 +4739,19 @@
         "hitTimes": [
           0.1671,
           0.7181,
-          0.9899,
-          1.4753
+          0.9393,
+          1.4248
         ],
         "hitCount": 4,
         "damageAt": [
           0.7181,
-          0.9899,
-          1.4753
+          0.9393,
+          1.4248
         ],
-        "resolvesAt": 1.4753,
+        "resolvesAt": 1.4248,
         "firstDamageAt": 0.7181,
-        "hitStopSeconds": 0.2927,
+        "hitStopSeconds": 0.2422,
+        "hitStopSecondsWithoutChildren": 0.057,
         "montageTimes": {
           "stepDuration": 1.4948,
           "nextAttAt": 1.4948,
@@ -4755,11 +4764,11 @@
           },
           {
             "damageId": "110705202",
-            "at": 0.99
+            "at": 0.9395
           },
           {
             "damageId": "110705203",
-            "at": 1.4755
+            "at": 1.425
           }
         ],
         "staminaCost": 0,
@@ -5108,8 +5117,20 @@
           "nextAttAt": 1.3987,
           "resolvesAt": 0.9333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "110708101",
+            "at": 0.9335
+          },
+          {
+            "damageId": "110708102",
+            "at": 1.0835
+          },
+          {
+            "damageId": "110708102",
+            "at": 1.3335
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -5389,6 +5410,7 @@
         "resolvesAt": 1.7496,
         "firstDamageAt": 0.4641,
         "hitStopSeconds": 0.1944,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 2,
           "nextAttAt": 2,
@@ -5603,13 +5625,13 @@
         "provenance": "extracted"
       },
       "basic_fore_3": {
-        "stepDuration": 1.2564,
+        "stepDuration": 1.256,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.2564,
+        "nextAttAt": 1.256,
         "nextAttDuration": 0.9,
-        "skillEndAt": 1.6564,
+        "skillEndAt": 1.656,
         "idleReturnAt": null,
         "sequenceLength": 9.5,
         "hitTimes": null,
@@ -5619,7 +5641,8 @@
         ],
         "resolvesAt": 0.1667,
         "firstDamageAt": 0.1667,
-        "hitStopSeconds": 0.1564,
+        "hitStopSeconds": 0.156,
+        "hitStopSecondsWithoutChildren": 0.1085,
         "montageTimes": {
           "stepDuration": 1.1,
           "nextAttAt": 1.1,
@@ -5637,13 +5660,13 @@
         "provenance": "extracted"
       },
       "basic_fore_4": {
-        "stepDuration": 0.97,
+        "stepDuration": 1.0904,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.97,
+        "nextAttAt": 1.0904,
         "nextAttDuration": 0.5342,
-        "skillEndAt": 1.3333,
+        "skillEndAt": 1.4537,
         "idleReturnAt": 9.3,
         "sequenceLength": 9.5,
         "hitTimes": [
@@ -5655,7 +5678,8 @@
         ],
         "resolvesAt": 0.1333,
         "firstDamageAt": 0.1333,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1204,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.97,
           "nextAttAt": 0.97,
@@ -6273,6 +6297,7 @@
         "resolvesAt": 0.6333,
         "firstDamageAt": 0.6333,
         "hitStopSeconds": 0.0648,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1,
           "nextAttAt": 1,
@@ -6763,8 +6788,25 @@
           "nextAttAt": 1,
           "resolvesAt": 0.8931
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "110900403",
+            "at": 0.167
+          },
+          {
+            "damageId": "110900404",
+            "at": 0.3815
+          },
+          {
+            "damageId": "110900405",
+            "at": 0.8935
+          },
+          {
+            "damageId": "110900406",
+            "at": 1.6005
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 5,
         "sourceBulletId": "110900403",
@@ -7464,8 +7506,33 @@
           "nextAttAt": null,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1110004109",
+            "at": 0.0005
+          },
+          {
+            "damageId": "1110004109",
+            "at": 0.1005
+          },
+          {
+            "damageId": "1110004109",
+            "at": 0.2005
+          },
+          {
+            "damageId": "1110004109",
+            "at": 0.3005
+          },
+          {
+            "damageId": "1110004109",
+            "at": 0.4005
+          },
+          {
+            "damageId": "1110004001",
+            "at": 0.6505
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 2,
         "disambiguatedBySkillRow": true,
@@ -7777,8 +7844,36 @@
           "nextAttAt": 0.9,
           "resolvesAt": 0.4261
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1110105002",
+            "at": 0.4265
+          },
+          {
+            "damageId": "1110105002",
+            "at": 0.5065
+          },
+          {
+            "damageId": "1110105002",
+            "at": 0.5865
+          },
+          {
+            "damageId": "1110105002",
+            "at": 0.6665
+          },
+          {
+            "damageId": "1110105002",
+            "at": 0.7465
+          },
+          {
+            "damageId": "1110105002",
+            "at": 0.8265
+          },
+          {
+            "damageId": "1110105003",
+            "at": 0.9565
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 5,
         "disambiguatedBySkillRow": true,
@@ -9486,7 +9581,7 @@
           "resolvesAt": 0.7008
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": null,
         "sourceBulletId": "1202061006",
@@ -9571,13 +9666,13 @@
     },
     "1203": {
       "basic_1": {
-        "stepDuration": 0.28,
+        "stepDuration": 0.31,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.28,
+        "nextAttAt": 0.31,
         "nextAttDuration": 0.32,
-        "skillEndAt": 0.4527,
+        "skillEndAt": 0.4827,
         "idleReturnAt": 2.2829,
         "sequenceLength": 2.633333,
         "hitTimes": [
@@ -9589,14 +9684,19 @@
         ],
         "resolvesAt": 0.01,
         "firstDamageAt": 0.01,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.03,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.28,
           "nextAttAt": 0.28,
           "resolvesAt": 0.01
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1203600001",
+            "at": 0.16
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -9610,13 +9710,13 @@
         "provenance": "extracted"
       },
       "basic_2": {
-        "stepDuration": 0.3333,
+        "stepDuration": 0.3633,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.3333,
+        "nextAttAt": 0.3633,
         "nextAttDuration": 0.5025,
-        "skillEndAt": 0.675,
+        "skillEndAt": 0.705,
         "idleReturnAt": 3.3614,
         "sequenceLength": 3.766667,
         "hitTimes": [
@@ -9628,14 +9728,19 @@
         ],
         "resolvesAt": 0.03,
         "firstDamageAt": 0.03,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.03,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.3333,
           "nextAttAt": 0.3333,
           "resolvesAt": 0.03
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1203600002",
+            "at": 0.18
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -9649,13 +9754,13 @@
         "provenance": "extracted"
       },
       "basic_3": {
-        "stepDuration": 0.6667,
+        "stepDuration": 0.7572,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6667,
+        "nextAttAt": 0.7572,
         "nextAttDuration": 0.4851,
-        "skillEndAt": 0.8902,
+        "skillEndAt": 0.9807,
         "idleReturnAt": 2.2,
         "sequenceLength": 2.866667,
         "hitTimes": [
@@ -9667,14 +9772,23 @@
         ],
         "resolvesAt": 0.09,
         "firstDamageAt": 0.09,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0905,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.6667,
           "nextAttAt": 0.6667,
           "resolvesAt": 0.09
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1203600003",
+            "at": 0.49
+          },
+          {
+            "damageId": "1203600004",
+            "at": 0.57
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -9687,10 +9801,10 @@
         "variants": [
           {
             "montage": "FemaleS/Anke/CommonAnim/AM_Attack03.uasset",
-            "stepDuration": 0.6667,
-            "nextAttAt": 0.6667,
+            "stepDuration": 0.7572,
+            "nextAttAt": 0.7572,
             "nextAttDuration": 0.4851,
-            "skillEndAt": 0.8902,
+            "skillEndAt": 0.9807,
             "freezeTime": null,
             "hitTimes": [
               0.09
@@ -9698,21 +9812,21 @@
             "bulletId": "1203600103",
             "bulletName": "安可普攻3正式-贴地检测子弹",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.0905
           },
           {
             "montage": "FemaleS/Anke/CommonAnim/AM_SwitchSkill.uasset",
-            "stepDuration": 0.7667,
-            "nextAttAt": 0.7667,
+            "stepDuration": 0.8567,
+            "nextAttAt": 0.8567,
             "nextAttDuration": 0.4851,
-            "skillEndAt": 0.8902,
+            "skillEndAt": 0.9802,
             "freezeTime": null,
             "hitTimes": [
               0.01
             ],
             "bulletId": "1203600103",
             "bulletName": "安可普攻3正式-贴地检测子弹",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.09
           }
         ],
         "freezeClass": "minor",
@@ -9744,8 +9858,24 @@
           "nextAttAt": 0.77,
           "resolvesAt": 0.1
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1203003011",
+            "at": 0.22
+          },
+          {
+            "damageId": "1203003011",
+            "at": 0.42
+          },
+          {
+            "damageId": "1203003011",
+            "at": 0.62
+          },
+          {
+            "damageId": "1203003011",
+            "at": 0.82
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -9864,7 +9994,6 @@
             "at": 0.4
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 25,
         "interruptLevel": 3,
         "sourceBulletId": "1203100001",
@@ -9947,13 +10076,13 @@
         "provenance": "extracted"
       },
       "basic_dodge_counter": {
-        "stepDuration": 0.6667,
+        "stepDuration": 0.7747,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6667,
+        "nextAttAt": 0.7747,
         "nextAttDuration": 0.4851,
-        "skillEndAt": 0.8902,
+        "skillEndAt": 0.9982,
         "idleReturnAt": 2.2,
         "sequenceLength": 2.666667,
         "hitTimes": [
@@ -9965,14 +10094,23 @@
         ],
         "resolvesAt": 0.09,
         "firstDamageAt": 0.09,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.108,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.6667,
           "nextAttAt": 0.6667,
           "resolvesAt": 0.09
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1203600913",
+            "at": 0.49
+          },
+          {
+            "damageId": "1203600914",
+            "at": 0.64
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 8,
         "sourceBulletId": "1203600113",
@@ -10007,6 +10145,7 @@
         "resolvesAt": 1.798,
         "firstDamageAt": 0.5,
         "hitStopSeconds": 0.241,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 2.1333,
           "nextAttAt": null,
@@ -10077,6 +10216,7 @@
         "resolvesAt": 0.2333,
         "firstDamageAt": 0.2333,
         "hitStopSeconds": 0.054,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7562,
           "nextAttAt": 0.7562,
@@ -10269,18 +10409,19 @@
         "hitCount": 0,
         "damageAt": [
           0.033,
-          0.33
+          0.45
         ],
-        "resolvesAt": 0.33,
+        "resolvesAt": 0.45,
         "firstDamageAt": 0.033,
         "hitStopSeconds": 0.12,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.7197,
           "nextAttAt": null,
           "resolvesAt": 0.33
         },
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1203305001",
@@ -11110,7 +11251,6 @@
             "at": 0.267
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1204006018",
@@ -11191,7 +11331,6 @@
             "at": 0.7345
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -11240,7 +11379,6 @@
             "at": 0.3335
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1204006019",
@@ -11450,6 +11588,7 @@
         "resolvesAt": 0.2306,
         "firstDamageAt": 0.2306,
         "hitStopSeconds": 0.1344,
+        "hitStopSecondsWithoutChildren": 0.0269,
         "montageTimes": {
           "stepDuration": 1,
           "nextAttAt": 1,
@@ -11462,19 +11601,19 @@
           },
           {
             "damageId": "1205004002",
-            "at": 0.831
+            "at": 0.531
           },
           {
             "damageId": "1205004002",
-            "at": 0.901
+            "at": 0.601
           },
           {
             "damageId": "1205004002",
-            "at": 0.971
+            "at": 0.671
           },
           {
             "damageId": "1205004002",
-            "at": 1.041
+            "at": 0.741
           }
         ],
         "staminaCost": 0,
@@ -11663,19 +11802,19 @@
           },
           {
             "damageId": "1205004101",
-            "at": 0.7065
+            "at": 0.3065
           },
           {
             "damageId": "1205004101",
-            "at": 0.7965
+            "at": 0.3965
           },
           {
             "damageId": "1205004101",
-            "at": 0.8865
+            "at": 0.4865
           },
           {
             "damageId": "1205004101",
-            "at": 0.9765
+            "at": 0.5765
           }
         ],
         "staminaCost": 0,
@@ -11708,15 +11847,15 @@
           },
           {
             "montage": "FemaleXL/ChangLi/CommonAnim/AM_AirAttack04.uasset",
-            "stepDuration": 0.8306,
-            "nextAttAt": 0.8306,
+            "stepDuration": 0.8844,
+            "nextAttAt": 0.8844,
             "nextAttDuration": 1.1981,
-            "skillEndAt": 2.0039,
+            "skillEndAt": 2.0577,
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "1205004100",
             "bulletName": "空中普攻4-伤害子弹+触发收束特效",
-            "hitStopSeconds": 0.0806
+            "hitStopSeconds": 0.1344
           }
         ],
         "freezeClass": "minor",
@@ -12163,19 +12302,19 @@
           },
           {
             "damageId": "1205004301",
-            "at": 0.7065
+            "at": 0.3065
           },
           {
             "damageId": "1205004301",
-            "at": 0.7965
+            "at": 0.3965
           },
           {
             "damageId": "1205004301",
-            "at": 0.8865
+            "at": 0.4865
           },
           {
             "damageId": "1205004301",
-            "at": 0.9765
+            "at": 0.5765
           }
         ],
         "staminaCost": 0,
@@ -12208,15 +12347,15 @@
           },
           {
             "montage": "FemaleXL/ChangLi/CommonAnim/AM_AirAttack04.uasset",
-            "stepDuration": 0.8306,
-            "nextAttAt": 0.8306,
+            "stepDuration": 0.8844,
+            "nextAttAt": 0.8844,
             "nextAttDuration": 1.1981,
-            "skillEndAt": 2.0039,
+            "skillEndAt": 2.0577,
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "1205004300",
             "bulletName": "QTE-伤害子弹+触发收束特效",
-            "hitStopSeconds": 0.0806
+            "hitStopSeconds": 0.1344
           }
         ],
         "freezeClass": "minor",
@@ -12254,19 +12393,19 @@
           },
           {
             "damageId": "1205007001",
-            "at": 0.8495
+            "at": 0.2495
           },
           {
             "damageId": "1205007001",
-            "at": 0.8495
+            "at": 0.3495
           },
           {
             "damageId": "1205007001",
-            "at": 0.8495
+            "at": 0.4495
           },
           {
             "damageId": "1205007001",
-            "at": 0.8495
+            "at": 0.5495
           },
           {
             "damageId": "1205007002",
@@ -13059,7 +13198,7 @@
         "provenance": "extracted"
       },
       "midair_mid_air_attack_3": {
-        "stepDuration": 0.4014,
+        "stepDuration": 0.4156,
         "stepDurationRule": "sequenceLength",
         "freezeTime": null,
         "freezeAnimationTime": null,
@@ -13077,7 +13216,8 @@
         ],
         "resolvesAt": 0.1967,
         "firstDamageAt": 0.1967,
-        "hitStopSeconds": 0.0614,
+        "hitStopSeconds": 0.0756,
+        "hitStopSecondsWithoutChildren": 0.0614,
         "montageTimes": {
           "stepDuration": 0.34,
           "nextAttAt": null,
@@ -13119,7 +13259,7 @@
         "variants": [
           {
             "montage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_Pre_Sec01.uasset",
-            "stepDuration": 0.4014,
+            "stepDuration": 0.4156,
             "nextAttAt": null,
             "nextAttDuration": null,
             "skillEndAt": null,
@@ -13130,11 +13270,11 @@
             "bulletId": "1206030101",
             "bulletName": "布兰特-空中-III-环形",
             "chosen": true,
-            "hitStopSeconds": 0.0614
+            "hitStopSeconds": 0.0756
           },
           {
             "montage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_Pre_Sec01_Mid.uasset",
-            "stepDuration": 0.4014,
+            "stepDuration": 0.4156,
             "nextAttAt": null,
             "nextAttDuration": null,
             "skillEndAt": null,
@@ -13144,11 +13284,11 @@
             ],
             "bulletId": "1206030101",
             "bulletName": "布兰特-空中-III-环形",
-            "hitStopSeconds": 0.0614
+            "hitStopSeconds": 0.0756
           },
           {
             "montage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_Pre.uasset",
-            "stepDuration": 0.9327,
+            "stepDuration": 0.9189,
             "nextAttAt": null,
             "nextAttDuration": null,
             "skillEndAt": null,
@@ -13156,7 +13296,7 @@
             "hitTimes": null,
             "bulletId": "1206030101",
             "bulletName": "布兰特-空中-III-环形",
-            "hitStopSeconds": 0.2122
+            "hitStopSeconds": 0.1984
           }
         ],
         "needsStateModel": "3 candidates in the export, but all are variants of the SAME airborne bullet (布兰特-空中-III-环形 = 'Brant - Midair - Stage III - Ring'), not a ground/air split — an ordinary multi-candidate pick (like the pinnedMontage entries below), not a state dependency. Two of the three share the currently-pinned 0.34s duration; the third measures 0.7205s and was not selected — re-scoped 2026-09-21, unchanged pending a closer look at that discrepancy",
@@ -13278,8 +13418,29 @@
           "nextAttAt": null,
           "resolvesAt": 0.25
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1206006002",
+            "at": 0.25
+          },
+          {
+            "damageId": "1206006007",
+            "at": 0.65
+          },
+          {
+            "damageId": "1206006007",
+            "at": 0.736
+          },
+          {
+            "damageId": "1206006007",
+            "at": 0.822
+          },
+          {
+            "damageId": "1206006008",
+            "at": 1.07
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 5,
         "interruptLevel": 3,
         "isPhaseOnly": true,
@@ -13464,7 +13625,7 @@
           "resolvesAt": 0.0001
         },
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 10,
         "disambiguatedBySkillRow": true,
@@ -14373,7 +14534,6 @@
             "at": 0.467
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "disambiguatedBySkillRow": true,
@@ -14548,7 +14708,6 @@
             "at": 0.6335
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "120761101",
@@ -15463,13 +15622,14 @@
         "resolvesAt": 0.5038,
         "firstDamageAt": 0.5038,
         "hitStopSeconds": 0.2744,
+        "hitStopSecondsWithoutChildren": 0.0792,
         "montageTimes": {
           "stepDuration": 1.1663,
           "nextAttAt": 1.1663,
           "resolvesAt": 0.5038
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "slowedBullet",
         "staminaCost": 10,
         "interruptLevel": 3,
         "sourceBulletId": "1208016004",
@@ -15895,13 +16055,13 @@
         "provenance": "extracted"
       },
       "forte_basic_seraphic_execution_5": {
-        "stepDuration": 1.3975,
+        "stepDuration": 1.398,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3975,
+        "nextAttAt": 1.398,
         "nextAttDuration": 1.2333,
-        "skillEndAt": 1.6421,
+        "skillEndAt": 1.6426,
         "idleReturnAt": null,
         "sequenceLength": 8.623265,
         "hitTimes": null,
@@ -15911,7 +16071,8 @@
         ],
         "resolvesAt": 0.6008,
         "firstDamageAt": 0.6008,
-        "hitStopSeconds": 0.18,
+        "hitStopSeconds": 0.1805,
+        "hitStopSecondsWithoutChildren": 0.09,
         "montageTimes": {
           "stepDuration": 1.2175,
           "nextAttAt": 1.2175,
@@ -16005,13 +16166,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_flamewing_verdict_3": {
-        "stepDuration": 1.2769,
+        "stepDuration": 1.3082,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.2769,
+        "nextAttAt": 1.3082,
         "nextAttDuration": 1.2877,
-        "skillEndAt": 1.9459,
+        "skillEndAt": 1.9772,
         "idleReturnAt": 4.136,
         "sequenceLength": 5.23,
         "hitTimes": [
@@ -16024,7 +16185,8 @@
         ],
         "resolvesAt": 0.4942,
         "firstDamageAt": 0.4942,
-        "hitStopSeconds": 0.1106,
+        "hitStopSeconds": 0.1419,
+        "hitStopSecondsWithoutChildren": 0.1106,
         "montageTimes": {
           "stepDuration": 1.1663,
           "nextAttAt": 1.1663,
@@ -18087,6 +18249,7 @@
         "resolvesAt": 0.8056,
         "firstDamageAt": 0.0001,
         "hitStopSeconds": 0.2046,
+        "hitStopSecondsWithoutChildren": 0.1518,
         "montageTimes": {
           "stepDuration": 0.837,
           "nextAttAt": 0.837,
@@ -18135,7 +18298,7 @@
           },
           {
             "damageId": "1210200402",
-            "at": 1.2335
+            "at": 1.1835
           }
         ],
         "staminaCost": 0,
@@ -18345,6 +18508,7 @@
         "resolvesAt": 0.8056,
         "firstDamageAt": 0.0001,
         "hitStopSeconds": 0.2046,
+        "hitStopSecondsWithoutChildren": 0.1518,
         "montageTimes": {
           "stepDuration": 0.837,
           "nextAttAt": 0.837,
@@ -18595,13 +18759,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_seraphic_duet_overture": {
-        "stepDuration": 3.0495,
+        "stepDuration": 3.058,
         "stepDurationRule": "nextAtt",
         "freezeTime": 1.68,
         "freezeAnimationTime": 1.6802,
-        "nextAttAt": 3.0495,
+        "nextAttAt": 3.058,
         "nextAttDuration": 1.8626,
-        "skillEndAt": 4.3495,
+        "skillEndAt": 4.358,
         "idleReturnAt": null,
         "sequenceLength": 7.433333,
         "hitTimes": [
@@ -18610,8 +18774,8 @@
           1.9993,
           2.5456,
           2.6664,
-          2.7664,
-          3.0168
+          2.7749,
+          3.0253
         ],
         "hitCount": 7,
         "damageAt": [
@@ -18622,7 +18786,8 @@
         ],
         "resolvesAt": 2.5456,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0.0495,
+        "hitStopSeconds": 0.058,
+        "hitStopSecondsWithoutChildren": 0.0495,
         "montageTimes": {
           "stepDuration": 3,
           "nextAttAt": 3,
@@ -18827,8 +18992,21 @@
           "nextAttAt": 0.6415,
           "resolvesAt": 0.0632
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1211003004",
+            "at": 0.3335
+          },
+          {
+            "damageId": "1211003004",
+            "at": 0.4835
+          },
+          {
+            "damageId": "1211003004",
+            "at": 0.6335
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1211003001",
@@ -18856,6 +19034,7 @@
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
         "hitStopSeconds": 0.064,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.8944,
           "nextAttAt": 0.8944,
@@ -18864,7 +19043,7 @@
         "perHitTimes": [
           {
             "damageId": "1211004011",
-            "at": 0.8005
+            "at": 0.3005
           }
         ],
         "staminaCost": 0,
@@ -18982,8 +19161,21 @@
           "nextAttAt": 0.6415,
           "resolvesAt": 0.0632
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1211003009",
+            "at": 0.3335
+          },
+          {
+            "damageId": "1211003009",
+            "at": 0.4835
+          },
+          {
+            "damageId": "1211003009",
+            "at": 0.6335
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1211003006",
@@ -19060,13 +19252,13 @@
         "provenance": "extracted"
       },
       "basic_breakdown_form_2": {
-        "stepDuration": 0.8444,
+        "stepDuration": 0.8845,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.8444,
+        "nextAttAt": 0.8845,
         "nextAttDuration": 1.256,
-        "skillEndAt": 1.9058,
+        "skillEndAt": 1.9459,
         "idleReturnAt": null,
         "sequenceLength": 13.900001,
         "hitTimes": [
@@ -19078,14 +19270,35 @@
         ],
         "resolvesAt": 0.2323,
         "firstDamageAt": 0.2323,
-        "hitStopSeconds": 0.0588,
+        "hitStopSeconds": 0.0989,
+        "hitStopSecondsWithoutChildren": 0.0588,
         "montageTimes": {
           "stepDuration": 0.7856,
           "nextAttAt": 0.7856,
           "resolvesAt": 0.2323
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1211102001",
+            "at": 0.2325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.4325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.5325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.6325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.7325
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1211102001",
@@ -19095,10 +19308,10 @@
         "variants": [
           {
             "montage": "FemaleMS/Daniya/CommonAnim/AM_AttackII_02.uasset",
-            "stepDuration": 0.8444,
-            "nextAttAt": 0.8444,
+            "stepDuration": 0.8845,
+            "nextAttAt": 0.8845,
             "nextAttDuration": 1.256,
-            "skillEndAt": 1.9058,
+            "skillEndAt": 1.9459,
             "freezeTime": null,
             "hitTimes": [
               0.1018
@@ -19106,21 +19319,21 @@
             "bulletId": "1211102001",
             "bulletName": "【伤害】黑A2-1",
             "chosen": true,
-            "hitStopSeconds": 0.0588
+            "hitStopSeconds": 0.0989
           },
           {
             "montage": "FemaleMS/Daniya/CommonAnim/AM_AirAttackII_02_Start.uasset",
-            "stepDuration": 0.8444,
-            "nextAttAt": 0.8444,
+            "stepDuration": 0.8845,
+            "nextAttAt": 0.8845,
             "nextAttDuration": 1.256,
-            "skillEndAt": 1.9058,
+            "skillEndAt": 1.9459,
             "freezeTime": null,
             "hitTimes": [
               0.1018
             ],
             "bulletId": "1211102001",
             "bulletName": "【伤害】黑A2-1",
-            "hitStopSeconds": 0.0588
+            "hitStopSeconds": 0.0989
           }
         ],
         "freezeClass": "minor",
@@ -19222,8 +19435,16 @@
           "nextAttAt": 0.9934,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1211104001",
+            "at": 0.2405
+          },
+          {
+            "damageId": "1211104003",
+            "at": 0.6005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1211104001",
@@ -19340,13 +19561,13 @@
         "provenance": "extracted"
       },
       "midair_breakdown_form_2": {
-        "stepDuration": 0.8444,
+        "stepDuration": 0.8845,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.8444,
+        "nextAttAt": 0.8845,
         "nextAttDuration": 1.256,
-        "skillEndAt": 1.9058,
+        "skillEndAt": 1.9459,
         "idleReturnAt": null,
         "sequenceLength": 13.900001,
         "hitTimes": [
@@ -19358,14 +19579,35 @@
         ],
         "resolvesAt": 0.2323,
         "firstDamageAt": 0.2323,
-        "hitStopSeconds": 0.0588,
+        "hitStopSeconds": 0.0989,
+        "hitStopSecondsWithoutChildren": 0.0588,
         "montageTimes": {
           "stepDuration": 0.7856,
           "nextAttAt": 0.7856,
           "resolvesAt": 0.2323
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1211102001",
+            "at": 0.2325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.4325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.5325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.6325
+          },
+          {
+            "damageId": "1211102002",
+            "at": 0.7325
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1211102001",
@@ -19375,10 +19617,10 @@
         "variants": [
           {
             "montage": "FemaleMS/Daniya/CommonAnim/AM_AttackII_02.uasset",
-            "stepDuration": 0.8444,
-            "nextAttAt": 0.8444,
+            "stepDuration": 0.8845,
+            "nextAttAt": 0.8845,
             "nextAttDuration": 1.256,
-            "skillEndAt": 1.9058,
+            "skillEndAt": 1.9459,
             "freezeTime": null,
             "hitTimes": [
               0.1018
@@ -19386,21 +19628,21 @@
             "bulletId": "1211102001",
             "bulletName": "【伤害】黑A2-1",
             "chosen": true,
-            "hitStopSeconds": 0.0588
+            "hitStopSeconds": 0.0989
           },
           {
             "montage": "FemaleMS/Daniya/CommonAnim/AM_AirAttackII_02_Start.uasset",
-            "stepDuration": 0.8444,
-            "nextAttAt": 0.8444,
+            "stepDuration": 0.8845,
+            "nextAttAt": 0.8845,
             "nextAttDuration": 1.256,
-            "skillEndAt": 1.9058,
+            "skillEndAt": 1.9459,
             "freezeTime": null,
             "hitTimes": [
               0.1018
             ],
             "bulletId": "1211102001",
             "bulletName": "【伤害】黑A2-1",
-            "hitStopSeconds": 0.0588
+            "hitStopSeconds": 0.0989
           }
         ],
         "freezeClass": "minor",
@@ -19502,8 +19744,16 @@
           "nextAttAt": 0.9934,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1211104001",
+            "at": 0.2405
+          },
+          {
+            "damageId": "1211104003",
+            "at": 0.6005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1211104001",
@@ -19629,13 +19879,13 @@
         "provenance": "extracted"
       },
       "skill_phantom_bubble_stagecraft_form": {
-        "stepDuration": 0.8776,
+        "stepDuration": 1.0736,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.8776,
+        "nextAttAt": 1.0736,
         "nextAttDuration": 1.1218,
-        "skillEndAt": 1.8988,
+        "skillEndAt": 2.0948,
         "idleReturnAt": 3.009,
         "sequenceLength": 5.7,
         "hitTimes": null,
@@ -19645,14 +19895,31 @@
         ],
         "resolvesAt": 0.0814,
         "firstDamageAt": 0.0814,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.196,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.8776,
           "nextAttAt": 0.8776,
           "resolvesAt": 0.0814
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1211006013",
+            "at": 0.0815
+          },
+          {
+            "damageId": "1211006013",
+            "at": 0.2315
+          },
+          {
+            "damageId": "1211006013",
+            "at": 0.3815
+          },
+          {
+            "damageId": "1211006023",
+            "at": 0.5315
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1211006011",
@@ -19688,7 +19955,7 @@
           "resolvesAt": 0.0001
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 5,
         "sourceBulletId": "1211105001",
@@ -19862,13 +20129,13 @@
         "provenance": "extracted"
       },
       "intro_knock_knock": {
-        "stepDuration": 1.3005,
+        "stepDuration": 1.4285,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": 0.7355,
-        "nextAttAt": 1.3005,
+        "nextAttAt": 1.4285,
         "nextAttDuration": 1.9434,
-        "skillEndAt": 3.1483,
+        "skillEndAt": 3.2763,
         "idleReturnAt": null,
         "sequenceLength": 4.966667,
         "hitTimes": [
@@ -19881,14 +20148,27 @@
         ],
         "resolvesAt": 0.8165,
         "firstDamageAt": 0.8165,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.128,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.3005,
           "nextAttAt": 1.3005,
           "resolvesAt": 0.8165
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1211100076",
+            "at": 1.2165
+          },
+          {
+            "damageId": "1211100076",
+            "at": 1.3365
+          },
+          {
+            "damageId": "1211100076",
+            "at": 1.4565
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -21032,7 +21312,7 @@
         "provenance": "extracted"
       },
       "liberation_burial_of_thousand_souls": {
-        "stepDuration": 4.6667,
+        "stepDuration": 4.6928,
         "stepDurationRule": "skillEnd",
         "freezeTime": 4.6667,
         "freezeAnimationTime": 4.6667,
@@ -21056,14 +21336,47 @@
         ],
         "resolvesAt": 4.3667,
         "firstDamageAt": 3.0667,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0261,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 4.6667,
           "nextAttAt": null,
           "resolvesAt": 4.3667
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1212080101",
+            "at": 3.067
+          },
+          {
+            "damageId": "1212080101",
+            "at": 3.267
+          },
+          {
+            "damageId": "1212080101",
+            "at": 3.467
+          },
+          {
+            "damageId": "1212080101",
+            "at": 4.367
+          },
+          {
+            "damageId": "1212080101",
+            "at": 4.5005
+          },
+          {
+            "damageId": "1212080101",
+            "at": 4.667
+          },
+          {
+            "damageId": "1212080101",
+            "at": 4.834
+          },
+          {
+            "damageId": "1212080101",
+            "at": 5.0005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 10,
         "sourceBulletId": "1212080101",
@@ -21946,42 +22259,30 @@
         "provenance": "extracted"
       },
       "skill_rosette_voracity": {
-        "stepDuration": 0.9756,
+        "stepDuration": 0.9,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.9756,
+        "nextAttAt": 0.9,
         "nextAttDuration": 0.7817,
-        "skillEndAt": 1.8987,
+        "skillEndAt": 1.8231,
         "idleReturnAt": null,
         "sequenceLength": 7.4,
         "hitTimes": [
           0.1686,
-          0.7306
+          0.7
         ],
         "hitCount": 2,
         "damageAt": [
           0.1686,
-          0.7306
+          0.7
         ],
-        "resolvesAt": 0.7306,
+        "resolvesAt": 0.7,
         "firstDamageAt": 0.1686,
-        "hitStopSeconds": 0.0756,
-        "montageTimes": {
-          "stepDuration": 0.9,
-          "nextAttAt": 0.9,
-          "resolvesAt": 0.7
-        },
-        "perHitTimes": [
-          {
-            "damageId": "1213011001",
-            "at": 0.169
-          },
-          {
-            "damageId": "1213011003",
-            "at": 0.731
-          }
-        ],
+        "hitStopSeconds": null,
+        "hitStopReason": "childBulletUntimed",
+        "perHitTimes": null,
+        "perHitTimeReason": "childBulletUntimed",
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1213011001",
@@ -23325,7 +23626,7 @@
           },
           {
             "damageId": "1301200006",
-            "at": 2.106
+            "at": 2.036
           }
         ],
         "staminaCost": 30,
@@ -23411,7 +23712,7 @@
           },
           {
             "damageId": "1301220006",
-            "at": 2.106
+            "at": 2.036
           }
         ],
         "staminaCost": 30,
@@ -24035,13 +24336,13 @@
         "provenance": "extracted"
       },
       "skill_lightning_execution_damage": {
-        "stepDuration": 1.5289,
+        "stepDuration": 1.5622,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 1.5289,
+        "skillEndAt": 1.5622,
         "idleReturnAt": 4.772,
         "sequenceLength": 5.166667,
         "hitTimes": [
@@ -24053,7 +24354,8 @@
         ],
         "resolvesAt": 0.6655,
         "firstDamageAt": 0.6655,
-        "hitStopSeconds": 0.0323,
+        "hitStopSeconds": 0.0656,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.4966,
           "nextAttAt": null,
@@ -24230,8 +24532,16 @@
           "nextAttAt": null,
           "resolvesAt": 0.4996
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1302013010",
+            "at": 0.5
+          },
+          {
+            "damageId": "1302013011",
+            "at": 1.13
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 3,
         "sourceBulletId": "1302013010",
@@ -24781,8 +25091,17 @@
           "nextAttAt": null,
           "resolvesAt": 1.82
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1303300001",
+            "at": 1.2
+          },
+          {
+            "damageId": "1303300002",
+            "at": 1.82
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 10,
         "sourceBulletId": "1303300001",
@@ -25034,7 +25353,7 @@
           },
           {
             "damageId": "1303001111",
-            "at": 1.077
+            "at": 1.027
           }
         ],
         "staminaCost": 0,
@@ -26016,13 +26335,13 @@
         "provenance": "extracted"
       },
       "forte_basic_incarnation_basic_attack_1": {
-        "stepDuration": 0.4015,
+        "stepDuration": 0.4315,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.4015,
+        "nextAttAt": 0.4315,
         "nextAttDuration": 0.4603,
-        "skillEndAt": 0.6383,
+        "skillEndAt": 0.6683,
         "idleReturnAt": null,
         "sequenceLength": 2.166667,
         "hitTimes": [
@@ -26034,7 +26353,8 @@
         ],
         "resolvesAt": 0.195,
         "firstDamageAt": 0.195,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.03,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.4015,
           "nextAttAt": 0.4015,
@@ -26052,24 +26372,24 @@
         "variants": [
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_Attack01.uasset",
-            "stepDuration": 0.4015,
-            "nextAttAt": 0.4015,
+            "stepDuration": 0.4315,
+            "nextAttAt": 0.4315,
             "nextAttDuration": 0.4603,
-            "skillEndAt": 0.5667,
+            "skillEndAt": 0.5967,
             "freezeTime": null,
             "hitTimes": [
               0.195
             ],
             "bulletId": "1304101001",
             "bulletName": "今汐派生普攻1-特效",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.03
           },
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_AirAttack01.uasset",
-            "stepDuration": 0.4015,
-            "nextAttAt": 0.4015,
+            "stepDuration": 0.4315,
+            "nextAttAt": 0.4315,
             "nextAttDuration": 0.4603,
-            "skillEndAt": 0.6383,
+            "skillEndAt": 0.6683,
             "freezeTime": null,
             "hitTimes": [
               0.195
@@ -26077,7 +26397,7 @@
             "bulletId": "1304101001",
             "bulletName": "今汐派生普攻1-特效",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.03
           }
         ],
         "freezeClass": "minor",
@@ -26085,13 +26405,13 @@
         "provenance": "extracted"
       },
       "forte_basic_incarnation_basic_attack_2": {
-        "stepDuration": 0.6605,
+        "stepDuration": 0.6905,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6605,
+        "nextAttAt": 0.6905,
         "nextAttDuration": 0.5788,
-        "skillEndAt": 0.9191,
+        "skillEndAt": 0.9491,
         "idleReturnAt": null,
         "sequenceLength": 2.166667,
         "hitTimes": [
@@ -26103,7 +26423,8 @@
         ],
         "resolvesAt": 0.22,
         "firstDamageAt": 0.22,
-        "hitStopSeconds": 0.0305,
+        "hitStopSeconds": 0.0605,
+        "hitStopSecondsWithoutChildren": 0.0305,
         "montageTimes": {
           "stepDuration": 0.63,
           "nextAttAt": 0.63,
@@ -26116,11 +26437,11 @@
           },
           {
             "damageId": "1304102002",
-            "at": 1.02
+            "at": 0.42
           },
           {
             "damageId": "1304102003",
-            "at": 1.02
+            "at": 0.48
           }
         ],
         "staminaCost": 0,
@@ -26133,24 +26454,24 @@
         "variants": [
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_Attack02.uasset",
-            "stepDuration": 0.6605,
-            "nextAttAt": 0.6605,
+            "stepDuration": 0.6905,
+            "nextAttAt": 0.6905,
             "nextAttDuration": 0.5788,
-            "skillEndAt": 0.9191,
+            "skillEndAt": 0.9491,
             "freezeTime": null,
             "hitTimes": [
               0.22
             ],
             "bulletId": "1304102001",
             "bulletName": "今汐派生普攻2-1",
-            "hitStopSeconds": 0.0305
+            "hitStopSeconds": 0.0605
           },
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_AirAttack02.uasset",
-            "stepDuration": 0.6605,
-            "nextAttAt": 0.6605,
+            "stepDuration": 0.6905,
+            "nextAttAt": 0.6905,
             "nextAttDuration": 0.5788,
-            "skillEndAt": 0.9191,
+            "skillEndAt": 0.9491,
             "freezeTime": null,
             "hitTimes": [
               0.22
@@ -26158,7 +26479,7 @@
             "bulletId": "1304102001",
             "bulletName": "今汐派生普攻2-1",
             "chosen": true,
-            "hitStopSeconds": 0.0305
+            "hitStopSeconds": 0.0605
           }
         ],
         "freezeClass": "minor",
@@ -26166,13 +26487,13 @@
         "provenance": "extracted"
       },
       "forte_basic_incarnation_basic_attack_3": {
-        "stepDuration": 0.8893,
+        "stepDuration": 0.9498,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.8893,
+        "nextAttAt": 0.9498,
         "nextAttDuration": 0.7653,
-        "skillEndAt": 1.1923,
+        "skillEndAt": 1.2528,
         "idleReturnAt": null,
         "sequenceLength": 2.266667,
         "hitTimes": [
@@ -26184,7 +26505,8 @@
         ],
         "resolvesAt": 0.3,
         "firstDamageAt": 0.3,
-        "hitStopSeconds": 0.056,
+        "hitStopSeconds": 0.1165,
+        "hitStopSecondsWithoutChildren": 0.056,
         "montageTimes": {
           "stepDuration": 0.8333,
           "nextAttAt": 0.8333,
@@ -26202,24 +26524,24 @@
         "variants": [
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_Attack03.uasset",
-            "stepDuration": 0.856,
-            "nextAttAt": 0.856,
+            "stepDuration": 0.9165,
+            "nextAttAt": 0.9165,
             "nextAttDuration": 0.7653,
-            "skillEndAt": 1.0764,
+            "skillEndAt": 1.1369,
             "freezeTime": null,
             "hitTimes": [
               0.3
             ],
             "bulletId": "1304103001",
             "bulletName": "今汐派生普攻3-1",
-            "hitStopSeconds": 0.056
+            "hitStopSeconds": 0.1165
           },
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_AirAttack03.uasset",
-            "stepDuration": 0.8893,
-            "nextAttAt": 0.8893,
+            "stepDuration": 0.9498,
+            "nextAttAt": 0.9498,
             "nextAttDuration": 0.7653,
-            "skillEndAt": 1.1923,
+            "skillEndAt": 1.2528,
             "freezeTime": null,
             "hitTimes": [
               0.3
@@ -26227,7 +26549,7 @@
             "bulletId": "1304103001",
             "bulletName": "今汐派生普攻3-1",
             "chosen": true,
-            "hitStopSeconds": 0.056
+            "hitStopSeconds": 0.1165
           }
         ],
         "freezeClass": "minor",
@@ -26235,13 +26557,13 @@
         "provenance": "extracted"
       },
       "forte_basic_incarnation_basic_attack_4": {
-        "stepDuration": 1.31,
+        "stepDuration": 1.46,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.31,
+        "nextAttAt": 1.46,
         "nextAttDuration": 1.0458,
-        "skillEndAt": 1.9027,
+        "skillEndAt": 2.0527,
         "idleReturnAt": null,
         "sequenceLength": 2.866667,
         "hitTimes": [
@@ -26253,7 +26575,8 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.15,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.31,
           "nextAttAt": 1.31,
@@ -26271,24 +26594,24 @@
         "variants": [
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_Attack04.uasset",
-            "stepDuration": 1.31,
-            "nextAttAt": 1.31,
+            "stepDuration": 1.46,
+            "nextAttAt": 1.46,
             "nextAttDuration": 1.0458,
-            "skillEndAt": 1.9027,
+            "skillEndAt": 2.0527,
             "freezeTime": null,
             "hitTimes": [
               0.0001
             ],
             "bulletId": "1304104001",
             "bulletName": "今汐派生普攻4-龙特效",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.15
           },
           {
             "montage": "FemaleM/Jinxi/CommonAnim/AM_Skill_AirAttack04.uasset",
-            "stepDuration": 1.31,
-            "nextAttAt": 1.31,
+            "stepDuration": 1.46,
+            "nextAttAt": 1.46,
             "nextAttDuration": 1.0458,
-            "skillEndAt": 1.9027,
+            "skillEndAt": 2.0527,
             "freezeTime": null,
             "hitTimes": [
               0.0001
@@ -26296,7 +26619,7 @@
             "bulletId": "1304104001",
             "bulletName": "今汐派生普攻4-龙特效",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.15
           }
         ],
         "freezeClass": "minor",
@@ -27355,7 +27678,7 @@
           },
           {
             "damageId": "1305013002",
-            "at": 1.167
+            "at": 0.997
           }
         ],
         "staminaCost": 0,
@@ -27606,8 +27929,28 @@
           "nextAttAt": 1.5,
           "resolvesAt": 0.3333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1305053001",
+            "at": 0.3335
+          },
+          {
+            "damageId": "1305053001",
+            "at": 0.5335
+          },
+          {
+            "damageId": "1305053001",
+            "at": 0.7335
+          },
+          {
+            "damageId": "1305053001",
+            "at": 0.9335
+          },
+          {
+            "damageId": "1305053002",
+            "at": 1.2835
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 4,
         "chainStage": {
@@ -28033,13 +28376,13 @@
         "provenance": "extracted"
       },
       "heavy_thunderoar_backstep": {
-        "stepDuration": 0.6024,
+        "stepDuration": 0.5939,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5916,
+        "nextAttAt": 0.5803,
         "nextAttDuration": 3.5721,
-        "skillEndAt": 0.9323,
+        "skillEndAt": 0.921,
         "idleReturnAt": 7.3667,
         "sequenceLength": 7.533333,
         "hitTimes": null,
@@ -28049,7 +28392,8 @@
         ],
         "resolvesAt": 0.2667,
         "firstDamageAt": 0.2667,
-        "hitStopSeconds": 0.1745,
+        "hitStopSeconds": 0.166,
+        "hitStopSecondsWithoutChildren": 0.1745,
         "montageTimes": {
           "stepDuration": 0.4279,
           "nextAttAt": 0.4279,
@@ -28067,24 +28411,25 @@
         "provenance": "extracted"
       },
       "heavy_thunderoar_spinslash": {
-        "stepDuration": 1.2154,
+        "stepDuration": 1.3011,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.2154,
+        "nextAttAt": 1.3011,
         "nextAttDuration": 0.2,
-        "skillEndAt": 1.4154,
+        "skillEndAt": 1.5011,
         "idleReturnAt": 5.7777,
         "sequenceLength": 6.1,
         "hitTimes": null,
         "hitCount": 0,
         "damageAt": [
           0.3999,
-          0.8254
+          0.9007
         ],
-        "resolvesAt": 0.8254,
+        "resolvesAt": 0.9007,
         "firstDamageAt": 0.3999,
-        "hitStopSeconds": 0.3154,
+        "hitStopSeconds": 0.4011,
+        "hitStopSecondsWithoutChildren": 0.3154,
         "montageTimes": {
           "stepDuration": 0.9,
           "nextAttAt": 0.9,
@@ -28102,13 +28447,13 @@
         "provenance": "extracted"
       },
       "heavy_thunderoar_uppercut": {
-        "stepDuration": 0.7999,
+        "stepDuration": 0.844,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7999,
+        "nextAttAt": 0.844,
         "nextAttDuration": 0.3379,
-        "skillEndAt": 1.1376,
+        "skillEndAt": 1.1817,
         "idleReturnAt": null,
         "sequenceLength": 1.714286,
         "hitTimes": null,
@@ -28119,7 +28464,8 @@
         ],
         "resolvesAt": 0.5255,
         "firstDamageAt": 0.1223,
-        "hitStopSeconds": 0.4169,
+        "hitStopSeconds": 0.461,
+        "hitStopSecondsWithoutChildren": 0.4169,
         "montageTimes": {
           "stepDuration": 0.383,
           "nextAttAt": 0.383,
@@ -29160,13 +29506,13 @@
         "provenance": "extracted"
       },
       "skill_thunder_talisman": {
-        "stepDuration": 0.7288,
+        "stepDuration": 0.88,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7288,
+        "nextAttAt": 0.88,
         "nextAttDuration": 1.5884,
-        "skillEndAt": 2.207,
+        "skillEndAt": 2.3582,
         "idleReturnAt": 16.8921,
         "sequenceLength": 17.533333,
         "hitTimes": null,
@@ -29176,14 +29522,20 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1512,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7288,
           "nextAttAt": 0.7288,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1307005014",
+            "at": 0.1505
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1307005011",
@@ -29194,13 +29546,13 @@
         "provenance": "extracted"
       },
       "skill_pull_in_effect_continuous": {
-        "stepDuration": 0.7288,
+        "stepDuration": 0.88,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7288,
+        "nextAttAt": 0.88,
         "nextAttDuration": 1.5884,
-        "skillEndAt": 2.207,
+        "skillEndAt": 2.3582,
         "idleReturnAt": 16.8921,
         "sequenceLength": 17.533333,
         "hitTimes": null,
@@ -29210,7 +29562,8 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1512,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7288,
           "nextAttAt": 0.7288,
@@ -31908,13 +32261,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_thrum_of_all_sounds_havoc_1": {
-        "stepDuration": 0.7864,
+        "stepDuration": 0.796,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7864,
+        "nextAttAt": 0.796,
         "nextAttDuration": 0.5667,
-        "skillEndAt": 1.3243,
+        "skillEndAt": 1.3339,
         "idleReturnAt": null,
         "sequenceLength": 12.333334,
         "hitTimes": [
@@ -31928,7 +32281,7 @@
         ],
         "resolvesAt": 0.6679,
         "firstDamageAt": 0.2541,
-        "hitStopSeconds": 0.0864,
+        "hitStopSeconds": 0.096,
         "montageTimes": {
           "stepDuration": 0.7,
           "nextAttAt": 0.7,
@@ -31946,27 +32299,28 @@
         "provenance": "extracted"
       },
       "forte_heavy_thrum_of_all_sounds_havoc_2": {
-        "stepDuration": 0.8153,
+        "stepDuration": 0.8693,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.8153,
+        "nextAttAt": 0.8693,
         "nextAttDuration": 1.2994,
-        "skillEndAt": 1.0486,
+        "skillEndAt": 1.1026,
         "idleReturnAt": null,
         "sequenceLength": 12.4,
         "hitTimes": [
           0.0962,
-          0.3046
+          0.3856
         ],
         "hitCount": 2,
         "damageAt": [
           0.0962,
-          0.3046
+          0.3856
         ],
-        "resolvesAt": 0.3046,
+        "resolvesAt": 0.3856,
         "firstDamageAt": 0.0962,
-        "hitStopSeconds": 0.148,
+        "hitStopSeconds": 0.202,
+        "hitStopSecondsWithoutChildren": 0.121,
         "montageTimes": {
           "stepDuration": 0.6673,
           "nextAttAt": 0.6673,
@@ -32022,13 +32376,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_thrum_of_all_sounds_silencing_blade": {
-        "stepDuration": 1.6578,
+        "stepDuration": 1.6574,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 1.6578,
+        "skillEndAt": 1.6574,
         "idleReturnAt": null,
         "sequenceLength": 3.366667,
         "hitTimes": [
@@ -32040,7 +32394,8 @@
         ],
         "resolvesAt": 0.098,
         "firstDamageAt": 0.098,
-        "hitStopSeconds": 0.3187,
+        "hitStopSeconds": 0.3183,
+        "hitStopSecondsWithoutChildren": 0.0637,
         "montageTimes": {
           "stepDuration": 1.3391,
           "nextAttAt": null,
@@ -32072,10 +32427,10 @@
           },
           {
             "montage": "FemaleM/ThunderNvzhu/CommonAnim/AM_Skill02_Wind_A3.uasset",
-            "stepDuration": 1.6578,
+            "stepDuration": 1.6574,
             "nextAttAt": null,
             "nextAttDuration": null,
-            "skillEndAt": 1.6578,
+            "skillEndAt": 1.6574,
             "freezeTime": null,
             "hitTimes": [
               0.098
@@ -32083,7 +32438,7 @@
             "bulletId": "1309126001",
             "bulletName": "【伤害】E派生-风-终结1",
             "chosen": true,
-            "hitStopSeconds": 0.3187
+            "hitStopSeconds": 0.3183
           }
         ],
         "freezeClass": "minor",
@@ -32613,7 +32968,7 @@
           },
           {
             "damageId": "1311100203",
-            "at": 1.146
+            "at": 0.706
           }
         ],
         "staminaCost": null,
@@ -32756,13 +33111,13 @@
         "provenance": "extracted"
       },
       "basic_answering_form_4": {
-        "stepDuration": 1.463,
+        "stepDuration": 1.4957,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.463,
+        "nextAttAt": 1.4957,
         "nextAttDuration": 2.0384,
-        "skillEndAt": 2.7792,
+        "skillEndAt": 2.8119,
         "idleReturnAt": null,
         "sequenceLength": 6.433333,
         "hitTimes": [
@@ -32778,14 +33133,27 @@
         ],
         "resolvesAt": 1.2948,
         "firstDamageAt": 0.43,
-        "hitStopSeconds": 0.1615,
+        "hitStopSeconds": 0.1942,
+        "hitStopSecondsWithoutChildren": 0.1615,
         "montageTimes": {
           "stepDuration": 1.3015,
           "nextAttAt": 1.3015,
           "resolvesAt": 1.1333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1311100401",
+            "at": 0.43
+          },
+          {
+            "damageId": "1311100402",
+            "at": 0.865
+          },
+          {
+            "damageId": "1311100404",
+            "at": 1.328
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "disambiguatedBySkillRow": true,
@@ -32796,10 +33164,10 @@
         "variants": [
           {
             "montage": "FemaleXL/Xinyuehu/CommonAnim/AM_Attack04.uasset",
-            "stepDuration": 1.463,
-            "nextAttAt": 1.463,
+            "stepDuration": 1.4957,
+            "nextAttAt": 1.4957,
             "nextAttDuration": 2.0384,
-            "skillEndAt": 2.7792,
+            "skillEndAt": 2.8119,
             "freezeTime": null,
             "hitTimes": [
               0.43,
@@ -32809,14 +33177,14 @@
             "bulletId": "1311100401",
             "bulletName": "【伤害】普攻4_1冲刺",
             "chosen": true,
-            "hitStopSeconds": 0.1615
+            "hitStopSeconds": 0.1942
           },
           {
             "montage": "FemaleXL/Xinyuehu/CommonAnim/AM_Attack04_Child_Huli2.uasset",
-            "stepDuration": 1.463,
-            "nextAttAt": 1.463,
+            "stepDuration": 1.4957,
+            "nextAttAt": 1.4957,
             "nextAttDuration": 2.0384,
-            "skillEndAt": 2.7792,
+            "skillEndAt": 2.8119,
             "freezeTime": null,
             "hitTimes": [
               0.43,
@@ -32825,7 +33193,7 @@
             ],
             "bulletId": "1311100401",
             "bulletName": "【伤害】普攻4_1冲刺",
-            "hitStopSeconds": 0.1615
+            "hitStopSeconds": 0.1942
           }
         ],
         "freezeClass": "minor",
@@ -32968,7 +33336,7 @@
           "resolvesAt": 0.0008
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 20,
         "interruptLevel": 2,
         "sourceBulletId": "1311100405",
@@ -33096,7 +33464,7 @@
           },
           {
             "damageId": "1311150103",
-            "at": 1.146
+            "at": 0.706
           }
         ],
         "staminaCost": 0,
@@ -33144,7 +33512,7 @@
           },
           {
             "damageId": "1311200106",
-            "at": 0.6005
+            "at": 0.5005
           }
         ],
         "staminaCost": null,
@@ -33182,7 +33550,7 @@
           "resolvesAt": 0.0001
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": null,
         "interruptLevel": 2,
         "sourceBulletId": "1311200101",
@@ -33218,7 +33586,7 @@
           "resolvesAt": 0.0001
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": null,
         "interruptLevel": 2,
         "sourceBulletId": "1311200101",
@@ -33229,13 +33597,13 @@
         "provenance": "extracted"
       },
       "basic_illumining_form_3": {
-        "stepDuration": 1.5333,
+        "stepDuration": 1.6413,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.5333,
+        "nextAttAt": 1.6413,
         "nextAttDuration": 3.274,
-        "skillEndAt": 2.1803,
+        "skillEndAt": 2.2883,
         "idleReturnAt": 6.1643,
         "sequenceLength": 6.7,
         "hitTimes": [
@@ -33247,7 +33615,8 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.108,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.5333,
           "nextAttAt": 1.5333,
@@ -33265,10 +33634,10 @@
         "variants": [
           {
             "montage": "FemaleXL/XinyuehuShen/CommonAnim/AM_Attack03.uasset",
-            "stepDuration": 1.5333,
-            "nextAttAt": 1.5333,
+            "stepDuration": 1.6413,
+            "nextAttAt": 1.6413,
             "nextAttDuration": 3.274,
-            "skillEndAt": 2.1803,
+            "skillEndAt": 2.2883,
             "freezeTime": null,
             "hitTimes": [
               0.0001
@@ -33276,14 +33645,14 @@
             "bulletId": "1311200301",
             "bulletName": "【伤害】A3-螺旋",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.108
           },
           {
             "montage": "FemaleXL/XinyuehuShen/CommonAnim/AM_Attack03_Child_QTE.uasset",
-            "stepDuration": 1.5333,
-            "nextAttAt": 1.5333,
+            "stepDuration": 1.6715,
+            "nextAttAt": 1.6715,
             "nextAttDuration": 3.274,
-            "skillEndAt": 2.1803,
+            "skillEndAt": 2.3185,
             "freezeTime": null,
             "hitTimes": [
               0.0001,
@@ -33291,7 +33660,7 @@
             ],
             "bulletId": "1311200301",
             "bulletName": "【伤害】A3-螺旋",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.1382
           }
         ],
         "freezeClass": "minor",
@@ -34103,8 +34472,32 @@
           "nextAttAt": 0.7333,
           "resolvesAt": 0.0333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1311130201",
+            "at": 0.3835
+          },
+          {
+            "damageId": "1311130202",
+            "at": 0.4535
+          },
+          {
+            "damageId": "1311130203",
+            "at": 0.5235
+          },
+          {
+            "damageId": "1311130204",
+            "at": 0.6235
+          },
+          {
+            "damageId": "1311130204",
+            "at": 0.6895
+          },
+          {
+            "damageId": "1311130204",
+            "at": 0.7555
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -34145,8 +34538,33 @@
           "nextAttAt": 0.7333,
           "resolvesAt": 0.0333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1311130301",
+            "at": 0.3835
+          },
+          {
+            "damageId": "1311130302",
+            "at": 0.4535
+          },
+          {
+            "damageId": "1311130303",
+            "at": 0.5235
+          },
+          {
+            "damageId": "1311130304",
+            "at": 0.6235
+          },
+          {
+            "damageId": "1311130304",
+            "at": 0.6895
+          },
+          {
+            "damageId": "1311130304",
+            "at": 0.7555
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -34196,13 +34614,13 @@
         "provenance": "extracted"
       },
       "intro_illumining_form_dmg_in_resonance_mode_electro_flare": {
-        "stepDuration": 1.5333,
+        "stepDuration": 1.6715,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": 0.3017,
-        "nextAttAt": 1.5333,
+        "nextAttAt": 1.6715,
         "nextAttDuration": 3.274,
-        "skillEndAt": 2.1803,
+        "skillEndAt": 2.3185,
         "idleReturnAt": 6.1643,
         "sequenceLength": 6.7,
         "hitTimes": [
@@ -34215,7 +34633,8 @@
         ],
         "resolvesAt": 0.0333,
         "firstDamageAt": 0.0333,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1382,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.5333,
           "nextAttAt": 1.5333,
@@ -34240,10 +34659,10 @@
         "variants": [
           {
             "montage": "FemaleXL/XinyuehuShen/CommonAnim/AM_Attack03_Child_QTE.uasset",
-            "stepDuration": 1.5333,
-            "nextAttAt": 1.5333,
+            "stepDuration": 1.6715,
+            "nextAttAt": 1.6715,
             "nextAttDuration": 3.274,
-            "skillEndAt": 2.1803,
+            "skillEndAt": 2.3185,
             "freezeTime": null,
             "hitTimes": [
               0.0001,
@@ -34252,21 +34671,21 @@
             "bulletId": "1311230101",
             "bulletName": "【伤害】模式2QTE-螺旋",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.1382
           },
           {
             "montage": "FemaleXL/XinyuehuShen/CommonAnim/AM_Attack03_QTE_Tag2.uasset",
-            "stepDuration": 1.7333,
-            "nextAttAt": 1.7333,
+            "stepDuration": 1.8413,
+            "nextAttAt": 1.8413,
             "nextAttDuration": 3.274,
-            "skillEndAt": 2.2333,
+            "skillEndAt": 2.3413,
             "freezeTime": null,
             "hitTimes": [
               0.2333
             ],
             "bulletId": "1311230101",
             "bulletName": "【伤害】模式2QTE-螺旋",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.108
           }
         ],
         "freezeClass": "minor",
@@ -34447,13 +34866,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_answering_form_realm_wanderer": {
-        "stepDuration": 1.9596,
+        "stepDuration": 2.0357,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.9596,
+        "nextAttAt": 2.0357,
         "nextAttDuration": 1.4321,
-        "skillEndAt": 2.9645,
+        "skillEndAt": 3.0406,
         "idleReturnAt": null,
         "sequenceLength": 5.2,
         "hitTimes": [
@@ -34469,7 +34888,8 @@
         ],
         "resolvesAt": 1.7698,
         "firstDamageAt": 0.2333,
-        "hitStopSeconds": 0.0596,
+        "hitStopSeconds": 0.1357,
+        "hitStopSecondsWithoutChildren": 0.0596,
         "montageTimes": {
           "stepDuration": 1.9,
           "nextAttAt": 1.9,
@@ -34495,13 +34915,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_answering_form_realm_protector": {
-        "stepDuration": 1.9596,
+        "stepDuration": 2.0357,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.9596,
+        "nextAttAt": 2.0357,
         "nextAttDuration": 1.4321,
-        "skillEndAt": 2.9645,
+        "skillEndAt": 3.0406,
         "idleReturnAt": null,
         "sequenceLength": 5.2,
         "hitTimes": [
@@ -34517,7 +34937,8 @@
         ],
         "resolvesAt": 1.7698,
         "firstDamageAt": 0.2333,
-        "hitStopSeconds": 0.0596,
+        "hitStopSeconds": 0.1357,
+        "hitStopSecondsWithoutChildren": 0.0596,
         "montageTimes": {
           "stepDuration": 1.9,
           "nextAttAt": 1.9,
@@ -36214,8 +36635,28 @@
           "nextAttAt": 0.7372,
           "resolvesAt": 0.2761
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1402105004",
+            "at": 0.2765
+          },
+          {
+            "damageId": "1402105004",
+            "at": 0.4765
+          },
+          {
+            "damageId": "1402105004",
+            "at": 0.6765
+          },
+          {
+            "damageId": "1402105004",
+            "at": 0.8765
+          },
+          {
+            "damageId": "1402105005",
+            "at": 1.1765
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1402105004",
@@ -38694,7 +39135,7 @@
           "resolvesAt": 2.055
         },
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 10,
         "isPhaseOnly": true,
@@ -38730,8 +39171,24 @@
           "nextAttAt": 1.3634,
           "resolvesAt": 0.7705
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1405051001",
+            "at": 0.7705
+          },
+          {
+            "damageId": "1405051001",
+            "at": 0.9205
+          },
+          {
+            "damageId": "1405051001",
+            "at": 1.0705
+          },
+          {
+            "damageId": "1405051002",
+            "at": 1.2705
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -40639,15 +41096,15 @@
           },
           {
             "damageId": "140900311",
-            "at": 1.038
+            "at": 0.338
           },
           {
             "damageId": "140900321",
-            "at": 1.038
+            "at": 0.538
           },
           {
             "damageId": "140900331",
-            "at": 1.038
+            "at": 0.738
           }
         ],
         "staminaCost": 0,
@@ -40663,13 +41120,13 @@
         "provenance": "extracted"
       },
       "basic_4": {
-        "stepDuration": 1.0306,
+        "stepDuration": 1.0476,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.0306,
+        "nextAttAt": 1.0476,
         "nextAttDuration": 0.6239,
-        "skillEndAt": 1.2505,
+        "skillEndAt": 1.2675,
         "idleReturnAt": null,
         "sequenceLength": 6,
         "hitTimes": null,
@@ -40679,14 +41136,15 @@
         ],
         "resolvesAt": 0.1845,
         "firstDamageAt": 0.1845,
-        "hitStopSeconds": 0.147,
+        "hitStopSeconds": 0.164,
+        "hitStopSecondsWithoutChildren": 0.147,
         "montageTimes": {
           "stepDuration": 0.8836,
           "nextAttAt": 0.8836,
           "resolvesAt": 0.1845
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "slowedBullet",
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -40729,15 +41187,15 @@
           },
           {
             "damageId": "140900351",
-            "at": 1.0395
+            "at": 0.3395
           },
           {
             "damageId": "140900361",
-            "at": 1.0395
+            "at": 0.5395
           },
           {
             "damageId": "140900371",
-            "at": 1.0395
+            "at": 0.7395
           }
         ],
         "staminaCost": 0,
@@ -40753,13 +41211,13 @@
         "provenance": "extracted"
       },
       "heavy": {
-        "stepDuration": 1,
+        "stepDuration": 1.086,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1,
+        "nextAttAt": 1.0617,
         "nextAttDuration": 0.91,
-        "skillEndAt": 1.1479,
+        "skillEndAt": 1.2098,
         "idleReturnAt": null,
         "sequenceLength": 13.033334,
         "hitTimes": null,
@@ -40769,7 +41227,8 @@
         ],
         "resolvesAt": 0.478,
         "firstDamageAt": 0.478,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.086,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1,
           "nextAttAt": 1,
@@ -40787,28 +41246,28 @@
         "variants": [
           {
             "montage": "FemaleMS/Katixiya/CommonAnim/AM_Hattack.uasset",
-            "stepDuration": 1,
-            "nextAttAt": 1,
+            "stepDuration": 1.086,
+            "nextAttAt": 1.0617,
             "nextAttDuration": 0.91,
-            "skillEndAt": 1.1479,
+            "skillEndAt": 1.2098,
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "140904101",
             "bulletName": "重击1-1-聚拢多段hit",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.086
           },
           {
             "montage": "FemaleMS/Katixiya/CommonAnim/AM_Hattack_Air.uasset",
-            "stepDuration": 1,
-            "nextAttAt": 1,
+            "stepDuration": 1.086,
+            "nextAttAt": 1.0602,
             "nextAttDuration": 0.91,
-            "skillEndAt": 1.1479,
+            "skillEndAt": 1.2083,
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "140904101",
             "bulletName": "重击1-1-聚拢多段hit",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.086
           }
         ],
         "freezeClass": "minor",
@@ -40816,13 +41275,13 @@
         "provenance": "extracted"
       },
       "skill": {
-        "stepDuration": 0.972,
+        "stepDuration": 1.0345,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 0.972,
+        "skillEndAt": 1.0345,
         "idleReturnAt": null,
         "sequenceLength": 21.666666,
         "hitTimes": [
@@ -40834,14 +41293,31 @@
         ],
         "resolvesAt": 0.0638,
         "firstDamageAt": 0.0638,
-        "hitStopSeconds": 0.072,
+        "hitStopSeconds": 0.1345,
+        "hitStopSecondsWithoutChildren": 0.072,
         "montageTimes": {
           "stepDuration": 0.9,
           "nextAttAt": null,
           "resolvesAt": 0.0638
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "140901101",
+            "at": 0.064
+          },
+          {
+            "damageId": "140901101",
+            "at": 0.214
+          },
+          {
+            "damageId": "140901101",
+            "at": 0.364
+          },
+          {
+            "damageId": "140901110",
+            "at": 0.664
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "140901101",
@@ -40851,10 +41327,10 @@
         "variants": [
           {
             "montage": "FemaleMS/Katixiya/CommonAnim/AM_Skill1.uasset",
-            "stepDuration": 0.972,
+            "stepDuration": 1.0345,
             "nextAttAt": null,
             "nextAttDuration": null,
-            "skillEndAt": 0.972,
+            "skillEndAt": 1.0345,
             "freezeTime": null,
             "hitTimes": [
               0.0638
@@ -40862,22 +41338,22 @@
             "bulletId": "140901101",
             "bulletName": "技能-1",
             "chosen": true,
-            "hitStopSeconds": 0.072
+            "hitStopSeconds": 0.1345
           },
           {
             "montage": "FemaleMS/Katixiya/CommonAnim/AM_SkillQTE.uasset",
-            "stepDuration": 1.0532,
+            "stepDuration": 1.1246,
             "nextAttAt": null,
             "nextAttDuration": null,
-            "skillEndAt": 1.0532,
+            "skillEndAt": 1.1246,
             "freezeTime": null,
             "hitTimes": [
               0.0668,
-              0.8063
+              0.8692
             ],
             "bulletId": "140901101",
             "bulletName": "技能-1",
-            "hitStopSeconds": 0.126
+            "hitStopSeconds": 0.1974
           }
         ],
         "freezeClass": "minor",
@@ -41199,13 +41675,13 @@
         "provenance": "extracted"
       },
       "forte_basic_4": {
-        "stepDuration": 0.9,
+        "stepDuration": 1.0495,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.9,
+        "nextAttAt": 1.0495,
         "nextAttDuration": 0.838,
-        "skillEndAt": 1.0608,
+        "skillEndAt": 1.2103,
         "idleReturnAt": null,
         "sequenceLength": 6,
         "hitTimes": [
@@ -41217,14 +41693,35 @@
         ],
         "resolvesAt": 0.1749,
         "firstDamageAt": 0.1749,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1495,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.9,
           "nextAttAt": 0.9,
           "resolvesAt": 0.1749
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "140920431",
+            "at": 0.375
+          },
+          {
+            "damageId": "140920431",
+            "at": 0.525
+          },
+          {
+            "damageId": "140920431",
+            "at": 0.675
+          },
+          {
+            "damageId": "140920431",
+            "at": 0.825
+          },
+          {
+            "damageId": "140920431",
+            "at": 0.975
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -41238,13 +41735,13 @@
         "provenance": "extracted"
       },
       "forte_basic_5": {
-        "stepDuration": 0.7917,
+        "stepDuration": 0.8381,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7917,
+        "nextAttAt": 0.8381,
         "nextAttDuration": 0.4587,
-        "skillEndAt": 1.0024,
+        "skillEndAt": 1.0488,
         "idleReturnAt": null,
         "sequenceLength": 6.566667,
         "hitTimes": [
@@ -41256,14 +41753,23 @@
         ],
         "resolvesAt": 0.3049,
         "firstDamageAt": 0.3049,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0464,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7917,
           "nextAttAt": 0.7917,
           "resolvesAt": 0.3049
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "140920531",
+            "at": 0.405
+          },
+          {
+            "damageId": "140920541",
+            "at": 1.0115
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -41423,6 +41929,7 @@
         "resolvesAt": 0.6114,
         "firstDamageAt": 0.6114,
         "hitStopSeconds": 0.1552,
+        "hitStopSecondsWithoutChildren": 0.1307,
         "montageTimes": {
           "stepDuration": 0.9581,
           "nextAttAt": 0.9581,
@@ -41439,7 +41946,7 @@
           },
           {
             "damageId": "140921301",
-            "at": 0.9115
+            "at": 0.8515
           }
         ],
         "staminaCost": 20,
@@ -41604,27 +42111,28 @@
         "provenance": "extracted"
       },
       "forte_heavy_mid_air_attack_2": {
-        "stepDuration": 1.0727,
+        "stepDuration": 1.1717,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.0727,
+        "nextAttAt": 1.1717,
         "nextAttDuration": 1.7909,
         "skillEndAt": null,
         "idleReturnAt": null,
         "sequenceLength": 2.5,
         "hitTimes": [
           0.2997,
-          0.703
+          0.802
         ],
         "hitCount": 2,
         "damageAt": [
           0.2997,
-          0.703
+          0.802
         ],
-        "resolvesAt": 0.703,
+        "resolvesAt": 0.802,
         "firstDamageAt": 0.2997,
-        "hitStopSeconds": 0.297,
+        "hitStopSeconds": 0.396,
+        "hitStopSecondsWithoutChildren": 0.297,
         "montageTimes": {
           "stepDuration": 0.7757,
           "nextAttAt": 0.7757,
@@ -41636,12 +42144,12 @@
             "at": 0.3
           },
           {
-            "damageId": "140927111",
-            "at": 0.703
+            "damageId": "140927120",
+            "at": 0.45
           },
           {
-            "damageId": "140927120",
-            "at": 1.3
+            "damageId": "140927111",
+            "at": 0.802
           }
         ],
         "staminaCost": null,
@@ -41653,34 +42161,34 @@
         "variants": [
           {
             "montage": "FemaleZ/Fuludelisi/CommonAnim/AM_AirAttack03_pro.uasset",
-            "stepDuration": 1.0727,
-            "nextAttAt": 1.0727,
+            "stepDuration": 1.1717,
+            "nextAttAt": 1.1717,
             "nextAttDuration": 1.7909,
             "skillEndAt": null,
             "freezeTime": null,
             "hitTimes": [
               0.2997,
-              0.703
+              0.802
             ],
             "bulletId": "140927110",
             "bulletName": "空中攻击2-1pro",
             "chosen": true,
-            "hitStopSeconds": 0.297
+            "hitStopSeconds": 0.396
           },
           {
             "montage": "FemaleZ/Fuludelisi/CommonAnim/AM_AirAttack04_new.uasset",
-            "stepDuration": 1.1195,
-            "nextAttAt": 1.1195,
+            "stepDuration": 1.218,
+            "nextAttAt": 1.218,
             "nextAttDuration": 14.548,
-            "skillEndAt": 3.3308,
+            "skillEndAt": 3.4293,
             "freezeTime": null,
             "hitTimes": [
               0.2667,
-              0.799
+              0.898
             ],
             "bulletId": "140927110",
             "bulletName": "空中攻击2-1pro",
-            "hitStopSeconds": 0.2975
+            "hitStopSeconds": 0.396
           }
         ],
         "freezeClass": "minor",
@@ -41786,13 +42294,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_may_tempest_break_the_tides": {
-        "stepDuration": 0.758,
+        "stepDuration": 0.9205,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.758,
+        "nextAttAt": 0.9205,
         "nextAttDuration": 0.8813,
-        "skillEndAt": 1.2666,
+        "skillEndAt": 1.4291,
         "idleReturnAt": null,
         "sequenceLength": 6.166667,
         "hitTimes": [
@@ -41804,14 +42312,35 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0.096,
+        "hitStopSeconds": 0.2585,
+        "hitStopSecondsWithoutChildren": 0.096,
         "montageTimes": {
           "stepDuration": 0.662,
           "nextAttAt": 0.662,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "140925201",
+            "at": 0.0005
+          },
+          {
+            "damageId": "140925201",
+            "at": 0.1005
+          },
+          {
+            "damageId": "140925221",
+            "at": 0.5005
+          },
+          {
+            "damageId": "140925221",
+            "at": 0.6005
+          },
+          {
+            "damageId": "140925221",
+            "at": 0.7005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "140925201",
@@ -42112,6 +42641,7 @@
         "resolvesAt": 0.2563,
         "firstDamageAt": 0.2563,
         "hitStopSeconds": 0.0378,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.5333,
           "nextAttAt": 0.5333,
@@ -42153,6 +42683,7 @@
         "resolvesAt": 0.4026,
         "firstDamageAt": 0.17,
         "hitStopSeconds": 0.0489,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7,
           "nextAttAt": 0.7,
@@ -42201,6 +42732,7 @@
         "resolvesAt": 0.8848,
         "firstDamageAt": 0.3,
         "hitStopSeconds": 0.1296,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.4,
           "nextAttAt": 1.4,
@@ -42246,6 +42778,7 @@
         "resolvesAt": 0.4026,
         "firstDamageAt": 0.17,
         "hitStopSeconds": 0.0489,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7,
           "nextAttAt": 0.7,
@@ -42453,13 +42986,13 @@
         "provenance": "extracted"
       },
       "skill_arc_beyond_the_edge": {
-        "stepDuration": 1.3711,
+        "stepDuration": 1.409,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3711,
+        "nextAttAt": 1.409,
         "nextAttDuration": 0.5,
-        "skillEndAt": 1.777,
+        "skillEndAt": 1.8149,
         "idleReturnAt": null,
         "sequenceLength": 8,
         "hitTimes": null,
@@ -42469,14 +43002,24 @@
         ],
         "resolvesAt": 0.83,
         "firstDamageAt": 0.83,
-        "hitStopSeconds": 0.0378,
+        "hitStopSeconds": 0.0757,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.3333,
           "nextAttAt": 1.3333,
           "resolvesAt": 0.83
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1410204021",
+            "at": 0.83
+          },
+          {
+            "damageId": "1410204022",
+            "at": 1.3
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1410204001",
@@ -42658,6 +43201,7 @@
         "resolvesAt": 1.1667,
         "firstDamageAt": 1.1667,
         "hitStopSeconds": 0.0378,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.4,
           "nextAttAt": 1.4,
@@ -42756,6 +43300,7 @@
         "resolvesAt": 0.2563,
         "firstDamageAt": 0.2563,
         "hitStopSeconds": 0.0378,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.5333,
           "nextAttAt": 0.5333,
@@ -42797,6 +43342,7 @@
         "resolvesAt": 0.4026,
         "firstDamageAt": 0.17,
         "hitStopSeconds": 0.0489,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7,
           "nextAttAt": 0.7,
@@ -42845,6 +43391,7 @@
         "resolvesAt": 0.8848,
         "firstDamageAt": 0.3,
         "hitStopSeconds": 0.1296,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.4,
           "nextAttAt": 1.4,
@@ -42890,6 +43437,7 @@
         "resolvesAt": 0.4026,
         "firstDamageAt": 0.17,
         "hitStopSeconds": 0.0489,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7,
           "nextAttAt": 0.7,
@@ -42920,13 +43468,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_enhanced_arc_beyond_the_edge": {
-        "stepDuration": 1.3711,
+        "stepDuration": 1.409,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3711,
+        "nextAttAt": 1.409,
         "nextAttDuration": 0.5,
-        "skillEndAt": 1.777,
+        "skillEndAt": 1.8149,
         "idleReturnAt": null,
         "sequenceLength": 8,
         "hitTimes": null,
@@ -42936,14 +43484,24 @@
         ],
         "resolvesAt": 0.83,
         "firstDamageAt": 0.83,
-        "hitStopSeconds": 0.0378,
+        "hitStopSeconds": 0.0757,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.3333,
           "nextAttAt": 1.3333,
           "resolvesAt": 0.83
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1410204011",
+            "at": 0.83
+          },
+          {
+            "damageId": "1410204012",
+            "at": 1.3
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1410294001",
@@ -43115,18 +43673,18 @@
         "provenance": "extracted"
       },
       "basic_3": {
-        "stepDuration": 0.9667,
+        "stepDuration": 1.1031,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.9667,
+        "nextAttAt": 1.1031,
         "nextAttDuration": 0.6349,
-        "skillEndAt": 1.1667,
+        "skillEndAt": 1.3031,
         "idleReturnAt": 6.1667,
         "sequenceLength": 6.433333,
         "hitTimes": [
           0.3,
-          1
+          1.1364
         ],
         "hitCount": 2,
         "damageAt": [
@@ -43134,14 +43692,35 @@
         ],
         "resolvesAt": 0.3,
         "firstDamageAt": 0.3,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1364,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.9667,
           "nextAttAt": 0.9667,
           "resolvesAt": 0.3
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1411003002",
+            "at": 0.4
+          },
+          {
+            "damageId": "1411003003",
+            "at": 0.57
+          },
+          {
+            "damageId": "1411003004",
+            "at": 0.67
+          },
+          {
+            "damageId": "1411003005",
+            "at": 0.81
+          },
+          {
+            "damageId": "1411003006",
+            "at": 0.97
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1411003001",
@@ -43727,13 +44306,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_thus_spoke_the_blade_to_teach": {
-        "stepDuration": 1.5608,
+        "stepDuration": 1.6688,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.5608,
+        "nextAttAt": 1.6688,
         "nextAttDuration": 6.4667,
-        "skillEndAt": 2.2942,
+        "skillEndAt": 2.4022,
         "idleReturnAt": null,
         "sequenceLength": 13.333333,
         "hitTimes": null,
@@ -43743,14 +44322,35 @@
         ],
         "resolvesAt": 0.6333,
         "firstDamageAt": 0.6333,
-        "hitStopSeconds": 0.0275,
+        "hitStopSeconds": 0.1355,
+        "hitStopSecondsWithoutChildren": 0.0275,
         "montageTimes": {
           "stepDuration": 1.5333,
           "nextAttAt": 1.5333,
           "resolvesAt": 0.6333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1411110001",
+            "at": 0.6335
+          },
+          {
+            "damageId": "1411110002",
+            "at": 0.7735
+          },
+          {
+            "damageId": "1411110003",
+            "at": 0.9335
+          },
+          {
+            "damageId": "1411110004",
+            "at": 1.1335
+          },
+          {
+            "damageId": "1411110005",
+            "at": 1.4335
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 6,
         "disambiguatedBySkillRow": true,
@@ -43761,28 +44361,28 @@
         "variants": [
           {
             "montage": "MaleXL/Qiuyuan/CommonAnim/AM_EX_Attack_Hold_01.uasset",
-            "stepDuration": 1.5608,
-            "nextAttAt": 1.5608,
+            "stepDuration": 1.6688,
+            "nextAttAt": 1.6688,
             "nextAttDuration": 6.4667,
-            "skillEndAt": 2.2942,
+            "skillEndAt": 2.4022,
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "1411110001",
             "bulletName": "仇远-强化重击01-1",
             "chosen": true,
-            "hitStopSeconds": 0.0275
+            "hitStopSeconds": 0.1355
           },
           {
             "montage": "MaleXL/Qiuyuan/CommonAnim/AM_EX_Attack_Hold_01_Child_photo.uasset",
-            "stepDuration": 1.5608,
-            "nextAttAt": 1.5608,
+            "stepDuration": 1.6688,
+            "nextAttAt": 1.6688,
             "nextAttDuration": 6.4667,
-            "skillEndAt": 2.2942,
+            "skillEndAt": 2.4022,
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "1411110001",
             "bulletName": "仇远-强化重击01-1",
-            "hitStopSeconds": 0.0275
+            "hitStopSeconds": 0.1355
           }
         ],
         "freezeClass": "minor",
@@ -43790,13 +44390,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_thus_spoke_the_blade_to_save": {
-        "stepDuration": 0.2603,
+        "stepDuration": 0.2873,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.2603,
+        "nextAttAt": 0.2873,
         "nextAttDuration": 0.9333,
-        "skillEndAt": 0.3603,
+        "skillEndAt": 0.3873,
         "idleReturnAt": 7.3333,
         "sequenceLength": 8.5,
         "hitTimes": null,
@@ -43806,7 +44406,8 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0.027,
+        "hitStopSeconds": 0.054,
+        "hitStopSecondsWithoutChildren": 0.027,
         "montageTimes": {
           "stepDuration": 0.2333,
           "nextAttAt": 0.2333,
@@ -43822,20 +44423,20 @@
             "at": 0.0005
           },
           {
+            "damageId": "1411120002",
+            "at": 0.1005
+          },
+          {
+            "damageId": "1411120002",
+            "at": 0.3005
+          },
+          {
             "damageId": "1411120001",
             "at": 0.4005
           },
           {
             "damageId": "1411120002",
-            "at": 0.6005
-          },
-          {
-            "damageId": "1411120002",
-            "at": 0.6005
-          },
-          {
-            "damageId": "1411120002",
-            "at": 0.6005
+            "at": 0.5005
           }
         ],
         "staminaCost": 0,
@@ -44093,7 +44694,7 @@
           },
           {
             "damageId": "1412004004",
-            "at": 1.3
+            "at": 1.2
           }
         ],
         "staminaCost": 0,
@@ -44193,8 +44794,16 @@
           "nextAttAt": 0.7019,
           "resolvesAt": 0.1667
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1412201001",
+            "at": 0.533
+          },
+          {
+            "damageId": "1412201001",
+            "at": 0.533
+          }
+        ],
         "staminaCost": 20,
         "interruptLevel": 2,
         "sourceBulletId": "141220100",
@@ -44706,13 +45315,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_forte_circuit_learn_my_true_name": {
-        "stepDuration": 2.1667,
+        "stepDuration": 2.3152,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 2.1667,
+        "nextAttAt": 2.3152,
         "nextAttDuration": 4.4667,
-        "skillEndAt": 2.2667,
+        "skillEndAt": 2.4152,
         "idleReturnAt": null,
         "sequenceLength": 6.633333,
         "hitTimes": null,
@@ -44722,7 +45331,8 @@
         ],
         "resolvesAt": 1.4325,
         "firstDamageAt": 1.4325,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1485,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 2.1667,
           "nextAttAt": 2.1667,
@@ -44990,13 +45600,13 @@
         "provenance": "extracted"
       },
       "midair_stringblade_1": {
-        "stepDuration": 0.65,
+        "stepDuration": 0.7094,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.65,
+        "nextAttAt": 0.7094,
         "nextAttDuration": 1.2705,
-        "skillEndAt": 1.0514,
+        "skillEndAt": 1.1108,
         "idleReturnAt": null,
         "sequenceLength": 5.6,
         "hitTimes": null,
@@ -45006,7 +45616,8 @@
         ],
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0594,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.65,
           "nextAttAt": 0.65,
@@ -45174,13 +45785,13 @@
         "provenance": "extracted"
       },
       "skill_judgement": {
-        "stepDuration": 1.35,
+        "stepDuration": 1.3797,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.35,
+        "nextAttAt": 1.3797,
         "nextAttDuration": 1.0738,
-        "skillEndAt": 1.35,
+        "skillEndAt": 1.3797,
         "idleReturnAt": null,
         "sequenceLength": 10.933334,
         "hitTimes": [
@@ -45193,7 +45804,8 @@
         ],
         "resolvesAt": 0.07,
         "firstDamageAt": 0.07,
-        "hitStopSeconds": 0.05,
+        "hitStopSeconds": 0.0797,
+        "hitStopSecondsWithoutChildren": 0.05,
         "montageTimes": {
           "stepDuration": 1.3,
           "nextAttAt": 1.3,
@@ -47228,13 +47840,13 @@
     },
     "1503": {
       "basic_1": {
-        "stepDuration": 0.432,
+        "stepDuration": 0.4928,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.432,
+        "nextAttAt": 0.4928,
         "nextAttDuration": 0.5,
-        "skillEndAt": 0.8755,
+        "skillEndAt": 0.9363,
         "idleReturnAt": 1.7898,
         "sequenceLength": 2.266667,
         "hitTimes": [
@@ -47246,7 +47858,8 @@
         ],
         "resolvesAt": 0.2335,
         "firstDamageAt": 0.2335,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0608,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.432,
           "nextAttAt": 0.432,
@@ -47255,7 +47868,7 @@
         "perHitTimes": [
           {
             "damageId": "1503001002",
-            "at": 1.2335
+            "at": 0.2335
           }
         ],
         "staminaCost": 0,
@@ -47271,13 +47884,13 @@
         "provenance": "extracted"
       },
       "basic_2": {
-        "stepDuration": 0.5325,
+        "stepDuration": 0.5933,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5325,
+        "nextAttAt": 0.5933,
         "nextAttDuration": 0.5,
-        "skillEndAt": 0.9359,
+        "skillEndAt": 0.9967,
         "idleReturnAt": 1.7332,
         "sequenceLength": 2.2,
         "hitTimes": [
@@ -47289,14 +47902,19 @@
         ],
         "resolvesAt": 0.3332,
         "firstDamageAt": 0.3332,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0608,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.5325,
           "nextAttAt": 0.5325,
           "resolvesAt": 0.3332
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1503002002",
+            "at": 0.3335
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -47310,13 +47928,13 @@
         "provenance": "extracted"
       },
       "basic_3": {
-        "stepDuration": 0.6001,
+        "stepDuration": 0.7217,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6001,
+        "nextAttAt": 0.7217,
         "nextAttDuration": 0.5,
-        "skillEndAt": 1.0034,
+        "skillEndAt": 1.125,
         "idleReturnAt": 2.2633,
         "sequenceLength": 2.833333,
         "hitTimes": [
@@ -47328,14 +47946,23 @@
         ],
         "resolvesAt": 0.3262,
         "firstDamageAt": 0.3262,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1216,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.6001,
           "nextAttAt": 0.6001,
           "resolvesAt": 0.3262
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1503003002",
+            "at": 0.3265
+          },
+          {
+            "damageId": "1503003002",
+            "at": 0.4065
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -47349,38 +47976,38 @@
         "variants": [
           {
             "montage": "FemaleS/Jueyuan/CommonAnim/AM_Attack04.uasset",
-            "stepDuration": 0.5,
-            "nextAttAt": 0.5,
+            "stepDuration": 0.6216,
+            "nextAttAt": 0.6216,
             "nextAttDuration": 0.5,
-            "skillEndAt": 1.0026,
+            "skillEndAt": 1.1242,
             "freezeTime": null,
             "hitTimes": [
               0.2667
             ],
             "bulletId": "1503003001",
             "bulletName": "绝园普攻3-纯特效",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.1216
           },
           {
             "montage": "FemaleS/Jueyuan/CommonAnim/AM_EnterSkill_Floor.uasset",
-            "stepDuration": 0.5,
-            "nextAttAt": 0.5,
+            "stepDuration": 0.6216,
+            "nextAttAt": 0.6216,
             "nextAttDuration": 0.5,
-            "skillEndAt": 1.0034,
+            "skillEndAt": 1.125,
             "freezeTime": null,
             "hitTimes": [
               0.3667
             ],
             "bulletId": "1503003001",
             "bulletName": "绝园普攻3-纯特效",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.1216
           },
           {
             "montage": "FemaleS/Jueyuan/CommonAnim/AM_Attack03.uasset",
-            "stepDuration": 0.6001,
-            "nextAttAt": 0.6001,
+            "stepDuration": 0.7217,
+            "nextAttAt": 0.7217,
             "nextAttDuration": 0.5,
-            "skillEndAt": 1.0034,
+            "skillEndAt": 1.125,
             "freezeTime": null,
             "hitTimes": [
               0.3262
@@ -47388,7 +48015,7 @@
             "bulletId": "1503003001",
             "bulletName": "绝园普攻3-纯特效",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.1216
           }
         ],
         "freezeClass": "minor",
@@ -47396,13 +48023,13 @@
         "provenance": "extracted"
       },
       "basic_4": {
-        "stepDuration": 0.6576,
+        "stepDuration": 0.721,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6576,
+        "nextAttAt": 0.721,
         "nextAttDuration": 0.8196,
-        "skillEndAt": 0.8,
+        "skillEndAt": 0.8634,
         "idleReturnAt": 1.5481,
         "sequenceLength": 3.066667,
         "hitTimes": [
@@ -47414,14 +48041,19 @@
         ],
         "resolvesAt": 0.1667,
         "firstDamageAt": 0.1667,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0634,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.6576,
           "nextAttAt": 0.6576,
           "resolvesAt": 0.1667
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1503004002",
+            "at": 0.167
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -47435,13 +48067,13 @@
         "provenance": "extracted"
       },
       "basic_5": {
-        "stepDuration": 0.9333,
+        "stepDuration": 0.9656,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 0.9333,
+        "skillEndAt": 0.9656,
         "idleReturnAt": 1.5018,
         "sequenceLength": 2.6,
         "hitTimes": [
@@ -47453,14 +48085,19 @@
         ],
         "resolvesAt": 0.1667,
         "firstDamageAt": 0.1667,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0323,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.9333,
           "nextAttAt": null,
           "resolvesAt": 0.1667
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1503005002",
+            "at": 0.167
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -47474,13 +48111,13 @@
         "provenance": "extracted"
       },
       "heavy": {
-        "stepDuration": 0.6673,
+        "stepDuration": 0.789,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6673,
+        "nextAttAt": 0.789,
         "nextAttDuration": 0.3273,
-        "skillEndAt": 0.8682,
+        "skillEndAt": 0.9899,
         "idleReturnAt": 2.135,
         "sequenceLength": 2.566667,
         "hitTimes": [
@@ -47492,7 +48129,8 @@
         ],
         "resolvesAt": 0.134,
         "firstDamageAt": 0.134,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1217,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.6673,
           "nextAttAt": 0.6673,
@@ -47501,7 +48139,7 @@
         "perHitTimes": [
           {
             "damageId": "1503608011",
-            "at": 1.134
+            "at": 0.134
           }
         ],
         "staminaCost": 0,
@@ -47709,8 +48347,12 @@
           "nextAttAt": 0.3293,
           "resolvesAt": 0.2359
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1503007002",
+            "at": 0.236
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 8,
         "chainStage": {
@@ -47724,13 +48366,13 @@
         "provenance": "extracted"
       },
       "skill": {
-        "stepDuration": 0.9988,
+        "stepDuration": 1.089,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.9988,
+        "nextAttAt": 1.089,
         "nextAttDuration": 0.4138,
-        "skillEndAt": 1.3333,
+        "skillEndAt": 1.4235,
         "idleReturnAt": null,
         "sequenceLength": 5.666667,
         "hitTimes": [
@@ -47742,7 +48384,8 @@
         ],
         "resolvesAt": 0.4,
         "firstDamageAt": 0.4,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0902,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.9988,
           "nextAttAt": 0.9988,
@@ -47825,7 +48468,7 @@
           "resolvesAt": 0.2045
         },
         "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 5,
         "interruptLevel": 2,
         "chainStage": {
@@ -47879,13 +48522,13 @@
         "provenance": "extracted"
       },
       "intro": {
-        "stepDuration": 0.6673,
+        "stepDuration": 0.789,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6673,
+        "nextAttAt": 0.789,
         "nextAttDuration": 0.3273,
-        "skillEndAt": 0.8682,
+        "skillEndAt": 0.9899,
         "idleReturnAt": 2.135,
         "sequenceLength": 2.566667,
         "hitTimes": [
@@ -47897,7 +48540,8 @@
         ],
         "resolvesAt": 0.134,
         "firstDamageAt": 0.134,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.1217,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.6673,
           "nextAttAt": 0.6673,
@@ -47906,7 +48550,7 @@
         "perHitTimes": [
           {
             "damageId": "1503401011",
-            "at": 1.134
+            "at": 0.134
           }
         ],
         "staminaCost": 0,
@@ -47919,34 +48563,43 @@
         "provenance": "extracted"
       },
       "forte_heavy_starflower_blooms_damage": {
-        "stepDuration": 0.5663,
+        "stepDuration": 0.7826,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5663,
+        "nextAttAt": 0.7826,
         "nextAttDuration": 0.6004,
-        "skillEndAt": 0.8664,
+        "skillEndAt": 1.0827,
         "idleReturnAt": 2.0673,
         "sequenceLength": 2.566667,
         "hitTimes": [
           0.1348,
-          0.2081
+          0.3162
         ],
         "hitCount": 2,
         "damageAt": [
           0.1348,
-          0.2081
+          0.3162
         ],
-        "resolvesAt": 0.2081,
+        "resolvesAt": 0.3162,
         "firstDamageAt": 0.1348,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.2163,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.5663,
           "nextAttAt": 0.5663,
           "resolvesAt": 0.2081
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1503608014",
+            "at": 0.135
+          },
+          {
+            "damageId": "1503608015",
+            "at": 0.3165
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 3,
         "sourceBulletId": "1503608004",
@@ -49189,6 +49842,7 @@
         "resolvesAt": 0.8022,
         "firstDamageAt": 0.8022,
         "hitStopSeconds": 0.2,
+        "hitStopSecondsWithoutChildren": 0.15,
         "montageTimes": {
           "stepDuration": 0.9507,
           "nextAttAt": 0.9507,
@@ -49286,13 +49940,13 @@
     },
     "1505": {
       "basic_1": {
-        "stepDuration": 0.3333,
+        "stepDuration": 0.3927,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.3333,
+        "nextAttAt": 0.3927,
         "nextAttDuration": 1.1775,
-        "skillEndAt": 1.2846,
+        "skillEndAt": 1.344,
         "idleReturnAt": 2.8,
         "sequenceLength": 3.633333,
         "hitTimes": [
@@ -49304,14 +49958,19 @@
         ],
         "resolvesAt": 0.2527,
         "firstDamageAt": 0.2527,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0594,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.3333,
           "nextAttAt": 0.3333,
           "resolvesAt": 0.2527
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1505001002",
+            "at": 0.253
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1505001001",
@@ -49322,34 +49981,43 @@
         "provenance": "extracted"
       },
       "basic_2": {
-        "stepDuration": 0.5,
+        "stepDuration": 0.5545,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5,
+        "nextAttAt": 0.5545,
         "nextAttDuration": 0.7746,
-        "skillEndAt": 1.1504,
+        "skillEndAt": 1.2049,
         "idleReturnAt": 5,
         "sequenceLength": 5.733333,
         "hitTimes": [
           0.1345,
-          0.3012
+          0.3282
         ],
         "hitCount": 2,
         "damageAt": [
           0.1345,
-          0.3012
+          0.3282
         ],
-        "resolvesAt": 0.3012,
+        "resolvesAt": 0.3282,
         "firstDamageAt": 0.1345,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0545,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.5,
           "nextAttAt": 0.5,
           "resolvesAt": 0.3012
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1505002002",
+            "at": 0.1345
+          },
+          {
+            "damageId": "1505002004",
+            "at": 0.3285
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1505002001",
@@ -49360,13 +50028,13 @@
         "provenance": "extracted"
       },
       "basic_3": {
-        "stepDuration": 0.7878,
+        "stepDuration": 0.7873,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7878,
+        "nextAttAt": 0.7873,
         "nextAttDuration": 0.7251,
-        "skillEndAt": 1.248,
+        "skillEndAt": 1.2475,
         "idleReturnAt": 3,
         "sequenceLength": 3.866667,
         "hitTimes": null,
@@ -49376,7 +50044,8 @@
         ],
         "resolvesAt": 0.336,
         "firstDamageAt": 0.336,
-        "hitStopSeconds": 0.0545,
+        "hitStopSeconds": 0.054,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.7333,
           "nextAttAt": 0.7333,
@@ -49389,11 +50058,11 @@
           },
           {
             "damageId": "1505003003",
-            "at": 0.536
+            "at": 0.486
           },
           {
             "damageId": "1505003003",
-            "at": 0.686
+            "at": 0.636
           }
         ],
         "perHitTimesCollapsed": true,
@@ -49528,34 +50197,43 @@
         "provenance": "extracted"
       },
       "basic_dodge_counter": {
-        "stepDuration": 0.5,
+        "stepDuration": 0.5545,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5,
+        "nextAttAt": 0.5545,
         "nextAttDuration": 0.7746,
-        "skillEndAt": 1.1504,
+        "skillEndAt": 1.2049,
         "idleReturnAt": 5,
         "sequenceLength": 5.733333,
         "hitTimes": [
           0.1345,
-          0.3012
+          0.3282
         ],
         "hitCount": 2,
         "damageAt": [
           0.1345,
-          0.3012
+          0.3282
         ],
-        "resolvesAt": 0.3012,
+        "resolvesAt": 0.3282,
         "firstDamageAt": 0.1345,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.0545,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.5,
           "nextAttAt": 0.5,
           "resolvesAt": 0.3012
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1505012002",
+            "at": 0.1345
+          },
+          {
+            "damageId": "1505012004",
+            "at": 0.3285
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1505012001",
@@ -49590,13 +50268,8 @@
           "nextAttAt": 0.6556,
           "resolvesAt": 0.2755
         },
-        "perHitTimes": [
-          {
-            "damageId": "1505301990",
-            "at": 1.1755
-          }
-        ],
-        "perHitTimesCollapsed": true,
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 5,
         "disambiguatedBySkillRow": true,
@@ -49667,23 +50340,23 @@
         "perHitTimes": [
           {
             "damageId": "1505505002",
-            "at": 1.638
+            "at": 1.378
           },
           {
             "damageId": "1505505002",
-            "at": 1.638
+            "at": 1.418
           },
           {
             "damageId": "1505505002",
-            "at": 1.638
+            "at": 1.458
           },
           {
             "damageId": "1505505002",
-            "at": 1.638
+            "at": 1.498
           },
           {
             "damageId": "1505505002",
-            "at": 1.638
+            "at": 1.538
           }
         ],
         "staminaCost": 0,
@@ -49772,8 +50445,29 @@
           "nextAttAt": 0.7949,
           "resolvesAt": 0.3742
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1505211001",
+            "at": 0.3745
+          },
+          {
+            "damageId": "1505211001",
+            "at": 0.5745
+          },
+          {
+            "damageId": "1505211001",
+            "at": 0.7745
+          },
+          {
+            "damageId": "1505211001",
+            "at": 0.9745
+          },
+          {
+            "damageId": "1505211001",
+            "at": 1.0745
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 25,
         "interruptLevel": 4,
         "sourceBulletId": "1505211001",
@@ -49937,13 +50631,13 @@
         "provenance": "extracted"
       },
       "basic_3": {
-        "stepDuration": 1.003,
+        "stepDuration": 1.094,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 1.003,
+        "skillEndAt": 1.094,
         "idleReturnAt": 2.0531,
         "sequenceLength": 3.4,
         "hitTimes": null,
@@ -49953,14 +50647,48 @@
         ],
         "resolvesAt": 0.6026,
         "firstDamageAt": 0.6026,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.091,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.003,
           "nextAttAt": null,
           "resolvesAt": 0.6026
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1506003010",
+            "at": 0.603
+          },
+          {
+            "damageId": "1506003010",
+            "at": 0.703
+          },
+          {
+            "damageId": "1506003010",
+            "at": 0.803
+          },
+          {
+            "damageId": "1506003010",
+            "at": 0.903
+          },
+          {
+            "damageId": "1506003010",
+            "at": 1.003
+          },
+          {
+            "damageId": "1506003010",
+            "at": 1.103
+          },
+          {
+            "damageId": "1506003010",
+            "at": 1.203
+          },
+          {
+            "damageId": "1506003010",
+            "at": 1.303
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -50071,13 +50799,13 @@
         "provenance": "extracted"
       },
       "basic_dodge_counter": {
-        "stepDuration": 0.9999,
+        "stepDuration": 1.0899,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 0.9999,
+        "skillEndAt": 1.0899,
         "idleReturnAt": 2.1598,
         "sequenceLength": 3.4,
         "hitTimes": null,
@@ -50087,14 +50815,48 @@
         ],
         "resolvesAt": 0.5967,
         "firstDamageAt": 0.5967,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.09,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.9999,
           "nextAttAt": null,
           "resolvesAt": 0.5967
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1506031010",
+            "at": 0.597
+          },
+          {
+            "damageId": "1506031010",
+            "at": 0.697
+          },
+          {
+            "damageId": "1506031010",
+            "at": 0.797
+          },
+          {
+            "damageId": "1506031010",
+            "at": 0.897
+          },
+          {
+            "damageId": "1506031010",
+            "at": 0.997
+          },
+          {
+            "damageId": "1506031010",
+            "at": 1.097
+          },
+          {
+            "damageId": "1506031010",
+            "at": 1.197
+          },
+          {
+            "damageId": "1506031010",
+            "at": 1.297
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 2,
         "chainStage": {
@@ -50387,7 +51149,7 @@
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 1.0988,
+        "skillEndAt": 1.0989,
         "idleReturnAt": null,
         "sequenceLength": 5.166667,
         "hitTimes": [
@@ -50400,13 +51162,18 @@
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
         "hitStopSeconds": 0.0903,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.0086,
           "nextAttAt": null,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1506400000",
+            "at": 0.8005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 3,
         "sourceBulletId": "1506101010",
@@ -50423,7 +51190,7 @@
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 1.0988,
+        "skillEndAt": 1.0989,
         "idleReturnAt": null,
         "sequenceLength": 5.166667,
         "hitTimes": [
@@ -50436,13 +51203,18 @@
         "resolvesAt": 0.0001,
         "firstDamageAt": 0.0001,
         "hitStopSeconds": 0.0903,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.0086,
           "nextAttAt": null,
           "resolvesAt": 0.0001
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1506400010",
+            "at": 0.8005
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 3,
         "sourceBulletId": "1506101020",
@@ -52123,8 +52895,21 @@
           "nextAttAt": 0.9,
           "resolvesAt": 0.1
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1508005001",
+            "at": 0.1
+          },
+          {
+            "damageId": "1508005001",
+            "at": 0.25
+          },
+          {
+            "damageId": "1508005011",
+            "at": 0.8
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 2,
         "disambiguatedBySkillRow": true,
@@ -54948,13 +55733,13 @@
         "provenance": "extracted"
       },
       "basic_kaleidoscopic_parade_basic_attack_5": {
-        "stepDuration": 1.5321,
+        "stepDuration": 1.6746,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.5321,
+        "nextAttAt": 1.6746,
         "nextAttDuration": 0.9109,
-        "skillEndAt": 1.5533,
+        "skillEndAt": 1.6958,
         "idleReturnAt": null,
         "sequenceLength": 8.833333,
         "hitTimes": [
@@ -54968,14 +55753,43 @@
         ],
         "resolvesAt": 0.4967,
         "firstDamageAt": 0.1365,
-        "hitStopSeconds": 0.0637,
+        "hitStopSeconds": 0.2062,
+        "hitStopSecondsWithoutChildren": 0.0637,
         "montageTimes": {
           "stepDuration": 1.4684,
           "nextAttAt": 1.4684,
           "resolvesAt": 0.433
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1509035001",
+            "at": 0.1365
+          },
+          {
+            "damageId": "1509035004",
+            "at": 0.497
+          },
+          {
+            "damageId": "1509035004",
+            "at": 0.597
+          },
+          {
+            "damageId": "1509035004",
+            "at": 0.697
+          },
+          {
+            "damageId": "1509035004",
+            "at": 0.797
+          },
+          {
+            "damageId": "1509035004",
+            "at": 0.897
+          },
+          {
+            "damageId": "1509035005",
+            "at": 0.987
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1509035001",
@@ -55418,8 +56232,24 @@
           "nextAttAt": 1.0989,
           "resolvesAt": 0.4997
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1509008001",
+            "at": 0.5
+          },
+          {
+            "damageId": "1509008002",
+            "at": 0.85
+          },
+          {
+            "damageId": "1509008002",
+            "at": 0.97
+          },
+          {
+            "damageId": "1509008002",
+            "at": 1.03
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 4,
         "disambiguatedBySkillRow": true,
@@ -56405,6 +57235,7 @@
         "resolvesAt": 0.5619,
         "firstDamageAt": 0.1344,
         "hitStopSeconds": 0.1077,
+        "hitStopSecondsWithoutChildren": 0.0285,
         "montageTimes": {
           "stepDuration": 1.73,
           "nextAttAt": null,
@@ -56787,13 +57618,13 @@
         "provenance": "extracted"
       },
       "skill_aureole_of_execution_ring": {
-        "stepDuration": 1.3145,
+        "stepDuration": 1.4135,
         "stepDurationRule": "skillEnd",
         "freezeTime": null,
         "freezeAnimationTime": null,
         "nextAttAt": null,
         "nextAttDuration": null,
-        "skillEndAt": 1.3145,
+        "skillEndAt": 1.4135,
         "idleReturnAt": null,
         "sequenceLength": 2.8,
         "hitTimes": [
@@ -56806,14 +57637,39 @@
         ],
         "resolvesAt": 0.2454,
         "firstDamageAt": 0.2454,
-        "hitStopSeconds": 0.1355,
+        "hitStopSeconds": 0.2345,
+        "hitStopSecondsWithoutChildren": 0.1355,
         "montageTimes": {
           "stepDuration": 1.179,
           "nextAttAt": null,
           "resolvesAt": 0.2454
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "151010401",
+            "at": 0.2455
+          },
+          {
+            "damageId": "151010401",
+            "at": 0.3455
+          },
+          {
+            "damageId": "151010401",
+            "at": 0.4455
+          },
+          {
+            "damageId": "151010401",
+            "at": 0.5455
+          },
+          {
+            "damageId": "151010401",
+            "at": 0.6455
+          },
+          {
+            "damageId": "151010402",
+            "at": 0.7655
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 5,
         "sourceBulletId": "151010401",
@@ -56926,7 +57782,7 @@
           "resolvesAt": 0.4483
         },
         "perHitTimes": null,
-        "perHitTimeReason": "noHitTimes",
+        "perHitTimeReason": "childBulletUntimed",
         "staminaCost": 0,
         "interruptLevel": 5,
         "isPhaseOnly": true,
@@ -57091,7 +57947,7 @@
           "resolvesAt": 0.4483
         },
         "perHitTimes": null,
-        "perHitTimeReason": "noHitTimes",
+        "perHitTimeReason": "childBulletUntimed",
         "staminaCost": 0,
         "interruptLevel": 5,
         "isPhaseOnly": true,
@@ -57331,7 +58187,7 @@
           "resolvesAt": 0.04
         },
         "perHitTimes": null,
-        "perHitTimeReason": "childBulletUntimed",
+        "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1511001005",
@@ -57418,8 +58274,20 @@
           "nextAttAt": 0.9333,
           "resolvesAt": 0.8333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "151100301",
+            "at": 0.167
+          },
+          {
+            "damageId": "151100303",
+            "at": 0.443
+          },
+          {
+            "damageId": "151100304",
+            "at": 0.8875
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "disambiguatedBySkillRow": true,
@@ -57667,8 +58535,20 @@
           "nextAttAt": 0.9333,
           "resolvesAt": 0.8333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "151100501",
+            "at": 0.167
+          },
+          {
+            "damageId": "151100502",
+            "at": 0.443
+          },
+          {
+            "damageId": "151100503",
+            "at": 0.8875
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "1511003011",
@@ -58479,13 +59359,13 @@
         "provenance": "extracted"
       },
       "liberation_netrunner_override": {
-        "stepDuration": 1.0535,
+        "stepDuration": 1.107,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.0535,
+        "nextAttAt": 1.107,
         "nextAttDuration": 0.9178,
-        "skillEndAt": 1.37,
+        "skillEndAt": 1.4235,
         "idleReturnAt": null,
         "sequenceLength": 8.833333,
         "hitTimes": null,
@@ -58495,7 +59375,8 @@
         ],
         "resolvesAt": 0.6097,
         "firstDamageAt": 0.6097,
-        "hitStopSeconds": 0.0535,
+        "hitStopSeconds": 0.107,
+        "hitStopSecondsWithoutChildren": 0.0535,
         "montageTimes": {
           "stepDuration": 1,
           "nextAttAt": 1,
@@ -58513,13 +59394,13 @@
         "provenance": "extracted"
       },
       "liberation_old_net_deep_dive_override": {
-        "stepDuration": 1.0535,
+        "stepDuration": 1.107,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.0535,
+        "nextAttAt": 1.107,
         "nextAttDuration": 0.9178,
-        "skillEndAt": 1.37,
+        "skillEndAt": 1.4235,
         "idleReturnAt": null,
         "sequenceLength": 8.833333,
         "hitTimes": null,
@@ -58529,7 +59410,8 @@
         ],
         "resolvesAt": 0.6097,
         "firstDamageAt": 0.6097,
-        "hitStopSeconds": 0.0535,
+        "hitStopSeconds": 0.107,
+        "hitStopSecondsWithoutChildren": 0.0535,
         "montageTimes": {
           "stepDuration": 1,
           "nextAttAt": 1,
@@ -59315,6 +60197,7 @@
         "resolvesAt": 0.301,
         "firstDamageAt": 0.301,
         "hitStopSeconds": 0.0637,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.8027,
           "nextAttAt": 0.8027,
@@ -59326,7 +60209,6 @@
             "at": 0.301
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 20,
         "interruptLevel": 4,
         "sourceBulletId": "1513201001",
@@ -59403,6 +60285,7 @@
         "resolvesAt": 0.7233,
         "firstDamageAt": 0.1333,
         "hitStopSeconds": 0.157,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.1333,
           "nextAttAt": 1.1333,
@@ -59434,7 +60317,6 @@
             "at": 0.7235
           }
         ],
-        "perHitTimesCollapsed": true,
         "staminaCost": 20,
         "interruptLevel": 4,
         "sourceBulletId": "1513201004",
@@ -59464,6 +60346,7 @@
         "resolvesAt": 0.301,
         "firstDamageAt": 0.301,
         "hitStopSeconds": 0.0637,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 0.8027,
           "nextAttAt": 0.8027,
@@ -59914,13 +60797,13 @@
         "provenance": "extracted"
       },
       "forte_basic_wave_chaser_3": {
-        "stepDuration": 1.8913,
+        "stepDuration": 1.8333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.8913,
+        "nextAttAt": 1.8333,
         "nextAttDuration": 0.4333,
-        "skillEndAt": 2.1965,
+        "skillEndAt": 2.1385,
         "idleReturnAt": null,
         "sequenceLength": 2.266667,
         "hitTimes": [
@@ -59934,14 +60817,10 @@
         ],
         "resolvesAt": 1.1,
         "firstDamageAt": 0.3325,
-        "hitStopSeconds": 0.058,
-        "montageTimes": {
-          "stepDuration": 1.8333,
-          "nextAttAt": 1.8333,
-          "resolvesAt": 1.1
-        },
+        "hitStopSeconds": null,
+        "hitStopReason": "childBulletUntimed",
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "childBulletUntimed",
         "staminaCost": 0,
         "interruptLevel": 4,
         "sourceBulletId": "1513105001",
@@ -61861,15 +62740,15 @@
         "provenance": "extracted"
       },
       "basic_5": {
-        "stepDuration": 1.3966,
+        "stepDuration": 1.4416,
         "stepDurationRule": "nextAtt",
         "leadInPhaseMontage": "FemaleM/Chun/CommonAnim/AM_Attack05_Start.uasset",
         "leadInPhaseLength": 0.616667,
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.7799,
+        "nextAttAt": 0.8249,
         "nextAttDuration": 0.5,
-        "skillEndAt": 1.0399,
+        "skillEndAt": 1.0849,
         "idleReturnAt": null,
         "sequenceLength": 4.38,
         "hitTimes": [
@@ -61881,7 +62760,8 @@
         ],
         "resolvesAt": 0.08,
         "firstDamageAt": 0.08,
-        "hitStopSeconds": 0.0899,
+        "hitStopSeconds": 0.1349,
+        "hitStopSecondsWithoutChildren": 0.0899,
         "montageTimes": {
           "stepDuration": 1.3067,
           "nextAttAt": 0.69,
@@ -61901,10 +62781,10 @@
         "variants": [
           {
             "montage": "FemaleM/Chun/CommonAnim/AM_Attack05_End.uasset",
-            "stepDuration": 0.7799,
-            "nextAttAt": 0.7799,
+            "stepDuration": 0.8249,
+            "nextAttAt": 0.8249,
             "nextAttDuration": 0.5,
-            "skillEndAt": 1.0399,
+            "skillEndAt": 1.0849,
             "freezeTime": null,
             "hitTimes": [
               0.08
@@ -61912,14 +62792,14 @@
             "bulletId": "1603005002",
             "bulletName": "椿普攻第5段-2",
             "chosen": true,
-            "hitStopSeconds": 0.0899
+            "hitStopSeconds": 0.1349
           },
           {
             "montage": "FemaleM/Chun/CommonAnim/AM_Attack05.uasset",
-            "stepDuration": 1.5272,
-            "nextAttAt": 1.5272,
+            "stepDuration": 1.5722,
+            "nextAttAt": 1.5722,
             "nextAttDuration": 0.5,
-            "skillEndAt": 1.7832,
+            "skillEndAt": 1.8282,
             "freezeTime": null,
             "hitTimes": [
               0.03,
@@ -61928,7 +62808,7 @@
             ],
             "bulletId": "1603005000",
             "bulletName": "椿普攻第5段-0新增",
-            "hitStopSeconds": 0.1872
+            "hitStopSeconds": 0.2322
           }
         ],
         "freezeClass": "minor",
@@ -62326,13 +63206,13 @@
         "provenance": "extracted"
       },
       "skill_vining_waltz_4": {
-        "stepDuration": 1.3152,
+        "stepDuration": 1.3601,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3152,
+        "nextAttAt": 1.3601,
         "nextAttDuration": 0.6667,
-        "skillEndAt": 1.8485,
+        "skillEndAt": 1.8934,
         "idleReturnAt": null,
         "sequenceLength": 8.266666,
         "hitTimes": [
@@ -62346,14 +63226,27 @@
         ],
         "resolvesAt": 0.4932,
         "firstDamageAt": 0.41,
-        "hitStopSeconds": 0.1152,
+        "hitStopSeconds": 0.1601,
+        "hitStopSecondsWithoutChildren": 0.1152,
         "montageTimes": {
           "stepDuration": 1.2,
           "nextAttAt": 1.2,
           "resolvesAt": 0.45
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1603104000",
+            "at": 0.41
+          },
+          {
+            "damageId": "1603104001",
+            "at": 0.4935
+          },
+          {
+            "damageId": "1603104004",
+            "at": 1.0535
+          }
+        ],
         "staminaCost": null,
         "interruptLevel": 2,
         "chainStage": {
@@ -63782,8 +64675,28 @@
           "nextAttAt": 0.6137,
           "resolvesAt": 0.2031
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "lateHit",
+        "perHitTimes": [
+          {
+            "damageId": "1604007002",
+            "at": 0.2035
+          },
+          {
+            "damageId": "1604007010",
+            "at": 0.3535
+          },
+          {
+            "damageId": "1604007007",
+            "at": 0.4035
+          },
+          {
+            "damageId": "1604007008",
+            "at": 0.4535
+          },
+          {
+            "damageId": "1604007011",
+            "at": 0.5035
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 3,
         "pinnedByOverride": true,
@@ -63933,8 +64846,32 @@
           "nextAttAt": null,
           "resolvesAt": 0.7195
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1604004011",
+            "at": 0.1265
+          },
+          {
+            "damageId": "1604004012",
+            "at": 0.8155
+          },
+          {
+            "damageId": "1604005010",
+            "at": 1.1155
+          },
+          {
+            "damageId": "1604005010",
+            "at": 1.1655
+          },
+          {
+            "damageId": "1604005010",
+            "at": 1.2155
+          },
+          {
+            "damageId": "1604005010",
+            "at": 1.2655
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 5,
         "pinnedByOverride": true,
@@ -65636,6 +66573,7 @@
         "resolvesAt": 0.7539,
         "firstDamageAt": 0.0001,
         "hitStopSeconds": 0.0717,
+        "hitStopSecondsWithoutChildren": 0.0511,
         "montageTimes": {
           "stepDuration": 1.3,
           "nextAttAt": 1.3,
@@ -66674,13 +67612,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_movement_of_fate_and_finality": {
-        "stepDuration": 1.3366,
+        "stepDuration": 1.6233,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3366,
+        "nextAttAt": 1.6233,
         "nextAttDuration": 1.0025,
-        "skillEndAt": 1.6708,
+        "skillEndAt": 1.9575,
         "idleReturnAt": 4.8453,
         "sequenceLength": 5.179487,
         "hitTimes": [
@@ -66693,7 +67631,8 @@
         ],
         "resolvesAt": 0.0335,
         "firstDamageAt": 0.0335,
-        "hitStopSeconds": 0,
+        "hitStopSeconds": 0.2867,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.3366,
           "nextAttAt": 1.3366,
@@ -66711,10 +67650,10 @@
         "variants": [
           {
             "montage": "FemaleM/Fuluoluo/CommonAnim/AM_AttackPro02.uasset",
-            "stepDuration": 1.2679,
-            "nextAttAt": 1.2679,
+            "stepDuration": 1.5546,
+            "nextAttAt": 1.5546,
             "nextAttDuration": 1.0004,
-            "skillEndAt": 1.6676,
+            "skillEndAt": 1.9543,
             "freezeTime": null,
             "hitTimes": [
               0.0333,
@@ -66722,14 +67661,14 @@
             ],
             "bulletId": "1608004001",
             "bulletName": "弗洛洛普攻4-1-父子弹",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.2867
           },
           {
             "montage": "FemaleM/Fuluoluo/CommonAnim/AM_AttackPro_F.uasset",
-            "stepDuration": 1.2687,
-            "nextAttAt": 1.2687,
+            "stepDuration": 1.5554,
+            "nextAttAt": 1.5554,
             "nextAttDuration": 1.0016,
-            "skillEndAt": 1.6693,
+            "skillEndAt": 1.956,
             "freezeTime": null,
             "hitTimes": [
               0.0333,
@@ -66737,14 +67676,14 @@
             ],
             "bulletId": "1608004016",
             "bulletName": "弗洛洛普攻4F-1-父子弹",
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.2867
           },
           {
             "montage": "FemaleM/Fuluoluo/CommonAnim/AM_AttackPro01.uasset",
-            "stepDuration": 1.3366,
-            "nextAttAt": 1.3366,
+            "stepDuration": 1.6233,
+            "nextAttAt": 1.6233,
             "nextAttDuration": 1.0025,
-            "skillEndAt": 1.6708,
+            "skillEndAt": 1.9575,
             "freezeTime": null,
             "hitTimes": [
               0.0335,
@@ -66753,7 +67692,7 @@
             "bulletId": "1608004001",
             "bulletName": "弗洛洛普攻4-1-父子弹",
             "chosen": true,
-            "hitStopSeconds": 0
+            "hitStopSeconds": 0.2867
           }
         ],
         "freezeClass": "minor",
@@ -66761,13 +67700,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_murmurs_in_a_haunting_dream": {
-        "stepDuration": 1.3302,
+        "stepDuration": 1.5257,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3302,
+        "nextAttAt": 1.5257,
         "nextAttDuration": 0.6868,
-        "skillEndAt": 1.6635,
+        "skillEndAt": 1.859,
         "idleReturnAt": 8.8,
         "sequenceLength": 8.97,
         "hitTimes": [
@@ -66783,7 +67722,8 @@
         ],
         "resolvesAt": 0.6473,
         "firstDamageAt": 0.1667,
-        "hitStopSeconds": 0.1635,
+        "hitStopSeconds": 0.359,
+        "hitStopSecondsWithoutChildren": 0.1635,
         "montageTimes": {
           "stepDuration": 1.1667,
           "nextAttAt": 1.1667,
@@ -67138,6 +68078,7 @@
         "resolvesAt": 0.2667,
         "firstDamageAt": 0.2667,
         "hitStopSeconds": 0.0815,
+        "hitStopSecondsWithoutChildren": 0.057,
         "montageTimes": {
           "stepDuration": 0.4667,
           "nextAttAt": 0.4667,
@@ -68020,13 +68961,13 @@
         "provenance": "extracted"
       },
       "forte_basic_havoc_in_bloom_3": {
-        "stepDuration": 1.3844,
+        "stepDuration": 1.758,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3844,
+        "nextAttAt": 1.758,
         "nextAttDuration": 0.5,
-        "skillEndAt": 1.5511,
+        "skillEndAt": 1.9247,
         "idleReturnAt": null,
         "sequenceLength": 13.933333,
         "hitTimes": null,
@@ -68036,7 +68977,8 @@
         ],
         "resolvesAt": 0.1,
         "firstDamageAt": 0.1,
-        "hitStopSeconds": 0.0511,
+        "hitStopSeconds": 0.4247,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.3333,
           "nextAttAt": 1.3333,
@@ -68148,13 +69090,13 @@
         "provenance": "extracted"
       },
       "forte_heavy_dodge_counter_havoc_in_bloom_3": {
-        "stepDuration": 1.3844,
+        "stepDuration": 1.758,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 1.3844,
+        "nextAttAt": 1.758,
         "nextAttDuration": 0.5,
-        "skillEndAt": 1.5511,
+        "skillEndAt": 1.9247,
         "idleReturnAt": null,
         "sequenceLength": 13.933333,
         "hitTimes": null,
@@ -68164,7 +69106,8 @@
         ],
         "resolvesAt": 0.1,
         "firstDamageAt": 0.1,
-        "hitStopSeconds": 0.0511,
+        "hitStopSeconds": 0.4247,
+        "hitStopSecondsWithoutChildren": 0,
         "montageTimes": {
           "stepDuration": 1.3333,
           "nextAttAt": 1.3333,

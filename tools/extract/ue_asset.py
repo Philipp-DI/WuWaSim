@@ -108,3 +108,24 @@ def load(uasset_path, uexp_path=None):
     b = open(uasset_path, 'rb').read()
     u = open(uexp_path, 'rb').read() if uexp_path else None
     return Asset(b, u)
+
+
+def read_user_defined_enum(asset):
+    """UserDefinedEnum asset -> {'EName::NewEnumerator4': 0, ...}.
+
+    The number in an enumerator's name is its creation order, not its value.
+    """
+    if asset.exports[0]['class'] != 'UserDefinedEnum':
+        raise ValueError(f"not a UserDefinedEnum: {asset.exports[0]['class']}")
+    _, _, end = asset.read_export(0)
+    pos = end + 4   # the object's "has guid" flag
+    count = i32(asset.uexp, pos)
+    pos += 4
+    values = {}
+    for _ in range(count):
+        name, pos = asset.fname(asset.uexp, pos)
+        values[name] = i64(asset.uexp, pos)
+        pos += 8
+    if not values or sorted(values.values()) != list(range(count)):
+        raise ValueError(f'unexpected enum table: {values}')
+    return values
