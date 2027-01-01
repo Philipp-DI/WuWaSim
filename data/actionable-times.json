@@ -2,12 +2,12 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2027-01-01T10:46:25.155Z",
+    "generatedAt": "2027-01-01T18:43:08.169Z",
     "hitMapHash": "4ebbd86351f30097cba82f8ef7df72adbd62eb3203d16943d73db33ae9cb3f9a",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), exact-prefix match against that resonator's row ids (a tie goes to the row whose genre is the key's damage type, else it is refused), then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
-      "bulletChain": 1164,
-      "skillRow": 41,
+      "bulletChain": 1169,
+      "skillRow": 44,
       "breakWeakness": 63
     },
     "stepDurationRule": "stepDuration is the montage-derived length of the step, and stepDurationRule NAMES the marker it came from: \"nextAtt\" (TsAnimNotifyStateNextAtt opening -- the only rung that is a measurement of when the player may act), then \"skillEnd\" (TsAnimNotifyEndSkill), \"idleReturn\" (TsAnimNotifyFightStand), and finally \"sequenceLength\", the montage's authored length INCLUDING the idle-return tail, which is not a duration at all and is only defensible for a phase montage that has no tail. The rule ships beside the number because the previous single name (actionableAt) made the weakest rung indistinguishable from the strongest. Negative raw offsets clamp to 0. Damage is NOT part of this: see damageAt / resolvesAt.",
@@ -21,8 +21,8 @@
     "abilityFieldsNote": "staminaCost (positive STA; the source is negative and x100) and interruptLevel are DT_SkillInfo ROW properties, and one animation is regularly reached from several rows. Both are null unless every such row agrees -- Camellya ships every Form B basic as a ground row (0 STA) and an air row (5 STA) pointing at the SAME montage, confirmed in-game as free on the ground. chainStage is the game's own 普攻N tag. switchBehavior holds WINDOWS, not flags: 切人结束技能 (\"switching ends the skill\") and 不能切人 (\"cannot switch out\") are timed AddTag states. isLoop is convention-based (asset _Loop / row 循环) because the montage carries no loop signal at all -- it flags that the measured times are per-ITERATION and must not be read as the whole action.",
     "coverage": {
       "totalSkillMapKeys": 1248,
-      "resolved": 1203,
-      "resolvedPct": 96.4
+      "resolved": 1211,
+      "resolvedPct": 97
     },
     "resonatorsInDatasetNotInExtraction": []
   },
@@ -1221,8 +1221,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "lateHit",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 3,
         "isLoop": true,
         "sourceBulletId": "110360601",
         "sourceMontage": "FemaleXL/BaiLian/CommonAnim/AM_Attack_Hold_Loop.uasset",
@@ -1262,8 +1262,8 @@
             "at": 0.1
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 4,
         "sourceBulletId": "11030100504",
         "sourceMontage": "FemaleXL/BaiLian/CommonAnim/AM_Skill01_End.uasset",
         "montageCandidates": 2,
@@ -2608,34 +2608,36 @@
         "provenance": "extracted"
       },
       "midair_mid_air_attack": {
-        "stepDuration": 0.5667,
+        "stepDuration": 0.5,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5667,
-        "nextAttDuration": 1.3667,
-        "skillEndAt": null,
-        "idleReturnAt": null,
-        "sequenceLength": 1.933333,
-        "hitTimes": null,
-        "hitCount": 0,
-        "damageAt": [
-          0.2667
+        "nextAttAt": 0.5,
+        "nextAttDuration": 0.7983,
+        "skillEndAt": 0.6667,
+        "idleReturnAt": 3.3406,
+        "sequenceLength": 4.033333,
+        "hitTimes": [
+          0.0001
         ],
-        "resolvesAt": 0.2667,
-        "firstDamageAt": 0.2667,
-        "hitStopSeconds": null,
-        "hitStopReason": "noHitTimes",
-        "perHitTimes": null,
-        "perHitTimeReason": "noHitTimes",
-        "staminaCost": 5,
-        "interruptLevel": 5,
-        "chainStage": {
-          "stage": 2
+        "hitCount": 1,
+        "damageAt": [
+          0.0001
+        ],
+        "resolvesAt": 0.0001,
+        "firstDamageAt": 0.0001,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.5,
+          "nextAttAt": 0.5,
+          "resolvesAt": 0.0001
         },
-        "disambiguatedBySkillRow": true,
-        "sourceBulletId": "110500701",
-        "sourceMontage": "FemaleM/Zhezhi/CommonAnim/AM_Attack02_Air.uasset",
+        "perHitTimes": null,
+        "perHitTimeReason": "slowedBullet",
+        "staminaCost": 25,
+        "interruptLevel": 5,
+        "sourceBulletId": "110500401",
+        "sourceMontage": "FemaleM/Zhezhi/CommonAnim/AM_Airattack_End.uasset",
         "montageCandidates": 2,
         "stepDurationSpread": 0.0667,
         "variants": [
@@ -2651,6 +2653,7 @@
             ],
             "bulletId": "110500401",
             "bulletName": "下落攻击-特效",
+            "chosen": true,
             "hitStopSeconds": 0
           },
           {
@@ -2663,7 +2666,6 @@
             "hitTimes": null,
             "bulletId": "110500701",
             "bulletName": "空中攻击1(特效3m",
-            "chosen": true,
             "hitStopSeconds": null,
             "hitStopReason": "noHitTimes"
           }
@@ -2776,8 +2778,8 @@
             "at": 0.63
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 4,
         "sourceBulletId": "110510201",
         "sourceMontage": "FemaleM/Zhezhi/CommonAnim/AM_Skill02.uasset",
         "montageCandidates": 2,
@@ -3857,6 +3859,7 @@
         "staminaCost": 0,
         "interruptLevel": 9,
         "isPhaseOnly": true,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1106500010",
         "sourceMontage": "FemaleS/Youhu/CommonAnim/AM_Attack11_1.uasset",
         "montageCandidates": 5,
@@ -4522,6 +4525,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "110702101",
         "sourceMontage": "FemaleMS/Kmola/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -4881,30 +4885,31 @@
         "idleReturnAt": null,
         "sequenceLength": 4.5,
         "hitTimes": [
-          0.6642
+          0.666
         ],
         "hitCount": 1,
         "damageAt": [
-          0.6642,
-          0.9214,
-          0.9563,
-          0.9907,
-          1.0245
+          0.666,
+          0.9215,
+          0.9561,
+          0.9901,
+          1.0235
         ],
-        "resolvesAt": 1.0245,
-        "firstDamageAt": 0.6642,
+        "resolvesAt": 1.0235,
+        "firstDamageAt": 0.666,
         "hitStopSeconds": 0.0911,
         "montageTimes": {
           "stepDuration": 1.1667,
           "nextAttAt": 1.1667,
-          "resolvesAt": 0.9335
+          "resolvesAt": 0.9325
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "110703100",
-        "sourceMontage": "FemaleMS/Kmola/CommonAnim/AM_AttackBurst_01_B.uasset",
+        "sourceMontage": "FemaleMS/Kmola/CommonAnim/AM_AttackBurst_01_F.uasset",
         "montageCandidates": 11,
         "stepDurationSpread": 0,
         "variants": [
@@ -4920,7 +4925,6 @@
             ],
             "bulletId": "110703100",
             "bulletName": "大招普攻1-弹道",
-            "chosen": true,
             "hitStopSeconds": 0.0911
           },
           {
@@ -4935,6 +4939,7 @@
             ],
             "bulletId": "110703100",
             "bulletName": "大招普攻1-弹道",
+            "chosen": true,
             "hitStopSeconds": 0.0911
           },
           {
@@ -5968,8 +5973,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 2,
         "sourceBulletId": "1108108003",
         "sourceMontage": "FemaleXL/TaiDaoNv/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -6639,8 +6644,8 @@
             "at": 0.067
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 4,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "110900501",
         "sourceMontage": "FemaleXL/Luosela/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -7031,8 +7036,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 2,
         "sourceBulletId": "110901401",
         "sourceMontage": "FemaleXL/Luosela/CommonAnim/AM_Attack_Sp04.uasset",
         "montageCandidates": 2,
@@ -7105,8 +7110,8 @@
             "at": 0.067
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "110901501",
         "sourceMontage": "FemaleXL/Luosela/CommonAnim/AM_AirAttack_Sp_End.uasset",
         "montageCandidates": 1,
@@ -7241,8 +7246,8 @@
             "at": 0.451
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 11,
         "switchBehavior": {
           "cannotSwitch": [
             {
@@ -8588,6 +8593,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 5,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1110015001",
         "sourceMontage": "FemaleM/Suisui/CommonAnim/AM_Airattack_2_End.uasset",
         "montageCandidates": 2,
@@ -9214,7 +9220,7 @@
             "at": 1.054
           }
         ],
-        "staminaCost": null,
+        "staminaCost": 0,
         "interruptLevel": null,
         "sourceBulletId": "1202021002",
         "sourceMontage": "FemaleM/Maxiaofang/CommonAnim/AM_Skill01_B.uasset",
@@ -10062,6 +10068,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1203007001",
         "sourceMontage": "FemaleS/Anke/CommonAnim/AM_AirSkill01_End.uasset",
         "montageCandidates": 2,
@@ -11977,8 +11984,8 @@
             "at": 0.0725
           }
         ],
-        "staminaCost": 25,
-        "interruptLevel": 3,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "1205006100",
         "sourceMontage": "FemaleXL/ChangLi/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -12909,36 +12916,46 @@
         "provenance": "extracted"
       },
       "midair_mid_air_attack_1_flip": {
-        "stepDuration": 0.6244,
+        "stepDuration": 0.6422,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5426,
-        "nextAttDuration": 0.9115,
+        "nextAttAt": 0.568,
+        "nextAttDuration": 0.8659,
         "skillEndAt": null,
         "idleReturnAt": null,
-        "sequenceLength": 1.33,
+        "sequenceLength": 1.333333,
         "hitTimes": [
           0.3146
         ],
         "hitCount": 1,
         "damageAt": [
-          0.3412
+          0.1306,
+          0.3339
         ],
-        "resolvesAt": 0.3412,
-        "firstDamageAt": 0.3412,
-        "hitStopSeconds": 0.2059,
+        "resolvesAt": 0.3339,
+        "firstDamageAt": 0.1306,
+        "hitStopSeconds": 0.1747,
         "montageTimes": {
-          "stepDuration": 0.4185,
-          "nextAttAt": 0.4185,
-          "resolvesAt": 0.2835
+          "stepDuration": 0.4675,
+          "nextAttAt": 0.4675,
+          "resolvesAt": 0.2836
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1206010301",
+            "at": 0.131
+          },
+          {
+            "damageId": "1206505000",
+            "at": 0.334
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 3,
-        "sourceBulletId": "1206505000",
-        "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_F.uasset",
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1206010301",
+        "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack01_F.uasset",
         "montageCandidates": 3,
         "stepDurationSpread": 0.049,
         "variants": [
@@ -12954,7 +12971,6 @@
             ],
             "bulletId": "1206505000",
             "bulletName": "布兰特-空中-枪射",
-            "chosen": true,
             "hitStopSeconds": 0.2059
           },
           {
@@ -12983,6 +12999,7 @@
             ],
             "bulletId": "1206010301",
             "bulletName": "布兰特-空中-I-挑斩",
+            "chosen": true,
             "hitStopSeconds": 0.1747
           }
         ],
@@ -13148,36 +13165,46 @@
         "provenance": "extracted"
       },
       "midair_mid_air_attack_2_flip": {
-        "stepDuration": 0.6244,
+        "stepDuration": 0.6339,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.5426,
-        "nextAttDuration": 0.9115,
+        "nextAttAt": 0.5586,
+        "nextAttDuration": 0.8982,
         "skillEndAt": null,
         "idleReturnAt": null,
         "sequenceLength": 1.33,
         "hitTimes": [
-          0.3146
+          0.3092
         ],
         "hitCount": 1,
         "damageAt": [
-          0.3412
+          0.1316,
+          0.3386
         ],
-        "resolvesAt": 0.3412,
-        "firstDamageAt": 0.3412,
-        "hitStopSeconds": 0.2059,
+        "resolvesAt": 0.3386,
+        "firstDamageAt": 0.1316,
+        "hitStopSeconds": 0.2021,
         "montageTimes": {
-          "stepDuration": 0.4185,
-          "nextAttAt": 0.4185,
-          "resolvesAt": 0.2835
+          "stepDuration": 0.4318,
+          "nextAttAt": 0.4318,
+          "resolvesAt": 0.2838
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "1206020301",
+            "at": 0.132
+          },
+          {
+            "damageId": "1206505000",
+            "at": 0.339
+          }
+        ],
         "staminaCost": 5,
         "interruptLevel": 3,
-        "sourceBulletId": "1206505000",
-        "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_F.uasset",
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1206020301",
+        "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack02_F.uasset",
         "montageCandidates": 3,
         "stepDurationSpread": 0.049,
         "variants": [
@@ -13193,7 +13220,6 @@
             ],
             "bulletId": "1206505000",
             "bulletName": "布兰特-空中-枪射",
-            "chosen": true,
             "hitStopSeconds": 0.2059
           },
           {
@@ -13208,6 +13234,7 @@
             ],
             "bulletId": "1206020301",
             "bulletName": "布兰特-空中-II-挑斩",
+            "chosen": true,
             "hitStopSeconds": 0.2021
           },
           {
@@ -13230,7 +13257,7 @@
         "provenance": "extracted"
       },
       "midair_mid_air_attack_3": {
-        "stepDuration": 0.4156,
+        "stepDuration": 0.9189,
         "stepDurationRule": "sequenceLength",
         "freezeTime": null,
         "freezeAnimationTime": null,
@@ -13238,54 +13265,53 @@
         "nextAttDuration": null,
         "skillEndAt": null,
         "idleReturnAt": null,
-        "sequenceLength": 0.34,
-        "hitTimes": [
-          0.2085
-        ],
-        "hitCount": 1,
+        "sequenceLength": 0.720476,
+        "hitTimes": null,
+        "hitCount": 0,
         "damageAt": [
-          0.1967
+          0.1416
         ],
-        "resolvesAt": 0.1967,
-        "firstDamageAt": 0.1967,
-        "hitStopSeconds": 0.0756,
-        "hitStopSecondsWithoutChildren": 0.0614,
+        "resolvesAt": 0.1416,
+        "firstDamageAt": 0.1416,
+        "hitStopSeconds": 0.1984,
+        "hitStopSecondsWithoutChildren": 0.1842,
         "montageTimes": {
-          "stepDuration": 0.34,
+          "stepDuration": 0.7205,
           "nextAttAt": null,
-          "resolvesAt": 0.1967
+          "resolvesAt": 0.1416
         },
         "perHitTimes": [
           {
             "damageId": "1206030101",
-            "at": 0.237
+            "at": 0.182
           },
           {
             "damageId": "1206030101",
-            "at": 0.337
+            "at": 0.282
           },
           {
             "damageId": "1206030101",
-            "at": 0.437
+            "at": 0.382
           },
           {
             "damageId": "1206030101",
-            "at": 0.537
+            "at": 0.482
           },
           {
             "damageId": "1206030101",
-            "at": 0.637
+            "at": 0.582
           },
           {
             "damageId": "1206030101",
-            "at": 0.737
+            "at": 0.682
           }
         ],
         "staminaCost": 5,
         "interruptLevel": 3,
         "isPhaseOnly": true,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1206030101",
-        "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_Pre_Sec01.uasset",
+        "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_Pre.uasset",
         "montageCandidates": 3,
         "stepDurationSpread": 0.3805,
         "variants": [
@@ -13301,7 +13327,6 @@
             ],
             "bulletId": "1206030101",
             "bulletName": "布兰特-空中-III-环形",
-            "chosen": true,
             "hitStopSeconds": 0.0756
           },
           {
@@ -13328,10 +13353,11 @@
             "hitTimes": null,
             "bulletId": "1206030101",
             "bulletName": "布兰特-空中-III-环形",
+            "chosen": true,
             "hitStopSeconds": 0.1984
           }
         ],
-        "needsStateModel": "3 candidates in the export, but all are variants of the SAME airborne bullet (布兰特-空中-III-环形 = 'Brant - Midair - Stage III - Ring'), not a ground/air split — an ordinary multi-candidate pick (like the pinnedMontage entries below), not a state dependency. Two of the three share the currently-pinned 0.34s duration; the third measures 0.7205s and was not selected — re-scoped 2026-09-21, unchanged pending a closer look at that discrepancy",
+        "needsStateModel": "Not a ground/air split. Row 1206030 plays AM_SwAttack03_Pre first when the target is within 600 units, which is the pinned 0.7205 s (0.9189 s with hit stop); the farther branches (600-1050, over 1050) play other montages of the same row and are not modelled (#148)",
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -13374,6 +13400,7 @@
         ],
         "staminaCost": 5,
         "interruptLevel": 3,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1206030201",
         "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_SwAttack03_F.uasset",
         "montageCandidates": 3,
@@ -13621,8 +13648,8 @@
             "at": 0.029
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 4,
         "sourceBulletId": "1206005001",
         "sourceMontage": "MaleXL/Bulante/CommonAnim/AM_Skill_DS00_End.uasset",
         "montageCandidates": 1,
@@ -16601,6 +16628,7 @@
         "perHitTimeReason": "slowedBullet",
         "staminaCost": 0,
         "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "120900301",
         "sourceMontage": "FemaleMS/Mone/CommonAnim/AM_Attack03.uasset",
         "montageCandidates": 2,
@@ -16794,6 +16822,7 @@
         "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "120900901",
         "sourceMontage": "FemaleMS/Mone/CommonAnim/AM_AirAttack03.uasset",
         "montageCandidates": 2,
@@ -16874,6 +16903,7 @@
         ],
         "staminaCost": 25,
         "interruptLevel": 2,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "120902401",
         "sourceMontage": "FemaleMS/Mone/CommonAnim/AM_H_Attack.uasset",
         "montageCandidates": 2,
@@ -17367,6 +17397,7 @@
             }
           ]
         },
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "120900602",
         "sourceMontage": "FemaleMS/Mone/CommonAnim/AM_AttackL_ex.uasset",
         "montageCandidates": 2,
@@ -17797,6 +17828,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1210100701",
         "sourceMontage": "FemaleM/Aimisi/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -19177,8 +19209,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 4,
         "sourceBulletId": "1211000002",
         "sourceMontage": "FemaleMS/Daniya/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -20904,6 +20936,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1212050101",
         "sourceMontage": "MaleM/Jingran/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -23099,8 +23132,8 @@
             "at": 0.033
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "1301006001",
         "sourceMontage": "MaleXL/Kakaluo/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -28360,7 +28393,7 @@
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 30,
-        "interruptLevel": 4,
+        "interruptLevel": null,
         "sourceBulletId": "1306200002",
         "sourceMontage": "FemaleXL/Aogusita/CommonAnim/AM_AirAttack01_End.uasset",
         "montageCandidates": 1,
@@ -28439,7 +28472,7 @@
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 30,
-        "interruptLevel": 8,
+        "interruptLevel": null,
         "sourceBulletId": "1306730002",
         "sourceMontage": "FemaleXL/Aogusita/CommonAnim/AM_AirAttack01_End.uasset",
         "montageCandidates": 1,
@@ -29339,8 +29372,8 @@
             "at": 0.025
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 2,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "1307001101",
         "sourceMontage": "FemaleMS/Buling/CommonAnim/AM_AirSkill01_End.uasset",
         "montageCandidates": 1,
@@ -30355,7 +30388,7 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": 0,
+        "staminaCost": null,
         "interruptLevel": 4,
         "isLoop": true,
         "chosenAsHoldLoop": true,
@@ -31895,7 +31928,7 @@
           }
         ],
         "staminaCost": 30,
-        "interruptLevel": 6,
+        "interruptLevel": null,
         "sourceBulletId": "1309020010",
         "sourceMontage": "FemaleM/ThunderNvzhu/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -31978,8 +32011,8 @@
             "at": 0.067
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 8,
+        "staminaCost": 30,
+        "interruptLevel": null,
         "sourceBulletId": "1309030030",
         "sourceMontage": "FemaleM/ThunderNvzhu/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -33404,6 +33437,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1311100801",
         "sourceMontage": "FemaleXL/Xinyuehu/CommonAnim/AM_AirAttack_End_Ex.uasset",
         "montageCandidates": 2,
@@ -33512,8 +33546,8 @@
             "at": 0.0335
           }
         ],
-        "staminaCost": 20,
-        "interruptLevel": 2,
+        "staminaCost": 30,
+        "interruptLevel": null,
         "sourceBulletId": "1311110101",
         "sourceMontage": "FemaleXL/Xinyuehu/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -33999,7 +34033,7 @@
           }
         ],
         "staminaCost": 30,
-        "interruptLevel": 6,
+        "interruptLevel": null,
         "sourceBulletId": "1311201101",
         "sourceMontage": "FemaleXL/XinyuehuShen/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -34509,47 +34543,44 @@
         "provenance": "extracted"
       },
       "intro_answering_form_dmg_in_resonance_mode_electro_flare": {
-        "stepDuration": 1.1155,
+        "stepDuration": 1.1,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "freezeAnimationTime": 0.3466,
-        "bulletHoldTime": 0.3465,
-        "nextAttAt": 1.1155,
-        "nextAttDuration": 0.6667,
-        "skillEndAt": 1.3704,
+        "freezeAnimationTime": 0.65,
+        "bulletHoldTime": 0.6499,
+        "nextAttAt": 1.1,
+        "nextAttDuration": 2.6483,
+        "skillEndAt": 1.8403,
         "idleReturnAt": null,
-        "sequenceLength": 11.566667,
-        "hitTimes": [
-          0.4275,
-          0.6735
-        ],
-        "hitCount": 2,
+        "sequenceLength": 6.933333,
+        "hitTimes": null,
+        "hitCount": 0,
         "damageAt": [
-          0.3483,
-          0.6735
+          0.2
         ],
-        "resolvesAt": 0.6735,
-        "firstDamageAt": 0.3483,
-        "hitStopSeconds": 0.1535,
+        "resolvesAt": 0.2,
+        "firstDamageAt": 0.2,
+        "hitStopSeconds": 0,
         "montageTimes": {
-          "stepDuration": 0.962,
-          "nextAttAt": 0.962,
-          "resolvesAt": 0.52
+          "stepDuration": 1.1,
+          "nextAttAt": 1.1,
+          "resolvesAt": 0.2
         },
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
           "cannotSwitch": [
             {
-              "from": 0.0001,
-              "duration": 0.9725
+              "from": 0,
+              "duration": 1.1
             }
           ]
         },
-        "sourceBulletId": "1311130101",
-        "sourceMontage": "FemaleXL/Xinyuehu/CommonAnim/AM_Attack02_Child_QTE1.uasset",
+        "disambiguatedBySkillRow": true,
+        "sourceBulletId": "1311130120",
+        "sourceMontage": "FemaleXL/Xinyuehu/CommonAnim/AM_Attack03_Child_QTE.uasset",
         "montageCandidates": 2,
         "stepDurationSpread": 0.138,
         "variants": [
@@ -34566,7 +34597,6 @@
             ],
             "bulletId": "1311130101",
             "bulletName": "（废弃）【伤害】模式2QTE-普攻2_1扫尾",
-            "chosen": true,
             "hitStopSeconds": 0.1535
           },
           {
@@ -34579,6 +34609,7 @@
             "hitTimes": null,
             "bulletId": "1311130120",
             "bulletName": "模式2QTE-普攻3飞轮特效（无目标）",
+            "chosen": true,
             "hitStopSeconds": 0
           }
         ],
@@ -34714,6 +34745,7 @@
             }
           ]
         },
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1311130310",
         "sourceMontage": "FemaleXL/Xinyuehu/CommonAnim/AM_SkillQTE.uasset",
         "montageCandidates": 2,
@@ -34782,8 +34814,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "lateHit",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 11,
         "switchBehavior": {
           "cannotSwitch": [
             {
@@ -37079,8 +37111,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 6,
         "sourceBulletId": "1402203005",
         "sourceMontage": "FemaleM/Yangyang/CommonAnim/AM_AirAttack_End_2.uasset",
         "montageCandidates": 1,
@@ -38128,10 +38160,10 @@
             "at": 0.0235
           }
         ],
-        "staminaCost": 25,
-        "interruptLevel": 2,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "chainStage": {
-          "stage": 1
+          "stage": 2
         },
         "sourceBulletId": "1404100006",
         "sourceMontage": "MaleXL/Jiyan/CommonAnim/AM_AirAttack02_End01.uasset",
@@ -39082,8 +39114,8 @@
             "at": 0.0465
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "1405002011",
         "sourceMontage": "FemaleM/Jianxin/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -39176,10 +39208,7 @@
           }
         ],
         "staminaCost": 0,
-        "interruptLevel": 2,
-        "chainStage": {
-          "stage": 2
-        },
+        "interruptLevel": 4,
         "sourceBulletId": "1405002008",
         "sourceMontage": "FemaleM/Jianxin/CommonAnim/AM_Skill01_2.uasset",
         "montageCandidates": 1,
@@ -39398,7 +39427,7 @@
           }
         ],
         "staminaCost": 0,
-        "interruptLevel": 3,
+        "interruptLevel": null,
         "isPhaseOnly": true,
         "sourceBulletId": "1405003005",
         "sourceMontage": "FemaleM/Jianxin/CommonAnim/AM_Attack08_1.uasset",
@@ -39621,7 +39650,7 @@
           }
         ],
         "staminaCost": 0,
-        "interruptLevel": 3,
+        "interruptLevel": null,
         "sourceBulletId": "1405002016",
         "sourceMontage": "FemaleM/Jianxin/CommonAnim/AM_Attack08_2.uasset",
         "montageCandidates": 1,
@@ -40763,13 +40792,13 @@
         "provenance": "extracted"
       },
       "midair_mid_air_attack_2": {
-        "stepDuration": 0.566667,
-        "stepDurationRule": "sequenceLength",
+        "stepDuration": 0.1928,
+        "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": null,
-        "idleReturnAt": null,
+        "nextAttAt": 0.1928,
+        "nextAttDuration": 0.5522,
+        "skillEndAt": 0.6704,
+        "idleReturnAt": 6.3309,
         "sequenceLength": 0.566667,
         "staminaCost": 15,
         "interruptLevel": 6,
@@ -41438,6 +41467,114 @@
         "route": "bulletChain",
         "provenance": "extracted"
       },
+      "midair_mid_air_attack": {
+        "stepDuration": 0.3,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 0.3,
+        "nextAttDuration": 1.8245,
+        "skillEndAt": 0.8401,
+        "idleReturnAt": 5.534,
+        "sequenceLength": 0.533333,
+        "staminaCost": 30,
+        "interruptLevel": 5,
+        "chainStage": {
+          "stage": 5
+        },
+        "hitTimes": null,
+        "hitCount": 0,
+        "sourceSkillId": "1409021",
+        "sourceSkillName": "空中攻击",
+        "sourceSkillGenre": "basic",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
+      },
+      "midair_mid_air_attack_1_sword_shadow_recalled": {
+        "stepDuration": 0.3,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 0.3,
+        "nextAttDuration": 1.8245,
+        "skillEndAt": 0.8401,
+        "idleReturnAt": 5.534,
+        "sequenceLength": 0.533333,
+        "staminaCost": 30,
+        "interruptLevel": 5,
+        "chainStage": {
+          "stage": 5
+        },
+        "hitTimes": null,
+        "hitCount": 0,
+        "sourceSkillId": "1409021",
+        "sourceSkillName": "空中攻击",
+        "sourceSkillGenre": "basic",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
+      },
+      "midair_mid_air_attack_2_sword_shadows_recalled": {
+        "stepDuration": 0.3,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 0.3,
+        "nextAttDuration": 1.8245,
+        "skillEndAt": 0.8401,
+        "idleReturnAt": 5.534,
+        "sequenceLength": 0.533333,
+        "staminaCost": 30,
+        "interruptLevel": 5,
+        "chainStage": {
+          "stage": 5
+        },
+        "hitTimes": null,
+        "hitCount": 0,
+        "sourceSkillId": "1409021",
+        "sourceSkillName": "空中攻击",
+        "sourceSkillGenre": "basic",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
+      },
+      "midair_mid_air_attack_3_sword_shadows_recalled": {
+        "stepDuration": 0.3,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 0.3,
+        "nextAttDuration": 1.8245,
+        "skillEndAt": 0.8401,
+        "idleReturnAt": 5.534,
+        "sequenceLength": 0.533333,
+        "staminaCost": 30,
+        "interruptLevel": 5,
+        "chainStage": {
+          "stage": 5
+        },
+        "hitTimes": null,
+        "hitCount": 0,
+        "sourceSkillId": "1409021",
+        "sourceSkillName": "空中攻击",
+        "sourceSkillGenre": "basic",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
+      },
       "skill": {
         "stepDuration": 1.0345,
         "stepDurationRule": "skillEnd",
@@ -41660,8 +41797,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "slowedBullet",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 11,
         "switchBehavior": {
           "cannotSwitch": [
             {
@@ -42966,8 +43103,8 @@
           }
         ],
         "perHitTimesCollapsed": true,
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 8,
         "sourceBulletId": "1410510001",
         "sourceMontage": "FemaleM/Younuo/CommonAnim/AM_Attack02_Ex_LimitDodge.uasset",
         "montageCandidates": 1,
@@ -43627,8 +43764,8 @@
           }
         ],
         "perHitTimesCollapsed": true,
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 8,
         "sourceBulletId": "1410590001",
         "sourceMontage": "FemaleM/Younuo/CommonAnim/AM_Attack02_Ex_LimitDodge.uasset",
         "montageCandidates": 1,
@@ -44077,6 +44214,7 @@
         ],
         "staminaCost": 0,
         "interruptLevel": 4,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1411200001",
         "sourceMontage": "MaleXL/Qiuyuan/CommonAnim/AM_Skill03.uasset",
         "montageCandidates": 2,
@@ -45870,8 +46008,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": 30,
-        "interruptLevel": 2,
+        "staminaCost": 0,
+        "interruptLevel": null,
         "sourceBulletId": "1413011006",
         "sourceMontage": "FemaleXL/Qingxiao/CommonAnim/AM_AirAttack02_End.uasset",
         "montageCandidates": 1,
@@ -47250,6 +47388,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1502009002",
         "sourceMontage": "FemaleM/Nvzhu/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 4,
@@ -49080,8 +49219,8 @@
             "at": 0.0005
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 4,
         "sourceBulletId": "1504085",
         "sourceMontage": "FemaleMS/Dengdeng/CommonAnim/AM_AirAttack_End_YEW.uasset",
         "montageCandidates": 1,
@@ -49483,8 +49622,8 @@
             "at": 0.0005
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 5,
+        "staminaCost": null,
+        "interruptLevel": null,
         "sourceBulletId": "1504084",
         "sourceMontage": "FemaleMS/Dengdeng/CommonAnim/AM_AirAttack_End_red.uasset",
         "montageCandidates": 1,
@@ -49833,8 +49972,8 @@
             "at": 0.302
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 2,
         "sourceBulletId": "1504120",
         "sourceMontage": "FemaleMS/Dengdeng/CommonAnim/AM_Attack01_plus.uasset",
         "montageCandidates": 1,
@@ -49909,8 +50048,8 @@
             "at": 1.224
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 2,
         "sourceBulletId": "1504121",
         "sourceMontage": "FemaleMS/Dengdeng/CommonAnim/AM_Attack02_plus.uasset",
         "montageCandidates": 1,
@@ -49957,8 +50096,8 @@
             "at": 0.8255
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 2,
         "sourceBulletId": "1504124",
         "sourceMontage": "FemaleMS/Dengdeng/CommonAnim/AM_Attack03_plus.uasset",
         "montageCandidates": 1,
@@ -49994,8 +50133,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 25,
+        "interruptLevel": 2,
         "sourceBulletId": "1504132",
         "sourceMontage": "FemaleMS/Dengdeng/CommonAnim/AM_Attack_Hold02_plus.uasset",
         "montageCandidates": 1,
@@ -52013,6 +52152,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "150760101",
         "sourceMontage": "FemaleXL/Zanni/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -52863,8 +53003,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 2,
         "sourceBulletId": "1508006003",
         "sourceMontage": "FemaleM/Qianxia/CommonAnim/AM_Attack_Ex2_Lv3.uasset",
         "montageCandidates": 6,
@@ -53011,8 +53151,8 @@
             "at": 0.067
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 2,
         "sourceBulletId": "1508006002",
         "sourceMontage": "FemaleM/Qianxia/CommonAnim/AM_Attack_Ex2_Lv2.uasset",
         "montageCandidates": 2,
@@ -53417,6 +53557,7 @@
         ],
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1508008003",
         "sourceMontage": "FemaleM/Qianxia/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -53534,6 +53675,7 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 10,
         "interruptLevel": 3,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1508003003",
         "sourceMontage": "FemaleM/Qianxia/CommonAnim/AM_Attack03_End.uasset",
         "montageCandidates": 2,
@@ -54676,7 +54818,8 @@
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
-        "interruptLevel": 3,
+        "interruptLevel": null,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1508402002",
         "sourceMontage": "FemaleM/Qianxia/CommonAnim/AM_Sp_Attack05_Ex.uasset",
         "montageCandidates": 5,
@@ -55484,6 +55627,7 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1509007002",
         "sourceMontage": "FemaleM/LinNai/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 2,
@@ -56096,8 +56240,8 @@
             "at": 0.56
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 9,
+        "staminaCost": 25,
+        "interruptLevel": 3,
         "isPhaseOnly": true,
         "sourceBulletId": "1509038002",
         "sourceMontage": "FemaleM/LinNai/CommonAnim/AM_AttackL02_F.uasset",
@@ -56241,8 +56385,8 @@
             "at": 0.1015
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 5,
+        "staminaCost": null,
+        "interruptLevel": null,
         "sourceBulletId": "1509038001",
         "sourceMontage": "FemaleM/LinNai/CommonAnim/AM_AttackL02_End.uasset",
         "montageCandidates": 1,
@@ -56279,6 +56423,7 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1509054002",
         "sourceMontage": "FemaleM/LinNai/CommonAnim/AM_AirAttack_End1.uasset",
         "montageCandidates": 2,
@@ -56846,6 +56991,7 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1509055001",
         "sourceMontage": "FemaleM/LinNai/CommonAnim/AM_AirAttack_EndE.uasset",
         "montageCandidates": 2,
@@ -58310,7 +58456,7 @@
           }
         ],
         "staminaCost": 0,
-        "interruptLevel": 5,
+        "interruptLevel": 2,
         "sourceBulletId": "151030503",
         "sourceMontage": "MaleXL/Luhesi/CommonAnim/AM_Weapon01_Attack04_End.uasset",
         "montageCandidates": 1,
@@ -58695,8 +58841,8 @@
             "at": 0.155
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 5,
         "sourceBulletId": "1511005001",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -58817,8 +58963,8 @@
             "at": 0.2165
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 30,
+        "interruptLevel": 3,
         "sourceBulletId": "1511326001",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Sp_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -59357,8 +59503,8 @@
             "at": 0.308
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 20,
+        "interruptLevel": 3,
         "sourceBulletId": "1511306001",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Sp_H_Attack02_End_2.uasset",
         "montageCandidates": 1,
@@ -59456,8 +59602,8 @@
             "at": 0.3335
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 4,
         "sourceBulletId": "1511100003",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Skill01_Ex.uasset",
         "montageCandidates": 1,
@@ -59497,7 +59643,7 @@
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
-        "interruptLevel": 2,
+        "interruptLevel": 6,
         "sourceBulletId": "1511102002",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Skill03_End.uasset",
         "montageCandidates": 1,
@@ -59544,8 +59690,8 @@
             "at": 1.0335
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 5,
         "sourceBulletId": "1511200200",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Skill05.uasset",
         "montageCandidates": 1,
@@ -59579,8 +59725,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 10,
         "sourceBulletId": "1511400000",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Burst01_Ex.uasset",
         "montageCandidates": 1,
@@ -59614,8 +59760,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 10,
         "sourceBulletId": "1511400010",
         "sourceMontage": "FemaleM/Lucy/CommonAnim/AM_Burst01_Ex.uasset",
         "montageCandidates": 1,
@@ -59773,8 +59919,13 @@
           "nextAttAt": 0.3995,
           "resolvesAt": 0.2667
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "151240011",
+            "at": 0.267
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
         "interruptLevel": 2,
         "sourceBulletId": "151240011",
@@ -59827,7 +59978,7 @@
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "151240022",
-            "bulletName": null,
+            "bulletName": "(判定)普攻2-2多段",
             "hitStopSeconds": 0
           },
           {
@@ -59839,7 +59990,7 @@
             "freezeTime": null,
             "hitTimes": null,
             "bulletId": "151240021",
-            "bulletName": null,
+            "bulletName": "(判定)普攻2-1",
             "chosen": true,
             "hitStopSeconds": 0
           }
@@ -59852,24 +60003,39 @@
         "stepDuration": 0.6,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
+        "freezeAnimationTime": null,
         "nextAttAt": 0.6,
         "nextAttDuration": 0.6667,
         "skillEndAt": 1.2667,
         "idleReturnAt": 8,
         "sequenceLength": 8.4,
-        "staminaCost": 0,
-        "interruptLevel": 2,
         "hitTimes": null,
         "hitCount": 0,
-        "sourceSkillId": "15124003",
-        "sourceSkillName": "普通攻击3",
-        "sourceSkillGenre": "basic",
+        "damageAt": [
+          0.2333
+        ],
+        "resolvesAt": 0.2333,
+        "firstDamageAt": 0.2333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.6,
+          "nextAttAt": 0.6,
+          "resolvesAt": 0.2333
+        },
+        "perHitTimes": [
+          {
+            "damageId": "151240032",
+            "at": 0.3335
+          }
+        ],
+        "perHitTimesCollapsed": true,
+        "staminaCost": 0,
+        "interruptLevel": 2,
+        "sourceBulletId": "151240031",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack03.uasset",
+        "montageCandidates": 1,
         "freezeClass": "minor",
-        "hitStopSeconds": null,
-        "hitStopReason": "noMontage",
-        "perHitTimes": null,
-        "perHitTimeReason": "noMontage",
-        "route": "skillRow",
+        "route": "bulletChain",
         "provenance": "extracted"
       },
       "basic_4": {
@@ -59931,10 +60097,14 @@
           "nextAttAt": 0.4,
           "resolvesAt": 0.0667
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": 0,
-        "interruptLevel": 5,
+        "perHitTimes": [
+          {
+            "damageId": "151260012",
+            "at": 0.167
+          }
+        ],
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "151260012",
         "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -59943,14 +60113,14 @@
         "provenance": "extracted"
       },
       "basic_dodge_counter": {
-        "stepDuration": 0.6,
+        "stepDuration": 0.4333,
         "stepDurationRule": "nextAtt",
         "freezeTime": null,
         "freezeAnimationTime": null,
-        "nextAttAt": 0.6,
-        "nextAttDuration": 0.6667,
-        "skillEndAt": 1.2667,
-        "idleReturnAt": 8,
+        "nextAttAt": 0.4333,
+        "nextAttDuration": 1.4,
+        "skillEndAt": 1.8333,
+        "idleReturnAt": 7.9971,
         "sequenceLength": 8.4,
         "hitTimes": null,
         "hitCount": 0,
@@ -59961,16 +60131,21 @@
         "firstDamageAt": 0.2333,
         "hitStopSeconds": 0,
         "montageTimes": {
-          "stepDuration": 0.6,
-          "nextAttAt": 0.6,
+          "stepDuration": 0.4333,
+          "nextAttAt": 0.4333,
           "resolvesAt": 0.2333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "151240031",
+            "at": 0.3335
+          }
+        ],
+        "perHitTimesCollapsed": true,
         "staminaCost": 0,
-        "interruptLevel": 2,
-        "sourceBulletId": "151240031",
-        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack03.uasset",
+        "interruptLevel": 7,
+        "sourceBulletId": "1512400313",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Attack03_Counter.uasset",
         "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
@@ -60001,13 +60176,50 @@
           "nextAttAt": 0.6667,
           "resolvesAt": 0.5
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "151260011",
+            "at": 0.5
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 5,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "151260011",
         "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Skill01_1.uasset",
-        "montageCandidates": 1,
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleMS/Lili/CommonAnim/AM_Skill01_1.uasset",
+            "stepDuration": 0.6667,
+            "nextAttAt": 0.6667,
+            "nextAttDuration": 1,
+            "skillEndAt": 1.1667,
+            "freezeTime": null,
+            "hitTimes": [
+              0.5
+            ],
+            "bulletId": "151260011",
+            "bulletName": "(判定)共鸣技能范围伤害",
+            "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleMS/Lili/CommonAnim/AM_Skill01_2.uasset",
+            "stepDuration": 0.6667,
+            "nextAttAt": 0.6667,
+            "nextAttDuration": 1,
+            "skillEndAt": 1.1667,
+            "freezeTime": null,
+            "hitTimes": [
+              0.5
+            ],
+            "bulletId": "1512600112",
+            "bulletName": "(判定)共鸣技能范围伤害黑",
+            "hitStopSeconds": 0
+          }
+        ],
         "freezeClass": "minor",
         "route": "bulletChain",
         "provenance": "extracted"
@@ -60037,12 +60249,110 @@
           "nextAttAt": 0.6667,
           "resolvesAt": 0.5
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "151260011",
+            "at": 0.5
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 5,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "151260011",
         "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Skill01_1.uasset",
+        "montageCandidates": 2,
+        "stepDurationSpread": 0,
+        "variants": [
+          {
+            "montage": "FemaleMS/Lili/CommonAnim/AM_Skill01_1.uasset",
+            "stepDuration": 0.6667,
+            "nextAttAt": 0.6667,
+            "nextAttDuration": 1,
+            "skillEndAt": 1.1667,
+            "freezeTime": null,
+            "hitTimes": [
+              0.5
+            ],
+            "bulletId": "151260011",
+            "bulletName": "(判定)共鸣技能范围伤害",
+            "chosen": true,
+            "hitStopSeconds": 0
+          },
+          {
+            "montage": "FemaleMS/Lili/CommonAnim/AM_Skill01_2.uasset",
+            "stepDuration": 0.6667,
+            "nextAttAt": 0.6667,
+            "nextAttDuration": 1,
+            "skillEndAt": 1.1667,
+            "freezeTime": null,
+            "hitTimes": [
+              0.5
+            ],
+            "bulletId": "1512600112",
+            "bulletName": "(判定)共鸣技能范围伤害黑",
+            "hitStopSeconds": 0
+          }
+        ],
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "intro_first_bloom": {
+        "stepDuration": 0.7333,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": 0.7333,
+        "bulletHoldTime": 0.7332,
+        "nextAttAt": 0.7333,
+        "nextAttDuration": 1.2667,
+        "skillEndAt": 2,
+        "idleReturnAt": 6.1667,
+        "sequenceLength": 6.5,
+        "hitTimes": null,
+        "hitCount": 0,
+        "damageAt": [
+          0.0001,
+          0.2667
+        ],
+        "resolvesAt": 0.2667,
+        "firstDamageAt": 0.0001,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 0.7333,
+          "nextAttAt": 0.7333,
+          "resolvesAt": 0.2667
+        },
+        "perHitTimes": [
+          {
+            "damageId": "151280012",
+            "at": 0.1005
+          },
+          {
+            "damageId": "151280013",
+            "at": 0.267
+          },
+          {
+            "damageId": "151280013",
+            "at": 0.367
+          },
+          {
+            "damageId": "151280013",
+            "at": 0.467
+          }
+        ],
+        "perHitTimesCollapsed": true,
+        "staminaCost": 0,
+        "interruptLevel": 11,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0,
+              "duration": 0.7333
+            }
+          ]
+        },
+        "sourceBulletId": "1512400213",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_QTE.uasset",
         "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
@@ -60074,8 +60384,12 @@
           "nextAttAt": 1.3667,
           "resolvesAt": 1.3333
         },
-        "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimes": [
+          {
+            "damageId": "151280022",
+            "at": 1.4335
+          }
+        ],
         "staminaCost": 0,
         "interruptLevel": 11,
         "switchBehavior": {
@@ -60088,6 +60402,48 @@
         },
         "sourceBulletId": "151280022",
         "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_Burst01_QTE.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_woven_fairytale": {
+        "stepDuration": 5.3,
+        "stepDurationRule": "sequenceLength",
+        "freezeTime": 0.9333,
+        "freezeAnimationTime": 0.9335,
+        "bulletHoldTime": 0.9332,
+        "nextAttAt": null,
+        "nextAttDuration": null,
+        "skillEndAt": null,
+        "idleReturnAt": null,
+        "sequenceLength": 5.3,
+        "hitTimes": [
+          0.0001,
+          0.5667,
+          1.1667,
+          1.4666
+        ],
+        "hitCount": 4,
+        "damageAt": [
+          1.1667,
+          1.4666
+        ],
+        "resolvesAt": 1.4666,
+        "firstDamageAt": 1.1667,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 5.3,
+          "nextAttAt": null,
+          "resolvesAt": 1.4666
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "lateHit",
+        "staminaCost": 0,
+        "interruptLevel": 3,
+        "isPhaseOnly": true,
+        "sourceBulletId": "1512500181",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_ChargeAttack01.uasset",
         "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
@@ -60120,12 +60476,100 @@
           "resolvesAt": 0.5061
         },
         "perHitTimes": null,
-        "perHitTimeReason": "hitCountMismatch",
+        "perHitTimeReason": "lateHit",
         "staminaCost": 0,
         "interruptLevel": 3,
         "isPhaseOnly": true,
         "sourceBulletId": "151250022",
         "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_ChargeAttack02.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_fairytale_s_finale": {
+        "stepDuration": 1,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1,
+        "nextAttDuration": 6.5,
+        "skillEndAt": 1,
+        "idleReturnAt": null,
+        "sequenceLength": 7.5,
+        "hitTimes": [
+          0.1333
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.1333
+        ],
+        "resolvesAt": 0.1333,
+        "firstDamageAt": 0.1333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 1,
+          "nextAttAt": 1,
+          "resolvesAt": 0.1333
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 6,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0,
+              "duration": 0.1335
+            }
+          ]
+        },
+        "sourceBulletId": "151250025",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_AirAttack_End_2.uasset",
+        "montageCandidates": 1,
+        "freezeClass": "minor",
+        "route": "bulletChain",
+        "provenance": "extracted"
+      },
+      "forte_heavy_phantasm_s_end": {
+        "stepDuration": 1,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "freezeAnimationTime": null,
+        "nextAttAt": 1,
+        "nextAttDuration": 6.5,
+        "skillEndAt": 1,
+        "idleReturnAt": null,
+        "sequenceLength": 7.5,
+        "hitTimes": [
+          0.1333
+        ],
+        "hitCount": 1,
+        "damageAt": [
+          0.1333
+        ],
+        "resolvesAt": 0.1333,
+        "firstDamageAt": 0.1333,
+        "hitStopSeconds": 0,
+        "montageTimes": {
+          "stepDuration": 1,
+          "nextAttAt": 1,
+          "resolvesAt": 0.1333
+        },
+        "perHitTimes": null,
+        "perHitTimeReason": "hitCountMismatch",
+        "staminaCost": 0,
+        "interruptLevel": 6,
+        "switchBehavior": {
+          "cannotSwitch": [
+            {
+              "from": 0,
+              "duration": 0.1335
+            }
+          ]
+        },
+        "sourceBulletId": "151250025",
+        "sourceMontage": "FemaleMS/Lili/CommonAnim/AM_AirAttack_End_2.uasset",
         "montageCandidates": 1,
         "freezeClass": "minor",
         "route": "bulletChain",
@@ -60408,6 +60852,7 @@
         ],
         "staminaCost": 20,
         "interruptLevel": 4,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1513201001",
         "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End.uasset",
         "montageCandidates": 2,
@@ -60553,6 +60998,7 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 20,
         "interruptLevel": 4,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1513201001",
         "sourceMontage": "FemaleMS/Luxier/CommonAnim/AM_Attack_Hold01_End.uasset",
         "montageCandidates": 2,
@@ -61379,8 +61825,8 @@
             "at": 0.072
           }
         ],
-        "staminaCost": 30,
-        "interruptLevel": 6,
+        "staminaCost": null,
+        "interruptLevel": null,
         "sourceBulletId": "1601005001",
         "sourceMontage": "FemaleM/Taohua/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -62978,6 +63424,7 @@
         "chainStage": {
           "stage": 5
         },
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1603005002",
         "sourceMontage": "FemaleM/Chun/CommonAnim/AM_Attack05_End.uasset",
         "montageCandidates": 2,
@@ -63574,6 +64021,7 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 0,
         "interruptLevel": 4,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "1603011005",
         "sourceMontage": "FemaleM/Chun/CommonAnim/AM_Skill02_End.uasset",
         "montageCandidates": 2,
@@ -64226,8 +64674,11 @@
             "at": 0.112
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 2,
+        "staminaCost": 30,
+        "interruptLevel": 6,
+        "chainStage": {
+          "stage": 4
+        },
         "sourceBulletId": "1604006001",
         "sourceMontage": "FemaleM/DarkNvzhu/CommonAnim/AM_AirAttack_End.uasset",
         "montageCandidates": 3,
@@ -64946,8 +65397,11 @@
             "at": 0.112
           }
         ],
-        "staminaCost": 0,
-        "interruptLevel": 2,
+        "staminaCost": 30,
+        "interruptLevel": 6,
+        "chainStage": {
+          "stage": 4
+        },
         "sourceBulletId": "1604006002",
         "sourceMontage": "FemaleM/DarkNvzhu/CommonAnim/AM_Ex_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -65699,8 +66153,8 @@
             "at": 0.0005
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 6,
         "sourceBulletId": "1606012001",
         "sourceMontage": "FemaleS/Luokeke/CommonAnim/AM_AirAttack01Pro_End_02_lv1.uasset",
         "montageCandidates": 2,
@@ -65778,8 +66232,8 @@
             "at": 0.0005
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 6,
         "sourceBulletId": "1606012002",
         "sourceMontage": "FemaleS/Luokeke/CommonAnim/AM_AirAttack01Pro_End_02_LV2.uasset",
         "montageCandidates": 2,
@@ -65857,8 +66311,8 @@
             "at": 0.0005
           }
         ],
-        "staminaCost": null,
-        "interruptLevel": null,
+        "staminaCost": 0,
+        "interruptLevel": 6,
         "sourceBulletId": "1606012003",
         "sourceMontage": "FemaleS/Luokeke/CommonAnim/AM_AirAttack01Pro_End_02_LV3.uasset",
         "montageCandidates": 2,
@@ -66224,7 +66678,7 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": 0,
+        "staminaCost": 30,
         "interruptLevel": 6,
         "sourceBulletId": "1607102002",
         "sourceMontage": "FemaleXL/Kanteleila/CommonAnim/AM_AirAttack_End.uasset",
@@ -66895,8 +67349,8 @@
         },
         "perHitTimes": null,
         "perHitTimeReason": "hitCountMismatch",
-        "staminaCost": 0,
-        "interruptLevel": 6,
+        "staminaCost": 30,
+        "interruptLevel": 3,
         "sourceBulletId": "1607102102",
         "sourceMontage": "FemaleXL/Kanteleila/CommonAnim/AM_Sp_AirAttack_End.uasset",
         "montageCandidates": 1,
@@ -67485,8 +67939,8 @@
             "at": 0.2
           }
         ],
-        "staminaCost": 25,
-        "interruptLevel": 9,
+        "staminaCost": 30,
+        "interruptLevel": 6,
         "sourceBulletId": "1608006001",
         "sourceMontage": "FemaleM/Fuluoluo/CommonAnim/AM_AirAttack01_End.uasset",
         "montageCandidates": 1,
@@ -68352,18 +68806,20 @@
         "provenance": "extracted"
       },
       "midair_azure_sword_stance": {
-        "stepDuration": 0.533333,
-        "stepDurationRule": "sequenceLength",
+        "stepDuration": 0.3,
+        "stepDurationRule": "nextAtt",
         "freezeTime": null,
-        "nextAttAt": null,
-        "nextAttDuration": null,
-        "skillEndAt": null,
+        "nextAttAt": 0.3,
+        "nextAttDuration": 0.5,
+        "skillEndAt": 0.6667,
         "idleReturnAt": null,
         "sequenceLength": 0.533333,
         "staminaCost": 30,
         "interruptLevel": 6,
-        "hitTimes": null,
-        "hitCount": 0,
+        "hitTimes": [
+          0.0333
+        ],
+        "hitCount": 1,
         "sourceSkillId": "1610031",
         "sourceSkillName": "【下落攻击】硬剑-下落攻击",
         "sourceSkillGenre": "basic",
@@ -68404,8 +68860,9 @@
         "perHitTimeReason": "hitCountMismatch",
         "staminaCost": 30,
         "interruptLevel": 6,
+        "disambiguatedBySkillRow": true,
         "sourceBulletId": "161013101",
-        "sourceMontage": "FemaleM/Xuanling/CommonAnim/AM_AirAttack_End01.uasset",
+        "sourceMontage": "FemaleM/Xuanling/CommonAnim/AM_AirAttack_End02.uasset",
         "montageCandidates": 2,
         "stepDurationSpread": 0,
         "variants": [
@@ -68421,7 +68878,6 @@
             ],
             "bulletId": "161013101",
             "bulletName": "【下落攻击】软剑-下落攻击",
-            "chosen": true,
             "hitStopSeconds": 0.0547
           },
           {
@@ -68436,6 +68892,7 @@
             ],
             "bulletId": "161013101",
             "bulletName": "【下落攻击】软剑-下落攻击",
+            "chosen": true,
             "hitStopSeconds": 0.0547
           }
         ],

@@ -12,8 +12,8 @@
  *  1. Every key it names is a real autoSkillMap key. A join that resolves to a
  *     key nothing can cast is worse than a refusal, because it looks resolved.
  *  2. The anchors the routes were verified against still hold — in particular
- *     Lupa's 1207513/1207612, which the montage route SWAPS and the damage-id
- *     route separates by exact id.
+ *     Lupa's 1207513/1207612, which the damage-id prefix crosses and the
+ *     damage their own animations fire tells apart (#166).
  *  3. `genre` is not a skillType. The table records DT_SkillInfo's own
  *     SkillGenre for provenance; its ordinals are not the damage-type tag's,
  *     and it restates the LABEL, not the mechanic. The impurity is asserted
@@ -28,7 +28,7 @@ const dataset = JSON.parse(readFileSync(new URL('../data/wuwa-data.json', import
 let passed = 0, failed = 0;
 function assert(name, cond) { if (cond) passed++; else { failed++; console.error(`  ✗ FAIL: ${name}`); } }
 
-const ROUTES = ['damageId', 'montage', 'genreSingleton'];
+const ROUTES = ['firedDamage', 'damageId', 'montage', 'genreSingleton'];
 const entries = [];
 for (const [rid, rows] of Object.entries(join.resonators))
     for (const [skillId, entry] of Object.entries(rows)) entries.push({ rid, skillId, ...entry });
@@ -68,11 +68,13 @@ for (const [rid, rows] of Object.entries(join.resonators))
     assert('1508600 -> intro, and only the montage route reaches it',
         keyOf('1508', '1508600').join() === 'intro' && routeOf('1508', '1508600') === 'montage');
 
-    // Lupa: the montage route swaps these two; exact ids separate them.
-    assert('1207513 -> dance_with_the_wolf_climax (NOT swapped)',
-        keyOf('1207', '1207513').join() === 'forte_heavy_dance_with_the_wolf_climax');
-    assert('1207612 -> dance_with_the_wolf (NOT swapped)',
-        keyOf('1207', '1207612').join() === 'forte_heavy_dance_with_the_wolf');
+    // A row id can prefix ANOTHER skill's damage ids (#166): the game names
+    // 1207513 "not the Liberation version", and its animation fires 1207612xx.
+    assert('1207513 -> dance_with_the_wolf, whose damage its animation fires',
+        keyOf('1207', '1207513').join() === 'forte_heavy_dance_with_the_wolf' && routeOf('1207', '1207513') === 'firedDamage');
+    assert('1207612 -> dance_with_the_wolf_climax',
+        keyOf('1207', '1207612').join() === 'forte_heavy_dance_with_the_wolf_climax');
+    assert('1103100, Baizhi\'s plunge, is not her basics', keyOf('1103', '1103100').join() === 'midair_mid_air_attack');
 
     // Qingxiao: two rows prefix her Basic 1 ids; the genre picks the owner (#128).
     assert('1413010 -> basic_stringblade_1 by damage id',
@@ -133,7 +135,8 @@ for (const [rid, rows] of Object.entries(join.resonators))
     // route regressed or an input moved, both of which must be looked at.
     assert('gauge-income cast rows resolved >= 165', join.coverage.gaugeIncomeResolved >= 165);
     assert('gauge-income rows resolved to a single key >= 146', join.coverage.gaugeIncomeUniqueKey >= 146);
-    assert('damage-id route resolves >= 713 rows', join.coverage.byRoute.damageId >= 713);
+    assert('damage-id routes resolve >= 713 rows',
+        join.coverage.byRoute.damageId + join.coverage.byRoute.firedDamage >= 713);
 }
 
 console.log(`\nskill-join: ${passed} passed, ${failed} failed`);

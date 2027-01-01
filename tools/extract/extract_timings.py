@@ -129,27 +129,13 @@ def pair(uasset_path):
 # --------------------------------------------------------------------------
 def montage_names_from_row(row):
     """Pull montage asset references out of a DT_SkillInfo row."""
-    out = []
+    paths = []
     for field in ('Animations', 'MontagePaths'):
-        v = row.get(field)
-        if isinstance(v, list):
-            for el in v:
-                if isinstance(el, str) and '/Game/' in el:
-                    out.append(el)
-                elif isinstance(el, dict):
-                    for k, vv in el.items():
-                        if k.startswith('__'):
-                            continue
-                        if isinstance(k, str) and '/Game/' in k:
-                            out.append(k)
-                        elif isinstance(vv, str) and '/Game/' in vv:
-                            out.append(vv)
-    seen, uniq = set(), []
-    for p in out:
-        if p not in seen:
-            seen.add(p)
-            uniq.append(p)
-    return uniq
+        value = row.get(field) or []
+        if not isinstance(value, list):
+            raise ValueError(f'{field} did not decode: {value}')
+        paths += [path for path in value if '/Game/' in path]
+    return list(dict.fromkeys(paths))
 
 
 def extract(root, verbose=True):
@@ -261,7 +247,6 @@ def extract(root, verbose=True):
                 'provenance': 'extracted',
             }
 
-            timings = []
             for gp in montage_names_from_row(row):
                 referenced.add(gp.split('.')[0].lower())
                 fs = resolve_game_path(gp, index)
@@ -283,13 +268,17 @@ def extract(root, verbose=True):
                         else:
                             rec['timeline'] = t['derived']
                             rec['sequence_length_s'] = t['sequence_length_s']
-                            timings.append(t['derived'])
                 else:
                     rec['error'] = 'montage not found in tree'
                 entry['montages'].append(rec)
 
-            if timings:
-                entry['timing'] = merge_timings(timings)
+            # A simple-mode skill plays index 0; an ability can name another (#148).
+            # A plunge lists its start and fall first: its landing is the timed animation.
+            if entry['montages']:
+                montages = entry['montages']
+                landing = montages[0]['game_path'].replace('AirAttack_Start', 'AirAttack_End')
+                timed = next((montage for montage in montages if montage['game_path'] == landing), montages[0])
+                entry['timing'] = timed.get('timeline')
             res['skills'][str(row_id)] = entry
 
     # montages present on disk but never referenced by any DT_SkillInfo
@@ -328,28 +317,6 @@ def extract(root, verbose=True):
                     'ended at 0.63s). Use skill_end_s / actionable_at_s.'),
     }
     return result
-
-
-def merge_timings(timings):
-    """A skill may reference several montages; combine conservatively."""
-    if len(timings) == 1:
-        return timings[0]
-    hits = sorted({h for t in timings for h in (t.get('hit_times_s') or [])})
-    freeze = [t.get('freeze_total_s') for t in timings if t.get('freeze_total_s')]
-    cancels = [t.get('cancel_window_opens_s') for t in timings
-               if t.get('cancel_window_opens_s') is not None]
-    ends = [t.get('skill_end_s') for t in timings if t.get('skill_end_s') is not None]
-    acts = [t.get('actionable_at_s') for t in timings
-            if t.get('actionable_at_s') is not None]
-    return {
-        'hit_times_s': hits or None,
-        'hit_count': len(hits),
-        'freeze_total_s': max(freeze) if freeze else None,
-        'cancel_window_opens_s': min(cancels) if cancels else None,
-        'skill_end_s': max(ends) if ends else None,
-        'actionable_at_s': min(acts) if acts else None,
-        '_merged_from': len(timings),
-    }
 
 
 def write_report(res, path):

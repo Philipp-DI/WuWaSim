@@ -43,14 +43,14 @@ const ELEMENT_ID_BY_NAME = Object.freeze({ glacio: 1, fusion: 2, electro: 3, aer
 // Canonical status keys (underscore form — matches resonance-mode keys).
 export const STATUS_KEYS = Object.freeze([
     'glacio_chafe', 'fusion_burst', 'aero_erosion', 'electro_flare',
-    'spectro_frazzle', 'havoc_bane', 'tune_rupture', 'tune_strain',
+    'spectro_frazzle', 'havoc_bane', 'tune_rupture', 'tune_strain', 'tune_concord',
 ]);
 
 // Space form (kit/condition text) ↔ underscore key.
 const SPACE_OF = Object.freeze({
     glacio_chafe: 'glacio chafe', fusion_burst: 'fusion burst', aero_erosion: 'aero erosion',
     electro_flare: 'electro flare', spectro_frazzle: 'spectro frazzle', havoc_bane: 'havoc bane',
-    tune_rupture: 'tune rupture', tune_strain: 'tune strain',
+    tune_rupture: 'tune rupture', tune_strain: 'tune strain', tune_concord: 'tune concord',
 });
 export const statusSpaceForm = (key) => SPACE_OF[key] ?? String(key).replace(/_/g, ' ');
 export const statusKeyForm = (name) => String(name).trim().toLowerCase().replace(/\s+/g, '_');
@@ -78,6 +78,7 @@ export const NEGATIVE_STATUS_DEFS = Object.freeze({
     // Tune Break — gating-only (no DoT model); generous cap, no decay model.
     tune_rupture:   { element: null, maxStacks: 10, stackDecayS: null, resetOnMax: false, gatingOnly: true, defReductionPerStack: 0 },
     tune_strain:    { element: null, maxStacks: 10, stackDecayS: null, resetOnMax: false, gatingOnly: true, defReductionPerStack: 0 },
+    tune_concord:   { element: null, maxStacks: 10, stackDecayS: null, resetOnMax: false, gatingOnly: true, defReductionPerStack: 0 },
 });
 
 /**
@@ -1592,6 +1593,16 @@ export const STATUS_APPLY_RULES = Object.freeze({
         durationS: 24,
         keys: ['forte_heavy_flashing_thunder_spell_harmony'],
     }],
+    // Anna's two Resonance Modes state one list: "when [Intro Skill - Thornrose Bloodrite], [Basic
+    // Attack - Crescent Moon Waltz Stage 3], [… Stage 4], … deals DMG, Anna inflicts [Tune Concord - Shifting]".
+    1213: ['tune_rupture', 'tune_concord'].map(status => ({
+        status,
+        mode: status,
+        stacks: 1,
+        icdSeconds: 0,
+        keys: ['intro', 'basic_crescent_moon_waltz_3', 'basic_crescent_moon_waltz_4', 'forte_heavy_pyre_of_desire',
+            'skill_voracity_thorncage', 'forte_heavy_voracity_eclipse', 'forte_heavy_voracity_evernight', 'liberation'],
+    })),
     // Both Resonance Modes state the one list: "inflict [Tune Rupture - Shifting]/[Fusion Burst] when
     // the following skills deal damage" (#136).
     1210: ['fusion_burst', 'tune_rupture'].flatMap(status => [{

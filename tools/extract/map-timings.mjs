@@ -689,7 +689,8 @@ function leadInPhase(chosen, candidates) {
 }
 
 /**
- * The montage assets the DT_SkillInfo row for these hit ids references.
+ * The candidate each DT_SkillInfo row behind these hit ids plays: the first
+ * one in the row's montage list (the client's default index is 0).
  *
  * Used only to DISAMBIGUATE between bullet-chain candidates, never to supply a
  * timing. One damage id is sometimes dealt by several genuinely different
@@ -700,19 +701,23 @@ function leadInPhase(chosen, candidates) {
  * one. This is the row route's one genuine advantage over the chain, so the two
  * are combined rather than ranked.
  */
-function rowMontageAssets(hitIds, formulaType) {
-    const assets = new Set();
+function rowNamedCandidates(hitIds, formulaType, distinct) {
+    const named = new Set();
     for (const hitId of hitIds) {
         const rawRid = hitId.slice(0, 4);
         const genreByRowId = rowGenresFor(rawRid);
         if (!genreByRowId) continue;
         const rowId = resolveSkillId(hitId, genreByRowId, formulaType);
         if (!rowId) continue;
-        for (const montage of timingData.resonators[rawRid].skills[rowId].montages ?? []) {
-            if (montage.asset) assets.add(montage.asset);
+        for (const { asset } of timingData.resonators[rawRid].skills[rowId].montages) {
+            const candidate = distinct.find(source => assetNameOf(source.montage) === asset);
+            if (candidate) {
+                named.add(candidate);
+                break;
+            }
         }
     }
-    return assets;
+    return [...named];
 }
 
 function assetNameOf(path) {
@@ -752,7 +757,7 @@ function freezeClassFor(rid, skillKey) {
  * animation the chain never offered — often the `_Start` phase deliberately
  * filtered out — which is not evidence against the ranked pick.
  */
-function chooseCandidate(distinct, rowAssets, pinned, isHold) {
+function chooseCandidate(distinct, namedByRow, pinned, isHold) {
     if (pinned) {
         const match = distinct.find(source => source.montage === pinned.montage);
         // A pin that matches nothing is a stale curated entry, not a silent
@@ -768,8 +773,6 @@ function chooseCandidate(distinct, rowAssets, pinned, isHold) {
         const loop = distinct.find(source => /_Loop\d*$/i.test(assetNameOf(source.montage)));
         if (loop) return { chosen: loop, byHold: true };
     }
-    const namedByRow = distinct.filter(
-        source => rowAssets.has(assetNameOf(source.montage)));
     return namedByRow.length === 1
         ? { chosen: namedByRow[0], bySkillRow: distinct.length > 1 }
         : { chosen: distinct[0], bySkillRow: false };
@@ -834,7 +837,6 @@ function bulletChainEntry(hitIds, rid, skillKey) {
     const usable = candidates.filter(source => animationDurationFromTiming(toTiming(source)) != null);
     if (!usable.length) return null;
     const formulaType = formulaTypeOf(rid, skillKey);
-    const rowAssets = rowMontageAssets(hitIds, formulaType);
 
     const byMontage = new Map();
     for (const candidate of usable) {
@@ -844,7 +846,8 @@ function bulletChainEntry(hitIds, rid, skillKey) {
     const { ranked: distinct, hasTerminal } = rankCandidates(all);
     const pinned = overrides.pinnedMontage?.[rid]?.[skillKey];
     const isHold = holdKeys.has(`${rid}|${skillKey}`);
-    const { chosen, bySkillRow, byPin, byHold } = chooseCandidate(distinct, rowAssets, pinned, isHold);
+    const { chosen, bySkillRow, byPin, byHold } = chooseCandidate(
+        distinct, rowNamedCandidates(hitIds, formulaType, distinct), pinned, isHold);
     const timing = toTiming(chosen);
     const times = distinct.map(source => animationDurationFromTiming(toTiming(source)));
     const leadIn = leadInPhase(chosen, all);

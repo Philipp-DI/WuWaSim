@@ -189,9 +189,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const jianxin = resourceDefsForResonator(1405, dataset);
     assert('an uncurated gauge is named by its channel', jianxin.length === 1 && jianxin[0].name === 'SpecialEnergy1');
     assert('and takes its cap and casts from the game',
-        jianxin[0]?.cap === 120 && jianxin[0]?.gains?.skill_chi_parry_damage === 25
+        jianxin[0]?.cap === 120 && jianxin[0]?.gains?.skill_chi_counter_damage === 25
         && jianxin[0]?.spend?.forte_heavy_yielding_pull_damage === 120);
-    const levels = computeResourceTimeline(['skill_chi_parry_damage', 'forte_heavy_yielding_pull_damage', 'basic_1'], jianxin)
+    const levels = computeResourceTimeline(['skill_chi_counter_damage', 'forte_heavy_yielding_pull_damage', 'basic_1'], jianxin)
         .get('specialenergy1');
     assert('and walks like any other gauge', JSON.stringify(levels) === JSON.stringify([0, 25, 0]));
 
@@ -218,6 +218,12 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         .find(gauge => gauge.channel === 1)?.hitGains?.skill_feral_fang;
     assert(`a chain-tagged hit grant is withheld below its chain (S0 ${feralFang(0)}, S6 ${feralFang(6)})`,
         feralFang(0) === undefined && feralFang(6) === 10000);
+
+    // Zani's Breakthrough lands id 150710102 seven times over two bullets that share it: 15 + 7 x 10.
+    // Lily's counter and Basic 3 are paid by her own bullets, unread until #163.
+    const hitGainsOf = resonatorId => resourceDefsForResonator(resonatorId, dataset).find(gauge => gauge.channel === 1)?.hitGains;
+    assert('bullets that share a damage id pay its hits once', hitGainsOf(1507)?.basic_breakthrough === 85);
+    assert('Lily: dodge counter +133, Basic 3 +72', hitGainsOf(1512)?.basic_dodge_counter === 133 && hitGainsOf(1512)?.basic_3 === 72);
 }
 
 // ── Income on a damage instance (damage table SpecialEnergy1..5, #18) ──────

@@ -80,6 +80,12 @@ The row before this change, verbatim:
 
 Superseded phrase, verbatim (2026-12-31, #175): "no bullet or a `Condition` ⇒ `damageEnergyRefused`."
 
+### 2027-01-01 — sentence moved out for length (#166)
+
+Verbatim; the row "A gauge can open, close and feed a state, or refill on its own clock" states the same:
+
+`fromConsumed` + `stackSeconds`: a gauge fed by another's spend (Camellya's Crimson Bud).
+
 ## A missing STATE is not one missing clause, and an aggregate is not a cause
 
 ### 2026-10-07 — condensed to current truth

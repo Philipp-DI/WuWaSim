@@ -54,8 +54,10 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('Lucy (6% of CURRENT HP) and Carlotta (none) do not', canSatisfyCondition(resoOf(1511), d, meow) === false
         && canSatisfyCondition(resoOf(1107), d, meow) === false);
     const thorns = d.sonatas.find(sonata => sonata.name === 'Thorns of Ambition').tiers.find(tier => tier.pieces === 5).effect;
-    assert('nobody satisfies Thorns of Ambition while Tune Concord is unmodelled (#164)',
-        d.resonators.every(resonator => canSatisfyCondition(resonator, d, thorns) === false));
+    const wearers = d.resonators.flatMap(resonator => (resonator.resonanceModes?.map(({ key }) => key) ?? [null])
+        .filter(mode => canSatisfyCondition(resonator, d, thorns, null, mode)).map(mode => `${resonator.id} ${mode}`));
+    assert('only Anna in Tune Concord satisfies Thorns of Ambition: Lucielle names the status and inflicts none (#164)',
+        wearers.join() === '1213 tune_concord');
     const desire = d.weapons.find(weapon => weapon.name === "Nightmare's Desire").effect;
     assert('a condition that also accepts Tune Rupture still holds for Anna', canSatisfyCondition(resoOf(1213), d, desire) === true);
 }

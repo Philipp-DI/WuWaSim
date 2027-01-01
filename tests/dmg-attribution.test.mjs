@@ -114,7 +114,7 @@ const rowsOfKey = (resonatorId, key) => {
 
     // Every stated attribution is a real bucket name, and never `forte_*` —
     // Forte is provenance, not a damage type (the same boundary formulaType has).
-    const VALID = new Set(['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo', 'tune_rupture']);
+    const VALID = new Set(['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo', 'tune_rupture', 'tune_concord']);
     const bad = [];
     for (const resonator of dataset.resonators) {
         for (const row of rowsFor(resonator.id)) {

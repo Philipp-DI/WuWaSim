@@ -37,12 +37,6 @@ export const MARK_APPLY_RULES = Object.freeze({
     // are each "dealing Spectro DMG and inflicting [Hack - Shifting]".
     1511: [{ status: 'hack_shifting', stacks: 1, icdSeconds: 0, keys: [
         'heavy_multithreading', 'skill_payload_charge', 'skill_deadlock'] }],
-    // "While in [Resonance Mode - Tune Concord], when [Intro Skill - Thornrose
-    // Bloodrite], [Basic Attack - Crescent Moon Waltz Stage 3], [… Stage 4], … deals
-    // DMG, Anna inflicts [Tune Concord - Shifting]"
-    1213: [{ status: 'tune_concord', stacks: 1, icdSeconds: 0, mode: 'tune_concord', keys: [
-        'intro', 'basic_crescent_moon_waltz_3', 'basic_crescent_moon_waltz_4', 'forte_heavy_pyre_of_desire',
-        'skill_voracity_thorncage', 'forte_heavy_voracity_eclipse', 'forte_heavy_voracity_evernight', 'liberation'] }],
 });
 
 /** Can the engine time every trigger in this list for this wielder? */
@@ -103,7 +97,7 @@ export function triggerEventsOf({ build, dataset, segments, inflictsOf }) {
     const resonatorId = build.resonatorId;
     const steps = segments.flatMap(segment => segment.steps ?? []);
     const casts = steps.filter(step => !step.offField);
-    const markRules = (MARK_APPLY_RULES[resonatorId] ?? []).filter(rule => !rule.mode || rule.mode === build.resonanceMode);
+    const markRules = MARK_APPLY_RULES[resonatorId] ?? [];
     const landing = steps.map(step => ({ ...step, startTime: firstHitTimeOf(step) + AFTER_HIT_SECONDS }));
     const applications = [
         ...inflictsOf(landing),
@@ -129,7 +123,7 @@ function healTypesOf(step, resonatorId, dataset) {
 }
 
 // Steps on the team clock carry game times as startTime/endTime (stepsOnTeamClock).
-function damageHitsOf(step) {
+export function damageHitsOf(step) {
     const onGameClock = { ...step, gameStartTime: step.startTime, gameEndTime: step.endTime };
     return (step.resolved?.hits ?? []).flatMap(hit => (hit.instances ?? [{ offset: 0 }]).map(instance => ({
         time: hitWindowTime(onGameClock, instance.offset), dmgType: hit.skill?.dmgType ?? hit.skill?.skillType,

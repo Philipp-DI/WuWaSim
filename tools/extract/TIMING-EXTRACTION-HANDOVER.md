@@ -135,14 +135,15 @@ The parser proves its own correctness — **enforce this, don't just trust it**:
   folder holds her *in-Liberation* animations, and `AM_Burst01` only covers the
   3-second transformation into machine-gun mode. **Review this list per
   character** — it is where stance/mode attack timings hide.
-- **Multi-montage skills.** A row can reference several montages; the runner
+- ~~**Multi-montage skills.** A row can reference several montages; the runner
   merges them conservatively (union of hits, earliest actionable, longest
-  freeze) and tags the entry `_merged_from`.
+  freeze) and tags the entry `_merged_from`.~~ Since 2027-01-01 (#149) the entry keeps the row's first
+  montage and lists the rest in order; nothing is merged.
 - **Missing `.uexp`**, unresolvable montage paths, and parse failures are all
   collected into `_meta.errors` — never silently dropped.
 - **Negative trigger times** (e.g. `-0.0001`) are authored offsets meaning
   "at montage start"; treat as 0.
-- **Name-map skew** (one case: Lucilla, `FemaleXL/Luosela`). A package can ship
+- ~~**Name-map skew** (one case: Lucilla, `FemaleXL/Luosela`). A package can ship
   a `.uexp` whose FName indices address one MORE name-map entry than the
   `.uasset` beside it declares, so every index above the insertion point is one
   too high while everything below still reads correctly. It surfaces as a
@@ -157,7 +158,9 @@ The parser proves its own correctness — **enforce this, don't just trust it**:
   Repairs are reported in `_meta.name_map_repairs`, never applied silently.
   Whether the skew originates in the game data or the exporter is unresolved;
   only 1 of 73 skill tables is affected and the bullet table in the same folder
-  is clean, so it is not a systematic export fault.
+  is clean, so it is not a systematic export fault.~~ **Resolved 2027-01-01 (#149):** not a skew. The first name of that table is
+  UTF-16, which `ue_header.py` did not accept as a name, so it started one entry
+  late. It reads both now, and `_meta.name_map_repairs` is empty.
 
 ---
 

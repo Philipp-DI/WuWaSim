@@ -71,7 +71,7 @@ import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep 
 import { effectiveSkillMap } from './skill-map.js';
 import { computeBuffWindows, deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
 import { hasRupturousTrail } from './rupturous-trail.js';
-import { resolveTuneStrain } from './tune-break.js';
+import { TUNE_CONCORD_RESPONSE, resolveTuneStrain, tuneConcordResponses } from './tune-break.js';
 import { DERIVED_SOURCE, derivedGrantValue } from './buffs/external-buffs.js';
 import { resolveTotalStats } from './stats.js';
 import { resolveTeamSlots } from './team.js';
@@ -86,7 +86,7 @@ import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnem
     statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, JUST_BEFORE_SECONDS, NEGATIVE_STATUS_DEFS, tickStackKeepers,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
-import { fireTimes, refreshedWindows, teamWindowOf, triggerEventsOf } from './buffs/weapon-team-windows.js';
+import { damageHitsOf, fireTimes, refreshedWindows, teamWindowOf, triggerEventsOf } from './buffs/weapon-team-windows.js';
 import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, distinctApplicatorExtraInstance, teammateInflicterGrantBundle, teammateWeaponBundles, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
@@ -959,13 +959,13 @@ function stepsOnTeamClock(steps, { cursor, realCursor }) {
     }));
 }
 
-/** What the team did to the target's Tune statuses before this instant, on the clock of a segment starting now (rupturous-trail.js). */
-function tuneHistoryOf(sim, resonatorId) {
+/** What the team did to the target's Tune statuses before this instant, on a clock starting at `origin` (now, for a segment: rupturous-trail.js). */
+function tuneHistoryOf(sim, resonatorId, origin = sim.cursor) {
     const steps = sim.segments.flatMap(segment => (segment.steps ?? [])
-        .map(step => ({ resonatorId: segment.resonatorId, skillKey: step.skillKey, startTime: step.startTime - sim.cursor, endTime: step.endTime - sim.cursor })));
+        .map(step => ({ resonatorId: segment.resonatorId, skillKey: step.skillKey, startTime: step.startTime - origin, endTime: step.endTime - origin })));
     return {
         members: sim.occupied.map(({ build }) => ({ resonatorId: build.resonatorId, resonanceMode: build.resonanceMode ?? null })),
-        applications: sim.statusApplications.map(application => ({ ...application, t: application.t - sim.cursor })),
+        applications: sim.statusApplications.map(application => ({ ...application, t: application.t - origin })),
         breaks: steps.filter(step => step.skillKey === TUNE_BREAK_STEP_KEY).map(step => ({ start: step.startTime, end: step.endTime })),
         steps: steps.filter(step => step.resonatorId === resonatorId),
     };
@@ -1470,6 +1470,7 @@ function applyOffFieldContributions(sim, turn, { segmentDuration, memberTarget }
 function endTurn(sim, turn, onFieldWindow) {
     if (onFieldWindow) applyOffFieldContributions(sim, turn, onFieldWindow);
     runFieldSummons(sim, turn.pass);
+    runConcordResponses(sim, turn.pass);
     recordOutroSwap(sim, turn);
     swapOutGauges(sim, turn.memberIndex);
 }
@@ -1509,6 +1510,25 @@ function runFieldSummons(sim, pass) {
             if (hits.length) priceFieldHits(sim, memberIndex, field, hits, pass);
         }
         sim.fieldPricedUntil[memberIndex] = sim.cursor;
+    });
+}
+
+/**
+ * Stage: every Tune Concord response since the last call (#164), priced like a field hit: beside the
+ * timeline, at its own time, on what its owner holds then.
+ */
+function runConcordResponses(sim, pass) {
+    const from = sim.concordPricedUntil ?? 0;
+    sim.concordPricedUntil = sim.cursor;
+    const { members, applications, breaks } = tuneHistoryOf(sim, null, 0);
+    if (!breaks.length || !applications.some(({ status }) => status === 'tune_concord')) return;
+    const hits = sim.segments.flatMap(({ resonatorId, steps }) =>
+        (steps ?? []).flatMap(damageHitsOf).map(hit => ({ ...hit, resonatorId })));
+    const responses = tuneConcordResponses({ members, applications, breaks, hits })
+        .filter(({ time }) => time >= from && time < sim.cursor);
+    sim.occupied.forEach(({ build }, memberIndex) => {
+        const own = responses.filter(({ resonatorId }) => resonatorId === build.resonatorId);
+        if (own.length) priceFieldHits(sim, memberIndex, { name: TUNE_CONCORD_RESPONSE }, own, pass);
     });
 }
 

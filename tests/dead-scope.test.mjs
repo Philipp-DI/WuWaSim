@@ -83,16 +83,16 @@ const NODE_LENS_STATS = new Set(['multiplierUp']);
 const ALLOW = new Map(Object.entries({
 }));
 
-// ── The seven attribution tags come from the GAME, and 'forte' is not one ────
-// Six are the attack-type buckets (game types 0-5); the seventh is Tune Rupture
-// DMG (game type 12), which reads no attack-type bucket at all (#21).
+// ── The eight attribution tags come from the GAME, and 'forte' is not one ────
+// Six are the attack-type buckets (game types 0-5); Tune Rupture DMG (type 12, #21)
+// and Tune Concord DMG (type 15, #164) read no attack-type bucket at all.
 const attributionTags = new Set();
 for (const rows of Object.values(dataset.damageTable)) {
     for (const row of rows) for (const tag of row.dmgTypes ?? []) attributionTags.add(tag);
 }
 {
-    assert('the game ships exactly seven attribution tags', attributionTags.size === 7);
-    for (const tag of ['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo', 'tune_rupture']) {
+    assert('the game ships exactly eight attribution tags', attributionTags.size === 8);
+    for (const tag of ['basic', 'heavy', 'liberation', 'intro', 'skill', 'echo', 'tune_rupture', 'tune_concord']) {
         assert(`'${tag}' is one of them`, attributionTags.has(tag));
     }
     assert("'forte' is NOT an attribution tag — it is a provenance prefix on a KEY",

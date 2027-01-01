@@ -147,7 +147,7 @@ export function computeDamage({ stats, skill, target, context = {} }) {
     const atkLv = target.atkLv ?? target.attackerLevel ?? 90;  // legacy alias
     const defLv = target.level ?? 90;
     const defShred = clamp01(context.defShred ?? target.defShred ?? 0);
-    const defIgnore = clamp01(context.defIgnore ?? target.defIgnore ?? 0);
+    const defIgnore = dmgType === 'tune_concord' ? 1 : clamp01(context.defIgnore ?? target.defIgnore ?? 0);
     const defMult = (atkLv + 800)
         / ((atkLv + 800)
             + (defLv + 800) * (1 - defShred) * (1 - defIgnore));
@@ -200,7 +200,7 @@ export function extraStatFactors(breakdown, { atk = 0, critDmg = 0, dmgBonus = 0
     const nonCrit = baseDmgGrowth(breakdown, atk)
         * (1 + dmgBonus / (1 + (breakdown.dmgBonus ?? 0)))
         * (1 + amplify / (1 + (breakdown.amplify ?? 0)));
-    if (!critDmg || breakdown.dmgType === 'tune_rupture') return { expected: nonCrit, crit: nonCrit, nonCrit };
+    if (!critDmg || CRITLESS_TYPES.has(breakdown.dmgType)) return { expected: nonCrit, crit: nonCrit, nonCrit };
     return {
         expected: nonCrit * (1 + breakdown.critRate * critDmg / breakdown.critMult.expected),
         crit: nonCrit * (1 + critDmg / breakdown.critMult.rolled),
@@ -215,11 +215,15 @@ function baseDmgGrowth(breakdown, atk) {
     return beforeFlatBonus > 0 ? 1 + atk * (1 + scalingRatio) * multiplier / beforeFlatBonus : 1;
 }
 
-// The crit a hit rolls: a kit's fixed values replace the wielder's, Tune
-// Rupture DMG has none at all, anything else keeps its ordinary crit.
+// Hypothesis, unverified: Tune Concord DMG does not crit, like Tune Rupture DMG.
+// No text or table says either way, and its damage is computed on the server.
+const CRITLESS_TYPES = new Set(['tune_rupture', 'tune_concord']);
+
+// The crit a hit rolls: a kit's fixed values replace the wielder's, a critless
+// type has none at all, anything else keeps its ordinary crit.
 function critOf(context, dmgType, ordinary) {
     if (context.fixedCrit) return context.fixedCrit;
-    return dmgType === 'tune_rupture' ? { rate: 0, dmg: 1 } : ordinary;
+    return CRITLESS_TYPES.has(dmgType) ? { rate: 0, dmg: 1 } : ordinary;
 }
 
 // --- Resistance multiplier — piecewise per consensus formula -----------

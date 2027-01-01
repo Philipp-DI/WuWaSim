@@ -27,12 +27,12 @@ const STATUS_NAMES = Object.freeze([
     'spectro frazzle',
     'tune rupture',
     'tune strain',
+    'tune concord',
     'havoc bane',
 ]);
 
-// Named by 4.0 gear, but no engine path inflicts it yet (#164): a condition that
-// names only this one is satisfied by nobody.
-const UNMODELLED_STATUS_NAME = 'tune concord';
+// A kit can name these without inflicting them: a responder only reacts to another's (Mornye, Lucielle).
+const TUNE_STATUS_NAMES = new Set(['tune rupture', 'tune strain', 'tune concord']);
 
 // "loses HP equal to at least 10% of their Max HP": the wielder's own kit must
 // state a loss that large. A share of CURRENT HP (Lucy) is not one of Max HP.
@@ -102,12 +102,15 @@ export function inflictsStatus(resonator, dataset, statusName) {
 }
 
 /**
- * Does this kit put the given Tune Shifting on the target, in this Resonance Mode? A kit with modes
- * inflicts its active mode's alone; one without says so on its Tune Break node ("Qingxiao inflicts
- * Tune Strain - Shifting on the target"). Naming the status is not enough: Mornye only responds (#136).
+ * Does this kit put the given Tune Shifting on the target, in this Resonance Mode (in any of its
+ * modes when none is passed)? A kit with modes inflicts its active mode's alone; one without says so
+ * on its Tune Break node ("Qingxiao inflicts Tune Strain - Shifting on the target"). Naming the status is not enough: Mornye only responds (#136).
  */
 export function inflictsTuneShifting(resonator, statusName, resonanceMode) {
-    if (resonator?.resonanceModes) return resonanceMode === statusName.replace(/\s+/g, '_');
+    if (resonator?.resonanceModes) {
+        const modeKey = statusName.replace(/\s+/g, '_');
+        return resonanceMode === undefined ? resonator.resonanceModes.some(({ key }) => key === modeKey) : resonanceMode === modeKey;
+    }
     const text = (resonator?.tuneBreak?.desc ?? '').toLowerCase();
     return text.includes(`inflict ${statusName} - shifting`) || text.includes(`inflicts ${statusName} - shifting`);
 }
@@ -123,23 +126,25 @@ export function inflictsTuneShifting(resonator, statusName, resonanceMode) {
  * @param {Set<string>} [teamStatuses] — status keys (underscore form) the TEAM
  *        inflicts in this window (P13 Team Effect Model L2). Omitted/null → SOLO
  *        gating (own kit only), the unchanged single-resonator behaviour.
+ * @param {string|null} [resonanceMode] — the build's mode, for a caller that has it
  * @returns {boolean}
  */
-export function canSatisfyCondition(resonator, dataset, conditionText, teamStatuses = null) {
+export function canSatisfyCondition(resonator, dataset, conditionText, teamStatuses = null, resonanceMode = undefined) {
     const neededLoss = String(conditionText ?? '').match(NEEDS_OWN_HP_LOSS);
     if (neededLoss) {
         const losses = [...resonatorKitText(resonator, dataset).matchAll(OWN_HP_LOSS)].map(match => Number(match[1]));
         if (!losses.some(loss => loss >= Number(neededLoss[1]))) return false;
     }
     const required = statusesInText(conditionText);
-    if (required.length === 0) {                            // not a status gate → don't restrict
-        return !String(conditionText ?? '').toLowerCase().includes(UNMODELLED_STATUS_NAME);
-    }
+    if (required.length === 0) return true;                // not a status gate → don't restrict
     const kit = resonatorKitText(resonator, dataset);
     // A teammate can satisfy the gate ONLY for enemy-state / team-inflict
     // phrasing — never a SELF-inflict clause (the wielder must inflict it). Status
     // text is space form ("glacio chafe"); team keys are underscore form.
     const scope = statusGateScope(conditionText);
     const teamSatisfiable = scope === 'enemy' || scope === 'team';
-    return required.some(statusName => kit.includes(statusName) || (teamSatisfiable && teamStatuses?.has(statusName.replace(/\s+/g, '_'))));
+    const kitSatisfies = statusName => (scope === 'self' && TUNE_STATUS_NAMES.has(statusName)
+        ? inflictsTuneShifting(resonator, statusName, resonanceMode)
+        : kit.includes(statusName));
+    return required.some(statusName => kitSatisfies(statusName) || (teamSatisfiable && teamStatuses?.has(statusName.replace(/\s+/g, '_'))));
 }

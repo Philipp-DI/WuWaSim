@@ -20,6 +20,7 @@ import { createBuild, setEcho } from '../src/core/build.js';
 import { weaponExternalGrants, sonataExternalGrants } from '../src/core/buffs/external-buffs.js';
 import { weaponConditionalContribution, weaponTeamWindowSpecs } from '../src/core/buffs/conditional-buffs.js';
 import { MARK_APPLY_RULES, fireTimes, refreshedWindows } from '../src/core/buffs/weapon-team-windows.js';
+import { STATUS_APPLY_RULES } from '../src/core/enemy-status.js';
 import { teamMemberBuildFor } from '../src/data/meta-loader.js';
 import { parseSonataBuffs } from '../src/core/buffs/sonata-buffs.js';
 import { applyTeamRecipe } from '../src/ui/components/build-editor/suggested-teams-panel.js';
@@ -437,14 +438,14 @@ function build(id, sonataId, rot = null, chain = 0) {
 
     // A mark the engine keeps no status for is inflicted by the kits listed, and no other:
     // a new one would otherwise pay its team nothing without a word.
-    for (const [mark, status] of [['Hack', 'hack_shifting'], ['Tune Concord', 'tune_concord']]) {
+    for (const [mark, status, rules] of [['Hack', 'hack_shifting', MARK_APPLY_RULES], ['Tune Concord', 'tune_concord', STATUS_APPLY_RULES]]) {
         const applies = new RegExp(`(?<!can )inflict(?:s|ing) \\[${mark} - Shifting\\]`);
         const kits = Object.keys(d.autoSkillMap).filter(id => Object.values(d.autoSkillMap[id]).some(entry =>
             (entry.desc ?? '').split('\n').some(line => applies.test(line) && !/Resonator/.test(line))));
-        const listed = Object.keys(MARK_APPLY_RULES).filter(id => MARK_APPLY_RULES[id].some(rule => rule.status === status));
+        const listed = Object.keys(rules).filter(id => rules[id].some(rule => rule.status === status));
         assert(`${mark} - Shifting: every kit that inflicts it has its casts listed (${kits} vs ${listed})`, kits.join() === listed.join());
     }
-    for (const [id, rules] of Object.entries(MARK_APPLY_RULES)) {
+    for (const [id, rules] of [...Object.entries(MARK_APPLY_RULES), ['1213', STATUS_APPLY_RULES[1213]]]) {
         assert(`${id}: every listed cast exists`, rules.flatMap(rule => rule.keys).every(key => d.autoSkillMap[id][key]));
     }
 

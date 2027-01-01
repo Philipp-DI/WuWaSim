@@ -73,8 +73,9 @@ def read_rich_curve_keys(b, p, count, end):
     return keys
 
 
-# Array element structs UE serialises natively, by struct name.
-NATIVE_ARRAY_STRUCTS = {'RichCurveKey': read_rich_curve_keys}
+# Array elements UE serialises without property tags, whatever they hold.
+# A struct missing here fails the exact-landing check in read_array.
+UNTAGGED_FLOAT_ELEMENTS = frozenset({'Vector', 'Rotator'})
 
 
 class TaggedReader:
@@ -156,6 +157,17 @@ class TaggedReader:
         except Exception as ex:
             return {'__struct': struct_name, '__error': str(ex)[:60]}
 
+    def read_soft_paths(self, p, count, end):
+        """Untagged asset references: the path's FName, then an FString sub-path."""
+        paths = []
+        for _ in range(count):
+            asset, p = self.fname(p)
+            sub_path, p = read_fstring(self.b, p)
+            paths.append(asset + (('.' + sub_path) if sub_path else ''))
+        if p != end:
+            raise ValueError(f'soft paths end {end - p} bytes off')
+        return paths
+
     def read_array(self, p, inner_type, size, depth):
         b = self.b
         end = p + size
@@ -174,16 +186,24 @@ class TaggedReader:
                 s_name, q = self.fname(q)     # struct name
                 q += 16                       # struct guid
                 q += 1                        # has-guid byte
-                if s_name in NATIVE_ARRAY_STRUCTS:
-                    return NATIVE_ARRAY_STRUCTS[s_name](b, q, count, end)
+                if s_name == 'RichCurveKey':
+                    return read_rich_curve_keys(b, q, count, end)
+                if s_name == 'SoftObjectPath':
+                    return self.read_soft_paths(q, count, end)
+                if s_name in UNTAGGED_FLOAT_ELEMENTS:
+                    width = NATIVE_STRUCTS[s_name] * 4
+                    if q + count * width != end:
+                        raise ValueError(f'{s_name} elements do not fill the array')
+                    return [self.read_struct(q + i * width, s_name, width, depth)
+                            for i in range(count)]
                 if depth >= self.max_depth:
                     return {'__array': s_name, '__count': count}
                 out = []
                 for _ in range(count):
-                    if q >= end:
-                        break
                     props, q = self.read_properties(q, depth + 1, limit=end)
                     out.append(props)
+                if q != end:
+                    raise ValueError(f'{s_name} elements end {end - q} bytes off')
                 return out
             if inner_type in SIMPLE_READERS:
                 width, fn = SIMPLE_READERS[inner_type]
@@ -195,17 +215,14 @@ class TaggedReader:
             if inner_type == 'ObjectProperty':
                 return [{'__objref': i32(b, p + i * 4)} for i in range(count)
                         if p + i * 4 + 4 <= end]
-            if inner_type in ('StrProperty', 'SoftObjectProperty'):
+            if inner_type == 'SoftObjectProperty':
+                return self.read_soft_paths(p, count, end)
+            if inner_type == 'StrProperty':
                 out, q = [], p
                 for _ in range(count):
                     if q >= end:
                         break
-                    if inner_type == 'StrProperty':
-                        v, q = read_fstring(b, q)
-                    else:
-                        a, q = self.fname(q)
-                        s, q = read_fstring(b, q)
-                        v = a + (('.' + s) if s else '')
+                    v, q = read_fstring(b, q)
                     out.append(v)
                 return out
             return {'__array': inner_type, '__count': count}

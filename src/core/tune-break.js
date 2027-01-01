@@ -49,7 +49,8 @@
  * Spectral Analysis, Rebecca's Meltdown, Lucy's Data Crash), and those are
  * ordinary damage rows already in the skill map, slottable by hand. Only Tune
  * Strain pays out as a stat. `tuneRuptureResponses` says WHEN the Tune Rupture
- * ones land, for what listens to them (rupturous-trail.js, #136).
+ * ones land, for what listens to them (rupturous-trail.js, #136). Tune Concord's
+ * responses need no slot: hits trigger them (`tuneConcordResponses`, #164).
  */
 
 /**
@@ -166,15 +167,29 @@ export const TUNE_RUPTURE_RESPONDERS = Object.freeze({
     1209: {}, 1210: { mode: 'tune_rupture' }, 1213: { mode: 'tune_rupture' }, 1509: {}, 1513: {},
 });
 
-const SHIFTING_SECONDS = 25;        // db_buff 3159 (Tune Rupture), 3160 (Tune Strain)
+/** The label of a Tune Concord response hit. */
+export const TUNE_CONCORD_RESPONSE = 'Tune Concord Response';
+
+/** Who answers Tune Concord - Interfered, and with which skill. */
+export const TUNE_CONCORD_RESPONDERS = Object.freeze({
+    1213: { mode: 'tune_concord', responseKey: 'forte_heavy_tune_concord_response_bloom_of_voracity' },
+    1513: { responseKey: 'forte_heavy_tune_concord_response_chambered_round' },
+});
+
+const SHIFTING_STATUSES = new Set(['tune_rupture', 'tune_strain', 'tune_concord']);
+const SHIFTING_SECONDS = 25;        // db_buff 3159 (Tune Rupture), 3160 (Tune Strain), 3182 (Tune Concord)
+const CONCORD_STACKS = 5;           // db_buff 3183 (Interfered), applied at its limit (Term100007)
+const CONCORD_SECONDS = 30;
+const CONCORD_REMOVAL_SECONDS = 1;  // db_buff 3187 blocks the next removal
+const TIME_TOLERANCE = 1e-9;
 const RESPONSE_COOLDOWN_SECONDS = 8; // "Each target can be damaged by this skill up to once every 8s"
 
 /**
  * The Tune Rupture responses a fight's Tune Breaks trigger. "When any Resonator in the team deals Tune
  * Break DMG and inflicts Tune Rupture - Interfered", each responder casts its response once. The target
  * holds one Shifting, the latest: 3159, 3160, 3180 (Hack) and 3182 (Tune Concord) each remove the
- * others. The break replaces it. Not modelled: Hack and Tune Concord are no statuses here, so a
- * teammate's (Rebecca, Lucy, Anna) does not displace Tune Rupture.
+ * others. The break replaces it. Not modelled: Hack is no status here, so a teammate's (Rebecca,
+ * Lucy) does not displace another Shifting.
  * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a response lands as its Tune Break
  * ends. Cost: unmeasured (no reference rotation slots a Tune Break).
  *
@@ -183,19 +198,11 @@ const RESPONSE_COOLDOWN_SECONDS = 8; // "Each target can be damaged by this skil
  * @returns {Array<{t: number, status: string, applicatorId: number}>}
  */
 export function tuneRuptureResponses({ applications, breaks, members }) {
-    const responders = members.filter(({ resonatorId, resonanceMode }) => {
-        const rule = TUNE_RUPTURE_RESPONDERS[resonatorId];
-        return rule && (!rule.mode || rule.mode === resonanceMode);
-    });
-    const shiftings = applications.filter(({ status }) => status === 'tune_rupture' || status === 'tune_strain')
-        .sort((left, right) => left.t - right.t);
+    const responders = respondersAmong(members, TUNE_RUPTURE_RESPONDERS);
     const lastResponse = new Map();
     const responses = [];
-    let previousBreak = -Infinity;
-    for (const { start, end } of [...breaks].sort((left, right) => left.start - right.start)) {
-        const shifting = shiftings.findLast(({ t: time }) => time < start && time > previousBreak);
-        previousBreak = start;
-        if (shifting?.status !== 'tune_rupture' || start - shifting.t > SHIFTING_SECONDS) continue;
+    for (const { end, status } of conversionsOf(applications, breaks)) {
+        if (status !== 'tune_rupture') continue;
         for (const { resonatorId } of responders) {
             if (end - (lastResponse.get(resonatorId) ?? -Infinity) < RESPONSE_COOLDOWN_SECONDS) continue;
             lastResponse.set(resonatorId, end);
@@ -203,6 +210,60 @@ export function tuneRuptureResponses({ applications, breaks, members }) {
         }
     }
     return responses;
+}
+
+function respondersAmong(members, rules) {
+    return members.filter(({ resonatorId, resonanceMode }) => {
+        const rule = rules[resonatorId];
+        return rule && (!rule.mode || rule.mode === resonanceMode);
+    });
+}
+
+/** The Tune Breaks that met a live Shifting, in order: when each ended and which Shifting it replaced. */
+function conversionsOf(applications, breaks) {
+    const shiftings = applications.filter(({ status }) => SHIFTING_STATUSES.has(status))
+        .sort((left, right) => left.t - right.t);
+    let previousBreak = -Infinity;
+    return [...breaks].sort((left, right) => left.start - right.start).flatMap(({ start, end }) => {
+        const shifting = shiftings.findLast(({ t: time }) => time < start && time > previousBreak);
+        previousBreak = start;
+        return shifting && start - shifting.t <= SHIFTING_SECONDS ? [{ end, status: shifting.status }] : [];
+    });
+}
+
+/**
+ * The Tune Concord responses a fight's hits trigger (#164). A Tune Break on Tune Concord - Shifting
+ * leaves 5 stacks of Interfered. A responder's own hit removes one, at most one a second on the
+ * target, and every responder on the team then answers, the remover included: both listeners (passives
+ * 1213601001, 1513800000) hear any nearby member's removal (buff 3184). A response removes none.
+ *
+ * @param {Array<{t, status}>} args.applications, {Array<{start, end}>} args.breaks — one clock, any order
+ * @param {Array<{resonatorId, resonanceMode}>} args.members
+ * @param {Array<{time, resonatorId, dmgType}>} args.hits — every damage hit, on the same clock
+ * @returns {Array<{time: number, resonatorId: number, skillKey: string}>}
+ */
+export function tuneConcordResponses({ applications, breaks, members, hits }) {
+    const responders = respondersAmong(members, TUNE_CONCORD_RESPONDERS);
+    if (!responders.length) return [];
+    const conversions = conversionsOf(applications, breaks);
+    const removingHits = hits.filter(hit => hit.dmgType !== 'tune_concord'
+        && responders.some(({ resonatorId }) => resonatorId === hit.resonatorId))
+        .sort((left, right) => left.time - right.time);
+    let lastRemoval = -Infinity;
+    return conversions.flatMap(({ end, status }, index) => {
+        if (status !== 'tune_concord') return [];
+        // Any newer Interfered replaces this one (3169, 3170, 3181 and 3183 share a tag).
+        const until = Math.min(end + CONCORD_SECONDS, conversions[index + 1]?.end ?? Infinity);
+        const removals = [];
+        for (const { time } of removingHits) {
+            if (removals.length === CONCORD_STACKS || time >= until) break;
+            if (time < end || time - lastRemoval < CONCORD_REMOVAL_SECONDS - TIME_TOLERANCE) continue;
+            lastRemoval = time;
+            removals.push(time);
+        }
+        return removals.flatMap(time => responders.map(({ resonatorId }) => ({
+            time, resonatorId, skillKey: TUNE_CONCORD_RESPONDERS[resonatorId].responseKey })));
+    });
 }
 
 /** The flat self-amplify a member gets against an Interfered target. */

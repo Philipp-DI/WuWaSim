@@ -191,6 +191,7 @@ export const NEGATIVE_STATUS_NAMES = Object.freeze({
     'Havoc Bane': 'havoc_bane',
     'Tune Rupture': 'tune_rupture',
     'Tune Strain': 'tune_strain',
+    'Tune Concord': 'tune_concord',
 });
 
 // A status named behind a DEALING verb is the TRIGGER, not the grant's subject —

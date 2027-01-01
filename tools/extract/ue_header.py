@@ -40,6 +40,17 @@ def read_fstring(b, p):
     return s, p + n * 2
 
 
+def starts_name(b, p):
+    """Is there a null-terminated FString at p? A negative length is UTF-16."""
+    length = i32(b, p)
+    if 0 < length < 512:
+        return b[p + 4 + length - 1] == 0
+    if -512 < length < 0:
+        end = p + 4 - length * 2
+        return b[end - 2:end] == b'\0\0'
+    return False
+
+
 class Package:
     def __init__(self, uasset_bytes):
         self.b = uasset_bytes
@@ -61,9 +72,7 @@ class Package:
             no = i32(b, p)
             nc = i32(b, p - 4)
             if 100 < no < len(b) and 0 < nc < 100000:
-                # verify: a valid FString must start at `no`
-                ln = i32(b, no)
-                if 0 < ln < 512 and b[no + 4 + ln - 1] == 0:
+                if starts_name(b, no):
                     cand = (p, nc, no)
                     break
         assert cand, 'could not locate name table'

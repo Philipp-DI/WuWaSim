@@ -157,5 +157,17 @@ const durationOf = (rid, rotation, key) => simulateRotation({ build: buildFor(ri
         modes.has('huntress mode') && modes.has('guts mode'));
 }
 
+// ── Montages the game's own skill row names (#149, #163) ─────────────────────
+{
+    const { actionableTimes } = JSON.parse(readFileSync(new URL('../data/actionable-times.json', import.meta.url), 'utf8'));
+    const playedBy = (resonatorId, key) => actionableTimes[resonatorId][key].sourceMontage.split('/').pop().replace('.uasset', '');
+    assert('Brant: Mid-air Attack 3 plays the first montage of row 1206030', playedBy(1206, 'midair_mid_air_attack_3') === 'AM_SwAttack03_Pre');
+    assert('Lily: the dodge counter plays its own montage, not Basic 3\'s',
+        playedBy(1512, 'basic_dodge_counter') === 'AM_Attack03_Counter' && playedBy(1512, 'basic_3') !== 'AM_Attack03_Counter');
+    // A plunge row lists start, fall, landing: the start (0.53-0.57 s) is not the time to act.
+    assert('a plunge timed from its skill row takes the landing montage', actionableTimes[1409].midair_mid_air_attack.stepDuration === 0.3
+        && actionableTimes[1407].midair_mid_air_attack_2.stepDuration === 0.1928 && actionableTimes[1610].midair_azure_sword_stance.stepDuration === 0.3);
+}
+
 console.log(`\ntiming-variant: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

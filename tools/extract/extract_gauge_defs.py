@@ -248,6 +248,7 @@ def hit_moves(gauge_bullets, bullet_timings, hit_map):
     join = BulletJoin(gauge_bullets, bullet_timings, hit_map)
     moves = defaultdict(dict)
     refused = defaultdict(list)
+    paid = set()
     for bullet_id, rows in sorted(gauge_bullets.items()):
         min_chain, reason = chain_gate(rows)
         hits = None
@@ -261,6 +262,12 @@ def hit_moves(gauge_bullets, bullet_timings, hit_map):
             continue
         for (resonator_id, key), count in hits.items():
             for row in rows:
+                # `count` is every hit of the damage id in the cast, whichever
+                # bullet lands it, so bullets sharing the id must not each pay it.
+                payment = (resonator_id, key, row['buffId'], *(row['damageIds'] or [bullet_id]))
+                if payment in paid:
+                    continue
+                paid.add(payment)
                 gauge = moves[resonator_id].setdefault(row['channel'], {'hitGains': {}, 'chainHitGains': {}})
                 bucket = gauge['hitGains'] if min_chain == 0 \
                     else gauge['chainHitGains'].setdefault(str(min_chain), {})

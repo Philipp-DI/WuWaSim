@@ -660,7 +660,9 @@ export function incomingResonatorContribution(build, dataset, resonator, derived
             if (count < tier.pieces) continue;
             // SELF gate: the wielder must be able to satisfy the activation (their
             // own state) — own kit only, no team statuses.
-            if (!canSatisfyCondition(resonator, dataset, tier.effect)) continue;
+            // Simplification (CLAUDE.md, "Effects exact, timing within budget"): a set whose two
+            // states last 10 s (Thorns of Ambition) is paid at every Outro. Cost: unmeasured.
+            if (!canSatisfyCondition(resonator, dataset, tier.effect, null, build.resonanceMode ?? null)) continue;
 
             // DATA FIRST. The game marks this transfer itself: the grant sits
             // behind an `AddBuffTrigger` whose EventType is the Outro→Intro

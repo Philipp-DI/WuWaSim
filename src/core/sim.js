@@ -38,8 +38,9 @@ import { derivedSourcesOf } from './buffs/external-buffs.js';
 import { computeStateTimeline } from './rotation-state.js';
 import { resolveChainLockedRotation, resourceDefsForResonator, stateDefsForResonator, targetStackDefsForResonator, timingVariantFor } from './rotation-rules.js';
 import { fieldHitTimes } from './off-field.js';
-import { realTimeAt, soloStatusDamage, statusAmplifyWindows, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
-import { resolveTuneStrain } from './tune-break.js';
+import { damageHitsOf as landedHitsOf } from './buffs/weapon-team-windows.js';
+import { applicationsFromSteps, realTimeAt, soloStatusDamage, statusAmplifyWindows, statusApplyRules, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
+import { TUNE_CONCORD_RESPONSE, resolveTuneStrain, tuneConcordResponses } from './tune-break.js';
 import { hasRupturousTrail, rupturousTrail } from './rupturous-trail.js';
 import { DEFAULT_RESONATOR_LEVEL } from './target.js';
 
@@ -651,30 +652,47 @@ function statusLaneOf({ sharedEnemy, steps, fieldSteps, build, resonator, datase
 }
 
 /**
- * The hits of a field the rotation's own casts spawn (`fieldSummons`, off-field.js fieldHitTimes) that
- * land before it ends. Each is its own step beside the rotation: it takes no time. Inside a team
- * (`sharedEnemy`) team-sim prices the field on the team's clock (`runFieldSummons`), so a segment prices none.
+ * The hits beside the rotation that land before it ends: those of a field its own casts spawn
+ * (`fieldSummons`, off-field.js fieldHitTimes) and its Tune Concord responses. Each is its own step and
+ * takes no time. Inside a team (`sharedEnemy`) team-sim prices them on the team's clock, so a segment prices none.
  * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a hit reads buffs, states and gauges
  * as they stand at the end of the cast it lands in. Cost: 0.00 % on Denia's reference rotation (S0-S6, against reading them at the cast's start).
  */
 function fieldStepsOf(simulation, { steps, rotation, resonator, tuneStrain }) {
     const { build, sharedEnemy } = simulation;
-    if (sharedEnemy || !resonator?.fieldSummons?.length || !steps.length) return [];
+    if (sharedEnemy || !steps.length) return [];
     const casts = steps.map(step => ({ skillKey: step.skillKey, bulletHold: 0,
         startTime: step.gameStartTime, endTime: step.gameEndTime, realStartTime: step.startTime, realEndTime: step.endTime }));
     const end = steps[steps.length - 1].gameEndTime;
-    return resonator.fieldSummons.flatMap(field => fieldHitTimes(casts, field, build.chain ?? 0)
-        .filter(hit => hit.time < end)
-        .map(hit => {
-            const castCount = steps.findIndex(step => step.gameEndTime > hit.time) + 1;
-            const priced = simulateRotation({ ...simulation, sharedEnemy: true, tuneStrainAmplify: tuneStrain,
-                build: { ...build, rotation: [...rotation.slice(0, castCount), hit.skillKey ?? field.skillKey],
-                    rotationMeta: [...(build.rotationMeta ?? []).slice(0, castCount), {}] } });
-            const realTime = realTimeAt(steps, hit.time);
-            return { ...priced.steps[castCount], startTime: realTime, endTime: realTime,
-                gameStartTime: hit.time, gameEndTime: hit.time, stepDuration: 0, freezeTime: 0,
-                offField: true, fieldSummon: field.name };
-        }));
+    const fieldHits = (resonator?.fieldSummons ?? []).flatMap(field => fieldHitTimes(casts, field, build.chain ?? 0)
+        .map(hit => ({ time: hit.time, skillKey: hit.skillKey ?? field.skillKey, name: field.name })));
+    const responses = soloConcordResponses(simulation, { steps, resonator })
+        .map(response => ({ ...response, name: TUNE_CONCORD_RESPONSE }));
+    return [...fieldHits, ...responses].filter(hit => hit.time < end).map(({ time, skillKey, name }) => {
+        const castCount = steps.findIndex(step => step.gameEndTime > time) + 1;
+        const priced = simulateRotation({ ...simulation, sharedEnemy: true, tuneStrainAmplify: tuneStrain,
+            build: { ...build, rotation: [...rotation.slice(0, castCount), skillKey],
+                rotationMeta: [...(build.rotationMeta ?? []).slice(0, castCount), {}] } });
+        const realTime = realTimeAt(steps, time);
+        return { ...priced.steps[castCount], startTime: realTime, endTime: realTime,
+            gameStartTime: time, gameEndTime: time, stepDuration: 0, freezeTime: 0,
+            offField: true, fieldSummon: name };
+    });
+}
+
+/** The Tune Concord responses a rotation triggers on its own (#164), on game time. */
+function soloConcordResponses({ build, dataset }, { steps, resonator }) {
+    const gameSteps = steps.map(step => ({ ...step, startTime: step.gameStartTime, endTime: step.gameEndTime }));
+    const breaks = gameSteps.filter(step => step.skillKey === TUNE_BREAK_STEP_KEY)
+        .map(({ startTime, endTime }) => ({ start: startTime, end: endTime }));
+    if (!breaks.length) return [];
+    const { resonatorId, resonanceMode = null, chain = 0, level } = build;
+    return tuneConcordResponses({
+        members: [{ resonatorId, resonanceMode }], breaks,
+        applications: applicationsFromSteps(gameSteps, statusesInflictedBy(resonator, dataset, resonanceMode), resonatorId,
+            level, statusApplyRules(resonatorId, resonanceMode, dataset, chain)),
+        hits: gameSteps.flatMap(landedHitsOf).map(hit => ({ ...hit, resonatorId })),
+    });
 }
 
 /** A hit `offset` seconds into step `stepIndex`, on segment gameTime, clipped to the step's gameTime end. */

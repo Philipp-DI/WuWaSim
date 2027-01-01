@@ -32,6 +32,7 @@ import { effectiveSkillMap } from '../src/core/skill-map.js';
 import { analyzeRotation } from '../src/core/rotation-graph.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
 import { createTeam, setTeamSlot } from '../src/core/team.js';
+import { TUNE_CONCORD_RESPONSE, TUNE_CONCORD_RESPONDERS, tuneConcordResponses } from '../src/core/tune-break.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const d = JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8'));
@@ -277,6 +278,56 @@ const target = { level: 90, resistances: {} };
     assert('...under one heading that names both',
         /ECHO\s*(?:&|&amp;)\s*TUNE BREAK/.test(html));
     assert('...carrying its own badge, not an attack input\'s', html.includes('>TB</span>'));
+}
+
+// ── Tune Concord responses (#164) ────────────────────────────────────────────
+{
+    const ANNA = 1213, LUCIELLE = 1513, CARLOTTA = 1107;
+    const everyHalfSecond = (resonatorId, count, from = 2) => Array.from({ length: count }, (_, i) => ({ time: from + i / 2, resonatorId, dmgType: 'basic' }));
+    const timesOf = (overrides, answering = ANNA) => tuneConcordResponses({
+        applications: [{ t: 0, status: 'tune_concord' }], breaks: [{ start: 1, end: 2 }],
+        members: [{ resonatorId: ANNA, resonanceMode: 'tune_concord' }], hits: everyHalfSecond(ANNA, 40), ...overrides,
+    }).filter(({ resonatorId }) => resonatorId === answering).map(({ time }) => time).join();
+
+    assert('5 stacks of Interfered, removed at most once a second', timesOf({}) === '2,3,4,5,6');
+    assert('Interfered ends 30 s after the Tune Break', timesOf({ hits: everyHalfSecond(ANNA, 8, 30) }) === '30,31');
+    assert('a newer Shifting replaces Tune Concord: nothing answers',
+        timesOf({ applications: [{ t: 0, status: 'tune_concord' }, { t: 0.5, status: 'tune_rupture' }] }) === '');
+    assert('a response hit and a non-responder\'s hit remove no stack', timesOf({ hits: [
+        { time: 3, resonatorId: ANNA, dmgType: 'tune_concord' }, { time: 4, resonatorId: CARLOTTA, dmgType: 'basic' }] }) === '');
+    const both = { members: [{ resonatorId: ANNA, resonanceMode: 'tune_concord' }, { resonatorId: LUCIELLE, resonanceMode: null }],
+        hits: [{ time: 3, resonatorId: LUCIELLE, dmgType: 'basic' }] };
+    assert('one removal is answered by every responder, the remover included', timesOf(both) === '3' && timesOf(both, LUCIELLE) === '3');
+    const ruptureAnna = { ...both, members: [{ resonatorId: ANNA, resonanceMode: 'tune_rupture' }, both.members[1]] };
+    assert('Anna in Tune Rupture mode answers nothing', timesOf(ruptureAnna) === '' && timesOf(ruptureAnna, LUCIELLE) === '3');
+
+    const shipped = Object.entries(d.damageTable).flatMap(([id, rows]) => (rows.some(row => row.dmgTypes?.includes('tune_concord')) ? [Number(id)] : []));
+    assert('every kit that ships Tune Concord DMG is a listed responder with a real key',
+        shipped.join() === Object.keys(TUNE_CONCORD_RESPONDERS).join()
+        && shipped.every(id => d.autoSkillMap[id][TUNE_CONCORD_RESPONDERS[id].responseKey]));
+
+    const target = { level: 90, atkLv: 90, resistances: {} };
+    const buildOf = (id, rotation, resonanceMode = null) => ({ ...createBuild(d.resonators.find(resonator => resonator.id === id)), id, rotation, resonanceMode });
+    const annaRotation = ['skill_voracity_thorncage', TUNE_BREAK_STEP_KEY, ...[1, 2, 3, 4].map(stage => `basic_crescent_moon_waltz_${stage}`)];
+    const anna = buildOf(ANNA, annaRotation, 'tune_concord');
+    const solo = simulateRotation({ build: anna, dataset: d, target });
+    const responses = solo.fieldSteps.filter(step => step.fieldSummon === TUNE_CONCORD_RESPONSE);
+    const hits = responses.flatMap(step => step.resolved.hits);
+    assert('solo: the responses deal damage beside the rotation', responses.length > 0
+        && Math.abs(solo.totals.fieldDamage - responses.reduce((sum, step) => sum + step.stepDamage, 0)) < 1e-6 && solo.totals.fieldDamage > 0);
+    assert('...which ignores all DEF and never crits', hits.length > 0
+        && hits.every(({ result }) => result.breakdown.defMult === 1 && result.crit === result.nonCrit));
+    const withoutBreak = simulateRotation({ build: { ...anna, rotation: annaRotation.filter(key => key !== TUNE_BREAK_STEP_KEY) }, dataset: d, target });
+    assert('no Tune Break, no response', withoutBreak.fieldSteps.length === 0);
+
+    const builds = new Map([[ANNA, anna], [LUCIELLE, buildOf(LUCIELLE, Array(4).fill('basic_rod_technique_1'))]]);
+    const team = simulateTeamRotation({ team: { slots: [ANNA, LUCIELLE] }, resolveBuild: id => builds.get(id), dataset: d, target, passCount: 2 });
+    const answersOf = id => team.segments.filter(segment => segment.resonatorId === id)
+        .flatMap(segment => segment.steps ?? []).filter(step => step.fieldSummon === TUNE_CONCORD_RESPONSE);
+    const answerTimes = id => answersOf(id).map(step => step.startTime.toFixed(3)).join();
+    assert('team: both responders answer the same removals, on and off field, each with damage',
+        answersOf(ANNA).length === 10 && answerTimes(ANNA) === answerTimes(LUCIELLE)
+        && [ANNA, LUCIELLE].every(id => answersOf(id).every(step => step.stepDamage > 0)));
 }
 
 console.log(`\ntune-break: ${passed} passed, ${failed} failed`);

@@ -592,7 +592,8 @@ export function projectNanokaCharacterFull(nChar) {
                     key,
                     label,
                     desc:          nodeDesc,   // formatted skill description
-                    paletteInclude: isPaletteIncluded(rowName),
+                    // A Tune Concord Response is triggered by hits (tune-break.js), never slotted.
+                    paletteInclude: isPaletteIncluded(rowName) && !dmgTypes?.includes('tune_concord'),
                     energyGen:     rowEnergyGen,   // P11.5 — base energy gained on cast, pre-energyRegen-scaling
                     concertoGen:   rowConcertoGen, // P13 — base Concerto gained on cast (element_power ÷100)
                     // Raw per-hit entry IDs this row matched (== the game's own

@@ -16,7 +16,12 @@
  * from the raw asset export in docs-local/. The OUTPUT is committed so the
  * build never depends on that export.
  *
- * THREE ROUTES, in precedence order. Each is exact identity, not similarity:
+ * FOUR ROUTES, in precedence order. Each is exact identity, not similarity:
+ *
+ * 0. `firedDamage` — the keys whose damage the row's own animations fire
+ *    (notify -> bullet -> damage id). It overrules route 1 only where the two
+ *    share no key: a row id can prefix another skill's damage ids (#166,
+ *    Lupa's 1207513/1207612).
  *
  * 1. `damageId` — the key's own raw hit ids (data/hit-map.json) resolved to a
  *    row by exact prefix match (tools/extract/skill-row-id.mjs, the same
@@ -26,9 +31,7 @@
  * 2. `montage` — the row's animation asset matched against the animation
  *    data/actionable-times.json chose for a key. Accepted ONLY when it lands
  *    on exactly one key AND route 1 found nothing, because a montage is
- *    many-to-one against skill rows: measured against route 1 on the rows both
- *    reach, it disagreed 6 times and was wrong all 6 (it swapped Lupa's
- *    1207513/1207612, which route 1 separates by exact id).
+ *    many-to-one against skill rows.
  *
  * 3. `genreSingleton` — for the two genre buckets that are clean (see below),
  *    a row whose category the resonator has exactly ONE key for is forced onto
@@ -55,6 +58,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { genreByRowIdOf, resolveSkillId } from './skill-row-id.mjs';
 import { GENRE_CATEGORY, genreCategoryOf } from './skill-genre.mjs';
+import { dispatchTargetsById, withDispatchTargets } from './damage-dispatch.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '../../data');
@@ -73,6 +77,9 @@ const hitMap = load('hit-map.json').map;
 const actionableTimes = load('actionable-times.json').actionableTimes;
 const dataset = load('wuwa-data.json');
 const gaugeIncome = load('gauge-income.json').resonators;
+const bulletTimings = load('bullet-timings.json');
+const bulletDamageIds = withDispatchTargets(bulletTimings.bulletDamageIds,
+    dispatchTargetsById(load('bindata/damage.json')));
 
 /** The genre buckets whose mapping onto a mechanical skillType is clean enough to force. */
 const SINGLETON_GENRES = { intro: 'intro', liberation: 'liberation' };
@@ -129,6 +136,24 @@ function rowKeysByDamageId(rid, sourceRid = rid) {
         }
     }
     return index;
+}
+
+// Route 0 — every damage id an animation fires, by normalized montage path.
+const firedDamageByMontage = {};
+for (const [bulletId, fires] of Object.entries(bulletTimings.bulletTimings))
+    for (const { montage } of fires)
+        for (const damageId of bulletDamageIds[bulletId] ?? [])
+            (firedDamageByMontage[normalizeMontage(montage)] ??= new Set()).add(damageId);
+
+const firedDamage = new Set(Object.values(firedDamageByMontage).flatMap(damageIds => [...damageIds]));
+
+/** The keys whose damage a row's animations fire. */
+function keysFiredBy(row, rid) {
+    const fired = new Set(row.montages.flatMap(montage =>
+        [...firedDamageByMontage[normalizeMontage(montage.game_path)] ?? []]));
+    return Object.entries(hitMap[rid] ?? {})
+        .filter(([, hitIds]) => hitIds.some(hitId => fired.has(String(hitId))))
+        .map(([key]) => key).sort();
 }
 
 // Route 2 — the animation each key was measured on.
@@ -201,7 +226,7 @@ function demoteToGenreSingleton({ skillId, montageKey, category, skillMap, damag
     return free.length === 1 ? free[0] : null;
 }
 
-const routeCounts = { damageId: 0, montage: 0, genreSingleton: 0 };
+const routeCounts = { firedDamage: 0, damageId: 0, montage: 0, genreSingleton: 0 };
 let rowsSeen = 0;
 
 for (const rid of rosterIds) {
@@ -212,16 +237,22 @@ for (const rid of rosterIds) {
     const byMontage = keysByMontage(rid);
     const skillMap = dataset.autoSkillMap?.[rid] ?? {};
     const claimed = new Set(Object.values(byDamageId).flatMap(keys => [...keys]));
+    // A prefix key no animation fires cannot be checked, so its row keeps it.
+    const isFired = key => hitMap[rid][key].some(hitId => firedDamage.has(String(hitId)));
+    const crossedRows = new Map();
+    for (const [skillId, prefixKeys] of Object.entries(byDamageId)) {
+        const firedKeys = keysFiredBy(skills[skillId], rid);
+        if (firedKeys.length && !firedKeys.some(key => prefixKeys.has(key)) && [...prefixKeys].every(isFired))
+            crossedRows.set(skillId, firedKeys);
+    }
+    for (const [skillId, firedKeys] of crossedRows) byDamageId[skillId] = new Set(firedKeys);
     const perResonator = {};
 
-    const montageKeysOf = (row) => {
-        const keys = new Set();
-        for (const montage of row.montages ?? []) {
-            const normalized = normalizeMontage(montage.game_path ?? montage.asset);
-            for (const key of byMontage[normalized] ?? []) keys.add(key);
-        }
-        return keys;
-    };
+    // The first listed animation that names a key decides: the client plays
+    // index 0 unless the ability asks for another.
+    const montageKeysOf = (row) => row.montages
+        .map(montage => byMontage[normalizeMontage(montage.game_path)])
+        .find(keys => keys) ?? new Set();
     // Precomputed so the demotion can ask what the OTHER rows already claim
     // without depending on the order Object.entries happens to walk.
     const soleMontageKey = new Map();
@@ -238,8 +269,9 @@ for (const rid of rosterIds) {
 
         const exact = [...(byDamageId[skillId] ?? [])].sort();
         if (exact.length) {
-            perResonator[skillId] = { ...base, keys: exact, route: 'damageId' };
-            routeCounts.damageId++;
+            const route = crossedRows.has(skillId) ? 'firedDamage' : 'damageId';
+            perResonator[skillId] = { ...base, keys: exact, route };
+            routeCounts[route]++;
             continue;
         }
 
@@ -326,7 +358,7 @@ for (const signature of gaugeRows) {
 
 const coverage = {
     skillRowsSeen: rowsSeen,
-    resolved: routeCounts.damageId + routeCounts.montage + routeCounts.genreSingleton,
+    resolved: Object.values(routeCounts).reduce((sum, count) => sum + count, 0),
     byRoute: routeCounts,
     refused: refusals.length,
     gaugeIncomeCastRows: gaugeRows.size,
@@ -337,7 +369,8 @@ const coverage = {
 
 const output = {
     _doc: 'DT_SkillInfo skill id -> sim rotation-step key(s), per resonator. `route` records how ' +
-        'the join was made: "damageId" = the key\'s own raw hit ids resolve to this row by exact ' +
+        'the join was made: "firedDamage" = the row\'s animations fire these keys\' damage ids, where ' +
+        'the row-id prefix pointed elsewhere; "damageId" = the key\'s own raw hit ids resolve to this row by exact ' +
         'prefix, a tie going to the row whose genre is the key\'s damage type (strongest); ' +
         '"montage" = the row\'s animation is the one actionable-times measured for exactly one ' +
         'key; "genreSingleton" = an Intro/Liberation row forced onto the ' +
@@ -358,7 +391,7 @@ const report = ['# Skill-join gaps', '',
     'Generated by `tools/extract/build-skill-join.mjs`. Every DT_SkillInfo row below is one no',
     'route could tie to a rotation-step key, listed rather than guessed.', '',
     `- skill rows seen: **${rowsSeen}**, resolved **${coverage.resolved}**, refused **${refusals.length}**`,
-    `- by route: damageId ${routeCounts.damageId}, montage ${routeCounts.montage}, genreSingleton ${routeCounts.genreSingleton}`,
+    `- by route: firedDamage ${routeCounts.firedDamage}, damageId ${routeCounts.damageId}, montage ${routeCounts.montage}, genreSingleton ${routeCounts.genreSingleton}`,
     `- gauge-income cast rows: **${gaugeResolved}/${gaugeRows.size}** resolved, ` +
     `${gaugeUnique} to a single key, **${gaugeRefused.length}** refused`, '',
     '## Refused rows with a gauge-income consumer', '',
@@ -375,7 +408,7 @@ for (const item of refusals) {
 writeFileSync(resolve(__dirname, '../../docs/reports/skill-join-report.md'), report.join('\n') + '\n');
 
 console.log(`skill rows ${rowsSeen} | resolved ${coverage.resolved} ` +
-    `(damageId ${routeCounts.damageId}, montage ${routeCounts.montage}, genreSingleton ${routeCounts.genreSingleton})` +
+    `(firedDamage ${routeCounts.firedDamage}, damageId ${routeCounts.damageId}, montage ${routeCounts.montage}, genreSingleton ${routeCounts.genreSingleton})` +
     ` | refused ${refusals.length}`);
 console.log(`gauge-income cast rows ${gaugeResolved}/${gaugeRows.size} resolved, ` +
     `${gaugeUnique} unique, ${gaugeRefused.length} refused`);
