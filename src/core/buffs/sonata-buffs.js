@@ -119,6 +119,7 @@ export function parseSonataBuffs(tier, externalGrants = null, derivedSources = {
                     stacks: grant.stacks,
                     teamWide: grant.teamWide,
                     buffId: grant.buffId,
+                    endsOffField: grant.endsOffField,
                     // Marks the buff as DATA-derived so computeBuffWindows can
                     // skip the text-only recipient guard: the tables already
                     // said who receives this, and `isIncomingResonatorBuff`
@@ -156,9 +157,12 @@ export function parseSonataBuffs(tier, externalGrants = null, derivedSources = {
     const element   = detectElement(text);
     const dmgType   = detectDamageType(text);
     const stacks    = parseStacks(text);
+    // The tables' removal tag, for a tier the extractor reads no such grant from
+    // (Lingering Tunes: buff 30000009002).
+    const endsOffField = /\bwhile on the field\b/i.test(text);
 
     return triggers.map(trigger => ({
-        trigger, duration, bonusPct, bonusKind, element, dmgType, stacks, raw: text,
+        trigger, duration, bonusPct, bonusKind, element, dmgType, stacks, endsOffField, raw: text,
     }));
 }
 

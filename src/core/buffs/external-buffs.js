@@ -492,6 +492,7 @@ export function sonataWindowGrants(grants, sources = {}) {
             teamWide: !!grant.teamWide,
             buffId: grant.buffId ?? null,
             triggerType: grant.triggerType ?? null,
+            endsOffField: !!grant.endsOffField,
         };
         // Rows differing only in buffId are stacks of one buff (Void Thunder ships its 2 stacks as 2 rows).
         const twin = out.find(entry => isSameWindowGrant(entry, window));

@@ -61,6 +61,9 @@ from configdb import ConfigDB, client_schema    # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+ON_FIELD_TAG = '行为状态.逻辑状态.前台'
+OFF_FIELD_TAG = '行为状态.逻辑状态.后台'
+
 # ExtraEffectID meanings (data/extra-effects.json — the client's own enum).
 SNAPSHOT_MODIFY = 1      # CommonSnapshotModify: attribute id sits in the params
 ADD_BUFF_TRIGGER = 2     # AddBuffTrigger: chains to further buff ids
@@ -437,6 +440,11 @@ class Resolver:
             'stackLimit': int(row.get('StackLimitCount') or 1),
             'scope': Resolver._scope_of(row),
         }
+        # Removed as its holder leaves the field: on the off-field tag, or for
+        # want of the on-field one. A tag that only suspends it does not count.
+        if OFF_FIELD_TAG in (row.get('RemovalTagRequirements') or []) \
+                or ON_FIELD_TAG in (row.get('RemovalTagIgnores') or []):
+            base['endsOffField'] = True
         # A tag only one character or one level zone grants (Old Fang: Calcharo,
         # and the Lawless Zone). Read on weapons; an echo's gate is prose.
         holder_tags = [tag for tag in row.get('OngoingTagRequirements') or []

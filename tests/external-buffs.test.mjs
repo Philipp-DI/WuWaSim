@@ -31,6 +31,7 @@ import {
     sonataConditionalGrants,
 } from '../src/core/buffs/external-buffs.js';
 import { incomingResonatorContribution } from '../src/core/buffs/conditional-buffs.js';
+import { computeBuffWindows } from '../src/core/buffs/buff-windows.js';
 import { computeDamage } from '../src/core/formula.js';
 import { createBuild, setChain, setEcho } from '../src/core/build.js';
 
@@ -710,6 +711,25 @@ const names = dataset.externalBuffs?.attributeNames ?? {};
             .reduce((sum, mod) => sum + (mod.defIgnore ?? 0), 0);
         assert(`Moongazer's Sigil R${index + 1} ignores ${cap * 100} % DEF, once (got ${ignores})`, Math.abs(ignores - cap) < 1e-9);
     });
+}
+
+// ── A set buff the game ends off field does not outlive the swap (#171) ──────
+// Removal tags on the buff row: 31000024011/12 and 31000039003 need the on-field tag.
+{
+    const ending = Object.entries(dataset.externalBuffs.sonatas).flatMap(([id, { tiers }]) =>
+        Object.values(tiers).flatMap(tier => tier.grants.filter(grant => grant.endsOffField).map(grant => `${id}:${grant.buffId}`)));
+    assert(`only sets 24 and 39 state a grant that ends off field (${ending})`,
+        ending.join() === '24:31000024011,24:31000024012,39:31000039003');
+
+    const wearing = sonataId => ({ resonatorId: 1404, echoes: Array.from({ length: 5 }, () => ({ sonataId })) });
+    const steps = [{ index: 0, skillType: 'basic', startTime: 0, endTime: 1, gameStartTime: 0, gameEndTime: 1 }];
+    const carried = (data, sonataId, skillType) =>
+        computeBuffWindows(wearing(sonataId), data, steps, null, {}, [{ skillType, gameEndTime: -1 }]).length;
+    assert('Sierra Gale, which only time ends, is carried', carried(dataset, 4, 'intro') === 1);
+    const sierraEndsOffField = structuredClone({ sonatas: dataset.sonatas, resonators: [], externalBuffs: { sonatas: dataset.externalBuffs.sonatas } });
+    sierraEndsOffField.externalBuffs.sonatas['4'].tiers['5'].grants[0].endsOffField = true;
+    assert('the same grant with a removal tag is not', carried(sierraEndsOffField, 4, 'intro') === 0);
+    assert('Lingering Tunes, "While on the field", is not', carried(dataset, 9, 'outro') === 0);
 }
 
 console.log(`external-buffs: ${passed} passed, ${failed} failed`);

@@ -447,7 +447,10 @@ export function computeBuffWindows(build, dataset, steps, enemyStatuses = null, 
         // Stack timeline: per-step active stack count (ramp + decay + cap),
         // built over the union of the buff's triggers. A trigger never cast in
         // the rotation contributes nothing (gains.length === 0).
-        const timeline = stackTimeline(steps, { triggerTypes: realTriggers, maxStacks: buff.stacks ?? 1, duration: buff.duration ?? 15, earlierCasts });
+        // A buff the swap ends keeps none of its earlier casts. No own set buff of
+        // that kind starts on the Intro, whose casts would still count.
+        const timeline = stackTimeline(steps, { triggerTypes: realTriggers, maxStacks: buff.stacks ?? 1, duration: buff.duration ?? 15,
+            earlierCasts: buff.endsOffField ? [] : earlierCasts });
         if (timeline.gains.length === 0) continue;
         windows.push({ ...meta, start: timeline.start, end: timeline.end,
             gameStart: timeline.gameStart, gameEnd: timeline.gameEnd, stacksByStepIndex: timeline.byStepIndex });
