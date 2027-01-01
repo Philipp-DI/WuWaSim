@@ -220,8 +220,10 @@ const mk = (effect) => [{ effect, key: 'x' }];
         !underivableStacks(setChain(createBuild(jinhsi), 3), jinhsi).some(row => row.key === 'S3.0'));
 
     // Roster-wide: every row the stepper can show is genuinely underivable.
+    // A derived row (Lily) is worth 0 below its Energy Regen threshold, so the stats are over every one.
+    const overThresholds = { critRate: 2, energyRegen: 3 };
     for (const resonator of d.resonators) {
-        for (const row of underivableStacks(setChain(createBuild(resonator), 6), resonator)) {
+        for (const row of underivableStacks(setChain(createBuild(resonator), 6), resonator, null, overThresholds)) {
             assert(`${resonator.id} ${row.key}: a stepper row has a positive perStack`, row.perStack > 0);
             assert(`${resonator.id} ${row.key}: a stepper row's count never exceeds its cap`,
                 row.maxStacks == null || row.stacks <= row.maxStacks);

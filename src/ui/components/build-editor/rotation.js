@@ -14,6 +14,7 @@ import { listRotationPresets } from "../../../data/storage.js";
 import { proposeTriggeredInsert } from "../../../core/rotation-triggers.js";
 import { resourceDefsForResonator, stateDefsForResonator } from "../../../core/rotation-rules.js";
 import { underivableStacks } from "../../../core/buffs.js";
+import { resolveTotalStats } from "../../../core/stats.js";
 import { NEGATIVE_STATUS_DEFS, statusSpaceForm } from "../../../core/enemy-status.js";
 
 // SVG donut arc path, generic trig (no game data) — sa/ea in radians,
@@ -489,7 +490,8 @@ export const EFFECT_FIXED_STAT_LABEL = {
 
 export function effectStripLabel(effect) {
   if (!effect) return "Effect";
-  const bare = `${(Math.round((effect.value ?? 0) * 1000) / 10).toFixed(0)}%`;
+  if (effect.stat === "atkFlat") return `+${Math.round(effect.value ?? 0)} ATK`;
+  const bare = `${fmtPctTrim((effect.value ?? 0) * 100)}%`;
   const pct = `+${bare}`;
   const fixedLabel = EFFECT_FIXED_STAT_LABEL[effect.stat];
   if (fixedLabel) return `Fixed ${bare} ${fixedLabel}`;
@@ -728,7 +730,8 @@ export function curatedResourceNames() {
 // so here rather than silently assuming a number — the row exists so the user
 // can supply the real count, which then outranks everything (scaleEffect §1).
 export function renderStackStepper() {
-  const rows = underivableStacks(api.build, resonatorOf(), curatedResourceNames());
+  const rows = underivableStacks(api.build, resonatorOf(), curatedResourceNames(),
+    resolveTotalStats(api.build, api.dataset));
   if (rows.length === 0) return "";
 
   const cells = rows

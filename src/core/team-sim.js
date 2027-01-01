@@ -71,7 +71,7 @@ import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep 
 import { effectiveSkillMap } from './skill-map.js';
 import { computeBuffWindows, deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
 import { resolveTuneStrain } from './tune-break.js';
-import { DERIVED_SOURCE } from './buffs/external-buffs.js';
+import { DERIVED_SOURCE, derivedGrantValue } from './buffs/external-buffs.js';
 import { resolveTotalStats } from './stats.js';
 import { resolveTeamSlots } from './team.js';
 import { runSegment, SEGMENT_KIND, emptyCarry } from './team-segment.js';
@@ -550,7 +550,7 @@ function timelineWindowsFor(sim, resonatorId, segStart, { offField = false, weap
     const memberIndex = sim.occupied.findIndex(slot => slot.build.resonatorId === resonatorId);
     const ownWeapons = new Set(sim.memberWeaponSpecs[memberIndex].map(spec => spec.weaponId));
     return [
-        ...sim.timeline.runs.filter(window => window.sourceId !== resonatorId || window.selfApplicable),
+        ...sim.timeline.runs.filter(window => (window.sourceId !== resonatorId || window.selfApplicable) && !(offField && window.onFieldOnly)),
         ...weaponRuns.filter(window => !ownWeapons.has(window.weaponId) && !(offField && window.onFieldOnly)
             && (window.recipientId == null || window.recipientId === resonatorId)),
     ].filter(window => window.end > segStart + WINDOW_EDGE_TOLERANCE)
@@ -655,18 +655,34 @@ function mergeFireWindows(fires, seconds, maxStacks) {
     return intervals;
 }
 
+/**
+ * A derived grant's spec with the value the giver's stats set at its cast in
+ * this segment (the game snapshots it there), or null when nothing casts it.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a segment
+ * that casts it twice keeps the first value. Cost: 0.00% on every suggested
+ * team (each casts it once per pass).
+ */
+function withGiverValue(spec, segment) {
+    if (!spec.derived) return spec;
+    const cast = (segment.steps ?? []).find(step => step.derivedSources && castTriggersSpec(step, spec));
+    const bonusPct = cast ? derivedGrantValue(spec.derived, cast.derivedSources) : 0;
+    return bonusPct > 0 ? { ...spec, bonusPct } : null;
+}
+
+function castTriggersSpec(step, spec) {
+    return spec.triggerSkillKeys
+        ? spec.triggerSkillKeys.includes(step.skillKey)
+        : phraseTypesForStep(step.skillType).includes(spec.triggerSkillType);
+}
+
 function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memberName) {
-    for (const spec of windowSpecs) {
+    for (const spec of windowSpecs.map(windowSpec => withGiverValue(windowSpec, segment)).filter(Boolean)) {
         // Trigger fire END times inside this segment (team time). Outro
         // segments carry no steps — the auto-injected Outro cast itself is
         // the fire.
         const fires = segment.kind === SEGMENT_KIND.OUTRO
             ? (spec.triggerSkillType === 'outro' ? [segment.endTime] : [])
-            : (segment.steps ?? []).filter(step =>
-                spec.triggerSkillKeys
-                    ? spec.triggerSkillKeys.includes(step.skillKey)
-                    : phraseTypesForStep(step.skillType).includes(spec.triggerSkillType),
-              ).map(step => step.endTime);
+            : (segment.steps ?? []).filter(step => castTriggersSpec(step, spec)).map(step => step.endTime);
         if (!fires.length) continue;
         const maxStacks = spec.maxStacks ?? 1;
         const intervals = mergeFireWindows(fires, spec.seconds, maxStacks);
@@ -674,6 +690,12 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         const dispName = shortBuffLabel(spec);
         const selfApplicable = spec.selfApplicable ?? spec.triggerSkillType === 'outro';
         const buffKey = [segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':');
+        // A derived grant replaces its own earlier copy, whose value may differ.
+        if (spec.derived) {
+            for (const run of timeline.runs) {
+                if (run.buffKey === buffKey) run.end = Math.min(run.end, samples[0].start);
+            }
+        }
         for (const sample of samples) {
             timeline.runs.push({
                 start: sample.start, end: sample.end, stacks: sample.stacks,
@@ -681,7 +703,7 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                 element: spec.element, dmgType: spec.dmgType,
                 label: `${dispName} · ${memberName}`, sonataName: spec.label,
                 sourceId: segment.resonatorId, external: true, selfApplicable,
-                buffKey, stackLimit: spec.stackLimit ?? maxStacks,
+                buffKey, stackLimit: spec.stackLimit ?? maxStacks, onFieldOnly: spec.onFieldOnly,
             });
         }
         const list = timeline.memberStackedBuffWindows.get(segment.resonatorId) ?? [];

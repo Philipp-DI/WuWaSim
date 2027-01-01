@@ -135,8 +135,8 @@ const BULLET_LIST_STAT = new RegExp(TARGET_STAT, 'i');
 const STAT_PREFIX_FORM = /([A-Za-z][\w'’:!-]*(?:\s+[A-Za-z][\w'’:!-]*){0,2})\s+DMG\s*Multipliers?/i;
 
 // "…a 270% increase in this attack's DMG Multiplier" (Lucy): the clause names no
-// skill, its own section does.
-const THIS_ATTACK_FORM = new RegExp(String.raw`\bthis\s+attack['’]s\s+${TARGET_STAT}`, 'i');
+// skill, its own section does. "This skill gains 0.5% Crit. Rate" (Lily) is the same.
+const THIS_ATTACK_FORM = new RegExp(String.raw`\bthis\s+(?:attack['’]s\s+${TARGET_STAT}|skill\s+gains\b)`, 'i');
 const SECTION_HEADING = /^##\s+(.+)$/;
 
 // A leading owner ("Rover's Basic Attack Resonating Echoes") — the possessive is
@@ -515,8 +515,7 @@ function namesInClause(clauseRun, stat, keys, skillNameKeys, isOwnerName) {
  * the attack is the one its `## Heading` names, not the whole node. A clause that
  * already states a category is left alone, as in `scopeStateGatedSkillNodeMultipliers`.
  */
-function thisAttackKeys(effect, clause, clauses, node) {
-    const clauseIndex = clauses.indexOf(clause);
+function thisAttackKeys(effect, clause, clauses, clauseIndex, node) {
     if (!node.skillKeys || clauseIndex < 0) return [];
     if (effect.skillType != null || !THIS_ATTACK_FORM.test(clause)) return [];
     const headingLine = clauses.slice(0, clauseIndex).findLast(line => SECTION_HEADING.test(line));
@@ -563,18 +562,22 @@ export function bindSkillScopes(resonator, skillMap, skillNameKeys = new Map()) 
         const clauses = splitClauses(node.desc ?? '');
         // The clause and everything the node says after it — a bulleted list is
         // the one form that runs past its own clause.
+        const parsed = [...(node.effects ?? [])];
         const clauseRunFor = (effect) => {
-            const index = clauses.findIndex(clause => clause.trim().slice(0, 120) === effect.condition);
-            return index < 0 ? [effect.condition] : clauses.slice(index);
+            // Two sections can state one sentence; the effects come in the clauses' order.
+            const repeat = parsed.filter(other => other.condition === effect.condition && other.stat === effect.stat).indexOf(effect);
+            const indexes = clauses.flatMap((clause, index) => (clause.trim().slice(0, 120) === effect.condition ? [index] : []));
+            const index = indexes[repeat] ?? indexes[0] ?? -1;
+            return { index, run: index < 0 ? [effect.condition] : clauses.slice(index) };
         };
 
-        for (const effect of [...(node.effects ?? [])]) {
+        for (const effect of parsed) {
             if (!effect.condition) continue;
-            const clauseRun = clauseRunFor(effect);
+            const { index: clauseIndex, run: clauseRun } = clauseRunFor(effect);
             const clause = clauseRun[0];
 
             const named = namesInClause(clauseRun, effect.stat, keys, skillNameKeys, isOwnerName);
-            const matched = named.length ? named : thisAttackKeys(effect, clause, clauses, node);
+            const matched = named.length ? named : thisAttackKeys(effect, clause, clauses, clauseIndex, node);
             // A scope the GAME stated (buff-facts.mjs, ExtraEffectRequirements
             // type 1) is never overwritten by a name match: it is an explicit
             // skill-id list, where this is inference, and it is routinely more

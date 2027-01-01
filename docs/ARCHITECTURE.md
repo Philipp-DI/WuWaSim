@@ -411,6 +411,7 @@ to team damage** — as it does in-game.
 | `preprocess/weapons.mjs`, `echoes.mjs`, `sonatas.mjs` | Weapon / echo / sonata-set projection |
 | `preprocess/skill-scope.mjs` | Bind an effect to the skills its clause NAMES, and to the state its clause gates it behind. Reads the FULL clause (re-split from the node's `desc`), not the 120-char `condition` the display carries. Refuses a name that is only a category — that scope belongs to `skillType`/`nodeTypeMatches`. Coverage pinned by `tests/multiplier-scope.test.mjs` |
 | `preprocess/buff-facts.mjs` | Move an effect into the bucket the GAME puts it in (`data/buff-facts.json`), additive vs amplify — the one thing kit text cannot say |
+| `preprocess/derived-buffs.mjs` | Give an effect that scales off its source's final Crit. Rate or Energy Regen the game's own formula instead of the text's per-1% coefficient |
 | `extract/reconcile_effects.py` | QA: parsed effects vs the game's `db_buff` → `docs/reports/effect-reconciliation.md` |
 | `extract/extract_extra_effects.py`, `extract_buff_facts.py` | Read the client's ExtraEffect enum and per-value buckets out of the ConfigDB |
 | `preprocess/tune-strain.mjs` | Read the Tune Strain chain (responder, +1 cap raise, 0.12%/point) off each Tune Break node |

@@ -40,7 +40,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const FACTS_PATH = resolve(__dirname, '../../data/buff-facts.json');
+export const FACTS_PATH = resolve(__dirname, '../../data/buff-facts.json');
 
 // The stats that name a damage increase and therefore have a bucket to get
 // wrong. `multiplierUp` is absent on purpose (see the note above).

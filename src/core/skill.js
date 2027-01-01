@@ -226,7 +226,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
     // (trigger × window) and passes them in via `activeEffects`. Without that
     // context (e.g. a single-skill damage card), only unconditional effects apply.
     const resonator = dataset.resonators?.find(resonator => resonator.id === build.resonatorId);
-    const effects = activeEffects ?? collectActiveEffects(build, resonator, skillKey);
+    const effects = activeEffects ?? collectActiveEffects(build, resonator, skillKey, stats);
 
     const hits = [...rows.map(row => {
         // Apply multiplierUp effects (chain DMG-multiplier increases) to the base multiplier.
@@ -287,6 +287,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
             critRateBonus: ctxFormula.critRateBonus,
             critDmgBonus: ctxFormula.critDmgBonus,
             scalingRatio: ctxFormula.atkRatio,   // ATK% buffs scale the attacker stat
+            scalingFlat: skill.scaling === 'atk' ? ctxFormula.atkFlat : 0,
         };
         // `context.defIgnore` REPLACES `target.defIgnore` in the formula, so the
         // target's own (team DEF-ignore gates) has to be carried in rather than

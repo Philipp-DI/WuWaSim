@@ -223,6 +223,7 @@ export function renderStats() {
         { label: "Weapon Passive", value: weaponPassive.energyRegen ?? 0 },
         { label: "Echoes", value: echoes.energyRegen ?? 0 },
         { label: "Sonata Set Bonus", value: son.energyRegen ?? 0 },
+        { label: "Kit", value: totalStats.breakdown?.kitEnergyRegen ?? 0 },
       ]),
     ],
     [

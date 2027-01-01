@@ -21,6 +21,8 @@ function assert(name, cond) {
 
 const CHISA = 1508;
 const chisa = dataset.resonators.find(resonator => resonator.id === CHISA);
+const derivedRows = JSON.parse(readFileSync(new URL('../data/buff-facts.json', import.meta.url), 'utf8')).derived;
+const permanentRows = id => (derivedRows[id] ?? []).filter(row => row.alwaysOn);
 const withEffects = dataset.resonators.filter(resonator => (resonator.skillNodeEffects ?? []).length);
 
 // ── The live case: Chisa's Woven Myriad - Convergence ────────────────────────
@@ -105,11 +107,17 @@ const withEffects = dataset.resonators.filter(resonator => (resonator.skillNodeE
         for (const node of resonator.skillNodeEffects) {
             for (const effect of node.effects) {
                 const countedByGauge = effect.stackTrigger?.type === 'resource';
-                if (effect.trigger?.type === 'none' && effect.window?.type === 'always' && !countedByGauge) alwaysOn++;
+                // "This skill gains …" off a final stat: admitted only on its own skill, and only when
+                // the game's buff row is permanent and behind no tag (buff-facts.json `alwaysOn`, #142).
+                const ownSkillOnly = effect.derived && effect.skillKeys?.length === 1
+                    && permanentRows(resonator.id).some(row => row.attribute === effect.derived.attribute
+                        && row.value === effect.derived.value
+                        && String(row.calculationPolicy) === String(effect.derived.calculationPolicy));
+                if (effect.trigger?.type === 'none' && effect.window?.type === 'always' && !countedByGauge && !ownSkillOnly) alwaysOn++;
             }
         }
     }
-    assert('no skill-node effect is unconditional + always-on, unless a gauge counts it', alwaysOn === 0);
+    assert('no skill-node effect is unconditional + always-on, unless a gauge counts it or a permanent game row grants it to its own skill', alwaysOn === 0);
 }
 
 // ── The SK namespace does not collide with the frozen S / IH keys ────────────

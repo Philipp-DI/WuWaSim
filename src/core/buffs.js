@@ -98,6 +98,7 @@
  */
 
 import { isActiveOnHit } from './hit-modifier.js';
+import { derivedGrantValue, derivedSourcesOf, snapshotsSource, DERIVED_SOURCE } from './buffs/external-buffs.js';
 import { stateActive } from './rotation-state.js';
 import { computeResourceTimeline, resourceConsumedAt, resourceLevelAt } from './rotation-resources.js';
 import { resourceDefsForResonator } from './rotation-rules.js';
@@ -194,7 +195,7 @@ export function makeBuffEffect({ owner, scope, stat, value, payload = {}, label 
  * @param {{ element:number, skillType:string }} hit
  * @returns {{
  *   dmgBonus:number, amplify:number, deepen:number,
- *   critRateBonus:number, critDmgBonus:number, atkRatio:number,
+ *   critRateBonus:number, critDmgBonus:number, atkRatio:number, atkFlat:number,
  *   healingBonus:number, multiplierUp:number
  * }}
  */
@@ -220,6 +221,8 @@ function chainEffectScope(effect) {
         case 'resReduce':
             return { element: effect.element };
         case 'skillTypeBonus':
+        case 'critRate':
+        case 'critDmg':
             return { dmgType: effect.skillType };
         case 'amplify':
             return { element: effect.element, dmgType: effect.skillType };
@@ -236,13 +239,13 @@ const CHAIN_EFFECT_BUCKET = Object.freeze({
     defIgnore: 'defIgnore', resReduce: 'resReduce',
     amplify: 'amplify', deepen: 'deepen',
     critRate: 'critRateBonus', critDmg: 'critDmgBonus',
-    atkRatio: 'atkRatio', healingBonus: 'healingBonus', multiplierUp: 'multiplierUp',
+    atkRatio: 'atkRatio', atkFlat: 'atkFlat', healingBonus: 'healingBonus', multiplierUp: 'multiplierUp',
 });
 
 export function resolveChainInherentContext(effects, hit) {
     const out = {
         dmgBonus: 0, amplify: 0, deepen: 0,
-        critRateBonus: 0, critDmgBonus: 0, atkRatio: 0,
+        critRateBonus: 0, critDmgBonus: 0, atkRatio: 0, atkFlat: 0,
         healingBonus: 0, multiplierUp: 0,
         // TARGET-side, per hit. Gear has produced these since the external-buff
         // lanes landed; a resonator's OWN kit clause reached nothing at all.
@@ -376,16 +379,17 @@ function isInLane(effect, appliesTo) {
  * @param {object} build
  * @param {object} resonator
  * @param {string|null} [skillKey]
+ * @param {object} [stats] — resolved stats, for an effect derived from one
  * @returns {Array<object>} active (unconditional) effect objects, stack-scaled
  */
-export function collectActiveEffects(build, resonator, skillKey = null) {
+export function collectActiveEffects(build, resonator, skillKey = null, stats = null) {
     const resonanceMode = build?.resonanceMode ?? null;
     const resourceDefs = resourceDefsForResonator(build?.resonatorId, null, build?.chain ?? 0);
     const ctx = { fireCountByType: new Map(), manualStacks: manualStacksFrom(build), stepIndex: 0,
-        resourceLevels: computeResourceTimeline([skillKey], resourceDefs) };
-    return unlockedEffects(build, resonator)
-        .filter(({ effect }) => isUnconditional(effect) && modeGateOk(effect, resonanceMode))
-        .map(({ effect, key }) => scaleEffect(effect, ctx, key));
+        resourceLevels: computeResourceTimeline([skillKey], resourceDefs), derivedSources: derivedSourcesOf(stats) };
+    return scaleActiveEffects(unlockedEffects(build, resonator)
+        .filter(({ effect }) => isUnconditional(effect) && modeGateOk(effect, resonanceMode)), ctx)
+        .map(({ effect }) => effect);
 }
 
 // Resonance Mode gate (docs/history/archive/RESONANCE-MODE-SPEC.md §5). An effect with a build-level
@@ -406,6 +410,8 @@ function modeGateOk(effect, resonanceMode) {
  * @param {Set<string>} ctx.firedTypes    — phrase-types cast strictly before this step
  * @param {Map<string,number>} ctx.lastFireEndByType — type → end time of most recent earlier cast
  * @param {Map<string,number>} ctx.fireCountByType   — type → count of earlier casts
+ * @param {object} [ctx.derivedSources]   — derivedSourcesOf(stats): what a derived effect scales off
+ * @param {Map<number,object>} [ctx.derivedSourcesByFireEnd] — cast end time → those stats at that cast
  * @param {Set<string>} ctx.firedKeys     — exact rotation step keys cast strictly before this step
  * @param {Map<string,number>} ctx.lastFireEndByKey  — key → end time of most recent earlier cast
  * @returns {Array<object>} active effect objects (stack-scaled)
@@ -422,16 +428,56 @@ export function effectsActiveAtStep(unlocked, ctx) {
  * @returns {Array<{ effect:object, key:string }>}
  */
 export function effectsActiveAtStepDetailed(unlocked, ctx) {
-    const active = [];
-    for (const { effect, key } of unlocked) {
-        if (!isEffectOnAtStep(effect, ctx)) continue;
-        const entry = { effect: scaleEffect(effect, ctx, key), key };
+    const active = unlocked.filter(({ effect }) => isEffectOnAtStep(effect, ctx));
+    return scaleActiveEffects(active, ctx).map((entry, index) => {
+        const { trigger, window } = active[index].effect;
         // A 'seconds' window's end, so a later hit of the step can be judged
         // without re-resolving the step (sim.js effectsAtHitFor, #111).
-        if (effect.window?.type === 'seconds') entry.activeUntil = mostRecentFireEnd(effect.trigger, ctx) + effect.window.seconds;
-        active.push(entry);
+        if (window?.type === 'seconds') entry.activeUntil = mostRecentFireEnd(trigger, ctx) + window.seconds;
+        return entry;
+    });
+}
+
+// The kit's own whole-build stat effects a derived effect can scale off.
+const DERIVED_SOURCE_BY_STAT = Object.freeze({ critRate: DERIVED_SOURCE.CRIT_RATE });
+
+/** `ctx.derivedSources` raised by the active kit effects on the same stats. */
+function derivedSourcesWith(active, ctx) {
+    const sources = { ...ctx.derivedSources };
+    for (const { effect, key } of active) {
+        const source = DERIVED_SOURCE_BY_STAT[effect.stat];
+        if (source == null || effect.derived || effect.skillKeys || effect.skillType) continue;
+        sources[source] = (sources[source] ?? 0) + scaleEffect(effect, ctx, key).value * 10000;
     }
-    return active;
+    return sources;
+}
+
+/** The stats a derived effect cast at this step reads, or null when the pool holds none. */
+export function derivedSourcesAtStep(unlocked, ctx) {
+    if (!unlocked.some(({ effect }) => effect.derived)) return null;
+    return derivedSourcesWith(unlocked.filter(({ effect }) => isEffectOnAtStep(effect, ctx)), ctx);
+}
+
+// No derived effect feeds a stat another one reads: Energy Regen is never a
+// target, and Crit. Rate is only derived for named skills or by Energy Regen.
+// Simplification (CLAUDE.md, "Effects exact, timing within budget"): a snapshot
+// taken in an earlier pass is re-read live. Cost: 0.00% on every suggested team
+// (all S0, where no conditional Crit. Rate moves the source).
+function scaleActiveEffects(active, ctx) {
+    if (!active.some(({ effect }) => effect.derived)) return active.map(({ effect, key }) => ({ effect: scaleEffect(effect, ctx, key), key }));
+    const live = derivedSourcesWith(active, ctx);
+    return active.map(({ effect, key }) => {
+        const atCast = effect.derived && snapshotsSource(effect.derived) && effect.trigger?.type === 'castMatch'
+            ? ctx.derivedSourcesByFireEnd?.get(mostRecentFireEnd(effect.trigger, ctx)) : null;
+        return { effect: scaleEffect(effect, { ...ctx, derivedSources: atCast ?? live }, key), key };
+    });
+}
+
+/** A derived effect with its value computed from `sources`; 0 when they lack its source stat. */
+function withDerivedValue(effect, sources) {
+    if (!effect.derived) return effect;
+    const value = derivedGrantValue(effect.derived, sources) ?? 0;
+    return { ...effect, value, ...(effect.stackable ? { perStack: value } : {}) };
 }
 
 // A trigger may name an OR of several EXACT rotation step keys via
@@ -567,11 +613,12 @@ export function manualStacksFrom(build) {
  * @returns {Array<{ key, stat, element, skillType, perStack, maxStacks,
  *                   stacks, stacksSource, condition }>}
  */
-export function underivableStacks(build, resonator, resourceNames = null) {
+export function underivableStacks(build, resonator, resourceNames = null, stats = null) {
     const resonanceMode = build?.resonanceMode ?? null;
     const manualStacks = manualStacksFrom(build);
     const out = [];
-    for (const { effect, key } of unlockedEffects(build, resonator)) {
+    for (const { effect: unlockedEffect, key } of unlockedEffects(build, resonator)) {
+        const effect = withDerivedValue(unlockedEffect, derivedSourcesOf(stats));
         if (!effect.stackable) continue;
         if (!modeGateOk(effect, resonanceMode)) continue;
         const trigger = effect.stackTrigger;
@@ -638,7 +685,8 @@ export function underivableStacks(build, resonator, resourceNames = null) {
  * Every scaled effect carries `stacks` and `stacksSource`
  * ('manual' | 'derived' | 'unknown') so the UI can render provenance.
  */
-function scaleEffect(effect, ctx, key = null) {
+function scaleEffect(parsedEffect, ctx, key = null) {
+    const effect = withDerivedValue(parsedEffect, ctx.derivedSources);
     if (!effect.stackable) return effect;
     const cap = effect.maxStacks ?? null;
     const capped = (count) => (cap != null ? Math.min(count, cap) : count);
@@ -769,14 +817,15 @@ function emptyTeamBundle() {
 // in the FLAT bundle: unconditional always-on auras (genuinely
 // timing-independent), unresolved-trigger effects (no honest timing
 // derivable — e.g. Sanhua/Baizhi S6), and crit kinds (a post-hoc damage
-// multiplier can't express a crit-mix change). 11/16 roster team-wide
-// effects are windowable as of 2026-07-15.
+// multiplier can't express a crit-mix change). A DERIVED effect takes the
+// window path whatever its stat: its value is read off the giver at the cast,
+// and the receiver folds it in per step (buff-windows.js isStepStatWindow).
 function isWindowableTeamEffect(effect) {
     return effect.trigger?.type === 'castMatch'
         && (effect.trigger.skillType != null || Array.isArray(effect.trigger.skillKeys))
         && effect.window?.type === 'seconds' && effect.window.seconds > 0
         && (effect.stat === 'atkRatio' || effect.stat === 'elementBonus'
-            || effect.stat === 'skillTypeBonus' || effect.stat === 'amplify');
+            || effect.stat === 'skillTypeBonus' || effect.stat === 'amplify' || effect.derived != null);
 }
 
 /**
@@ -822,9 +871,10 @@ export function teamWideContribution(build, resonator) {
 }
 
 // Window-path bonusKind for a windowable team effect's stat (see
-// isWindowableTeamEffect — only these four kinds pass the partition).
+// isWindowableTeamEffect — only these kinds pass the partition).
 const TEAM_EFFECT_BONUS_KIND = {
     atkRatio: 'atk', elementBonus: 'element', skillTypeBonus: 'dmgType', amplify: 'amplify',
+    critRate: 'critRate', critDmg: 'critDmg', atkFlat: 'atkFlat',
 };
 
 /**
@@ -849,7 +899,7 @@ export function teamWideWindowSpecs(build, resonator) {
         if (!isWindowableTeamEffect(effect)) continue;
         const scaled = scaleEffect(effect, ctx, key);
         const { value, maxStacks, stackLimit } = windowSpecStacking(effect, scaled);
-        if (!(value > 0)) continue;
+        if (!(value > 0) && !effect.derived) continue;
         const kind = TEAM_EFFECT_BONUS_KIND[scaled.stat];
         specs.push({
             key,
@@ -864,6 +914,7 @@ export function teamWideWindowSpecs(build, resonator) {
             triggerSkillKeys: Array.isArray(scaled.trigger.skillKeys) ? scaled.trigger.skillKeys : null,
             seconds: scaled.window.seconds,
             raw: scaled.condition ?? '',
+            ...(effect.derived ? { derived: effect.derived, onFieldOnly: !!effect.onFieldOnly } : {}),
         });
     }
     return specs;

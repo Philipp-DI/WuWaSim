@@ -32,6 +32,7 @@ import { subMainStatFor } from './echo-rules.js';
 import { weaponPassiveStats } from './buffs/weapon-buffs.js';
 import { weaponConditionalContribution, sonataConditionalContribution, emptyContribution } from './buffs/conditional-buffs.js';
 import { foldExternalGrants } from './buffs/external-buffs.js';
+import { unlockedEffects } from './buffs.js';
 import { statusesInflictedBy } from './enemy-status.js';
 
 // A fresh object per call: callers accumulate into it with `+=`.
@@ -583,7 +584,8 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
 
     const critRate = resonator.critRate + (weapon?.critRate ?? 0) + (tree?.critRate ?? 0) + echoes.critRate + echoMain.critRate + sonStats.critRate + weaponPassive.critRate + weaponConditional.critRate + sonataConditional.critRate + (teamBundle.critRate ?? 0);
     const critDmg = resonator.critDmg + (weapon?.critDmg ?? 0) + (tree?.critDmg ?? 0) + echoes.critDmg + echoMain.critDmg + sonStats.critDmg + weaponPassive.critDmg + weaponConditional.critDmg + sonataConditional.critDmg + (teamBundle.critDmg ?? 0);
-    const energyRegen = (resonator.energyRegen ?? 1) + (weapon?.energyRegen ?? 0) + echoes.energyRegen + echoMain.energyRegen + sonStats.energyRegen + weaponPassive.energyRegen + weaponConditional.energyRegen + (teamBundle.energyRegen ?? 0);
+    const kitEnergyRegen = kitEnergyRegenOf(build, wResonator);
+    const energyRegen = (resonator.energyRegen ?? 1) + (weapon?.energyRegen ?? 0) + echoes.energyRegen + echoMain.energyRegen + sonStats.energyRegen + weaponPassive.energyRegen + weaponConditional.energyRegen + kitEnergyRegen + (teamBundle.energyRegen ?? 0);
     const healingBonus = (tree?.healingBonus ?? 0) + echoes.healingBonus + echoMain.healingBonus + sonStats.healingBonus;
 
     // Combine echo + sonata + skill-tree + weapon-passive + team DMG bonus maps
@@ -631,10 +633,18 @@ export function resolveTotalStats(build, dataset, enemyStatuses = null, teamBuff
             echoes,
             sonatas: sonataResult.metadata,
             sonataStats: sonStats,
+            kitEnergyRegen,
             atkBase, hpBase, defBase,
             atkTotalRatio, hpTotalRatio, defTotalRatio,
         },
     };
+}
+
+/** The kit's own unconditional Energy Regen (Mornye's inherent, Rover: Spectro's S3). */
+function kitEnergyRegenOf(build, resonator) {
+    return unlockedEffects(build, resonator)
+        .filter(({ effect }) => effect.stat === 'energyRegen' && effect.window?.type === 'always')
+        .reduce((sum, { effect }) => sum + effect.value, 0);
 }
 
 // Sum two {key → number} maps without mutating either input.

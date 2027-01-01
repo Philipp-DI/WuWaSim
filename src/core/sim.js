@@ -24,16 +24,16 @@ import { annotateStepCooldowns } from './cooldowns.js';
 import { resolveTimedSkill, resolveEchoSkill, resolveSupport, gameHitCount } from './skill.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
-import { unlockedEffects, effectsActiveAtStepDetailed, manualStacksFrom } from './buffs.js';
+import { unlockedEffects, effectsActiveAtStepDetailed, derivedSourcesAtStep, manualStacksFrom } from './buffs.js';
 import { isActiveOnHit } from './hit-modifier.js';
 import { computeTargetStackTimeline } from './target-stacks.js';
 import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, pointsScalingRowsAt } from './rotation-resources.js';
 
 import {
-    computeBuffWindows, applyBuffsToSteps, windowStacksAtStep, stacksWithinLimit, windowOnSegmentTime,
+    computeBuffWindows, applyBuffsToSteps, windowStacksAtStep, stacksWithinLimit, windowOnSegmentTime, isStepStatWindow,
     deriveBuffWindows, deriveEffectWindows, deriveStateWindows,
 } from './buffs/buff-windows.js';
-import { DERIVED_SOURCE } from './buffs/external-buffs.js';
+import { derivedSourcesOf } from './buffs/external-buffs.js';
 
 import { computeStateTimeline } from './rotation-state.js';
 import { resolveChainLockedRotation, resourceDefsForResonator, stateDefsForResonator, targetStackDefsForResonator, timingVariantFor } from './rotation-rules.js';
@@ -500,6 +500,12 @@ export function effectsAtHitFor(skillDef, stepDetailed, gameStart, freezeTime) {
     };
 }
 
+/** The received crit / flat-ATK windows live at game time `time`, as step effects. */
+function receivedStatEffectsAt(windows, time) {
+    return windows.filter(window => isActiveOnHit({ window }, { time }))
+        .map(window => ({ effect: { stat: window.bonusKind, value: window.bonusPct }, key: window.buffKey, activeUntil: window.end }));
+}
+
 function hitGameTime(gameStart, offset, freezeTime) {
     return gameStart + Math.max(0, offset - (freezeTime ?? 0));
 }
@@ -855,6 +861,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         lastFireEndByKey.set(skillKey, endTime);
         fireCountByKey.set(skillKey, (fireCountByKey.get(skillKey) ?? 0) + 1);
     };
+    const derivedSources = derivedSourcesOf(stats);
+    const derivedSourcesByFireEnd = new Map();   // cast end → the stats a snapshotting grant took there
+    const derivedValues = new Map();   // slot key → a derived effect with its value, for the effect windows
+    const receivedStatWindows = (externalBuffWindows ?? []).filter(isStepStatWindow);
     const condNamesByStep = [];   // conditional buff names active at each step index
     // per step: the ACTIVE kit DEF-ignore / RES-shred clauses, for the status lane
     const targetEffectsByStep = [];
@@ -868,7 +878,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // Evaluated for EVERY step — echo/missing steps too — so effect windows
         // and the buff timeline don't artificially break across steps that skip
         // damage resolution (a timed buff is still ticking during an Echo cast).
-        const stepDetailed = effectsActiveAtStepDetailed(unlocked, {
+        const effectContext = {
             // gameTime (freeze-aware): effect 'seconds' windows pause during a
             // Liberation, like every other in-game timer. Equals cursor when no
             // earlier Liberation froze the clock.
@@ -886,7 +896,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             // sees one fire.
             stepTypes: phraseTypesForStep(skillKey === TUNE_BREAK_STEP_KEY
                 ? 'tuneBreak' : skillMap?.[skillKey]?.skillType),
-        });
+            derivedSources, derivedSourcesByFireEnd,
+        };
+        const kitDetailed = effectsActiveAtStepDetailed(unlocked, effectContext);
+        const stepDetailed = [...kitDetailed, ...receivedStatEffectsAt(receivedStatWindows, stepTimes.gameStart[i])];
         const stepActiveEffects = stepDetailed.map(x => x.effect);
         targetEffectsByStep[i] = stepActiveEffects.filter(effect => effect.stat === 'defIgnore' || effect.stat === 'resReduce');
         // The named states standing at this cast, carried on the step itself so
@@ -895,10 +908,12 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // in [Instant Response]) is resolved from the step list, long after the
         // state timeline has gone out of scope.
         const stepStates = [...(stateTimeline.activeAt[i] ?? [])];
-        for (const { effect, key } of stepDetailed) {
-            if (!isUnconditionalEffect(effect)) (effectKeysByStep[i] ??= new Set()).add(key);
+        for (const { effect, key } of kitDetailed) {
+            // An always-on derived effect is shown too: its value is the build's, not the text's.
+            if (!isUnconditionalEffect(effect) || effect.derived) (effectKeysByStep[i] ??= new Set()).add(key);
+            if (effect.derived) derivedValues.set(key, effect);
         }
-        condNamesByStep[i] = conditionalNamesOf(stepActiveEffects);
+        condNamesByStep[i] = conditionalNamesOf(kitDetailed.map(entry => entry.effect));
 
         // Special step: cast the equipped slot-0 echo's active skill.
         // Resolved against the echo's own multiplier table, not the
@@ -1096,7 +1111,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             resolved,
             missing: false,
             states: stepStates,
+            // What a team grant cast here reads off this resonator (team-sim.js).
+            derivedSources: derivedSourcesAtStep(unlocked, effectContext),
         });
+        derivedSourcesByFireEnd.set(stepTimes.gameEnd[i], steps.at(-1).derivedSources);
 
         // P11.5 — energy accumulator. Castability is checked against
         // energyBefore (energy available BEFORE this step's own generation,
@@ -1169,12 +1187,6 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // own windows — literal team-time overlap, maintainer-directed 2026-07-15 —
     // but are skipped by team-sim's display extraction (the granting member's
     // segment already renders them in the team-wide lane).
-    // A sonata grant the game states as a FORMULA reads another attribute at
-    // runtime (external-buffs.js derivedGrantValue). Song of Feathered Trace
-    // scales off the wielder's own Energy Regen, which only this scope knows —
-    // and the game holds a percentage as 1e4 fixed point, where our `stats`
-    // hold 1.0 = 100%.
-    const derivedSources = { [DERIVED_SOURCE.ENERGY_REGEN]: stats.energyRegen * 10000 };
     // Received windows come first: they opened earlier, and a refreshed buff
     // keeps its first applier's value.
     const buffWindows = [
@@ -1223,7 +1235,9 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // Transparency windows (2026-07-05): per-effect windows for conditional
     // chain/inherent effects, and state windows with their closers, so the
     // build page can SHOW every condition/state and what consumed/ended it.
-    const effectWindows = deriveEffectWindows(unlocked, effectKeysByStep, steps);
+    const effectWindows = deriveEffectWindows(
+        unlocked.map(entry => (derivedValues.has(entry.key) ? { ...entry, effect: derivedValues.get(entry.key) } : entry)),
+        effectKeysByStep, steps);
     const stateWindows = deriveStateWindows(stateTimeline, stateDefs, rotation, skillMap, steps);
 
     // Cooldown overlay (2026-07-12): flags re-casts of a skill/echo group

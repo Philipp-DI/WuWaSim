@@ -37,6 +37,7 @@ import { addSkillNodeEffects } from './preprocess/skill-node-effects.mjs';
 import { defaultKeysBySkillName } from './preprocess/skill-scope.mjs';
 import { buildStatusApplyRules } from './preprocess/status-apply.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
+import { loadDerivedBuffs } from './preprocess/derived-buffs.mjs';
 import { loadOutroBuffs, outroBuffsFor } from './preprocess/outro-buffs.mjs';
 import { applyTooltipValues } from './preprocess/weapon-tooltip-values.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
@@ -1002,8 +1003,9 @@ async function main() {
     // supersession). The fingerprint replay calls the same function, so the two
     // cannot drift (CLAUDE.md, "Effect-slot keys are FROZEN before anything
     // reads them"; preprocess/effect-phases.mjs).
-    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts(), skillNameKeys });
+    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts(), derivedBuffs: loadDerivedBuffs(), skillNameKeys });
     process.stderr.write(`  buff facts: ${effectTally.moved} effects rebucketed, ${effectTally.scoped} scoped by the game's own skill ids\n`);
+    process.stderr.write(`  derived buffs: ${effectTally.derived} effects bound to the game's own formula\n`);
     process.stderr.write(`  skill scopes: ${effectTally.bound} effects bound to a named skill`
         + `${effectTally.dropped ? `, ${effectTally.dropped} dropped as unscopable` : ''}\n`);
     const skillNodeTally = resonators.reduce((sum, resonator) =>

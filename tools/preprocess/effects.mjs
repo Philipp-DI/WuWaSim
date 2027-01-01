@@ -1010,6 +1010,10 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
             }
         }
 
+        // — Energy Regen, unconditional only (Mornye's inherent, Rover: Spectro S3) —
+        const ownEnergyRegen = /^[^,]+['’]s Energy Regen is increased by ([\d.]+)%\.?$/i.exec(clause);
+        if (ownEnergyRegen) push({ stat: 'energyRegen', value: parseFloat(ownEnergyRegen[1]) / 100, element: null, skillType: null });
+
         // — Healing Bonus —
         if (/Healing\s*Bonus/i.test(clause)) {
             const value = pctFor(clause, /Healing\s*Bonus/i);

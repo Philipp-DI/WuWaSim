@@ -388,9 +388,11 @@ const names = dataset.externalBuffs?.attributeNames ?? {};
     // wearer who heals the team AND deducts their own HP, which the sim does not
     // check. It must stay unplaced, or every wearer would be paid 10%+ ungated.
     const vow = sonatas['40'].tiers['5'].grants;
+    const regen = { [DERIVED_SOURCE.ENERGY_REGEN]: 10000 };
     assert('Vow for Tomorrow is refused, not credited ungated', vow.length === 6
-        && vow.every(grant => grant.calculationPolicy[0] === 2
-            && derivedGrantValue(grant, { [DERIVED_SOURCE.ENERGY_REGEN]: 10000 }) === null));
+        && vow.every(grant => grant.calculationPolicy[0] === 2)
+        && sonataWindowGrants(vow, regen).length === 0
+        && foldExternalGrants(vow, undefined, regen).unplaced.length === 6);
     const unreadable = [];
     for (const [id, entry] of Object.entries(sonatas).filter(([sonataId]) => sonataId !== '40')) {
         for (const [pieces, tier] of Object.entries(entry.tiers ?? {})) {

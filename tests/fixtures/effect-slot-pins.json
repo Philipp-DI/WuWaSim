@@ -112,6 +112,9 @@
       "S1.0": "635cc27acd atkRatio · When Iuno is in Lunar Cycle, her ATK is increase",
       "S3.0": "e4455260e9 amplify · When Iuno is in Lunar Cycle, DMG dealt by Moonbo"
     },
+    "1411": {
+      "SK0.0": "303d4bef04 critDmg · For every 1% of Qiuyuan's Crit. Rate over 50%, t"
+    },
     "1412": {
       "S6.1": "936543c327 amplify · Innate Gift? gains following effects: - Each sta",
       "S6.2": "008709eebd defIgnore · - Each stack causes Runic Outburst, Runic Chain ",
@@ -167,7 +170,7 @@
     },
     "1606": {
       "S2.1": "ce068b729a elementBonus · Upon reaching the max stacks, it grants all Reso",
-      "SK0.0": "d3f343d725 atkRatio · For every 0.1% of Roccia's Crit. Rate over 50%, "
+      "SK0.0": "7ac4209bb4 atkFlat · For every 0.1% of Roccia's Crit. Rate over 50%, "
     },
     "1607": {
       "S4.0": "e0855ef014 healingBonus · When in Mirage, Healing Bonus is increased by 25",
@@ -332,6 +335,7 @@
       "S5.0": "6166323049 multiplierUp · The DMG Multiplier of Resonance Liberation - Cri",
       "S5.1": "ee74653114 multiplierUp · The DMG Multiplier of Tune Rupture Response - Pa",
       "S6.0": "9315c865d9 skillTypeBonus · Resonance Liberation - Critical Protocol deals 4",
+      "IH0.0": "0e75df2e51 energyRegen · Mornye's Energy Regen is increased by 10%.",
       "SK0.0": "fabec6de4d critRate · For every 1% of Mornye's Energy Regen exceeding ",
       "SK0.1": "1c02ddd9aa critDmg · For every 1% of Mornye's Energy Regen exceeding "
     },
@@ -606,6 +610,7 @@
     "1501": {
       "S1.0": "1d312bcce8 critRate · Rover's Crit. Rate is increased by 15% for 7s wh",
       "S2.0": "85fe54d783 elementBonus · Rover's Spectro DMG Bonus is increased by 20%.",
+      "S3.0": "a585bfb8b9 energyRegen · Rover's Energy Regen is increased by 20%.",
       "S5.0": "997f948522 skillTypeBonus · Rover's Resonance Liberation DMG Bonus is increa",
       "IH0.0": "c203a6ce62 multiplierUp · DMG dealt by Rover's Basic Attack Resonating Ech",
       "IH1.0": "c148d6231a atkRatio · Rover gains 15% ATK increase for 5s upon casting"
@@ -734,10 +739,12 @@
       "S2.0": "65c5392671 critDmg · When a Resonator has both Reel-In Ready and Hear",
       "S4.0": "tombstone",
       "S5.0": "4ee7833fb0 critRate · Every 1% of Lucielle's Energy Regen exceeding 10",
+      "S5.1": "eb54b02006 elementBonus · Every 1% of Lucielle's Energy Regen exceeding 10",
       "S6.0": "b7cb939be8 multiplierUp · The DMG Multiplier of Resonance Liberation - Ree",
       "S6.1": "f6f9a59c73 critDmg · The Crit. DMG of Resonance Liberation - Reel in ",
       "SK0.0": "34a20e2f91 healingBonus · She also activates the energy of the Tacetite he",
       "SK1.0": "1692e30eaa critRate · For every 1% of Lucielle's Energy Regen exceedin",
+      "SK1.1": "a318f13a40 elementBonus · For every 1% of Lucielle's Energy Regen exceedin",
       "SK2.0": "f3f9e682ec atkRatio · When the Resonator has [Reel-In Ready], their AT",
       "SK2.1": "f3f9e682ec atkRatio · When the Resonator has [Reel-In Ready], their AT"
     },

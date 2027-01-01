@@ -136,15 +136,18 @@ export function bucketForAttribute(attribute) {
 // while ignoring it is the same class of error that made Halo of Starry
 // Radiance read as +2000% ATK.
 const CALCULATION_POLICY = Object.freeze({
-    TYPE: 0, SOURCE_ATTRIBUTE: 1, MIN: 5, RATIO: 6, MAX: 7,
+    TYPE: 0, SOURCE_ATTRIBUTE: 1, SNAPSHOT: 4, MIN: 5, RATIO: 6, MAX: 7,
 });
+const FLAT_ADD_POLICY = 2;
 const SCALE_BASE_POLICY = 9;
+const FLAT_ATK_ATTRIBUTE = 7;
 
 /**
  * Source attribute ids a derived grant reads. Exported so callers name the
  * value they are supplying instead of passing a bare number.
  */
 export const DERIVED_SOURCE = Object.freeze({
+    CRIT_RATE: 8,
     ENERGY_REGEN: 11,
     OFF_TUNE_BUILDUP_RATE: 141,
     TUNE_BREAK_BOOST: 142,
@@ -157,8 +160,21 @@ const DERIVED_SOURCE_DEFAULTS = Object.freeze({
     [DERIVED_SOURCE.OFF_TUNE_BUILDUP_RATE]: 10000,
 });
 
+/** Does the game capture the source stat when the buff is applied, rather than read it live? */
+export function snapshotsSource(grant) {
+    return grant.calculationPolicy[CALCULATION_POLICY.SNAPSHOT] === 1;
+}
+
+/** The final stats a resonator's own buffs scale off, in the game's raw units. */
+export function derivedSourcesOf(stats) {
+    return {
+        [DERIVED_SOURCE.CRIT_RATE]: (stats?.critRate ?? 0) * 10000,
+        [DERIVED_SOURCE.ENERGY_REGEN]: (stats?.energyRegen ?? 0) * 10000,
+    };
+}
+
 /**
- * The fraction a `derived` grant is worth, or null when its source attribute is
+ * The fraction (ATK points for a flat ATK add) a `derived` grant is worth, or null when its source attribute is
  * one the caller could not supply.
  *
  * Null is the honest answer, not zero: it lets the caller leave the grant in
@@ -170,7 +186,8 @@ const DERIVED_SOURCE_DEFAULTS = Object.freeze({
  */
 export function derivedGrantValue(grant, sources = {}) {
     const policy = grant?.calculationPolicy;
-    if (!Array.isArray(policy) || policy[CALCULATION_POLICY.TYPE] !== SCALE_BASE_POLICY) return null;
+    const type = policy?.[CALCULATION_POLICY.TYPE];
+    if (type !== SCALE_BASE_POLICY && type !== FLAT_ADD_POLICY) return null;
     const attribute = policy[CALCULATION_POLICY.SOURCE_ATTRIBUTE];
     const raw = sources?.[attribute] ?? DERIVED_SOURCE_DEFAULTS[attribute];
     if (!Number.isFinite(raw)) return null;
@@ -180,9 +197,10 @@ export function derivedGrantValue(grant, sources = {}) {
     const ratio = policy[CALCULATION_POLICY.RATIO] || 0;
     if (ratio) source /= ratio;
 
-    const value = source * Number(grant.value) / 10000;
-    const max = policy[CALCULATION_POLICY.MAX] || 0;
-    return max ? Math.min(value, max / 10000) : value;
+    // A flat add lands in the target's raw units: points for ATK, 1e4 = 100% for a percentage.
+    const unit = type === FLAT_ADD_POLICY && grant.attribute === FLAT_ATK_ATTRIBUTE ? 1 : 10000;
+    const max = policy[CALCULATION_POLICY.MAX] || Infinity;
+    return Math.min(source * Number(grant.value), max) / unit;
 }
 
 /**
@@ -194,6 +212,9 @@ export function derivedGrantValue(grant, sources = {}) {
  * "8%, stacking up to 3 times", which is 24% at cap.
  */
 function perStackValue(grant, sources) {
+    // Vow for Tomorrow, the one flat-add set, needs a wearer who heals the team
+    // and loses HP. The sim checks neither, so it is never paid.
+    if (grant?.derived && grant.calculationPolicy?.[CALCULATION_POLICY.TYPE] === FLAT_ADD_POLICY) return null;
     const value = grant?.derived ? derivedGrantValue(grant, sources) : Number(grant?.value);
     return value != null && Number.isFinite(value) ? value : null;
 }

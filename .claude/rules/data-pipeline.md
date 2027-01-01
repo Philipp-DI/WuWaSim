@@ -18,7 +18,7 @@ data/patch.json                           ← manual overrides (hand-edit OK)
 data/reference-rotations.json             ← curated reference rotations (hand-edit OK)
 data/effect-overrides.json                ← curated effect triggers/windows (hand-edit OK)
 data/forte-data.json                      ← committed Forte extraction (tools/extract-forte.mjs)
-data/buff-facts.json                      ← the game's own bucket per value (extract_buff_facts.py)
+data/buff-facts.json                      ← the game's own bucket per value, and its derived-stat formulas (extract_buff_facts.py)
 data/extra-effects.json                   ← the game's ExtraEffect enum (extract_extra_effects.py)
 data/outro-buffs.json                     ← every Outro's grants (extract_outro_buffs.py); `outroBuffs` and `outroHealTicks` read it
 data/gauge-defs.json                      ← every resonator's SpecialEnergy gauges (extract_gauge_defs.py); `resonator.gauges` reads it

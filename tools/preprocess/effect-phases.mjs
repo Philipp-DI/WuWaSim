@@ -18,6 +18,7 @@
  */
 import { applyBuffFacts } from './buff-facts.mjs';
 import { bindSkillScopes } from './skill-scope.mjs';
+import { bindDerivedBuffs } from './derived-buffs.mjs';
 import { applyResonanceModesAndOverrides } from './effects.mjs';
 import { markSupersededInherents } from './inherent-replace.mjs';
 import { assertSlotsUnchanged, freezeEffectSlots } from './effect-freeze.mjs';
@@ -82,12 +83,12 @@ function dropUnscopedSkillNodeMultipliers(resonator) {
  * tool pins override targets there).
  *
  * @param {Array<object>} resonators — projected resonators, mutated in place
- * @param {{ autoSkillMap: object, buffFacts: object, skillNameKeys: Object<string, Map<string, string[]>> }} inputs
+ * @param {{ autoSkillMap: object, buffFacts: object, derivedBuffs: object, skillNameKeys: Object<string, Map<string, string[]>> }} inputs
  * @param {{ until?: 'freeze'|'end' }} [options]
  * @returns {{ frozen: import('./effect-freeze.mjs').FrozenEffectTable, tally: object }}
  */
-export function runEffectPhases(resonators, { autoSkillMap, buffFacts, skillNameKeys }, { until = 'end' } = {}) {
-    const tally = { moved: 0, scoped: 0, bound: 0, dropped: 0, unscopedDropped: 0, superseded: 0 };
+export function runEffectPhases(resonators, { autoSkillMap, buffFacts, derivedBuffs, skillNameKeys }, { until = 'end' } = {}) {
+    const tally = { moved: 0, scoped: 0, bound: 0, dropped: 0, unscopedDropped: 0, derived: 0, superseded: 0 };
 
     // ── Phase 1: count-changing ──────────────────────────────────────────────
     for (const resonator of resonators) {
@@ -105,6 +106,7 @@ export function runEffectPhases(resonators, { autoSkillMap, buffFacts, skillName
         tally.bound += bound;
         tally.dropped += dropped;
     }
+    for (const resonator of resonators) tally.derived += bindDerivedBuffs(resonator, derivedBuffs);
     for (const resonator of resonators) scopeStateGatedSkillNodeMultipliers(resonator);
     for (const resonator of resonators) tally.unscopedDropped += dropUnscopedSkillNodeMultipliers(resonator);
 

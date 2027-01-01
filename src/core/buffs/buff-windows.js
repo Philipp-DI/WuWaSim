@@ -224,6 +224,15 @@ function windowLane(window) {
     return window.dmgType ? { stat: 'dmgBonus', scope: { dmgType: window.dmgType } } : null;
 }
 
+/**
+ * Does this window raise a stat no after-the-fact multiplier can express (crit,
+ * flat ATK)? Then it is folded into the step's own effects (sim.js), and
+ * applyBuffsToSteps skips it.
+ */
+export function isStepStatWindow(window) {
+    return window.bonusKind === 'critRate' || window.bonusKind === 'atkFlat';
+}
+
 // The moment a window judges a hit `offset` seconds into its step. A freeze
 // holds every buff timer, so only the step's unfrozen time before the hit
 // counts. Simplification (CLAUDE.md, "Effects exact, timing within budget"):
@@ -266,7 +275,7 @@ export function applyBuffsToSteps(steps, buffWindows, stats = null) {
 
         const live = [];
         for (const window of buffWindows) {
-            if (window.bonusPct <= 0) continue;
+            if (window.bonusPct <= 0 || isStepStatWindow(window)) continue;
             // A window that covers none of the step's hit times is skipped here.
             if (!windowReachesStep(window, step, lastOffset)) continue;
             const lane = windowLane(window);
@@ -528,6 +537,9 @@ export function shortBuffLabel(buff) {
         const names = ['', 'Glacio', 'Fusion', 'Electro', 'Aero', 'Spectro', 'Havoc'];
         return `${pct} ${names[buff.element]} DMG`.trim();
     }
+    if (buff.bonusKind === 'atkFlat') return `+${Math.round(buff.bonusPct)} ATK`;
+    if (buff.bonusKind === 'critRate') return `${pct} Crit Rate`.trim();
+    if (buff.bonusKind === 'critDmg') return `${pct} Crit DMG`.trim();
     if (buff.bonusKind === 'atk') return `${pct} ATK`.trim();
     if (buff.bonusKind === 'critDmg') return `${pct} Crit. DMG`.trim();
     if (buff.bonusKind === 'amplify' || buff.bonusKind === 'dmgAll') return `${pct} DMG`.trim();

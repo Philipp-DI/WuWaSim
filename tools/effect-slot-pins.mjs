@@ -26,6 +26,7 @@ import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { projectNanokaCharacterFull } from './preprocess/resonators.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
+import { loadDerivedBuffs } from './preprocess/derived-buffs.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
 import { addSkillNodeEffects } from './preprocess/skill-node-effects.mjs';
 import { defaultKeysBySkillName } from './preprocess/skill-scope.mjs';
@@ -97,7 +98,7 @@ function replay(dataset, until, buffFacts = loadBuffFacts()) {
     const skillNameKeys = Object.fromEntries([...kits].map(([id, kit]) =>
         [id, defaultKeysBySkillName(kit?.skillDamage)]));
     addSkillNodeEffects(resonators, dataset.autoSkillMap);
-    runEffectPhases(resonators, { autoSkillMap: dataset.autoSkillMap, buffFacts, skillNameKeys }, { until });
+    runEffectPhases(resonators, { autoSkillMap: dataset.autoSkillMap, buffFacts, derivedBuffs: loadDerivedBuffs(), skillNameKeys }, { until });
     return resonators;
 }
 

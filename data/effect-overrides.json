@@ -1544,9 +1544,26 @@
         "_resolvedVia": "2026-12-31 (#31): db_buff 1606010220 (30 s, team). Each Real Fantasy stage is one stack, so the third reaches the cap."
       },
       "SK0.0": {
-        "stat": "atkFlat",
-        "value": 1,
-        "_resolvedVia": "2026-12-31 (#31): the parser read the 50% Crit. Rate threshold as +50% ATK and paid it to every teammate. db_buff 1606009907 is flat ATK: 1 per 0.1% Crit. Rate over 50%, up to 200. A stat derived from the holder is not modelled (#142), so it stays unpaid."
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation"
+          ],
+          "phrase": "this skill"
+        },
+        "_resolvedVia": "2026-12-31 (#142): db_buff 1606009907 (30 s, team, snapshot of her Crit. Rate), applied by 1606009906 on skills 1606010/1606910, her Resonance Liberation."
+      }
+    },
+    "1411": {
+      "SK0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation"
+          ],
+          "phrase": "this skill"
+        },
+        "_resolvedVia": "2026-12-31 (#142): db_buff 1411500003 (30 s, the active Resonator, snapshot of his Crit. Rate), applied by his Resonance Liberation (1411500001 -> 1411500000)."
       }
     }
   },

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2027-01-01T08:51:10.494Z",
+  "generatedAt": "2027-01-01T08:54:41.001Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -7649,7 +7649,26 @@
             "20",
             "10%"
           ],
-          "effects": []
+          "effects": [
+            {
+              "stat": "energyRegen",
+              "value": 0.1,
+              "element": null,
+              "skillType": null,
+              "teamWide": false,
+              "condition": "Mornye's Energy Regen is increased by 10%.",
+              "conditionKind": "unconditional",
+              "structuralTrigger": null,
+              "defaultAssume": true,
+              "defaultActive": true,
+              "trigger": {
+                "type": "none"
+              },
+              "window": {
+                "type": "always"
+              }
+            }
+          ]
         },
         {
           "name": "Boundedness",
@@ -7709,7 +7728,7 @@
           "effects": [
             {
               "stat": "critDmg",
-              "value": 0.01,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": true,
@@ -7723,6 +7742,20 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "derived": {
+                "attribute": 9,
+                "value": 0.2,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  3200
+                ]
               }
             }
           ]
@@ -7974,7 +8007,7 @@
           "effects": [
             {
               "stat": "critRate",
-              "value": 0.005,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -7984,15 +8017,32 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "liberation"
+              ],
+              "derived": {
+                "attribute": 8,
+                "value": 0.5,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  8000
+                ]
               }
             },
             {
               "stat": "critDmg",
-              "value": 0.01,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -8002,10 +8052,27 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "liberation"
+              ],
+              "derived": {
+                "attribute": 9,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  16000
+                ]
               }
             }
           ]
@@ -12893,7 +12960,7 @@
             },
             {
               "stat": "critDmg",
-              "value": 0.02,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -12903,10 +12970,24 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "derived": {
+                "attribute": 9,
+                "value": 2,
+                "calculationPolicy": [
+                  2,
+                  8,
+                  0,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  10000
+                ]
               }
             }
           ]
@@ -13007,7 +13088,7 @@
           "effects": [
             {
               "stat": "critDmg",
-              "value": 0.02,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -13017,10 +13098,24 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "derived": {
+                "attribute": 9,
+                "value": 2,
+                "calculationPolicy": [
+                  2,
+                  8,
+                  0,
+                  1,
+                  0,
+                  15000,
+                  1,
+                  5000
+                ]
               }
             }
           ]
@@ -19726,23 +19821,43 @@
           "effects": [
             {
               "stat": "critDmg",
-              "value": 0.02,
+              "value": null,
               "element": null,
               "skillType": null,
-              "teamWide": false,
+              "teamWide": true,
               "condition": "For every 1% of Qiuyuan's Crit. Rate over 50%, this skill increases the Crit. DMG of all nearby active Resonators in the",
               "conditionKind": "duration",
               "structuralTrigger": null,
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "liberation"
+                ],
+                "phrase": "this skill"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 30
               },
-              "durationSeconds": 30
+              "durationSeconds": 30,
+              "derived": {
+                "attribute": 9,
+                "value": 2,
+                "calculationPolicy": [
+                  2,
+                  8,
+                  1,
+                  1,
+                  1,
+                  5000,
+                  1,
+                  3000
+                ]
+              },
+              "onFieldOnly": true,
+              "_resolvedVia": "2026-12-31 (#142): db_buff 1411500003 (30 s, the active Resonator, snapshot of his Crit. Rate), applied by his Resonance Liberation (1411500001 -> 1411500000)."
             }
           ]
         },
@@ -19928,7 +20043,7 @@
             },
             {
               "stat": "skillTypeBonus",
-              "value": 0.02,
+              "value": null,
               "element": null,
               "skillType": "echo",
               "teamWide": false,
@@ -19938,10 +20053,24 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "derived": {
+                "attribute": 114,
+                "value": 2,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  0,
+                  1,
+                  0,
+                  12500,
+                  1,
+                  5000
+                ]
               }
             }
           ]
@@ -21283,7 +21412,26 @@
           "params": [
             "20%"
           ],
-          "effects": []
+          "effects": [
+            {
+              "stat": "energyRegen",
+              "value": 0.2,
+              "element": null,
+              "skillType": null,
+              "teamWide": false,
+              "condition": "Rover's Energy Regen is increased by 20%.",
+              "conditionKind": "unconditional",
+              "structuralTrigger": null,
+              "defaultAssume": true,
+              "defaultActive": true,
+              "trigger": {
+                "type": "none"
+              },
+              "window": {
+                "type": "always"
+              }
+            }
+          ]
         },
         {
           "level": 4,
@@ -22632,7 +22780,7 @@
           "effects": [
             {
               "stat": "critRate",
-              "value": 0.0001,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": true,
@@ -22646,11 +22794,25 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "derived": {
+                "attribute": 8,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  1,
+                  0,
+                  20,
+                  1250
+                ]
               }
             },
             {
               "stat": "critDmg",
-              "value": 0.0001,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": true,
@@ -22664,6 +22826,20 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "derived": {
+                "attribute": 9,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  1,
+                  0,
+                  10,
+                  2500
+                ]
               }
             }
           ]
@@ -26662,7 +26838,7 @@
           "effects": [
             {
               "stat": "atkRatio",
-              "value": 0.001,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": true,
@@ -26678,10 +26854,24 @@
                 "type": "persist"
               },
               "stackable": true,
-              "perStack": 0.001,
+              "perStack": null,
               "maxStacks": 4,
               "stackTrigger": {
                 "type": "unknown"
+              },
+              "derived": {
+                "attribute": 7,
+                "value": 10,
+                "calculationPolicy": [
+                  9,
+                  11,
+                  1,
+                  1,
+                  1,
+                  19000,
+                  100,
+                  700
+                ]
               }
             }
           ]
@@ -26695,7 +26885,7 @@
           "effects": [
             {
               "stat": "critRate",
-              "value": 0.005,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26705,15 +26895,32 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "intro_eternal_bloom"
+              ],
+              "derived": {
+                "attribute": 8,
+                "value": 0.5,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  8000
+                ]
               }
             },
             {
               "stat": "critDmg",
-              "value": 0.01,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26723,10 +26930,27 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "intro_eternal_bloom"
+              ],
+              "derived": {
+                "attribute": 9,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  16000
+                ]
               }
             }
           ]
@@ -26742,7 +26966,7 @@
           "effects": [
             {
               "stat": "critRate",
-              "value": 0.005,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26752,15 +26976,32 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "forte_heavy_fairytale_s_finale"
+              ],
+              "derived": {
+                "attribute": 8,
+                "value": 0.5,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  8000
+                ]
               }
             },
             {
               "stat": "critDmg",
-              "value": 0.01,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26770,15 +27011,32 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "forte_heavy_fairytale_s_finale"
+              ],
+              "derived": {
+                "attribute": 9,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  16000
+                ]
               }
             },
             {
               "stat": "critRate",
-              "value": 0.005,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26788,15 +27046,32 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "forte_heavy_phantasm_s_end"
+              ],
+              "derived": {
+                "attribute": 8,
+                "value": 0.5,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  8000
+                ]
               }
             },
             {
               "stat": "critDmg",
-              "value": 0.01,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26806,18 +27081,35 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "forte_heavy_phantasm_s_end"
+              ],
+              "derived": {
+                "attribute": 9,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  16000
+                ]
               }
             },
             {
               "stat": "atkRatio",
-              "value": 0.001,
+              "value": null,
               "element": null,
               "skillType": null,
-              "teamWide": false,
+              "teamWide": true,
               "condition": "When the Resonator with this effect is the active Resonator and can trigger Unison Response, each stack of [Unison Boon]",
               "conditionKind": "situational",
               "structuralTrigger": null,
@@ -26830,18 +27122,32 @@
                 "type": "persist"
               },
               "stackable": true,
-              "perStack": 0.001,
+              "perStack": null,
               "maxStacks": 4,
               "stackTrigger": {
                 "type": "unknown"
+              },
+              "derived": {
+                "attribute": 7,
+                "value": 10,
+                "calculationPolicy": [
+                  9,
+                  11,
+                  1,
+                  1,
+                  1,
+                  19000,
+                  100,
+                  700
+                ]
               }
             },
             {
               "stat": "critRate",
-              "value": 0.001,
+              "value": null,
               "element": null,
-              "skillType": null,
-              "teamWide": false,
+              "skillType": "echo",
+              "teamWide": true,
               "condition": "For every 0.7% of Lily's Energy Regen exceeding 190%, the Crit. Rate of Echo Skill DMG is increased by 0.1%, up to 10%, ",
               "conditionKind": "other",
               "structuralTrigger": null,
@@ -26852,14 +27158,29 @@
               },
               "window": {
                 "type": "persist"
-              }
+              },
+              "derived": {
+                "attribute": 8,
+                "value": 0.1428,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  19000,
+                  1,
+                  1000
+                ]
+              },
+              "onFieldOnly": true
             },
             {
               "stat": "critDmg",
-              "value": 0.002,
+              "value": null,
               "element": null,
-              "skillType": null,
-              "teamWide": false,
+              "skillType": "echo",
+              "teamWide": true,
               "condition": "For every 0.7% of Lily's Energy Regen exceeding 190%, the Crit. Rate of Echo Skill DMG is increased by 0.1%, up to 10%, ",
               "conditionKind": "other",
               "structuralTrigger": null,
@@ -26870,7 +27191,22 @@
               },
               "window": {
                 "type": "persist"
-              }
+              },
+              "derived": {
+                "attribute": 9,
+                "value": 0.2857,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  19000,
+                  1,
+                  2000
+                ]
+              },
+              "onFieldOnly": true
             }
           ]
         }
@@ -26981,7 +27317,7 @@
           "effects": [
             {
               "stat": "critDmg",
-              "value": 0.0025,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -26995,6 +27331,20 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "derived": {
+                "attribute": 9,
+                "value": 0.25,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  4000
+                ]
               }
             }
           ]
@@ -27037,7 +27387,7 @@
           "effects": [
             {
               "stat": "critRate",
-              "value": 0.005,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -27047,16 +27397,67 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
               },
               "skillKeys": [
                 "forte_basic_wave_chaser_1",
                 "forte_basic_wave_chaser_2",
                 "forte_basic_wave_chaser_3"
-              ]
+              ],
+              "derived": {
+                "attribute": 8,
+                "value": 0.5,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  8000
+                ]
+              }
+            },
+            {
+              "stat": "elementBonus",
+              "value": null,
+              "element": 5,
+              "skillType": null,
+              "teamWide": false,
+              "condition": "Every 1% of Lucielle's Energy Regen exceeding 100% increases the Crit. Rate of Basic Attack - Wave Chaser by 0.5%, up to",
+              "conditionKind": "other",
+              "structuralTrigger": null,
+              "defaultAssume": false,
+              "defaultActive": false,
+              "trigger": {
+                "type": "none"
+              },
+              "window": {
+                "type": "always"
+              },
+              "skillKeys": [
+                "forte_basic_wave_chaser_1",
+                "forte_basic_wave_chaser_2",
+                "forte_basic_wave_chaser_3"
+              ],
+              "derived": {
+                "attribute": 26,
+                "value": 0.25,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  4000
+                ]
+              }
             }
           ]
         },
@@ -27094,7 +27495,7 @@
             },
             {
               "stat": "critDmg",
-              "value": 0.03125,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -27104,14 +27505,28 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
               },
               "skillKeys": [
                 "liberation"
-              ]
+              ],
+              "derived": {
+                "attribute": 9,
+                "value": 3.125,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  50000
+                ]
+              }
             }
           ]
         }
@@ -27292,7 +27707,7 @@
           "effects": [
             {
               "stat": "critRate",
-              "value": 0.005,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -27302,10 +27717,62 @@
               "defaultAssume": false,
               "defaultActive": false,
               "trigger": {
-                "type": "unknown"
+                "type": "none"
               },
               "window": {
-                "type": "persist"
+                "type": "always"
+              },
+              "skillKeys": [
+                "liberation"
+              ],
+              "derived": {
+                "attribute": 8,
+                "value": 0.5,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  8000
+                ]
+              }
+            },
+            {
+              "stat": "elementBonus",
+              "value": null,
+              "element": 5,
+              "skillType": null,
+              "teamWide": false,
+              "condition": "For every 1% of Lucielle's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and increases its S",
+              "conditionKind": "other",
+              "structuralTrigger": null,
+              "defaultAssume": false,
+              "defaultActive": false,
+              "trigger": {
+                "type": "none"
+              },
+              "window": {
+                "type": "always"
+              },
+              "skillKeys": [
+                "liberation"
+              ],
+              "derived": {
+                "attribute": 26,
+                "value": 0.75,
+                "calculationPolicy": [
+                  2,
+                  11,
+                  1,
+                  1,
+                  0,
+                  10000,
+                  1,
+                  12000
+                ]
               }
             }
           ]
@@ -27324,7 +27791,7 @@
           "effects": [
             {
               "stat": "atkRatio",
-              "value": 0.001,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -27338,11 +27805,25 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "derived": {
+                "attribute": 7,
+                "value": 10,
+                "calculationPolicy": [
+                  9,
+                  11,
+                  1,
+                  1,
+                  1,
+                  10000,
+                  80,
+                  2000
+                ]
               }
             },
             {
               "stat": "atkRatio",
-              "value": 0.001,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": false,
@@ -27356,6 +27837,20 @@
               },
               "window": {
                 "type": "persist"
+              },
+              "derived": {
+                "attribute": 7,
+                "value": 10,
+                "calculationPolicy": [
+                  9,
+                  11,
+                  1,
+                  1,
+                  1,
+                  10000,
+                  80,
+                  2000
+                ]
               }
             }
           ]
@@ -29461,7 +29956,7 @@
           "effects": [
             {
               "stat": "atkFlat",
-              "value": 1,
+              "value": null,
               "element": null,
               "skillType": null,
               "teamWide": true,
@@ -29471,14 +29966,32 @@
               "defaultAssume": true,
               "defaultActive": true,
               "trigger": {
-                "type": "unknown"
+                "type": "castMatch",
+                "skillKeys": [
+                  "liberation"
+                ],
+                "phrase": "this skill"
               },
               "window": {
                 "type": "seconds",
                 "seconds": 30
               },
               "durationSeconds": 30,
-              "_resolvedVia": "2026-12-31 (#31): the parser read the 50% Crit. Rate threshold as +50% ATK and paid it to every teammate. db_buff 1606009907 is flat ATK: 1 per 0.1% Crit. Rate over 50%, up to 200. A stat derived from the holder is not modelled (#142), so it stays unpaid."
+              "derived": {
+                "attribute": 7,
+                "value": 1,
+                "calculationPolicy": [
+                  2,
+                  8,
+                  1,
+                  1,
+                  1,
+                  5000,
+                  10,
+                  200
+                ]
+              },
+              "_resolvedVia": "2026-12-31 (#142): db_buff 1606009907 (30 s, team, snapshot of her Crit. Rate), applied by 1606009906 on skills 1606010/1606910, her Resonance Liberation."
             }
           ]
         }

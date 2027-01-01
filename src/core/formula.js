@@ -91,8 +91,8 @@ export function computeDamage({ stats, skill, target, context = {} }) {
 
     // --- 1. Scaling stat -------------------------------------------------
     const scalingKey = skill.scaling ?? 'atk';
-    const baseScale = (stats[scalingKey] ?? 0) + (context.scalingFlat ?? 0);
-    const scale = baseScale * (1 + (context.scalingRatio ?? 0));
+    // The game adds a flat stat after the ratio (BaseAttributeComponent.EvaluateModifiers).
+    const scale = (stats[scalingKey] ?? 0) * (1 + (context.scalingRatio ?? 0)) + (context.scalingFlat ?? 0);
 
     // --- 2. Base DMG -----------------------------------------------------
     const flat = skill.flat ?? 0;
