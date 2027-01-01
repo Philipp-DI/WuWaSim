@@ -24,6 +24,8 @@ when the game wants it to count. The superseded clause, as drafted in the
 
     A list naming all six element statuses also accepts Tune Rupture and Tune Strain: maintainer decision 2026-11-21 (#93), hypothesis, unverified, and the data leans against it (Kumokiri's trigger does not list 3159/3160; Forged Dwarf Star's names 3160).
 
+Until 2026-12-31 (#145): "and team-sim hands each teammate the copy only on the same test (`enemy-status.js inflicterGrantReaches`), never through the flat `teamWide` bundle."
+
 ## A weapon's UNCONDITIONAL leading stat is not in ConfigDB
 
 2026-12-29: the blueprint guess is replaced by what the 4.0 client code shows
@@ -44,3 +46,7 @@ Shortened the same day, verbatim: "that tag marks the giver; the text says so fo
 Until #175 (2026-12-31):
 
 | A healing Outro opens healing sets off field | Baizhi's, Verina's and Buling's Outros heal after the swap, and every tick fires the wearer's heal-triggered team grant and restarts it (#96; client code and tables). The tick times are data: `extract_outro_buffs.py heal_ticks` walks to each row that executes a heal instance (`db_damage.CalculateType` 1) and times it by the periods and expiries on its route → `resonator.outroHealTicks` → `team-sim.js accrueOutroHealWindows`. A tick exactly on its buff's expiry (Baizhi's 30 s) is left out: unknown. Off-field heals outside that walk are missing (#175) |
+
+## A member holds one team buff per WEAPON NAME (superseded 2026-12-31, #145)
+
+Flat grants: `conditional-buffs.js teammateWeaponBundles`. Cast-timed grants (Emerald Sentence): a new window ends the earlier one, and a wielder receives none (`team-sim.js`).

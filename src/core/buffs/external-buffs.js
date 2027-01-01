@@ -207,7 +207,7 @@ function grantValue(grant, sources) {
 
 // The game's own damage-type tag (`skill.damage[*].type`, and the parameter of
 // an ExtraEffect DamageTypes requirement) → our formulaType.
-const FORMULA_BY_DAMAGE_TYPE = Object.freeze({
+export const FORMULA_BY_DAMAGE_TYPE = Object.freeze({
     0: 'basic', 1: 'heavy', 2: 'liberation', 3: 'intro', 4: 'skill', 5: 'echo', 7: 'outro',
 });
 
@@ -621,36 +621,4 @@ export function weaponExternalGrants(dataset, weaponId, rank = 1) {
     if (!entry) return null;
     const clamped = Math.min(Math.max(Number(rank) || 1, 1), 5);
     return entry.ranks?.[String(clamped)] ?? null;
-}
-
-// Event 2 fires as a skill BEGINS (extract_external_buffs.py EVENT_SKILL_CAST).
-// Only the genres whose casts map cleanly onto one skillType are read
-// (CLAUDE.md, "`SkillGenre` is a THIRD enum").
-const SKILL_CAST_EVENT = 2;
-const CAST_TRIGGER_BY_SKILL_GENRE = Object.freeze({ 3: 'liberation', 4: 'intro' });
-const WINDOWED_TEAM_BUCKETS = Object.freeze(['dmgByElement', 'dmgBySkillType']);
-
-/**
- * A team grant the timeline can window (#8): fired by casting a genre, timed by
- * its own duration, landing in an element or skill-type DMG bucket. Returns its
- * window spec in team-sim's shape, or null for the flat residue.
- */
-export function teamCastWindowOf(grant) {
-    if (!grant?.teamWide || grant.recipientInflicts || grant.scope || grant.derived) return null;
-    if (grant.triggerEvent !== SKILL_CAST_EVENT || !(grant.durationSeconds > 0)) return null;
-    const triggers = (grant.triggerSkillGenres ?? []).map(genre => CAST_TRIGGER_BY_SKILL_GENRE[genre]);
-    if (triggers.length !== 1 || !triggers[0]) return null;
-    const route = bucketForAttribute(grant.attribute);
-    if (!WINDOWED_TEAM_BUCKETS.includes(route?.bucket)) return null;
-    const value = Number(grant.value);
-    if (!(value > 0)) return null;
-    return {
-        bonusPct: value,
-        bonusKind: route.bucket === 'dmgByElement' ? 'element' : 'unknown',
-        element: route.bucket === 'dmgByElement' ? Number(route.key) : null,
-        dmgType: route.bucket === 'dmgBySkillType' ? route.key : null,
-        maxStacks: stackLimitOf(grant),
-        triggerSkillType: triggers[0], triggerSkillKeys: null,
-        seconds: grant.durationSeconds,
-    };
 }

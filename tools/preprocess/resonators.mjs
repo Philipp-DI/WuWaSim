@@ -629,6 +629,7 @@ export function projectNanokaCharacterFull(nChar) {
                     key,
                     label:         `${skill.name}: ${rowName}`,
                     desc:          nodeDesc,
+                    hitIds:        rowHitIds,
                 });
             } else if (cls === 'meta') {
                 metaByNode[nid].push({ name: rowName, mults });

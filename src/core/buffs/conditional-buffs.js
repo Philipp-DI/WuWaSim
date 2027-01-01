@@ -23,7 +23,8 @@ import { canSatisfyCondition } from '../triggerability.js';
 import { isTeamWideBuff } from '../buffs.js';
 import { statusesInflictedBy, inflicterGrantReaches } from '../enemy-status.js';
 import { weaponExternalGrants, sonataExternalGrants, foldExternalGrants,
-    sonataConditionalGrants, teamCastWindowOf } from './external-buffs.js';
+    sonataConditionalGrants } from './external-buffs.js';
+import { teamWindowOf } from './weapon-team-windows.js';
 
 const ELEMENT_NAMES = Object.freeze({ glacio: 1, fusion: 2, electro: 3, aero: 4, spectro: 5, havoc: 6 });
 const TYPE_PHRASES = Object.freeze([
@@ -321,8 +322,9 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
         const out = { ...emptyContribution(), teamWide: emptyContribution() };
         if (!satisfiable) return out;
         assignBuckets(out, folded);
-        // A cast-timed team grant reaches teammates as a window (#8), not flat.
-        assignBuckets(out.teamWide, foldExternalGrants(wielderGrants.filter(grant => !teamCastWindowOf(grant))).teamWide);
+        // A team grant whose triggers are read reaches teammates as a window (#8, #145), not flat.
+        const isFlat = grant => !teamWindowOf(grant, resonator?.id);
+        assignBuckets(out.teamWide, foldExternalGrants(wielderGrants.filter(isFlat)).teamWide);
         out.targetMods = folded.targetMods;
         out.inflicterGated = gatedGrants;
         return out;
@@ -339,14 +341,13 @@ export function weaponConditionalContribution(weaponDef, rank, resonator, datase
 }
 
 /**
- * The weapon team grants team-sim windows from the wielder's casts (#8), as
- * buffs.js teamWideWindowSpecs shapes them. The wielder's own copy stays in
- * weaponConditionalContribution, so these never reach the wielder twice.
+ * The weapon team grants this build hands its teammates as windows (#8, #145),
+ * one spec per grant (weapon-team-windows.js teamWindowOf). The wielder's own
+ * copy stays in weaponConditionalContribution, so these never reach the wielder twice.
  *
- * Simplification (CLAUDE.md, "Effects exact, timing within budget"): Crit, ATK and scoped amplify grants
- * reach teammates for the whole rotation, not their window. Cost: up to 9.71 % team DPS with the residue
- * below (Kumokiri on Chisa, 2026-12-21), over 1 %: filed as #145.
- * Unmodelled trigger (#145): an inflict, heal, Unison, nested Heavy-extension or skill-id trigger is not derived.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): two grants stay flat for the whole
+ * rotation: Firstlight's Herald (undecoded `BuffAction` gates) and Unspoken Rue on Suoming, the one wielder
+ * who gains Unison. Cost: at most 6.73 % and 8.24 % team DPS (no suggested team wields either), over 1 %: #145.
  */
 export function weaponTeamWindowSpecs(build, dataset) {
     const weaponDef = build?.weapon ? dataset.weapons?.find(weapon => weapon.id === build.weapon.id) : null;
@@ -356,10 +357,11 @@ export function weaponTeamWindowSpecs(build, dataset) {
     const text = substituteParams(weaponDef.effect, weaponDef.effectParams, rank);
     if (!canSatisfyCondition(resonator, dataset, text, null)) return [];
     return (weaponExternalGrants(dataset, weaponDef.id, rank) ?? []).flatMap(grant => {
-        const window = teamCastWindowOf(grant);
+        const window = teamWindowOf(grant, resonator?.id);
         if (!window) return [];
-        return [{ ...window, key: `weapon-${weaponDef.id}`, weaponId: weaponDef.id, label: weaponDef.name, sourceLabel: `WEAPON · ${weaponDef.name}`,
-            firesAtCastStart: true, selfApplicable: false, raw: text }];
+        return [{ ...window, weaponId: weaponDef.id, label: weaponDef.name, sourceId: build.resonatorId, sourceName: resonator?.name,
+            // Every rank of one weapon shares the key: they replace one another (#160).
+            buffKey: [weaponDef.id, window.bonusKind, window.element, window.dmgType].join(':'), raw: text }];
     });
 }
 

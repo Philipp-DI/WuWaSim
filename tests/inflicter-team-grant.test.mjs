@@ -138,6 +138,20 @@ function compareTeam(label, slots, builds) {
     team.unchanged(BAIZHI);
 }
 
+// The grant opens only while its wielder holds 3 stacks (#145). Mornye gets one
+// per Intro and inflicts nothing, so Hiyuki's own inflicts give her nothing.
+{
+    const MORNYE = 1209, slots = [MORNYE, HIYUKI];
+    const builds = slots.map(id => memberBuild(id, id === MORNYE ? KUMOKIRI : null));
+    const ungranted = structuredClone(dataset);
+    for (const grants of Object.values(ungranted.externalBuffs.weapons[String(KUMOKIRI)].ranks)) {
+        grants.splice(0, grants.length, ...grants.filter(grant => !grant.teamWide));
+    }
+    const real = memberDamage(slots, builds, dataset), bare = memberDamage(slots, builds, ungranted);
+    assert(`#145: a Kumokiri wielder below 3 stacks opens nothing for Hiyuki (${real.get(HIYUKI)} vs ${bare.get(HIYUKI)})`,
+        real.get(HIYUKI) > 0 && real.get(HIYUKI) === bare.get(HIYUKI));
+}
+
 // ── "Effects of the same name cannot be stacked" (#127) ─────────────────────
 // A second Kumokiri wielder adds nothing for a member who already holds the
 // buff: Chisa, inflicting and wielding her own, deals the same with or without

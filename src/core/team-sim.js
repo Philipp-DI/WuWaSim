@@ -85,6 +85,7 @@ import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnem
     statusDamageGaps, resolveEnemyStatusDamage, statusAmplifyWindows, JUST_BEFORE_SECONDS, NEGATIVE_STATUS_DEFS, tickStackKeepers,
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
+import { fireTimes, refreshedWindows, teamWindowOf, triggerEventsOf } from './buffs/weapon-team-windows.js';
 import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, teammateInflicterGrantBundle, teammateWeaponBundles, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
@@ -170,7 +171,7 @@ export function simulateTeamRotation({
     // window specs, energy/echo constants) — see the stage's header comment.
     const {
         memberStats, memberInflicts, memberTeamWide, echoTeamBuffs,
-        memberWindowSpecs, memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
+        memberWindowSpecs, memberWeaponSpecs, memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
     } = resolveMemberContext(occupied, dataset);
     const statusApplications = [];   // per-cast applications, team-time ordered
     const statusCapRaises = [];      // kit windows that LIFT a status's base cap
@@ -182,7 +183,10 @@ export function simulateTeamRotation({
     const defIgnoreGates = [];
     // A teammate's inflicter-gated grants (Kumokiri, Forged Dwarf Star) reach
     // this member only if this member inflicts one of their statuses (#93),
-    // and each such buff only once, from whoever was on field last (#127).
+    // and each such buff only once, from whoever was on field last (#127). Flat
+    // only when its triggers are unreadable: weaponTeamRuns windows the rest (#145).
+    const flatGatedGrants = (j) => memberStats[j].stats.inflicterGatedTeamWide
+        .filter(grant => !teamWindowOf(grant, occupied[j].build.resonatorId));
     const externalTeamBuffs = (memberIndex) => {
         const others = memberStats.map((_, j) => j).filter(j => j !== memberIndex);
         const weaponBundleOf = (j) => ({ weaponId: occupied[j].build.weapon?.id, bundle: memberStats[j].stats.weaponTeamWide });
@@ -191,7 +195,7 @@ export function simulateTeamRotation({
             ...others.map(j => memberTeamWide[j]),
             ...teammateWeaponBundles(latestFirst.map(weaponBundleOf), weaponBundleOf(memberIndex)),
             teammateInflicterGrantBundle(
-                latestFirst.map(j => memberStats[j]?.stats?.inflicterGatedTeamWide),
+                latestFirst.map(flatGatedGrants),
                 memberStats[memberIndex]?.stats?.inflicterGatedTeamWide,
                 memberInflicts[memberIndex]),
         ]);
@@ -211,11 +215,7 @@ export function simulateTeamRotation({
     // The team-buff timeline context — the one shared mutable accumulator the
     // turn stages append to (accrueSegmentWindowsToTimeline /
     // accrueChainEffectWindowsToTimeline) and read back (timelineWindowsFor).
-    const timeline = {
-        runs: [], memberStackedBuffWindows: new Map(),
-        teamWeaponOf: new Map(occupied.map((slot, index) =>
-            [slot.build.resonatorId, memberWindowSpecs[index].find(spec => spec.weaponId)?.weaponId])),
-    };
+    const timeline = { runs: [], memberStackedBuffWindows: new Map() };
     const memberStackedBuffWindows = timeline.memberStackedBuffWindows;
 
     // ── 2. Walk passes × members via the turn stages (below) ─────────────────
@@ -225,7 +225,7 @@ export function simulateTeamRotation({
     // mutable scalars; the rest are accumulating collections.
     const sim = {
         dataset, target, passCount, timingMode, enforceConcerto, deriveOpeners,
-        occupied, memberStats, memberInflicts, memberWindowSpecs, statusApplications, statusCapRaises, raiseGates,
+        occupied, memberStats, memberInflicts, memberWindowSpecs, memberWeaponSpecs, statusApplications, statusCapRaises, raiseGates,
         defIgnoreGates, statusAmplifies: [],
         externalTeamBuffs, timeline,
         memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
@@ -337,6 +337,7 @@ export function simulateTeamRotation({
         }
     }
     const { segments, memberAcc, concertoSwaps, openerAdjustments } = sim;
+    recordWeaponWindowStrips(sim);
 
     // Per-member step arrays: the display reads them, and a kit-triggered
     // affliction fires on a specific CAST, so the pricing below reads them too.
@@ -455,9 +456,10 @@ export function simulateTeamRotation({
  * - echoTeamBuffs: echo team-wide DMG Boost aura carriers (informational
  *   result field; damage/display flow through the member's own sim windows).
  * - memberWindowSpecs: WINDOWABLE team-wide chain/inherent effects — effects
- *   with a resolvable castMatch trigger + seconds window (e.g. Changli S4) —
- *   plus cast-timed weapon team grants (weaponTeamWindowSpecs, e.g. Emerald
- *   Sentence); non-windowable ones stay in the FLAT memberTeamWide path.
+ *   with a resolvable castMatch trigger + seconds window (e.g. Changli S4);
+ *   non-windowable ones stay in the FLAT memberTeamWide path.
+ * - memberWeaponSpecs: the weapon team grants whose triggers the data states
+ *   (weaponTeamWindowSpecs); the rest stay in weaponTeamWide.
  * - memberCost/memberEchoGain/memberEchoCooldown/memberEchoLock: Resonance
  *   Energy constants for the per-member Resonance Energy ledger (opener.js
  *   greedyFiller — and charges it the same timeline time the sim does).
@@ -493,10 +495,8 @@ function resolveMemberContext(occupied, dataset) {
             dmgBoost: boost, duration: def.activeSkill.teamBuff.duration ?? null,
         };
     }).filter(Boolean);
-    const memberWindowSpecs = occupied.map(slot => [
-        ...teamWideWindowSpecs(slot.build, resonatorOf(slot)),
-        ...weaponTeamWindowSpecs(slot.build, dataset),
-    ]);
+    const memberWindowSpecs = occupied.map(slot => teamWideWindowSpecs(slot.build, resonatorOf(slot)));
+    const memberWeaponSpecs = occupied.map(slot => weaponTeamWindowSpecs(slot.build, dataset));
     const memberCost = occupied.map(slot =>
         dataset.baseStats?.[String(slot.build.resonatorId)]?.energyMax ?? null);
     const memberEchoGain = occupied.map(slot => slot0EchoOf(slot)?.activeSkill?.energyGain ?? 0);
@@ -508,7 +508,7 @@ function resolveMemberContext(occupied, dataset) {
 
     return {
         memberStats, memberInflicts, memberTeamWide, echoTeamBuffs,
-        memberWindowSpecs, memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
+        memberWindowSpecs, memberWeaponSpecs, memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
     };
 }
 
@@ -543,13 +543,76 @@ function accrueSegmentWindowsToTimeline(timeline, segment, memberName) {
  * Same-source entries are skipped — the wielder's own copy applies natively
  * inside their own sim — EXCEPT `selfApplicable` ones (outro-triggered chain
  * effects): an Outro writes no fires (team-segment.js CARRY_WRITTEN), so the
- * wielder's own copy has no other path.
+ * wielder's own copy has no other path. `weaponRuns` are the weapon team buffs;
+ * `offField` leaves out the ones the game pays to the active Resonator only.
  */
-function timelineWindowsFor(timeline, resonatorId, segStart) {
-    return timeline.runs
-        .filter(window => (window.sourceId !== resonatorId || window.selfApplicable) && window.end > segStart + WINDOW_EDGE_TOLERANCE)
-        .filter(window => window.weaponId == null || window.weaponId !== timeline.teamWeaponOf.get(resonatorId))
+function timelineWindowsFor(sim, resonatorId, segStart, { offField = false, weaponRuns = weaponTeamRuns(sim) } = {}) {
+    const memberIndex = sim.occupied.findIndex(slot => slot.build.resonatorId === resonatorId);
+    const ownWeapons = new Set(sim.memberWeaponSpecs[memberIndex].map(spec => spec.weaponId));
+    return [
+        ...sim.timeline.runs.filter(window => window.sourceId !== resonatorId || window.selfApplicable),
+        ...weaponRuns.filter(window => !ownWeapons.has(window.weaponId) && !(offField && window.onFieldOnly)
+            && (window.recipientId == null || window.recipientId === resonatorId)),
+    ].filter(window => window.end > segStart + WINDOW_EDGE_TOLERANCE)
         .map(window => ({ ...window, start: window.start - segStart, end: window.end - segStart }));
+}
+
+/**
+ * Every weapon team buff's windows, from what the team has done so far (#8, #145).
+ * `playing` is a segment not recorded yet. A grant the game hands to whoever
+ * inflicts (`recipientInflicts`, #93) opens per recipient, on its own inflicts.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a benched member's
+ * off-field inflicts open such a grant only after the turn that holds them. Cost: unmeasured.
+ */
+function weaponTeamRuns(sim, playing = null) {
+    const specs = sim.memberWeaponSpecs.flat();
+    if (!specs.length) return [];
+    if (!playing && sim.weaponRuns?.segmentCount === sim.segments.length) return sim.weaponRuns.runs;
+
+    const eventsOf = new Map(sim.occupied.map(({ build }, memberIndex) => {
+        const segments = [...sim.segments, ...(playing ? [playing] : [])].filter(segment => segment.resonatorId === build.resonatorId);
+        const inflictsOf = steps => statusApplicationsOf(sim, steps, memberIndex);
+        return [build.resonatorId, triggerEventsOf({ build, dataset: sim.dataset, segments, inflictsOf })];
+    }));
+    const runs = [...new Set(specs.map(spec => spec.buffKey))].flatMap(buffKey => {
+        const copies = specs.filter(spec => spec.buffKey === buffKey);
+        // A wielder of the same weapon holds its own copy (#160), which is in its stats.
+        const recipients = copies[0].recipientInflicts
+            ? [...eventsOf.keys()].filter(id => !copies.some(spec => spec.sourceId === id)) : [null];
+        return recipients.flatMap(recipientId => refreshedWindows(copies.flatMap(spec =>
+            fireTimes(spec.firedBy, eventsOf.get(spec.sourceId), eventsOf.get(recipientId ?? spec.sourceId))
+                .map(time => ({ time, spec }))),
+        ).map(({ start, end, spec }) => ({
+            start, end, stacks: 1, stackLimit: 1, external: true, buffKey, recipientId, spec,
+            bonusPct: spec.bonusPct, bonusKind: spec.bonusKind, element: spec.element, dmgType: spec.dmgType,
+            label: `${shortBuffLabel(spec)} · ${spec.sourceName}`, sonataName: spec.label,
+            sourceId: spec.sourceId, weaponId: spec.weaponId, onFieldOnly: spec.onFieldOnly,
+        })));
+    });
+    if (!playing) sim.weaponRuns = { segmentCount: sim.segments.length, runs };
+    return runs;
+}
+
+/** The weapon team buffs' display strips: in the wielder's lane, or in the recipient's for a grant it opened itself. */
+function recordWeaponWindowStrips(sim) {
+    const strips = new Map();
+    for (const run of weaponTeamRuns(sim)) {
+        const { spec, recipientId } = run;
+        const laneId = recipientId ?? spec.sourceId;
+        const id = `${laneId}|${spec.sourceId}|${run.buffKey}`;
+        if (!strips.has(id)) {
+            strips.set(id, { laneId, strip: {
+                name: shortBuffLabel(spec), sonataName: `WEAPON · ${spec.label}`, trigger: spec.firedBy[0].event,
+                bonusPct: spec.bonusPct, bonusKind: spec.bonusKind, element: spec.element, dmgType: spec.dmgType,
+                maxStacks: 1, start: run.start, samples: [], teamWide: recipientId == null, raw: spec.raw } });
+        }
+        const { strip } = strips.get(id);
+        strip.samples.push({ start: run.start, end: run.end, stacks: 1 });
+        strip.end = run.end;
+    }
+    const lanes = sim.timeline.memberStackedBuffWindows;
+    for (const { laneId, strip } of strips.values()) lanes.set(laneId, [...(lanes.get(laneId) ?? []), strip]);
 }
 
 /**
@@ -603,18 +666,14 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                 spec.triggerSkillKeys
                     ? spec.triggerSkillKeys.includes(step.skillKey)
                     : phraseTypesForStep(step.skillType).includes(spec.triggerSkillType),
-              ).map(step => spec.firesAtCastStart ? step.startTime : step.endTime);
+              ).map(step => step.endTime);
         if (!fires.length) continue;
         const maxStacks = spec.maxStacks ?? 1;
         const intervals = mergeFireWindows(fires, spec.seconds, maxStacks);
         const samples = intervals.flatMap(interval => interval.samples);
         const dispName = shortBuffLabel(spec);
         const selfApplicable = spec.selfApplicable ?? spec.triggerSkillType === 'outro';
-        // A weapon's team buff replaces the one of the same name, at any rank (#160).
-        const buffKey = [spec.weaponId ?? segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':');
-        for (const run of timeline.runs) {
-            if (spec.weaponId && run.buffKey === buffKey) run.end = Math.min(run.end, samples[0].start);
-        }
+        const buffKey = [segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':');
         for (const sample of samples) {
             timeline.runs.push({
                 start: sample.start, end: sample.end, stacks: sample.stacks,
@@ -622,12 +681,12 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
                 element: spec.element, dmgType: spec.dmgType,
                 label: `${dispName} · ${memberName}`, sonataName: spec.label,
                 sourceId: segment.resonatorId, external: true, selfApplicable,
-                buffKey, stackLimit: spec.stackLimit ?? maxStacks, weaponId: spec.weaponId,
+                buffKey, stackLimit: spec.stackLimit ?? maxStacks,
             });
         }
         const list = timeline.memberStackedBuffWindows.get(segment.resonatorId) ?? [];
         list.push({
-            name: dispName, sonataName: spec.sourceLabel ?? `KIT · ${spec.label}`, trigger: spec.triggerSkillType ?? 'cast',
+            name: dispName, sonataName: `KIT · ${spec.label}`, trigger: spec.triggerSkillType ?? 'cast',
             bonusPct: spec.bonusPct, bonusKind: spec.bonusKind, element: spec.element, dmgType: spec.dmgType,
             maxStacks, start: intervals[0].start, end: intervals[intervals.length - 1].end,
             samples,
@@ -872,6 +931,11 @@ function stepsOnTeamClock(steps, { cursor, realCursor }) {
     }));
 }
 
+/** An Intro's or Outro's steps on the team clock. */
+function handoffSteps(result, sim) {
+    return stepsOnTeamClock(result?.steps ?? [], sim).map(step => ({ ...step, isHandoff: true }));
+}
+
 /**
  * Stage: the auto-injected Intro segment (every member on every entry except
  * the very first). Advances the cursor by the Intro's own cast time.
@@ -888,7 +952,7 @@ function runIntroSegment(sim, turn) {
         target: memberTargetAt(sim, memberIndex, sim.cursor),
         amplifyContext: amplifyFor(sim, turn, enemyStatusesFor(sim, memberIndex, sim.cursor, enemyTimeline)),
         teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
-        externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
+        externalBuffWindows: timelineWindowsFor(sim, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]);
     sim.memberCarry[memberIndex] = carry;
@@ -900,8 +964,8 @@ function runIntroSegment(sim, turn) {
 
     // Offset every step's timestamps by the current cursor — introResult
     // is simulated in isolation (its own steps start at 0).
-    const offsetIntroSteps = stepsOnTeamClock(introResult?.steps ?? [], sim);
-    appendToEnemyTimeline(sim, offsetIntroSteps, memberIndex, introResult?.stateWindows, { isHandoff: true });
+    const offsetIntroSteps = handoffSteps(introResult, sim);
+    appendToEnemyTimeline(sim, offsetIntroSteps, memberIndex, introResult?.stateWindows);
 
     const segment = {
         slotIndex:     turn.slot.slotIndex,
@@ -980,16 +1044,20 @@ function runRotationSegment(sim, turn) {
     const teamContext = {
         dataset: sim.dataset, timingMode: sim.timingMode, startTime: sim.cursor,
         target: memberTarget, amplifyContext: amplifyFor(sim, turn, enemyStatuses), enemyStatuses, teamBuffs,
-        externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
+        externalBuffWindows: timelineWindowsFor(sim, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     };
     let { result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild }, teamContext, sim.memberCarry[memberIndex]);
     // The window's length is known only once the segment has run; a gauge level
     // never moves a step's timing, so the rerun keeps the same window.
     const teamHits = teammateHitsInWindow(sim, memberIndex, simResult.totals.gameTime, memberTarget);
-    if (teamHits.length) {
+    // A buff this member's own inflicts open (Kumokiri, Forged Dwarf Star) needs the same rerun.
+    const opensOwnBuff = sim.memberWeaponSpecs.some((specs, index) => index !== memberIndex && specs.some(spec => spec.recipientInflicts));
+    if (teamHits.length || opensOwnBuff) {
+        const weaponRuns = weaponTeamRuns(sim, { resonatorId: build.resonatorId, steps: stepsOnTeamClock(simResult.steps, sim) });
+        const externalBuffWindows = timelineWindowsFor(sim, build.resonatorId, sim.cursor, { weaponRuns });
         ({ result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild },
-            { ...teamContext, teamHits }, sim.memberCarry[memberIndex]));
+            { ...teamContext, teamHits, externalBuffWindows }, sim.memberCarry[memberIndex]));
     }
     // Hand this segment's ending ledger to this member's NEXT segment.
     sim.memberCarry[memberIndex] = carry;
@@ -1162,15 +1230,10 @@ function applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration) {
  * A stack hit (Glacio Chafe) keeps the stack count the timeline holds as it is
  * appended (`stackPricing`, kept on purpose by #106); the enemy it meets is
  * read when it lands, at pricing (#71).
- *
- * An Intro or Outro (`isHandoff`) inflicts only by a rule: the every-damaging-step
- * fallback would invent stacks the kit does not grant (#130).
  */
-function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows, { isHandoff = false } = {}) {
+function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows) {
     const build = sim.occupied[memberIndex].build;
-    const rules = statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset, build.chain ?? 0);
-    const own = isHandoff && !rules ? [] : applicationsFromSteps(offsetSteps, sim.memberInflicts[memberIndex], build.resonatorId,
-        build.level ?? DEFAULT_RESONATOR_LEVEL, rules);
+    const own = statusApplicationsOf(sim, offsetSteps, memberIndex);
 
     // Cap raises on the SHARED enemy, recorded BEFORE any stack lands so a stack
     // gained under a raise is capped correctly. Three kinds, in order:
@@ -1195,6 +1258,18 @@ function appendToEnemyTimeline(sim, offsetSteps, memberIndex, stateWindows, { is
     for (const application of own) {
         sim.statusApplications.push({ ...application, stackPricing: { capRaiseCount } });
     }
+}
+
+/**
+ * The statuses a member's steps inflict. An Intro or Outro (`isHandoff`) inflicts
+ * only by a rule: the every-damaging-step fallback would invent stacks the kit
+ * does not grant (#130).
+ */
+function statusApplicationsOf(sim, offsetSteps, memberIndex) {
+    const build = sim.occupied[memberIndex].build;
+    const rules = statusApplyRules(build.resonatorId, build.resonanceMode ?? null, sim.dataset, build.chain ?? 0);
+    return applicationsFromSteps(rules ? offsetSteps : offsetSteps.filter(step => !step.isHandoff), sim.memberInflicts[memberIndex],
+        build.resonatorId, build.level ?? DEFAULT_RESONATOR_LEVEL, rules);
 }
 
 /**
@@ -1451,7 +1526,7 @@ function simulateOffFieldHit(sim, memberIndex, skillKey, time, target, enemyTime
         amplifyContext: offFieldAmplifyAt(sim, memberIndex, time, enemyTimeline),
         enemyStatuses: sim.memberInflicts[memberIndex],
         teamBuffs: sim.externalTeamBuffs(memberIndex),
-        externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, time),
+        externalBuffWindows: timelineWindowsFor(sim, build.resonatorId, time, { offField: true }),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
     }, sim.memberCarry[memberIndex]).result;
 }
@@ -1506,8 +1581,7 @@ function simulateOffFieldActions(sim, offMemberIndex, contribution, memberTarget
  * the server, so whether it counts as hers is unknown (#175).
  * The wearer's own copy comes from her carry, so the ticks join it (#171).
  */
-function accrueOutroHealWindows(sim, turn) {
-    const ticks = paidOutroHealTicks(sim, turn);
+function accrueOutroHealWindows(sim, turn, ticks) {
     const steps = ticks.map((tick, index) => {
         const previous = ticks[index - 1] ?? 0;
         return { index, startTime: previous, endTime: tick, gameStartTime: previous, gameEndTime: tick, stepHeal: 1 };
@@ -1586,12 +1660,12 @@ function recordOutroSwap(sim, turn) {
             amplifyContext: offFieldAmplifyAt(sim, memberIndex, sim.cursor, teamEnemyTimeline(sim),
                 grantsHeldAt(turn.incomingGrant, turn.resonator, sim.cursor)),
             teamBuffs: memberTeamBuffsAt(sim, turn, sim.cursor).teamBuffs,
-            externalBuffWindows: timelineWindowsFor(sim.timeline, build.resonatorId, sim.cursor),
+            externalBuffWindows: timelineWindowsFor(sim, build.resonatorId, sim.cursor, { offField: true }),
             tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
         }, sim.memberCarry[memberIndex]);
         const outroDmg = outroResult?.totals.skillDamage ?? 0;
-        const offsetOutroSteps = stepsOnTeamClock(outroResult?.steps ?? [], sim);
-        appendToEnemyTimeline(sim, offsetOutroSteps, memberIndex, outroResult?.stateWindows, { isHandoff: true });
+        const offsetOutroSteps = handoffSteps(outroResult, sim);
+        appendToEnemyTimeline(sim, offsetOutroSteps, memberIndex, outroResult?.stateWindows);
         const segment = {
             slotIndex:     turn.slot.slotIndex,
             resonatorId:   build.resonatorId,
@@ -1604,6 +1678,7 @@ function recordOutroSwap(sim, turn) {
             realStartTime: sim.realCursor,
             realEndTime:   sim.realCursor + OUTRO_CAST_TIME,
             damage:        outroDmg,
+            healTicks:     paidOutroHealTicks(sim, turn),
             steps:         offsetOutroSteps,
             simResult:     outroResult,
             reason,
@@ -1611,7 +1686,7 @@ function recordOutroSwap(sim, turn) {
         sim.segments.push(segment);
         creditTeamGaugeIncome(sim, segment);
         accrueChainEffectWindowsToTimeline(sim.timeline, sim.memberWindowSpecs[memberIndex], segment, turn.name);
-        accrueOutroHealWindows(sim, turn);
+        accrueOutroHealWindows(sim, turn, segment.healTicks);
         sim.firedTriggers[memberIndex].add('outro');
         outroCastGauges(sim, memberIndex, sim.cursor);
         // A cap raise the kit hangs on the OUTRO (Chisa's Resonant Thread of

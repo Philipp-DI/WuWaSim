@@ -1,6 +1,6 @@
 {
   "schemaVersion": 9,
-  "generatedAt": "2027-01-01T08:49:00.253Z",
+  "generatedAt": "2027-01-01T08:51:10.494Z",
   "source": "Arikatsu/WutheringWaves_Data@4.0 + nanoka.cc",
   "gameVersion": "4.0",
   "sourceRefPinned": true,
@@ -229455,7 +229455,8 @@
           0,
           0
         ],
-        "name": "Emergency Plan: Healing"
+        "name": "Emergency Plan: Healing",
+        "damageType": 4
       },
       {
         "id": 11030003002.5,
@@ -229527,7 +229528,8 @@
           0,
           0
         ],
-        "name": "Momentary Union: Remnant Entities Healing"
+        "name": "Momentary Union: Remnant Entities Healing",
+        "damageType": 0
       },
       {
         "id": 11030003003.5,
@@ -229599,7 +229601,8 @@
           0,
           0
         ],
-        "name": "Momentary Union: Momentary Union Healing"
+        "name": "Momentary Union: Momentary Union Healing",
+        "damageType": 0
       },
       {
         "id": 11030006002.5,
@@ -229671,7 +229674,8 @@
           0,
           0
         ],
-        "name": "Overflowing Frost: Overflowing Frost Healing"
+        "name": "Overflowing Frost: Overflowing Frost Healing",
+        "damageType": 3
       },
       {
         "id": 11030007001.5,
@@ -229743,7 +229747,8 @@
           0,
           0
         ],
-        "name": "Cycle of Life: Concentration Healing"
+        "name": "Cycle of Life: Concentration Healing",
+        "damageType": 0
       }
     ],
     "1104": [],
@@ -229819,7 +229824,8 @@
           0,
           0
         ],
-        "name": "Scroll Divination: Scroll Divination Healing"
+        "name": "Scroll Divination: Scroll Divination Healing",
+        "damageType": 0
       },
       {
         "id": 11060007002.5,
@@ -229891,7 +229897,8 @@
           0,
           0
         ],
-        "name": "Poetic Essence: Poetic Essence Healing"
+        "name": "Poetic Essence: Poetic Essence Healing",
+        "damageType": 0
       },
       {
         "id": 11060007003.5,
@@ -229963,7 +229970,8 @@
           0,
           0
         ],
-        "name": "Poetic Essence: Double Pun Bonus Healing"
+        "name": "Poetic Essence: Double Pun Bonus Healing",
+        "damageType": 0
       }
     ],
     "1107": [],
@@ -230040,7 +230048,8 @@
           0,
           0
         ],
-        "name": "Vernal Screen: Enrichment Healing"
+        "name": "Vernal Screen: Enrichment Healing",
+        "damageType": 0
       },
       {
         "id": 11100003004.5,
@@ -230112,7 +230121,8 @@
           0,
           0
         ],
-        "name": "Song of Thoroughfare: Healing per Plume Step"
+        "name": "Song of Thoroughfare: Healing per Plume Step",
+        "damageType": 0
       }
     ],
     "1202": [],
@@ -230410,7 +230420,8 @@
           0,
           0
         ],
-        "name": "Resolution: Distributed Array Healing"
+        "name": "Resolution: Distributed Array Healing",
+        "damageType": 0
       },
       {
         "id": 12090002015.5,
@@ -230482,7 +230493,8 @@
           0,
           0
         ],
-        "name": "Resolution: Expectation Error Healing"
+        "name": "Resolution: Expectation Error Healing",
+        "damageType": 0
       },
       {
         "id": 12090007027.5,
@@ -230554,7 +230566,8 @@
           0,
           0
         ],
-        "name": "Mass-Energy Equivalence: Syntony Field Healing"
+        "name": "Mass-Energy Equivalence: Syntony Field Healing",
+        "damageType": 0
       }
     ],
     "1210": [],
@@ -230638,7 +230651,8 @@
           0,
           0
         ],
-        "name": "Hexagram Calls, Lightning Falls: Heavy Attack - Twin Mountains Healing"
+        "name": "Hexagram Calls, Lightning Falls: Heavy Attack - Twin Mountains Healing",
+        "damageType": 0
       },
       {
         "id": 13070001010.5,
@@ -230710,7 +230724,8 @@
           0,
           0
         ],
-        "name": "Hexagram Calls, Lightning Falls: Heavy Attack - Twin Thunders Healing"
+        "name": "Hexagram Calls, Lightning Falls: Heavy Attack - Twin Thunders Healing",
+        "damageType": 0
       },
       {
         "id": 13070006032.5,
@@ -230782,7 +230797,8 @@
           0,
           0
         ],
-        "name": "Summon and Smite: Skill Healing"
+        "name": "Summon and Smite: Skill Healing",
+        "damageType": 0
       }
     ],
     "1308": [],
@@ -230857,7 +230873,8 @@
           0,
           0
         ],
-        "name": "Myriad Omens' Mandate: Thrum of All Sounds: Aero Mid-air Attack Healing"
+        "name": "Myriad Omens' Mandate: Thrum of All Sounds: Aero Mid-air Attack Healing",
+        "damageType": 0
       }
     ],
     "1311": [],
@@ -231224,7 +231241,8 @@
           0,
           0
         ],
-        "name": "Primordial Chi Spiral: Shield Healing"
+        "name": "Primordial Chi Spiral: Shield Healing",
+        "damageType": 0
       }
     ],
     "1406": [
@@ -231298,7 +231316,8 @@
           0,
           0
         ],
-        "name": "Omega Storm: Healing"
+        "name": "Omega Storm: Healing",
+        "damageType": 0
       },
       {
         "id": 14060007003.5,
@@ -231370,7 +231389,8 @@
           0,
           0
         ],
-        "name": "Cycle of Wind: Cloudburst Dance Healing"
+        "name": "Cycle of Wind: Cloudburst Dance Healing",
+        "damageType": 0
       }
     ],
     "1407": [],
@@ -231446,7 +231466,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Moonbow - Basic Attack 1 Healing"
+        "name": "Ebb and Flow: Moonbow - Basic Attack 1 Healing",
+        "damageType": 0
       },
       {
         "id": 14100007015.5,
@@ -231518,7 +231539,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Moonbow - Basic Attack 2 Healing"
+        "name": "Ebb and Flow: Moonbow - Basic Attack 2 Healing",
+        "damageType": 0
       },
       {
         "id": 14100007016.5,
@@ -231590,7 +231612,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Moonbow - Basic Attack 3 Healing"
+        "name": "Ebb and Flow: Moonbow - Basic Attack 3 Healing",
+        "damageType": 0
       },
       {
         "id": 14100007017.5,
@@ -231662,7 +231685,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Moonbow - Dodge Counter Healing"
+        "name": "Ebb and Flow: Moonbow - Dodge Counter Healing",
+        "damageType": 0
       },
       {
         "id": 14100007018.5,
@@ -231734,7 +231758,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Arc Beyond the Edge Healing"
+        "name": "Ebb and Flow: Arc Beyond the Edge Healing",
+        "damageType": 0
       },
       {
         "id": 14100007020.5,
@@ -231806,7 +231831,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Absolute Fullness Healing"
+        "name": "Ebb and Flow: Absolute Fullness Healing",
+        "damageType": 0
       },
       {
         "id": 14100007023.5,
@@ -231878,7 +231904,8 @@
           0,
           0
         ],
-        "name": "Ebb and Flow: Full Moon Domain Healing"
+        "name": "Ebb and Flow: Full Moon Domain Healing",
+        "damageType": 0
       }
     ],
     "1411": [],
@@ -232028,7 +232055,8 @@
           0,
           0
         ],
-        "name": "Arboreal Flourish: Coordinated Attack Healing"
+        "name": "Arboreal Flourish: Coordinated Attack Healing",
+        "damageType": 0
       },
       {
         "id": 15030007005.5,
@@ -232100,7 +232128,8 @@
           0,
           0
         ],
-        "name": "Starflower Blooms: Starflower Blooms Healing"
+        "name": "Starflower Blooms: Starflower Blooms Healing",
+        "damageType": 0
       }
     ],
     "1504": [],
@@ -232175,7 +232204,8 @@
           0,
           0
         ],
-        "name": "Chaos Theory: Healing"
+        "name": "Chaos Theory: Healing",
+        "damageType": 4
       },
       {
         "id": 15050003001.5,
@@ -232247,7 +232277,8 @@
           0,
           0
         ],
-        "name": "End Loop: Healing"
+        "name": "End Loop: Healing",
+        "damageType": 0
       },
       {
         "id": 15050006003.5,
@@ -232319,7 +232350,8 @@
           0,
           0
         ],
-        "name": "Proof of Existence: Enlightenment Healing"
+        "name": "Proof of Existence: Enlightenment Healing",
+        "damageType": 3
       },
       {
         "id": 15050006004.5,
@@ -232391,7 +232423,8 @@
           0,
           0
         ],
-        "name": "Proof of Existence: Discernment Healing"
+        "name": "Proof of Existence: Discernment Healing",
+        "damageType": 3
       }
     ],
     "1506": [],
@@ -232467,7 +232500,8 @@
           0,
           0
         ],
-        "name": "Reign of Silence: Death Snip Healing"
+        "name": "Reign of Silence: Death Snip Healing",
+        "damageType": 0
       },
       {
         "id": 15080003021.5,
@@ -232539,7 +232573,8 @@
           0,
           0
         ],
-        "name": "Moment of Nihility: Healing"
+        "name": "Moment of Nihility: Healing",
+        "damageType": 0
       },
       {
         "id": 15080007032.5,
@@ -232688,7 +232723,8 @@
           0,
           0
         ],
-        "name": "Into the Dream Cradle: Slumberland Healing"
+        "name": "Into the Dream Cradle: Slumberland Healing",
+        "damageType": 0
       },
       {
         "id": 15120007012.5,
@@ -232760,7 +232796,8 @@
           0,
           0
         ],
-        "name": "Dreamland of Flowers: Heavy Attack - Woven Fairytale Healing"
+        "name": "Dreamland of Flowers: Heavy Attack - Woven Fairytale Healing",
+        "damageType": 1
       },
       {
         "id": 15120007013.5,
@@ -232832,7 +232869,8 @@
           0,
           0
         ],
-        "name": "Dreamland of Flowers: Heavy Attack - Woven Phantasm Healing"
+        "name": "Dreamland of Flowers: Heavy Attack - Woven Phantasm Healing",
+        "damageType": 1
       }
     ],
     "1513": [
@@ -232906,7 +232944,8 @@
           0,
           0
         ],
-        "name": "Take the Bait: Basic Attack - Rod Technique Stage 3 Healing"
+        "name": "Take the Bait: Basic Attack - Rod Technique Stage 3 Healing",
+        "damageType": 0
       },
       {
         "id": 15130002003.5,
@@ -232978,7 +233017,8 @@
           0,
           0
         ],
-        "name": "Duel Technique: Resonance Skill - Rod Technique Healing"
+        "name": "Duel Technique: Resonance Skill - Rod Technique Healing",
+        "damageType": 0
       }
     ],
     "1601": [
@@ -233341,7 +233381,8 @@
           0,
           0
         ],
-        "name": "Between Illusion and Reality: Healing by Consuming Trance"
+        "name": "Between Illusion and Reality: Healing by Consuming Trance",
+        "damageType": 0
       },
       {
         "id": 16070007025.5,
@@ -233413,7 +233454,8 @@
           0,
           0
         ],
-        "name": "Between Illusion and Reality: Perception Drain Healing"
+        "name": "Between Illusion and Reality: Perception Drain Healing",
+        "damageType": 0
       }
     ],
     "1608": [],
@@ -305317,7 +305359,31 @@
               "teamWide": true,
               "buffId": 110024014,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": null
+              "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "hit",
+                  "damageTypes": [
+                    1
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 6,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "cast",
+                          "genres": [
+                            3,
+                            4
+                          ]
+                        }
+                      ],
+                      "spent": true
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "2": [
@@ -305346,7 +305412,31 @@
               "teamWide": true,
               "buffId": 110024024,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": null
+              "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "hit",
+                  "damageTypes": [
+                    1
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 6,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "cast",
+                          "genres": [
+                            3,
+                            4
+                          ]
+                        }
+                      ],
+                      "spent": true
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "3": [
@@ -305375,7 +305465,31 @@
               "teamWide": true,
               "buffId": 110024034,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": null
+              "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "hit",
+                  "damageTypes": [
+                    1
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 6,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "cast",
+                          "genres": [
+                            3,
+                            4
+                          ]
+                        }
+                      ],
+                      "spent": true
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "4": [
@@ -305404,7 +305518,31 @@
               "teamWide": true,
               "buffId": 110024044,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": null
+              "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "hit",
+                  "damageTypes": [
+                    1
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 6,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "cast",
+                          "genres": [
+                            3,
+                            4
+                          ]
+                        }
+                      ],
+                      "spent": true
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "5": [
@@ -305433,7 +305571,31 @@
               "teamWide": true,
               "buffId": 110024054,
               "attributeName": "Proto_DamageChangeElement2",
-              "triggerType": null
+              "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "hit",
+                  "damageTypes": [
+                    1
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 6,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "cast",
+                          "genres": [
+                            3,
+                            4
+                          ]
+                        }
+                      ],
+                      "spent": true
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -305930,6 +306092,44 @@
               "buffId": 110036109,
               "attributeName": "Proto_DamageChangeElement1",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036109
             },
             {
@@ -305950,6 +306150,44 @@
               "buffId": 110036110,
               "attributeName": "Proto_DamageChangeElement2",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036110
             },
             {
@@ -305970,6 +306208,44 @@
               "buffId": 110036111,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036111
             },
             {
@@ -305990,6 +306266,44 @@
               "buffId": 110036112,
               "attributeName": "Proto_DamageChangeElement4",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036112
             },
             {
@@ -306010,6 +306324,44 @@
               "buffId": 110036113,
               "attributeName": "Proto_DamageChangeElement5",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036113
             },
             {
@@ -306030,6 +306382,44 @@
               "buffId": 110036114,
               "attributeName": "Proto_DamageChangeElement6",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036114
             }
           ],
@@ -306067,6 +306457,44 @@
               "buffId": 110036209,
               "attributeName": "Proto_DamageChangeElement1",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036109
             },
             {
@@ -306087,6 +306515,44 @@
               "buffId": 110036210,
               "attributeName": "Proto_DamageChangeElement2",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036110
             },
             {
@@ -306107,6 +306573,44 @@
               "buffId": 110036211,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036111
             },
             {
@@ -306127,6 +306631,44 @@
               "buffId": 110036212,
               "attributeName": "Proto_DamageChangeElement4",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036112
             },
             {
@@ -306147,6 +306689,44 @@
               "buffId": 110036213,
               "attributeName": "Proto_DamageChangeElement5",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036113
             },
             {
@@ -306167,6 +306747,44 @@
               "buffId": 110036214,
               "attributeName": "Proto_DamageChangeElement6",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036114
             }
           ],
@@ -306204,6 +306822,44 @@
               "buffId": 110036309,
               "attributeName": "Proto_DamageChangeElement1",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036109
             },
             {
@@ -306224,6 +306880,44 @@
               "buffId": 110036310,
               "attributeName": "Proto_DamageChangeElement2",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036110
             },
             {
@@ -306244,6 +306938,44 @@
               "buffId": 110036311,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036111
             },
             {
@@ -306264,6 +306996,44 @@
               "buffId": 110036312,
               "attributeName": "Proto_DamageChangeElement4",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036112
             },
             {
@@ -306284,6 +307054,44 @@
               "buffId": 110036313,
               "attributeName": "Proto_DamageChangeElement5",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036113
             },
             {
@@ -306304,6 +307112,44 @@
               "buffId": 110036314,
               "attributeName": "Proto_DamageChangeElement6",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036114
             }
           ],
@@ -306341,6 +307187,44 @@
               "buffId": 110036409,
               "attributeName": "Proto_DamageChangeElement1",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036109
             },
             {
@@ -306361,6 +307245,44 @@
               "buffId": 110036410,
               "attributeName": "Proto_DamageChangeElement2",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036110
             },
             {
@@ -306381,6 +307303,44 @@
               "buffId": 110036411,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036111
             },
             {
@@ -306401,6 +307361,44 @@
               "buffId": 110036412,
               "attributeName": "Proto_DamageChangeElement4",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036112
             },
             {
@@ -306421,6 +307419,44 @@
               "buffId": 110036413,
               "attributeName": "Proto_DamageChangeElement5",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036113
             },
             {
@@ -306441,6 +307477,44 @@
               "buffId": 110036414,
               "attributeName": "Proto_DamageChangeElement6",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036114
             }
           ],
@@ -306478,6 +307552,44 @@
               "buffId": 110036509,
               "attributeName": "Proto_DamageChangeElement1",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036109
             },
             {
@@ -306498,6 +307610,44 @@
               "buffId": 110036510,
               "attributeName": "Proto_DamageChangeElement2",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036110
             },
             {
@@ -306518,6 +307668,44 @@
               "buffId": 110036511,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036111
             },
             {
@@ -306538,6 +307726,44 @@
               "buffId": 110036512,
               "attributeName": "Proto_DamageChangeElement4",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036112
             },
             {
@@ -306558,6 +307784,44 @@
               "buffId": 110036513,
               "attributeName": "Proto_DamageChangeElement5",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036113
             },
             {
@@ -306578,6 +307842,44 @@
               "buffId": 110036514,
               "attributeName": "Proto_DamageChangeElement6",
               "triggerType": "BuffAddFailureTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "aero_erosion",
+                    "electro_flare",
+                    "fusion_burst",
+                    "glacio_chafe",
+                    "havoc_bane",
+                    "spectro_frazzle"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 15,
+                      "stacks": 3,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "aero_erosion",
+                            "electro_flare",
+                            "fusion_burst",
+                            "glacio_chafe",
+                            "havoc_bane",
+                            "spectro_frazzle"
+                          ]
+                        },
+                        {
+                          "event": "cast",
+                          "genres": [
+                            4
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110036114
             }
           ]
@@ -306722,6 +308024,11 @@
               "buffId": 110038111,
               "attributeName": "Proto_CritDamage",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal"
+                }
+              ],
               "exclusiveGroup": 110038111
             },
             {
@@ -306751,6 +308058,11 @@
               "buffId": 110038121,
               "attributeName": "Proto_CritDamage",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal"
+                }
+              ],
               "exclusiveGroup": 110038111
             },
             {
@@ -306780,6 +308092,11 @@
               "buffId": 110038131,
               "attributeName": "Proto_CritDamage",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal"
+                }
+              ],
               "exclusiveGroup": 110038111
             },
             {
@@ -306809,6 +308126,11 @@
               "buffId": 110038141,
               "attributeName": "Proto_CritDamage",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal"
+                }
+              ],
               "exclusiveGroup": 110038111
             },
             {
@@ -306838,6 +308160,11 @@
               "buffId": 110038151,
               "attributeName": "Proto_CritDamage",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal"
+                }
+              ],
               "exclusiveGroup": 110038111
             },
             {
@@ -308769,6 +310096,32 @@
               "buffId": 110019013,
               "attributeName": "Proto_SpecialDamageChange",
               "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "skillIds": [
+                    1406202,
+                    1406203,
+                    1408202,
+                    1408203,
+                    1406666202,
+                    1406666203,
+                    1406666212,
+                    1406666213,
+                    1408666202,
+                    1408666203,
+                    1408666212,
+                    1408666213
+                  ],
+                  "skillKeys": {
+                    "1406": [
+                      "forte_heavy_unbound_flow_1",
+                      "forte_heavy_unbound_flow_2"
+                    ]
+                  }
+                }
+              ],
+              "onFieldOnly": true,
               "exclusiveGroup": 110019013
             }
           ],
@@ -308800,6 +310153,32 @@
               "buffId": 110019023,
               "attributeName": "Proto_SpecialDamageChange",
               "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "skillIds": [
+                    1406202,
+                    1406203,
+                    1408202,
+                    1408203,
+                    1406666202,
+                    1406666203,
+                    1406666212,
+                    1406666213,
+                    1408666202,
+                    1408666203,
+                    1408666212,
+                    1408666213
+                  ],
+                  "skillKeys": {
+                    "1406": [
+                      "forte_heavy_unbound_flow_1",
+                      "forte_heavy_unbound_flow_2"
+                    ]
+                  }
+                }
+              ],
+              "onFieldOnly": true,
               "exclusiveGroup": 110019013
             }
           ],
@@ -308831,6 +310210,32 @@
               "buffId": 110019033,
               "attributeName": "Proto_SpecialDamageChange",
               "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "skillIds": [
+                    1406202,
+                    1406203,
+                    1408202,
+                    1408203,
+                    1406666202,
+                    1406666203,
+                    1406666212,
+                    1406666213,
+                    1408666202,
+                    1408666203,
+                    1408666212,
+                    1408666213
+                  ],
+                  "skillKeys": {
+                    "1406": [
+                      "forte_heavy_unbound_flow_1",
+                      "forte_heavy_unbound_flow_2"
+                    ]
+                  }
+                }
+              ],
+              "onFieldOnly": true,
               "exclusiveGroup": 110019013
             }
           ],
@@ -308862,6 +310267,32 @@
               "buffId": 110019043,
               "attributeName": "Proto_SpecialDamageChange",
               "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "skillIds": [
+                    1406202,
+                    1406203,
+                    1408202,
+                    1408203,
+                    1406666202,
+                    1406666203,
+                    1406666212,
+                    1406666213,
+                    1408666202,
+                    1408666203,
+                    1408666212,
+                    1408666213
+                  ],
+                  "skillKeys": {
+                    "1406": [
+                      "forte_heavy_unbound_flow_1",
+                      "forte_heavy_unbound_flow_2"
+                    ]
+                  }
+                }
+              ],
+              "onFieldOnly": true,
               "exclusiveGroup": 110019013
             }
           ],
@@ -308893,6 +310324,32 @@
               "buffId": 110019053,
               "attributeName": "Proto_SpecialDamageChange",
               "triggerType": null,
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "skillIds": [
+                    1406202,
+                    1406203,
+                    1408202,
+                    1408203,
+                    1406666202,
+                    1406666203,
+                    1406666212,
+                    1406666213,
+                    1408666202,
+                    1408666203,
+                    1408666212,
+                    1408666213
+                  ],
+                  "skillKeys": {
+                    "1406": [
+                      "forte_heavy_unbound_flow_1",
+                      "forte_heavy_unbound_flow_2"
+                    ]
+                  }
+                }
+              ],
+              "onFieldOnly": true,
               "exclusiveGroup": 110019013
             }
           ]
@@ -309178,6 +310635,14 @@
               "triggerSkillGenres": [
                 4
               ],
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "genres": [
+                    4
+                  ]
+                }
+              ],
               "exclusiveGroup": 110034015
             }
           ],
@@ -309207,6 +310672,14 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
+              ],
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "genres": [
+                    4
+                  ]
+                }
               ],
               "exclusiveGroup": 110034015
             }
@@ -309238,6 +310711,14 @@
               "triggerSkillGenres": [
                 4
               ],
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "genres": [
+                    4
+                  ]
+                }
+              ],
               "exclusiveGroup": 110034015
             }
           ],
@@ -309268,6 +310749,14 @@
               "triggerSkillGenres": [
                 4
               ],
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "genres": [
+                    4
+                  ]
+                }
+              ],
               "exclusiveGroup": 110034015
             }
           ],
@@ -309297,6 +310786,14 @@
               "triggerEvent": 2,
               "triggerSkillGenres": [
                 4
+              ],
+              "firedBy": [
+                {
+                  "event": "cast",
+                  "genres": [
+                    4
+                  ]
+                }
               ],
               "exclusiveGroup": 110034015
             }
@@ -310468,6 +311965,16 @@
               "buffId": 110059103,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "TagTrigger",
+              "firedBy": [
+                {
+                  "event": "unison",
+                  "resonatorIds": [
+                    1304,
+                    1311,
+                    1312
+                  ]
+                }
+              ],
               "exclusiveGroup": 110059103
             },
             {
@@ -310506,6 +312013,16 @@
               "buffId": 110059203,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "TagTrigger",
+              "firedBy": [
+                {
+                  "event": "unison",
+                  "resonatorIds": [
+                    1304,
+                    1311,
+                    1312
+                  ]
+                }
+              ],
               "exclusiveGroup": 110059103
             },
             {
@@ -310544,6 +312061,16 @@
               "buffId": 110059303,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "TagTrigger",
+              "firedBy": [
+                {
+                  "event": "unison",
+                  "resonatorIds": [
+                    1304,
+                    1311,
+                    1312
+                  ]
+                }
+              ],
               "exclusiveGroup": 110059103
             },
             {
@@ -310582,6 +312109,16 @@
               "buffId": 110059403,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "TagTrigger",
+              "firedBy": [
+                {
+                  "event": "unison",
+                  "resonatorIds": [
+                    1304,
+                    1311,
+                    1312
+                  ]
+                }
+              ],
               "exclusiveGroup": 110059103
             },
             {
@@ -310620,6 +312157,16 @@
               "buffId": 110059503,
               "attributeName": "Proto_DamageChangeElement3",
               "triggerType": "TagTrigger",
+              "firedBy": [
+                {
+                  "event": "unison",
+                  "resonatorIds": [
+                    1304,
+                    1311,
+                    1312
+                  ]
+                }
+              ],
               "exclusiveGroup": 110059103
             },
             {
@@ -312368,6 +313915,14 @@
               "buffId": 110051221,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "hack_shifting"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110051221
             }
           ],
@@ -312408,6 +313963,14 @@
               "buffId": 110051222,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "hack_shifting"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110051221
             }
           ],
@@ -312448,6 +314011,14 @@
               "buffId": 110051223,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "hack_shifting"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110051221
             }
           ],
@@ -312488,6 +314059,14 @@
               "buffId": 110051224,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "hack_shifting"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110051221
             }
           ],
@@ -312528,6 +314107,14 @@
               "buffId": 110051225,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "hack_shifting"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110051221
             }
           ]
@@ -312638,7 +314225,14 @@
               "teamWide": true,
               "buffId": 110060231,
               "attributeName": "Proto_DamageChangePhantom",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 1
+                }
+              ],
+              "onFieldOnly": true
             }
           ],
           "2": [
@@ -312673,7 +314267,14 @@
               "teamWide": true,
               "buffId": 110060232,
               "attributeName": "Proto_DamageChangePhantom",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 1
+                }
+              ],
+              "onFieldOnly": true
             }
           ],
           "3": [
@@ -312708,7 +314309,14 @@
               "teamWide": true,
               "buffId": 110060233,
               "attributeName": "Proto_DamageChangePhantom",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 1
+                }
+              ],
+              "onFieldOnly": true
             }
           ],
           "4": [
@@ -312743,7 +314351,14 @@
               "teamWide": true,
               "buffId": 110060234,
               "attributeName": "Proto_DamageChangePhantom",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 1
+                }
+              ],
+              "onFieldOnly": true
             }
           ],
           "5": [
@@ -312778,7 +314393,14 @@
               "teamWide": true,
               "buffId": 110060235,
               "attributeName": "Proto_DamageChangePhantom",
-              "triggerType": "DamageTrigger"
+              "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 1
+                }
+              ],
+              "onFieldOnly": true
             }
           ]
         }
@@ -316327,6 +317949,13 @@
               "buffId": 110009006,
               "attributeName": "Proto_Atk",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 4,
+                  "cooldownSeconds": 1
+                }
+              ],
               "exclusiveGroup": 110009006
             }
           ],
@@ -316356,6 +317985,13 @@
               "buffId": 110009009,
               "attributeName": "Proto_Atk",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 4,
+                  "cooldownSeconds": 1
+                }
+              ],
               "exclusiveGroup": 110009006
             }
           ],
@@ -316385,6 +318021,13 @@
               "buffId": 110009012,
               "attributeName": "Proto_Atk",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 4,
+                  "cooldownSeconds": 1
+                }
+              ],
               "exclusiveGroup": 110009006
             }
           ],
@@ -316414,6 +318057,13 @@
               "buffId": 110009015,
               "attributeName": "Proto_Atk",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 4,
+                  "cooldownSeconds": 1
+                }
+              ],
               "exclusiveGroup": 110009006
             }
           ],
@@ -316443,6 +318093,13 @@
               "buffId": 110009018,
               "attributeName": "Proto_Atk",
               "triggerType": "DamageTrigger",
+              "firedBy": [
+                {
+                  "event": "heal",
+                  "damageType": 4,
+                  "cooldownSeconds": 1
+                }
+              ],
               "exclusiveGroup": 110009006
             }
           ]
@@ -317382,6 +319039,30 @@
               "buffId": 110049104,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "fusion_burst",
+                    "tune_strain"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 5,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "fusion_burst",
+                            "tune_strain"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110049104
             }
           ],
@@ -317411,6 +319092,30 @@
               "buffId": 110049204,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "fusion_burst",
+                    "tune_strain"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 5,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "fusion_burst",
+                            "tune_strain"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110049104
             }
           ],
@@ -317440,6 +319145,30 @@
               "buffId": 110049304,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "fusion_burst",
+                    "tune_strain"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 5,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "fusion_burst",
+                            "tune_strain"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110049104
             }
           ],
@@ -317469,6 +319198,30 @@
               "buffId": 110049404,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "fusion_burst",
+                    "tune_strain"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 5,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "fusion_burst",
+                            "tune_strain"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110049104
             }
           ],
@@ -317498,6 +319251,30 @@
               "buffId": 110049504,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "fusion_burst",
+                    "tune_strain"
+                  ],
+                  "armedBy": [
+                    {
+                      "seconds": 5,
+                      "stacks": 1,
+                      "firedBy": [
+                        {
+                          "event": "inflict",
+                          "statuses": [
+                            "fusion_burst",
+                            "tune_strain"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
               "exclusiveGroup": 110049104
             }
           ]
@@ -317693,6 +319470,14 @@
               "buffId": 110050121,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "glacio_chafe"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110050121
             }
           ],
@@ -317718,6 +319503,14 @@
               "buffId": 110050122,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "glacio_chafe"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110050121
             }
           ],
@@ -317743,6 +319536,14 @@
               "buffId": 110050123,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "glacio_chafe"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110050121
             }
           ],
@@ -317768,6 +319569,14 @@
               "buffId": 110050124,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "glacio_chafe"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110050121
             }
           ],
@@ -317793,6 +319602,14 @@
               "buffId": 110050125,
               "attributeName": "Proto_Atk",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "glacio_chafe"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110050121
             }
           ]
@@ -318388,6 +320205,20 @@
               "buffId": 110061221,
               "attributeName": "Proto_DamageChange",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_rupture"
+                  ]
+                },
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_concord"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110061221
             }
           ],
@@ -318428,6 +320259,20 @@
               "buffId": 110061222,
               "attributeName": "Proto_DamageChange",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_rupture"
+                  ]
+                },
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_concord"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110061221
             }
           ],
@@ -318468,6 +320313,20 @@
               "buffId": 110061223,
               "attributeName": "Proto_DamageChange",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_rupture"
+                  ]
+                },
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_concord"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110061221
             }
           ],
@@ -318508,6 +320367,20 @@
               "buffId": 110061224,
               "attributeName": "Proto_DamageChange",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_rupture"
+                  ]
+                },
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_concord"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110061221
             }
           ],
@@ -318548,6 +320421,20 @@
               "buffId": 110061225,
               "attributeName": "Proto_DamageChange",
               "triggerType": "BuffInstigatorTrigger",
+              "firedBy": [
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_rupture"
+                  ]
+                },
+                {
+                  "event": "inflict",
+                  "statuses": [
+                    "tune_concord"
+                  ]
+                }
+              ],
               "exclusiveGroup": 110061221
             }
           ]

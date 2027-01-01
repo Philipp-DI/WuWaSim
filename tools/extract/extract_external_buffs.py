@@ -120,12 +120,35 @@ INFLICT_TRIGGER_TYPES = ('BuffInstigatorTrigger', 'BuffAddFailureTrigger')
 # The status buffs a trigger may list → the engine's status keys. 1000-series
 # ids are the six element statuses (extract_status_damage.py); 3159/3160 are
 # Tune Rupture - Shifting (震谐偏移) and Tune Strain - Shifting (集谐偏移). An id
-# outside this table stops the extraction rather than being guessed.
+# outside this table stops the extraction rather than being guessed. 3180 and
+# 3182 are Hack - Shifting (骇客染色) and Tune Concord - Shifting (真伤染色): marks,
+# which only `firedBy` below names.
 STATUS_KEY_BY_BUFF = {
     10011000: 'glacio_chafe', 10021000: 'fusion_burst', 10031000: 'electro_flare',
     10041000: 'aero_erosion', 10051000: 'spectro_frazzle', 10061000: 'havoc_bane',
     3159: 'tune_rupture', 3160: 'tune_strain',
+    3180: 'hack_shifting', 3182: 'tune_concord',
 }
+
+# WHEN A WEAPON'S TEAM GRANT OPENS (`firedBy`, #145): every trigger that applies
+# it, each with the buffs that must be held for it to fire (`armedBy`). A grant
+# with one trigger or gate this reader does not know carries no `firedBy` at all:
+# a partial list would understate its uptime without saying so.
+#
+# A heal is a DamageTrigger whose Preset is ['0','1']: all five weapon passives
+# of that shape describe themselves as 治疗 (healing) listeners.
+HEAL_TRIGGER_PRESET = ['0', '1']
+# The tag a character holds while it has Unison.
+UNISON_TAG = '功能.功能制作.QTE.激活QTE.不消耗能量'
+CHARACTER_BUFF_ID = re.compile(r'^(1\d{3})\d{6}$')
+ON_FIELD_TAG = '行为状态.逻辑状态.前台'
+# Event 0 is the holder's own damage landing.
+EVENT_DAMAGE_DEALT = 0
+REQUIREMENT_SKILL_IDS = 1
+# `BuffAction` 11 names the weapon's own root buff and 3 a tag the giver holds;
+# on a weapon row that tag is the weapon's own rank (Emerald Sentence). Any other
+# action (Firstlight's Herald: 15, 117) is undecoded, so its grant is not timed.
+KNOWN_BUFF_ACTIONS = ('11#', '3#装备.武器.')
 
 # `FormationPolicy` is an ENUM, not a flag, and the client branches on each value
 # in a different component. Two of them mean "the whole team gets this":
@@ -283,6 +306,10 @@ class Resolver:
     def __init__(self, buffs, passives):
         self.buffs = buffs
         self.passives = passives
+        self.unison_holders = sorted({
+            int(match.group(1)) for buff_id, row in buffs.items()
+            if UNISON_TAG in (row.get('GrantedTags') or [])
+            and (match := CHARACTER_BUFF_ID.match(str(buff_id)))})
 
     def grants(self, root_ids):
         """Every distinct attribute grant reachable from these buff ids.
@@ -303,6 +330,8 @@ class Resolver:
         self.recipient_of = {}
         self.trigger_of = {}
         self.cast_trigger_of = {}
+        # buff id -> [(the row that applies it, what fires that row)]
+        self.applied_by = {}
         inflict_gate = {}
         stack = [(buff_id, False) for buff_id in root_ids]
         while stack:
@@ -339,6 +368,7 @@ class Resolver:
                                     else ())
                         for next_id in _ids_from(passive.get('SkillActionParams') or []):
                             stack.append((next_id, to_team))
+                            self._record_application(next_id, row, self._passive_fire(passive))
                             if inflicts:
                                 inflict_gate.setdefault(next_id, set()).update(inflicts)
                             # Remember WHAT fires this grant. The text can only
@@ -364,10 +394,12 @@ class Resolver:
                 cast_genres = self._cast_genres_of(row) if event_type == EVENT_SKILL_CAST else None
                 for next_id in _ids_from(params[2]):
                     stack.append((next_id, team_wide))
+                    self._record_application(next_id, row, self._event_fire(row, event_type))
                     if recipient:
                         self.recipient_of[next_id] = recipient
                     if cast_genres is not None:
                         self.cast_trigger_of.setdefault(next_id, cast_genres)
+        self.walked = sorted({buff_id for buff_id, _team in seen if buff_id in self.buffs})
         # Attached after the walk: one grant can hang off several inflict
         # passives (Kumokiri's apply and apply-failed triggers), and the union
         # of their lists is complete only once every passive has been read.
@@ -375,6 +407,111 @@ class Resolver:
             if team_wide and buff_id in inflict_gate:
                 grant['recipientInflicts'] = sorted(inflict_gate[buff_id])
         return found
+
+    def _record_application(self, buff_id, row, fire):
+        entry = (row, fire)
+        if entry not in self.applied_by.setdefault(buff_id, []):
+            self.applied_by[buff_id].append(entry)
+
+    def _passive_fire(self, passive):
+        """What fires a passive skill, as an engine event, or None when unknown."""
+        kind = passive.get('TriggerType')
+        preset = [str(token) for token in passive.get('TriggerPreset') or []]
+        conditions = {line.strip() for line in str(passive.get('TriggerFormula') or '').split('\n')}
+        conditions -= {'', 'AND', 'TRUE', 'Attacker==Owner'}
+        fire = None
+        if kind in INFLICT_TRIGGER_TYPES:
+            buff_ids = _ids_from(preset[1:2])
+            if buff_ids and all(buff_id in STATUS_KEY_BY_BUFF for buff_id in buff_ids):
+                fire = {'event': 'inflict', 'statuses': sorted(STATUS_KEY_BY_BUFF[buff_id] for buff_id in buff_ids)}
+        elif kind == 'DamageTrigger' and preset == HEAL_TRIGGER_PRESET:
+            fire = {'event': 'heal'}
+            typed = [condition for condition in conditions if condition.startswith('DamageType==')]
+            if len(typed) == 1:
+                conditions -= set(typed)
+                fire['damageType'] = int(typed[0].split('==')[1])
+        elif kind == 'TagTrigger' and preset[:1] == [UNISON_TAG]:
+            fire = {'event': 'unison', 'resonatorIds': self.unison_holders}
+        elif kind == 'BuffVictimTrigger':
+            # '0#<buff>#<stacks>': the holder's own buff reaching a stack count.
+            _, buff_id, stacks = preset[1].split('#')
+            fire = {'event': 'stacks', 'buffId': int(buff_id), 'stacks': int(stacks)}
+        if fire is None or conditions:
+            return None
+        if passive.get('CDTime'):
+            fire['cooldownSeconds'] = passive['CDTime']
+        return fire
+
+    @staticmethod
+    def _event_fire(row, event_type):
+        """What fires an AddBuffTrigger row, as an engine event, or None when unknown."""
+        requirements = [int(requirement) for requirement in row.get('ExtraEffectRequirements') or []]
+        listed = _ids_from((row.get('ExtraEffectReqPara') or [])[:1])
+        if event_type == EVENT_SKILL_CAST and requirements == [REQUIREMENT_SKILL_GENRES]:
+            return {'event': 'cast', 'genres': sorted(listed)}
+        if event_type == EVENT_SKILL_CAST and requirements == [REQUIREMENT_SKILL_IDS]:
+            return {'event': 'cast', 'skillIds': sorted(listed)}
+        if event_type == EVENT_DAMAGE_DEALT and requirements == [REQUIREMENT_DAMAGE_TYPES]:
+            return {'event': 'hit', 'damageTypes': sorted(listed)}
+        return None
+
+    def fired_by(self, buff_id):
+        """Every trigger that applies this buff, or None when one is unknown."""
+        fires = []
+        for row, fire in self.applied_by.get(buff_id, []):
+            arms = self._arms_of(row)
+            if fire is None or arms is None:
+                return None
+            opened = dict(fire, **({'armedBy': arms} if arms else {}))
+            if opened not in fires:
+                fires.append(opened)
+        return fires or None
+
+    def _arms_of(self, row):
+        """The timed buffs that must be held for this row's trigger to fire, or
+        None when one of them cannot be read.
+
+        Three shapes: the row is itself a timed buff (Wildfire Mark's 6 s
+        carrier), the row was applied by a buff reaching a stack count and goes
+        when that buff ends (Kumokiri), or the row requires a tag that a timed
+        buff grants (Forged Dwarf Star).
+        """
+        row_id = int(row['Id'])
+        applied = self.applied_by.get(row_id, [])
+        held = [(fire['buffId'], fire['stacks']) for _, fire in applied
+                if fire and fire['event'] == 'stacks']
+        if not held and applied and self._seconds_of(row_id):
+            held = [(row_id, 1)]
+        for tag in row.get('OngoingTagRequirements') or []:
+            holders = [other for other in self.walked
+                       if tag in (self.buffs[other].get('GrantedTags') or [])]
+            if not holders:
+                return None
+            held += [(other, 1) for other in holders if self._seconds_of(other)]
+        arms = []
+        for carrier, stacks in held:
+            fires = self.fired_by(carrier)
+            if fires is None:
+                return None
+            arms.append({'seconds': self._seconds_of(carrier), 'stacks': stacks, 'firedBy': fires,
+                         **({'spent': True} if carrier == row_id and row.get('ExtraEffectRemoveStackNum') else {})})
+        return arms
+
+    def _seconds_of(self, buff_id):
+        duration = (self.buffs[buff_id].get('DurationMagnitude') or [0])[0]
+        return duration if duration > 0 else None
+
+    def team_timing(self, buff_id):
+        """`firedBy` and `onFieldOnly` for a weapon's team grant: {} when its
+        trigger, a gate or one of its actions is not readable."""
+        row = self.buffs[buff_id]
+        actions = [str(action) for action in row.get('BuffAction') or []]
+        gates = set(row.get('OngoingTagRequirements') or [])
+        fires = self.fired_by(buff_id)
+        if fires is None or gates - {ON_FIELD_TAG} \
+                or not all(action.startswith(KNOWN_BUFF_ACTIONS) for action in actions):
+            return {}
+        return {'firedBy': fires, **({'onFieldOnly': True} if gates else {})}
 
     @staticmethod
     def _cast_genres_of(row):
@@ -515,7 +652,8 @@ def extract_weapons(db, resolver, names):
                      triggerType=resolver.trigger_of.get(buff_id),
                      **({'triggerEvent': EVENT_SKILL_CAST,
                          'triggerSkillGenres': resolver.cast_trigger_of[buff_id]}
-                        if buff_id in resolver.cast_trigger_of else {}))
+                        if buff_id in resolver.cast_trigger_of else {}),
+                     **(resolver.team_timing(buff_id) if grant['teamWide'] else {}))
                 for (buff_id, _team), grant in sorted(grants.items())
             ]
         if ranks:

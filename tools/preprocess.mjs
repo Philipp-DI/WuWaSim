@@ -49,6 +49,7 @@ import {
 import {
     projectWeapon, projectNanokaWeapon, projectNanokaWeaponFull, projectWeaponGrowthCurves,
     gateByHolderTags,
+    nameCastSkills,
 } from './preprocess/weapons.mjs';
 import {
     projectEcho, projectNanokaEchoFull, uniqueEchoFamilies,
@@ -257,6 +258,16 @@ function stampAbilityFacts(step, entry, key) {
     // keys the naming heuristic cannot see — dodge counters, intro attacks and
     // enhanced basics that occupy a chain slot without saying so in their name.
     if (entry.chainStage && !/_\d+$/.test(key)) step.chainStage = entry.chainStage.stage;
+}
+
+// The game's damage-type tag on a heal row's own instances. A weapon can listen
+// for one kind of heal (Stellar Symphony: type 4, Resonance Skill). Rows whose
+// instances disagree, or matched none, state no type.
+function healDamageType(row, damageById) {
+    if (row.rowType !== 'heal') return {};
+    const types = new Set((row.hitIds ?? []).map(id => damageById.get(Number(id))?.Type));
+    const [type] = types;
+    return types.size === 1 && type != null ? { damageType: type } : {};
 }
 
 /**
@@ -602,6 +613,7 @@ async function main() {
                 ratiosByLevel:  row.ratiosByLevel,
                 rawCoefsByLevel: row.rawCoefsByLevel,
                 name:           row.label,
+                ...healDamageType(row, damageById),
             });
 
             // Normalise a name to its base (strip type suffixes) for matching
@@ -915,8 +927,12 @@ async function main() {
         }
         const parsed = JSON.parse(readFileSync(path, 'utf8'));
         const weaponGrants = parsed.weapons ?? {};
+        const skillJoin = JSON.parse(readFileSync(resolve(__dirname, '../data/skill-join.json'), 'utf8'));
         for (const { ranks } of Object.values(weaponGrants)) {
-            for (const grant of Object.values(ranks).flat()) gateByHolderTags(grant);
+            for (const grant of Object.values(ranks).flat()) {
+                gateByHolderTags(grant);
+                nameCastSkills(grant.firedBy, skillJoin.resonators);
+            }
         }
         const tooltipCheck = applyTooltipValues(weaponGrants, weapons);
         process.stderr.write(`  weapon tooltips: client data differs at ${tooltipCheck.conflicts.join(', ') || 'none'}\n`);

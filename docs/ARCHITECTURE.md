@@ -229,10 +229,14 @@ for three of these sources, and the three lanes are deliberately disjoint:
 2. Weapon/sonata conditional clauses with a team recipient (e.g. Kumokiri) —
    ~~`stats.js weaponSonataTeamWide`~~ `stats.js weaponTeamWide` (one per weapon
    name, `teammateWeaponBundles`, #160) and `sonataTeamWide`, ~~currently flat for the whole rotation~~
-   flat for the whole rotation except a grant fired by an Intro or Liberation
-   cast into an element/DMG-type bucket, which is windowed from the cast's
-   start (`conditional-buffs.js weaponTeamWindowSpecs`, e.g. Emerald Sentence;
-   the rest is open: issue #8).
+   ~~flat for the whole rotation except a grant fired by an Intro or Liberation
+   cast~~ a weapon grant is live only from its game trigger for its own
+   duration: the extractor states every trigger (`firedBy`: cast, hit, heal,
+   inflict, and the buffs that must be held), and
+   `buffs/weapon-team-windows.js` reads them against what the team did
+   (`team-sim.js weaponTeamRuns`, #145). Flat: sonata conditional clauses, and
+   the two weapon grants with an unreadable trigger (Firstlight's Herald,
+   Unspoken Rue on Suoming).
 3. Window-path sonata buffs + echo auras — accrued onto a chronological
    team buff timeline (`sim.timeline`) as segments simulate; later segments literally receive
    the overlapping windows (`externalBuffWindows` into `simulateRotation`),
@@ -441,7 +445,7 @@ Known honest limitations (documented, not bugs): ~5% of steps still fall back
 to a fabricated per-type `stepDuration` (turret/summon/DoT damage with no player
 animation to measure — every step carries a `timingSource` saying which it is);
 38 measured times are `timingProvisional` (conditional on an unmodelled state,
-or measuring only one phase); team-wide lane 2 is still flat; incoming-transfer
+or measuring only one phase); team-wide lane 2 is flat for sonata conditional clauses; incoming-transfer
 durations are unparsed; the opener filler weaves no real combos. Open work lives in GitHub issues (lane 2 is
 #8); the reasoning behind each shipped step lives in `docs/history/`.
 

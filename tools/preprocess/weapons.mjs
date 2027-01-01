@@ -163,3 +163,18 @@ export function gateByHolderTags(grant) {
     if (wielders.every(Boolean)) grant.wielderId = wielders[0];
     else grant.unmodelledHolderGate = true;
 }
+
+/**
+ * A team-grant trigger the game states as a list of skill ids (Bloodpact's
+ * Pledge: Rover: Aero's Unbound Flow) names them as rotation keys, per resonator.
+ */
+export function nameCastSkills(firedBy, skillsByResonator) {
+    for (const fire of firedBy ?? []) {
+        if (!fire.skillIds) continue;
+        fire.skillKeys = {};
+        for (const [resonatorId, skills] of Object.entries(skillsByResonator)) {
+            const keys = fire.skillIds.flatMap(skillId => skills[String(skillId)]?.keys ?? []);
+            if (keys.length) fire.skillKeys[resonatorId] = keys;
+        }
+    }
+}

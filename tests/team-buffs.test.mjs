@@ -17,6 +17,8 @@ import { applyPatch } from '../src/data/loader.js';
 import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
 import { createBuild, setEcho } from '../src/core/build.js';
 import { weaponExternalGrants, sonataExternalGrants } from '../src/core/buffs/external-buffs.js';
+import { weaponConditionalContribution, weaponTeamWindowSpecs } from '../src/core/buffs/conditional-buffs.js';
+import { MARK_APPLY_RULES, fireTimes, refreshedWindows } from '../src/core/buffs/weapon-team-windows.js';
 import { teamMemberBuildFor } from '../src/data/meta-loader.js';
 import { parseSonataBuffs } from '../src/core/buffs/sonata-buffs.js';
 import { applyTeamRecipe } from '../src/ui/components/build-editor/suggested-teams-panel.js';
@@ -364,6 +366,100 @@ function build(id, sonataId, rot = null, chain = 0) {
         real.get(CAMELLYA) > bare.get(CAMELLYA));
 }
 
+// ── LANE 2: every trigger the game ships for a weapon's team grant (#145) ─────
+// The extractor states them as `firedBy`; these are the shapes, one weapon each.
+{
+    const WILDFIRE_MARK = 21010036, KUMOKIRI = 21010056, BLOODPACT = 21020046, UNSPOKEN_RUE = 21020107,
+        SKULL_THRASHER = 21030066, LULLABY = 21030076, STELLAR_SYMPHONY = 21050036, FIRSTLIGHT = 21050096;
+    const teamGrantOf = weaponId => weaponExternalGrants(d, weaponId, 1).find(grant => grant.teamWide);
+    const firesOf = weaponId => teamGrantOf(weaponId).firedBy;
+
+    // Wildfire Mark: "Performing Intro Skill or Resonance Liberation increases … for 6s. Dealing
+    // Heavy Attack DMG extends this effect …, up to 1 time. Each successful extension gives" the team buff.
+    const events = { casts: [{ time: 10, type: 'intro' }, { time: 40, type: 'liberation' }], heals: [], inflicts: [],
+        hits: [5, 12, 13, 17, 45].map(time => ({ time, dmgType: 'heavy' })) };
+    assert('Wildfire Mark: a heavy hit inside the 6 s opens it once per Intro or Liberation',
+        JSON.stringify(fireTimes(firesOf(WILDFIRE_MARK), events)) === '[12,45]');
+
+    // Kumokiri: "At max stacks, when Resonators in the team inflict Negative Statuses, they gain …".
+    const inflictAt = (...times) => ({ casts: [], heals: [], hits: [], inflicts: times.map(time => ({ time, status: 'glacio_chafe' })) });
+    const wielder = { ...inflictAt(2, 4), casts: [{ time: 0, type: 'intro' }] };
+    assert('Kumokiri: a teammate\'s inflict opens it only while the wielder holds 3 stacks (15 s)',
+        JSON.stringify(fireTimes(firesOf(KUMOKIRI), wielder, inflictAt(3, 8, 19, 20))) === '[8,19]');
+    assert('Kumokiri: two stacks open nothing', fireTimes(firesOf(KUMOKIRI), inflictAt(2, 4), inflictAt(8)).length === 0);
+
+    // Stellar Symphony: "DamageType==4", CDTime 1.
+    const heals = { casts: [], hits: [], inflicts: [], heals: [[1, 0], [3, 4], [3.5, 4], [4, 4]].map(([time, type]) => ({ time, damageTypes: [type] })) };
+    assert('Stellar Symphony: only a Resonance Skill heal opens it, once per second',
+        JSON.stringify(fireTimes(firesOf(STELLAR_SYMPHONY), heals)) === '[3,4]');
+
+    const early = { seconds: 30 }, late = { seconds: 30 };
+    assert('a wielder\'s own refresh extends the buff; another wielder\'s copy replaces it',
+        JSON.stringify(refreshedWindows([{ time: 0, spec: early }, { time: 10, spec: early }, { time: 20, spec: late }])
+            .map(({ start, end }) => [start, end])) === '[[0,20],[20,50]]');
+
+    // A build whose weapon cannot be timed keeps the flat grant; every other one hands over windows only.
+    const LUMI = 1504, YANGYANG = 1402, SUOMING = 1312, SUISUI = 1110;
+    const flatOf = (resonatorId, weaponId) => Object.values(weaponConditionalContribution(d.weapons.find(weapon => weapon.id === weaponId), 1,
+        resonatorOf(resonatorId), d).teamWide).some(value => (typeof value === 'object' ? Object.values(value).some(Boolean) : Boolean(value)));
+    const specsOf = (resonatorId, weaponId) => weaponTeamWindowSpecs({ resonatorId, weapon: { id: weaponId, rank: 1 } }, d);
+    assert('Wildfire Mark leaves the flat bundle for the windows', !flatOf(LUMI, WILDFIRE_MARK) && specsOf(LUMI, WILDFIRE_MARK).length === 1);
+    assert('Unspoken Rue on a wielder who never gains Unison opens nothing', !flatOf(YANGYANG, UNSPOKEN_RUE)
+        && fireTimes(specsOf(YANGYANG, UNSPOKEN_RUE)[0].firedBy, events).length === 0);
+    assert('…and stays flat on Suoming, whose Unison has no modelled time', flatOf(SUOMING, UNSPOKEN_RUE) && !specsOf(SUOMING, UNSPOKEN_RUE).length);
+    assert('Firstlight\'s Herald, whose gate is undecoded, stays flat', !firesOf(FIRSTLIGHT) && flatOf(SUISUI, FIRSTLIGHT));
+    assert('Bloodpact\'s Pledge names Unbound Flow by skill id, and pays Aero on the field only',
+        firesOf(BLOODPACT)[0].skillKeys['1406'].join() === 'forte_heavy_unbound_flow_1,forte_heavy_unbound_flow_2'
+        && teamGrantOf(BLOODPACT).onFieldOnly && teamGrantOf(LULLABY).onFieldOnly);
+
+    // A mark the engine keeps no status for is inflicted by the kits listed, and no other:
+    // a new one would otherwise pay its team nothing without a word.
+    for (const [mark, status] of [['Hack', 'hack_shifting'], ['Tune Concord', 'tune_concord']]) {
+        const applies = new RegExp(`(?<!can )inflict(?:s|ing) \\[${mark} - Shifting\\]`);
+        const kits = Object.keys(d.autoSkillMap).filter(id => Object.values(d.autoSkillMap[id]).some(entry =>
+            (entry.desc ?? '').split('\n').some(line => applies.test(line) && !/Resonator/.test(line))));
+        const listed = Object.keys(MARK_APPLY_RULES).filter(id => MARK_APPLY_RULES[id].some(rule => rule.status === status));
+        assert(`${mark} - Shifting: every kit that inflicts it has its casts listed (${kits} vs ${listed})`, kits.join() === listed.join());
+    }
+    for (const [id, rules] of Object.entries(MARK_APPLY_RULES)) {
+        assert(`${id}: every listed cast exists`, rules.flatMap(rule => rule.keys).every(key => d.autoSkillMap[id][key]));
+    }
+
+    // In a team: who gets Skull Thrasher's 24 % ATK, and from when.
+    const AALTO = 1403, REBECCA = 1308, CARLOTTA = 1107;
+    const carlotta = build(CARLOTTA, 1, meta.characters[CARLOTTA].referenceRotation);
+    const thrasher = (wielderId, rotation) => {
+        const wearer = { ...build(wielderId, 1, rotation), weapon: { id: SKULL_THRASHER, level: 90, rank: 1 } };
+        const run = simulateTeamRotation({ team: { slots: [wielderId, CARLOTTA] },
+            resolveBuild: id => (id === CARLOTTA ? carlotta : wearer), dataset: d, target: TARGET, passCount: 1 });
+        return { inflicted: run.memberSteps.get(wielderId).at(-1).endTime,
+            steps: run.memberSteps.get(CARLOTTA).map(step => ({ start: step.startTime, held: step.activeBuffNames.some(name => /24% ATK/.test(name)) })) };
+    };
+    const rebecca = thrasher(REBECCA, ['forte_heavy_rat_tat_tat_huntress']);
+    assert('Rebecca\'s Hack - Shifting gives Carlotta 24% ATK for 30 s, then it ends', rebecca.steps.some(step => step.held)
+        && rebecca.steps.every(step => step.held === (step.start < rebecca.inflicted + 30 - 1e-6)));
+    assert('a cast of hers that does not inflict it gives nothing', thrasher(REBECCA, ['basic_guts_1']).steps.every(step => !step.held));
+    assert('Aalto never inflicts it, so his copy gives nothing', thrasher(AALTO, ['basic_1', 'skill']).steps.every(step => !step.held));
+
+    // What the triggers listen to is what the team sim pays: an Outro heal only if earned
+    // (#175), and no status from an Intro whose kit grants none (#130).
+    const STARFIELD = 21010066, PHOEBE = 1506, ROVER_SPECTRO = 1501;
+    const stripStarts = (wielderId, weaponId, rotation, teammateId, teammateRotation) => {
+        const builds = { [wielderId]: { ...build(wielderId, 1, rotation), weapon: { id: weaponId, level: 90, rank: 1 } },
+            [teammateId]: build(teammateId, 1, teammateRotation) };
+        const run = simulateTeamRotation({ team: { slots: [wielderId, teammateId] }, resolveBuild: id => builds[id], dataset: d, target: TARGET, passCount: 1 });
+        const swap = run.segments.find(segment => segment.kind === 'outro').startTime;
+        return [wielderId, teammateId].map(id => (run.memberStackedBuffWindows.get(id) ?? []).filter(window => /^WEAPON/.test(window.sonataName))
+            .flatMap(window => window.samples.map(sample => Math.round((sample.start - swap) * 100) / 100)));
+    };
+    const healsOf = (...casts) => stripStarts(SUISUI, STARFIELD, ['liberation_healing_per_plume_step', ...casts], CARLOTTA, ['basic_1'])[0].filter(time => time > 0);
+    assert('Starfield Calibrator opens on the Plume Steps Suisui earned',
+        healsOf('skill_drizzle_stance', ...[1, 2, 3, 4].map(stage => `forte_basic_drizzle_stance_${stage}`)).join() === '6,12,18');
+    assert('…and on none she did not', healsOf('basic_zephyr_stance_1').length === 0);
+    const kumokiriOnPhoebe = (...casts) => stripStarts(ROVER_SPECTRO, KUMOKIRI, ['basic_1', 'basic_2', 'basic_3'], PHOEBE, ['__echo__', ...casts])[1].length;
+    assert('Phoebe\'s Intro opens no Kumokiri; her first inflicting hit does', kumokiriOnPhoebe() === 0 && kumokiriOnPhoebe('basic_1') > 0);
+}
+
 // ── an Outro that heals opens the wearer's healing set (#96) ─────────────────
 {
     const GLOW = 7, BULING = 1307, CHISA = 1508, CARLOTTA = 1107;
@@ -477,7 +573,8 @@ function build(id, sonataId, rot = null, chain = 0) {
 // without the team grant, shows what the second wielder's copy adds.
 {
     const STELLAR_SYMPHONY = 21050036, EMERALD_SENTENCE = 21020066, SILENT = 999;
-    const BAIZHI = 1103, VERINA = 1503, CARLOTTA = 1107, QIUYUAN = 1411, CAMELLYA = 1603, JINHSI = 1304;
+    // Two healers whose Resonance Skill heals: Verina's does not, so her copy never fires (#145).
+    const BAIZHI = 1103, SHOREKEEPER = 1505, CARLOTTA = 1107, QIUYUAN = 1411, CAMELLYA = 1603, JINHSI = 1304;
     const twin = structuredClone(d);
     twin.weapons.push({ ...twin.weapons.find(weapon => weapon.id === STELLAR_SYMPHONY), id: SILENT, effect: 'No team clause.' });
     const silent = structuredClone(twin.externalBuffs.weapons[String(STELLAR_SYMPHONY)]);
@@ -490,12 +587,12 @@ function build(id, sonataId, rot = null, chain = 0) {
     const runOf = (members, passCount = 1) => simulateTeamRotation({ team: { slots: members.map(member => member.id) },
         resolveBuild: id => members.find(member => member.id === id), dataset: twin, target: TARGET, passCount });
     const damageOf = (run, id) => run.memberTotals.find(member => member.resonatorId === id).damage;
-    const healers = (first, second) => runOf([wielding(BAIZHI, first), wielding(VERINA, second), wielding(CARLOTTA)]);
+    const healers = (first, second) => runOf([wielding(BAIZHI, first), wielding(SHOREKEEPER, second), wielding(CARLOTTA)]);
     const both = healers(STELLAR_SYMPHONY, STELLAR_SYMPHONY);
-    const onlyVerina = healers(SILENT, STELLAR_SYMPHONY), neither = healers(SILENT, SILENT);
-    assert('one Stellar Symphony raises Carlotta', damageOf(onlyVerina, CARLOTTA) > damageOf(neither, CARLOTTA));
-    assert('a second one adds nothing for her', damageOf(both, CARLOTTA) === damageOf(onlyVerina, CARLOTTA));
-    assert('…nor for a member who wields it too', damageOf(both, VERINA) === damageOf(onlyVerina, VERINA));
+    const onlyShorekeeper = healers(SILENT, STELLAR_SYMPHONY), neither = healers(SILENT, SILENT);
+    assert('one Stellar Symphony raises Carlotta', damageOf(onlyShorekeeper, CARLOTTA) > damageOf(neither, CARLOTTA));
+    assert('a second one adds nothing for her', damageOf(both, CARLOTTA) === damageOf(onlyShorekeeper, CARLOTTA));
+    assert('…nor for a member who wields it too', damageOf(both, SHOREKEEPER) === damageOf(onlyShorekeeper, SHOREKEEPER));
 
     // Emerald Sentence is windowed: the later wielder's buff replaces the first, at its own rank.
     const cast = runOf([wielding(JINHSI, EMERALD_SENTENCE, 5), wielding(QIUYUAN, EMERALD_SENTENCE, 1), wielding(CAMELLYA)], 2);

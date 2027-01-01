@@ -78,9 +78,9 @@
  *   LANE 2 — weapon/sonata conditional clauses with a team recipient:
  *            stats.js weaponTeamWide / sonataTeamWide → team-sim's flat
  *            mergeTeamBundles, one bundle per weapon name (#160),
- *            except an Intro/Liberation-cast grant into an element or
- *            DMG-type bucket: conditional-buffs.js weaponTeamWindowSpecs →
- *            windowed like LANE 1 (#8; the flat rest is still open).
+ *            except a weapon grant whose triggers the data states
+ *            (`firedBy`): conditional-buffs.js weaponTeamWindowSpecs →
+ *            team-sim weaponTeamRuns → timelineWindowsFor (#8, #145).
  *   LANE 3 — window-path sonata buffs + echo auras:
  *            the wielder's own sim windows are accrued onto team-sim's
  *            team-buff timeline (accrueSegmentWindowsToTimeline) and later

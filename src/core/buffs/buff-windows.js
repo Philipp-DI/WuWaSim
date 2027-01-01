@@ -529,7 +529,8 @@ export function shortBuffLabel(buff) {
         return `${pct} ${names[buff.element]} DMG`.trim();
     }
     if (buff.bonusKind === 'atk') return `${pct} ATK`.trim();
-    if (buff.bonusKind === 'amplify') return `${pct} DMG`.trim();
+    if (buff.bonusKind === 'critDmg') return `${pct} Crit. DMG`.trim();
+    if (buff.bonusKind === 'amplify' || buff.bonusKind === 'dmgAll') return `${pct} DMG`.trim();
     if (buff.dmgType) return `${pct} ${DMG_TYPE_LABEL[buff.dmgType]} DMG`.trim();
     return pct || 'Buff';
 }
