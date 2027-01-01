@@ -1483,6 +1483,7 @@ function runFieldSummons(sim, pass) {
 /**
  * Every on-field cast so far, with the seconds it stops `ownerId`'s bullets. The
  * hold stops everyone's but the caster's own (client `TimeController.StopInner`, #174).
+ * Hypothesis, unverified: a benched owner's bullets are held too. If not: 34 of 352 suggested teams move, at most +1.83 %.
  */
 function castsHoldingBulletsOf(sim, ownerId) {
     return sim.segments
