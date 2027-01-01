@@ -70,6 +70,7 @@
 import { ECHO_STEP_KEY, TUNE_BREAK_STEP_KEY, echoStepTimeOf, phraseTypesForStep } from './sim.js';
 import { effectiveSkillMap } from './skill-map.js';
 import { computeBuffWindows, deriveBuffWindows, windowStacksAtStep, shortBuffLabel } from './buffs/buff-windows.js';
+import { hasRupturousTrail } from './rupturous-trail.js';
 import { resolveTuneStrain } from './tune-break.js';
 import { DERIVED_SOURCE, derivedGrantValue } from './buffs/external-buffs.js';
 import { resolveTotalStats } from './stats.js';
@@ -86,7 +87,7 @@ import { statusesInflictedBy, applicationsFromSteps, statusApplyRules, buildEnem
     defIgnoreOutroGates, defIgnoreForMemberAt } from './enemy-status.js';
 import { teamWideContribution, teamWideWindowSpecs, mergeTeamBundles, isTeamWideBuff } from './buffs.js';
 import { fireTimes, refreshedWindows, teamWindowOf, triggerEventsOf } from './buffs/weapon-team-windows.js';
-import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, teammateInflicterGrantBundle, teammateWeaponBundles, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
+import { incomingResonatorContribution, distinctApplicatorTierContribution, distinctApplicatorStatusAmplifies, distinctApplicatorExtraInstance, teammateInflicterGrantBundle, teammateWeaponBundles, weaponTeamWindowSpecs } from './buffs/conditional-buffs.js';
 import { collectEnergyEvents, accumulateEnergy, applyEnergyEvent, OFF_FIELD_SHARE } from './team-energy.js';
 import { annotateStepCooldowns } from './cooldowns.js';
 import { deriveEnergyShortfalls } from './opener.js';
@@ -226,7 +227,7 @@ export function simulateTeamRotation({
     const sim = {
         dataset, target, passCount, timingMode, enforceConcerto, deriveOpeners,
         occupied, memberStats, memberInflicts, memberWindowSpecs, memberWeaponSpecs, statusApplications, statusCapRaises, raiseGates,
-        defIgnoreGates, statusAmplifies: [],
+        defIgnoreGates, statusAmplifies: [], extraInstanceWindows: [],
         externalTeamBuffs, timeline,
         memberCost, memberEchoGain, memberEchoCooldown, memberEchoLock,
         // A live per-member Resonance Energy ledger, advanced segment-by-segment
@@ -353,6 +354,7 @@ export function simulateTeamRotation({
     const finalEnemy = buildEnemyStatusTimeline(sim.statusApplications, sim.statusCapRaises);
     const enemy = resolveEnemyStatusDamage({
         applications: sim.statusApplications, capRaises: sim.statusCapRaises, amplifies: sim.statusAmplifies,
+        extraInstanceWindows: sim.extraInstanceWindows,
         roster: sim.occupied.map(slot => ({ build: slot.build, steps: memberSteps.get(slot.build.resonatorId) ?? [] })),
         target, dataset, endTime: sim.cursor,
         targetAt: (applicatorId, time) => {
@@ -396,6 +398,7 @@ export function simulateTeamRotation({
     return {
         segments,
         memberTotals: memberAcc,
+        statusInstances: enemy.instances,
         statusDamageGaps: statusGaps,
         memberSteps,
         memberBuffWindows,
@@ -681,13 +684,16 @@ function accrueChainEffectWindowsToTimeline(timeline, windowSpecs, segment, memb
         // segments carry no steps — the auto-injected Outro cast itself is
         // the fire.
         const fires = segment.kind === SEGMENT_KIND.OUTRO
-            ? (spec.triggerSkillType === 'outro' ? [segment.endTime] : [])
+            ? (spec.firesOnOutro ? [segment.endTime] : [])
             : (segment.steps ?? []).filter(step => castTriggersSpec(step, spec)).map(step => step.endTime);
         if (!fires.length) continue;
         const maxStacks = spec.maxStacks ?? 1;
         const intervals = mergeFireWindows(fires, spec.seconds, maxStacks);
         const samples = intervals.flatMap(interval => interval.samples);
         const dispName = shortBuffLabel(spec);
+        // Simplification (CLAUDE.md, "Effects exact, timing within budget"): a trigger that is an
+        // Outro OR another cast (Verina) never pays her own hits after the Outro. Cost: at most
+        // 0.10 % on team 1106-1503-1210 at S6.
         const selfApplicable = spec.selfApplicable ?? spec.triggerSkillType === 'outro';
         const buffKey = [segment.resonatorId, spec.key, spec.bonusKind, spec.element, spec.dmgType].join(':');
         // A derived grant replaces its own earlier copy, whose value may differ.
@@ -953,6 +959,18 @@ function stepsOnTeamClock(steps, { cursor, realCursor }) {
     }));
 }
 
+/** What the team did to the target's Tune statuses before this instant, on the clock of a segment starting now (rupturous-trail.js). */
+function tuneHistoryOf(sim, resonatorId) {
+    const steps = sim.segments.flatMap(segment => (segment.steps ?? [])
+        .map(step => ({ resonatorId: segment.resonatorId, skillKey: step.skillKey, startTime: step.startTime - sim.cursor, endTime: step.endTime - sim.cursor })));
+    return {
+        members: sim.occupied.map(({ build }) => ({ resonatorId: build.resonatorId, resonanceMode: build.resonanceMode ?? null })),
+        applications: sim.statusApplications.map(application => ({ ...application, t: application.t - sim.cursor })),
+        breaks: steps.filter(step => step.skillKey === TUNE_BREAK_STEP_KEY).map(step => ({ start: step.startTime, end: step.endTime })),
+        steps: steps.filter(step => step.resonatorId === resonatorId),
+    };
+}
+
 /** An Intro's or Outro's steps on the team clock. */
 function handoffSteps(result, sim) {
     return stepsOnTeamClock(result?.steps ?? [], sim).map(step => ({ ...step, isHandoff: true }));
@@ -1068,6 +1086,7 @@ function runRotationSegment(sim, turn) {
         target: memberTarget, amplifyContext: amplifyFor(sim, turn, enemyStatuses), enemyStatuses, teamBuffs,
         externalBuffWindows: timelineWindowsFor(sim, build.resonatorId, sim.cursor),
         tuneStrainAmplify: teamTuneStrainAmplify(sim, build.resonatorId),
+        tuneHistory: hasRupturousTrail(build) ? tuneHistoryOf(sim, build.resonatorId) : null,
     };
     let { result: simResult, carry } = runSegment(SEGMENT_KIND.ROTATION, { build: simBuild }, teamContext, sim.memberCarry[memberIndex]);
     // The window's length is known only once the segment has run; a gauge level
@@ -1107,7 +1126,7 @@ function runRotationSegment(sim, turn) {
     sim.statusCapRaises.push(...capRaiseWindowsFromSteps(
         offsetSteps, build.resonatorId, build.chain ?? 0));
 
-    sim.statusAmplifies.push(...applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration));
+    recordApplicatorTierWindows(sim, memberIndex, segmentDuration);
     appendToEnemyTimeline(sim, offsetSteps, memberIndex, simResult.stateWindows);
 
     const segment = {
@@ -1231,16 +1250,29 @@ function memberTargetAt(sim, memberIndex, time,
 }
 
 /**
- * The status amplifies this member's applicator tiers hold while it is the
- * active Resonator: this rotation segment, up to but not including its
- * swap-out instant, which belongs to the next member. Its own Intro is outside: no rule derives one there yet.
+ * What this member's applicator tiers put on the enemy while it is the active
+ * Resonator (status amplifies, an extra instance per application): this
+ * rotation segment, up to but not including its swap-out instant, which belongs
+ * to the next member. Its own Intro is outside: no rule derives one there yet.
+ *
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a tier
+ * that outlasts the segment (`offField`, Hiyuki S6) opens with it, not when its
+ * stack lands in a teammate's. Cost: at most 0.19 % (1110-1509-1108 S6).
  */
-function applicatorTierAmplifyWindows(sim, memberIndex, segmentDuration) {
+function recordApplicatorTierWindows(sim, memberIndex, segmentDuration) {
     const { build } = sim.occupied[memberIndex];
-    const beforeSwapOut = sim.cursor + segmentDuration - JUST_BEFORE_SECONDS;
-    return distinctApplicatorStatusAmplifies(build.resonatorId, build.resonanceMode ?? null,
-        distinctApplicatorCounter(sim, memberIndex, sim.cursor), build.chain ?? 0)
-        .map(amplify => ({ ...amplify, start: sim.cursor, end: beforeSwapOut }));
+    const window = { start: sim.cursor, end: sim.cursor + segmentDuration - JUST_BEFORE_SECONDS };
+    const tierArguments = [build.resonatorId, build.resonanceMode ?? null,
+        distinctApplicatorCounter(sim, memberIndex, sim.cursor), build.chain ?? 0];
+    for (const { offField, ...amplify } of distinctApplicatorStatusAmplifies(...tierArguments)) {
+        sim.statusAmplifies.push({ ...amplify, ...window, ...(offField ? { end: Infinity } : {}) });
+    }
+    const extra = distinctApplicatorExtraInstance(...tierArguments);
+    const multiplier = sim.dataset.afflictionDamage?.multipliers.find(row => row.buffId === extra?.buffId)?.byStacks['1'];
+    if (multiplier) {
+        sim.extraInstanceWindows.push({ ...window, status: extra.status, anyApplicator: extra.anyApplicator, multiplier,
+            ownerId: build.resonatorId, ownerLevel: build.level ?? DEFAULT_RESONATOR_LEVEL });
+    }
 }
 
 /**
@@ -1331,7 +1363,7 @@ function offFieldContributionOf(sim, offMemberIndex, windowStart, segmentDuratio
 
     // Compute states ever active in the off-field member's rotation,
     // used to gate requiresState actions.
-    const offStateDefs = stateDefsForResonator(offSlot.build.resonatorId);
+    const offStateDefs = stateDefsForResonator(offSlot.build.resonatorId, offSlot.build.chain);
     let offMemberStates = null;
     if (offStateDefs.length > 0) {
         const offSkillMap = effectiveSkillMap(sim.dataset, offSlot.build.resonatorId) ?? {};

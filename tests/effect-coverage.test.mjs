@@ -65,9 +65,9 @@ const UNREAD = [
     { id: 1108, match: 'Glacio Bite DMG taken by targets',
         why: 'db_buff 1108501811: ExtraEffectID 38 (DamageAmplifyOnBeHit) grow1 2500, gated by '
            + 'ExtraEffectRequirements type 17 on DamageSubType 1007 — the Glacio Bite row in '
-           + 'affliction-damage.json. So it amplifies the STATUS\'s own damage, which '
-           + 'enemy-status.js computes with no crit and no gear stat. Needs a per-status amplify '
-           + 'lane; landing it on Hiyuki\'s hits would be the wrong formula entirely.' },
+           + 'affliction-damage.json. So it amplifies the STATUS\'s own damage, on the enemy '
+           + 'timeline: conditional-buffs.js DISTINCT_APPLICATOR_TIERS pays it (#161). Read here '
+           + 'too, it would land on Hiyuki\'s own hits.' },
     { id: 1210, match: 'DMG Multiplier of Fusion Burst triggered by',
         why: 'The whole per-stack table is already extracted: affliction-damage.json carries '
            + 'base 1210072022 (110% + 10%/stack) and its main-target variant 1210072023 (+200%), '

@@ -463,7 +463,7 @@
    "skill_thunder_talisman",
    "basic_4",
    "heavy_mountain_over_thunder",
-   "heavy_thunder_over_mountain",
+   "heavy_twin_thunders",
    "forte_heavy_flashing_thunder_spell_harmony",
    "__echo__"
   ]
@@ -588,7 +588,7 @@
    "basic_3",
    "basic_4",
    "skill",
-   "forte_heavy_mid_air_attack_3",
+   "midair_mid_air_attack_3_sword_shadows_recalled",
    "forte_heavy_sword_to_answer_waves_call",
    "forte_heavy_mid_air_attack_3",
    "forte_basic_3",
@@ -833,7 +833,8 @@
   "name": "Lucy",
   "source": "Prydwen loop rotation. No intro key in data (Intro skill is buff-only, no enemy damage). Payload → Pulse Interference → Basic P2-P4 → Deadlock → Thread P1-P4 → Dual-threading → Multi-threading (cancel via Ult) → Ult + 3 Programs.",
   "rotation": [
-   "skill_payload_1",
+   "skill_payload_charge",
+   "skill_payload_follow_up_attack",
    "skill_pulse_interference",
    "basic_2",
    "basic_3",

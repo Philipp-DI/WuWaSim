@@ -45,6 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 AFFLICTION_TYPE, AFFLICTION_FORMULA = 10, 9
 # The buff ExtraEffect that deals affliction damage on a stack-scaled multiplier.
 AFFLICTION_EFFECT_ID = 121
+FIXED_MULTIPLIER_MODE = '2'
 
 ELEMENT_TO_STATUS = {
     1: 'glacio_chafe', 2: 'fusion_burst', 3: 'electro_flare',
@@ -76,7 +77,8 @@ def main(export_root):
         }
 
     buffs = database.read('db_buff', 'Buff',
-                          fields={'Id', 'StackLimitCount', 'ExtraEffectID', 'ExtraEffectParameters'})
+                          fields={'Id', 'StackLimitCount', 'ExtraEffectID', 'ExtraEffectParameters',
+                                  'ExtraEffectParametersGrow1'})
     multipliers = []
     for buff in buffs:
         if buff['ExtraEffectID'] != AFFLICTION_EFFECT_ID:
@@ -89,6 +91,11 @@ def main(export_root):
         table = parse_stack_table(table_text)
         if not table:
             continue
+        # Mode 2 (Hiyuki's "fixed DMG Multiplier of 102%") states the multiplier in Grow1;
+        # every other mode leaves Grow1 at 0.
+        if params[0] == FIXED_MULTIPLIER_MODE:
+            scale = (buff['ExtraEffectParametersGrow1'] or [0])[0] / 10000
+            table = {stacks: round(value * scale, 6) for stacks, value in table.items()}
         multipliers.append({
             'buffId': int(buff['Id']),
             # Buff ids are prefixed by their owning resonator.

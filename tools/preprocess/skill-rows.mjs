@@ -486,6 +486,26 @@ export function generateSkillLabel(name, skillType, nodeSkillName, isEchoSkill =
     return (sub ? `${prefix}: ${sub}` : prefix) + provenance;
 }
 
+/**
+ * The rotation key a heal or shield row belongs to, from its own key ("heavy_twin_mountains_healing"):
+ * the damage row of the same cast, or — when the row names an attack that deals
+ * no damage (Buling's Heavy Attack - Twin Mountains, #176) — a key of its own.
+ *
+ * @returns {{ castKey: string|null, castName?: string }} castName only for a cast of its own
+ */
+export function castOfSupportRow(row, damageRows) {
+    const castKey = row.key.replace(/_(?:healing|shield)$/, '');
+    const keys = damageRows.map(damageRow => damageRow.key);
+    // "Moonbow - Basic Attack 1" heals as forte_basic_enhanced_moonbow_basic_attack_1.
+    const tail = `_${castKey.replace(/^(?:forte_(?:basic|heavy)|basic|heavy|skill|liberation|intro)_/, '')}`;
+    const owner = keys.find(key => key === castKey)
+        ?? keys.find(key => key.endsWith(tail)) ?? keys.find(key => key.startsWith(`${castKey}_`));
+    if (owner) return { castKey: owner };
+    return leadingCategory(row.name)
+        ? { castKey, castName: row.name.replace(/\s+(?:Healing|Shield)$/i, '') }
+        : { castKey: null };
+}
+
 // Link META rows to their parent damage steps by name matching.
 // Strategy: strip the known META suffix from the row name to recover the
 // "attack base", then match against each damage row's base name.

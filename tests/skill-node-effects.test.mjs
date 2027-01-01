@@ -158,10 +158,6 @@ const withEffects = dataset.resonators.filter(resonator => (resonator.skillNodeE
         // own curve (data/affliction-damage.json 1210072022 byStacks 1.1/1.2/1.3
         // = +10%/stack, verified end-to-end 2026-08-10).
         Aemeath: 2,
-        // MISCLASSIFIED — not a multiplierUp at all. The game files Danjin's
-        // clause as buff 1602201011 `DamageChange` (attr 15), i.e. the ADDITIVE
-        // dmgBonus bucket. Wants a buff-facts rebucket, not a scope.
-        Danjin: 1,
         // NO FIXED VALUE TO READ — "0.25% per 1% Energy Regen over 100%, up to
         // 40%" parses as +0%. The game ships it as DISCRETE tiers instead
         // (1209400003-008, per-element, 10%/20%/...), so it wants a tier table

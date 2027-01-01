@@ -142,7 +142,7 @@ const durationOf = (rid, rotation, key) => simulateRotation({ build: buildFor(ri
     const timeline = computeStateTimeline(rotation, skillMap, stateDefsForResonator(1308)).activeAt;
     const modeAt = (key) => {
         const index = rotation.indexOf(key);
-        return index < 0 ? null : [...(timeline[index] ?? [])].join(',');
+        return index < 0 ? null : [...(timeline[index] ?? [])].filter(name => name.endsWith(' mode')).join(',');
     };
     assert('her reference rotation casts the Guts->Huntress Skill',
         rotation.includes('skill_come_n_get_me') && !rotation.includes('skill_it_s_big_boomin_time'));

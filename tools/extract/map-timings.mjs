@@ -1113,6 +1113,11 @@ for (const [rid, skillMap] of Object.entries(hitMap)) {
         };
         routeCounts.breakWeakness++;
     }
+    // A cast that only heals has no damage id to join by (data/timing-overrides.json).
+    for (const [skillKey, { skillId }] of Object.entries(overrides.castRow?.[rid] ?? {})) {
+        out[skillKey] = rowEntry(timingData.resonators[rid].skills[skillId], skillId, rid, rid, skillKey);
+        routeCounts.skillRow++;
+    }
     if (Object.keys(out).length) actionableTimes[rid] = out;
 }
 

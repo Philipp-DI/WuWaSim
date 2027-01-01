@@ -137,7 +137,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('…and buff-facts really is where that scope comes from',
         JSON.stringify(buffFacts['1305']?.['0.63']?.scopeByFamily?.damage?.slice().sort())
             === JSON.stringify(yao.skillKeys.slice().sort()));
-    // NOT stackable, and the game's own buff rows say so twice over (read from
+    // Never more than one 63%, and the game's own buff rows say so twice over (read from
     // db_buff in the game-file export, which is not committed — hence a comment
     // rather than an assertion). His S3 node is a three-link chain:
     //   1305073001  root, requirement type 2 (SkillGenre) para "3" = Liberation
@@ -148,8 +148,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     // The buff that CARRIES the 63% holds at most ONE stack, and the 5 lives on
     // the carrier as a charge pool that drains one per firing. So "up to 5 times"
     // is five Resonance Skill casts per Liberation window, never 5 x 63%.
-    assert('it is NOT stackable — "triggered up to 5 times" is a usage cap, not stacks',
-        !yao?.stackable);
+    // The engine reads that pool as a gauge, so the effect is a one-stack grant gated on it (#153).
+    assert('it pays 63% once — "triggered up to 5 times" is a usage cap, not stacks',
+        yao?.maxStacks === 1 && yao.perStack === 0.63 && yao.stackTrigger?.type === 'resource');
     // The four keys ARE the SkillGenre-2 members of his kit (skill-join records
     // genre as provenance): 1305031 Divergence, 1305051 Deduction, 1305052
     // Decipher, 1305053 Law of Reigns. That is what "the following Resonance

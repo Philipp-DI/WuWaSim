@@ -38,6 +38,7 @@ import { defaultKeysBySkillName } from './preprocess/skill-scope.mjs';
 import { buildStatusApplyRules } from './preprocess/status-apply.mjs';
 import { loadBuffFacts } from './preprocess/buff-facts.mjs';
 import { loadDerivedBuffs } from './preprocess/derived-buffs.mjs';
+import { loadCastTriggers } from './preprocess/cast-triggers.mjs';
 import { loadOutroBuffs, outroBuffsFor } from './preprocess/outro-buffs.mjs';
 import { applyTooltipValues } from './preprocess/weapon-tooltip-values.mjs';
 import { runEffectPhases } from './preprocess/effect-phases.mjs';
@@ -625,8 +626,10 @@ async function main() {
             const rowBase = nameBase(row.name.replace(/^[^:]+:\s*/, '')); // strip "SkillName: "
 
             // Find matching damage key in same resonator: same nodeId and similar name
-            let attached = false;
-            for (const dmgDef of Object.values(autoSkillMap[rid] ?? {})) {
+            const castDef = autoSkillMap[rid]?.[row.castKey];
+            let attached = !!castDef;
+            if (castDef) (castDef.supportIds ??= []).push(synId);
+            for (const dmgDef of attached || row.castName ? [] : Object.values(autoSkillMap[rid] ?? {})) {
                 if (!dmgDef.damageIds?.length) continue;
                 // Check if this damage entry has a damageId in the same node
                 const dmgId = dmgDef.damageIds[0];
@@ -646,7 +649,7 @@ async function main() {
                 // Attach to any damage entry in the same node (fallback),
                 // or create a stub if the skill is pure-support (e.g. Shorekeeper Liberation).
                 let fallback = false;
-                for (const [, dmgDef] of Object.entries(autoSkillMap[rid] ?? {})) {
+                for (const dmgDef of row.castName ? [] : Object.values(autoSkillMap[rid] ?? {})) {
                     if (!dmgDef.damageIds?.length) continue;
                     const dmgId = dmgDef.damageIds[0];
                     const dmgNodeId = Math.trunc((dmgId - rid * 1e7) / 1000);
@@ -658,16 +661,17 @@ async function main() {
                     }
                 }
                 if (!fallback) {
-                    // Pure-support node (no damage at all) — stub entry.
+                    // Pure-support cast (Buling's Twin Mountains) or node (no damage at all) — stub entry.
                     // Label: use the skill node name + type prefix, stripping the
                     // generic row suffix ("Healing", "Shield") so e.g.
                     // sk.name="End Loop", skillType="liberation" → "Resonance Liberation: End Loop"
-                    if (autoSkillMap[rid][row.key]) {
-                        autoSkillMap[rid][row.key].supportIds ??= [];
-                        autoSkillMap[rid][row.key].supportIds.push(synId);
+                    const stubKey = row.castName ? row.castKey : row.key;
+                    if (autoSkillMap[rid][stubKey]) {
+                        autoSkillMap[rid][stubKey].supportIds ??= [];
+                        autoSkillMap[rid][stubKey].supportIds.push(synId);
                     } else {
-                        const stubLabel = generateSkillLabel(row.skillName, row.skillType, row.skillName);
-                        autoSkillMap[rid][row.key] = {
+                        const stubLabel = generateSkillLabel(row.castName ?? row.skillName, row.skillType, row.skillName);
+                        autoSkillMap[rid][stubKey] = {
                             label:          stubLabel,
                             skillType:      row.skillType,
                             // A support-only row has no damage instances, so nothing
@@ -681,9 +685,9 @@ async function main() {
                             supportIds:     [synId],
                             stepDuration:   ACTIONABLE_TIMES[row.skillType] ?? 1.0,
                             desc:           row.desc || '',
-                            meta:           [],
+                            meta:           character.skillMeta?.[stubKey] ?? [],
                             energyGen:      0,   // pure-support stub — no damage instance to source energy from
-                            concertoGen:    0,
+                            concertoGen:    row.concertoGen ?? 0,
                             source:         'nanoka',
                         };
                     }
@@ -1003,9 +1007,10 @@ async function main() {
     // supersession). The fingerprint replay calls the same function, so the two
     // cannot drift (CLAUDE.md, "Effect-slot keys are FROZEN before anything
     // reads them"; preprocess/effect-phases.mjs).
-    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts(), derivedBuffs: loadDerivedBuffs(), skillNameKeys });
+    const { frozen: frozenEffects, tally: effectTally } = runEffectPhases(resonators, { autoSkillMap, buffFacts: loadBuffFacts(), derivedBuffs: loadDerivedBuffs(), castTriggers: loadCastTriggers(), skillNameKeys });
     process.stderr.write(`  buff facts: ${effectTally.moved} effects rebucketed, ${effectTally.scoped} scoped by the game's own skill ids\n`);
     process.stderr.write(`  derived buffs: ${effectTally.derived} effects bound to the game's own formula\n`);
+    process.stderr.write(`  cast triggers: ${effectTally.castBound} effects bound to the game's own cast lists\n`);
     process.stderr.write(`  skill scopes: ${effectTally.bound} effects bound to a named skill`
         + `${effectTally.dropped ? `, ${effectTally.dropped} dropped as unscopable` : ''}\n`);
     const skillNodeTally = resonators.reduce((sum, resonator) =>

@@ -9,7 +9,7 @@ import {
     classifySkillRow, expectedDamageType, resolveInstanceFormula, inferRowTypes,
     FORMULA_RECLASSIFICATIONS, FORMULA_RECLASS_AMBIGUOUS, isPaletteIncluded,
     RELATED_PROP_ID, nodeRelatedPropId, scalingStatFromFormat, parseHealParam,
-    generateSkillKey, generateSkillLabel, linkMetaToSteps, parseMult, paramIdOf, } from './skill-rows.mjs';
+    generateSkillKey, generateSkillLabel, castOfSupportRow, linkMetaToSteps, parseMult, paramIdOf, } from './skill-rows.mjs';
 import { parseEffectsFromDesc } from './effects.mjs';
 
 // =============================================================================
@@ -650,7 +650,11 @@ export function projectNanokaCharacterFull(nChar) {
     const skillMeta = {};    // damageKey → [{ label, mults }]
     const concertoFolds = []; // audit trail for the flat Concerto fold below
     for (const [nid, dmgRows] of Object.entries(damageByNode)) {
-        const links = linkMetaToSteps(dmgRows, metaByNode[nid] ?? []);
+        const supportRows = supportByNode[nid] ?? [];
+        for (const row of supportRows) Object.assign(row, castOfSupportRow(row, dmgRows), { concertoGen: 0 });
+        const castRows = [...dmgRows,
+            ...supportRows.filter(row => row.castName).map(row => ({ key: row.castKey, name: row.castName, supportRow: row }))];
+        const links = linkMetaToSteps(castRows, metaByNode[nid] ?? []);
         for (const [key, items] of links) {
             if (items.length) skillMeta[key] = items;
         }
@@ -740,8 +744,9 @@ export function projectNanokaCharacterFull(nChar) {
         // Cost/Cooldown. So a specific row outranks the bare node-level one,
         // exactly as the cooldown fold above resolves the same collision.
         for (const [key, items] of links) {
-            const row = dmgRows.find(candidate => candidate.key === key);
-            if (!row) continue;
+            const castRow = castRows.find(candidate => candidate.key === key);
+            if (!castRow) continue;
+            const row = castRow.supportRow ?? castRow;
             const concertoRows = items.filter(item => /Concerto\s*Regen$/i.test(item.label));
             const flatRow = concertoRows.find(item => !item.nodeLevel) ?? concertoRows[0];
             const flat = parseFloat(flatRow?.mults?.[0]);

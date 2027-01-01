@@ -40,6 +40,33 @@ export function effectSlot(resonator, key) {
 }
 
 /**
+ * Append the effects no parser reads (`additions` in data/effect-overrides.json).
+ * Runs before the freeze; appending leaves every existing slot where it was.
+ *
+ * @param {object} resonator
+ * @param {Object<string, object[]>} additions — node ('S4', 'IH0' or a rotation key) → effects
+ * @param {Object<string, {desc: string}>} skillMap — the resonator's autoSkillMap
+ */
+export function addMissedEffects(resonator, additions = {}, skillMap = {}) {
+    for (const [nodeKey, effects] of Object.entries(additions)) {
+        const passive = effectSlot(resonator, `${nodeKey}.0`);
+        if (passive) passive.effects.push(...structuredClone(effects));
+        else if (skillMap[nodeKey]) skillNodeOf(resonator, nodeKey, skillMap[nodeKey].desc).effects.push(...structuredClone(effects));
+        else throw new Error(`effect-overrides.json additions: ${resonator.id} has no node ${nodeKey}`);
+    }
+}
+
+/** The skill node holding this rotation key, created when its text parsed to nothing. */
+function skillNodeOf(resonator, skillKey, desc) {
+    const nodes = (resonator.skillNodeEffects ??= []);
+    const existing = nodes.find(node => node.skillKeys.includes(skillKey));
+    if (existing) return existing;
+    const created = { desc, skillKeys: [skillKey], effects: [] };
+    nodes.push(created);
+    return created;
+}
+
+/**
  * Apply overrides in place. Returns counts { patched, suppressed, bad }.
  * A suppressed effect becomes a TOMBSTONE in its slot, never a removal. A key
  * past the node's last effect is `bad`: adding one would change the count after

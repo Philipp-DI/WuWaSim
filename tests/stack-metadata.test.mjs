@@ -183,7 +183,9 @@ for (const resonator of dataset.resonators) {
     // Crit. Rate by 2% and Crit. DMG by 6%". Dream Aroma is not tracked, so both carry
     // stackTrigger 'unknown' and resolve to one stack; both default OFF.
     // 43 since #31: Sigrika IH1.1 and Cartethyia S1.0 count their gauges.
-    assert('the dataset still holds exactly 43 stackable effects', stackables.size === 43);
+    // 47 since #153, #162, #167: Xiangli Yao S3.0, Lucy S2.0 and Luuk S3.0/S3.1 count
+    // their gauges.
+    assert(`the dataset still holds exactly 47 stackable effects (got ${stackables.size})`, stackables.size === 47);
 
     // Each entry below was hand-checked against the kit text in wuwa-data.json.
     const expected = {

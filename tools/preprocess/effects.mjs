@@ -895,8 +895,11 @@ export function parseEffectsFromDesc(desc, resonatorName = null) {
             && !/DMG\s+taken\b|\btaken\s+by\b/i.test(clause)
             && !/increased?\s+to\b/i.test(clause)) {
             const value = pctNear(clause, /increased\s+by/i);
+            // "Danjin's damage dealt … is increased": everything she deals, which
+            // is the additive DMG Bonus (attribute 15), not one skill's rate.
+            const everythingDealt = new RegExp(`${resonatorName}['’]s\\s+(?:DMG|damage)\\s+dealt\\b`, 'i').test(clause);
             if (value != null && value > 0 && value < 10) {
-                push({ stat: 'multiplierUp', value: value, element: null,
+                push(everythingDealt ? { stat: 'dmgBonus', value, element: null, skillType: null } : { stat: 'multiplierUp', value: value, element: null,
                     skillType: ownerSkillType(clause, /\bincreased\s+by/i) });
             }
         }

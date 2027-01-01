@@ -116,9 +116,8 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 {
     const overridesDoc = JSON.parse(readFileSync(resolve(__dirname, '../data/effect-overrides.json'), 'utf8'));
     const hiyukiDeferred = overridesDoc.deferred?.['1108'] ?? {};
-    // Every IH0 slot is a Snow Rust tier owned by conditional-buffs.js
-    // (or, for the 2-stack hit, deliberately unmodelled): all four are
-    // suppressed, and only the chain-level S3.1/S6.1 stay deferred (#121).
+    // Every IH0 slot is a Snow Rust tier owned by conditional-buffs.js: all
+    // four are suppressed, and only the chain-level S3.1/S6.1 stay deferred (#121).
     const fineSnow = d.resonators.find(resonator => resonator.id === 1108).inherentSkills[0].effects;
     assert('all four Fine Snow slots are suppressed, none ships live beside the tier table',
         fineSnow.length === 4 && fineSnow.every(effect => effect.tombstone === true));

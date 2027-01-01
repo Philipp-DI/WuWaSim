@@ -65,6 +65,12 @@ const SCALING_BY_PROP = {
     7: 'atk',   // ATK (explicit; default also)
 };
 
+/** What the kit's per-hit grants add to the scaling stat itself: flat ATK, or DEF% of the BASE DEF. */
+function scalingFlatOf(scaling, grants, stats) {
+    if (scaling === 'atk') return grants.atkFlat;
+    return scaling === 'def' ? grants.defRatio * (stats?.breakdown?.defBase ?? 0) : 0;
+}
+
 // An amplify scope ({type:'element', elementId} | {type:'skillType', skillType},
 // static-hit-inputs.js amplifyScopesOf) as an isActiveOnHit scope; an unknown
 // type reaches no hit.
@@ -90,8 +96,8 @@ export function amplifyOnHit(amplifyContext, hit) {
  * the scaled multiplier.
  */
 function castExtraHits(args, resonator) {
-    const { build, dataset, skillKey, states } = args;
-    const extras = castExtraInstances(build, resonator, skillKey, states);
+    const { build, dataset, skillKey, states, trailStacks } = args;
+    const extras = castExtraInstances(build, resonator, skillKey, states, trailStacks);
     if (!extras.length) return [];
     const skillMap = effectiveSkillMap(dataset, build.resonatorId) ?? {};
     return extras.flatMap(({ rowKey, factor }) => {
@@ -182,7 +188,7 @@ export function resolveTimedSkill(args) {
         : { ...resolved, hits, totalExpected: total('expected'), totalCrit: total('crit'), totalNonCrit: total('nonCrit') };
 }
 
-export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null, states, perPointCount = 0 }) {
+export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyContext = null, activeEffects = null, skillKey = null, targetContext = null, states, perPointCount = 0, trailStacks = null }) {
     if (!skillDef || !build || !dataset || !stats || !target) return null;
 
     // formulaType → skill level key (matches build.skillLevels keys).
@@ -287,7 +293,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
             critRateBonus: ctxFormula.critRateBonus,
             critDmgBonus: ctxFormula.critDmgBonus,
             scalingRatio: ctxFormula.atkRatio,   // ATK% buffs scale the attacker stat
-            scalingFlat: skill.scaling === 'atk' ? ctxFormula.atkFlat : 0,
+            scalingFlat: scalingFlatOf(skill.scaling, ctxFormula, stats),
         };
         // `context.defIgnore` REPLACES `target.defIgnore` in the formula, so the
         // target's own (team DEF-ignore gates) has to be carried in rather than
@@ -304,7 +310,7 @@ export function resolveSkill({ skillDef, build, dataset, stats, target, amplifyC
         if (externalResReduce || kitResReduce) context.resReduce = externalResReduce + kitResReduce;
         // A row's game hit count is null when the data ships none (#94).
         return { id: row.id, hitCount: row.hitCount ?? null, skill, result: computeDamage({ stats, skill, target, context: { ...context, fixedCrit: tuneRuptureFixedCrit(dmgType, build, resonator) } }) };
-    }), ...castExtraHits({ skillDef, build, dataset, stats, target, amplifyContext, activeEffects, skillKey, targetContext, states }, resonator)];
+    }), ...castExtraHits({ skillDef, build, dataset, stats, target, amplifyContext, activeEffects, skillKey, targetContext, states, trailStacks }, resonator)];
 
     // Also resolve any support rows (heal/shield) attached to this skillDef.
     const supportOutput = resolveSupport({ skillDef, build, dataset, stats });

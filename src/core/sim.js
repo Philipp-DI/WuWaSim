@@ -27,7 +27,7 @@ import { amplifyScopesOf, staticHitInputs } from './static-hit-inputs.js';
 import { unlockedEffects, effectsActiveAtStepDetailed, derivedSourcesAtStep, manualStacksFrom } from './buffs.js';
 import { isActiveOnHit } from './hit-modifier.js';
 import { computeTargetStackTimeline } from './target-stacks.js';
-import { computeResourceConsumption, computeResourceEndLedgers, computeResourceEndLevels, computeResourceTickPhases, computeResourceTimeline, pointsScalingRowsAt } from './rotation-resources.js';
+import { computeResourceConcerto, computeResourceConsumption, computeResourceEmptiedAt, computeResourceEndLedgers, computeResourceEndLevels, computeResourceOpenings, computeResourceTickPhases, computeResourceTimeline, pointsScalingRowsAt } from './rotation-resources.js';
 
 import {
     computeBuffWindows, applyBuffsToSteps, windowStacksAtStep, stacksWithinLimit, windowOnSegmentTime, isStepStatWindow,
@@ -37,8 +37,10 @@ import { derivedSourcesOf } from './buffs/external-buffs.js';
 
 import { computeStateTimeline } from './rotation-state.js';
 import { resolveChainLockedRotation, resourceDefsForResonator, stateDefsForResonator, targetStackDefsForResonator, timingVariantFor } from './rotation-rules.js';
-import { soloStatusDamage, statusAmplifyWindows, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
+import { fieldHitTimes } from './off-field.js';
+import { realTimeAt, soloStatusDamage, statusAmplifyWindows, resolveTuneBreakStep, statusesInflictedBy } from './enemy-status.js';
 import { resolveTuneStrain } from './tune-break.js';
+import { hasRupturousTrail, rupturousTrail } from './rupturous-trail.js';
 import { DEFAULT_RESONATOR_LEVEL } from './target.js';
 
 // A rotation's hit total; one step of unknown count (null) makes it unknown.
@@ -578,7 +580,7 @@ function liberationCostOf(resonatorId, dataset) {
  * @param {'toa'|'open'} [args.timingMode]
  * @param {Map<string, number>|null} [args.carryInResources] — gauge levels held already
  * @param {Map<string, number>|null} [args.carryInResourceTicks] — tick clock run already
- * @param {Set<string>|null} [args.carryInStates] — carried states held already (#33)
+ * @param {Map<string, object>|null} [args.carryInStates] — carried states held already (#33, #134)
  * @param {Map<string, object>|null} [args.carryInIncomeLedgers] — team-wide income ledgers (rotation-resources.js)
  * @param {Array<object>|null} [args.teamHits] — teammates' hits over this rotation, segment clock (team-sim)
  */
@@ -596,8 +598,8 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
     const liberationCost = liberationCostOf(resonatorId, dataset);
     const echoStepDuration = resolveEchoStepTime(build, dataset);
     const stepTimes = computeStepTimes(rotation, skillMap, dataset, timingMode, liberationCost, echoStepDuration, resonator, carryInStates);
-    const stateDefs = stateDefsForResonator(resonatorId);
-    const stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes, carryInStates);
+    const stateDefs = stateDefsForResonator(resonatorId, chainLevel);
+    let stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes, carryInStates);
     // Curated non-energy gauges (Changli's Enflamement, Sigrika's Full Stop).
     const resourceDefs = resourceDefsForResonator(resonatorId, dataset, chainLevel);
     // `carryInResources` is what these gauges already held — a member's turn is
@@ -616,6 +618,15 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
         damageHits: withTeamHits(damageHitsOf(rotation, skillMap, dataset, resonatorId, stepTimes), teamHits, stepTimes),
         energyHits: energyHitsOf(rotation, skillMap, stepTimes),
     };
+    // A state a gauge opens (Rebecca's A Girl Gets What She Wants!) or ends (Camellya's
+    // Budding Mode) is known only once that gauge is walked.
+    if (stateDefs.some(def => def.exit?.onGaugeEmpty || def.enter?.onGaugeFull)) {
+        stateTimeline = computeStateTimeline(rotation, skillMap, stateDefs, stepTimes, carryInStates, {
+            gaugeEmptiedAt: computeResourceEmptiedAt(rotation, resourceDefs, carryInResources, resourceContext),
+            gaugeOpenings: computeResourceOpenings(rotation, resourceDefs, carryInResources, resourceContext),
+        });
+        resourceContext.activeStates = stateTimeline.activeAt;
+    }
     return {
         rotation, chainLockedSubstitutions, skillMap, resonator, liberationCost,
         echoStepDuration, stepTimes, stateDefs, stateTimeline, resourceDefs, resourceContext,
@@ -632,11 +643,38 @@ export function rotationWalkSetup({ build, dataset, rotation: authored = build?.
  * prices it once when the run ends, so a segment prices none (CLAUDE.md,
  * "Status damage is priced once, on one enemy timeline").
  */
-function statusLaneOf({ sharedEnemy, steps, build, resonator, dataset, target, stateWindows }, skillDamage) {
-    if (sharedEnemy) return { statusDamage: null, statusTotal: null, totalDamage: skillDamage };
-    const statusDamage = soloStatusDamage({ steps, build, resonator, dataset, target,
+function statusLaneOf({ sharedEnemy, steps, fieldSteps, build, resonator, dataset, target, stateWindows, trail }, hitDamage) {
+    if (sharedEnemy) return { statusDamage: null, statusTotal: null, totalDamage: hitDamage };
+    const statusDamage = soloStatusDamage({ steps, fieldSteps, build, resonator, dataset, target, trail,
         amplifies: statusAmplifyWindows(stateWindows, build, resonator) });
-    return { statusDamage, statusTotal: statusDamage.total, totalDamage: skillDamage + statusDamage.total };
+    return { statusDamage, statusTotal: statusDamage.total, totalDamage: hitDamage + statusDamage.total };
+}
+
+/**
+ * The hits of a field the rotation's own casts spawn (`fieldSummons`, off-field.js fieldHitTimes) that
+ * land before it ends. Each is its own step beside the rotation: it takes no time. Inside a team
+ * (`sharedEnemy`) team-sim prices the field on the team's clock (`runFieldSummons`), so a segment prices none.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a hit reads buffs, states and gauges
+ * as they stand at the end of the cast it lands in. Cost: 0.00 % on Denia's reference rotation (S0-S6, against reading them at the cast's start).
+ */
+function fieldStepsOf(simulation, { steps, rotation, resonator, tuneStrain }) {
+    const { build, sharedEnemy } = simulation;
+    if (sharedEnemy || !resonator?.fieldSummons?.length || !steps.length) return [];
+    const casts = steps.map(step => ({ skillKey: step.skillKey, bulletHold: 0,
+        startTime: step.gameStartTime, endTime: step.gameEndTime, realStartTime: step.startTime, realEndTime: step.endTime }));
+    const end = steps[steps.length - 1].gameEndTime;
+    return resonator.fieldSummons.flatMap(field => fieldHitTimes(casts, field, build.chain ?? 0)
+        .filter(hit => hit.time < end)
+        .map(hit => {
+            const castCount = steps.findIndex(step => step.gameEndTime > hit.time) + 1;
+            const priced = simulateRotation({ ...simulation, sharedEnemy: true, tuneStrainAmplify: tuneStrain,
+                build: { ...build, rotation: [...rotation.slice(0, castCount), hit.skillKey ?? field.skillKey],
+                    rotationMeta: [...(build.rotationMeta ?? []).slice(0, castCount), {}] } });
+            const realTime = realTimeAt(steps, hit.time);
+            return { ...priced.steps[castCount], startTime: realTime, endTime: realTime,
+                gameStartTime: hit.time, gameEndTime: hit.time, stepDuration: 0, freezeTime: 0,
+                offField: true, fieldSummon: field.name };
+        }));
 }
 
 /** A hit `offset` seconds into step `stepIndex`, on segment gameTime, clipped to the step's gameTime end. */
@@ -727,9 +765,11 @@ function energyHitsOf(rotation, skillMap, stepTimes) {
  *       resolved,                 // full ResolvedSkill from skill.js
  *       missing,                  // true if the skill key isn't in skillMap
  *     }],
+ *     fieldSteps,                 // one step per hit of a field the casts spawned, outside `steps`
  *     statusDamage,               // solo enemy timeline's lane; null when sharedEnemy
  *     totals: {
- *       damage, crit, nonCrit,     // damage = skillDamage + statusDamage
+ *       damage, crit, nonCrit,     // damage = skillDamage + fieldDamage + statusDamage
+ *       fieldDamage,              // hits of a field the casts spawned (fieldSteps); 0 when sharedEnemy
  *       skillDamage, statusDamage, // statusDamage null when sharedEnemy
  *       time,                     // sum of actionable-at times in seconds
  *       dps,                      // damage / time (0 when time is 0)
@@ -747,7 +787,8 @@ function energyHitsOf(rotation, skillMap, stepTimes) {
  *     }],
  *   }
  */
-export function simulateRotation({ build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, carryInStates = null, carryInIncomeLedgers = null, teamHits = null, tuneStrainAmplify = null, sharedEnemy }) {
+export function simulateRotation(simulation) {
+    const { build, dataset, target, amplifyContext = null, enemyStatuses = null, teamBuffs = null, externalBuffWindows = null, timingMode = 'toa', carryInFires = null, carryInResources = null, carryInResourceTicks = null, carryInStates = null, carryInIncomeLedgers = null, teamHits = null, tuneStrainAmplify = null, tuneHistory = null, sharedEnemy } = simulation;
     const stats = resolveTotalStats(build, dataset, enemyStatuses, teamBuffs);
 
     // Gear's per-hit amplify and target modifiers (static-hit-inputs.js): the
@@ -789,6 +830,10 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     }
 
     const steps = [];
+    // Aemeath's Rupturous Trail as the first `castCount` casts leave it (#136).
+    const trailAfter = (castCount) => (hasRupturousTrail(build) ? rupturousTrail({ build, resonator, dataset, history: tuneHistory,
+        breakKey: TUNE_BREAK_STEP_KEY, steps: rotation.slice(0, castCount).map((skillKey, index) => ({ ...steps[index], skillKey,
+            startTime: stepTimes.gameStart[index], endTime: stepTimes.gameEnd[index] })) }) : null);
     let cursor = 0;
     let totalCrit = 0;
     let totalNonCrit = 0;
@@ -819,6 +864,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     // from the level series because the two answer different questions on the
     // same step — see computeResourceConsumption.
     const resourceConsumed = computeResourceConsumption(rotation, resourceDefs, carryInResources, resourceContext);
+    const gaugeConcerto = computeResourceConcerto(rotation, resourceDefs, carryInResources, resourceContext);
 
     // Stacks a kit inflicts on the TARGET whose applications are rate-limited
     // per source skill (Galbrena's Fated End: one per listed skill every 5s,
@@ -1067,6 +1113,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         const stepAmplify = amplifyLiveAt(effectiveAmplify, stepTimes.gameStart[i]);
         const resolved = resolveTimedSkill({ skillDef, build, dataset, stats, target, amplifyContext: stepAmplify,
                                         activeEffects: stepActiveEffects, skillKey, targetContext: externalTargetContext, states: stepStates,
+                                        trailStacks: trailAfter(i + 1)?.mark.stacksAt(stepTimes.gameEnd[i]) ?? null,
                                         perPointCount: pointsScalingRowsAt(resourceDefs, resourceLevels, resourceConsumed, i),
                                         ...hitTimingArgs(skillDef, timingVariant, stepDetailed, stepAmplify, stepTimes.gameStart[i], freezeTime, timingMode) });
 
@@ -1152,7 +1199,7 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
             // (off-field 50% rule) without re-running the sim.
             // rawConcertoGen: per-cast Concerto (swap gauge, max 100) — the
             // team sim owns the gauge; solo rotations never swap.
-            rawGen, rawConcertoGen: skillDef.concertoGen ?? 0,
+            rawGen, rawConcertoGen: (skillDef.concertoGen ?? 0) + gaugeConcerto[i],
             isLiberation: isCostConsuming,
         });
 
@@ -1160,6 +1207,8 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // gameEnd (freeze-aware) so a cast's 'seconds' window decays against the
         // in-game clock — matching the gameTime ctx.startTime above.
         registerFire(skillKey, phraseTypesForStep(skillDef.skillType), stepTimes.gameEnd[i]);
+        // A trigger can name a state's entry (`state:<name>`) where no cast alone tells it.
+        for (const name of stateTimeline.enteredByStep[i]) registerFire(`state:${name}`, [], stepTimes.gameEnd[i]);
         cursor += stepDuration;
     }
 
@@ -1258,11 +1307,14 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
     const gameTime = time - totalFreeze;
     const dpsTime = timingMode === 'toa' ? gameTime : time;
 
+    const fieldSteps = fieldStepsOf(simulation, { steps, rotation, resonator, tuneStrain });
+    const fieldDamage = fieldSteps.reduce((sum, step) => sum + step.stepDamage, 0);
     const { statusDamage, statusTotal, totalDamage } = statusLaneOf(
-        { sharedEnemy, steps, build, resonator, dataset, target, stateWindows }, cumulative);
+        { sharedEnemy, steps, fieldSteps, build, resonator, dataset, target, stateWindows, trail: trailAfter(rotation.length) }, cumulative + fieldDamage);
 
     return {
         steps,
+        fieldSteps,
         buffWindows,
         buffTimeline,
         effectWindows,
@@ -1306,14 +1358,15 @@ export function simulateRotation({ build, dataset, target, amplifyContext = null
         // The tick clock's counterpart: a gauge tick belongs to the FIGHT, so
         // without carrying this every segment re-fires the opening tick.
         resourceEndTickPhases: computeResourceTickPhases(rotation, resourceDefs, carryInResources, resourceContext),
-        // The carried states (Rebecca's mode) this rotation ends in: the
-        // character keeps her mode into her next segment (#33).
+        // The carried states this rotation ends in, with their running timers:
+        // the character keeps them into her next segment (#33, #134).
         stateEndActive: stateTimeline.endStates,
         // Team-wide income's ledger (when each rule last paid, echo names paid), segment clock.
         resourceEndLedgers: computeResourceEndLedgers(rotation, resourceDefs, carryInResources, resourceContext),
         totals: {
             damage: totalDamage,
             skillDamage: cumulative,
+            fieldDamage,
             statusDamage: statusTotal,
             crit: totalCrit,
             nonCrit: totalNonCrit,

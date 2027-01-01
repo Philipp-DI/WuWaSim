@@ -462,18 +462,24 @@ export function sonataConditionalContribution(build, dataset, resonator, enemySt
  * A tier's `amplifyStatus` amplifies a negative status's OWN damage, never the
  * holder's hits: distinctApplicatorStatusAmplifies hands it to the enemy timeline.
  *
- * NOT modeled here: Hiyuki's 2-stack tier ("each time she applies Glacio
- * Chafe, she additionally deals an instance of Glacio Bite DMG"), an extra
- * damage instance, not a stat/amplify buff (data/effect-overrides.json
- * `overrides.1108.IH0.2`).
+ * A tier's `extraInstance` is damage of its own, priced there too
+ * (distinctApplicatorExtraInstance). `minChain` opens a tier at a chain level.
  */
 const DISTINCT_APPLICATOR_TIERS = Object.freeze({
     // Hiyuki — Fine Snow (IH0): glacio_chafe OR havoc_bane, cap 3. "Glacio Bite DMG is
     // Amplified by 30%": db_buff 1108501122 / 1108501142 (3000 each) require
     // DamageSubType 1007, Glacio Bite, which is her team's Glacio Chafe (#121).
+    // At 2 stacks each Glacio Chafe she applies on field deals one more instance at a
+    // fixed multiplier (data/affliction-damage.json); S6 widens it to every member's (#161).
+    // S6's 25% (1108501811) is "taken by targets": it holds whoever is on field. It sums with
+    // the 30%s as the client's DamageAmplifyOnBeHit does; its parameter "1002" is unread
+    // there, so a multiplier of its own on the server is possible (hypothesis, unverified).
     1108: [
         { statuses: ['glacio_chafe', 'havoc_bane'], minCount: 1, critDmg: 0.4, amplifyStatus: 'glacio_chafe', amplify: 0.3 },
+        { statuses: ['glacio_chafe', 'havoc_bane'], minCount: 2,
+            extraInstance: { status: 'glacio_chafe', buffId: 1108501133, buffIdByChain: { 3: 1108501511 }, anyApplicatorFromChain: 6 } },
         { statuses: ['glacio_chafe', 'havoc_bane'], minCount: 3, amplifyStatus: 'glacio_chafe', amplify: 0.3 },
+        { statuses: ['glacio_chafe', 'havoc_bane'], minCount: 3, minChain: 6, amplifyStatus: 'glacio_chafe', amplify: 0.25, offField: true },
     ],
     // Aemeath — Between the Stars (IH1). Two things make this narrower than it
     // looks, and getting either wrong double-counts a main carry's Crit. DMG.
@@ -510,27 +516,51 @@ const DISTINCT_APPLICATOR_TIERS = Object.freeze({
     ],
 });
 
-// The tiers a member holds: right mode, not replaced by its chain level, enough distinct applicators.
+// Stacks a chain node grants without an application: Hiyuki's S3, "2s after a Resonator joins
+// the team … gains 1 stack of Snow Rust" (1108501503), held when the fight starts.
+const TIER_STACKS_FROM_CHAIN = Object.freeze({ 1108: { minChain: 3, stacks: 1 } });
+
+// The tiers a member holds: right mode, right chain level, enough stacks.
 function reachedApplicatorTiers(resonatorId, resonanceMode, countDistinct, chainLevel) {
+    const granted = TIER_STACKS_FROM_CHAIN[resonatorId];
+    const grantedStacks = granted && (chainLevel ?? 0) >= granted.minChain ? granted.stacks : 0;
     return (DISTINCT_APPLICATOR_TIERS[resonatorId] ?? []).filter(tier =>
         (!tier.requiresMode || tier.requiresMode === resonanceMode)
         // `maxChain`: a chain node that REPLACES the inherent this tier models
         // silences it from that level up, so the two never both pay (Aemeath's
         // S3). Absent = no upper gate, which is every other entry.
         && (tier.maxChain == null || (chainLevel ?? 0) <= tier.maxChain)
-        && countDistinct(tier.statuses).size >= tier.minCount);
+        && (chainLevel ?? 0) >= (tier.minChain ?? 0)
+        && countDistinct(tier.statuses).size + grantedStacks >= tier.minCount);
 }
 
 /**
  * The status amplifies a member's reached tiers put on the enemy while it is
- * the active Resonator (same arguments as distinctApplicatorTierContribution).
+ * the active Resonator (same arguments as distinctApplicatorTierContribution);
+ * `offField` ones hold whoever is.
  *
- * @returns {Array<{status: string, amount: number, source: string}>}
+ * @returns {Array<{status: string, amount: number, source: string, offField: boolean}>}
  */
 export function distinctApplicatorStatusAmplifies(resonatorId, resonanceMode, countDistinct, chainLevel = 0) {
     return reachedApplicatorTiers(resonatorId, resonanceMode, countDistinct, chainLevel)
         .filter(tier => tier.amplifyStatus)
-        .map(tier => ({ status: tier.amplifyStatus, amount: tier.amplify, source: `${resonatorId}:applicatorTier${tier.minCount}` }));
+        .map(tier => ({ status: tier.amplifyStatus, amount: tier.amplify, offField: !!tier.offField,
+            source: `${resonatorId}:applicatorTier${tier.minCount}${tier.minChain ? `S${tier.minChain}` : ''}` }));
+}
+
+/**
+ * The extra status instance a member's reached tiers deal on each application
+ * while it is the active Resonator, or null (same arguments again).
+ *
+ * @returns {{status: string, buffId: number, anyApplicator: boolean}|null}
+ */
+export function distinctApplicatorExtraInstance(resonatorId, resonanceMode, countDistinct, chainLevel = 0) {
+    const extra = reachedApplicatorTiers(resonatorId, resonanceMode, countDistinct, chainLevel)
+        .find(tier => tier.extraInstance)?.extraInstance;
+    if (!extra) return null;
+    const replacedAt = Object.keys(extra.buffIdByChain).map(Number).filter(level => level <= chainLevel);
+    return { status: extra.status, buffId: replacedAt.length ? extra.buffIdByChain[Math.max(...replacedAt)] : extra.buffId,
+        anyApplicator: chainLevel >= extra.anyApplicatorFromChain };
 }
 
 /**

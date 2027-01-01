@@ -191,6 +191,16 @@ export function hasRules(resonatorId) {
 //   'consumedBy' — ends when a listed key/type is cast
 //   'duration'   — active for `steps` rotation steps (an approximation)
 
+// Rebecca's casts that switch her mode.
+const REBECCA_SWITCHES = ['intro_yo_it_s_big_boomin_time', 'intro_hey_leadhead_come_n_get_me',
+    'skill_it_s_big_boomin_time', 'skill_come_n_get_me'];
+
+// Cartethyia's casts as Fleurdelys, all of them inside Manifest.
+const FLEURDELYS_CASTS = ['forte_basic_1', 'forte_basic_2', 'forte_basic_3', 'forte_basic_4', 'forte_basic_5',
+    'forte_heavy_dodge_counter', 'forte_heavy_upward_cut', 'forte_heavy', 'forte_heavy_enhanced_heavy_attack',
+    'forte_heavy_mid_air_attack_1', 'forte_heavy_mid_air_attack_2', 'forte_heavy_mid_air_attack_3',
+    'forte_heavy_sword_to_answer_waves_call', 'forte_heavy_may_tempest_break_the_tides'];
+
 export const STATE_DEFS = Object.freeze({
     // Carlotta — Liberation "Era of New Wave" activates Twilight Tango; it
     // persists through the burst window (ends when she swaps off / it times out,
@@ -227,6 +237,7 @@ export const STATE_DEFS = Object.freeze({
     // Iuno (#31): the Lunar Cycle tag lasts 15 s (db_buff 1410100002); Absolute Fullness ends it.
     1410: [
         { name: 'Lunar Cycle',
+          carriesAcrossSegments: true,
           enter: { keys: ['liberation', 'skill_closing_refrain'] },
           exit:  { mode: 'secondsOrConsumedBy', seconds: 15, keys: ['forte_heavy_absolute_fullness'] } },
     ],
@@ -257,6 +268,7 @@ export const STATE_DEFS = Object.freeze({
         //  selects her STRONGER Fusion Burst multiplier table
         //  (enemy-status.js AFFLICTION_TRIGGERS, whose `casts` matches `uses`).
         { name: 'Stardust Resonance',
+          carriesAcrossSegments: true,
           enter: { keys: ['liberation_heavenfall_edict_overdrive'] },
           exit:  { mode: 'secondsOrConsumedBy', seconds: 30, uses: 2,
                    keys: ['forte_heavy_seraphic_duet_encore', 'forte_heavy_seraphic_duet_overture'] } },
@@ -278,6 +290,7 @@ export const STATE_DEFS = Object.freeze({
         // two Heavy Attacks, and S3's Fusion Burst infliction on the same casts
         // (enemy-status.js STATUS_APPLY_RULES).
         { name: 'Instant Response',
+          carriesAcrossSegments: true,
           enter: { keys: ['liberation_heavenfall_edict_overdrive'] },
           exit:  { mode: 'secondsOrConsumedBy', seconds: 60, uses: 1,
                    keys: ['heavy_aemeath_charged_ii', 'heavy_mech_charged_ii',
@@ -352,7 +365,7 @@ export const STATE_DEFS = Object.freeze({
     1603: [
         { name: 'Budding Mode',
           enter: { keys: ['forte_heavy_ephemeral'] },
-          exit:  { mode: 'persist' } },
+          exit:  { mode: 'seconds', seconds: 15, onGaugeEmpty: 'Crimson Pistil' } },
         { name: 'Blossom Mode',
           enter: { keys: ['skill_crimson_blossom'] },
           exit:  { mode: 'consumedBy', keys: ['skill_floral_ravage', 'skill_vining_ronde'] } },
@@ -375,16 +388,24 @@ export const STATE_DEFS = Object.freeze({
     // casting Intro Skill …"; #33).
     1308: [
         { name: 'Huntress Mode',
+          aliases: ['Huntress bonus'],
           initiallyActive: true,
           carriesAcrossSegments: true,
           castsIntro: 'intro_yo_it_s_big_boomin_time',
           enter: { keys: ['skill_come_n_get_me', 'intro_hey_leadhead_come_n_get_me'] },
           exit:  { mode: 'consumedBy', keys: ['skill_it_s_big_boomin_time', 'intro_yo_it_s_big_boomin_time'] } },
         { name: 'Guts Mode',
+          aliases: ['Guts bonus'],
           carriesAcrossSegments: true,
           castsIntro: 'intro_hey_leadhead_come_n_get_me',
           enter: { keys: ['skill_it_s_big_boomin_time', 'intro_yo_it_s_big_boomin_time'] },
           exit:  { mode: 'consumedBy', keys: ['skill_come_n_get_me', 'intro_hey_leadhead_come_n_get_me'] } },
+        // #150: both stance bonuses at once, until the full Hot Hand that opened it has drained (1308102002).
+        { name: 'A Girl Gets What She Wants!',
+          aliases: ['Huntress bonus', 'Guts bonus'],
+          carriesAcrossSegments: true,
+          enter: { keys: REBECCA_SWITCHES, onGaugeFull: 'Hot Hand' },
+          exit:  { mode: 'seconds', seconds: 12 } },
     ],
 
     // Lucy — "After casting Resonance Skill - Deadlock, Lucy enters
@@ -428,10 +449,12 @@ export const STATE_DEFS = Object.freeze({
           enter: { keys: ['liberation_final_act_stagecraft_form'] },
           exit:  { mode: 'consumedBy', keys: ['liberation_final_act_breakdown_form'] } },
         { name: 'Entropy Shift: Breakdown Form',
+          carriesAcrossSegments: true,
           aliases: ['entropy shift states'],
           enter: { keys: ['liberation_final_act_stagecraft_form', 'intro_knock_knock'] },
           exit:  { mode: 'secondsOrConsumedBy', seconds: 12, keys: ['liberation_final_act_breakdown_form'] } },
         { name: 'Entropy Shift: Stagecraft Form',
+          carriesAcrossSegments: true,
           aliases: ['entropy shift states'],
           enter: { keys: ['liberation_final_act_breakdown_form'] },
           exit:  { mode: 'secondsOrConsumedBy', seconds: 30, keys: ['liberation_final_act_stagecraft_form', 'intro_knock_knock'] } },
@@ -483,7 +506,9 @@ export const STATE_DEFS = Object.freeze({
     // "when [Purging Flame] depletes", and Purging Flame is not modelled, so 50s
     // is the LONGER of the two bounds and this overstates where a real fight ends
     // the state early. It cannot bite in anything shipped today: her rotation is
-    // 12.16s and re-casts Ascent of Malice every pass.
+    // 12.16s and re-casts Ascent of Malice every pass. For the same reason it does
+    // not carry into her next turn (`carriesAcrossSegments`): she would swap in
+    // still transformed, with the gauge that ends the state long empty.
     //
     // The 85%'s own window is "for 14s while in [Demon Hypostasis]" — BOTH a
     // duration and a state gate — and the parser kept only the state half.
@@ -503,14 +528,18 @@ export const STATE_DEFS = Object.freeze({
     // ("generating 3 Rocksteady Shield") raises it; "[Basic Attack 4] will
     // consume all of Taoqi's Rocksteady Shields" ends it. The timer is 12s at
     // base (db_buff 1601030002) and 30s from S3 (1601030022, "extended to
-    // 30s"); this def takes 30 because its one reader, S6.0, only exists at S6,
-    // which always includes S3. The shield also breaks when the active
+    // 30s"). The shield follows the active Resonator (FormationPolicy 3), so it
+    // is back on her when she swaps in. It also breaks when the active
     // character is hit three times, and enemy attacks are not modelled
     // (CLAUDE.md, "Abilities always hit"), so that exit is absent.
+    // Simplification (CLAUDE.md, "Effects exact, timing within budget"): the 12 s
+    // timer does not stretch with hit-stop. Cost: 0 % on team 1110-1601-1107.
     1601: [
         { name: 'Rocksteady Shield',
+          carriesAcrossSegments: true,
+          secondsFromChain: { chain: 3, seconds: 30 },
           enter: { keys: ['skill'] },
-          exit:  { mode: 'secondsOrConsumedBy', seconds: 30, keys: ['basic_4'] } },
+          exit:  { mode: 'secondsOrConsumedBy', seconds: 12, keys: ['basic_4'] } },
     ],
 
     // Ciaccona — Liberation "Singer's Triple Cadenza" enters Recital.
@@ -518,6 +547,7 @@ export const STATE_DEFS = Object.freeze({
     // Jiyan (#31): the Qingloong Mode tag lasts 10 s (db_buff 1404300001).
     1404: [
         { name: 'Qingloong Mode',
+          carriesAcrossSegments: true,
           enter: { keys: ['forte_heavy_emerald_storm_finale_damage'] },
           exit:  { mode: 'seconds', seconds: 10 } },
     ],
@@ -561,6 +591,7 @@ export const STATE_DEFS = Object.freeze({
     // is the trackable part.
     1607: [
         { name: 'Mirage',
+          carriesAcrossSegments: true,
           enter: { keys: ['basic_delusive_dive', 'liberation_flowing_suffocation'] },
           exit:  { mode: 'seconds', seconds: 8 } },
     ],
@@ -575,8 +606,32 @@ export const STATE_DEFS = Object.freeze({
     // this def carries the window only.
     1212: [
         { name: 'Yinghuo',
+          carriesAcrossSegments: true,
           enter: { keys: ['liberation_burial_of_thousand_souls'] },
           exit:  { mode: 'seconds', seconds: 15 } },
+    ],
+
+    // Cartethyia (#135): Basic Attack Stage 4 summons Sword of Divinity's Shadow (20 s). A mid-air
+    // attack recalling it grants Mandate of Divinity (1409001032, no timer of its own), which pays
+    // (aura 1409201002) while she is Fleurdelys in Manifest: 12 s (1409001004), or until Blade of Howling Squall.
+    // Simplification (CLAUDE.md, "Effects exact, timing within budget"): the transformation has no
+    // rotation step, so Manifest starts with her first Fleurdelys cast, and the aura's last
+    // 0.5 s on the enemy is dropped. Cost: 0 % on her reference
+    // rotation; the aura's tail at most 0.22 % on team 1406-1404-1409.
+    1409: [
+        { name: "Sword of Divinity's Shadow",
+          enter: { keys: ['basic_4'] },
+          exit:  { mode: 'secondsOrConsumedBy', seconds: 20, uses: 1,
+                   keys: ['midair_mid_air_attack_1_sword_shadow_recalled', 'midair_mid_air_attack_2_sword_shadows_recalled',
+                       'midair_mid_air_attack_3_sword_shadows_recalled'] } },
+        { name: 'Divinity recalled',
+          enter: { whileIn: "Sword of Divinity's Shadow",
+                   keys: ['midair_mid_air_attack_1_sword_shadow_recalled', 'midair_mid_air_attack_2_sword_shadows_recalled',
+                       'midair_mid_air_attack_3_sword_shadows_recalled'] },
+          exit:  { mode: 'consumedBy', uses: 1, keys: FLEURDELYS_CASTS } },
+        { name: 'Mandate of Divinity',
+          enter: { whileIn: 'Divinity recalled', atCastStart: true, keys: FLEURDELYS_CASTS },
+          exit:  { mode: 'secondsOrConsumedBy', seconds: 12, keys: ['liberation_blade_of_howling_squall'] } },
     ],
 
     // Lucilla — "Clear As Day Buff" (S2.0's Déjà Vu / Resonance-Mode-gated
@@ -590,6 +645,7 @@ export const STATE_DEFS = Object.freeze({
     // comp, never switches mid-rotation.
     1109: [
         { name: 'Clear As Day Buff',
+          carriesAcrossSegments: true,
           enter: { keys: ['liberation'] },
           exit:  { mode: 'consumedByThenSeconds', keys: ['liberation_letting_it_go'], seconds: 30 } },
     ],
@@ -598,10 +654,13 @@ export const STATE_DEFS = Object.freeze({
 /**
  * State definitions for a resonator, or an empty array if none.
  * @param {number|string} resonatorId
+ * @param {number} [chainLevel] — a chain node can lengthen a timer (`secondsFromChain`)
  * @returns {Array<object>}
  */
-export function stateDefsForResonator(resonatorId) {
-    return STATE_DEFS[Number(resonatorId)] ?? [];
+export function stateDefsForResonator(resonatorId, chainLevel = 0) {
+    return (STATE_DEFS[Number(resonatorId)] ?? []).map(def => (chainLevel >= def.secondsFromChain?.chain
+        ? { ...def, exit: { ...def.exit, seconds: def.secondsFromChain.seconds } }
+        : def));
 }
 
 // =============================================================================
@@ -1345,6 +1404,18 @@ export function swapInEntryForResonator(resonatorId) {
 // The extractor (data/gauge-defs.json) gives every channel a gauge named
 // `SpecialEnergy{N}`; an entry here with that `channel` replaces it.
 export const RESOURCE_DEFS = Object.freeze({
+    // Xiangli Yao S3, db_buff 1305073003: a Liberation grants 5 charges, every
+    // cast of SkillGenre 2 (Resonance Skill, data/skill-join.json) spends one
+    // for a 1.5 s buff (1305073002), which outlasts that cast's hits (the last is
+    // Divergence's fifth, 1.31 s in).
+    1305: [{
+        name: 'Ruins of Ancient',
+        minChain: 3,
+        cap: 5,
+        gains: { liberation_cogitation_model: 5 },
+        spend: { skill: 1, liberation_divergence: 1, forte_heavy_decipher: 1, forte_heavy_law_of_reigns: 1 },
+    }],
+
     // Changli — "Changli can hold up to 4 stacks of Enflamement. Changli obtains
     // 1 stack of Enflamement for every Basic Attack: [True Sight - Conquest] on
     // hit. […] for every Basic Attack: [True Sight - Charge] on hit. Changli
@@ -1447,8 +1518,25 @@ export const RESOURCE_DEFS = Object.freeze({
         },
         scalesDamageRows: 'held',
     }],
+    // Rebecca's Hot Hand (#150): +40 per enhanced Heavy Attack (1308101008), +20 more at S6
+    // (1308906002), +120 per Intro at S3. It refills out of combat too, so a fight opens on a full gauge.
+    1308: [{
+        name: 'Hot Hand',
+        channel: 2,
+        unit: 100,
+        cap: 120,
+        start: 120,
+        regen: 10,
+        gains: { forte_heavy_rat_tat_tat_huntress: 40, forte_heavy_bang_bang_bang_guts: 40 },
+        opens: { keys: REBECCA_SWITCHES, seconds: 12 },
+        chainOverrides: {
+            3: { gainsAtStart: { intro_yo_it_s_big_boomin_time: 120, intro_hey_leadhead_come_n_get_me: 120 } },
+            6: { gainsAtStart: { intro_yo_it_s_big_boomin_time: 120, intro_hey_leadhead_come_n_get_me: 120 },
+                gains: { forte_heavy_rat_tat_tat_huntress: 60, forte_heavy_bang_bang_bang_guts: 60 } },
+        },
+    }],
     // Camellya (#18): the Ephemeral +100 Pistils is kit text only; her hits spend them (`hitEnergy`).
-    // Not wired: +4 Concerto per 10 Pistils (1603906030); Budding Mode ending on an empty Pistil gauge.
+    // 10 Pistils consumed recover 4 Concerto (1603906030), in Budding Mode too.
     1603: [{
         name: 'Crimson Pistil',
         channel: 1,
@@ -1461,6 +1549,13 @@ export const RESOURCE_DEFS = Object.freeze({
         fromConsumed: { gauge: 'Crimson Pistil', every: 10 },
         stackSeconds: 15,
         blockedInState: 'Budding Mode',
+        concertoPerStack: 4,
+        spendAll: ['forte_heavy_ephemeral'],
+    }, {
+        // The Buds the last Ephemeral consumed (SpecialEnergy3, 1603906037): Sweet Dream's +5 % each.
+        name: 'Sweet Dream Buds',
+        cap: 10,
+        fromConsumed: { gauge: 'Crimson Bud', every: 1 },
         spendAll: ['forte_heavy_ephemeral'],
     }],
     // Jinhsi (#95, #19): `coordinated` reads DamageSubType 0 as the kit's Coordinated Attack, a hypothesis
@@ -1780,6 +1875,49 @@ export const RESOURCE_DEFS = Object.freeze({
             skill_aureole_of_execution_glare: 1,
         },
         spendAll: ['liberation'],
+    }, {
+        // "With full Ichor Flow, enter the [Aureate Judge] state … Ichor Flow does
+        // not restore … 100 points is consumed each time [Aureole of Execution] is
+        // cast … ends when Ichor Flow depletes." The client keeps two channels:
+        // 1510001071 moves a full SpecialEnergy1 (30000) into SpecialEnergy2 (300),
+        // which each Aureole lowers by 100 (1510003012).
+        // The Intro pays 100 (1510010002) + Golden Rule's 200 (1510020003): an Intro
+        // is always a teammate's Outro handing over to him.
+        // Simplification (CLAUDE.md, "Effects exact, timing within budget"): Golden
+        // Rule's 24 s recharge is not tracked. Cost: 0 % on team 1209-1509-1510 (his
+        // Intros land 37 s apart; his own rotation alone outlasts the recharge).
+        name: 'Ichor Flow',
+        channel: 1,
+        unit: 100,
+        cap: 300,
+        gains: { intro: 300 },
+        onFull: {
+            name: 'Aureate Judge',
+            channel: 2,
+            spend: {
+                skill_aureole_of_execution_ring: 100,
+                skill_aureole_of_execution_breach: 100,
+                skill_aureole_of_execution_glare: 100,
+            },
+        },
+    }, {
+        // "Casting [Glare] increases the DMG Multiplier of the next [Gavel of
+        // Earthshaker] and [Ichor Deposit]", inside Aureate Judge only.
+        name: 'Solid-State Ichor',
+        cap: 1,
+        gainOnSpend: { gauge: 'Aureate Judge', amount: 100, skillKeys: ['skill_aureole_of_execution_glare'] },
+        spendAll: ['forte_heavy_gavel_of_earthshaker'],
+    }],
+
+    // Lucy: [SQL], db_buff 1511200009. Deadlock grants it only from outside
+    // Algorithm Compaction; Multi-threading uses it up (1511200016) and leaving
+    // the state removes it (1511200102).
+    1511: [{
+        name: 'SQL',
+        cap: 1,
+        gains: { skill_deadlock: 1 },
+        gainsOutsideState: 'Algorithm Compaction',
+        spendAll: ['heavy_multithreading', 'liberation_netrunner_override', 'liberation_old_net_deep_dive_override'],
     }],
 
     // Galbrena — [Afterflame] (2026-10-04, maintainer-directed). "Galbrena can
@@ -2046,7 +2184,7 @@ export function resourceDefsForResonator(resonatorId, dataset = null, chainLevel
     const gauges = resonator?.gauges ?? [];
     const curated = curatedResourceDefs(resonatorId, resonator?.specialEnergyCaps ?? null, chainLevel)
         .map(def => withHitGains(def, gauges.find(gauge => gauge.channel === def.channel), chainLevel));
-    const claimed = new Set(curated.map(def => def.channel));
+    const claimed = new Set(curated.flatMap(def => [def.channel, def.onFull?.channel]));
     const extracted = gauges
         .filter(gauge => !claimed.has(gauge.channel) && resonator.specialEnergyCaps?.[gauge.channel] != null)
         .map(gauge => withHitGains(

@@ -47,8 +47,9 @@
  * The Tune Rupture and Hack families are the same SHAPE but a different payoff:
  * their responders cast a real RESPONSE SKILL (Mornye's Particle Jet, Lynae's
  * Spectral Analysis, Rebecca's Meltdown, Lucy's Data Crash), and those are
- * ordinary damage rows already in the skill map — slottable today, and so not
- * this module's business. Only Tune Strain pays out as a stat.
+ * ordinary damage rows already in the skill map, slottable by hand. Only Tune
+ * Strain pays out as a stat. `tuneRuptureResponses` says WHEN the Tune Rupture
+ * ones land, for what listens to them (rupturous-trail.js, #136).
  */
 
 /**
@@ -153,6 +154,56 @@ export const INTERFERED_SELF_AMPLIFY = Object.freeze({
               + 'instead of 30%.' },
     ],
 });
+
+/** The pseudo-status a response counts as, for a mark that gains stacks on it. */
+export const TUNE_RUPTURE_RESPONSE = 'tune_rupture_response';
+
+/**
+ * Who answers Tune Rupture - Interfered: the five kits with a "Tune Rupture Response" row. A `mode`
+ * is the kit's own gate ("Active in [Resonance Mode - Tune Rupture]").
+ */
+export const TUNE_RUPTURE_RESPONDERS = Object.freeze({
+    1209: {}, 1210: { mode: 'tune_rupture' }, 1213: { mode: 'tune_rupture' }, 1509: {}, 1513: {},
+});
+
+const SHIFTING_SECONDS = 25;        // db_buff 3159 (Tune Rupture), 3160 (Tune Strain)
+const RESPONSE_COOLDOWN_SECONDS = 8; // "Each target can be damaged by this skill up to once every 8s"
+
+/**
+ * The Tune Rupture responses a fight's Tune Breaks trigger. "When any Resonator in the team deals Tune
+ * Break DMG and inflicts Tune Rupture - Interfered", each responder casts its response once. The target
+ * holds one Shifting, the latest: 3159, 3160, 3180 (Hack) and 3182 (Tune Concord) each remove the
+ * others. The break replaces it. Not modelled: Hack and Tune Concord are no statuses here, so a
+ * teammate's (Rebecca, Lucy, Anna) does not displace Tune Rupture.
+ * Simplification (CLAUDE.md, "Effects exact, timing within budget"): a response lands as its Tune Break
+ * ends. Cost: unmeasured (no reference rotation slots a Tune Break).
+ *
+ * @param {Array<{t, status}>} args.applications, {Array<{start, end}>} args.breaks — one clock, any order
+ * @param {Array<{resonatorId, resonanceMode}>} args.members
+ * @returns {Array<{t: number, status: string, applicatorId: number}>}
+ */
+export function tuneRuptureResponses({ applications, breaks, members }) {
+    const responders = members.filter(({ resonatorId, resonanceMode }) => {
+        const rule = TUNE_RUPTURE_RESPONDERS[resonatorId];
+        return rule && (!rule.mode || rule.mode === resonanceMode);
+    });
+    const shiftings = applications.filter(({ status }) => status === 'tune_rupture' || status === 'tune_strain')
+        .sort((left, right) => left.t - right.t);
+    const lastResponse = new Map();
+    const responses = [];
+    let previousBreak = -Infinity;
+    for (const { start, end } of [...breaks].sort((left, right) => left.start - right.start)) {
+        const shifting = shiftings.findLast(({ t: time }) => time < start && time > previousBreak);
+        previousBreak = start;
+        if (shifting?.status !== 'tune_rupture' || start - shifting.t > SHIFTING_SECONDS) continue;
+        for (const { resonatorId } of responders) {
+            if (end - (lastResponse.get(resonatorId) ?? -Infinity) < RESPONSE_COOLDOWN_SECONDS) continue;
+            lastResponse.set(resonatorId, end);
+            responses.push({ t: end, status: TUNE_RUPTURE_RESPONSE, applicatorId: resonatorId });
+        }
+    }
+    return responses;
+}
 
 /** The flat self-amplify a member gets against an Interfered target. */
 export function selfAmplifyFor(member, points) {

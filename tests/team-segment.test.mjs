@@ -40,7 +40,7 @@ const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 // ── 1. What each kind reads ──────────────────────────────────────────────────
 {
     assert('the rotation reads every team input', same(TEAM_INPUTS_READ.rotation,
-        ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'teamHits']));
+        ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'tuneHistory', 'teamHits']));
     assert('the Intro reads team buffs, not enemy statuses',
         same(TEAM_INPUTS_READ.intro, ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify']));
     assert('the Outro reads all but enemy statuses and teammates\' hits',

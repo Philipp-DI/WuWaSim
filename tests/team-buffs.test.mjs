@@ -13,6 +13,7 @@ import { dirname, resolve } from 'path';
 import { isTeamWideBuff, teamWideContribution, teamWideWindowSpecs, mergeTeamBundles } from '../src/core/buffs.js';
 import { resolveTotalStats, PROP } from '../src/core/stats.js';
 import { simulateTeamRotation } from '../src/core/team-sim.js';
+import { simulateRotation } from '../src/core/sim.js';
 import { applyPatch } from '../src/data/loader.js';
 import { applyBuffsToSteps } from '../src/core/buffs/buff-windows.js';
 import { createBuild, setEcho } from '../src/core/build.js';
@@ -77,7 +78,7 @@ function build(id, sonataId, rot = null, chain = 0) {
         carlotta.atkRatio === 0 && Object.keys(carlotta.dmgByElement).length === 0);
     const carlottaSpecs = teamWideWindowSpecs(build(1107, 1, null, 6), resonatorOf(1107));
     assert('Carlotta S4 is a heavy-triggered 30s team window (+25% Resonance Skill DMG)',
-        carlottaSpecs.length === 1 && carlottaSpecs[0].triggerSkillType === 'heavy'
+        carlottaSpecs.length === 1 && carlottaSpecs[0].triggerSkillKeys.includes('heavy')
         && carlottaSpecs[0].seconds === 30 && Math.abs(carlottaSpecs[0].bonusPct - 0.25) < 1e-9);
     assert('Carlotta grants nothing at S0 (sequence-gated)',
         teamWideWindowSpecs(build(1107, 1, null, 0), resonatorOf(1107)).length === 0);
@@ -286,6 +287,28 @@ function build(id, sonataId, rot = null, chain = 0) {
     const peak = Math.max(0, ...(window?.samples ?? []).map(sample => sample.stacks));
     assert('three qualifying casts stack the team window to its cap of 2, not past it', peak === 2 && window.maxStacks === 2);
     assert('the window opens at 1 stack, not at the cap', window?.samples?.[0]?.stacks === 1);
+}
+
+// ── a team buff that casts OR the Outro open (#172): Verina's Gift of Nature ──
+{
+    const verinaWindow = (rotation) => {
+        const blds = { 1503: build(1503, 1, rotation), 1107: build(1107, 1, ['skill']) };
+        const team = simulateTeamRotation({ team: { slots: [1503, 1107] }, resolveBuild: id => blds[id], dataset: d, target: TARGET });
+        return (team.memberStackedBuffWindows.get(1503) ?? []).filter(window => window.teamWide && /\+20% ATK/.test(window.name)).length;
+    };
+    assert('Verina: a rotation with none of the named casts still opens it on her Outro', verinaWindow(['basic_1']) === 1);
+    assert('Verina: her Liberation opens it too', verinaWindow(['liberation', 'basic_1']) === 2);
+}
+
+// ── a heal belongs to the cast that heals (#176) ─────────────────────────────
+{
+    const healOf = (id, skillKey) => simulateRotation({ build: build(id, 1, [skillKey]), dataset: d, target: TARGET }).totals.heal;
+    assert('Buling: Basic Attack 1 does not heal', !healOf(1307, 'basic_1'));
+    assert('Buling: Twin Mountains and Twin Thunders do',
+        healOf(1307, 'heavy_twin_mountains') > 0 && healOf(1307, 'heavy_twin_thunders') > 0);
+    assert('Buling: their 15 Concerto left Basic Attack 1 with the heals',
+        d.autoSkillMap[1307].basic_1.concertoGen < 15 && d.autoSkillMap[1307].heavy_twin_thunders.concertoGen === 15);
+    assert('Lily: Woven Phantasm heals on its own cast', healOf(1512, 'forte_heavy_woven_phantasm') > 0);
 }
 
 // ── incoming-resonator transfer DISPLAY (2026-07-15): Wishes' Outro transfer ──

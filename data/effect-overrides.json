@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "_doc": "Surgical per-effect corrections, merged by tools/preprocess.mjs AFTER parseEffectsFromDesc (PRE-P12-DATA-QUALITY.md §3). Keyed overrides.<resonatorId>.<slotKey>, where slotKey is 'S<level>.<index>' (chain) or 'IH<node>.<index>' (inherent). Only the listed fields change; the parser output is the base. Special fields: suppress:true drops the effect; an entirely new slotKey adds an effect the parser missed (supply a full effect object). Every slotKey must reference a real slot (data-integrity tested).",
+  "_doc": "Surgical per-effect corrections, merged by tools/preprocess.mjs AFTER parseEffectsFromDesc (PRE-P12-DATA-QUALITY.md §3). Keyed overrides.<resonatorId>.<slotKey>, where slotKey is 'S<level>.<index>' (chain) or 'IH<node>.<index>' (inherent). Only the listed fields change; the parser output is the base. Special fields: suppress:true drops the effect; an effect no parser reads goes in `additions` instead. Every slotKey must reference a real slot (data-integrity tested).",
   "overrides": {
     "1102": {
       "S6.0": {
@@ -93,6 +93,18 @@
           "type": "seconds",
           "seconds": 4
         }
+      },
+      "S4.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "heavy",
+            "basic_containment_tactics",
+            "forte_heavy_imminent_oblivion"
+          ],
+          "phrase": "Heavy Attack / Containment Tactics / Imminent Oblivion"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 11072000300 waits for skills 1107060#1107061#1107961; skill-join.json has no key for the last."
       }
     },
     "1108": {
@@ -106,7 +118,7 @@
       },
       "IH0.2": {
         "suppress": true,
-        "_resolvedVia": "Snow Rust 2-stack tier: 'each time she applies Glacio Chafe, she additionally deals an instance of Glacio Bite DMG with a fixed DMG Multiplier of 102%'. The parser reads the instance's own multiplier as a multiplierUp of 1.02, which would raise her other hits. An extra damage instance, deliberately not modelled (conditional-buffs.js). Until #121 this note described the 3-stack tier, which the 2026-08-07 buff-coverage pass moved to IH0.3."
+        "_resolvedVia": "Snow Rust 2-stack tier: 'each time she applies Glacio Chafe, she additionally deals an instance of Glacio Bite DMG with a fixed DMG Multiplier of 102%'. The parser reads the instance's own multiplier as a multiplierUp of 1.02, which would raise her other hits; conditional-buffs.js DISTINCT_APPLICATOR_TIERS deals it on the enemy timeline instead. 2027-01-01 (#161)."
       },
       "IH0.3": {
         "suppress": true,
@@ -307,6 +319,30 @@
           "type": "always"
         },
         "_resolvedVia": "2026-12-28 (#31): db_buff 1206000700 has no duration and needs only the inherent's own unlock tag; \"during Mid-air Attacks\" describes the interruption resistance."
+      },
+      "S1.0": {
+        "stat": "dmgBonus",
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro",
+            "midair_mid_air_attack_1_flip",
+            "midair_mid_air_attack_2_flip",
+            "midair_mid_air_attack_3_flip"
+          ],
+          "phrase": "Applaud for Me! / each flip"
+        },
+        "stackTrigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro",
+            "midair_mid_air_attack_1_flip",
+            "midair_mid_air_attack_2_flip",
+            "midair_mid_air_attack_3_flip"
+          ],
+          "phrase": "Applaud for Me! / each flip"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1206999013 raises attribute 15 (additive DMG Bonus), 5 s, 3 stacks. Its listener 1206999012 names the three flips; the Intro is the tooltip's."
       }
     },
     "1207": {
@@ -492,6 +528,21 @@
           "phrase": "Echo Skill"
         },
         "_resolvedVia": "2026-12-28 (#31): Kit: any member's Echo Skill, 20 s. Only Galbrena's own cast is a trigger here; teammates' casts are not seen."
+      },
+      "SK1.1": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro_hellflare_overload",
+            "forte_heavy_hellstride",
+            "forte_basic_seraphic_execution_4",
+            "skill_encroach",
+            "skill_ascent_of_malice",
+            "forte_heavy_ravage"
+          ],
+          "phrase": "Burning Drive's six casts"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1208001009 (4 s) is added by the casts themselves, so the keys follow the tooltip's list."
       }
     },
     "1210": {
@@ -502,6 +553,21 @@
       "IH1.3": {
         "suppress": true,
         "_resolvedVia": "Same as IH1.1 — Fusion Burst 2-stack max-tier unlock."
+      },
+      "S4.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro_songs_across_the_universe",
+            "intro_debut_of_meteoric_radiance",
+            "skill_sync_strike_armament_merge",
+            "skill_sync_strike_call_of_dawn",
+            "forte_heavy_seraphic_duet_overture",
+            "forte_heavy_seraphic_duet_encore"
+          ],
+          "phrase": "Intro Skill / Sync Strike / Seraphic Duet"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1210064003 waits for five skills; skill-join.json has no key for the last, 12102103 (the tooltip's other Seraphic Duet, Encore)."
       }
     },
     "1301": {
@@ -515,6 +581,17 @@
           "state": "deathblade gear"
         },
         "_resolvedVia": "2026-08-01 state-tracker pass: \"During the Resonance Liberation Deathblade Gear state, Calcharo's Electro DMG Bonus is increased by 25%.\" Parsed as persist+unknown, which resolves OFF, so the buff never applied. The state is curated in rotation-rules.js STATE_DEFS; the kit states no timer, so it persists."
+      },
+      "S2.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro",
+            "liberation_necessary_means_damage"
+          ],
+          "phrase": "Wanted Criminal / \"Necessary Means\""
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1301600003 waits for skills 1301410#1303603; skill-join.json has no key for the second, his Intro."
       }
     },
     "1302": {
@@ -559,6 +636,16 @@
         "skillKeys": null,
         "scopeSource": "configdb",
         "_resolvedVia": "2026-12-28 (#31): db_buff 1302912020: ATK for 4 s. The row has no skill scope: Lightning Execution is the trigger."
+      },
+      "IH0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_magnetic_roar_damage"
+          ],
+          "phrase": "Magnetic Roar"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1302911010 waits for skill 1302020, Magnetic Roar's own cast; skill-join.json also hangs Judgment Strike and Electromagnetic Blast on that id, which are its follow-up hits, not casts."
       }
     },
     "1303": {
@@ -1123,6 +1210,96 @@
         "_wiredVia": "2026-10-02 (OPEN-ITEMS 2): the blocker recorded in _resolvedVia below was wrong on BOTH halves — the stack source is neither Tune Break nor unresolvable, and the #7 wiring it waited on is not needed. His Forte Circuit states the whole gauge in its own section: 'Casting any form of [Aureole of Execution] grants 1 of [Endnotes on the Endgame]', 'stacking up to 3 times', 'Casting [Rewritten in Winter’s Margins] or switching to another Resonator removes all stacks' — now RESOURCE_DEFS[1510]. MEASURED BEFORE THE FIX: this effect was entirely OFF (trigger 'unknown' resolves to no application), so an S6 build's Liberation dealt EXACTLY the same damage as an S2 one — perStack/maxStacks were corrected in 2026-07-31's increment 1 and nothing could ever read them. The trigger names the three Aureole FORMS and only those: Golden Reflux is the base Resonance Skill that Aureole REPLACES, while Golden Impale and Ichor Deposit are follow-ups a form spawns, not forms of it. Window 'persist' is safe BECAUSE the count is the gauge — the Liberation's own spendAll zeroes it, so the effect self-scopes to zero on every step after, exactly as Denia's per-Dark-Core multiplier does.",
         "_resolvedVia": "2026-07-31 gauge-engine increment 1: 'Each stack of Endnotes on the Endgame additionally grants Resonance Liberation Rewritten in Winter's Margins 40% DMG Bonus, up to 120%.' pctNear() reads the first % AFTER the 'DMG Bonus' keyword and so captured the 120% CEILING as the per-stack value (1.20). The kit states 40% per stack to a 120% ceiling = 3 stacks. Stack source is Tune Break DMG dealt by teammates — unresolvable until OPEN-ITEMS #7 wires computeTuneBreakDamage.",
         "_reslotted": "2026-08-08 was S6.0. The node's FIRST clause ('all forms of Resonance Skill Aureole of Execution, Ichor Deposit, and Mid-air Attack - Gavel of Earthshaker deal 30% more DMG') is a needsScope amplify that used to be DROPPED as unscopable and is now bound to those five keys, so it occupies S6.0 and Endnotes moved down one. The slot is positional by design (CLAUDE.md) — an effect COUNT change re-slots everything after it."
+      },
+      "SK1.0": {
+        "skillKeys": [
+          "skill_aureole_of_execution_ring",
+          "skill_aureole_of_execution_breach",
+          "skill_aureole_of_execution_glare"
+        ],
+        "value": 1.1,
+        "stackable": true,
+        "perStack": 1.1,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Aureate Judge",
+          "perStackCost": 100
+        },
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2027-01-01 (#167): \"In this state\"; the gauge is the gate (RESOURCE_DEFS[1510])."
+      },
+      "SK1.1": {
+        "skillKeys": [
+          "forte_heavy_gavel_of_earthshaker",
+          "skill_ichor_deposit"
+        ],
+        "value": 1.1,
+        "stackable": true,
+        "perStack": 1.1,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Solid-State Ichor",
+          "perStackCost": 1
+        },
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2027-01-01 (#167): the next Gavel / Ichor Deposit after a Glare cast in Aureate Judge; the gauge is the gate (RESOURCE_DEFS[1510])."
+      },
+      "S3.0": {
+        "skillKeys": [
+          "skill_aureole_of_execution_ring",
+          "skill_aureole_of_execution_breach",
+          "skill_aureole_of_execution_glare"
+        ],
+        "value": 1.36,
+        "stackable": true,
+        "perStack": 1.36,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Aureate Judge",
+          "perStackCost": 100
+        },
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2027-01-01 (#167): \"in the Aureate Judge state\"; the gauge is the gate (RESOURCE_DEFS[1510])."
+      },
+      "S3.1": {
+        "skillKeys": [
+          "forte_heavy_gavel_of_earthshaker",
+          "skill_ichor_deposit"
+        ],
+        "value": 1.36,
+        "stackable": true,
+        "perStack": 1.36,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Solid-State Ichor",
+          "perStackCost": 1
+        },
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2027-01-01 (#167): same trigger as SK1.1; the gauge is the gate (RESOURCE_DEFS[1510])."
       }
     },
     "1511": {
@@ -1135,6 +1312,58 @@
           "phrase": "Deadlock"
         },
         "_resolvedVia": "2026-12-28 (#31): db_buff 1511200008 (8 s)."
+      },
+      "S1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro_outdated_hallucination"
+          ],
+          "phrase": "Outdated Hallucination"
+        },
+        "_resolvedVia": "2027-01-01 (#172): the tooltip's only cast; the parser read \"Heavy Attack\" from the sentence before it. db_buff 1511730002 (14 s)."
+      },
+      "SK0.0": {
+        "skillKeys": [
+          "heavy_multithreading"
+        ],
+        "value": 2.7,
+        "stackable": true,
+        "perStack": 2.7,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "SQL",
+          "perStackCost": 1
+        },
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2027-01-01 (#162): \"if Lucy has [SQL]\" (RESOURCE_DEFS[1511])."
+      },
+      "S2.0": {
+        "skillKeys": [
+          "heavy_multithreading"
+        ],
+        "value": 2.9,
+        "stackable": true,
+        "perStack": 2.9,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "SQL",
+          "perStackCost": 1
+        },
+        "trigger": {
+          "type": "none"
+        },
+        "window": {
+          "type": "always"
+        },
+        "_resolvedVia": "2027-01-01 (#162): the increase is raised from 270% to 560%, so S2 adds the missing 290%. The damage rows agree: 3.7x and 6.6x."
       }
     },
     "1602": {
@@ -1161,6 +1390,20 @@
           "type": "always"
         },
         "_resolvedVia": "2026-12-28 (#31): db_buff 1602310604: the first 15% is permanent. The second needs HP below 60% and stays unpaid."
+      },
+      "SK0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill_crimson_erosion_2"
+          ],
+          "phrase": "Crimson Erosion 2 applies Incinerating Will"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 12
+        },
+        "_resolvedVia": "2027-01-01 (#168): db_buff 1602201011 raises attribute 15 (additive DMG Bonus) on targets carrying the mark 1602201010 (12 s). Simplification (CLAUDE.md, \"Effects exact, timing within budget\"): the timer does not stretch with hit-stop. Cost: 0 % on the Danjin reference rotation and team."
       }
     },
     "1603": {
@@ -1173,10 +1416,15 @@
           "type": "stateBound",
           "state": "budding mode"
         },
-        "_resolvedVia": "2026-08-01 state-tracker pass: \"When in Budding Mode, Camellya's ATK is increased by 58%.\" Parsed as persist+unknown, which resolves OFF, so the buff never applied. The state is curated in rotation-rules.js STATE_DEFS; the kit states no timer, so it persists."
+        "_resolvedVia": "2026-08-01 state-tracker pass: \"When in Budding Mode, Camellya's ATK is increased by 58%.\" Parsed as persist+unknown, which resolves OFF, so the buff never applied. The state is curated in rotation-rules.js STATE_DEFS; its end is the state's (#156): db_buff 1603000004 carries the tag Budding Mode's other rules test (no Crimson Bud gain, 0 % Energy Regen: 1603906017, 1603906020), lasts 15 s and is removed when Crimson Pistils reach 0 (1603906026 → 1603906027)."
       },
       "S6.0": {
         "skillKeys": [
+          "basic_1",
+          "basic_2",
+          "basic_3",
+          "basic_4",
+          "basic_5",
           "skill_vining_waltz_1",
           "skill_vining_waltz_2",
           "skill_vining_waltz_3",
@@ -1195,8 +1443,35 @@
           "type": "stateBound",
           "state": "budding mode"
         },
-        "_resolvedVia": "2026-10-02, found by tests/dead-scope.test.mjs: \"The DMG Multiplier of Forte Circuit's Sweet Dream is additionally increased by 150%.\" shipped scoped to skillType 'forte' and therefore DEAD -- 'forte' is not an attribution tag AND nodeTypeMatches strips forte_ off the node type, so it matches nothing on either lens. The category was lifted from the NAME \"Forte Circuit's Sweet Dream\", the same false positive as Luuk Herssen S6.1. [Sweet Dream] is NOT a skill: it is a named buff inside [Budding Mode] -- \"- [Sweet Dream]: Increase the DMG Multiplier of [Normal Attack], Basic Attack [Vining Waltz], Basic Attack [Blazing Waltz], Basic Attack [Vining Ronde], Dodge Counter [Atonement], Resonance Skill [Crimson Blossom], and Resonance Skill [Floral Ravage] by 50%.\" So this node is an ENHANCEMENT of that buff and carries ITS scope, which is why the nine keys here are copied verbatim from the base effect's own resolved skillKeys (skillNodeEffects[0].effects[0]) rather than re-derived -- Vining Waltz is a four-stage chain, which is why nine keys answer seven names. The state gate is the kit's own (\"Camellya enters [Budding Mode] after casting [Ephemeral]\", \"[Budding Mode] ends when Camellya is switched off the field\") and matches the S3.1 override above.",
-        "_asymmetryNote": "The BASE effect it enhances sits in skillNodeEffects, which this file cannot address (slot namespaces are only S<level>.<index> and IH<node>.<index>), and its window is \"seconds: 15\" -- a number scraped from an unrelated clause of the same node desc (\"Each bud lasts for 15s\", the Crimson Bud lifetime; Budding Mode itself has NO timer). It is right by coincidence here: its trigger is exactly forte_heavy_ephemeral, the cast that ENTERS Budding Mode, so \"15s after Ephemeral\" tracks the state across her six-step tail -- MEASURED active on exactly steps 11-16, the Budding Mode steps, and on no others. This override uses the real state gate instead, so on a tail longer than 15s the enhancement would stay live after the base expired. The base is the wrong half there (Budding Mode does not expire), and no shipped rotation reaches it."
+        "_resolvedVia": "2026-10-02, found by tests/dead-scope.test.mjs: \"The DMG Multiplier of Forte Circuit's Sweet Dream is additionally increased by 150%.\" shipped scoped to skillType 'forte' and therefore DEAD -- 'forte' is not an attribution tag AND nodeTypeMatches strips forte_ off the node type, so it matches nothing on either lens. The category was lifted from the NAME \"Forte Circuit's Sweet Dream\", the same false positive as Luuk Herssen S6.1. [Sweet Dream] is NOT a skill: it is a named buff inside [Budding Mode] -- \"- [Sweet Dream]: Increase the DMG Multiplier of [Normal Attack], Basic Attack [Vining Waltz], Basic Attack [Blazing Waltz], Basic Attack [Vining Ronde], Dodge Counter [Atonement], Resonance Skill [Crimson Blossom], and Resonance Skill [Floral Ravage] by 50%.\" So this node is an ENHANCEMENT of that buff and carries ITS scope, which is why the nine keys here are copied verbatim from the base effect's own resolved skillKeys (skillNodeEffects[0].effects[0]) rather than re-derived -- Vining Waltz is a four-stage chain, which is why nine keys answer seven names. The state gate is the kit's own (\"Camellya enters [Budding Mode] after casting [Ephemeral]\", \"[Budding Mode] ends when Camellya is switched off the field\") and matches the S3.1 override above. 2027-01-01 (#156): [Normal Attack] (Basic Attack 1-5) joined the list it had been left out of."
+      },
+      "SK0.0": {
+        "conditionKind": "situational",
+        "trigger": {
+          "type": "stateEnter",
+          "state": "budding mode"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "budding mode"
+        },
+        "skillKeys": [
+          "basic_1",
+          "basic_2",
+          "basic_3",
+          "basic_4",
+          "basic_5",
+          "skill_vining_waltz_1",
+          "skill_vining_waltz_2",
+          "skill_vining_waltz_3",
+          "skill_vining_waltz_4",
+          "skill_blazing_waltz",
+          "skill_vining_ronde",
+          "skill_atonement",
+          "skill_crimson_blossom",
+          "skill_floral_ravage"
+        ],
+        "_resolvedVia": "2027-01-01 (#156): bound to Budding Mode instead of 15 s after Ephemeral. db_buff 1603000004 carries the tag Budding Mode's other rules test (no Crimson Bud gain, 0 % Energy Regen: 1603906017, 1603906020), lasts 15 s and is removed when Crimson Pistils reach 0 (1603906026 → 1603906027)."
       }
     },
     "1601": {
@@ -1514,6 +1789,19 @@
           "perStackCost": 30
         },
         "_resolvedVia": "2026-12-31 (#31): db_buff 1409401008, scoped to Fleurdelys's moves. Its 15 s limit is not modelled."
+      },
+      "SK0.0": {
+        "conditionKind": "situational",
+        "trigger": {
+          "type": "stateEnter",
+          "state": "mandate of divinity"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "mandate of divinity"
+        },
+        "tickIntervalChange": -0.5,
+        "_resolvedVia": "2027-01-01 (#135): db_buff 1409201002 (aura while Fleurdelys holds Mandate of Divinity in Manifest) puts 1409201012 (+50 % on damage sub-type 1001, any attacker) and 1409201022 (period of 10041000 -50 %) on the enemy."
       }
     },
     "1407": {
@@ -1552,6 +1840,17 @@
           "phrase": "this skill"
         },
         "_resolvedVia": "2026-12-31 (#142): db_buff 1606009907 (30 s, team, snapshot of her Crit. Rate), applied by 1606009906 on skills 1606010/1606910, her Resonance Liberation."
+      },
+      "IH0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill",
+            "heavy"
+          ],
+          "phrase": "Resonance Skill / Heavy Attack"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1606010001 waits for SkillGenre 1 (Heavy) or 2 (Skill). skill-join.json files the charged hits behind `heavy` as genre 12; the cast that starts them (1606005) is genre 1."
       }
     },
     "1411": {
@@ -1565,6 +1864,338 @@
         },
         "_resolvedVia": "2026-12-31 (#142): db_buff 1411500003 (30 s, the active Resonator, snapshot of his Crit. Rate), applied by his Resonance Liberation (1411500001 -> 1411500000)."
       }
+    },
+    "1308": {
+      "S2.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "intro_yo_it_s_big_boomin_time",
+            "intro_hey_leadhead_come_n_get_me",
+            "liberation_mk_31_hmg"
+          ],
+          "phrase": "either Intro / Party 'til Dawn!"
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff 1308902001 waits for skills 1308501#1308511#1308301; skill-join.json has no key for the last, the Liberation's opening cast."
+      },
+      "SK0.0": {
+        "trigger": {
+          "type": "stateEnter",
+          "state": "huntress bonus"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "huntress bonus"
+        },
+        "_resolvedVia": "2027-01-01 (#150): 1308700001 in Huntress, 1308700003 under A Girl Gets What She Wants! in either mode; never both (each ignores the other's tag)."
+      },
+      "SK0.1": {
+        "trigger": {
+          "type": "stateEnter",
+          "state": "guts bonus"
+        },
+        "window": {
+          "type": "stateBound",
+          "state": "guts bonus"
+        },
+        "_resolvedVia": "2027-01-01 (#150): 1308700002 in Guts, 1308700004 under A Girl Gets What She Wants! in either mode."
+      },
+      "IH0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_bang_bang_bang_guts",
+            "forte_heavy_rat_tat_tat_huntress",
+            "state:a girl gets what she wants!"
+          ]
+        },
+        "stackTrigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_bang_bang_bang_guts",
+            "forte_heavy_rat_tat_tat_huntress",
+            "state:a girl gets what she wants!"
+          ]
+        },
+        "_resolvedVia": "2027-01-01 (#150): the kit's other trigger, 'when A Girl Gets What She Wants! is triggered', is that state's entry."
+      }
+    },
+    "1501": {
+      "S1.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "skill",
+            "forte_heavy_resonating_spin"
+          ],
+          "phrase": "Resonating Slashes / Resonating Spin"
+        },
+        "_resolvedVia": "2027-01-01 (#172): the tooltip's two casts; no client listener row was found."
+      }
+    },
+    "1503": {
+      "IH0.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_starflower_blooms_damage",
+            "forte_heavy_mid_air_attack_starflower_blooms_1",
+            "forte_heavy_mid_air_attack_starflower_blooms_2",
+            "forte_heavy_mid_air_attack_starflower_blooms_3",
+            "liberation"
+          ],
+          "phrase": "Starflower Blooms / Arboreal Flourish / Outro Blossom",
+          "orOutro": true
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff listeners 1503031012/1503031013; the Mid-air Attacks count only with Photosynthesis Energy, which is their Starflower form."
+      },
+      "S4.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "forte_heavy_starflower_blooms_damage",
+            "forte_heavy_mid_air_attack_starflower_blooms_1",
+            "forte_heavy_mid_air_attack_starflower_blooms_2",
+            "forte_heavy_mid_air_attack_starflower_blooms_3",
+            "liberation"
+          ],
+          "phrase": "Starflower Blooms / Arboreal Flourish / Outro Blossom",
+          "orOutro": true
+        },
+        "_resolvedVia": "2027-01-01 (#172): db_buff listeners 1503904001/1503904003; the Mid-air Attacks count only with Photosynthesis Energy, which is their Starflower form."
+      }
+    },
+    "1305": {
+      "S3.0": {
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation_cogitation_model"
+          ],
+          "phrase": "Cogitation Model"
+        },
+        "stackable": true,
+        "perStack": 0.63,
+        "maxStacks": 1,
+        "stackTrigger": {
+          "type": "resource",
+          "resource": "Ruins of Ancient",
+          "perStackCost": 1
+        },
+        "_resolvedVia": "2027-01-01 (#153): Cogitation Model grants db_buff 1305073003 (24 s, 5 charges); each Resonance Skill cast spends one for the 1.5 s child 1305073002 (+63 %). The gauge holds the charges (RESOURCE_DEFS[1305])."
+      }
+    },
+    "1403": {
+      "S6.0": {
+        "skillKeys": [
+          "basic_1",
+          "basic_2",
+          "basic_3",
+          "basic_4",
+          "basic_5",
+          "midair_mid_air_attack",
+          "basic_aimed_shot_damage",
+          "basic_fully_charged_aimed_shot_damage",
+          "skill_mist_bullet_damage",
+          "forte_heavy_mist_bullet"
+        ],
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation"
+          ],
+          "phrase": "Flower in the Mist"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 10
+        },
+        "_resolvedVia": "2027-01-01 (#154): db_buff 1403906011 (10 s) asks for the bullet tag the Gate of Quandary stamps, like 1403080001 in `additions`."
+      },
+      "S6.1": {
+        "stat": "dmgBonus",
+        "skillType": null,
+        "skillKeys": [
+          "basic_aimed_shot_damage",
+          "basic_fully_charged_aimed_shot_damage"
+        ],
+        "trigger": {
+          "type": "castMatch",
+          "skillKeys": [
+            "liberation"
+          ],
+          "phrase": "Flower in the Mist"
+        },
+        "window": {
+          "type": "seconds",
+          "seconds": 10
+        },
+        "_resolvedVia": "2027-01-01 (#154): db_buff 1403906010 (10 s) raises attribute 18 (additive Heavy Attack DMG Bonus) on damage ids 1403040001/002/006, his aimed shots, through the same gate."
+      }
+    }
+  },
+  "_additionsDoc": "Effects the kit states in words no parser reads, or without a number. additions.<resonatorId>.<node>: full effect objects appended to that node before the slot freeze, so no existing slot renumbers. node is 'S<level>', 'IH<node>' or the rotation key of a skill whose description states the effect.",
+  "additions": {
+    "1403": {
+      "liberation": [
+        {
+          "stat": "atkRatio",
+          "value": 0.1,
+          "element": null,
+          "skillType": null,
+          "skillKeys": [
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4",
+            "basic_5",
+            "midair_mid_air_attack",
+            "basic_aimed_shot_damage",
+            "basic_fully_charged_aimed_shot_damage",
+            "skill_mist_bullet_damage",
+            "forte_heavy_mist_bullet"
+          ],
+          "teamWide": false,
+          "condition": "When bullets pass through the Gate of Quandary, they deal increased DMG. Gate of Quandary lasts for 10s.",
+          "conditionKind": "duration",
+          "structuralTrigger": null,
+          "defaultAssume": true,
+          "defaultActive": true,
+          "trigger": {
+            "type": "castMatch",
+            "skillKeys": [
+              "liberation"
+            ],
+            "phrase": "Flower in the Mist"
+          },
+          "window": {
+            "type": "seconds",
+            "seconds": 10
+          },
+          "durationSeconds": 10,
+          "_resolvedVia": "2027-01-01 (#154): db_buff 1403080001 raises attribute 7 (ATK) by 10 % of base for a bullet carrying the tag the gate's bullet stamps (GB_QiushuiBurst, BulletLogicSupportController) on every bullet of his side that touches it. The keys are the shots his kit calls bullets or says pass through mist or gate. FormationPolicy 1 shares it with teammates: whether their hits touch the gate is geometry the sim does not have, so theirs is left out. Simplification (CLAUDE.md, \"Effects exact, timing within budget\"): the timer does not stretch with hit-stop. Cost: 0 % on the Aalto reference rotation and team."
+        }
+      ]
+    },
+    "1601": {
+      "IH0": [
+        {
+          "stat": "defRatio",
+          "value": 0.15,
+          "element": null,
+          "skillType": null,
+          "teamWide": false,
+          "condition": "While Resonance Skill Rocksteady Shield lasts, the Character's DEF is increased by 15%.",
+          "conditionKind": "structural",
+          "structuralTrigger": null,
+          "defaultAssume": true,
+          "defaultActive": true,
+          "trigger": {
+            "type": "stateEnter",
+            "state": "rocksteady shield"
+          },
+          "window": {
+            "type": "stateBound",
+            "state": "rocksteady shield"
+          },
+          "_resolvedVia": "2027-01-01 (#152): db_buff 1601030004 (12 s) / 1601030025 (30 s from S3) add 15 % of Taoqi's BASE DEF (CalculationPolicy [2,10,1,0,1]) while the shield's tag holds. FormationPolicy 3: on the field it is hers, off it the active teammate's, whose damage does not scale on DEF."
+        }
+      ]
+    },
+    "1603": {
+      "forte_heavy_ephemeral": [
+        {
+          "stat": "multiplierUp",
+          "value": 0.05,
+          "element": null,
+          "skillType": "basic",
+          "skillKeys": [
+            "basic_1",
+            "basic_2",
+            "basic_3",
+            "basic_4",
+            "basic_5",
+            "skill_vining_waltz_1",
+            "skill_vining_waltz_2",
+            "skill_vining_waltz_3",
+            "skill_vining_waltz_4",
+            "skill_blazing_waltz",
+            "skill_vining_ronde",
+            "skill_atonement",
+            "skill_crimson_blossom",
+            "skill_floral_ravage"
+          ],
+          "teamWide": false,
+          "condition": "Each Crimson Bud consumed additionally increases the DMG Multiplier of Sweet Dream by 5%, up to 50%.",
+          "conditionKind": "situational",
+          "structuralTrigger": null,
+          "defaultAssume": true,
+          "defaultActive": true,
+          "trigger": {
+            "type": "stateEnter",
+            "state": "budding mode"
+          },
+          "window": {
+            "type": "stateBound",
+            "state": "budding mode"
+          },
+          "stackable": true,
+          "perStack": 0.05,
+          "maxStacks": 10,
+          "stackTrigger": {
+            "type": "resource",
+            "resource": "Sweet Dream Buds",
+            "perStackCost": 1
+          },
+          "_resolvedVia": "2027-01-01 (#156): kit text. Her damage rows state the same rate (FormulaParam5 is 5 % of RateLv per SpecialEnergy3, which 1603906037 raises by 1 per Bud the Ephemeral clears)."
+        }
+      ]
+    },
+    "1308": {
+      "S4": [
+        {
+          "stat": "critDmg",
+          "value": 0.18,
+          "element": null,
+          "skillType": null,
+          "teamWide": false,
+          "condition": "Rebecca gains an additional 60% Stat Bonus increase from the A Girl Gets What She Wants! effect.",
+          "conditionKind": "situational",
+          "structuralTrigger": null,
+          "defaultAssume": true,
+          "defaultActive": true,
+          "trigger": {
+            "type": "stateEnter",
+            "state": "a girl gets what she wants!"
+          },
+          "window": {
+            "type": "stateBound",
+            "state": "a girl gets what she wants!"
+          },
+          "_resolvedVia": "2027-01-01 (#150): at S4 1308904001 pays 4800 where 1308700003 paid 3000."
+        },
+        {
+          "stat": "defIgnore",
+          "value": 0.09,
+          "element": null,
+          "skillType": null,
+          "teamWide": false,
+          "condition": "Rebecca gains an additional 60% Stat Bonus increase from the A Girl Gets What She Wants! effect.",
+          "conditionKind": "situational",
+          "structuralTrigger": null,
+          "defaultAssume": true,
+          "defaultActive": true,
+          "trigger": {
+            "type": "stateEnter",
+            "state": "a girl gets what she wants!"
+          },
+          "window": {
+            "type": "stateBound",
+            "state": "a girl gets what she wants!"
+          },
+          "_resolvedVia": "2027-01-01 (#150): at S4 1308904002 pays 2400 where 1308700004 paid 1500."
+        }
+      ]
     }
   },
   "_deferredDoc": "Read by tools/effect-audit.js only (NOT merged by preprocess.mjs — these effects stay unresolved/OFF in the sim). Tracks ⚠ entries that are explicitly accepted as deferred rather than fixed, so the audit gate stays honest about what's deliberately postponed vs. what still needs a decision. Keyed deferred.<resonatorId>.<slotKey> -> reason string.",
@@ -1573,8 +2204,8 @@
       "S3.0": "\"Sanhua's damage dealt is increased by 35% against targets with HP below 70%.\" Gated on the TARGET's remaining HP, which the sim does not model at all — there is no enemy HP pool, only a damage total. Resolves OFF via the situational classifier, which is the honest read; a fight-long +35% would be the alternative. Deferred 2026-08-07 by the buff-coverage pass, which is what made the clause parse at all."
     },
     "1108": {
-      "S3.1": "Snow Rust tiered unlock (chain modification of IH0's tiered unlock) — chain effects stay display-only per CLAUDE.md (bespoke per character, not mechanically applied), unlike IH0 itself which is now resolved via distinctApplicatorTierContribution (conditional-buffs.js), see overrides.1108.IH0.*. Deferred 2026-06-27; resolution scope narrowed 2026-06-28.",
-      "S6.1": "Same Snow Rust mechanic (chain modification of IH0's tiered unlock). Deferred 2026-06-27, same reason as S3.1. Renumbered from S6.0 on 2026-08-07: S6 gained a leading effect once the +500% Crit. DMG clause became readable (the game scopes it by BulletIds, see data/buff-facts.json), which shifted every slot below it by one."
+      "S3.1": "The +488 % belongs to the 2-stack extra Glacio Bite instance, never to her hits: paid by conditional-buffs.js DISTINCT_APPLICATOR_TIERS from buff 1108501511 (#161). The parsed multiplierUp stays OFF.",
+      "S6.1": "'At 2 stacks of Snow Rust, Hiyuki's Crit. DMG is increased by 40%' (1108501820): not paid. A tier of conditional-buffs.js DISTINCT_APPLICATOR_TIERS could carry it, as it does the rest of Snow Rust."
     },
     "1211": {
       "S3.1": "\"When the number of Dark Cores reaches the limit, casting Basic Attack - Stagecraft Form Stage 4 or Resonance Skill Phantom Bubble - Stagecraft Form consumes all Dark Cores and increases the DMG Multiplier of this skill by 1200%.\" Two things block it: Dark Cores are a resource gauge the sim does not track, and \"this skill\" names neither of the two casts it could be, so skill-scope.mjs has nothing to bind. Resolves OFF. Deferred 2026-08-07."

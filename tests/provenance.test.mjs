@@ -99,6 +99,10 @@ const REGISTRY = [
     // ── game: the game states it ─────────────────────────────────────────────
     { file: 'src/core/team-sim.js', name: 'CONCERTO_MAX', values: [100], status: 'game',
       why: 'The Concerto (swap) gauge is 100.' },
+    { file: 'src/core/tune-break.js', name: 'SHIFTING_SECONDS', values: [25], status: 'game',
+      why: 'Duration of db_buff 3159 (Tune Rupture - Shifting) and 3160 (Tune Strain - Shifting).' },
+    { file: 'src/core/tune-break.js', name: 'RESPONSE_COOLDOWN_SECONDS', values: [8], status: 'game',
+      why: 'Each Tune Rupture Response: "once every 8s" per target; its marker buff lasts 8 s (db_buff 1210077002).' },
     { file: 'src/core/echo-rules.js', name: 'COST_BUDGET', values: [12], status: 'game',
       why: 'Echo cost budget per build.' },
     { file: 'src/core/echo-rules.js', name: 'MAX_ECHO_LEVEL', values: [25], status: 'game', why: 'An echo levels to 25, which is what every build in the app equips.' },

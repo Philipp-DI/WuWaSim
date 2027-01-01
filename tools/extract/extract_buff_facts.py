@@ -35,6 +35,7 @@ emitted; a Crit Rate or ATK buff has only one lane and needs no correction.
 
 The same file carries `derived`: the buffs whose value is computed from the
 source's own Crit. Rate or Energy Regen (`tools/preprocess/derived-buffs.mjs`).
+And `castTriggers`: which casts open each timed buff (`tools/preprocess/cast-triggers.mjs`).
 
 Output: data/buff-facts.json (committed, like data/status-damage.json).
 
@@ -256,6 +257,54 @@ def derived_buff(buff, chain_buff_ids):
     return row
 
 
+# A listener row: "when its requirements hold, add the buffs in parameter 2".
+ADD_BUFF_ON_EVENT = 2
+REQUIREMENT_SKILL_GENRES = 2
+CAST_REQUIREMENTS = {REQUIREMENT_SKILL_IDS: 'skillIds', REQUIREMENT_SKILL_GENRES: 'genres'}
+
+
+def payload_ids(listener):
+    parameters = listener.get('ExtraEffectParameters') or []
+    return [int(part) for part in str(parameters[2]).split('#') if part.isdigit()] if len(parameters) > 2 else []
+
+
+def cast_requirements(listener):
+    """{'skillIds': {...}, 'genres': {...}} of a listener that waits for casts and nothing else, or None."""
+    requirements = [int(requirement) for requirement in listener.get('ExtraEffectRequirements') or []]
+    paras = listener.get('ExtraEffectReqPara') or []
+    only_casts = requirements and all(requirement in CAST_REQUIREMENTS for requirement in requirements)
+    either = len(requirements) == 1 or listener.get('ExtraEffectReqSetting') == CHECK_ANY
+    if not only_casts or not either or len(paras) < len(requirements):
+        return None
+    casts = {'skillIds': set(), 'genres': set()}
+    for requirement, para in zip(requirements, paras):
+        casts[CAST_REQUIREMENTS[requirement]].update(int(part) for part in str(para).split('#') if part.isdigit())
+    return casts
+
+
+def cast_triggers(buffs, owners):
+    """{resonatorId: rows} for every timed buff whose listeners ALL state plain cast lists."""
+    listeners = defaultdict(list)
+    for buff in buffs:
+        if buff.get('ExtraEffectID') == ADD_BUFF_ON_EVENT:
+            for buff_id in payload_ids(buff):
+                listeners[buff_id].append(cast_requirements(buff))
+    triggers = defaultdict(list)
+    for buff in buffs:
+        owner = str(int(buff['Id']))[:4]
+        seconds = (buff.get('DurationMagnitude') or [0])[0]
+        read = attr_and_value(buff)
+        stated = listeners.get(int(buff['Id']))
+        if int(owner) not in owners or not read or not read[1] or seconds <= 0 or not stated or None in stated:
+            continue
+        triggers[owner].append({
+            'buffId': int(buff['Id']), 'attribute': read[0], 'value': round(read[1], 6), 'seconds': round(seconds, 3),
+            'skillIds': sorted(set().union(*(casts['skillIds'] for casts in stated))),
+            'genres': sorted(set().union(*(casts['genres'] for casts in stated))),
+        })
+    return {owner: sorted(rows, key=lambda row: row['buffId']) for owner, rows in sorted(triggers.items())}
+
+
 def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
@@ -355,8 +404,12 @@ def main():
                         '(attribute 8) or Energy Regen (11): value x (source - policy[5]) / policy[6], capped at '
                         'policy[7] (src/core/buffs/external-buffs.js derivedGrantValue). alwaysOn: permanent, and behind no '
                         'tag unless a ResonantChain node lists it in BuffIds.'),
+        '_castTriggersDoc': ('castTriggers.<resonatorId>: timed buffs added by a listener row (ExtraEffectID 2) that waits '
+                             'for ANY of the named casts or, at event 0, a hit of one: skillIds (requirement type 1) or SkillGenre numbers (type 2). '
+                             'A buff with any listener that waits for something else is left out.'),
         'facts': facts,
         'derived': {owner: sorted(rows, key=lambda row: row['buffId']) for owner, rows in sorted(derived.items())},
+        'castTriggers': cast_triggers(buffs, owners),
     }
     destination = os.path.join(ROOT, 'data', 'buff-facts.json')
     with open(destination, 'w', encoding='utf-8', newline='\n') as handle:

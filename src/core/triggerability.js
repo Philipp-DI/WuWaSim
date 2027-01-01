@@ -102,6 +102,17 @@ export function inflictsStatus(resonator, dataset, statusName) {
 }
 
 /**
+ * Does this kit put the given Tune Shifting on the target, in this Resonance Mode? A kit with modes
+ * inflicts its active mode's alone; one without says so on its Tune Break node ("Qingxiao inflicts
+ * Tune Strain - Shifting on the target"). Naming the status is not enough: Mornye only responds (#136).
+ */
+export function inflictsTuneShifting(resonator, statusName, resonanceMode) {
+    if (resonator?.resonanceModes) return resonanceMode === statusName.replace(/\s+/g, '_');
+    const text = (resonator?.tuneBreak?.desc ?? '').toLowerCase();
+    return text.includes(`inflict ${statusName} - shifting`) || text.includes(`inflicts ${statusName} - shifting`);
+}
+
+/**
  * Can this resonator satisfy a conditional buff's activation?
  * Returns true unless the condition is gated on a status that NEITHER the
  * resonator's own kit NOR the team (when provided) can inflict.

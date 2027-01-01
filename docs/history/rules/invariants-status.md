@@ -51,3 +51,5 @@ Why it changed (`docs/history/2026-12-06-status-amplify-lucilla.md`): `statusAmp
 The sentence before this change, verbatim: "Only a STATE-bound grant is produced: Cartethyia SK0.0's Aero Erosion amplify is gated on Mandate of Divinity, which is not modelled, and stays unpaid until it is (maintainer, 2026-12-06)."
 
 Why it changed (`docs/history/2026-12-23-frontier-batch.md`): the applicator-tier table paid Hiyuki's 30 % + 30 % on all her Glacio hits, while the kit text and buffs 1108501122 / 1108501142 name Glacio Bite DMG only.
+
+Until 2027-01-01 (#135): From parsed effects only a STATE-bound grant is produced: Cartethyia SK0.0's Aero Erosion amplify is gated on Mandate of Divinity, which is not modelled, and stays unpaid until it is (maintainer, 2026-12-06).

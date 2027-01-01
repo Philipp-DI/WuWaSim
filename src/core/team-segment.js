@@ -7,7 +7,8 @@
 //     of the fight (target, buff bundles, the team-buff timeline, ...);
 //   - the CROSS-SEGMENT CARRY, per member: the running state a character keeps
 //     from one segment to the next (trigger fires, gauge levels, gauge clocks,
-//     and the `carriesAcrossSegments` states such as Rebecca's mode),
+//     and the `carriesAcrossSegments` states such as Rebecca's mode or
+//     Taoqi's shield),
 //     passed in and returned updated.
 //
 // Which inputs and which carry a kind reads is stated in the two tables below.
@@ -47,7 +48,7 @@ export const SEGMENT_REASON = Object.freeze({
 /** The team-context fields each segment kind passes to `simulateRotation`. */
 export const TEAM_INPUTS_READ = Object.freeze({
     [SEGMENT_KIND.INTRO]: ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
-    [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'teamHits'],
+    [SEGMENT_KIND.ROTATION]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify', 'tuneHistory', 'teamHits'],
     [SEGMENT_KIND.OFF_FIELD]: ['target', 'amplifyContext', 'enemyStatuses', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
     [SEGMENT_KIND.OUTRO]: ['target', 'amplifyContext', 'teamBuffs', 'externalBuffWindows', 'tuneStrainAmplify'],
 });
@@ -89,22 +90,30 @@ function shiftFires(fires, delta) {
 
 /**
  * Each gauge's team-wide income ledger (rotation-resources.js `incomeTracker`)
- * moved between clocks: its firing times and Outro window end shift, its echo
- * record does not.
+ * moved between clocks: its firing times, its Outro window's end and a
+ * self-refilling gauge's own two times shift, its echo record does not.
  */
 export function shiftIncomeLedgers(ledgers, delta) {
     if (!ledgers) return null;
     return new Map([...ledgers].map(([name, ledger]) => [name, {
-        lastFiring: Object.fromEntries(Object.entries(ledger.lastFiring).map(([key, time]) => [key, time + delta])),
-        fastUntil: ledger.fastUntil == null ? null : ledger.fastUntil + delta,
-        echoNames: ledger.echoNames,
+        ...ledger,
+        lastFiring: Object.fromEntries(Object.entries(ledger.lastFiring ?? {}).map(([key, time]) => [key, time + delta])),
+        ...Object.fromEntries(['fastUntil', 'asOf', 'openUntil'].map(field => [field, ledger[field] == null ? null : ledger[field] + delta])),
+    }]));
+}
+
+/** Each carried state's running timer, moved between clocks; its budget of uses does not move. */
+function shiftStates(states, delta) {
+    if (!states) return null;
+    return new Map([...states].map(([name, state]) => [name, {
+        ...state, expiresAt: state.expiresAt == null ? null : state.expiresAt + delta,
     }]));
 }
 
 const SIM_PARAM_OF_INPUT = {
     target: 'target', amplifyContext: 'amplifyContext', enemyStatuses: 'enemyStatuses',
     teamBuffs: 'teamBuffs', externalBuffWindows: 'externalBuffWindows', tuneStrainAmplify: 'tuneStrainAmplify',
-    teamHits: 'teamHits',
+    tuneHistory: 'tuneHistory', teamHits: 'teamHits',
 };
 
 /** Carry (team clock) → `simulateRotation` params (segment clock). */
@@ -114,7 +123,7 @@ function carryInParams(kind, carry, startTime) {
         if (field === 'fires') params.carryInFires = shiftFires(carry.fires, -startTime);
         if (field === 'resources') params.carryInResources = carry.resources;
         if (field === 'resourceTicks') params.carryInResourceTicks = carry.resourceTicks;
-        if (field === 'states') params.carryInStates = carry.states;
+        if (field === 'states') params.carryInStates = shiftStates(carry.states, -startTime);
         if (field === 'incomeLedgers') params.carryInIncomeLedgers = shiftIncomeLedgers(carry.incomeLedgers, -startTime);
     }
     return params;
@@ -127,7 +136,7 @@ function carryOut(kind, carry, result, startTime) {
         if (field === 'fires') next.fires = shiftFires(result.fires, startTime);
         if (field === 'resources') next.resources = result.resourceEndLevels;
         if (field === 'resourceTicks') next.resourceTicks = result.resourceEndTickPhases;
-        if (field === 'states') next.states = result.stateEndActive;
+        if (field === 'states') next.states = shiftStates(result.stateEndActive, startTime);
         if (field === 'incomeLedgers') next.incomeLedgers = shiftIncomeLedgers(result.resourceEndLedgers, startTime);
     }
     return next;

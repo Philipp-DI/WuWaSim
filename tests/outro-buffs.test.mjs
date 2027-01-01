@@ -328,6 +328,7 @@ function outroText(id) {
     assert('Yangyang: Xuanling\'s text names Havoc Bane', /Havoc Bane/.test(outroText(1610).desc));
     assert('Yangyang: Xuanling: her 20% Havoc needs the incoming member to inflict Havoc Bane',
         credited(1610).length === 1 && sorted(credited(1610)[0].inflictGate) === '["havoc_bane"]');
+    assert('...and it ends with the 20 s Tonal Switch it hangs on (#159)', credited(1610)[0].duration === 20);
     // Lucy: Hack - Shifting (3180) is no status the sim tracks, and its trigger has a tag formula.
     assert('Lucy: her 20% is refused (Hack - Shifting is not modelled)', credited(1511).every(buff => buff.value !== 0.2)
         && refused(1511).some(refusal => refusal.buffId === 1511910101 && refusal.reason === 'outroTriggerUnmodelled'));

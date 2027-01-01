@@ -185,9 +185,11 @@ export function mkStateWindow(name, def, startStep, endStep, closerIdx, rotation
     // cast's START instead put the strip's left edge on the PREVIOUS step's
     // endpoint — which is where the rotation chart plots that step's dot, so
     // Aemeath's Stardust appeared to begin at the Mech Stage 4 before her
-    // Liberation. A state with no entering cast still opens at its step's start.
-    const start = enteredBy ? steps[startStep].endTime : steps[startStep].startTime;
-    const gameStart = enteredBy ? steps[startStep].gameEndTime : steps[startStep].gameStartTime;
+    // Liberation. A state with no entering cast still opens at its step's start, and so
+    // does one already entered when the cast begins (`enter.atCastStart`).
+    const opensAtEnd = enteredBy && !enter.atCastStart;
+    const start = opensAtEnd ? steps[startStep].endTime : steps[startStep].startTime;
+    const gameStart = opensAtEnd ? steps[startStep].gameEndTime : steps[startStep].gameStartTime;
     return { name, startStep: steps[startStep].index, endStep: steps[endStep].index,
              start, end: Math.max(start, steps[endStep].endTime),
              gameStart, gameEnd: Math.max(gameStart, steps[endStep].gameEndTime),

@@ -236,7 +236,9 @@ assert('...plus the S3 Heavy Attack applier at chain 3+',
     && aemeath[1].keys.every(key => key.startsWith('heavy_')));
 assert('...which is absent below S3',
     statusApplyRules(1210, 'fusion_burst', dataset, 2)?.length === 1);
-assert('...and it stays mode-gated', statusApplyRules(1210, 'tune_rupture', dataset) === null);
+assert('...and each mode inflicts its own status by the one list',
+    statusApplyRules(1210, 'tune_rupture', dataset).every(rule => rule.status === 'tune_rupture')
+    && aemeath.every(rule => rule.status === 'fusion_burst'));
 assert('a curated kit is never ALSO derived (the two would be rival readings)',
     Object.keys(STATUS_APPLY_RULES).every(id => !derived[id]));
 
@@ -339,8 +341,9 @@ assert('data/status-appliers.json carries the game\'s per-application counts',
     // World time since #109: attacker hit-stop moved both instants later
     // (applied 6.2 → 7.3 s, ends 10.3 → 11.3 s); #138 added her talisman's
     // timed child bullet (+0.15 s).
+    // Twin Thunders has its own, shorter step since #176 (applied 7.4 → 7.0 s, ends 7.6 → 7.2 s).
     assert('...naming both instants the reader needs to check it',
-        /applied at 7\.4s/.test(gap.reason) && /ends at 7\.6s/.test(gap.reason));
+        /applied at 7\.0s/.test(gap.reason) && /ends at 7\.2s/.test(gap.reason));
     assert('a status that deals damage reports no gap',
         !sim.statusDamage.gaps.some(entry => entry.countedDamage > 0));
 }

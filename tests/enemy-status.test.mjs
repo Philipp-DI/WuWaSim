@@ -23,6 +23,7 @@ import { stateDefsForResonator } from '../src/core/rotation-rules.js';
 import { computeStateTimeline, stateActive } from '../src/core/rotation-state.js';
 import { resolveChainInherentContext } from '../src/core/buffs.js';
 import { simulateRotation } from '../src/core/sim.js';
+import { TUNE_RUPTURE_RESPONDERS, tuneRuptureResponses } from '../src/core/tune-break.js';
 import { createBuild } from '../src/core/build.js';
 import { resolveSkill } from '../src/core/skill.js';
 import { resolveTotalStats } from '../src/core/stats.js';
@@ -858,7 +859,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
 // 2026-12-06: 10 total). Each Rupturous Trail stack consumed raises their DMG
 // Multiplier 4% (buff 1210072021), and S2 adds 20% per earlier instance of the
 // same cast, up to 5 (buff 1210062003). The two multiply (maintainer,
-// 2026-12-06). Trail's only modelled source is S6's +10 on the cast itself.
+// 2026-12-06). Without a rotation around the cast, Trail is S6's own +10.
 {
     const aemeath = d.resonators.find(entry => entry.id === 1210);
     const target = { level: 90, resistances: {} };
@@ -887,6 +888,68 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('S6 also consumes its own 10 Trail stacks: x1.4, multiplied with the ramp, which caps at 5 stacks',
         near(multipliers(extrasOf(6, 'tune_rupture', ['Stardust Resonance'])),
             [1, 1.2, 1.4, 1.6, 1.8, 2, 2, 2, 2, 2].map(ramp => ramp * 1.4)));
+}
+
+// ── Rupturous Trail from Tune Rupture responses (#136) ─────────────────────
+// "In [Resonance Mode - Tune Rupture], when Resonators in the team respond to
+// [Tune Rupture - Interfered], inflict 10 of [Rupturous Trail] on the target for
+// 30s, stacking up to 30 times." S6 doubles that, caps at 60 and adds 10 per
+// Duet. A response follows a Tune Break on a target in Tune Rupture - Shifting.
+{
+    const DUET = 'forte_heavy_seraphic_duet_encore', SHIFTS = 'skill_mech_3', OVERDRIVE = 'liberation_heavenfall_edict_overdrive';
+    const BREAK = '__tunebreak__';
+    const base = d.damageTable['1210'].find(row => row.id === 12100007004).mults[9];
+    const aemeath = (rotation, chain = 0, resonanceMode = 'tune_rupture') =>
+        ({ ...createBuild(resoOf(1210)), id: 1210, chain, resonanceMode, rotation });
+    // The first added instance carries the Trail factor alone: S2's ramp starts on the second.
+    const trailFactors = (steps) => steps.filter(step => step.skillKey === DUET)
+        .map(step => +(step.resolved.hits.find(hit => hit.id === 12100007004).skill.multiplier / base).toFixed(6));
+    const solo = (rotation, chain) => trailFactors(simulateRotation({ build: aemeath(rotation, chain), dataset: d, target: DEFAULT_TARGET }).steps);
+    const same = (got, want) => JSON.stringify(got) === JSON.stringify(want);
+
+    assert('her own response inflicts 10 Trail, which the next Duet spends: +40% once',
+        same(solo([SHIFTS, BREAK, DUET, DUET]), [1.4, 1]));
+    assert('no Tune Break, or one before anything inflicts Shifting, grants none',
+        same(solo([SHIFTS, DUET]), [1]) && same(solo([BREAK, SHIFTS, DUET]), [1]));
+    assert('the first Duet in Stardust Resonance keeps the stacks (1210074003), the second spends them',
+        same(solo([SHIFTS, BREAK, OVERDRIVE, DUET, DUET, DUET]), [1.4, 1.4, 1]));
+    assert('S6: 20 per response, plus 10 on the cast', same(solo([SHIFTS, BREAK, DUET, DUET], 6), [2.2, 1.4]));
+
+    // In a team every responder adds its 10, and the stacks outlive the segment that earned them.
+    const teamFactors = (others, passCount = 1, slots = [...others.map(build => build.id), 1210], rotation = [DUET]) => {
+        const builds = new Map([...others, aemeath(rotation)].map(build => [build.id, build]));
+        const team = simulateTeamRotation({ team: { slots }, resolveBuild: id => builds.get(id), dataset: d, target: DEFAULT_TARGET, passCount });
+        return trailFactors(team.memberSteps.get(1210));
+    };
+    const member = (id, rotation, resonanceMode = null) => ({ ...createBuild(resoOf(id)), id, rotation, resonanceMode });
+    const lynae = (mode) => member(1509, ['forte_basic_visual_impact', BREAK], mode);
+    assert('Lynae breaks: her response and Aemeath\'s give 20', same(teamFactors([lynae('tune_rupture')]), [1.8]));
+    assert('with Mornye, 30', same(teamFactors([member(1209, ['basic_1']), lynae('tune_rupture')]), [2.2]));
+    assert('Lynae\'s Tune Strain - Shifting converts to the other Interfered: none', same(teamFactors([lynae('tune_strain')]), [1]));
+    // Five basics put the second break more than 8s after the first, so it earns its own 20.
+    assert('a Duet of an earlier pass has spent the stacks',
+        same(teamFactors([member(1209, Array(5).fill('basic_1'))], 2, [1210, 1209], [SHIFTS, BREAK, DUET, DUET]), [1.8, 1, 1.8, 1]));
+
+    // The roster states who responds: one `tune_rupture_response` row per responder.
+    const responders = Object.entries(d.autoSkillMap).filter(([, keys]) => Object.keys(keys).some(key => key.includes('tune_rupture_response'))).map(([id]) => id);
+    assert('every resonator with a Tune Rupture Response is a responder', same(Object.keys(TUNE_RUPTURE_RESPONDERS).sort(), responders.sort()));
+
+    // Naming a Shifting is not inflicting it: Mornye only responds, Lucielle reacts to a teammate's.
+    const shiftersOf = (status) => d.resonators.flatMap(reso => (reso.resonanceModes ?? [{ key: null }])
+        .filter(mode => statusesInflictedBy(reso, d, mode.key).has(status)).map(mode => [reso.id, mode.key].filter(Boolean).join(' '))).sort().join();
+    assert('who inflicts Tune Rupture - Shifting: the three kits with that Resonance Mode, in it',
+        shiftersOf('tune_rupture') === '1210 tune_rupture,1213 tune_rupture,1509 tune_rupture');
+    assert('who inflicts Tune Strain - Shifting: Denia and Lynae in that mode, Qingxiao and Luuk Herssen',
+        shiftersOf('tune_strain') === '1211 tune_strain,1413,1509 tune_strain,1510');
+
+    const shifting = (time, status = 'tune_rupture') => ({ t: time, status, applicatorId: 1210 });
+    const responsesAt = (applications, breaks) => tuneRuptureResponses({ applications, breaks, members: [{ resonatorId: 1210, resonanceMode: 'tune_rupture' }] }).map(response => response.t);
+    assert('Shifting lasts 25s, the latest Shifting replaces the other kind, and a break uses it up',
+        same(responsesAt([shifting(0)], [{ start: 24, end: 25 }]), [25]) && same(responsesAt([shifting(0)], [{ start: 26, end: 27 }]), [])
+        && same(responsesAt([shifting(0), shifting(1, 'tune_strain')], [{ start: 2, end: 3 }]), [])
+        && same(responsesAt([shifting(0)], [{ start: 2, end: 3 }, { start: 12, end: 13 }]), [3]));
+    assert('one responder answers at most once every 8s',
+        same(responsesAt([shifting(0), shifting(4), shifting(11)], [{ start: 2, end: 3 }, { start: 5, end: 6 }, { start: 12, end: 13 }]), [3, 13]));
 }
 
 // ── Denia S6: Erosion Field triggers Fusion Burst, once per Final Act (#21) ─
@@ -1080,8 +1143,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         .find(row => row.buffId === buffId)?.byStacks;
     assert("Denia's table is exactly 1 + her stated 200% increase",
         Math.abs(tableOf(1211702602)['1'] - 3.0) < 1e-9);
-    assert("Hiyuki's is exactly 1 — her text states no increase at all",
-        Math.abs(tableOf(1108501133)['1'] - 1.0) < 1e-9);
+    // ExtraEffect 121's mode "2" states a FIXED multiplier: Grow1, not a table of increases (#161).
+    assert("Hiyuki's is her stated fixed 102%, and S3's is that plus 488%",
+        Math.abs(tableOf(1108501133)['1'] - 1.02) < 1e-9 && Math.abs(tableOf(1108501511)['1'] - 1.02 * 5.88) < 1e-9);
     assert("Aemeath's base table is 1 + 0.10/stack",
         Math.abs(tableOf(1210072022)['1'] - 1.1) < 1e-9
         && Math.abs(tableOf(1210072022)['60'] - 7.0) < 1e-9);
@@ -1140,7 +1204,9 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('Aemeath has a curated apply rule', rules?.length === 2);
     assert('...listing exactly the eight skills her kit names', rules[0].keys.length === 8);
     assert('...with the 3s per-skill ICD the kit states', rules[0].icdSeconds === 3);
-    assert('...gated to her Fusion Burst mode', statusApplyRules(1210, 'tune_rupture') === null);
+    const ruptureRules = statusApplyRules(1210, 'tune_rupture');
+    assert('...and her Tune Rupture mode inflicts Shifting instead of Fusion Burst, by the same list',
+        ruptureRules.every(rule => rule.status === 'tune_rupture') && ruptureRules[0].keys.join() === rules[0].keys.join());
     assert('every listed key is a real skill of hers',
         rules.every(rule => rule.keys.every(key => d.autoSkillMap['1210'][key])));
 
@@ -1330,12 +1396,30 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         statusAmplifyWindows(sim.stateWindows, lucillaAt(2, 'echo'), lucilla).length === 0);
     assert('S1: no Glacio Chafe amplify',
         statusAmplifyWindows(sim.stateWindows, lucillaAt(1, 'glacio_chafe'), lucilla).length === 0);
-    // Cartethyia SK0.0 is gated on Mandate of Divinity, which is not modelled:
-    // only a STATE-bound status amplify is produced (maintainer, 2026-12-06).
+    // Cartethyia's Mandate of Divinity (#135): granted by recalling Sword of Divinity's
+    // Shadow, paid while she is Fleurdelys, over at Blade of Howling Squall.
     const cartethyia = resoOf(1409);
-    assert('Cartethyia SK0.0 (Aero Erosion amplify, seconds window) is not produced',
-        statusAmplifyWindows([{ name: 'manifest', start: 0, end: 50 }],
-            { ...createBuild(cartethyia), chain: 6 }, cartethyia).length === 0);
+    const RECALL = 'midair_mid_air_attack_1_sword_shadow_recalled', BLADE = 'liberation_blade_of_howling_squall';
+    const asFleurdelys = ['forte_basic_3', 'forte_basic_4', 'forte_basic_5', 'forte_basic_3', 'forte_basic_4', BLADE];
+    const manifest = (rotation) => simulateRotation({ dataset: d, target: DEFAULT_TARGET,
+        build: { ...createBuild(cartethyia), rotation } });
+    const mandateOf = (run) => statusAmplifyWindows(run.stateWindows, { ...createBuild(cartethyia) }, cartethyia);
+    const held = manifest(['basic_4', RECALL, ...asFleurdelys]);
+    const mandate = mandateOf(held);
+    assert('Mandate of Divinity runs from her first Fleurdelys cast to Blade of Howling Squall, not to its 12 s timer',
+        mandate.length === 1 && Math.abs(mandate[0].start - held.steps[2].gameStartTime) < 1e-9
+        && Math.abs(mandate[0].end - held.steps.at(-1).gameStartTime) < 1e-9);
+    assert('recalling another Sword Shadow grants no Mandate', mandateOf(manifest(['skill', RECALL, ...asFleurdelys])).length === 0);
+    assert('the 50 % is paid on top of the 50 % shorter tick period',
+        mandate[0].amount === 0.5 && mandate[0].tickIntervalChange === -0.5);
+
+    // The client (ActiveBuffInternal.PeriodCallback) times the next tick by the period in force, then
+    // reads the new one: a change reaches the interval after the next tick, at both ends of the window.
+    const eroded = buildEnemyStatusTimeline([{ status: 'aero_erosion', t: 0, applicatorId: 1406, applicatorLevel: 90 }]);
+    const ticks = resolveStatusOverTimeDamage(eroded, 11, () => 1, d, null,
+        [{ status: 'aero_erosion', amount: 0.5, tickIntervalChange: -0.5, start: 2, end: 7, source: '1409:SK0.0' }]);
+    assert(`Aero Erosion from any applier ticks twice as fast inside the window (${ticks.map(tick => tick.t)})`,
+        JSON.stringify(ticks.map(tick => tick.t)) === '[3,6,7.5,9]');
 
     // Priced on the shared timeline: a TEAMMATE's application inside the
     // window is amplified ×1.8, one outside is not.
@@ -1381,6 +1465,45 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     const lucillaSolo = simulateRotation({ build: chafeFirst, dataset: d, target: DEFAULT_TARGET }).totals.statusDamage;
     assert("a teammate's Glacio Chafe after her swap-out is not amplified", lucillaSolo > 0
         && Math.abs(afterHer.memberTotals.find(member => member.resonatorId === 1109).statusDmg / lucillaSolo - 1) < 1e-9);
+}
+
+// ── #161: Hiyuki's extra Glacio Bite instance at 2 Snow Rust ───────────────
+// "When Hiyuki is the active Resonator in the team, each time she applies
+// Glacio Chafe, she additionally deals an instance of Glacio Bite DMG with a
+// fixed DMG Multiplier of 102%." S3: +488%, and 1 Snow Rust of her own. S6: on
+// any member's application while she is on field, and +25% taken at 3 stacks.
+{
+    const rotationOf = (id) => JSON.parse(readFileSync(resolve(__dirname, '../data/reference-rotations.json'), 'utf8'))[id].rotation;
+    const teamAt = (chain, slots) => {
+        const builds = {
+            1108: { ...createBuild(resoOf(1108)), id: 1108, chain, rotation: rotationOf('1108') },
+            1109: { ...createBuild(resoOf(1109)), id: 1109, resonanceMode: 'glacio_chafe', rotation: ['skill_spotlight'] },
+        };
+        return simulateTeamRotation({ team: { slots }, resolveBuild: (id) => builds[id], dataset: d, target: DEFAULT_TARGET });
+    };
+    const extrasOf = (team) => team.statusInstances.filter(instance => instance.kind === 'extra');
+    const fixed = (multiplier) => computeAfflictionDamage({ status: 'glacio_chafe', multiplier, target: DEFAULT_TARGET, dataset: d });
+    const allNear = (extras, damage) => extras.every(extra => Math.abs(extra.damage / damage - 1) < 1e-9);
+
+    assert('alone at S0 she holds 1 Snow Rust: no extra instance', extrasOf(teamAt(0, [1108])).length === 0);
+    const withLucilla = extrasOf(teamAt(0, [1109, 1108]));
+    assert(`with a second applier each of her 9 applications deals one, 102% x1.3 (got ${withLucilla.length})`,
+        withLucilla.length === 9 && allNear(withLucilla, fixed(1.02) * 1.3)
+        && withLucilla.every(extra => extra.applicatorId === 1108));
+    const aloneS3 = extrasOf(teamAt(3, [1108]));
+    assert('S3 brings its own Snow Rust and +488%', aloneS3.length === 9 && allNear(aloneS3, fixed(1.02 * 5.88) * 1.3));
+    const pairS6 = extrasOf(teamAt(6, [1109, 1108]));
+    assert('S6 at 3 Snow Rust: both 30% amplifies and the 25% taken',
+        pairS6.length >= 9 && allNear(pairS6, fixed(1.02 * 5.88) * 1.85));
+
+    // S6 widens the trigger to every member's application, still only while she is on field.
+    const window = (anyApplicator) => [{ status: 'glacio_chafe', multiplier: 1.02, ownerId: 1108, ownerLevel: 90,
+        anyApplicator, start: 0, end: 5 }];
+    const extraTimes = (anyApplicator) => resolveEnemyStatusDamage({ capRaises: [], roster: [], target: DEFAULT_TARGET, dataset: d, endTime: 9,
+        applications: [[1, 1108], [2, 1109], [6, 1108]].map(([time, applicatorId]) => ({ status: 'glacio_chafe', t: time, applicatorId, applicatorLevel: 90 })),
+        extraInstanceWindows: window(anyApplicator) }).instances.filter(instance => instance.kind === 'extra').map(instance => instance.t);
+    assert('only her own applications before S6, every member\'s at S6, none off field',
+        JSON.stringify([extraTimes(false), extraTimes(true)]) === '[[1],[1,2]]');
 }
 
 // ── #71: every status instance reads the enemy and its owner AS IT LANDS ────

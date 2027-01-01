@@ -15,7 +15,8 @@
       "S6.0": "5ff039602c critDmg · Each stack increases Youhu's Crit. DMG by 15%."
     },
     "1107": {
-      "S1.0": "4bdc425c09 critRate · When Carlotta deals DMG to a target inflicted wi"
+      "S1.0": "4bdc425c09 critRate · When Carlotta deals DMG to a target inflicted wi",
+      "S4.0": "310a2e1106 skillTypeBonus · Casting Heavy Attack, Heavy Attack Containment T"
     },
     "1108": {
       "IH0.0": "7f8485ae8c amplify · Based on Hiyuki's current stacks of Snow Rust, t",
@@ -43,7 +44,8 @@
     },
     "1206": {
       "S2.0": "e698acd379 critRate · Casting Mid-air Attack and Returned from Ashes i",
-      "IH1.0": "e7a7c0713d elementBonus · Brant's resistance to interruption is increased "
+      "IH1.0": "e7a7c0713d elementBonus · Brant's resistance to interruption is increased ",
+      "S1.0": "a55cd35de7 dmgBonus · After casting Intro Skill Applaud for Me! or eac"
     },
     "1207": {
       "SK1.0": "12d7923f80 atkRatio · Lupa's ATK is increased by 12% for 8s when perfo",
@@ -54,11 +56,13 @@
       "S1.0": "dcb6df7fee critDmg · When casting Resonance Skill - Ascent of Malice,",
       "S6.1": "70e950f2af amplify · When casting Resonance Skill - Ascent of Malice,",
       "IH0.0": "67251f7d29 amplify · Each stack Amplifies the DMG directly dealt by G",
-      "S4.0": "6da9633722 dmgBonus · When Resonators in the team cast Echo Skill, all"
+      "S4.0": "6da9633722 dmgBonus · When Resonators in the team cast Echo Skill, all",
+      "SK1.1": "1d608638a7 atkRatio · Casting [Intro Skill], [Hellstride], [Normal Att"
     },
     "1210": {
       "IH1.1": "553803130a amplify · With 3 stacks, Resonance Liberation Heavenfall E",
-      "IH1.3": "b06f0bee81 amplify · With 2 stacks, Resonance Liberation Heavenfall E"
+      "IH1.3": "b06f0bee81 amplify · With 2 stacks, Resonance Liberation Heavenfall E",
+      "S4.0": "9a1cbb4d68 dmgBonus · When casting Intro Skill Songs Across the Univer"
     },
     "1213": {
       "S2.0": "c7c1bdad5c skillTypeBonus · - While Anna is in Resonance Mode - Tune Rupture",
@@ -69,18 +73,23 @@
       "SK0.0": "847a75fdf1 skillTypeBonus · - Casting [Resonance Skill - Voracity: Eclipse] "
     },
     "1301": {
-      "S3.0": "28088d1b62 elementBonus · During the Resonance Liberation Deathblade Gear "
+      "S3.0": "28088d1b62 elementBonus · During the Resonance Liberation Deathblade Gear ",
+      "S2.0": "5ddbe5cbfb skillTypeBonus · After Calcharo casts Intro Skill Wanted Criminal"
     },
     "1302": {
       "S4.0": "cf445577b6 atkRatio · When Forte Circuit Judgment Strike hits a target",
       "IH1.0": "94a586879a multiplierUp · The damage of Resonance Skill Lightning Executio",
-      "IH1.1": "8838d48aa7 atkRatio · The damage of Resonance Skill Lightning Executio"
+      "IH1.1": "8838d48aa7 atkRatio · The damage of Resonance Skill Lightning Executio",
+      "IH0.0": "67a3175956 critRate · After using Resonance Skill Magnetic Roar, Yinli"
     },
     "1303": {
       "S5.0": "04b884af49 skillTypeBonus · When Resonance Skill Thunder Wedge is on the fie"
     },
     "1304": {
       "S3.0": "f449f15d90 atkRatio · Each stack of Immortal's Descendancy increases J"
+    },
+    "1305": {
+      "S3.0": "f7a5978638 dmgBonus · Casting Resonance Liberation Cogitation Model in"
     },
     "1306": {
       "S2.0": "bcec74dba2 critRate · - Crown of Wills provides additional effects: Ea",
@@ -89,12 +98,22 @@
     "1307": {
       "S1.0": "4882baf9f6 critRate · The Crit. Rate of Resonance Liberation - Flashin"
     },
+    "1308": {
+      "S2.0": "be375fb75b dmgBonus · Casting Intro Skill - Yo, It's Big Boomin' Time!",
+      "SK0.0": "71bf7e5ee6 critDmg · - The [Huntress] mode increases Rebecca's Crit. ",
+      "SK0.1": "0a9b5b647b defIgnore · - The [Guts] mode allows Rebecca to ignore 15% o",
+      "IH0.0": "fc43698122 atkRatio · ATK is increased by 10% for 12s when A Girl Gets"
+    },
     "1311": {
       "IH0.0": "4061ea4904 atkRatio · While in Resonance Mode - Unison, when Hsin cast",
       "IH0.2": "11d9522b41 elementBonus · In addition, if Rover: Electro is in the same te"
     },
     "1402": {
       "S6.0": "0d9d6f24ab atkRatio · After casting Mid-air Attack Feather Release, th"
+    },
+    "1403": {
+      "S6.0": "4c0b48df80 critRate · Resonance Liberation Flower in the Mist now addi",
+      "S6.1": "3a8cb0486a multiplierUp · When Aalto's Heavy Attack passes through the Gat"
     },
     "1404": {
       "IH1.0": "b2a4b5bf8d critDmg · When Jiyan's attacks hit a target, Jiyan's Crit.",
@@ -106,7 +125,8 @@
       "S2.0": "53f2e77ee4 elementBonus · During Resonance Liberation Singer's Triple Cade"
     },
     "1409": {
-      "S1.0": "6b4af715d2 critDmg · When Fleurdelys's Conviction hits 30/60/90/120, "
+      "S1.0": "6b4af715d2 critDmg · When Fleurdelys's Conviction hits 30/60/90/120, ",
+      "SK0.0": "9e00d39263 amplify · Aero Erosion DMG is Amplified by 50% and the dam"
     },
     "1410": {
       "S1.0": "635cc27acd atkRatio · When Iuno is in Lunar Cycle, her ATK is increase",
@@ -123,6 +143,13 @@
       "SK0.2": "100f79e8eb amplify · Each stack grants [Runic Outburst], [Runic Chain",
       "IH1.0": "48f41a023a elementBonus · Blessing of Runes Each stack of Blessing of Rune",
       "IH1.1": "52d8a91de1 elementBonus · When Blessing of Runes reaches 6 stacks, Sigrika"
+    },
+    "1501": {
+      "S1.0": "1d312bcce8 critRate · Rover's Crit. Rate is increased by 15% for 7s wh"
+    },
+    "1503": {
+      "IH0.0": "2fc1369b1d atkRatio · When Verina casts Heavy Attack Starflower Blooms",
+      "S4.0": "ddb884eb02 elementBonus · Heavy Attack Starflower Blooms, Mid-Air Attack S"
     },
     "1504": {
       "IH1.0": "9332dedf5a atkRatio · Casting Energized Pounce or Energized Rebound in",
@@ -148,10 +175,17 @@
       "S1.0": "1e4dc8c788 atkRatio · Chisa is immune to interruption during Sawring -"
     },
     "1510": {
-      "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional"
+      "S6.1": "7ca01ba598 skillTypeBonus · Each stack of Endnotes on the Endgame additional",
+      "SK1.0": "3cd7cedaee multiplierUp · The DMG Multipliers of all forms of Resonance Sk",
+      "SK1.1": "44148c02b8 multiplierUp · - Casting [Aureole of Execution: Glare] increase",
+      "S3.0": "d4eebfbc92 multiplierUp · The DMG Multipliers of all forms of Resonance Sk",
+      "S3.1": "861682bcd7 multiplierUp · Casting Aureole of Execution: Glare increases th"
     },
     "1511": {
-      "SK2.0": "a4fd387669 elementBonus · Lucy's Spectro DMG Bonus is increased by 65% for"
+      "SK2.0": "a4fd387669 elementBonus · Lucy's Spectro DMG Bonus is increased by 65% for",
+      "S1.0": "09750802e2 atkRatio · Lucy is now immune to interruptions during Reson",
+      "SK0.0": "1aab74707b multiplierUp · [SQL] can be consumed for a 270% increase in thi",
+      "S2.0": "efdf114ab7 multiplierUp · Forte Circuit - Depths of Blackwall is enhanced:"
     },
     "1513": {
       "S4.0": "7e63006229 multiplierUp · The DMG Multiplier of the Tune Rupture DMG added"
@@ -162,15 +196,18 @@
     },
     "1602": {
       "S2.0": "8ea17f4bd5 multiplierUp · When Danjin attacks a target with Resonance Skil",
-      "S5.0": "e797fd8fe8 elementBonus · Danjin's Havoc DMG Bonus is increased by 15%, an"
+      "S5.0": "e797fd8fe8 elementBonus · Danjin's Havoc DMG Bonus is increased by 15%, an",
+      "SK0.0": "93cf1ae9ea dmgBonus · Danjin's damage dealt to targets marked with [In"
     },
     "1603": {
       "S3.1": "a1b08654db atkRatio · When in Budding Mode, Camellya's ATK is increase",
-      "S6.0": "ba1e035bfa multiplierUp · The DMG Multiplier of Forte Circuit's Sweet Drea"
+      "S6.0": "ba1e035bfa multiplierUp · The DMG Multiplier of Forte Circuit's Sweet Drea",
+      "SK0.0": "08cb4b6efa multiplierUp · - [Sweet Dream]: Increase the DMG Multiplier of "
     },
     "1606": {
       "S2.1": "ce068b729a elementBonus · Upon reaching the max stacks, it grants all Reso",
-      "SK0.0": "7ac4209bb4 atkFlat · For every 0.1% of Roccia's Crit. Rate over 50%, "
+      "SK0.0": "7ac4209bb4 atkFlat · For every 0.1% of Roccia's Crit. Rate over 50%, ",
+      "IH0.0": "88e6d939b0 atkRatio · Casting Resonance Skill or Heavy Attack increase"
     },
     "1607": {
       "S4.0": "e0855ef014 healingBonus · When in Mirage, Healing Bonus is increased by 25",
@@ -194,7 +231,7 @@
   "persisted": {
     "1102": {
       "S1.0": "68dca519b8 critRate · Basic Attack V increases Sanhua's Crit. Rate by ",
-      "S3.0": "69eb929bcf multiplierUp · Sanhua's damage dealt is increased by 35% agains",
+      "S3.0": "01be0a0e1d dmgBonus · Sanhua's damage dealt is increased by 35% agains",
       "S4.0": "3a2aaf754c multiplierUp · DMG of the next Heavy Attack Detonate within 5s ",
       "S5.0": "5991311153 critDmg · Crit. DMG of Forte Circuit Ice Burst is increase",
       "S6.0": "f08ee92eb6 atkRatio · After an Ice Prism or a Glacier is detonated, al",
@@ -297,7 +334,7 @@
       "SK0.0": "86ef4f1106 atkRatio · When Changli releases Heavy Attack [Flaming Sacr"
     },
     "1206": {
-      "S1.0": "2cda2fc366 multiplierUp · After casting Intro Skill Applaud for Me! or eac",
+      "S1.0": "a55cd35de7 dmgBonus · After casting Intro Skill Applaud for Me! or eac",
       "S2.0": "e698acd379 critRate · Casting Mid-air Attack and Returned from Ashes i",
       "S3.0": "78749928a1 multiplierUp · The DMG Multiplier of Returned from Ashes is inc",
       "S5.0": "4d969187a0 skillTypeBonus · Dealing Basic Attack DMG gives Brant 15% Basic A",
@@ -460,6 +497,8 @@
       "S2.0": "be375fb75b dmgBonus · Casting Intro Skill - Yo, It's Big Boomin' Time!",
       "S2.1": "cc488da595 amplify · When Resonators in the team inflict Hack - Shift",
       "S3.0": "1c9ece9204 multiplierUp · Rebecca's Resonance Liberation - Party 'til Dawn",
+      "S4.0": "258cacf3fb critDmg · Rebecca gains an additional 60% Stat Bonus incre",
+      "S4.1": "9dd9f52dc8 defIgnore · Rebecca gains an additional 60% Stat Bonus incre",
       "S5.0": "4270d63c29 skillTypeBonus · Rebecca gains 20% Basic Attack DMG Bonus for 8s ",
       "S6.0": "906eb0108e skillTypeBonus · Rebecca's Basic Attack DMG Bonus from every sour",
       "IH0.0": "fc43698122 atkRatio · ATK is increased by 10% for 12s when A Girl Gets",
@@ -515,7 +554,8 @@
       "S4.0": "5c5099e1fb multiplierUp · The damage of Resonance Skill Mist Bullets is in",
       "S5.0": "5d81dd58e3 elementBonus · In the Forte Circuit Mistcloak Dash state, Aalto",
       "S6.0": "4c0b48df80 critRate · Resonance Liberation Flower in the Mist now addi",
-      "S6.1": "3a8cb0486a multiplierUp · When Aalto's Heavy Attack passes through the Gat"
+      "S6.1": "16be9e917c dmgBonus · When Aalto's Heavy Attack passes through the Gat",
+      "SK0.0": "2436217c0b atkRatio · When bullets pass through the Gate of Quandary, "
     },
     "1404": {
       "S2.0": "bd383ac624 atkRatio · After casting Intro Skill Tactical Strike, Jiyan",
@@ -752,7 +792,8 @@
       "S2.0": "84bbfdea8e critRate · The Crit. Rate and Crit. DMG of Resonance Libera",
       "S2.1": "c69e7871a5 critDmg · The Crit. Rate and Crit. DMG of Resonance Libera",
       "S5.0": "9279f01fac multiplierUp · The damage of Forte Circuit Power Shift is incre",
-      "S6.0": "f1839171af skillTypeBonus · The damage of Taoqi's Basic Attack and Heavy Att"
+      "S6.0": "f1839171af skillTypeBonus · The damage of Taoqi's Basic Attack and Heavy Att",
+      "IH0.0": "0025a77d6a defRatio · While Resonance Skill Rocksteady Shield lasts, t"
     },
     "1602": {
       "S1.0": "2441ec8fcf atkRatio · When Danjin attacks a target with Resonance Skil",
@@ -762,7 +803,8 @@
       "S5.0": "e797fd8fe8 elementBonus · Danjin's Havoc DMG Bonus is increased by 15%, an",
       "S6.0": "65b759f36d atkRatio · Heavy Attack Chaoscleave increases the ATK of al",
       "IH0.0": "ed8fe82a5c multiplierUp · Damage of Resonance Skill Crimson Erosion trigge",
-      "IH1.0": "37733ea088 multiplierUp · After casting the Resonance Skill Sanguine Pulse"
+      "IH1.0": "37733ea088 multiplierUp · After casting the Resonance Skill Sanguine Pulse",
+      "SK0.0": "93cf1ae9ea dmgBonus · Danjin's damage dealt to targets marked with [In"
     },
     "1603": {
       "S1.0": "0c6b7360ca critDmg · Casting Intro Skill Everblooming increases Camel",
@@ -774,7 +816,8 @@
       "S6.0": "ba1e035bfa multiplierUp · The DMG Multiplier of Forte Circuit's Sweet Drea",
       "IH0.0": "cd27ba201d elementBonus · Gain 15% Havoc DMG Bonus.",
       "IH1.0": "951880ff07 skillTypeBonus · Gain 15% Basic DMG Bonus.",
-      "SK0.0": "08cb4b6efa multiplierUp · - [Sweet Dream]: Increase the DMG Multiplier of "
+      "SK0.0": "08cb4b6efa multiplierUp · - [Sweet Dream]: Increase the DMG Multiplier of ",
+      "SK0.1": "d64ffdde7f multiplierUp · Each Crimson Bud consumed additionally increases"
     },
     "1604": {
       "S1.0": "04ed71c570 skillTypeBonus · Resonance Skill DMG Bonus is increased by 30%.",

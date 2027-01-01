@@ -84,6 +84,7 @@ ADD_BUFF_TO_ADJACENT, ADD_BUFF_BY_STACK, PERIOD_ADD_TO_ADJACENT = 24, 28, 58
 GOAL_ADD_BUFF, GOAL_SPAWN_BULLET, GOAL_REMOVE_BUFF = 0, 1, 2
 BULLET_BUFFS_ON_VICTIM = '命中后对受击者应用GE的Id'
 REMOVE_IF_GIVER_LACKS_ANY, REMOVE_IF_GIVER_LACKS_ALL = 3, 4   # BuffAction types
+REMOVE_IF_HOLDER_LACKS_BUFF = 111   # EBuffActionType.RemoveBuffWhenVictimNotHasSomeBuff
 EXPIRY_EDGES = ('PrematureExpirationEffects', 'RoutineExpirationEffects', 'OverflowEffects')
 # A related row's effect/attribute config runs AS PART OF the holder buff
 # (BuffExtraEffectLibrary.vQo / WCC push the related configs beside the buff's
@@ -378,6 +379,22 @@ def giver_tags_of(row):
     return tags
 
 
+def seconds_of(row):
+    duration = (row.get('DurationMagnitude') or [None])[0]
+    return duration if duration and duration > 0 else None
+
+
+def lifetime_of(row, buffs):
+    """The buff's own duration, else that of the one buff its holder must keep (BuffAction 111)."""
+    if seconds_of(row) is not None:
+        return seconds_of(row)
+    for action in row.get('BuffAction') or []:
+        kind, *named = [part.strip() for part in str(action).split('#')]
+        if kind == str(REMOVE_IF_HOLDER_LACKS_BUFF) and len(named) == 1:
+            return seconds_of(buffs.get(int(named[0])) or {})
+    return None
+
+
 def grant_of(row, routes, buffs):
     effect = row.get('ExtraEffectID')
     grow = row.get('ExtraEffectParametersGrow1') or []
@@ -389,13 +406,12 @@ def grant_of(row, routes, buffs):
     else:
         return None
     scope, gates = gates_of(row)
-    duration = (row.get('DurationMagnitude') or [None])[0]
     grant = {
         'buffId': int(row['Id']),
         'kind': kind,
         'value': round(value, 6),
         'scope': scope,
-        'durationSeconds': duration if duration and duration > 0 else None,
+        'durationSeconds': lifetime_of(row, buffs),
         'stackLimit': int(row.get('StackLimitCount') or 1),
         'formationPolicy': int(row.get('FormationPolicy') or 0),
     }

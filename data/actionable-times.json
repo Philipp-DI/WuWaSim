@@ -2,12 +2,12 @@
   "_meta": {
     "source": "tools/extract/scan_bullet_timings.py + extract_timings.py — offline raw-asset parse (no FModel JSON export step)",
     "assetRoot": "docs-local/Role (user-provided, gitignored — not redistributed)",
-    "generatedAt": "2026-12-31T21:36:13.669Z",
+    "generatedAt": "2027-01-01T10:46:25.155Z",
     "hitMapHash": "4ebbd86351f30097cba82f8ef7df72adbd62eb3203d16943d73db33ae9cb3f9a",
     "join": "Two routes, in precedence order, both keyed on the hitMap[rid][skillKey] BinData damage id. route=\"bulletChain\": damage id -> the bullet(s) applying it (bullet table 伤害ID/多伤害ID, transitively through child bullets) -> the animation whose notify fires that bullet. Exact id identity at every hop, and it resolves to the ONE animation producing this exact damage instance. route=\"skillRow\": the older DT_SkillInfo join -- raw resonator id from the hit id's own leading 4 digits (not assumed equal to rid, see Rover), exact-prefix match against that resonator's row ids (a tie goes to the row whose genre is the key's damage type, else it is refused), then the row's merged montages. Coarser (distinct abilities often share one row, so they share one number), so it is only the fallback. sourceResonatorId is present on a skillRow entry only when it differs from the dataset's own rid.",
     "routeCounts": {
       "bulletChain": 1164,
-      "skillRow": 39,
+      "skillRow": 41,
       "breakWeakness": 63
     },
     "stepDurationRule": "stepDuration is the montage-derived length of the step, and stepDurationRule NAMES the marker it came from: \"nextAtt\" (TsAnimNotifyStateNextAtt opening -- the only rung that is a measurement of when the player may act), then \"skillEnd\" (TsAnimNotifyEndSkill), \"idleReturn\" (TsAnimNotifyFightStand), and finally \"sequenceLength\", the montage's authored length INCLUDING the idle-return tail, which is not a duration at all and is only defensible for a phase montage that has no tail. The rule ships beside the number because the previous single name (actionableAt) made the weakest rung indistinguishable from the strongest. Negative raw offsets clamp to 0. Damage is NOT part of this: see damageAt / resolvesAt.",
@@ -29849,6 +29849,58 @@
         "route": "breakWeakness",
         "provenance": "extracted",
         "weaponMatched": true
+      },
+      "heavy_twin_mountains": {
+        "stepDuration": 1.0031,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 1.0031,
+        "nextAttDuration": 0.8324,
+        "skillEndAt": 1.8027,
+        "idleReturnAt": null,
+        "sequenceLength": 27.799999,
+        "staminaCost": 20,
+        "interruptLevel": 3,
+        "hitTimes": [
+          0.4372
+        ],
+        "hitCount": 1,
+        "sourceSkillId": "1307013",
+        "sourceSkillName": "普攻-重击2-AA",
+        "sourceSkillGenre": "heavy",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
+      },
+      "heavy_twin_thunders": {
+        "stepDuration": 1.0028,
+        "stepDurationRule": "nextAtt",
+        "freezeTime": null,
+        "nextAttAt": 1.0028,
+        "nextAttDuration": 0.8317,
+        "skillEndAt": 1.7704,
+        "idleReturnAt": null,
+        "sequenceLength": 27.799999,
+        "staminaCost": 20,
+        "interruptLevel": 3,
+        "hitTimes": [
+          0.4338
+        ],
+        "hitCount": 1,
+        "sourceSkillId": "1307014",
+        "sourceSkillName": "普攻-重击2-BB",
+        "sourceSkillGenre": "heavy",
+        "freezeClass": "minor",
+        "hitStopSeconds": null,
+        "hitStopReason": "noMontage",
+        "perHitTimes": null,
+        "perHitTimeReason": "noMontage",
+        "route": "skillRow",
+        "provenance": "extracted"
       }
     },
     "1308": {

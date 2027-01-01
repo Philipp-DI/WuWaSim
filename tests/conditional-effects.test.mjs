@@ -460,20 +460,19 @@ const isUncond = e => e.window ? e.window.type === 'always' : (e.conditionKind =
         ignoreEffects.every(({ effect }) => effect.skillKeys?.length || effect.teamWide || stateGated(effect)));
 
     // Rebecca's pair is the worked case for the state-gated route, and the two
-    // halves must stay MUTUALLY EXCLUSIVE — her kit gives Huntress the Crit. DMG
-    // and Guts the DEF ignore, so a build can never hold both from the stances
-    // themselves (her "A Girl Gets What She Wants!" window, which grants both at
-    // once for 12s, is a separate mechanic and deliberately unmodelled).
+    // halves stay on DIFFERENT states — her kit gives Huntress the Crit. DMG and
+    // Guts the DEF ignore. Each bonus is its own state because "A Girl Gets What
+    // She Wants!" grants both at once for 12s (#150).
     const rebecca = d.resonators.find(resonator => resonator.id === 1308);
     const stanceEffects = (rebecca?.skillNodeEffects ?? []).flatMap(node => node.effects ?? [])
         .filter(effect => effect.window?.type === 'stateBound');
     const byState = new Map(stanceEffects.map(effect => [effect.window.state, effect]));
     assert('Rebecca\'s Huntress stance grants Crit. DMG, gated on that state',
-        byState.get('huntress mode')?.stat === 'critDmg'
-        && Math.abs(byState.get('huntress mode')?.value - 0.30) < 1e-9);
+        byState.get('huntress bonus')?.stat === 'critDmg'
+        && Math.abs(byState.get('huntress bonus')?.value - 0.30) < 1e-9);
     assert('Rebecca\'s Guts stance grants a DEF ignore, gated on that state',
-        byState.get('guts mode')?.stat === 'defIgnore'
-        && Math.abs(byState.get('guts mode')?.value - 0.15) < 1e-9);
+        byState.get('guts bonus')?.stat === 'defIgnore'
+        && Math.abs(byState.get('guts bonus')?.value - 0.15) < 1e-9);
     assert('her two stance bonuses are gated on DIFFERENT states',
         byState.size === 2);
     assert('`needsScope` is consumed by the scoping pass, never shipped',

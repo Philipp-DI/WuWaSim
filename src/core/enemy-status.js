@@ -26,7 +26,7 @@
  * Conservative by design: a status nobody in the team inflicts is simply absent.
  */
 
-import { inflictsStatus } from './triggerability.js';
+import { inflictsStatus, inflictsTuneShifting } from './triggerability.js';
 import { computeResMult } from './formula.js';
 import { unlockedEffects, resolveChainInherentContext } from './buffs.js';
 import { targetModApplies } from './buffs/external-buffs.js';
@@ -369,21 +369,22 @@ export function capRaiseWindowsFromSteps(steps, resonatorId, chainLevel = 0) {
  * not only her own instances (maintainer, 2026-10-03), so it is a window on the
  * enemy timeline like a cap raise, and it pays whoever applied the stack.
  *
- * Only a STATE-bound status-lane amplify is produced. Cartethyia SK0.0 (Aero
- * Erosion, 12s after her Liberation) is the other status-lane amplify, and its
- * kit gates it on Mandate of Divinity, which is not modelled: producing it from
- * its seconds window would pay it unconditionally (maintainer, 2026-12-06).
+ * Only a STATE-bound status-lane amplify is produced. Cartethyia's Mandate of
+ * Divinity (#135) is the other one: its buff sits on the ENEMY and asks only
+ * that the damage be Aero Erosion's (1409201012), so it too pays every applier.
+ * It also shortens the status's tick period (`tickIntervalChange`, 1409201022).
  *
  * A window runs to the state's own timer when one is running (`expiresAt`), so
  * her 30s grace after Letting It Go keeps paying teammates after she swaps
- * out; otherwise to the state's last active step.
+ * out; otherwise to the state's last active step. A state a cast ended early
+ * (Blade of Howling Squall) ends there, whatever its timer had left.
  *
  * @param {Array<{name, gameStart, gameEnd, expiresAt}>} stateWindows — the member's
  *        deriveStateWindows output, read on its segment-local GAME time
  * @param {object} build     — chain level + resonanceMode
  * @param {object} resonator — dataset entry
  * @param {number} [offset=0] — segment start in team time (game time)
- * @returns {Array<{status, amount, start, end, source}>}
+ * @returns {Array<{status, amount, tickIntervalChange, start, end, source}>}
  */
 export function statusAmplifyWindows(stateWindows, build, resonator, offset = 0) {
     const out = [];
@@ -392,11 +393,17 @@ export function statusAmplifyWindows(stateWindows, build, resonator, offset = 0)
         if (!isStateBoundStatusAmplify(effect, mode)) continue;
         for (const window of stateWindows ?? []) {
             if (!stateActive(new Set([window.name]), effect.window.state)) continue;
-            out.push({ status: effect.statusGrant, amount: effect.value, start: window.gameStart + offset,
-                end: (window.expiresAt ?? window.gameEnd) + offset, source: `${resonator.id}:${key}` });
+            out.push({ status: effect.statusGrant, amount: effect.value, tickIntervalChange: effect.tickIntervalChange ?? 0,
+                start: window.gameStart + offset, end: stateEndTime(window) + offset, source: `${resonator.id}:${key}` });
         }
     }
     return out;
+}
+
+// A state outlives its segment to its timer, unless something consumed it first.
+function stateEndTime(window) {
+    if (window.endReason === 'consumed') return Math.min(window.expiresAt ?? Infinity, window.gameEnd);
+    return window.expiresAt ?? window.gameEnd;
 }
 
 function isStateBoundStatusAmplify(effect, mode) {
@@ -410,15 +417,27 @@ function isStateBoundStatusAmplify(effect, mode) {
  * does everywhere else.
  */
 export function statusAmplifyAt(amplifies, status, time) {
+    let total = 0;
+    for (const window of liveBySource(amplifies, status, time).values()) total += window.amount;
+    return total;
+}
+
+/** A status's tick period as read at `time`. */
+function tickIntervalAt(amplifies, status, time) {
+    let rate = 1;
+    for (const window of liveBySource(amplifies, status, time).values()) rate += window.tickIntervalChange ?? 0;
+    return NEGATIVE_STATUS_DEFS[status].tickIntervalS * rate;
+}
+
+/** source → its strongest window live at `time`. */
+function liveBySource(amplifies, status, time) {
     const bySource = new Map();
     for (const window of amplifies ?? []) {
         if (window.status !== status) continue;
         if (time < window.start - SAME_TIME_TOLERANCE || time > window.end + SAME_TIME_TOLERANCE) continue;
-        bySource.set(window.source, Math.max(bySource.get(window.source) ?? 0, window.amount));
+        if (!(bySource.get(window.source)?.amount >= window.amount)) bySource.set(window.source, window);
     }
-    let total = 0;
-    for (const amount of bySource.values()) total += amount;
-    return total;
+    return bySource;
 }
 
 /**
@@ -1319,7 +1338,7 @@ export function burstInstants(timeline, status, rules) {
     return out;
 }
 
-export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset = null, burstRules = null) {
+export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset = null, burstRules = null, amplifies = []) {
     const out = [];
     if (!timeline || !(endTime > 0)) return out;
 
@@ -1340,8 +1359,12 @@ export function resolveStatusOverTimeDamage(timeline, endTime, damageOf, dataset
             }
         } else if (def.damageOnTick && def.tickIntervalS > 0) {
             // Periodic ticks, from the first application to the end of the fight.
+            // The client times the next tick by the period it holds, then reads the period again (#135).
             const first = applications[0].t;
-            for (let time = first + def.tickIntervalS; time <= endTime + SAME_TIME_TOLERANCE; time += def.tickIntervalS) {
+            let period = tickIntervalAt(amplifies, status, first);
+            for (let time = first + period, next; time <= endTime + SAME_TIME_TOLERANCE; time = next) {
+                next = time + period;
+                period = tickIntervalAt(amplifies, status, time);
                 const stacks = timeline.statusStacksAt(status, time);
                 if (stacks <= 0) continue;
                 const applicator = timeline.instanceOwnerAt(status, time);
@@ -1495,7 +1518,10 @@ export function statusesInflictedBy(resonator, dataset, resonanceMode = null) {
     for (const key of STATUS_KEYS) {
         const wantElement = NEGATIVE_STATUS_DEFS[key]?.element;
         if (wantElement && ELEMENT_ID_BY_NAME[wantElement] !== resonator?.element) continue;
-        if (inflictsStatus(resonator, dataset, statusSpaceForm(key))) out.add(key);
+        const inflicts = NEGATIVE_STATUS_DEFS[key]?.gatingOnly
+            ? inflictsTuneShifting(resonator, statusSpaceForm(key), resonanceMode)
+            : inflictsStatus(resonator, dataset, statusSpaceForm(key));
+        if (inflicts) out.add(key);
     }
     return out;
 }
@@ -1566,9 +1592,11 @@ export const STATUS_APPLY_RULES = Object.freeze({
         durationS: 24,
         keys: ['forte_heavy_flashing_thunder_spell_harmony'],
     }],
-    1210: [{
-        status: 'fusion_burst',
-        mode: 'fusion_burst',
+    // Both Resonance Modes state the one list: "inflict [Tune Rupture - Shifting]/[Fusion Burst] when
+    // the following skills deal damage" (#136).
+    1210: ['fusion_burst', 'tune_rupture'].flatMap(status => [{
+        status,
+        mode: status,
         stacks: 1,
         icdSeconds: 3,
         keys: ['basic_aemeath_3', 'basic_aemeath_4', 'skill_mech_3', 'skill_mech_4',
@@ -1586,15 +1614,15 @@ export const STATUS_APPLY_RULES = Object.freeze({
         // every other application matched the Forte list exactly. Both gates are
         // the kit's own — S3 grants it, [Instant Response] scopes it — and both
         // are real: at S2 the Heavy applies nothing at all.
-        status: 'fusion_burst',
-        mode: 'fusion_burst',
+        status,
+        mode: status,
         minChain: 3,
         state: 'Instant Response',
         stacks: 1,
         icdSeconds: 3,
         keys: ['heavy_aemeath_charged_i', 'heavy_aemeath_charged_ii',
             'heavy_mech_charged_i', 'heavy_mech_charged_ii'],
-    }],
+    }]),
 });
 
 /**
@@ -1684,8 +1712,28 @@ export function applicationsFromSteps(steps, inflicted, applicatorId, applicator
     return out;
 }
 
+// One mark's strip on the status board (`soloStatusDamage`).
+function markLaneOf({ entry, mark }, { steps, simSteps, instances, toRealTime, heldThrough }) {
+    const perStep = Object.fromEntries(steps.map(step => [step.index, mark.heldAt(step.startTime)]));
+    return {
+        status: entry.mark.fromStatus,
+        label: entry.mark.name,
+        isMark: true,
+        applications: mark.events.length,
+        firstAt: toRealTime(mark.events[0].t),
+        lastAt: simSteps[simSteps.length - 1].endTime,
+        activeUntil: heldThrough(perStep) ?? simSteps[simSteps.length - 1].endTime,
+        peakStacks: Math.max(0, ...Object.values(perStep), ...mark.consumedAt.map(time => mark.stacksAt(time))),
+        stacksByStepIndex: perStep,
+        consumedAt: mark.consumedAt.map(time => ({ t: toRealTime(time), stacks: mark.stacksAt(time) })),
+        cap: entry.markCap,
+        damage: instances.filter(instance => instance.kind === 'affliction')
+            .reduce((sum, instance) => sum + instance.damage, 0),
+    };
+}
+
 // The real time of a game-time instant, for display. A step's freeze sits at its start, as in hitWindowTime.
-function realTimeAt(steps, gameTime) {
+export function realTimeAt(steps, gameTime) {
     const step = steps.find(candidate => candidate.gameStartTime < gameTime - SAME_TIME_TOLERANCE
         && candidate.gameEndTime >= gameTime - SAME_TIME_TOLERANCE);
     return step ? step.endTime - (step.gameEndTime - gameTime) : gameTime;
@@ -1715,9 +1763,10 @@ function realTimeAt(steps, gameTime) {
  * @param {object} args.dataset
  * @param {object} args.target
  * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output for this rotation
+ * @param {{entry, mark}|null} [args.trail] — a mark that is no status's own (rupturous-trail.js)
  * @returns {{ instances: Array<object>, total: number, gaps: Array<object> }}
  */
-export function soloStatusDamage({ steps: simSteps, build, resonator, dataset, target, amplifies }) {
+export function soloStatusDamage({ steps: simSteps, fieldSteps = [], build, resonator, dataset, target, amplifies, trail = null }) {
     const empty = { instances: [], total: 0, gaps: [] };
     if (!simSteps?.length || !resonator || !target) return empty;
     const steps = simSteps.map(step => ({ ...step, startTime: step.gameStartTime, endTime: step.gameEndTime }));
@@ -1727,18 +1776,21 @@ export function soloStatusDamage({ steps: simSteps, build, resonator, dataset, t
     const level = build?.level ?? DEFAULT_RESONATOR_LEVEL;
     const chain = build?.chain ?? 0;
     const inflicted = statusesInflictedBy(resonator, dataset, build?.resonanceMode ?? null);
-    const applications = applicationsFromSteps(steps, inflicted, resonatorId, level,
+    // A field's hits apply and trigger like any cast's, but bound no display step.
+    const hitSteps = [...steps, ...fieldSteps.map(step => ({ ...step, startTime: step.gameStartTime, endTime: step.gameEndTime }))]
+        .sort((left, right) => left.startTime - right.startTime);
+    const applications = applicationsFromSteps(hitSteps, inflicted, resonatorId, level,
         statusApplyRules(resonatorId, build?.resonanceMode ?? null, dataset, chain));
 
     // Cap raises this rotation arms on its own enemy — same three kinds and the
     // same order as the team path, just with a roster of one.
-    const gates = capRaiseGateWindows(steps, resonatorId, chain);
+    const gates = capRaiseGateWindows(hitSteps, resonatorId, chain);
     const capRaises = [
-        ...capRaiseWindowsFromSteps(steps, resonatorId, chain),
+        ...capRaiseWindowsFromSteps(hitSteps, resonatorId, chain),
         ...capRaiseWindowsFromInflicts(applications, [{ resonatorId, chain }], gates),
     ];
     const { timeline, instances } = resolveEnemyStatusDamage({
-        applications, capRaises, amplifies, roster: [{ build: { ...build, resonatorId }, steps }], target, dataset,
+        applications, capRaises, amplifies, roster: [{ build: { ...build, resonatorId }, steps: hitSteps }], target, dataset,
         endTime: steps[steps.length - 1].endTime ?? 0,
     });
     instances.sort((left, right) => left.t - right.t);
@@ -1827,29 +1879,12 @@ export function soloStatusDamage({ steps: simSteps, build, resonator, dataset, t
     // watching only the Fusion Burst count makes that read as if nothing was
     // spent. Its consumptions are marked so the trade is visible.
     const entry = afflictionTriggerFor(resonatorId, chain, build?.resonanceMode ?? null);
-    if (entry?.mark?.name) {
-        const mark = markEventsFor(timeline, steps, entry, entry.keys);
-        const perStep = Object.fromEntries(
-            steps.map(step => [step.index, mark.heldAt(step.startTime)]));
-        const counts = Object.values(perStep);
-        if (mark.events.length > 0) {
-            stackTimelines.push({
-                status: entry.mark.fromStatus,
-                label: entry.mark.name,
-                isMark: true,
-                applications: mark.events.length,
-                firstAt: toRealTime(mark.events[0].t),
-                lastAt: simSteps[simSteps.length - 1].endTime,
-                activeUntil: heldThrough(perStep) ?? simSteps[simSteps.length - 1].endTime,
-                peakStacks: Math.max(0, ...counts,
-                    ...mark.consumedAt.map(time => mark.stacksAt(time))),
-                stacksByStepIndex: perStep,
-                consumedAt: mark.consumedAt.map(time => ({ t: toRealTime(time), stacks: mark.stacksAt(time) })),
-                cap: entry.markCap,
-                damage: instances.filter(instance => instance.kind === 'affliction')
-                    .reduce((sum, instance) => sum + instance.damage, 0),
-            });
-        }
+    const markLanes = [
+        ...(entry?.mark?.name ? [{ entry, mark: markEventsFor(timeline, steps, entry, entry.keys) }] : []),
+        ...(trail ? [trail] : []),
+    ];
+    for (const lane of markLanes) {
+        if (lane.mark.events.length > 0) stackTimelines.push(markLaneOf(lane, { steps, simSteps, instances, toRealTime, heldThrough }));
     }
 
     return {
@@ -1917,6 +1952,8 @@ function withOwnerTargetMods(target, status, step) {
  * @param {StatusApplication[]} args.applications — in the order they were recorded
  * @param {Array<object>} args.capRaises — in the order they were recorded
  * @param {Array<object>} [args.amplifies] — statusAmplifyWindows output, any member's
+ * @param {Array<object>} [args.extraInstanceWindows] — spans in which an application deals its owner one
+ *        more instance at a fixed multiplier: {status, multiplier, ownerId, ownerLevel, anyApplicator, start, end}
  * @param {Array<{build: object, steps: Array}>} args.roster — each member's build and steps;
  *        a step's `targetContext` / `targetEffects` (sim.js) feed its owner's instances
  * @param {object} args.target
@@ -1926,9 +1963,9 @@ function withOwnerTargetMods(target, status, step) {
  * @param {object} args.dataset
  * @param {number} args.endTime — where ticks stop
  * @returns {{ timeline: object, instances: Array<object> }} instances unsorted:
- *          stack hits in application order, then ticks and bursts, then afflictions
+ *          stack hits in application order, then ticks and bursts, then afflictions, then extra instances
  */
-export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], roster, target, targetAt = () => target,
+export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = [], extraInstanceWindows = [], roster, target, targetAt = () => target,
     dataset, endTime }) {
     const keepStacksOnTick = tickStackKeepers(roster.map(({ build }) => build));
     const stepsByOwner = new Map(roster.map(({ build, steps }) => [build.resonatorId, steps ?? []]));
@@ -1940,6 +1977,7 @@ export function resolveEnemyStatusDamage({ applications, capRaises, amplifies = 
         ...stackHitInstances(applications, capRaises, keepStacksOnTick, pricingContext),
         ...tickAndBurstInstances(roster, endTime, pricingContext),
         ...afflictionInstances(roster, pricingContext),
+        ...extraInstances(applications, extraInstanceWindows, pricingContext),
     ];
     return { timeline, instances };
 }
@@ -1975,7 +2013,7 @@ function tickAndBurstInstances(roster, endTime, { timeline, amplifies, instanceT
             reseedBy: { applicatorId: build.resonatorId, applicatorLevel: build.level ?? DEFAULT_RESONATOR_LEVEL } })));
     return resolveStatusOverTimeDamage(timeline, endTime, (status, stacks, atkLv, time, ownerId) =>
         computeNegativeStatusDamage({ status, stacks, atkLv, target: instanceTarget(status, ownerId, time), dataset,
-            amplify: statusAmplifyAt(amplifies, status, time) }), dataset, burstRules);
+            amplify: statusAmplifyAt(amplifies, status, time) }), dataset, burstRules, amplifies);
 }
 
 // A member's cast consuming a mark, at that kit's own multiplier, owned by the caster (Aemeath's Seraphic Duet).
@@ -1985,6 +2023,16 @@ function afflictionInstances(roster, { timeline, instanceTarget, dataset }) {
             (status, multiplier, atkLv, time) => computeAfflictionDamage({ status, multiplier, atkLv,
                 target: instanceTarget(status, build.resonatorId, time), dataset }))
             .map(instance => ({ ...instance, kind: 'affliction' })));
+}
+
+// One instance per application inside a window, dealt by the window's owner (Hiyuki's 2 Snow Rust, #161).
+function extraInstances(applications, windows, { amplifies, instanceTarget, dataset }) {
+    return windows.flatMap(({ status, multiplier, ownerId, ownerLevel, anyApplicator, start, end }) => applications
+        .filter(application => application.status === status && (anyApplicator || application.applicatorId === ownerId)
+            && application.t >= start - SAME_TIME_TOLERANCE && application.t <= end + SAME_TIME_TOLERANCE)
+        .map(({ t }) => ({ status, t, multiplier, kind: 'extra', applicatorId: ownerId,
+            damage: (1 + statusAmplifyAt(amplifies, status, t))
+                * computeAfflictionDamage({ status, multiplier, atkLv: ownerLevel, target: instanceTarget(status, ownerId, t), dataset }) })));
 }
 
 // A stack-losing status (Electro Flare, #36), per the game's tick handler: a tick deals damage, then removes

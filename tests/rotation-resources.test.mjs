@@ -100,7 +100,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
                 [def, ...Object.values(def.chainOverrides ?? {})].some(({ gains, gainsAtStart }) => Object.keys({ ...gains, ...gainsAtStart }).length > 0)
                 || Object.keys(resourceDefsForResonator(Number(idString), dataset, 6).find(entry => entry.name === def.name)?.hitGains ?? {}).length > 0
                 || def.tick?.period > 0 || !!def.onDamage || !!def.onEchoCast
-                || [def.fromConsumed, def.gainOnSpend].some(link => link && defs.some(source => source.name === link.gauge)));
+                || [def.fromConsumed, def.gainOnSpend].some(link => link && defs.some(source => [source.name, source.onFull?.name].includes(link.gauge))));
             for (const key of [...(def.onDamage ?? []).flatMap(rule => rule.skillKeys ?? []),
                 ...Object.values(def.chainOverrides ?? {}).flatMap(({ gains, gainsAtStart, spendAll }) => [...Object.keys({ ...gains, ...gainsAtStart }), ...(spendAll ?? [])])]) {
                 assert(`RESOURCE_DEFS ${idString} '${def.name}': key '${key}' exists`, !!skillMap[key]);
@@ -177,7 +177,7 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         resonatorsWithGauges.length >= 55);
     for (const resonator of resonatorsWithGauges) {
         const channels = resourceDefsForResonator(resonator.id, dataset)
-            .filter(def => def.channel != null).map(def => def.channel);
+            .flatMap(def => [def.channel, def.onFull?.channel]).filter(channel => channel != null);
         assert(`${resonator.id}: every extracted channel resolves to exactly one gauge`,
             resonator.gauges.every(gauge => channels.filter(channel => channel === gauge.channel).length === 1));
     }
@@ -275,6 +275,61 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         camellya.find(def => def.name === 'Crimson Pistil')?.cap === 100);
     assert('Camellya: Crimson Bud is defined, capped at 10, 15s per Bud',
         camellya.find(def => def.name === 'Crimson Bud')?.cap === 10);
+
+    // What the two gauges pay (#156). No Pistils enter with the rotation, so no Bud precedes the first Ephemeral.
+    const resonator = dataset.resonators.find(entry => entry.id === 1603);
+    const cast = (rotation, chain = 0) => simulateRotation({ dataset, target: { level: 90, atkLv: 90, resistances: {} },
+        build: { ...createBuild(resonator), chain, rotation } }).steps;
+    const SPEND_ALL = ['skill_blazing_waltz', 'skill_blazing_waltz', 'skill_blazing_waltz', 'skill_blazing_waltz'];
+    const bare = cast(['skill_vining_waltz_1'])[0].stepDamage;
+    const scaleAfter = (rotation) => cast([...rotation, 'forte_heavy_ephemeral', 'skill_vining_waltz_1']).at(-1).stepDamage / bare;
+    const noBuds = scaleAfter([]), tenBuds = scaleAfter(['intro', ...SPEND_ALL]);
+    assert(`Sweet Dream pays 50 %, and 5 % more per Crimson Bud the Ephemeral consumed (${noBuds}, ${tenBuds})`,
+        Math.abs(noBuds - 1.5) < 1e-9 && Math.abs(tenBuds - 2) < 1e-9);
+    const drained = cast(['forte_heavy_ephemeral', ...SPEND_ALL, 'skill_vining_waltz_1'], 3);
+    assert('Budding Mode ends once her hits have consumed the last Crimson Pistil, and Sweet Dream and S3 end with it',
+        drained[3].states.includes('budding mode') && !drained.at(-1).states.includes('budding mode')
+        && Math.abs(drained.at(-1).stepDamage - cast(['skill_vining_waltz_1'], 3)[0].stepDamage) < 1e-9);
+    const concerto = (rotation) => simulateRotation({ dataset, target: { level: 90, atkLv: 90, resistances: {} },
+        build: { ...createBuild(resonator), rotation } }).energyTrace.at(-1).rawConcertoGen;
+    assert(`30 Crimson Pistils consumed recover 12 Concerto (${concerto(['skill_blazing_waltz'])} → ${concerto(['intro', 'skill_blazing_waltz'])})`,
+        Math.abs(concerto(['intro', 'skill_blazing_waltz']) - concerto(['skill_blazing_waltz']) - 12) < 1e-9);
+}
+
+// ── Rebecca's Hot Hand and A Girl Gets What She Wants! (#150) ───────────────
+{
+    const REBECCA = 1308, WANTS = 'a girl gets what she wants!';
+    const resonator = dataset.resonators.find(entry => entry.id === REBECCA);
+    const TO_GUTS = 'skill_it_s_big_boomin_time', TO_HUNTRESS = 'skill_come_n_get_me', HEAVY = 'forte_heavy_rat_tat_tat_huntress';
+    const buildOf = (chain, rotation) => ({ ...setChain(createBuild(resonator), chain), id: REBECCA, rotation });
+    const run = (chain, rotation) => simulateRotation({ build: buildOf(chain, rotation), dataset, target: DEFAULT_TARGET });
+    const grants = (sim) => sim.stateWindows.filter(window => window.name === WANTS);
+
+    const filler = Array(60).fill('basic_huntress_1');   // 0.44 s each
+    const sim = run(0, [TO_GUTS, 'basic_guts_1', TO_HUNTRESS, ...filler, TO_GUTS]);
+    const [first, second] = grants(sim);
+    assert('Hot Hand is full as the fight opens, so her first switch grants the double bonus for 12 s',
+        Math.abs(first.expiresAt - sim.steps[0].gameEndTime - 12) < 1e-9);
+    assert('a switch inside it grants nothing, and the next full gauge is 24 s after the grant at the earliest',
+        grants(sim).length === 2 && second.startStep === sim.steps.length - 1
+        && sim.steps.at(-1).gameStartTime > first.expiresAt + 12);
+    assert('12 s of regeneration short, a switch grants nothing',
+        grants(run(0, [TO_HUNTRESS, ...filler.slice(0, 49), TO_GUTS])).length === 1);
+    assert('an enhanced Heavy Attack brings 40 points, and with them the next grant forward',
+        grants(run(0, [TO_HUNTRESS, ...filler.slice(0, 45), HEAVY, TO_GUTS])).length === 2);
+
+    const perHit = (chain, rotation) => run(chain, rotation).steps.at(-1).resolved.hits[0].result.breakdown;
+    const both = perHit(0, [TO_GUTS, 'basic_guts_1']), bothAtS4 = perHit(4, [TO_GUTS, 'basic_guts_1']);
+    assert(`in Guts she keeps the Huntress Crit. DMG while it lasts, 60 % more of both at S4 (${both.critDmg}, ${bothAtS4.critDmg})`,
+        Math.abs(both.critDmg - run(0, []).stats.critDmg - 0.3) < 1e-9 && Math.abs(bothAtS4.critDmg - run(4, []).stats.critDmg - 0.48) < 1e-9);
+
+    // Benched, it refills: her second turn's Intro grants it again.
+    const builds = [buildOf(0, ['basic_guts_1']), { ...createBuild(dataset.resonators.find(entry => entry.id === 1102)), id: 1102, rotation: Array(60).fill('basic_1') }];
+    const team = simulateTeamRotation({ team: { slots: [REBECCA, 1102] }, resolveBuild: id => builds.find(build => build.id === id), dataset,
+        target: DEFAULT_TARGET, passCount: 3 });
+    const turns = team.segments.filter(segment => segment.resonatorId === REBECCA && segment.kind === 'rotation');
+    assert('off the field the gauge refills, so each later Intro grants it and her turn starts inside it',
+        turns.length === 3 && turns.slice(1).every(segment => segment.steps[0].states.includes(WANTS)));
 }
 
 // ── Changli's Enflamement, end to end on her real reference rotation ────────

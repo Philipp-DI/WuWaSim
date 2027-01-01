@@ -12,6 +12,7 @@
  * `targetMods` is what it reads as `targetContext`.
  */
 import { weaponConditionalContribution, sonataConditionalContribution } from './buffs/conditional-buffs.js';
+import { statusesInflictedBy } from './enemy-status.js';
 
 // Conditional amplify → per-hit amplify scopes ({ scope: {type:'element',
 // elementId} | {type:'skillType', skillType}, value }). amplifyByElement/Type
@@ -33,7 +34,8 @@ export function amplifyScopesOf(contribution) {
 function weaponContribution(build, dataset, resonator, enemyStatuses) {
     const weapon = build?.weapon;
     const weaponDef = weapon ? dataset?.weapons?.find(candidate => candidate.id === weapon.id) : null;
-    return weaponConditionalContribution(weaponDef, weapon?.rank ?? 1, resonator, dataset, enemyStatuses);
+    return weaponConditionalContribution(weaponDef, weapon?.rank ?? 1, resonator, dataset, enemyStatuses,
+        statusesInflictedBy(resonator, dataset, build?.resonanceMode ?? null));
 }
 
 export function staticHitInputs({ build, dataset, enemyStatuses = null }) {

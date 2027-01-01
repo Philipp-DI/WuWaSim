@@ -44,12 +44,17 @@
  * @param {{start: number[], end: number[]}} [stepTimes] — per-step start/end
  *        time in seconds from rotation start; required for exit.mode 'seconds'
  *        to actually expire (omit only when timing doesn't matter — see below)
- * @param {Set<string>|null} [carriedStates] — the `carriesAcrossSegments`
- *        states the previous segment ended in; null starts from defaults
- * @returns {{ activeAt: Array<Set<string>>, states: string[], endStates: Set<string> }}
+ * @param {Map<string, {expiresAt, usesLeft, inGrace}>|null} [carriedStates] — the
+ *        `carriesAcrossSegments` states the previous segment ended in, their
+ *        timers on THIS rotation's clock; null starts from defaults
+ * @param {{ gaugeEmptiedAt?: Map<string, number[]>, gaugeOpenings?: Map<string, Set<number>> }} [gauges] —
+ *        what a gauge decides: see exit.onGaugeEmpty and enter.onGaugeFull
+ * @returns {{ activeAt: Array<Set<string>>, states: string[], endStates: Map<string, object> }}
  *          activeAt[i] = Set of state names active at step i;
+ *          enteredByStep[i] = the states step i entered;
  *          states = the list of defined state names (lowercased);
- *          endStates = the carried states active after the last step
+ *          endStates = the carried states active after the last step, in the
+ *          shape `carriedStates` takes
  *
  * StateDef shape:
  *   {
@@ -60,13 +65,23 @@
  *                                      e.g. Denia's "Entropy Shift states")
  *     initiallyActive?: boolean      — active from step 0 (default stances)
  *     carriesAcrossSegments?: boolean — the next team segment starts in the
- *                                      state this one ended in (time-independent
- *                                      exits only; the rest reset, #134)
+ *                                      state this one ended in, its timer having
+ *                                      run on through the time off the field
+ *     secondsFromChain?: { chain, seconds } — the exit timer from that chain level on
  *     castsIntro?: string            — the Intro key cast on swap-in while in it
- *     enter:  { keys?: string[], types?: string[] }   — what activates it
+ *     enter:  { keys?: string[], types?: string[], whileIn?: string, atCastStart?: boolean, onGaugeFull?: string } — what activates it;
+ *                                      with whileIn, only on a step that state is active at;
+ *                                      onGaugeFull: only on a step that opened that gauge's window
+ *                                      (`gaugeOpenings`, rotation-resources.js computeResourceOpenings);
+ *                                      atCastStart: entered before the cast, so its timer runs from the cast's start
  *     exit:   { mode: 'persist'|'consumedBy'|'duration'|'seconds'|'consumedByThenSeconds'|'secondsOrConsumedBy',
  *               keys?: string[], types?: string[], steps?: number, seconds?: number }
  *   }
+ *
+ * exit.onGaugeEmpty (any mode): the named gauge running dry after the state was
+ * entered ends it too, from the next step on. `gaugeEmptiedAt` supplies the times
+ * (rotation-resources.js computeResourceEmptiedAt); that gauge's own walk must not
+ * read the state.
  *
  * exit.mode 'secondsOrConsumedBy': whichever comes FIRST ends the state — the
  * real-time expiry (like 'seconds') or a listed key/type being cast (like
@@ -108,7 +123,7 @@ function recordActiveStates(runtime, active, expiresAt) {
     }
 }
 
-export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = null, carriedStates = null) {
+export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = null, carriedStates = null, { gaugeEmptiedAt = null, gaugeOpenings = null } = {}) {
     const rot = Array.isArray(rotation) ? rotation : [];
     const defs = Array.isArray(stateDefs) ? stateDefs : [];
     const activeAt = rot.map(() => new Set());
@@ -116,7 +131,8 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
     // a state that outlives the rotation (Lucilla's 30s grace after Letting It
     // Go) still ends at a known time, which the step-sampled set cannot show.
     const expiresAtByStep = rot.map(() => ({}));
-    if (defs.length === 0) return { activeAt, expiresAtByStep, states: [], endStates: new Set() };
+    const enteredByStep = rot.map(() => []);
+    if (defs.length === 0) return { activeAt, expiresAtByStep, enteredByStep, states: [], endStates: new Map() };
     // stepTimes (optional): { start, end, gameStart?, gameEnd?: number[] }, one
     // entry per rotation step, in seconds from rotation start — needed for
     // exit.mode 'seconds' (a REAL elapsed-time expiry, e.g. Cantarella's Mirage
@@ -148,13 +164,15 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
     // Hiyuki's Present Self) until something consumes/exits it.
     const runtime = new Map();
     for (const def of defs) {
+        const carried = def.carriesAcrossSegments ? carriedStates?.get(def.name.toLowerCase()) : null;
         runtime.set(def.name.toLowerCase(), {
             active: startsActive(def, carriedStates),
             stepsLeft: 0,
-            expiresAt: null,   // for exit.mode === 'seconds' or 'consumedByThenSeconds'
-            inGrace: false,    // 'consumedByThenSeconds': the consuming key has fired, counting down
-            usesLeft: def.exit?.uses ?? null,   // consuming casts still owed (see exit.uses)
-            endAfterStep: false,                // the budget ran out on THIS step
+            enteredAt: 0,
+            expiresAt: carried?.expiresAt ?? null,   // for exit.mode === 'seconds' or 'consumedByThenSeconds'
+            inGrace: carried?.inGrace ?? false,      // 'consumedByThenSeconds': the consuming key has fired, counting down
+            usesLeft: carried?.usesLeft ?? def.exit?.uses ?? null,   // consuming casts still owed (see exit.uses)
+            endAfterStep: false,                     // the budget ran out on THIS step
             def: def,
         });
     }
@@ -176,6 +194,11 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
         for (const state of runtime.values()) {
             if (state.active && state.def.exit?.mode === 'duration') {
                 if (state.stepsLeft <= 0) state.active = false;
+            }
+            const emptied = gaugeEmptiedAt?.get(state.def.exit?.onGaugeEmpty?.toLowerCase()) ?? [];
+            if (state.active && emptied.some(time => time >= state.enteredAt && time <= startTimes?.[i])) {
+                state.active = false;
+                state.expiresAt = null;
             }
             const timed = state.def.exit?.mode === 'seconds' || state.def.exit?.mode === 'secondsOrConsumedBy';
             if (state.active && (timed || state.inGrace) && state.expiresAt != null
@@ -213,8 +236,12 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
 
         // 3. Apply enters triggered by THIS step.
         for (const state of runtime.values()) {
-            if (matches(state.def.enter, key, type, formulaType)) {
+            const { whileIn, onGaugeFull } = state.def.enter ?? {};
+            if (matches(state.def.enter, key, type, formulaType) && (!whileIn || runtime.get(whileIn.toLowerCase())?.active)
+                && (!onGaugeFull || gaugeOpenings?.get(onGaugeFull.toLowerCase())?.has(i))) {
+                enteredByStep[i].push(state.def.name.toLowerCase());
                 state.active = true;
+                state.enteredAt = endTimes?.[i] ?? null;
                 state.inGrace = false;   // re-entering cancels any grace period in progress
                 state.expiresAt = null;
                 state.usesLeft = state.def.exit?.uses ?? null;   // a fresh budget of consuming casts
@@ -225,7 +252,8 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
                     // convention as castMatch's seconds(N) buff windows
                     // (P11-ADDENDUM §A3: "window opens at the end time of the
                     // triggering step"), so state expiry and buff expiry agree.
-                    state.expiresAt = endTimes != null ? endTimes[i] + (state.def.exit.seconds ?? 0) : null;
+                    const from = state.def.enter.atCastStart ? startTimes : endTimes;
+                    state.expiresAt = from != null ? from[i] + (state.def.exit.seconds ?? 0) : null;
                 }
             }
         }
@@ -248,10 +276,10 @@ export function computeStateTimeline(rotation, skillMap, stateDefs, stepTimes = 
         }
     }
 
-    // The carried states this rotation ENDS in, for the next segment (#33).
-    const endStates = new Set([...runtime].filter(([, state]) => state.active && state.def.carriesAcrossSegments)
-        .map(([name]) => name));
-    return { activeAt, expiresAtByStep, states: defs.map(def => def.name.toLowerCase()), endStates };
+    // The carried states this rotation ENDS in, for the next segment (#33, #134).
+    const endStates = new Map([...runtime].filter(([, state]) => state.active && state.def.carriesAcrossSegments)
+        .map(([name, { expiresAt, usesLeft, inGrace }]) => [name, { expiresAt, usesLeft, inGrace }]));
+    return { activeAt, expiresAtByStep, enteredByStep, states: defs.map(def => def.name.toLowerCase()), endStates };
 }
 
 /**

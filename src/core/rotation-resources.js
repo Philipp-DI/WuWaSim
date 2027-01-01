@@ -30,9 +30,14 @@
  *     spend?: { skillKey: amount }, spendAll?: [skillKey],
  *     tick?: { period, refillTo?, amount?, byState? },
  *     gainsAtStart?: { skillKey: amount },   — granted before the cast itself reads the gauge
- *     gainOnSpend?: { gauge, amount },   — +1, also at the start, on a cast that spends `amount` of `gauge`
+ *     gainOnSpend?: { gauge, amount, skillKeys? },   — +1, also at the start, on a cast (of `skillKeys`) that spends `amount` of `gauge`
+ *     gainsOutsideState?: state,   — no gain on a cast made while already in that state (Lucy's SQL)
+ *     onFull?: { name, channel, spend },   — reaching the cap empties this gauge into a second one of the
+ *       same cap, which alone pays `spend`; this gauge gains nothing until that one is empty (Luuk Herssen)
  *     onDamage?: [{ amount, cooldown, coordinated?, skillKeys? }], fastAfterOutro?: { cooldown, duration },
  *     onEchoCast?: { amount, resetOn } }   — see incomeTracker
+ *   regen?: number,   — points per second on the fight's clock, benched or not (walkRegenerating), with
+ *     opens: { keys, seconds } — a cast of `keys` at the cap opens a window in which the gauge drains and gains nothing
  *   clearedOnSwap?: true — the kit empties it when the member swaps OUT
  *     (team-gauge-income.js), the stated exception to the carry rule.
  *
@@ -178,10 +183,13 @@ function tickValue(tick, cap, activeStates) {
 function walkAll(rotation, resourceDefs, startLevels, context) {
     const walks = new Map();
     const defs = resourceDefs ?? [];
-    const independent = defs.filter(def => !def.fromConsumed && !def.gainOnSpend);
+    for (const def of defs.filter(def => def.regen)) walks.set(def.name.toLowerCase(), walkRegenerating(rotation, def, startLevels, context));
+    const independent = defs.filter(def => !def.fromConsumed && !def.gainOnSpend && !def.regen);
     for (const def of [...independent, ...defs.filter(def => def.gainOnSpend)]) {
         const spentPerStep = def.gainOnSpend ? walks.get(def.gainOnSpend.gauge.toLowerCase())?.consumed : null;
-        walks.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context, spentPerStep));
+        const walk = walkResource(rotation, def, startLevels, context, spentPerStep);
+        walks.set(def.name.toLowerCase(), walk);
+        if (def.onFull) walks.set(def.onFull.name.toLowerCase(), walk.full);
     }
     for (const def of defs.filter(def => def.fromConsumed)) {
         const source = walks.get(def.fromConsumed.gauge.toLowerCase());
@@ -233,7 +241,14 @@ function walkResource(rotation, def, startLevels = null, context = null, spentPe
     let level = Math.min(cap, Math.max(0, carried));
     const levels = [];
     const consumed = [];
-    const spendEvents = [];   // a damage instance's spend: { step, at, amount }, for a gauge fed by it
+    let fullLevel = def.onFull ? startLevels?.get(def.onFull.name.toLowerCase()) ?? 0 : 0;
+    const full = { levels: [], consumed: [] };
+    const gained = (amount) => {
+        if (!amount || fullLevel > 0) return;
+        level = Math.min(cap, level + amount);
+        if (def.onFull && level >= cap) { fullLevel = cap; level = 0; }
+    };
+    const spendEvents = [];   // a damage instance's spend: { step, at, amount, left }, for a gauge fed by it
 
     const clock = gaugeClock(def, cap, name, context);
     const stepEnds = context?.stepTimes?.gameEnd ?? context?.stepTimes?.end ?? null;
@@ -246,10 +261,15 @@ function walkResource(rotation, def, startLevels = null, context = null, spentPe
         level = clock.fireThrough(level, clock.elapsedAtStep(i), i === 0 ? 0 : i - 1);
         // Granted as the cast starts, so the cast itself already reads it.
         const startGain = (def.gainsAtStart?.[steps[i]] ?? 0)
-            + (spentPerStep?.[i] >= def.gainOnSpend?.amount ? 1 : 0);
-        level = Math.min(cap, level + startGain);
+            + (spentPerStep?.[i] >= def.gainOnSpend?.amount
+                && (def.gainOnSpend.skillKeys?.includes(steps[i]) ?? true) ? 1 : 0);
+        gained(startGain);
         levels.push(level);
         let spent = 0;
+        const fullSpent = Math.min(fullLevel, def.onFull?.spend[steps[i]] ?? 0);
+        full.levels.push(fullLevel);
+        full.consumed.push(fullSpent);
+        fullLevel -= fullSpent;
         // Spends resolve before gains (see the "entering level" note above), so
         // a cast that both consumes and refills consumes what it ENTERED with.
         if (def.spendAll?.includes(steps[i])) { spent += level; level = 0; }
@@ -263,14 +283,17 @@ function walkResource(rotation, def, startLevels = null, context = null, spentPe
             level -= taken;
         }
         const gain = (def.gains?.[steps[i]] ?? 0) + Math.max(0, hit);
-        if (gain) level = Math.min(cap, level + gain);
+        const heldState = i > 0 && def.gainsOutsideState
+            && stateActive(context?.activeStates?.[i - 1], def.gainsOutsideState);
+        if (!heldState) gained(gain);
         if (steps[i] === ECHO_STEP_KEY) level = income.onEcho(level, context?.ownEchoName);
         for (const hit of context?.damageHits?.[i] ?? []) level = income.onHit(level, hit);
         for (const { at, energy } of context?.energyHits?.[i] ?? []) {
             const move = def.channel != null ? (energy[def.channel] ?? 0) / (def.unit ?? 1) : 0;
             if (!move) continue;
-            const after = Math.min(cap, Math.max(0, level + move));   // no debt (BaseDamageComponent clamps)
-            if (after < level) { spent += level - after; spendEvents.push({ step: i, at, amount: level - after }); }
+            if (move > 0) { gained(move); continue; }
+            const after = Math.max(0, level + move);   // no debt (BaseDamageComponent clamps)
+            if (after < level) { spent += level - after; spendEvents.push({ step: i, at, amount: level - after, left: after }); }
             level = after;
         }
         consumed.push(spent);
@@ -280,18 +303,19 @@ function walkResource(rotation, def, startLevels = null, context = null, spentPe
     // this segment: they move the level the NEXT segment carries in.
     const ranFor = steps.length && Array.isArray(stepEnds) ? (stepEnds[steps.length - 1] ?? 0) : 0;
     level = clock.fireThrough(level, clock.phaseIn + ranFor, Math.max(0, steps.length - 1));
-    return { levels, consumed, spendEvents, endLevel: level, endTickPhase: clock.phaseIn + ranFor, endLedger: income.ledger() };
+    return { levels, consumed, spendEvents, endLevel: level, endTickPhase: clock.phaseIn + ranFor, endLedger: income.ledger(),
+        full: { ...full, spendEvents: [], endLevel: fullLevel, endTickPhase: null } };
 }
 
 /**
  * A gauge fed by another gauge's spend, each stack on its own timer:
- * `fromConsumed: { gauge, every }`, `stackSeconds`, `blockedInState`.
+ * `fromConsumed: { gauge, every }`, `stackSeconds` (none: no timer), `blockedInState`,
+ * and `concertoPerStack`, paid per conversion even while the stack itself is blocked.
  * Camellya's Crimson Bud: 1603906018 copies each Crimson Pistil spend into
  * SpecialEnergy2 and listeners 1603906005-14 grant a 15s Bud per 1000 of it,
- * blocked under tag 强化状态 (Budding Mode: hypothesis, unverified).
+ * blocked under tag 强化状态 (Budding Mode).
  * Simplification (CLAUDE.md, "Effects exact, timing within budget"): Buds and the unconverted
- * remainder do not carry across a segment boundary (understates). Cost: 0.00% on every
- * reference rotation (no effect reads Crimson Bud; measured 2026-12-22).
+ * remainder do not carry across a segment boundary (understates). Cost: unmeasured.
  */
 function walkConverted(rotation, def, source, context) {
     const steps = Array.isArray(rotation) ? rotation : [];
@@ -302,22 +326,59 @@ function walkConverted(rotation, def, source, context) {
     const live = (time) => { if (time != null) expiries = expiries.filter(expiry => expiry > time); return expiries.length; };
     const levels = [];
     const consumed = [];
+    const concerto = [];
+    const spendEvents = [];
     for (let i = 0; i < steps.length; i++) {
         levels.push(live(starts?.[i]));
         let spent = 0;
         if (def.spendAll?.includes(steps[i])) { spent = expiries.length; expiries = []; }
+        if (spent) spendEvents.push({ step: i, at: starts?.[i] ?? 0, amount: spent, left: 0 });
         consumed.push(spent);
+        concerto.push(0);
         const blocked = def.blockedInState && stateActive(context?.activeStates?.[i], def.blockedInState);
         for (const event of (source?.spendEvents ?? []).filter(event => event.step === i)) {
             remainder += event.amount;
             while (remainder >= every - 1e-9) {
                 remainder -= every;
-                if (!blocked && live(event.at) < def.cap) expiries.push(event.at + def.stackSeconds);
+                concerto[i] += def.concertoPerStack ?? 0;
+                if (!blocked && live(event.at) < def.cap) expiries.push(event.at + (def.stackSeconds ?? Infinity));
             }
         }
     }
     const end = context?.stepTimes?.gameEnd?.[steps.length - 1] ?? context?.stepTimes?.end?.[steps.length - 1];
-    return { levels, consumed, spendEvents: [], endLevel: live(end), endTickPhase: null };
+    return { levels, consumed, concerto, spendEvents, endLevel: live(end), endTickPhase: null };
+}
+
+/**
+ * A gauge that refills by itself and is spent by a window it opens: Rebecca's Hot Hand.
+ * 1308102001 adds 2 points every 0.2 s and asks for no on-field tag, so it refills while she is
+ * benched; 1308102002, granted at the cap, takes 2 every 0.2 s until none are left and blocks
+ * every gain. The ledger carries when the level was last read and when the open window ends.
+ */
+function walkRegenerating(rotation, def, startLevels, context) {
+    const name = def.name.toLowerCase();
+    const { gameStart: starts = [], gameEnd: ends = [] } = context?.stepTimes ?? {};
+    let { asOf, openUntil } = context?.incomeLedgers?.get(name) ?? { asOf: 0, openUntil: null };
+    let level = startLevels?.get(name) ?? def.start;
+    const advanceTo = (time) => {
+        if (time == null || time <= asOf) return;
+        if (openUntil != null && time >= openUntil) { level = 0; asOf = openUntil; openUntil = null; }
+        level = openUntil != null ? def.cap * (openUntil - time) / def.opens.seconds
+            : Math.min(def.cap, level + def.regen * (time - asOf));
+        asOf = time;
+    };
+    const gain = (amount = 0) => { if (openUntil == null) level = Math.min(def.cap, level + amount); };
+    const levels = [], openedAt = new Set();
+    rotation.forEach((key, i) => {
+        advanceTo(starts[i]);
+        gain(def.gainsAtStart?.[key]);
+        levels.push(level);
+        const opens = openUntil == null && def.opens.keys.includes(key) && level >= def.cap - 1e-9;
+        advanceTo(ends[i]);
+        if (opens) { openedAt.add(i); level = def.cap; openUntil = asOf + def.opens.seconds; }
+        else gain(def.gains?.[key]);
+    });
+    return { levels, consumed: rotation.map(() => 0), spendEvents: [], openedAt, endLevel: level, endTickPhase: null, endLedger: { asOf, openUntil } };
 }
 
 /**
@@ -401,6 +462,23 @@ export function computeResourceConsumption(rotation, resourceDefs, startLevels =
     return pick(walkAll(rotation, resourceDefs, startLevels, context), 'consumed');
 }
 
+/** The Concerto each step earns from gauges that pay it (`concertoPerStack`). */
+export function computeResourceConcerto(rotation, resourceDefs, startLevels = null, context = null) {
+    const paying = [...walkAll(rotation, resourceDefs, startLevels, context).values()].filter(walk => walk.concerto);
+    return rotation.map((_, i) => paying.reduce((sum, walk) => sum + walk.concerto[i], 0));
+}
+
+/** Lowercased gauge name → the steps whose cast opened its window (`opens`). */
+export function computeResourceOpenings(rotation, resourceDefs, startLevels = null, context = null) {
+    return new Map([...walkAll(rotation, resourceDefs, startLevels, context)].map(([name, walk]) => [name, walk.openedAt ?? new Set()]));
+}
+
+/** Lowercased gauge name → the gameTimes one of the member's hits spent its last point. */
+export function computeResourceEmptiedAt(rotation, resourceDefs, startLevels = null, context = null) {
+    return new Map([...walkAll(rotation, resourceDefs, startLevels, context)]
+        .map(([name, walk]) => [name, walk.spendEvents.filter(event => event.left <= 1e-9).map(event => event.at)]));
+}
+
 /**
  * What each gauge holds when this rotation ENDS.
  *
@@ -446,11 +524,7 @@ export function computeResourceTickPhases(rotation, resourceDefs, startLevels = 
  * segment clock; team-segment.js moves it to the team clock and back.
  */
 export function computeResourceEndLedgers(rotation, resourceDefs, startLevels = null, context = null) {
-    const ledgers = new Map();
-    for (const def of resourceDefs ?? []) {
-        ledgers.set(def.name.toLowerCase(), walkResource(rotation, def, startLevels, context).endLedger);
-    }
-    return ledgers;
+    return new Map([...pick(walkAll(rotation, resourceDefs, startLevels, context), 'endLedger')].filter(([, ledger]) => ledger));
 }
 
 /**

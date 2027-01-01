@@ -417,13 +417,36 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
     assert('Rebecca (team): a turn ending in Guts makes her next Intro the Guts one',
         endsInGuts.length === 2 && endsInGuts[1].steps?.[0]?.skillKey === 'intro_hey_leadhead_come_n_get_me');
 
-    // A carried state brings no timer with it, so a timed one would never
-    // expire across a swap (that carry is #134's).
-    const { STATE_DEFS, TIME_INDEPENDENT_EXIT_MODES } = await import('../src/core/rotation-rules.js');
-    const timedCarried = Object.values(STATE_DEFS).flat()
-        .filter(def => def.carriesAcrossSegments && !TIME_INDEPENDENT_EXIT_MODES.includes(def.exit?.mode));
-    assert(`only time-independent states carry across segments (got ${timedCarried.map(def => def.name).join(',') || 'none'})`,
-        timedCarried.length === 0);
+}
+
+// ── Taoqi: the Rocksteady Shield she raises at the end of a turn is still up
+//    when she swaps back in, for as long as its own timer runs (#134, #152).
+{
+    const { simulateTeamRotation } = await import('../src/core/team-sim.js');
+    const TAOQI = 1601, SANHUA = 1102, SHIELD = 'rocksteady shield';
+    const buildOf = (id, chain, rotation) => ({ ...setChain(createBuild(d.resonators.find(entry => entry.id === id)), chain), id, rotation });
+    const turns = (chain, awaySteps) => {
+        const builds = [buildOf(TAOQI, chain, ['basic_1', 'basic_4', 'basic_1', 'skill']), buildOf(SANHUA, 0, Array(awaySteps).fill('basic_1'))];
+        return simulateTeamRotation({ team: { slots: [TAOQI, SANHUA] }, resolveBuild: id => builds.find(build => build.id === id), dataset: d,
+            target: { level: 90, atkLv: 90, resistances: {} }, passCount: 2 })
+            .segments.filter(segment => segment.resonatorId === TAOQI && segment.kind === 'rotation');
+    };
+    const shielded = segment => segment.steps.map(step => step.states.includes(SHIELD));
+    const scaleOf = step => step.resolved.hits[0].result.breakdown.scale;
+
+    const [first, second] = turns(3, 2);
+    assert('Taoqi: no shield before she first raises it', !shielded(first)[0]);
+    assert('Taoqi: the shield from her last turn is up on swap-in and Basic Attack 4 consumes it',
+        JSON.stringify(shielded(second)) === '[true,false,false,true]');
+    assert('Taoqi: its timer runs on while she is off the field (12 s base, gone after a long absence)',
+        shielded(turns(2, 2)[1])[0] && !shielded(turns(2, 60)[1])[0]);
+
+    const { resolveTotalStats } = await import('../src/core/stats.js');
+    const casts = simulateRotation({ build: buildOf(TAOQI, 0, ['forte_heavy_timed_counters_1', 'skill', 'forte_heavy_timed_counters_1']),
+        dataset: d, target: { level: 90, atkLv: 90, resistances: {} } }).steps;
+    const gained = scaleOf(casts[2]) - scaleOf(casts[0]);
+    const { defBase } = resolveTotalStats(buildOf(TAOQI, 0, []), d).breakdown;
+    assert(`Taoqi: her inherent adds 15 % of BASE DEF while the shield holds (got ${gained})`, Math.abs(gained - 0.15 * defBase) < 1e-6);
 }
 
 console.log(`\nrotation-state: ${passed} passed, ${failed} failed`);

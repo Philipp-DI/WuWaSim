@@ -21,11 +21,9 @@
  * The per-instance multiplier is the product of two buffs the maintainer ruled
  * multiply (2026-12-06):
  *   - Trail: +4% per Rupturous Trail stack consumed (buff 1210072021, EE 128).
- *     The only source modelled is S6's "While casting Resonance Skill
- *     [Seraphic Duet], inflict 10 stacks", which lands 0.1s before the hits and
- *     is spent by the same cast. The Forte's source (a teammate responding to
- *     Tune Rupture - Interfered) needs the Tune Rupture response chain, which
- *     the sim does not model, so Trail is understated until it does.
+ *     `trailStacks` is the count at the cast (rupturous-trail.js, #136). Priced
+ *     outside a rotation, only S6's "While casting Resonance Skill [Seraphic
+ *     Duet], inflict 10 stacks" stands, which the same cast spends.
  *   - S2's ramp: each instance that hits adds a 20% stack, 1s, up to 5 (buff
  *     1210062003, a HitTrigger), so instance k of a cast carries min(k, 5)
  *     stacks. Read off her S2 status-lane `multiplierUp` (`statusGrant:
@@ -52,25 +50,31 @@ function byChain(table, chainLevel) {
     return levels.length ? table[Math.max(...levels)] : 0;
 }
 
+/** The Trail stacks the cast itself inflicts before its hits land (S6), at this chain level. */
+export function onCastTrail(entry, chainLevel) {
+    return byChain(entry.trailOnCastByChain, chainLevel);
+}
+
 /**
  * The extra instances one cast adds, each with its multiplier factor.
  * @param {object} build      — chain, resonanceMode
  * @param {object} resonator  — dataset entry
  * @param {string} skillKey   — the cast
  * @param {Iterable<string>|null} states — named states standing at the cast
+ * @param {number|null} trailStacks — Rupturous Trail at the cast; null outside a rotation
  * @returns {Array<{ rowKey: string, factor: number }>}
  */
-export function castExtraInstances(build, resonator, skillKey, states = null) {
+export function castExtraInstances(build, resonator, skillKey, states = null, trailStacks = null) {
     const mode = build?.resonanceMode ?? null;
     return (CAST_EXTRA_HITS[resonator?.id] ?? [])
         .filter(entry => entry.keys.includes(skillKey) && (!entry.mode || entry.mode === mode))
-        .flatMap(entry => instancesOf(entry, build, resonator, states));
+        .flatMap(entry => instancesOf(entry, build, resonator, states, trailStacks));
 }
 
-function instancesOf(entry, build, resonator, states) {
+function instancesOf(entry, build, resonator, states, trailStacks) {
     const inState = [...(states ?? [])].includes(entry.countInState?.state);
     const count = inState ? entry.countInState.count : entry.count;
-    const trailFactor = 1 + entry.trailPerStack * byChain(entry.trailOnCastByChain, build?.chain ?? 0);
+    const trailFactor = 1 + entry.trailPerStack * (trailStacks ?? onCastTrail(entry, build?.chain ?? 0));
     const ramp = rampOf(entry, build, resonator);
     return Array.from({ length: count }, (_, instance) => ({
         rowKey: entry.rowKey,

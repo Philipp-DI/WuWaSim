@@ -799,7 +799,7 @@ export function segmentLabel(type) {
 
 export function renderRotationDonut(sim) {
   const totals = new Map();
-  for (const step of sim.steps) {
+  for (const step of [...sim.steps, ...sim.fieldSteps]) {
     if (step.stepDamage > 0) {
       const family = damageFamily(step.skillType);
       totals.set(family, (totals.get(family) ?? 0) + step.stepDamage);
@@ -807,9 +807,8 @@ export function renderRotationDonut(sim) {
   }
   // Negative-status damage is not a step's damage — it runs on its own formula
   // and fires off the rotation's clock — but it IS damage this rotation dealt,
-  // so it gets its own slices rather than leaving the donut short of 100%. For
-  // several resonators it is the majority of the total (Ciaccona 80%, Hiyuki
-  // 68%, Aemeath 59%), which is exactly why omitting it read as a broken sim.
+  // so it gets its own slices rather than leaving the donut short of 100%: for
+  // several resonators (Ciaccona, Hiyuki, Aemeath) it is most of the total.
   for (const instance of sim.statusDamage?.instances ?? []) {
     const key = `status:${instance.status}`;
     totals.set(key, (totals.get(key) ?? 0) + instance.damage);
@@ -846,13 +845,16 @@ export function renderRotationDonut(sim) {
     })
     .join("");
 
-  // The status split, spelled out under the total: these numbers come from a
-  // different formula than every hit above them, so a reader who does not know
-  // they are in there cannot reconcile the total with the step damages.
-  const statusTotal = sim.totals.statusDamage ?? 0;
-  const splitLine =
-    statusTotal > 0 ?
-      `<div style="font-family:var(--font-display);font-size:9px;letter-spacing:.5px;color:var(--faint);margin-top:3px;">${esc(formatNumber(sim.totals.skillDamage))} skill + ${esc(formatNumber(statusTotal))} negative status</div>`
+  // The field and status split, spelled out under the total: no row above shows
+  // these numbers, so the total would not reconcile with the step damages.
+  const { statusDamage: statusTotal = 0, fieldDamage: fieldTotal } = sim.totals;
+  const split = [
+    `${formatNumber(sim.totals.skillDamage)} skill`,
+    ...(fieldTotal > 0 ? [`${formatNumber(fieldTotal)} ${sim.fieldSteps[0].fieldSummon}`] : []),
+    ...(statusTotal > 0 ? [`${formatNumber(statusTotal)} negative status`] : []),
+  ];
+  const splitLine = split.length > 1 ?
+      `<div style="font-family:var(--font-display);font-size:9px;letter-spacing:.5px;color:var(--faint);margin-top:3px;">${esc(split.join(" + "))}</div>`
     : "";
 
   // Statuses this rotation applies that DO deal damage but have no confirmed

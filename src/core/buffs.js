@@ -195,7 +195,7 @@ export function makeBuffEffect({ owner, scope, stat, value, payload = {}, label 
  * @param {{ element:number, skillType:string }} hit
  * @returns {{
  *   dmgBonus:number, amplify:number, deepen:number,
- *   critRateBonus:number, critDmgBonus:number, atkRatio:number, atkFlat:number,
+ *   critRateBonus:number, critDmgBonus:number, atkRatio:number, atkFlat:number, defRatio:number,
  *   healingBonus:number, multiplierUp:number
  * }}
  */
@@ -239,13 +239,13 @@ const CHAIN_EFFECT_BUCKET = Object.freeze({
     defIgnore: 'defIgnore', resReduce: 'resReduce',
     amplify: 'amplify', deepen: 'deepen',
     critRate: 'critRateBonus', critDmg: 'critDmgBonus',
-    atkRatio: 'atkRatio', atkFlat: 'atkFlat', healingBonus: 'healingBonus', multiplierUp: 'multiplierUp',
+    atkRatio: 'atkRatio', atkFlat: 'atkFlat', defRatio: 'defRatio', healingBonus: 'healingBonus', multiplierUp: 'multiplierUp',
 });
 
 export function resolveChainInherentContext(effects, hit) {
     const out = {
         dmgBonus: 0, amplify: 0, deepen: 0,
-        critRateBonus: 0, critDmgBonus: 0, atkRatio: 0, atkFlat: 0,
+        critRateBonus: 0, critDmgBonus: 0, atkRatio: 0, atkFlat: 0, defRatio: 0,
         healingBonus: 0, multiplierUp: 0,
         // TARGET-side, per hit. Gear has produced these since the external-buff
         // lanes landed; a resonator's OWN kit clause reached nothing at all.
@@ -518,6 +518,12 @@ function mostRecentFireEnd(trigger, ctx) {
     return ctx.lastFireEndByType.get(trigger.skillType) ?? null;
 }
 
+/** How often a trigger has fired on earlier steps; same precedence as the match above. */
+function fireCountOf(trigger, ctx) {
+    if (!Array.isArray(trigger.skillKeys)) return ctx.fireCountByType.get(trigger.skillType) ?? 0;
+    return trigger.skillKeys.reduce((count, skillKey) => count + (ctx.fireCountByKey?.get(skillKey) ?? 0), 0);
+}
+
 function isEffectOnAtStep(effect, ctx) {
     // Resonance Mode gate first (cheap, build-level): if it fails, inactive
     // regardless of any window/trigger (docs/history/archive/RESONANCE-MODE-SPEC.md §5).
@@ -660,7 +666,7 @@ export function underivableStacks(build, resonator, resourceNames = null, stats 
  *      applications are ICD-limited per source skill (ctx.targetStacks). Like
  *      (2) it is the exact count and is not re-capped;
  *   4. a resolvable castMatch stackTrigger → number of fires so far
- *      (ctx.fireCountByType), capped at maxStacks;
+ *      (fireCountOf), capped at maxStacks;
  *   5. none of those → ONE stack, flagged `stacksUnknown`.
  *
  * On (2): the gauge is the exact count, so it is NOT capped at maxStacks — the
@@ -735,8 +741,8 @@ function scaleEffect(parsedEffect, ctx, key = null) {
         const held = targetStackAt(ctx.targetStacks, stackTrigger.stack, ctx.stepIndex);
         if (held != null) return banded(held, 'targetStack');
     }
-    if (stackTrigger && stackTrigger.type === 'castMatch' && stackTrigger.skillType != null) {
-        return banded(ctx.fireCountByType.get(stackTrigger.skillType) ?? 0, 'derived');
+    if (stackTrigger?.type === 'castMatch' && (stackTrigger.skillKeys || stackTrigger.skillType != null)) {
+        return banded(fireCountOf(stackTrigger, ctx), 'derived');
     }
 
     // Underivable: ONE stack. A banded effect whose band excludes 1 contributes
@@ -912,6 +918,7 @@ export function teamWideWindowSpecs(build, resonator) {
             dmgType: kind === 'dmgType' ? scaled.skillType : null,
             triggerSkillType: scaled.trigger.skillType ?? null,
             triggerSkillKeys: Array.isArray(scaled.trigger.skillKeys) ? scaled.trigger.skillKeys : null,
+            firesOnOutro: scaled.trigger.skillType === 'outro' || !!scaled.trigger.orOutro,
             seconds: scaled.window.seconds,
             raw: scaled.condition ?? '',
             ...(effect.derived ? { derived: effect.derived, onFieldOnly: !!effect.onFieldOnly } : {}),
@@ -929,8 +936,9 @@ export function teamWideWindowSpecs(build, resonator) {
  * to the effect's own cap (`stackLimit`: Sanhua S6 2, Roccia S2 3).
  */
 function windowSpecStacking(effect, scaled) {
+    const { stackTrigger, trigger } = effect;
     const stacksPerFire = scaled.stacksSource === 'derived'
-        && effect.stackTrigger?.skillType === effect.trigger?.skillType;
+        && stackTrigger.skillType === trigger.skillType && stackTrigger.skillKeys?.join() === trigger.skillKeys?.join();
     return stacksPerFire
         ? { value: effect.perStack, maxStacks: effect.maxStacks ?? 1, stackLimit: effect.maxStacks ?? 1 }
         : { value: scaled.value ?? 0, maxStacks: 1, stackLimit: scaled.stacksUnknown ? effect.maxStacks ?? 1 : 1 };

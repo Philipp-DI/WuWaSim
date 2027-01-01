@@ -144,6 +144,61 @@ function assert(name, cond) { if (cond) passed++; else { failed++; console.error
         1407, 2, 'S2.0', ['basic_1', 'liberation_symphonic_poem_tonic', 'basic_1']);
     onSteps('Chisa S1: the casts after the one that inflicts Unseen Snare', '2',
         1508, 1, 'S1.0', ['basic_1', 'skill_eye_of_unraveling', 'basic_1']);
+
+    // "Casting A or B": each named cast opens the buff, and no other cast does (#172).
+    onSteps('Jinhsi S4: Illuminous Epiphany opens it, a plain Resonance Skill does not', '2',
+        1304, 4, 'S4.0', ['skill', 'forte_heavy_illuminous_epiphany_solar_flare', 'basic_1']);
+    onSteps('Jinhsi S4: the Liberation opens it', '1', 1304, 4, 'S4.0', ['liberation', 'basic_1']);
+    onSteps('Roccia inherent: her Resonance Skill opens it', '1', 1606, 0, 'IH0.0', ['skill', 'basic_1']);
+    onSteps('Camellya S4: the Intro opens it, a Basic does not', '2', 1603, 4, 'S4.0', ['basic_1', 'intro', 'basic_1']);
+    onSteps('Danjin: +20% to marked targets for 12 s after Crimson Erosion 2', '2,3',
+        1602, 2, 'SK0.0', ['basic_1', 'skill_crimson_erosion_2', 'basic_1', 'basic_2']);
+    onSteps('Danjin S2: her second +20% runs beside it', '2,3',
+        1602, 2, 'S2.0', ['basic_1', 'skill_crimson_erosion_2', 'basic_1', 'basic_2']);
+    onSteps('Xiangli Yao S2: the Liberation opens it', '1', 1305, 2, 'S2.0', ['liberation_cogitation_model', 'basic_1']);
+}
+
+// ── Live: a gauge-gated multiplier pays on exactly the casts that hold the gauge (#162, #167) ──
+{
+    const target = { level: 90, atkLv: 90, resistances: {} };
+    const damageOf = (resonatorId, chain, rotation) => {
+        const resonator = d.resonators.find(entry => entry.id === resonatorId);
+        return simulateRotation({ build: { ...setChain(createBuild(resonator), chain), rotation }, dataset: d, target })
+            .steps.map(step => step.stepDamage);
+    };
+    // How much each cast of `skillKey` deals, relative to that cast without the gauge (`plain`).
+    const ratios = (resonatorId, chain, skillKey, plain, rotation) => {
+        const base = damageOf(resonatorId, chain, plain)[plain.indexOf(skillKey)];
+        return damageOf(resonatorId, chain, rotation).filter((_, i) => rotation[i] === skillKey)
+            .map(damage => (damage / base).toFixed(1)).join(',');
+    };
+    const pays = (name, expected, ...args) => {
+        const actual = ratios(...args);
+        assert(`${name}: expected [${expected}], got [${actual}]`, actual === expected);
+    };
+    const MULTI = 'heavy_multithreading', NETRUNNER = 'liberation_netrunner_override';
+    const waits = ['basic_1', 'basic_2', 'basic_3', 'basic_4', 'basic_1', 'basic_2', 'basic_3', 'basic_4'];
+    // The 8 s +65% of Deadlock runs out during the waits, so only [SQL] is left to compare.
+    pays('Lucy: one Deadlock pays one Multi-threading', '3.7,1.0', 1511, 0, MULTI, [MULTI], ['skill_deadlock', ...waits, MULTI, MULTI]);
+    pays('Lucy: a Deadlock inside Algorithm Compaction grants no [SQL]', '3.7,1.0', 1511, 0, MULTI, [MULTI],
+        ['skill_deadlock', ...waits, MULTI, 'skill_deadlock', ...waits, MULTI]);
+    pays('Lucy: leaving Algorithm Compaction removes [SQL]', '1.0', 1511, 0, MULTI, [MULTI],
+        ['skill_deadlock', NETRUNNER, ...waits, MULTI]);
+    pays('Lucy S2: the increase is 560%', '6.6', 1511, 2, MULTI, [MULTI], ['skill_deadlock', ...waits, MULTI]);
+
+    const [RING, BREACH, GLARE] = ['ring', 'breach', 'glare'].map(form => `skill_aureole_of_execution_${form}`);
+    const GAVEL = 'forte_heavy_gavel_of_earthshaker';
+    pays('Luuk: the Intro fills Ichor Flow, and three Aureoles empty it', '2.1,1.0', 1510, 0, RING, [RING], ['intro', RING, BREACH, GLARE, RING]);
+    pays('Luuk: a Glare in Aureate Judge pays the next Gavel only', '2.1,1.0', 1510, 0, GAVEL, [GAVEL], ['intro', RING, BREACH, GLARE, GAVEL, GAVEL]);
+    pays('Luuk: a Glare outside Aureate Judge pays no Gavel', '1.0', 1510, 0, GAVEL, [GAVEL], [GLARE, GAVEL]);
+    pays('Luuk S3: +136% joins the +110%', '3.5', 1510, 3, RING, [RING], ['intro', RING]);
+
+    // 1.63 x the Crit. DMG her S2 adds from the same Liberation.
+    const LAW = 'forte_heavy_law_of_reigns', COGITATION = 'liberation_cogitation_model';
+    pays('Xiangli Yao S3: a Liberation pays five Resonance Skill casts, and none before it', '1.0,1.7,1.7,1.7,1.7,1.7,1.0', 1305, 3, LAW, [LAW],
+        [LAW, COGITATION, LAW, LAW, LAW, LAW, LAW, LAW]);
+    pays('Aalto: the Gate of Quandary pays his bullets for 10 s, and not the cast before it', '1.0,1.1,1.0', 1403, 0, 'basic_5', ['basic_5'],
+        ['basic_5', 'liberation', 'basic_5', ...waits, ...waits, ...waits, 'basic_5']);
 }
 
 // ── A state window names its entering cast, not just its closer ──────────────

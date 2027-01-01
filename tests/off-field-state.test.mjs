@@ -19,6 +19,9 @@ import { computeOffFieldContribution, computeOffFieldDamage, fieldHitTimes, OUTR
 import { computeDamage } from '../src/core/formula.js';
 import { computeStateTimeline } from '../src/core/rotation-state.js';
 import { stateDefsForResonator } from '../src/core/rotation-rules.js';
+import { simulateRotation } from '../src/core/sim.js';
+import { createBuild } from '../src/core/build.js';
+import { applyPatch } from '../src/data/loader.js';
 
 const ls = new Map();
 globalThis.localStorage = { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v), removeItem: k => ls.delete(k) };
@@ -222,6 +225,35 @@ const synBuild = { resonatorId: 9999, rotation: [] };
                 one.map(hit => hit.time)));
         assert('other casts spawn nothing', fieldHitTimes([{ skillKey: 'basic_1', startTime: 0 }], field, 0).length === 0);
     }
+}
+
+// ── Solo, the field her own casts spawn still lands (#139) ─────────────────
+// The game spawns it whether or not she swaps out. Three Breakdown strings after
+// Final Act: Breakdown Form leave room for several hits before the rotation ends.
+{
+    const dataset = applyPatch(JSON.parse(readFileSync(resolve(__dirname, '../data/wuwa-data.json'), 'utf8')), patch);
+    const denia = dataset.resonators.find(entry => entry.id === 1211);
+    const field = denia.fieldSummons[0];
+    const strings = Array(3).fill([1, 2, 3, 4].map(i => `basic_breakdown_form_${i}`)).flat();
+    const run = (rotation, options = {}) => simulateRotation({ dataset, target: TARGET, ...options,
+        build: { ...createBuild(denia), chain: 6, resonanceMode: 'fusion_burst', rotation, rotationMeta: rotation.map(() => ({})) } });
+    const solo = run([field.spawnKey, ...strings]);
+    const end = solo.steps.at(-1).gameEndTime;
+    const casts = solo.steps.map(step => ({ skillKey: step.skillKey, startTime: step.gameStartTime, endTime: step.gameEndTime,
+        realStartTime: step.startTime, realEndTime: step.endTime, bulletHold: 0 }));
+    const due = fieldHitTimes(casts, field, 6).filter(hit => hit.time < end);
+    assert(`solo Erosion Field: one priced hit per hit due before the end (${due.length} due, got ${solo.fieldSteps?.length})`,
+        due.length > 1 && solo.fieldSteps?.length === due.length
+        && solo.fieldSteps.every((step, i) => step.stepDamage > 0 && Math.abs(step.gameStartTime - due[i].time) < 1e-9));
+    assert('the solo total counts the field once, apart from the casts',
+        solo.totals.fieldDamage > 0 && Math.abs(solo.totals.damage
+            - solo.totals.skillDamage - solo.totals.fieldDamage - solo.totals.statusDamage) < 1e-6);
+    const appliedBy = result => result.statusDamage.stackTimelines.find(lane => lane.status === 'fusion_burst')?.applications ?? 0;
+    const noField = applyPatch(dataset, { resonators: [{ id: 1211, fieldSummons: [] }] });
+    assert(`each field hit applies Fusion Burst (${appliedBy(solo)})`,
+        appliedBy(solo) > appliedBy(run([field.spawnKey, ...strings], { dataset: noField })));
+    assert('inside a team the field stays team-sim\'s: a segment prices none',
+        run([field.spawnKey, ...strings], { sharedEnemy: true }).fieldSteps.length === 0);
 }
 
 // ── Outro fields: Encore's Thermal Field and Rebecca's turret (#92) ─────────
